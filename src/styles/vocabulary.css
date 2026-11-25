@@ -106,9 +106,11 @@
 .lx-dictionary-word h2 {
   margin: 0;
   color: var(--lx-ink);
-  font-family: 'Noto Serif SC', serif;
-  font-size: 28px;
-  line-height: 1.2;
+  font-family: var(--font-hanzi);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
 }
 
 .lx-dictionary-traditional {

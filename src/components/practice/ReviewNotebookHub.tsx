@@ -1139,7 +1139,11 @@ export default function ReviewNotebookHub({
             const memCount = deck.words.filter((w) => w.status === 'memorized').length;
             const isSelected = deck.id === currentDeck?.id;
             return (
-              <div className="rv-deck-tab-wrap" key={deck.id} role="presentation">
+              <div
+                className={`rv-deck-tab-wrap${deck.kind === 'custom' ? ' is-custom' : ''}`}
+                key={deck.id}
+                role="presentation"
+              >
                 <button
                   type="button"
                   role="tab"
@@ -1169,7 +1173,11 @@ export default function ReviewNotebookHub({
                     disabled={deletingDeckId !== null}
                     onClick={() => void handleDeleteDeck(deck)}
                   >
-                    {deletingDeckId === deck.id ? 'Đang xóa…' : 'Xóa'}
+                    {deletingDeckId === deck.id ? (
+                      <span className="rv-deck-delete-loading" aria-hidden="true" />
+                    ) : (
+                      <Icon name="x" size={14} />
+                    )}
                   </button>
                 )}
               </div>

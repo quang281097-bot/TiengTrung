@@ -321,9 +321,9 @@ export async function getWritingPageData(): Promise<WritingPagePayload> {
   try {
     const [charsRes, wordsRes] = await Promise.all([
       pool.query(
-        `SELECT hanzi, pinyin, meaning_vi AS meaning, stroke_count AS "strokeCount", radical, hsk_level AS "hskLevel"
+        `SELECT char AS hanzi, pinyin, meaning_vi AS meaning, stroke_count AS "strokeCount", radical, hsk_level AS "hskLevel"
          FROM chu_han
-         ORDER BY hsk_level ASC, id ASC
+         ORDER BY hsk_level ASC NULLS LAST, char ASC
          LIMIT 500`,
       ),
       pool.query(

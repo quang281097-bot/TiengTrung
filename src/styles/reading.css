@@ -95,9 +95,11 @@
 .lx-reading-zh {
   margin: 0;
   color: var(--lx-ink);
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  font-size: 21px;
-  line-height: 1.8;
+  font-family: var(--font-hanzi);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.85;
 }
 
 .lx-reading-zh.is-large {
@@ -165,8 +167,10 @@
 .lx-reading-vocabulary-copy strong {
   grid-row: span 2;
   color: var(--lx-ink);
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  font-size: 19px;
+  font-family: var(--font-hanzi);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .lx-reading-vocabulary-copy .lx-pinyin,
@@ -325,8 +329,9 @@
 }
 
 .lx-reading-exercise-question strong {
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  font-size: 16px;
+  font-family: var(--font-hanzi);
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .lx-reading-exercise-options {
@@ -684,8 +689,10 @@
 .reading-title-row p {
   margin: 4px 0 0;
   color: var(--lx-red);
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  font-size: 15px;
+  font-family: var(--font-hanzi);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .reading-audio-button {
@@ -756,9 +763,12 @@
 }
 
 .reading-passage > p:first-child {
-  color: #253d38;
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  font-size: clamp(20px, 2.2vw, 25px);
+  color: #13221a;
+  font-family: var(--font-hanzi);
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.95;
 }
 
 .reading-passage .reading-pinyin {
@@ -837,9 +847,10 @@
 .reading-word-hanzi {
   grid-row: span 2;
   color: var(--lx-ink);
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  font-size: 19px;
+  font-family: var(--font-hanzi);
+  font-size: 20px;
   font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .reading-word-pinyin {
@@ -986,7 +997,8 @@
 .reading-manager-table td small {
   margin-top: 3px;
   color: var(--lx-muted);
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  font-family: var(--font-hanzi);
+  font-size: 13px;
 }
 
 .reading-level-tag,

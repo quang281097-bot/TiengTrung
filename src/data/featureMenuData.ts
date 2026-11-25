@@ -11,6 +11,7 @@ export type FeatureCard = {
   meta?: string;
   tag?: string;
   cta: string;
+  href?: string;
   tone?: 'primary' | 'neutral' | 'success';
 };
 
@@ -33,8 +34,8 @@ export const lessonPageData: FeaturePageConfig = {
   eyebrow: 'Bài học',
   title: 'Lộ trình học tiếng Trung theo từng chủ đề',
   description: 'Học từ câu cơ bản đến hội thoại thực tế với bố cục rõ ràng và lộ trình dễ đi tiếp.',
-  primaryAction: { label: 'Tiếp tục học', href: '/dashboard' },
-  secondaryAction: { label: 'Xem tất cả', href: '/lessons' },
+  primaryAction: { label: 'Tiếp tục học', href: '/learn' },
+  secondaryAction: { label: 'Ôn tập từ vựng', href: '/review' },
   stats: [
     { label: 'Bài đang học', value: '12', hint: 'trong tuần' },
     { label: 'Từ mới', value: '248', hint: 'đã lưu' },
@@ -44,17 +45,17 @@ export const lessonPageData: FeaturePageConfig = {
     {
       title: 'Bộ bài học nổi bật',
       cards: [
-        { id: 'lesson-1', title: 'Bài 01 · Chào hỏi', subtitle: '你好', meta: 'Nǐ hǎo · Xin chào', cta: 'Học ngay', tone: 'primary' },
-        { id: 'lesson-2', title: 'Bài 02 · Gia đình', subtitle: '家人', meta: 'Jiārén · Gia đình', cta: 'Vào bài', tone: 'neutral' },
-        { id: 'lesson-3', title: 'Bài 03 · Món ăn', subtitle: '食物', meta: 'Shíwù · Thực phẩm', cta: 'Ôn tập', tone: 'success' },
+        { id: 'lesson-1', title: 'Bài 01 · Chào hỏi', subtitle: '你好', meta: 'Nǐ hǎo · Xin chào', cta: 'Học ngay', href: '/learn', tone: 'primary' },
+        { id: 'lesson-2', title: 'Bài 02 · Gia đình', subtitle: '家人', meta: 'Jiārén · Gia đình', cta: 'Vào bài', href: '/learn', tone: 'neutral' },
+        { id: 'lesson-3', title: 'Bài 03 · Món ăn', subtitle: '食物', meta: 'Shíwù · Thực phẩm', cta: 'Ôn tập', href: '/review', tone: 'success' },
       ],
     },
     {
       title: 'Lịch học gợi ý',
       cards: [
-        { id: 'schedule-1', title: 'Ngày 1', subtitle: 'Từ vựng nền', meta: '20 từ · 15 phút', cta: 'Bắt đầu', tone: 'neutral' },
-        { id: 'schedule-2', title: 'Ngày 2', subtitle: 'Luyện nghe', meta: '10 phút nghe', cta: 'Luyện nghe', tone: 'primary' },
-        { id: 'schedule-3', title: 'Ngày 3', subtitle: 'Luyện nói', meta: '5 câu mẫu', cta: 'Luyện nói', tone: 'success' },
+        { id: 'schedule-1', title: 'Ngày 1', subtitle: 'Từ vựng nền', meta: '20 từ · 15 phút', cta: 'Bắt đầu', href: '/review', tone: 'neutral' },
+        { id: 'schedule-2', title: 'Ngày 2', subtitle: 'Luyện nghe', meta: '10 phút nghe', cta: 'Luyện nghe', href: '/listening', tone: 'primary' },
+        { id: 'schedule-3', title: 'Ngày 3', subtitle: 'Luyện nói', meta: '5 câu mẫu', cta: 'Luyện nói', href: '/speaking', tone: 'success' },
       ],
     },
   ],
@@ -171,7 +172,7 @@ export const dialoguesPageData: FeaturePageConfig = {
   eyebrow: 'Hội thoại',
   title: 'Cặp thoại ngắn, thực tế và dễ áp dụng',
   description: 'Học cách sử dụng tiếng Trung trong các tình huống thường gặp như đi chợ, ăn uống, hỏi đường.',
-  primaryAction: { label: 'Bắt đầu hội thoại', href: '/dialogues' },
+  primaryAction: { label: 'Luyện đọc hội thoại', href: '/practice' },
   secondaryAction: { label: 'Luyện nghe', href: '/listening' },
   stats: [
     { label: 'Hội thoại', value: '24', hint: 'trong thư viện' },
@@ -182,9 +183,9 @@ export const dialoguesPageData: FeaturePageConfig = {
     {
       title: 'Tình huống phổ biến',
       cards: [
-        { id: 'dialogue-1', title: 'Chào hỏi', subtitle: '你好，我叫 Quang.', meta: '2 phút', cta: 'Xem', tone: 'primary' },
-        { id: 'dialogue-2', title: 'Đặt món', subtitle: '你喜欢吃什么？', meta: '3 phút', cta: 'Xem', tone: 'neutral' },
-        { id: 'dialogue-3', title: 'Hỏi đường', subtitle: '请问地铁站怎么走？', meta: '4 phút', cta: 'Xem', tone: 'success' },
+        { id: 'dialogue-1', title: 'Chào hỏi', subtitle: '你好，我叫 Quang.', meta: '2 phút', cta: 'Luyện ngay', href: '/learn', tone: 'primary' },
+        { id: 'dialogue-2', title: 'Đặt món', subtitle: '你喜欢吃什么？', meta: '3 phút', cta: 'Luyện nói', href: '/speaking', tone: 'neutral' },
+        { id: 'dialogue-3', title: 'Hỏi đường', subtitle: '请问地铁站怎么走？', meta: '4 phút', cta: 'Luyện nghe', href: '/listening', tone: 'success' },
       ],
     },
   ],
@@ -194,8 +195,8 @@ export const hskPageData: FeaturePageConfig = {
   eyebrow: 'HSK',
   title: 'Lộ trình HSK rõ ràng từ cơ bản đến nâng cao',
   description: 'Theo dõi chuẩn HSK, các mốc học và mức độ hoàn thiện cá nhân.',
-  primaryAction: { label: 'Xem lộ trình', href: '/hsk' },
-  secondaryAction: { label: 'Dashboard', href: '/dashboard' },
+  primaryAction: { label: 'Vào ôn tập HSK', href: '/review' },
+  secondaryAction: { label: 'Luyện đọc HSK', href: '/practice' },
   stats: [
     { label: 'Mức hiện tại', value: 'HSK 2', hint: 'đang học' },
     { label: 'Từ vựng', value: '600+', hint: 'đã ghi nhớ' },
@@ -205,9 +206,9 @@ export const hskPageData: FeaturePageConfig = {
     {
       title: 'Đường cong HSK',
       cards: [
-        { id: 'hsk-1', title: 'HSK 1', subtitle: 'Hoàn thành', meta: 'Đã xong', cta: 'Xem lại', tone: 'success' },
-        { id: 'hsk-2', title: 'HSK 2', subtitle: 'Đang học', meta: 'Bạn đang ở đây', cta: 'Tiếp tục', tone: 'primary' },
-        { id: 'hsk-3', title: 'HSK 3', subtitle: 'Khóa tiếp theo', meta: 'Mở khóa sau 2 tuần', cta: 'Khóa', tone: 'neutral' },
+        { id: 'hsk-1', title: 'HSK 1', subtitle: 'Hoàn thành', meta: 'Đã xong', cta: 'Xem lại', href: '/review?deck=hsk-1', tone: 'success' },
+        { id: 'hsk-2', title: 'HSK 2', subtitle: 'Đang học', meta: 'Bạn đang ở đây', cta: 'Tiếp tục', href: '/review?deck=hsk-2', tone: 'primary' },
+        { id: 'hsk-3', title: 'HSK 3', subtitle: 'Khóa tiếp theo', meta: 'Mở khóa lộ trình', cta: 'Khám phá', href: '/review?deck=hsk-3', tone: 'neutral' },
       ],
     },
   ],
@@ -217,7 +218,7 @@ export const achievementsPageData: FeaturePageConfig = {
   eyebrow: 'Thành tích',
   title: 'Những mốc học tập và thành tựu của bạn',
   description: 'Theo dõi streak, điểm XP và các huy chương đạt được trong suốt quá trình học.',
-  primaryAction: { label: 'Xem thành tích', href: '/achievements' },
+  primaryAction: { label: 'Vào ôn tập nhận XP', href: '/review' },
   secondaryAction: { label: 'Tiếp tục học', href: '/dashboard' },
   stats: [
     { label: 'Streak', value: '12 ngày', hint: 'liên tiếp' },
@@ -228,9 +229,9 @@ export const achievementsPageData: FeaturePageConfig = {
     {
       title: 'Đạt được gần đây',
       cards: [
-        { id: 'award-1', title: 'Huy chương 7 ngày', subtitle: 'hoàn thành', meta: 'Streak', cta: 'Xem', tone: 'primary' },
-        { id: 'award-2', title: 'Người học chăm chỉ', subtitle: '35 bài học', meta: 'Thành tích tháng', cta: 'Xem', tone: 'neutral' },
-        { id: 'award-3', title: 'Nói tốt hơn', subtitle: '7 lần luyện', meta: 'Speaking', cta: 'Xem', tone: 'success' },
+        { id: 'award-1', title: 'Huy chương 7 ngày', subtitle: 'hoàn thành', meta: 'Streak', cta: 'Giữ chuỗi học', href: '/learn', tone: 'primary' },
+        { id: 'award-2', title: 'Người học chăm chỉ', subtitle: '35 bài học', meta: 'Thành tích tháng', cta: 'Đọc thêm bài', href: '/practice', tone: 'neutral' },
+        { id: 'award-3', title: 'Nói tốt hơn', subtitle: '7 lần luyện', meta: 'Speaking', cta: 'Luyện phát âm', href: '/speaking', tone: 'success' },
       ],
     },
   ],
@@ -262,8 +263,8 @@ export const profilePageData: FeaturePageConfig = {
   eyebrow: 'Tài khoản',
   title: 'Quang · Người học tiếng Trung đang tiến bộ',
   description: 'Cập nhật mục tiêu, tiến độ và các chỉ số học tập cá nhân trong một nơi duy nhất.',
-  primaryAction: { label: 'Chỉnh sửa hồ sơ', href: '/profile' },
-  secondaryAction: { label: 'Dashboard', href: '/dashboard' },
+  primaryAction: { label: 'Vào học ngay', href: '/learn' },
+  secondaryAction: { label: 'Trang chủ', href: '/dashboard' },
   stats: [
     { label: 'Streak', value: '12 ngày', hint: 'liên tiếp' },
     { label: 'XP', value: '1,280', hint: 'của bạn' },
@@ -273,9 +274,9 @@ export const profilePageData: FeaturePageConfig = {
     {
       title: 'Hồ sơ học tập',
       cards: [
-        { id: 'profile-1', title: 'Mục tiêu tháng', subtitle: 'HSK 2', meta: 'Đang theo dõi', cta: 'Cập nhật', tone: 'primary' },
-        { id: 'profile-2', title: 'Bộ từ yêu thích', subtitle: 'Gia đình · Món ăn', meta: '7 chủ đề', cta: 'Mở', tone: 'neutral' },
-        { id: 'profile-3', title: 'Chế độ học', subtitle: '15 phút/ngày', meta: 'Dễ duy trì', cta: 'Thiết lập', tone: 'success' },
+        { id: 'profile-1', title: 'Mục tiêu tháng', subtitle: 'HSK 2', meta: 'Đang theo dõi', cta: 'Cập nhật', href: '/hsk', tone: 'primary' },
+        { id: 'profile-2', title: 'Bộ từ yêu thích', subtitle: 'Gia đình · Món ăn', meta: '7 chủ đề', cta: 'Mở sổ tay', href: '/review', tone: 'neutral' },
+        { id: 'profile-3', title: 'Chế độ học', subtitle: '15 phút/ngày', meta: 'Dễ duy trì', cta: 'Luyện đọc', href: '/practice', tone: 'success' },
       ],
     },
   ],

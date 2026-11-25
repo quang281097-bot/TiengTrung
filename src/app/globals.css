@@ -16,6 +16,8 @@
   --green: #2d9b70;
   --green-soft: #eafaf2;
   --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  --font-hanzi: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Serif SC', sans-serif;
+  --font-hanzi-kaiti: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', 'Noto Sans SC', serif;
 }
 
 * { box-sizing: border-box; }
@@ -26,7 +28,19 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-be-vietnam), 'Be Vietnam Pro', Inter, 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-be-vietnam), 'Be Vietnam Pro', var(--font-hanzi), Inter, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:lang(zh),
+:lang(zh-CN),
+[lang='zh'],
+[lang='zh-CN'] {
+  font-family: var(--font-hanzi);
+  font-synthesis: weight;
+  letter-spacing: 0.02em;
 }
 
 a { color: inherit; text-decoration: none; }

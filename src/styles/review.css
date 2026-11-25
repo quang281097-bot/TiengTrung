@@ -16,7 +16,7 @@
   background: #ffffff;
   border: 1px solid #e3eae5;
   border-radius: 16px;
-  padding: 18px 22px;
+  padding: 14px 18px;
   box-shadow: 0 2px 10px rgba(22, 49, 36, 0.04);
 }
 
@@ -26,7 +26,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .rv-shelf-eyebrow {
@@ -67,33 +67,39 @@
 }
 
 .rv-deck-tabs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  display: flex;
+  align-items: stretch;
   gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scrollbar-width: thin;
 }
 
 .rv-deck-tab-wrap {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 5px;
+  position: relative;
+  flex: 0 0 150px;
+  min-width: 150px;
 }
 
 .rv-deck-tab {
   display: flex;
   width: 100%;
-  flex: 1;
+  height: 82px;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
-  padding: 11px 13px;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 9px 12px;
   border-radius: 12px;
   border: 1.5px solid #e3eae5;
   background: #fafcfb;
   cursor: pointer;
   text-align: left;
   transition: all 0.16s ease;
+}
+
+.rv-deck-tab-wrap.is-custom .rv-deck-tab {
+  padding-right: 38px;
 }
 
 .rv-deck-tab:hover {
@@ -108,14 +114,20 @@
 }
 
 .rv-deck-delete {
-  align-self: flex-end;
-  padding: 3px 8px;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
   border: 1px solid #f1c7c4;
-  border-radius: 7px;
-  background: #fff7f6;
+  border-radius: 50%;
+  background: #ffffff;
   color: #a3312a;
-  font-size: 0.72rem;
-  font-weight: 600;
   cursor: pointer;
 }
 
@@ -127,6 +139,21 @@
 .rv-deck-delete:disabled {
   cursor: wait;
   opacity: 0.6;
+}
+
+.rv-deck-delete-loading {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #f1c7c4;
+  border-top-color: #a3312a;
+  border-radius: 50%;
+  animation: rv-spin 0.7s linear infinite;
+}
+
+@keyframes rv-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .rv-deck-tab-top {
@@ -152,9 +179,13 @@
 }
 
 .rv-deck-name {
+  width: 100%;
   font-size: 0.88rem;
   font-weight: 700;
   color: #16221b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .rv-deck-mini-bar {
@@ -599,7 +630,7 @@
   border: none;
   background: transparent;
   padding: 0;
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', 'Microsoft YaHei', serif;
+  font-family: var(--font-hanzi);
   font-size: 1.55rem;
   font-weight: 700;
   color: #122018;
@@ -881,7 +912,7 @@
 
 .rv-prompt-hanzi {
   margin: 4px 0;
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', 'Microsoft YaHei', serif;
+  font-family: var(--font-hanzi);
   font-size: 3rem;
   font-weight: 700;
   color: #122018;
@@ -916,7 +947,7 @@
 
 .rv-prompt-sentence {
   margin: 6px 0;
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', serif;
+  font-family: var(--font-hanzi);
   font-size: 1.6rem;
   color: #122018;
 }
@@ -1005,7 +1036,7 @@
 }
 
 .rv-opt-hanzi {
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', serif;
+  font-family: var(--font-hanzi);
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -1179,7 +1210,7 @@
 }
 
 .rv-side-hanzi {
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', serif;
+  font-family: var(--font-hanzi);
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -1260,7 +1291,7 @@
 
 .rv-pron-hanzi {
   margin: 6px 0 0;
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', serif;
+  font-family: var(--font-hanzi);
   font-size: 3.4rem;
   font-weight: 700;
   color: #122018;
@@ -1452,7 +1483,7 @@
 
 .rv-writing-word-title h3 {
   margin: 0;
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', serif;
+  font-family: var(--font-hanzi);
   font-size: 1.75rem;
   color: #122018;
 }
@@ -1498,7 +1529,7 @@
 }
 
 .rv-char-tab-hanzi {
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', serif;
+  font-family: var(--font-hanzi);
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -1798,7 +1829,7 @@
 
 .rv-fc-big-hanzi {
   margin: 0;
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', serif;
+  font-family: var(--font-hanzi);
   font-size: 4.2rem;
   font-weight: 700;
   color: #122018;
@@ -1858,7 +1889,7 @@
 
 .rv-fc-back-hanzi {
   margin: 0;
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', serif;
+  font-family: var(--font-hanzi);
   font-size: 2.5rem;
   color: #122018;
 }

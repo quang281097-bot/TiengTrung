@@ -14,9 +14,10 @@
 
 .lx-title-hanzi {
   margin-left: 12px;
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  font-size: 0.75em;
-  font-weight: 500;
+  font-family: var(--font-hanzi);
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--lx-red);
   white-space: nowrap;
 }
@@ -349,9 +350,11 @@ button.lx-button {
 
 .lx-word-hanzi {
   grid-row: span 2;
-  font-size: 26px;
-  font-weight: 500;
-  line-height: 1.2;
+  font-family: var(--font-hanzi);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
 }
 
 .lx-word-pinyin {
@@ -400,8 +403,11 @@ button.lx-button {
 }
 
 .lx-sentence {
-  font-size: 21px;
+  font-family: var(--font-hanzi);
+  font-size: 22px;
   font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
 }
 
 /* ---------- Hội thoại ---------- */
@@ -473,8 +479,11 @@ button.lx-button {
 .lx-bubble-text {
   padding: 0;
   text-align: left;
-  font-size: 19px;
-  line-height: 1.45;
+  font-family: var(--font-hanzi);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.55;
   color: var(--lx-ink);
 }
 
@@ -1026,8 +1035,9 @@ button.lx-button {
   height: 96px;
   border-radius: 12px;
   background: var(--lx-forest);
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  font-size: 28px;
+  font-family: var(--font-hanzi);
+  font-size: 30px;
+  font-weight: 600;
   color: #dfe9d2;
 }
 
@@ -1284,8 +1294,9 @@ button.lx-button {
 
 .lx-ruby {
   padding: 18px 0 4px;
+  font-family: var(--font-hanzi);
   font-size: 40px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.9;
   text-align: center;
   color: var(--lx-ink);
@@ -1557,7 +1568,10 @@ button.lx-button {
 }
 
 .lx-sentence-hanzi {
-  font-size: 15px;
+  font-family: var(--font-hanzi);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--lx-ink);
 }
 

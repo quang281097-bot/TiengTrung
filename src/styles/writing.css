@@ -435,7 +435,7 @@
 }
 
 .ws-word-hanzi {
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', 'Microsoft YaHei', serif;
+  font-family: var(--font-hanzi);
   font-size: 1.1rem;
   font-weight: 700;
   color: #122018;
@@ -635,7 +635,7 @@
 }
 
 .ws-chip-hanzi {
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', 'Microsoft YaHei', serif;
+  font-family: var(--font-hanzi);
   font-size: 1rem;
   font-weight: 700;
   color: #16221b;
@@ -1011,7 +1011,7 @@
   border: none;
   background: transparent;
   padding: 0;
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', 'Microsoft YaHei', serif;
+  font-family: var(--font-hanzi);
   font-size: 1.05rem;
   font-weight: 700;
   color: #0f172a;
@@ -1228,7 +1228,7 @@
 }
 
 .ws-modal-hanzi {
-  font-family: 'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', 'Microsoft YaHei', serif;
+  font-family: var(--font-hanzi);
   font-size: 1.65rem;
   color: #fef08a;
 }

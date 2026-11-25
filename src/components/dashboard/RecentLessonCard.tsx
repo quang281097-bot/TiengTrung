@@ -14,19 +14,21 @@ export default function RecentLessonCard({ lesson }: { lesson: typeof recentLess
       </div>
 
       <div className="lx-recent-body">
-        <div className="lx-thumb" aria-hidden="true">
+        <Link href={lesson.href} className="lx-thumb" aria-label={`Mở bài: ${lesson.title}`}>
           <span className="lx-thumb-tag">{lesson.thumbTag}</span>
           <span className="lx-thumb-hanzi" lang="zh">
             {lesson.thumbHanzi}
           </span>
           <span className="lx-thumb-caption">{lesson.thumbCaption}</span>
-        </div>
+        </Link>
 
         <div className="lx-recent-info">
           <p className="lx-recent-crumb">
             {lesson.course} <span aria-hidden="true">/</span> {lesson.topic}
           </p>
-          <h3 className="lx-recent-title">{lesson.title}</h3>
+          <h3 className="lx-recent-title">
+            <Link href={lesson.href}>{lesson.title}</Link>
+          </h3>
           <p className="lx-recent-desc">{lesson.description}</p>
 
           <div className="lx-progress-row">

@@ -28,24 +28,28 @@ export default function FeaturePageLayout({ data }: { data: FeaturePageConfig })
       </section>
 
       <section className="lx-stats lx-stats-fit" aria-label="Tổng quan">
-        {data.stats.map((item) => (
-          <article key={item.label} className="lx-card lx-stat">
-            <p className="lx-stat-label">{item.label}</p>
-            <p className="lx-stat-value">
-              <strong>{item.value}</strong>
-            </p>
-            <p className="lx-stat-hint">{item.hint}</p>
-          </article>
-        ))}
+        {data.stats.map((item, idx) => {
+          const tones = ['lessons', 'streak', 'today', 'total'];
+          const tone = tones[idx % tones.length];
+          return (
+            <article key={item.label} className={`lx-card lx-stat is-tone-${tone}`}>
+              <p className="lx-stat-label">{item.label}</p>
+              <p className="lx-stat-value">
+                <strong>{item.value}</strong>
+              </p>
+              <p className="lx-stat-hint">{item.hint}</p>
+            </article>
+          );
+        })}
       </section>
 
       {data.sections.map((section) => (
         <section key={section.title} className="lx-card lx-section">
           <div className="lx-card-head">
             <h2 className="lx-card-title">{section.title}</h2>
-            <button type="button" className="lx-text-button">
+            <Link href={data.primaryAction.href} className="lx-text-button">
               Xem thêm
-            </button>
+            </Link>
           </div>
 
           <div className="lx-tiles">
@@ -55,10 +59,10 @@ export default function FeaturePageLayout({ data }: { data: FeaturePageConfig })
                 <h3>{card.title}</h3>
                 {card.subtitle && <p className="lx-tile-sub">{card.subtitle}</p>}
                 {card.meta && <p className="lx-tile-meta">{card.meta}</p>}
-                <button type="button" className="lx-tile-cta">
+                <Link href={card.href ?? data.primaryAction.href} className="lx-tile-cta">
                   {card.cta}
                   <Icon name="arrow-right" size={14} />
-                </button>
+                </Link>
               </article>
             ))}
           </div>

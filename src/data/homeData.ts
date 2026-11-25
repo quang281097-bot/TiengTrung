@@ -22,6 +22,7 @@ export type HomeStat = {
   hint: string;
   icon: IconName;
   highlight?: boolean;
+  href?: string;
 };
 
 export type StudyDay = {
@@ -94,10 +95,10 @@ export const mobileNav: NavLink[] = [
 ];
 
 export const homeStats: HomeStat[] = [
-  { id: 'lessons', label: 'Số bài đã học', value: '24', unit: 'bài', hint: '+3 bài trong 7 ngày qua', icon: 'book' },
-  { id: 'streak', label: 'Streak hiện tại', value: '7', unit: 'ngày', hint: 'Giữ nhịp học mỗi ngày', icon: 'flame', highlight: true },
-  { id: 'today', label: 'Thời gian học hôm nay', value: '25', unit: 'phút', hint: 'Mục tiêu: 30 phút / ngày', icon: 'clock' },
-  { id: 'total', label: 'Tổng thời gian học', value: '12,5', unit: 'giờ', hint: 'Từ ngày bạn bắt đầu', icon: 'chart' },
+  { id: 'lessons', label: 'Số bài đã học', value: '24', unit: 'bài', hint: '+3 bài trong 7 ngày qua', icon: 'book', href: '/lessons' },
+  { id: 'streak', label: 'Streak hiện tại', value: '7', unit: 'ngày', hint: 'Giữ nhịp học mỗi ngày', icon: 'flame', highlight: true, href: '/achievements' },
+  { id: 'today', label: 'Thời gian học hôm nay', value: '25', unit: 'phút', hint: 'Mục tiêu: 30 phút / ngày', icon: 'clock', href: '/learn' },
+  { id: 'total', label: 'Tổng thời gian học', value: '12,5', unit: 'giờ', hint: 'Từ ngày bạn bắt đầu', icon: 'chart', href: '/profile' },
 ];
 
 export const studyWeek: StudyDay[] = [

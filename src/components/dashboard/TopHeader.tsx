@@ -25,6 +25,7 @@ export default function TopHeader() {
   const { isCollapsed, toggleSidebar } = useSidebar();
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [bellOpen, setBellOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -91,10 +92,49 @@ export default function TopHeader() {
       </div>
 
       <div className="lx-topbar-right">
-        <button type="button" className="lx-icon-button lx-topbar-bell" aria-label="Thông báo" title="Thông báo">
-          <Icon name="bell" size={17} />
-          <span className="lx-bell-dot" aria-hidden="true" />
-        </button>
+        <div className="lx-bell-wrap">
+          <button
+            type="button"
+            className="lx-icon-button lx-topbar-bell"
+            aria-label="Thông báo"
+            title="Thông báo"
+            aria-expanded={bellOpen}
+            onClick={() => setBellOpen((prev) => !prev)}
+          >
+            <Icon name="bell" size={17} />
+            <span className="lx-bell-dot" aria-hidden="true" />
+          </button>
+          {bellOpen && (
+            <div className="lx-bell-popover" role="dialog" aria-label="Thông báo học tập">
+              <div className="lx-bell-popover-head">
+                <strong>Thông báo</strong>
+                <button type="button" onClick={() => setBellOpen(false)}>
+                  Đóng
+                </button>
+              </div>
+              <ul className="lx-bell-list">
+                <li>
+                  <Link href="/review" onClick={() => setBellOpen(false)}>
+                    <strong>Sổ tay HSK 1–9 đã sẵn sàng</strong>
+                    <span>11.462 từ vựng kèm Quiz, Phát âm, Tập viết và Flashcard.</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/writing" onClick={() => setBellOpen(false)}>
+                    <strong>Luyện viết chữ Hán A4</strong>
+                    <span>Tạo phiếu tập viết theo thứ tự nét bút chuẩn.</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/practice" onClick={() => setBellOpen(false)}>
+                    <strong>Mục tiêu học hôm nay</strong>
+                    <span>Dành 15–30 phút luyện đọc hoặc ôn từ để giữ chuỗi Streak!</span>
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          )}
+        </div>
 
         {user ? (
           <>
