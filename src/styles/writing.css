@@ -8,7 +8,7 @@
   flex-direction: column;
   gap: 24px;
   padding-bottom: 48px;
-  font-family: var(--font-be-vietnam), 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--dodo-font);
 }
 
 /* --- Thanh tiêu đề trên cùng --- */
@@ -20,9 +20,9 @@
   gap: 16px;
   padding: 20px 24px;
   background: #ffffff;
-  border: 1px solid #e4e9e2;
+  border: 1px solid #e5d7b8;
   border-radius: 16px;
-  box-shadow: 0 2px 10px rgba(22, 49, 36, 0.04);
+  box-shadow: 0 2px 10px rgba(112, 9, 0, 0.04);
 }
 
 .ws-topbar-left {
@@ -46,16 +46,16 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #1d3f2f 0%, #295743 100%);
+  background: linear-gradient(135deg, #700900 0%, #8a160d 100%);
   color: #ffffff;
 }
 
 .ws-title {
   margin: 0;
-  font-family: var(--font-be-vietnam), 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--dodo-font);
   font-size: 1.55rem;
   font-weight: 700;
-  color: #16221b;
+  color: #34231d;
   letter-spacing: -0.02em;
 }
 
@@ -64,9 +64,9 @@
   align-items: center;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #eef5f0;
+  background: #fff1d5;
   border: 1px solid #cce0d3;
-  color: #1f4334;
+  color: #700900;
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -92,18 +92,18 @@
   padding: 11px 20px;
   border-radius: 11px;
   border: none;
-  background: linear-gradient(135deg, #1d3f2f 0%, #295743 100%);
+  background: linear-gradient(135deg, #700900 0%, #8a160d 100%);
   color: #ffffff;
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(29, 63, 47, 0.22);
+  box-shadow: 0 4px 12px rgba(112, 9, 0, 0.22);
   transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .ws-btn-print:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(29, 63, 47, 0.3);
+  box-shadow: 0 6px 16px rgba(112, 9, 0, 0.3);
 }
 
 .ws-btn-print:disabled {
@@ -123,8 +123,8 @@
   padding: 10px 16px;
   border-radius: 11px;
   border: 1px solid #cbd8cf;
-  background: #f8fbf9;
-  color: #1d3f2f;
+  background: #fffaf0;
+  color: #700900;
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
@@ -132,8 +132,8 @@
 }
 
 .ws-btn-outline:hover {
-  background: #eef5f0;
-  border-color: #9ab8a6;
+  background: #fff1d5;
+  border-color: #c49738;
 }
 
 /* --- Bố cục 2 cột (Trái 5 phần - Phải 7 phần) --- */
@@ -159,10 +159,10 @@
 /* --- Các thẻ cấu hình (Card 1, 2, 3) --- */
 .ws-card {
   background: #ffffff;
-  border: 1px solid #e4e9e2;
+  border: 1px solid #e5d7b8;
   border-radius: 16px;
   padding: 18px 20px;
-  box-shadow: 0 2px 8px rgba(22, 49, 36, 0.03);
+  box-shadow: 0 2px 8px rgba(112, 9, 0, 0.03);
 }
 
 .ws-card-head {
@@ -200,7 +200,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #1f4334;
+  background: #700900;
   color: #ffffff;
   font-size: 0.82rem;
   font-weight: 700;
@@ -210,14 +210,14 @@
   margin: 0;
   font-size: 1.02rem;
   font-weight: 700;
-  color: #16221b;
+  color: #34231d;
 }
 
 .ws-selected-count-badge {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #eef5f0;
-  color: #1f4334;
+  background: #fff1d5;
+  color: #700900;
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -243,7 +243,7 @@
   padding: 12px 14px;
   border-radius: 12px;
   border: 1.5px solid #e2e8e4;
-  background: #fafcfb;
+  background: #fffaf0;
   cursor: pointer;
   text-align: left;
   transition: all 0.15s ease;
@@ -251,13 +251,13 @@
 
 .ws-layout-option:hover {
   border-color: #b4c9bc;
-  background: #f3f8f5;
+  background: #fff6e5;
 }
 
 .ws-layout-option.is-active {
-  border-color: #1f4334;
-  background: #eef5f0;
-  box-shadow: 0 0 0 1px #1f4334;
+  border-color: #700900;
+  background: #fff1d5;
+  box-shadow: 0 0 0 1px #700900;
 }
 
 .ws-layout-opt-top {
@@ -270,7 +270,7 @@
 .ws-layout-opt-name {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #16221b;
+  color: #34231d;
 }
 
 .ws-check-dot {
@@ -280,7 +280,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #1f4334;
+  background: #700900;
   color: #ffffff;
   font-size: 0.7rem;
   font-weight: 700;
@@ -318,7 +318,7 @@
 
 .ws-picker-tab.is-active {
   background: #ffffff;
-  color: #163124;
+  color: #34231d;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
@@ -338,7 +338,7 @@
   padding: 5px 11px;
   border-radius: 8px;
   border: 1px solid #dce4de;
-  background: #f8faf9;
+  background: #fffaf0;
   color: #49574e;
   font-size: 0.78rem;
   font-weight: 600;
@@ -351,8 +351,8 @@
 }
 
 .ws-hsk-pill.is-active {
-  background: #1f4334;
-  border-color: #1f4334;
+  background: #700900;
+  border-color: #700900;
   color: #ffffff;
 }
 
@@ -367,14 +367,14 @@
   padding: 9px 32px 9px 12px;
   border-radius: 10px;
   border: 1px solid #d8e1da;
-  background: #fbfcfb;
+  background: #fffaf0;
   font-size: 0.85rem;
-  color: #16221b;
+  color: #34231d;
   outline: none;
 }
 
 .ws-search-input:focus {
-  border-color: #1f4334;
+  border-color: #700900;
   background: #ffffff;
 }
 
@@ -404,7 +404,7 @@
   gap: 8px;
   padding: 8px 11px;
   border-radius: 10px;
-  border: 1px solid #e3eae5;
+  border: 1px solid #e5d7b8;
   background: #ffffff;
   text-align: left;
   cursor: pointer;
@@ -412,7 +412,7 @@
 }
 
 .ws-word-item:hover {
-  border-color: #8fb29d;
+  border-color: #c49738;
   background: #f5faf7;
 }
 
@@ -438,12 +438,12 @@
   font-family: var(--font-hanzi);
   font-size: 1.1rem;
   font-weight: 700;
-  color: #122018;
+  color: #2f211a;
 }
 
 .ws-word-pinyin {
   font-size: 0.76rem;
-  color: #295743;
+  color: #8a160d;
   font-weight: 600;
 }
 
@@ -462,15 +462,15 @@
   width: 24px;
   height: 24px;
   border-radius: 7px;
-  background: #eef5f0;
-  color: #1f4334;
+  background: #fff1d5;
+  color: #700900;
   font-size: 0.88rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .ws-word-item.is-added .ws-word-add-icon {
-  background: #1f4334;
+  background: #700900;
   color: #ffffff;
 }
 
@@ -494,16 +494,16 @@
   padding: 9px 10px;
   border-radius: 10px;
   border: 1px solid #d8e1da;
-  background: #fbfcfb;
+  background: #fffaf0;
   font-size: 0.84rem;
-  color: #16221b;
+  color: #34231d;
 }
 
 .ws-btn-add-all {
   padding: 9px 13px;
   border-radius: 10px;
   border: none;
-  background: #1f4334;
+  background: #700900;
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 600;
@@ -512,7 +512,7 @@
 }
 
 .ws-btn-add-all:hover {
-  background: #295743;
+  background: #8a160d;
 }
 
 .ws-deck-subtitle {
@@ -528,7 +528,7 @@
   border-radius: 10px;
   border: 1px solid #d8e1da;
   font-size: 0.92rem;
-  font-family: inherit;
+  font-family: var(--font-hanzi);
   resize: vertical;
 }
 
@@ -536,7 +536,7 @@
   padding: 10px 14px;
   border-radius: 10px;
   border: none;
-  background: #1f4334;
+  background: #700900;
   color: #ffffff;
   font-size: 0.85rem;
   font-weight: 600;
@@ -558,7 +558,7 @@
 .ws-selected-tray {
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px dashed #dce5df;
+  border-top: 1px dashed #e5d7b8;
 }
 
 .ws-tray-head {
@@ -571,7 +571,7 @@
 .ws-tray-label {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #36453c;
+  color: #5b4639;
 }
 
 .ws-tray-actions {
@@ -594,7 +594,7 @@
 }
 
 .ws-tray-restore {
-  color: #1f4334;
+  color: #700900;
   text-decoration: underline;
 }
 
@@ -638,12 +638,12 @@
   font-family: var(--font-hanzi);
   font-size: 1rem;
   font-weight: 700;
-  color: #16221b;
+  color: #34231d;
 }
 
 .ws-chip-pinyin {
   font-size: 0.74rem;
-  color: #295743;
+  color: #8a160d;
 }
 
 .ws-chip-remove {
@@ -688,7 +688,7 @@
 .ws-field-label {
   font-size: 0.83rem;
   font-weight: 600;
-  color: #36453c;
+  color: #5b4639;
 }
 
 .ws-count-pills,
@@ -703,7 +703,7 @@
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid #d9e2dc;
-  background: #f9fbfa;
+  background: #fffaf0;
   color: #46544b;
   font-size: 0.8rem;
   font-weight: 600;
@@ -712,8 +712,8 @@
 
 .ws-count-pill.is-active,
 .ws-toggle-pill.is-active {
-  background: #1f4334;
-  border-color: #1f4334;
+  background: #700900;
+  border-color: #700900;
   color: #ffffff;
 }
 
@@ -731,16 +731,16 @@
   padding: 10px 8px;
   border-radius: 11px;
   border: 1.5px solid #e1e8e3;
-  background: #fafcfb;
-  color: #38473e;
+  background: #fffaf0;
+  color: #5b4639;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .ws-gridtype-btn.is-active {
-  border-color: #1f4334;
-  background: #eef5f0;
-  color: #163124;
+  border-color: #700900;
+  background: #fff1d5;
+  color: #34231d;
 }
 
 .ws-gridtype-icon {
@@ -774,14 +774,14 @@
   background: #ffffff;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #334239;
+  color: #34231d;
   cursor: pointer;
 }
 
 .ws-color-pill.is-active {
-  border-color: #1f4334;
-  background: #eef5f0;
-  box-shadow: 0 0 0 1px #1f4334;
+  border-color: #700900;
+  background: #fff1d5;
+  box-shadow: 0 0 0 1px #700900;
 }
 
 .ws-color-dot {
@@ -813,7 +813,7 @@
   border-radius: 9px;
   border: 1px solid #d8e1da;
   font-size: 0.84rem;
-  color: #16221b;
+  color: #34231d;
 }
 
 /* ==========================================================================
@@ -836,7 +836,7 @@
   gap: 12px;
   padding: 14px 18px;
   background: #ffffff;
-  border: 1px solid #e4e9e2;
+  border: 1px solid #e5d7b8;
   border-radius: 14px;
 }
 
@@ -844,7 +844,7 @@
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
-  color: #16221b;
+  color: #34231d;
 }
 
 .ws-preview-subtitle {
@@ -863,7 +863,7 @@
   padding: 5px 10px;
   border-radius: 8px;
   background: #f2f6f3;
-  color: #295743;
+  color: #8a160d;
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -912,7 +912,7 @@
   justify-content: space-between;
   transform-origin: top center;
   flex-shrink: 0;
-  font-family: var(--font-be-vietnam), 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--dodo-font);
 }
 
 /* Header trên tờ giấy A4 */
@@ -1024,29 +1024,41 @@
 }
 
 .ws-char-pinyin {
+  border: none;
+  background: transparent;
+  padding: 0;
   font-size: 0.92rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #e11d48;
+}
+
+.ws-char-pinyin.is-clickable {
+  cursor: pointer;
+}
+
+.ws-char-pinyin.is-clickable:hover {
+  text-decoration: underline;
 }
 
 .ws-char-pinyin-pill {
   padding: 1px 8px;
   border-radius: 6px;
-  background: #e2e8f0;
-  color: #0f172a;
+  background: #ffe4e6;
+  color: #e11d48;
   font-size: 0.84rem;
   font-weight: 700;
 }
 
 .ws-char-stroke-count {
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   color: #64748b;
 }
 
 .ws-char-meaning {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: #475569;
   font-weight: 500;
+  font-style: italic;
   text-align: right;
 }
 
@@ -1118,17 +1130,17 @@
 
 .ws-guide-section {
   background: #ffffff;
-  border: 1px solid #e4e9e2;
+  border: 1px solid #e5d7b8;
   border-radius: 16px;
   padding: 24px 28px;
 }
 
 .ws-guide-header h2 {
   margin: 0 0 8px;
-  font-family: var(--font-be-vietnam), 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--dodo-font);
   font-size: 1.28rem;
   font-weight: 700;
-  color: #16221b;
+  color: #34231d;
 }
 
 .ws-guide-header p {
@@ -1159,15 +1171,15 @@
 .ws-tip-card {
   padding: 16px;
   border-radius: 12px;
-  background: #f8fbf9;
-  border: 1px solid #e2ebe5;
+  background: #fffaf0;
+  border: 1px solid #e5d7b8;
 }
 
 .ws-tip-card h3 {
   margin: 0 0 6px;
   font-size: 0.94rem;
   font-weight: 700;
-  color: #1f4334;
+  color: #700900;
 }
 
 .ws-tip-card p {
@@ -1185,7 +1197,7 @@
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(15, 29, 22, 0.62);
+  background: rgba(63, 5, 0, 0.62);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -1198,7 +1210,7 @@
   max-width: 820px;
   background: #ffffff;
   border-radius: 18px;
-  border: 1px solid #dce5df;
+  border: 1px solid #e5d7b8;
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
   overflow: hidden;
 }
@@ -1209,7 +1221,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 18px 24px;
-  background: linear-gradient(115deg, #1d3f2f 0%, #295743 100%);
+  background: linear-gradient(115deg, #700900 0%, #8a160d 100%);
   color: #ffffff;
 }
 
@@ -1230,7 +1242,7 @@
 .ws-modal-hanzi {
   font-family: var(--font-hanzi);
   font-size: 1.65rem;
-  color: #fef08a;
+  color: #f5ce76;
 }
 
 .ws-modal-subtitle {
@@ -1302,7 +1314,7 @@
   gap: 8px;
   font-size: 0.83rem;
   font-weight: 700;
-  color: #1e2e24;
+  color: #34231d;
 }
 
 .ws-modal-mini-btns {
@@ -1317,8 +1329,8 @@
   padding: 5px 10px;
   border-radius: 7px;
   border: 1px solid #cfe0d5;
-  background: #f3f8f5;
-  color: #1f4334;
+  background: #fff6e5;
+  color: #700900;
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
@@ -1358,7 +1370,7 @@
   padding: 4px 8px;
   border-radius: 6px;
   border: 1px solid #dce4de;
-  background: #f8faf9;
+  background: #fffaf0;
   font-size: 0.74rem;
   font-weight: 600;
   color: #526157;
@@ -1366,8 +1378,8 @@
 }
 
 .ws-stroke-dot.is-done {
-  background: #eef5f0;
-  color: #1f4334;
+  background: #fff1d5;
+  color: #700900;
 }
 
 .ws-stroke-dot.is-active {

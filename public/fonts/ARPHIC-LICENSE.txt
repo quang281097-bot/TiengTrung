@@ -1,0 +1,4 @@
+ARPHIC PUBLIC LICENSE (1999)
+Font: Arphic PL KaitiM GB (gkai00mp.ttf, served as KaiTi-Regular.ttf)
+Copyright (C) 1994-1999 Arphic Technology Co., Ltd. All Rights Reserved.
+Licensed under the Arphic Public License (free to use, modify, and redistribute with this notice).

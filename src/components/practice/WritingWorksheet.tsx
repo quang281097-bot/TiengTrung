@@ -195,7 +195,7 @@ function HanziGridCell({
             textAnchor="middle"
             dominantBaseline="central"
             fontSize="740"
-            fontFamily="'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', 'Microsoft YaHei', serif"
+            style={{ fontFamily: 'var(--font-hanzi)' }}
             fill={
               mode === 'master'
                 ? '#0f172a'
@@ -205,19 +205,6 @@ function HanziGridCell({
             }
           >
             {char}
-          </text>
-        )}
-
-        {mode === 'step' && (
-          <text
-            x="64"
-            y="148"
-            fontSize="118"
-            fontWeight="700"
-            fill="#94a3b8"
-            fontFamily="system-ui, sans-serif"
-          >
-            {stepIndex + 1}
           </text>
         )}
       </svg>
@@ -347,16 +334,15 @@ function CharacterWorksheetRow({
     <div className="ws-char-block">
       <div className="ws-char-header">
         <div className="ws-char-meta-left">
-          <button
-            type="button"
-            className="ws-char-inline-tag"
-            onClick={() => onSelectInspect?.(item)}
-            title="Nhấn để xem hướng dẫn phát âm & tập viết từng nét"
-          >
-            {item.char}
-          </button>
           {showPinyin && item.pinyin && (
-            <span className="ws-char-pinyin">{item.pinyin}</span>
+            <button
+              type="button"
+              className="ws-char-pinyin is-clickable"
+              onClick={() => onSelectInspect?.(item)}
+              title="Nhấn để xem hướng dẫn phát âm & tập viết từng nét"
+            >
+              {item.pinyin}
+            </button>
           )}
           {showStrokeCount && totalStrokes > 0 && (
             <span className="ws-char-stroke-count">({totalStrokes} nét)</span>
@@ -1378,12 +1364,13 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
                   key={pageIdx}
                   className="ws-a4-scale-box"
                   style={{
-                    height: `${Math.round(1123 * previewScale)}px`,
+                    height: `${Math.round(1123 * previewScale)}px`, 
                   }}
                 >
                   <div
                     className="ws-a4-sheet"
                     style={{
+                      width :"100%",
                       transform: `scale(${previewScale})`,
                     }}
                   >

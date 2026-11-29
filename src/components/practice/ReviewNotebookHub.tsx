@@ -129,7 +129,7 @@ function ReviewHanziCell({
             textAnchor="middle"
             dominantBaseline="central"
             fontSize="720"
-            fontFamily="'Noto Serif SC', 'Kaiti SC', 'KaiTi', 'Songti SC', 'SimSun', 'Microsoft YaHei', serif"
+            style={{ fontFamily: 'var(--font-hanzi)' }}
             fill={
               mode === 'master'
                 ? '#0f172a'
@@ -149,7 +149,7 @@ function ReviewHanziCell({
             fontSize="112"
             fontWeight="700"
             fill="#94a3b8"
-            fontFamily="system-ui, sans-serif"
+            style={{ fontFamily: 'var(--dodo-font)' }}
           >
             {stepIndex + 1}
           </text>

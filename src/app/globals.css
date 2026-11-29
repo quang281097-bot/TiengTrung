@@ -1,26 +1,42 @@
-:root {
-  --bg: #f7f8fc;
-  --bg-soft: #eef3ff;
-  --card: #ffffff;
-  --card-alt: #fffaf3;
-  --ink: #1c2430;
-  --ink-soft: #475569;
-  --muted: #667085;
-  --border: #e7ebf2;
-  --primary: #e04b3d;
-  --primary-deep: #ba3b2a;
-  --gold: #f6b94c;
-  --gold-soft: #fff1cf;
-  --blue: #5b8def;
-  --blue-soft: #ebf2ff;
-  --green: #2d9b70;
-  --green-soft: #eafaf2;
-  --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-  --font-hanzi: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Serif SC', sans-serif;
-  --font-hanzi-kaiti: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', 'Noto Sans SC', serif;
+@font-face {
+  font-family: 'DoDo KaiTi';
+  src: url('/fonts/KaiTi-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-2FD5, U+3000-303F, U+31C0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
 }
 
-* { box-sizing: border-box; }
+:root {
+  --font-hanzi: 'DoDo KaiTi', var(--font-ui), 'Be Vietnam Pro', 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'KaiTi', '楷体', serif;
+  --font-hanzi-kaiti: var(--font-hanzi);
+  --dodo-font: var(--font-ui), 'Be Vietnam Pro', var(--font-hanzi);
+  --font-heading: var(--dodo-font);
+  --bg: #fffaf0;
+  --bg-soft: #fff1d5;
+  --card: #ffffff;
+  --card-alt: #fffaf3;
+  --ink: #2f211a;
+  --ink-soft: #5b4639;
+  --muted: #827064;
+  --border: #e5d7b8;
+  --primary: #700900;
+  --primary-deep: #520600;
+  --gold: #f5ce76;
+  --gold-soft: #fff1d5;
+  --blue: #700900;
+  --blue-soft: #fff1d5;
+  --green: #c49738;
+  --green-soft: #fff6e5;
+  --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 /* Luôn chừa chỗ cho thanh cuộn để trang dài/ngắn không làm bố cục nhảy ngang khi chuyển trang. */
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body {
@@ -28,16 +44,14 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-be-vietnam), 'Be Vietnam Pro', var(--font-hanzi), Inter, 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--dodo-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 :lang(zh),
-:lang(zh-CN),
-[lang='zh'],
-[lang='zh-CN'] {
+[lang|='zh'] {
   font-family: var(--font-hanzi);
   font-synthesis: weight;
   letter-spacing: 0.02em;

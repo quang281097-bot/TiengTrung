@@ -50,7 +50,7 @@
 }
 
 .lx-hsk-tab-btn.is-active .lx-hsk-tab-count {
-  color: #dfe9d2;
+  color: #e5d7b8;
 }
 
 .lx-reading-illustration {
@@ -285,7 +285,7 @@
 }
 
 .lx-reading-recording .lx-button.is-recording {
-  background: #a63e35 !important;
+  background: #700900 !important;
 }
 
 .lx-reading-recording-playback {
@@ -302,7 +302,7 @@
 
 .lx-reading-recording-error {
   margin: 0;
-  color: #a63e35;
+  color: #700900;
   font-size: 12px;
 }
 
@@ -356,19 +356,19 @@
 
 .lx-reading-exercise-option:hover {
   border-color: var(--lx-forest);
-  background: #f7faf6;
+  background: #fffaf0;
 }
 
 .lx-reading-exercise-option.is-correct {
-  border-color: #75a58a;
-  background: #eaf4ed;
-  color: #285d43;
+  border-color: #c49738;
+  background: #fff6e5;
+  color: #700900;
 }
 
 .lx-reading-exercise-option.is-incorrect {
-  border-color: #d7a09a;
-  background: #fbefed;
-  color: #913e36;
+  border-color: #c49738;
+  background: #fff1d5;
+  color: #700900;
 }
 
 .lx-reading-exercise-feedback {
@@ -378,11 +378,11 @@
 }
 
 .lx-reading-exercise-feedback.is-correct {
-  color: #28614b;
+  color: #700900;
 }
 
 .lx-reading-exercise-feedback.is-incorrect {
-  color: #9c3e35;
+  color: #700900;
 }
 
 @media (max-width: 860px) {
@@ -477,7 +477,7 @@
 
 .reading-admin-link:hover,
 .reading-primary-button:hover {
-  background: #254b42;
+  background: #700900;
   color: #fff;
 }
 
@@ -530,7 +530,7 @@
 }
 
 .reading-level-tabs button.is-active small {
-  color: #dce8df;
+  color: #e5d7b8;
 }
 
 .reading-workspace {
@@ -546,7 +546,7 @@
 .reading-list {
   min-width: 0;
   border-right: 1px solid var(--lx-line);
-  background: #fbfcfa;
+  background: #fffaf0;
 }
 
 .reading-list-heading {
@@ -651,7 +651,7 @@
 
 .reading-state.is-error,
 .reading-manager-error {
-  color: #a63e35;
+  color: #700900;
 }
 
 .reading-reader {
@@ -739,7 +739,7 @@
 
 .reading-display-options button[aria-pressed='true'] {
   border-color: #b6cabc;
-  background: #eef4ed;
+  background: #fff6e5;
   color: var(--lx-forest);
 }
 
@@ -754,7 +754,7 @@
   margin-top: 18px;
   padding: 21px 22px;
   border-left: 3px solid var(--lx-red);
-  background: #fbfaf6;
+  background: #fff6e5;
 }
 
 .reading-passage p {
@@ -763,7 +763,7 @@
 }
 
 .reading-passage > p:first-child {
-  color: #13221a;
+  color: #2f211a;
   font-family: var(--font-hanzi);
   font-size: clamp(21px, 2.2vw, 26px);
   font-weight: 500;
@@ -965,7 +965,7 @@
 .reading-manager-table th {
   padding: 12px 15px;
   border-bottom: 1px solid var(--lx-line);
-  background: #f7f9f6;
+  background: #fffaf0;
   color: var(--lx-muted);
   font-size: 10px;
   font-weight: 600;
@@ -1008,7 +1008,7 @@
   min-height: 23px;
   padding: 0 8px;
   border-radius: 5px;
-  background: #f0f2ed;
+  background: #fffaf0;
   color: #53625a;
   font-size: 10px;
   font-weight: 600;
@@ -1016,8 +1016,8 @@
 }
 
 .reading-status.is-published {
-  background: #e7f2eb;
-  color: #28614b;
+  background: #fff1d5;
+  color: #700900;
 }
 
 .reading-icon-action {
@@ -1038,15 +1038,15 @@
 
 .reading-icon-action.is-danger:hover {
   border-color: #d9b1aa;
-  background: #fbefed;
-  color: #9c3e35;
+  background: #fff1d5;
+  color: #700900;
 }
 
 .reading-manager-error {
   margin: 0;
   padding: 10px 12px;
   border-radius: 7px;
-  background: #fbefed;
+  background: #fff1d5;
   font-size: 12px;
 }
 
@@ -1139,7 +1139,7 @@
   padding: 13px;
   border: 1px solid var(--lx-line);
   border-radius: 7px;
-  background: #fbfcfa;
+  background: #fffaf0;
 }
 
 .reading-vocabulary-editor-heading {
@@ -1297,4 +1297,7 @@
     min-height: 100vh;
     border-radius: 0;
   }
+}
+.lx-reading-page {
+  font-family: var(--dodo-font);
 }

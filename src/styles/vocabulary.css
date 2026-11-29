@@ -71,7 +71,7 @@
 .lx-dictionary-tools input:focus,
 .lx-dictionary-tools select:focus {
   border-color: var(--lx-sage);
-  box-shadow: 0 0 0 3px rgba(90, 125, 95, 0.13);
+  box-shadow: 0 0 0 3px rgba(196, 151, 56, 0.13);
 }
 
 .lx-dictionary-result-count {
@@ -165,7 +165,7 @@
 
 .lx-dictionary-message.is-error {
   border-color: #efc5c0;
-  color: #a53d33;
+  color: #700900;
 }
 
 @media (max-width: 620px) {

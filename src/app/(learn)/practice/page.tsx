@@ -19,7 +19,7 @@ export default async function PracticePage() {
   const readings = await getPublishedReadings(user?.id);
 
   return (
-    <>
+    <div className="lx-reading-page">
       <PracticeHeader
         eyebrow="Luyện đọc tiếng Trung"
         title="Luyện đọc đoạn văn & hội thoại theo chuẩn HSK"
@@ -42,6 +42,6 @@ export default async function PracticePage() {
       <p className="lx-footnote" style={{ marginTop: '24px' }}>
         Dữ liệu bài đọc được đồng bộ hóa trực tiếp từ Database PostgreSQL. Tính năng phát âm sử dụng công nghệ Web Speech API bản xứ hoàn toàn miễn phí.
       </p>
-    </>
+    </div>
   );
 }
