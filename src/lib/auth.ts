@@ -58,18 +58,23 @@ export function sessionCookieOptions() {
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
-  const token = getSessionToken();
-  const pool = getPool();
-  if (!token || !pool) return null;
+  try {
+    const token = getSessionToken();
+    const pool = getPool();
+    if (!token || !pool) return null;
 
-  const result = await pool.query<SessionUser>(
-    `SELECT u.id, u.email, u.display_name AS "displayName", u.role
-     FROM nguoi_dung u
-     JOIN phien_dang_nhap s ON s.user_id = u.id
-     WHERE s.token_hash = $1 AND s.expires_at > now()
-     LIMIT 1`,
-    [hashSessionToken(token)],
-  );
+    const result = await pool.query<SessionUser>(
+      `SELECT u.id, u.email, u.display_name AS "displayName", u.role
+       FROM nguoi_dung u
+       JOIN phien_dang_nhap s ON s.user_id = u.id
+       WHERE s.token_hash = $1 AND s.expires_at > now()
+       LIMIT 1`,
+      [hashSessionToken(token)],
+    );
 
-  return result.rows[0] ?? null;
+    return result.rows[0] ?? null;
+  } catch (error) {
+    console.error('[auth] Lỗi kiểm tra phiên đăng nhập, bỏ qua phiên:', error);
+    return null;
+  }
 }

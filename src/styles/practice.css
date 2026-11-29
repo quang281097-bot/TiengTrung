@@ -368,6 +368,216 @@ button.lx-button {
   color: var(--lx-muted);
 }
 
+.lx-vocab-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--lx-line);
+  border-radius: 10px;
+  background: var(--lx-surface);
+}
+
+.lx-vocab-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.lx-vocab-table th,
+.lx-vocab-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--lx-line-soft);
+  vertical-align: middle;
+}
+
+.lx-vocab-table th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--lx-muted);
+  background: var(--lx-line-soft);
+}
+
+.lx-vocab-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.lx-vocab-table tbody tr:hover {
+  background: #fcfaf6;
+}
+
+.lx-vocab-table td:first-child {
+  width: 92px;
+}
+
+.lx-vocab-table td:last-child,
+.lx-vocab-table th:last-child {
+  width: 52px;
+  text-align: center;
+}
+
+.lx-vocab-word-link {
+  padding: 2px 0;
+  font-family: var(--font-hanzi);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--lx-ink);
+}
+
+.lx-vocab-word-link:hover {
+  color: var(--lx-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lx-vocab-part-of-speech {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--lx-line-soft);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--lx-ink-soft);
+}
+
+.lx-vocab-table-hint {
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--lx-muted);
+}
+
+.lx-vocab-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lx-vocab-detail-head,
+.lx-vocab-detail-word,
+.lx-character-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lx-vocab-detail-head {
+  justify-content: space-between;
+}
+
+.lx-vocab-detail-word {
+  padding: 16px;
+  border: 1px solid var(--lx-line);
+  border-radius: 10px;
+  background: var(--lx-surface);
+}
+
+.lx-vocab-detail-hanzi,
+.lx-character-glyph {
+  font-family: var(--font-hanzi);
+  font-weight: 600;
+  color: var(--lx-ink);
+}
+
+.lx-vocab-detail-hanzi {
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+.lx-vocab-detail-word > div {
+  flex: 1;
+}
+
+.lx-vocab-detail-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lx-character-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.lx-character-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--lx-line);
+  border-radius: 10px;
+  background: var(--lx-surface);
+}
+
+.lx-character-heading {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--lx-line-soft);
+}
+
+.lx-character-glyph {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.lx-character-heading > div {
+  flex: 1;
+}
+
+.lx-character-strokes {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--lx-muted);
+}
+
+.lx-character-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+}
+
+.lx-character-facts dt {
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--lx-muted);
+}
+
+.lx-character-facts dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lx-character-writing {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--lx-ink-soft);
+}
+
+.lx-memory-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: var(--lx-line-soft);
+  color: var(--lx-ink-soft);
+}
+
+.lx-memory-tip > svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--lx-red);
+}
+
+.lx-memory-tip p {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.lx-memory-tip strong {
+  color: var(--lx-ink);
+}
+
 .lx-patterns {
   display: flex;
   flex-direction: column;
@@ -1725,6 +1935,18 @@ button.lx-button {
     padding: 10px 14px;
   }
 
+  .lx-vocab-detail-hanzi {
+    font-size: 34px;
+  }
+
+  .lx-vocab-detail-head {
+    align-items: flex-start;
+  }
+
+  .lx-character-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .lx-line {
     max-width: 100%;
   }
@@ -1765,4 +1987,2002 @@ button.lx-button {
     animation: none;
     opacity: 0.4;
   }
+}
+
+/* ==========================================================================
+   GIÁO TRÌNH 《新HSK教程 1》 (HSK 3.0) — SLIDE BÀI GIẢNG TƯƠNG TÁC (BÀI 1)
+   ========================================================================== */
+
+.tb-deck-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.tb-steps-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.tb-stage-card {
+  border-top: 4px solid #c8241b;
+  background: #fffdf9;
+}
+
+/* ---------- Crop ảnh từ trang sách gốc AnyFlip ---------- */
+.tb-crop {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #f8f3eb;
+  user-select: none;
+}
+
+.tb-crop.is-rounded {
+  border-radius: 50%;
+}
+
+.tb-crop img {
+  position: absolute;
+  max-width: none !important;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---------- Thanh công cụ Slide (Bật/Tắt Pinyin, Nghĩa tiếng Việt, Tốc độ) ---------- */
+.tb-slide-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--lx-line-soft);
+}
+
+.tb-slide-toolbar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tb-slide-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fde8e6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #b91c1c;
+}
+
+.tb-slide-main-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--lx-ink);
+}
+
+.tb-slide-toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tb-rate-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--lx-line);
+  border-radius: 999px;
+  background: var(--lx-surface);
+}
+
+.tb-rate-btn {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--lx-ink-soft);
+}
+
+.tb-rate-btn.is-active {
+  background: #c8241b;
+  color: #fff;
+}
+
+/* ---------- Tờ giấy trang sách giáo trình ---------- */
+.tb-page-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* ---------- Banner đỏ Lesson 1: AI小语，你好！ (Trang 001) ---------- */
+.tb-lesson-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #b81d15 0%, #d92d20 55%, #e64833 100%);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(184, 29, 21, 0.22);
+  overflow: hidden;
+}
+
+.tb-lesson-number-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 78px;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 12px;
+  background: rgba(120, 12, 8, 0.35);
+  flex-shrink: 0;
+}
+
+.tb-lesson-pill {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.92;
+}
+
+.tb-lesson-num {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.tb-lesson-title-box {
+  flex: 1;
+  min-width: 200px;
+}
+
+.tb-lesson-title-pinyin {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffe4de;
+  letter-spacing: 0.02em;
+}
+
+.tb-lesson-title-zh {
+  margin-top: 2px !important;
+  font-family: var(--font-hanzi);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.tb-lesson-title-sub {
+  margin-top: 4px !important;
+  font-size: 14px;
+  color: #ffebe6;
+}
+
+.tb-banner-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.tb-banner-audio-btn:hover,
+.tb-banner-audio-btn.is-active {
+  background: #fff;
+  color: #b81d15;
+}
+
+/* ---------- Khung 目标 Objectives (Trang 001) ---------- */
+.tb-objectives-box {
+  padding: 16px 20px;
+  border: 2px solid #e04f3e;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(200, 36, 27, 0.06);
+}
+
+.tb-objectives-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #fde8e6;
+  color: #b81d15;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tb-objectives-head strong {
+  font-family: var(--font-hanzi);
+  font-size: 17px;
+}
+
+.tb-objectives-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tb-objectives-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fdfaf5;
+}
+
+.tb-checkbox-icon {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #c8241b;
+}
+
+.tb-objective-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.tb-objective-zh {
+  font-family: var(--font-hanzi);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--lx-ink);
+}
+
+.tb-objective-pinyin {
+  font-size: 12.5px;
+  color: var(--lx-forest);
+}
+
+.tb-objective-vi {
+  font-size: 13px;
+  color: var(--lx-ink-soft);
+}
+
+/* ---------- Dải băng đỏ 课文 1 / Text 1 ---------- */
+.tb-section-ribbon-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e6cdb5;
+}
+
+.tb-section-ribbon {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid #c8241b;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.tb-ribbon-zh {
+  padding: 5px 14px;
+  background: #c8241b;
+  color: #fff;
+  font-family: var(--font-hanzi);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tb-ribbon-en {
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #c8241b;
+}
+
+.tb-view-original-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #e2c5ab;
+  border-radius: 8px;
+  background: #fdf5ec;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8c3b1c;
+}
+
+.tb-view-original-btn:hover {
+  background: #f5e2ce;
+}
+
+/* ---------- Dòng bối cảnh 📍 và dòng hướng dẫn ■ ---------- */
+.tb-context-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-left: 4px solid #c8241b;
+  border-radius: 8px;
+  background: #fbf4eb;
+}
+
+.tb-pin-icon {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.tb-context-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.tb-context-zh {
+  font-family: var(--font-hanzi);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--lx-ink);
+}
+
+.tb-context-pinyin {
+  font-size: 12.5px;
+  color: #9e2a22;
+}
+
+.tb-context-vi,
+.tb-context-en {
+  margin-top: 2px !important;
+  font-size: 13px;
+  color: var(--lx-ink-soft);
+}
+
+.tb-instruction-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fdf6ed;
+  border: 1px solid #edd7c0;
+}
+
+.tb-dialogue-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tb-instruction-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--lx-ink);
+}
+
+.tb-instruction-left strong {
+  font-family: var(--font-hanzi);
+  font-size: 17px;
+}
+
+.tb-red-square {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #c8241b;
+  flex-shrink: 0;
+}
+
+.tb-audio-track-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid #f0b4ad;
+  border-radius: 999px;
+  background: #fff2f0;
+  color: #c8241b;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tb-audio-track-pill.is-compact {
+  padding: 3px 10px;
+  font-size: 11.5px;
+}
+
+.tb-audio-track-pill:hover,
+.tb-audio-track-pill.is-playing {
+  border-color: #c8241b;
+  background: #c8241b;
+  color: #fff;
+}
+
+/* ---------- Hộp 小语助力 Xiaoyu's Tip (Màu giấy cam ấm chuẩn trang 002 & 004) ---------- */
+.tb-xiaoyu-tip-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1.5px dashed #d69e6b;
+  border-radius: 14px;
+  background: #f5dec5;
+}
+
+.tb-xiaoyu-tip-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 82px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.tb-xiaoyu-tip-avatar .tb-crop {
+  width: 58px;
+  border: 2px solid #c8241b;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tb-xiaoyu-tip-tag {
+  font-family: var(--font-hanzi);
+  font-size: 14px;
+  font-weight: 700;
+  color: #9e1f17;
+}
+
+.tb-xiaoyu-tip-avatar small {
+  font-size: 10px;
+  font-weight: 600;
+  color: #6b4c35;
+}
+
+.tb-xiaoyu-tip-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.tb-xiaoyu-tip-zh {
+  font-family: var(--font-hanzi);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #291d14;
+}
+
+.tb-xiaoyu-tip-pinyin {
+  margin-top: 2px !important;
+  font-size: 12.5px;
+  color: #8a2c1c;
+}
+
+.tb-xiaoyu-tip-vi,
+.tb-xiaoyu-tip-en {
+  margin-top: 4px !important;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4a3525;
+}
+
+/* ---------- Lưới Bố cục Bài khóa: Hội thoại + Ảnh minh họa + Từ mới + Bản dịch ---------- */
+.tb-scene-top-banner {
+  max-width: 540px;
+  margin: 0 auto;
+  border: 2px solid #ecd5bd;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(45, 31, 18, 0.07);
+}
+
+.tb-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.tb-dialogue-col,
+.tb-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.tb-scene-card {
+  border: 2px solid #ecd5bd;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(45, 31, 18, 0.08);
+}
+
+/* ---------- Bong bóng hội thoại (Speech Bubbles) chuẩn thiết kế sách ---------- */
+.tb-speech-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tb-speech-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tb-speaker-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 78px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.tb-speaker-avatar-wrap {
+  width: 56px;
+  height: 56px;
+  padding: 2px;
+  border: 2px solid #c8241b;
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(200, 36, 27, 0.14);
+}
+
+.tb-speaker-Avatar-wrap .tb-crop,
+.tb-speaker-avatar-wrap .tb-crop {
+  width: 100%;
+  height: 100%;
+}
+
+.tb-speaker-pinyin {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: #64748b;
+  line-height: 1.2;
+}
+
+.tb-speaker-zh {
+  font-family: var(--font-hanzi);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lx-ink);
+  line-height: 1.25;
+}
+
+.tb-speaker-vi {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8c4a27;
+  line-height: 1.25;
+}
+
+.tb-speech-bubble-wrap {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tb-speech-bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 18px;
+  border: 1.5px solid #334155;
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.tb-speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-left: 1.5px solid #334155;
+  border-bottom: 1.5px solid #334155;
+  background: #fff;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.tb-speech-bubble:hover {
+  border-color: #c8241b;
+  transform: translateY(-1px);
+}
+
+.tb-speech-bubble:hover::before {
+  border-color: #c8241b;
+}
+
+.tb-speech-item.is-playing .tb-speech-bubble {
+  border-color: #c8241b;
+  background: #fff7f5;
+  box-shadow: 0 0 0 4px rgba(200, 36, 27, 0.14);
+}
+
+.tb-speech-item.is-playing .tb-speech-bubble::before {
+  border-color: #c8241b;
+  background: #fff7f5;
+}
+
+.tb-bubble-pinyin {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.01em;
+}
+
+.tb-bubble-hanzi {
+  font-family: var(--font-hanzi);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.tb-bubble-meaning-vi {
+  margin-top: 2px;
+  padding-top: 4px;
+  border-top: 1px dashed #e2e8f0;
+  width: 100%;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.tb-bubble-highlight-note {
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fef2f2;
+  font-size: 11px;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+/* ---------- Hộp Từ mới 生词 New Words chuẩn màu sách (#f2d5b8) ---------- */
+.tb-newwords-box {
+  border: 1.5px solid #e0b68c;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f5dec6;
+}
+
+.tb-newwords-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: #ebcba8;
+  border-bottom: 1px solid #dfb488;
+}
+
+.tb-newwords-zh {
+  padding: 3px 10px;
+  border: 1.5px solid #c8241b;
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--font-hanzi);
+  font-size: 16px;
+  font-weight: 700;
+  color: #c8241b;
+}
+
+.tb-newwords-en {
+  font-size: 13px;
+  font-weight: 700;
+  color: #5c3a1e;
+  flex: 1;
+}
+
+.tb-newwords-body {
+  padding: 10px 14px 12px;
+}
+
+.tb-newwords-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tb-newword-row {
+  display: grid;
+  grid-template-columns: 24px minmax(64px, auto) minmax(64px, auto) auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.tb-newword-row:hover {
+  background: #fff;
+}
+
+.tb-newword-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: #8c4a27;
+}
+
+.tb-newword-hanzi {
+  padding: 0;
+  text-align: left;
+  font-family: var(--font-hanzi);
+  font-size: 21px;
+  font-weight: 700;
+  color: #1e293b;
+  text-decoration: underline dotted #c8241b;
+  text-underline-offset: 4px;
+}
+
+.tb-newword-hanzi:hover {
+  color: #c8241b;
+}
+
+.tb-newword-pinyin {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.tb-newword-pos {
+  font-size: 11.5px;
+  font-style: italic;
+  color: #64748b;
+}
+
+.tb-newword-meaning {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3f2a18;
+  min-width: 0;
+}
+
+.tb-proper-nouns-block {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #cfa379;
+}
+
+.tb-proper-heading {
+  margin-bottom: 6px !important;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7c3a1d;
+}
+
+.tb-proper-heading strong {
+  font-family: var(--font-hanzi);
+  font-size: 15px;
+}
+
+.tb-newwords-click-hint {
+  margin-top: 8px !important;
+  font-size: 11.5px;
+  color: #6e472b;
+}
+
+/* ---------- Hộp bản dịch hội thoại (#f5dec6) ---------- */
+.tb-translation-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f5dec6;
+  border: 1px solid #e4be97;
+}
+
+.tb-translation-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8c3b1c;
+}
+
+.tb-translation-line {
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(140, 59, 28, 0.2);
+}
+
+.tb-translation-line:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.tb-trans-vi {
+  font-size: 13.5px;
+  color: #291d14;
+}
+
+.tb-trans-en {
+  font-size: 12px;
+  color: #6b4c35;
+}
+
+.tb-activities-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #faf3e8;
+}
+
+.tb-activity-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--lx-ink-soft);
+}
+
+.tb-activity-line strong {
+  font-family: var(--font-hanzi);
+  font-size: 16px;
+  color: var(--lx-ink);
+}
+
+/* ---------- Slide 4: Bảng Từ vựng tổng hợp ---------- */
+.tb-vocab-slide-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tb-section-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #c8241b;
+}
+
+.tb-vocab-slide-title {
+  margin-top: 4px !important;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tb-vocab-slide-desc {
+  margin-top: 4px !important;
+  max-width: 680px;
+  font-size: 13px;
+  color: var(--lx-ink-soft);
+}
+
+.tb-vocab-tr-clickable {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.tb-vocab-tr-clickable:hover {
+  background: #fff6ed !important;
+}
+
+.tb-table-num {
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: 700;
+  color: #9e2a22;
+}
+
+.tb-table-num small {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--lx-muted);
+}
+
+.tb-table-hanzi-btn {
+  font-size: 28px !important;
+  color: #0f172a;
+}
+
+.tb-table-en {
+  color: var(--lx-muted);
+  font-weight: 400;
+}
+
+.tb-hidden-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--lx-line-soft);
+  font-size: 11px;
+  color: var(--lx-muted);
+}
+
+.tb-open-detail-pill {
+  padding: 6px 12px;
+  border: 1px solid #f0b4ad;
+  border-radius: 999px;
+  background: #fff5f4;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c8241b;
+  white-space: nowrap;
+}
+
+.tb-open-detail-pill:hover {
+  background: #c8241b;
+  color: #fff;
+}
+
+/* ---------- Slide Phân tích chi tiết Từ vựng (Bộ thủ, Nét viết, Ô Mễ, Mẹo nhớ) ---------- */
+.tb-vocab-detail-slide {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: lx-fade-in 0.22s ease;
+}
+
+.tb-vocab-detail-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tb-vocab-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tb-vocab-chip {
+  padding: 5px 11px;
+  border: 1px solid var(--lx-line);
+  border-radius: 999px;
+  background: var(--lx-surface);
+  font-family: var(--font-hanzi);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--lx-ink);
+}
+
+.tb-vocab-chip:hover {
+  border-color: #c8241b;
+  color: #c8241b;
+}
+
+.tb-vocab-chip.is-current {
+  border-color: #c8241b;
+  background: #c8241b;
+  color: #fff;
+}
+
+.tb-vocab-hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  border: 2px solid #eed4b9;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff9f2 0%, #fff 100%);
+}
+
+.tb-vocab-hero-num {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #c8241b;
+}
+
+.tb-vocab-hero-word-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 6px;
+}
+
+.tb-vocab-hero-hanzi {
+  font-family: var(--font-hanzi);
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #0f172a;
+}
+
+.tb-vocab-hero-meta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 200px;
+}
+
+.tb-vocab-hero-pinyin {
+  font-size: 22px;
+  font-weight: 700;
+  color: #c8241b;
+}
+
+.tb-vocab-hero-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tb-pos-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fde8e6;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.tb-pos-abbr {
+  font-size: 12px;
+  color: var(--lx-muted);
+}
+
+.tb-vocab-hero-meaning {
+  font-size: 15px;
+  color: var(--lx-ink);
+}
+
+.tb-vocab-hero-en {
+  color: var(--lx-muted);
+}
+
+.tb-vocab-hero-audio {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tb-big-speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: #c8241b;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(200, 36, 27, 0.24);
+}
+
+.tb-big-speak-btn:hover,
+.tb-big-speak-btn.is-active {
+  background: #9e1912;
+}
+
+.tb-slow-speak-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--lx-line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lx-ink-soft);
+}
+
+.tb-slow-speak-btn:hover {
+  background: var(--lx-line-soft);
+}
+
+.tb-vocab-example-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fbf3e6;
+}
+
+.tb-example-tag {
+  display: inline-block;
+  margin-bottom: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #9e2a22;
+}
+
+.tb-example-zh {
+  font-family: var(--font-hanzi);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--lx-ink);
+}
+
+.tb-example-pinyin {
+  font-size: 13px;
+  color: var(--lx-forest);
+}
+
+.tb-example-vi {
+  font-size: 13px;
+  color: var(--lx-ink-soft);
+}
+
+.tb-word-memory-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-left: 4px solid #d97706;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.tb-word-memory-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #d97706;
+}
+
+.tb-word-memory-banner p {
+  margin-top: 2px !important;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* ---------- Thẻ phân tích từng chữ Hán & Ô Mễ (米字格) ---------- */
+.tb-char-breakdown-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tb-breakdown-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--lx-ink);
+}
+
+.tb-char-analysis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tb-char-analysis-card {
+  padding: 20px;
+  border: 1.5px solid var(--lx-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.tb-char-analysis-top {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.tb-mizige-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.tb-mizige-box {
+  width: 196px;
+  height: 196px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(217, 56, 41, 0.12);
+}
+
+.tb-mizige-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tb-mizige-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.tb-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--lx-line);
+  border-radius: 8px;
+  background: var(--lx-surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lx-ink);
+}
+
+.tb-mini-btn:hover {
+  background: var(--lx-line-soft);
+}
+
+.tb-mini-btn.is-primary {
+  border-color: #c8241b;
+  background: #c8241b;
+  color: #fff;
+}
+
+.tb-mini-btn.is-primary:hover {
+  background: #9e1912;
+}
+
+.tb-char-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.tb-char-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--lx-line-soft);
+}
+
+.tb-char-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #c8241b;
+}
+
+.tb-char-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 2px !important;
+}
+
+.tb-char-big {
+  font-family: var(--font-hanzi);
+  font-size: 36px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.tb-char-pinyin {
+  font-size: 18px;
+  font-weight: 700;
+  color: #c8241b;
+}
+
+.tb-char-meaning {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lx-ink-soft);
+}
+
+.tb-char-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.tb-char-meta-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid #f0dfd0;
+  border-radius: 12px;
+  background: #fdf9f4;
+}
+
+.tb-meta-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #8c4a27;
+}
+
+.tb-meta-val {
+  font-family: var(--font-hanzi);
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.tb-char-meta-box small {
+  font-size: 12.5px;
+  color: var(--lx-ink-soft);
+}
+
+.tb-stroke-steps-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.tb-stroke-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tb-stroke-pill {
+  padding: 5px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.tb-stroke-pill:hover,
+.tb-stroke-pill.is-active {
+  border-color: #c8241b;
+  background: #c8241b;
+  color: #fff;
+}
+
+.tb-writing-guide {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.tb-char-mnemonic {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #7f1d1d;
+}
+
+.tb-char-mnemonic svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #c8241b;
+}
+
+.tb-vocab-detail-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+/* ---------- Slide 5: 跟读绕口令 & 小语的彩蛋 (Trang 004) ---------- */
+.tb-tongue-twister-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 2px solid #ecd5bd;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.tb-tt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tb-tt-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tb-tt-line-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fdf8f2;
+}
+
+.tb-tt-rubies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.tb-tt-char-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: transparent;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.tb-tt-char-box:not(.is-punct):hover {
+  background: #fde8e6;
+  transform: translateY(-2px);
+}
+
+.tb-tt-char-box.is-punct {
+  cursor: default;
+  padding-inline: 2px;
+}
+
+.tb-tt-pinyin {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c8241b;
+}
+
+.tb-tt-hanzi {
+  font-family: var(--font-hanzi);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.tb-tt-translation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #f5dec6;
+}
+
+.tb-bonus-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.3fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.tb-bonus-card-preview {
+  border: 2px solid #ecd5bd;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.tb-bonus-interactive {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tb-bonus-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--lx-ink);
+}
+
+.tb-bonus-title span {
+  font-family: var(--font-hanzi);
+  font-size: 21px;
+  color: #c8241b;
+}
+
+.tb-bonus-desc {
+  font-size: 13px;
+  color: var(--lx-ink-soft);
+}
+
+.tb-tones-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tb-tone-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--lx-line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tb-tone-card:hover,
+.tb-tone-card.is-active {
+  border-color: #c8241b;
+  background: #fff5f4;
+}
+
+.tb-tone-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+}
+
+.tb-tone-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fde8e6;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.tb-tone-mark {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.tb-tone-hanzi {
+  margin-left: auto;
+  font-family: var(--font-hanzi);
+  font-size: 26px;
+  font-weight: 700;
+  color: #c8241b;
+}
+
+.tb-tone-card small {
+  font-size: 12px;
+  color: var(--lx-ink-soft);
+}
+
+.tb-sandhi-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid #f5ce76;
+  border-radius: 12px;
+  background: #fffbeb;
+}
+
+.tb-sandhi-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tb-sandhi-formula {
+  font-family: var(--font-hanzi);
+  font-size: 16px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.tb-sandhi-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #78350f;
+}
+
+/* ---------- Footer Dots & Modal Xem trang sách gốc ---------- */
+.tb-stage-foot {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tb-slide-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tb-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  background: #ded6c8;
+  transition: width 0.18s ease, background 0.18s ease;
+}
+
+.tb-dot.is-active {
+  width: 26px;
+  background: #c8241b;
+}
+
+.tb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.tb-modal-content {
+  display: flex;
+  flex-direction: column;
+  width: min(860px, 100%);
+  max-height: 92vh;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.tb-modal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--lx-line);
+  background: #fdf9f4;
+}
+
+.tb-modal-header strong {
+  display: block;
+  font-size: 15px;
+}
+
+.tb-modal-header span {
+  font-size: 12px;
+  color: var(--lx-muted);
+}
+
+.tb-modal-page-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tb-modal-body {
+  overflow-y: auto;
+  padding: 16px;
+  background: #e2e8f0;
+  text-align: center;
+}
+
+.tb-modal-full-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+}
+
+@media (max-width: 960px) {
+  .tb-main-grid,
+  .tb-bonus-grid,
+  .tb-char-analysis-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tb-mizige-stage {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .tb-newword-row {
+    grid-template-columns: 22px auto 1fr auto;
+  }
+
+  .tb-newword-pos {
+    display: none;
+  }
+
+  .tb-newword-meaning {
+    grid-column: 2 / span 2;
+  }
+
+  .tb-lesson-title-zh {
+    font-size: 28px;
+  }
+
+  .tb-bubble-hanzi {
+    font-size: 22px;
+  }
+
+  .tb-vocab-hero-hanzi {
+    font-size: 46px;
+  }
+
+  .tb-tones-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Thanh chuyển nhanh Bài 1 / Bài 3 & Tiểu Ngữ Giảng Đường (小语讲堂) ---------- */
+.tb-lesson-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--lx-line);
+  border-radius: 12px;
+  background: var(--lx-surface);
+}
+
+.tb-switcher-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lx-ink-soft);
+  margin-right: 4px;
+}
+
+.tb-switcher-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--lx-line);
+  border-radius: 999px;
+  background: #fdf9f4;
+  font-size: 13px;
+  color: var(--lx-ink);
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tb-switcher-pill span[lang='zh-CN'] {
+  font-family: var(--font-hanzi);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tb-switcher-pill:hover {
+  border-color: #c8241b;
+  color: #c8241b;
+}
+
+.tb-switcher-pill.is-active {
+  border-color: #c8241b;
+  background: #c8241b;
+  color: #fff;
+}
+
+.tb-classroom-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.tb-grammar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tb-grammar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1.5px solid #e6c6a8;
+  border-radius: 14px;
+  background: #fffaf3;
+}
+
+.tb-grammar-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tb-grammar-num {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #c8241b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tb-grammar-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lx-ink);
+}
+
+.tb-grammar-title strong {
+  font-family: var(--font-hanzi);
+  font-size: 19px;
+  color: #9e1912;
+  margin-right: 6px;
+}
+
+.tb-grammar-title-vi {
+  margin-top: 2px !important;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8c3b1c;
+}
+
+.tb-grammar-exp {
+  padding: 10px 14px;
+  border-left: 3px solid #c8241b;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.tb-grammar-exp-zh {
+  font-family: var(--font-hanzi);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--lx-ink);
+}
+
+.tb-grammar-exp-vi,
+.tb-grammar-exp-en {
+  margin-top: 4px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--lx-ink-soft);
+}
+
+.tb-grammar-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tb-grammar-read-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--lx-ink-soft);
+}
+
+.tb-grammar-read-label strong {
+  font-family: var(--font-hanzi);
+  font-size: 16px;
+  color: var(--lx-ink);
+}
+
+.tb-grammar-ex-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tb-grammar-ex-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid #ecd5bd;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.tb-grammar-ex-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.tb-grammar-ex-zh {
+  font-family: var(--font-hanzi);
+  font-size: 19px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.tb-grammar-ex-pinyin {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #c8241b;
+}
+
+.tb-grammar-ex-vi {
+  font-size: 12.5px;
+  color: var(--lx-ink-soft);
+}
+
+.tb-grammar-note {
+  padding: 10px 14px;
+  border: 1px dashed #d69e6b;
+  border-radius: 10px;
+  background: #f5dec5;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3f2a18;
+}
+
+.tb-grammar-note p[lang='zh-CN'] {
+  font-family: var(--font-hanzi);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tb-grammar-note-vi {
+  margin-top: 4px !important;
 }

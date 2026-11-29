@@ -9,6 +9,7 @@ export default function SpeakButton({
   label,
   speakKey,
   rate,
+  voice,
   small = false,
 }: {
   speech: ChineseSpeech;
@@ -16,6 +17,7 @@ export default function SpeakButton({
   label: string;
   speakKey?: string;
   rate?: number;
+  voice?: number;
   small?: boolean;
 }) {
   const key = speakKey ?? `say:${text}`;
@@ -25,7 +27,7 @@ export default function SpeakButton({
     <button
       type="button"
       className={`lx-speak${active ? ' is-active' : ''}${small ? ' is-small' : ''}`}
-      onClick={() => (active ? speech.stop() : speech.speak(text, { key, rate }))}
+      onClick={() => (active ? speech.stop() : speech.speak([{ text, voice }], { key, rate }))}
       disabled={!speech.supported}
       aria-label={active ? 'Dừng đọc' : label}
       title={active ? 'Dừng đọc' : label}

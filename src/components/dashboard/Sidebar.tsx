@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 
 import { courseLevels, examNav, primaryNav, skillNav } from '../../data/homeData';
@@ -30,9 +30,13 @@ function NavItem({ item, pathname }: { item: NavLink; pathname: string }) {
 
 export default function Sidebar() {
   const pathname = usePathname() ?? '/';
+  const searchParams = useSearchParams();
   const [coursesOpen, setCoursesOpen] = useState(true);
+  const activeLevel = pathname === '/learn' ? searchParams.get('level') ?? '1' : searchParams.get('level');
+  const [hsk1LessonsOpen, setHsk1LessonsOpen] = useState(pathname === '/learn' && activeLevel === '1');
   const { isCollapsed, toggleSidebar } = useSidebar();
-  const coursesActive = pathname === '/lessons';
+  const coursesActive = pathname === '/lessons' || pathname === '/learn';
+  const activeLesson = pathname === '/learn' && activeLevel === '1' ? searchParams.get('lesson') ?? '1' : null;
 
   return (
     <aside className={`lx-sidebar${isCollapsed ? ' is-collapsed' : ''}`} aria-label="Điều hướng chính">
@@ -80,17 +84,55 @@ export default function Sidebar() {
 
           {coursesOpen && (
             <ul id="lx-course-levels" className="lx-subnav">
-              {courseLevels.map((level) => (
-                <li key={level.id}>
-                  <Link
-                    href={level.href}
-                    className={`lx-subnav-item${level.current ? ' is-current' : ''}`}
-                  >
-                    <span>{level.label}</span>
-                    {level.current && <small>Đang học</small>}
-                  </Link>
-                </li>
-              ))}
+              {courseLevels.map((level) => {
+                const isCurrent =
+                  level.id === `hsk${activeLevel}` || (pathname === '/lessons' && activeLevel === null && level.current);
+                return (
+                  <li key={level.id}>
+                    <div className={level.lessons ? 'lx-course-level-row' : undefined}>
+                      <Link
+                        href={level.href}
+                        className={`lx-subnav-item${isCurrent ? ' is-current' : ''}`}
+                        aria-current={isCurrent ? 'page' : undefined}
+                      >
+                        <span>{level.label}</span>
+                        {isCurrent && <small>Đang học</small>}
+                      </Link>
+                      {level.lessons && (
+                        <button
+                          type="button"
+                          className={`lx-course-expand${hsk1LessonsOpen ? ' is-open' : ''}`}
+                          aria-expanded={hsk1LessonsOpen}
+                          aria-controls="lx-hsk1-lessons"
+                          aria-label={`${hsk1LessonsOpen ? 'Thu gọn' : 'Mở'} các bài HSK 1`}
+                          onClick={() => setHsk1LessonsOpen((open) => !open)}
+                        >
+                          <Icon name="chevron-down" size={14} />
+                        </button>
+                      )}
+                    </div>
+                    {level.lessons && (
+                      <ul id="lx-hsk1-lessons" className="lx-subnav-children" hidden={!hsk1LessonsOpen}>
+                        {level.lessons.map((lessonItem) => {
+                          const isLessonCurrent = lessonItem.href.endsWith(`lesson=${activeLesson}`);
+                          return (
+                            <li key={lessonItem.id}>
+                              <Link
+                                href={lessonItem.href}
+                                className={`lx-subnav-item lx-subnav-lesson${isLessonCurrent ? ' is-current' : ''}`}
+                                aria-current={isLessonCurrent ? 'page' : undefined}
+                              >
+                                {lessonItem.label}
+                                {isLessonCurrent && <small>Đang học</small>}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           )}
 

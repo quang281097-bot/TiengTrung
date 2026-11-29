@@ -4,7 +4,7 @@ import { recentLesson } from '../../data/homeData';
 import Icon from '../ui/Icon';
 
 export default function RecentLessonCard({ lesson }: { lesson: typeof recentLesson }) {
-  const percent = Math.round((lesson.partsDone / lesson.partsTotal) * 100);
+  const percent = lesson.partsTotal > 0 ? Math.round((lesson.partsDone / lesson.partsTotal) * 100) : 0;
 
   return (
     <article className="lx-card lx-recent">

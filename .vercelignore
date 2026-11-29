@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+database
+scripts
+src/Image
+artifacts-*.png
+DESIGN-CODE-RULES.md
+README.md
+.env*
+*.tsbuildinfo

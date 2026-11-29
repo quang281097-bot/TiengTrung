@@ -12,7 +12,23 @@ export type DialogueLine = {
 
 export type QuizItem = { id: string; prompt: string; options: string[]; answer: number };
 
-export type VocabItem = { hanzi: string; pinyin: string; meaning: string };
+export type CharacterDetail = {
+  character: string;
+  pinyin: string;
+  radical: string;
+  components: string;
+  strokes: number;
+  writingOrder: string;
+};
+
+export type VocabItem = {
+  hanzi: string;
+  pinyin: string;
+  meaning: string;
+  partOfSpeech: string;
+  characters: CharacterDetail[];
+  memoryTip: string;
+};
 
 export type PatternItem = { structure: string; hanzi: string; pinyin: string; meaning: string };
 
@@ -97,16 +113,84 @@ export const lesson: LessonData = {
     { title: 'Hỏi giờ với 几点', body: '你几点上班？— Mấy giờ bạn đi làm?' },
   ],
   vocabulary: [
-    { hanzi: '起床', pinyin: 'qǐchuáng', meaning: 'thức dậy' },
-    { hanzi: '早上', pinyin: 'zǎoshang', meaning: 'buổi sáng' },
-    { hanzi: '上班', pinyin: 'shàngbān', meaning: 'đi làm' },
-    { hanzi: '中午', pinyin: 'zhōngwǔ', meaning: 'buổi trưa' },
-    { hanzi: '下午', pinyin: 'xiàwǔ', meaning: 'buổi chiều' },
-    { hanzi: '晚上', pinyin: 'wǎnshang', meaning: 'buổi tối' },
-    { hanzi: '睡觉', pinyin: 'shuìjiào', meaning: 'đi ngủ' },
-    { hanzi: '每天', pinyin: 'měitiān', meaning: 'mỗi ngày' },
-    { hanzi: '点', pinyin: 'diǎn', meaning: 'giờ (giờ đồng hồ)' },
-    { hanzi: '半', pinyin: 'bàn', meaning: 'rưỡi, một nửa' },
+    {
+      hanzi: '起床', pinyin: 'qǐchuáng', meaning: 'thức dậy', partOfSpeech: 'Động từ',
+      characters: [
+        { character: '起', pinyin: 'qǐ', radical: '走', components: '走 + 己', strokes: 10, writingOrder: 'Viết phần 走 bên trái trước, rồi đến 己 bên phải.' },
+        { character: '床', pinyin: 'chuáng', radical: '广', components: '广 + 木', strokes: 7, writingOrder: 'Viết mái 广 trước, sau đó viết 木 ở phía dưới.' },
+      ],
+      memoryTip: '起 là đứng dậy, 床 là chiếc giường: rời khỏi giường là thức dậy.',
+    },
+    {
+      hanzi: '早上', pinyin: 'zǎoshang', meaning: 'buổi sáng', partOfSpeech: 'Danh từ chỉ thời gian',
+      characters: [
+        { character: '早', pinyin: 'zǎo', radical: '日', components: '日 + 十', strokes: 6, writingOrder: 'Viết 日 ở phía trên trước, rồi thêm 十 bên dưới.' },
+        { character: '上', pinyin: 'shàng', radical: '一', components: '丨 + 一 + 一', strokes: 3, writingOrder: 'Viết nét dọc trước, tiếp theo nét ngang ngắn rồi nét ngang dài.' },
+      ],
+      memoryTip: '早 có 日 (mặt trời) ở phía trên: khi mặt trời lên là buổi sớm.',
+    },
+    {
+      hanzi: '上班', pinyin: 'shàngbān', meaning: 'đi làm', partOfSpeech: 'Động từ',
+      characters: [
+        { character: '上', pinyin: 'shàng', radical: '一', components: '丨 + 一 + 一', strokes: 3, writingOrder: 'Viết nét dọc trước, tiếp theo nét ngang ngắn rồi nét ngang dài.' },
+        { character: '班', pinyin: 'bān', radical: '王', components: '王 + 刂 + 王', strokes: 10, writingOrder: 'Viết phần 王 bên trái, 刂 ở giữa, rồi 王 bên phải.' },
+      ],
+      memoryTip: '上 là đi đến/nơi làm; 班 gợi một ca hoặc nhóm làm việc.',
+    },
+    {
+      hanzi: '中午', pinyin: 'zhōngwǔ', meaning: 'buổi trưa', partOfSpeech: 'Danh từ chỉ thời gian',
+      characters: [
+        { character: '中', pinyin: 'zhōng', radical: '丨', components: '丨 + 口', strokes: 4, writingOrder: 'Viết trục dọc, tạo khung 口, rồi kéo nét dọc xuyên qua giữa.' },
+        { character: '午', pinyin: 'wǔ', radical: '十', components: '丿 + 一 + 十', strokes: 4, writingOrder: 'Viết nét phẩy trước, tiếp theo các nét ngang và nét dọc.' },
+      ],
+      memoryTip: '中午 là khoảng giữa ngày, khi mặt trời ở gần chính giữa bầu trời.',
+    },
+    {
+      hanzi: '下午', pinyin: 'xiàwǔ', meaning: 'buổi chiều', partOfSpeech: 'Danh từ chỉ thời gian',
+      characters: [
+        { character: '下', pinyin: 'xià', radical: '一', components: '一 + 丨 + 丶', strokes: 3, writingOrder: 'Viết nét ngang trên cùng, nét dọc ở giữa, rồi chấm dưới.' },
+        { character: '午', pinyin: 'wǔ', radical: '十', components: '丿 + 一 + 十', strokes: 4, writingOrder: 'Viết nét phẩy trước, tiếp theo các nét ngang và nét dọc.' },
+      ],
+      memoryTip: '下 là phía dưới/sau; 下午 là khoảng thời gian sau buổi trưa.',
+    },
+    {
+      hanzi: '晚上', pinyin: 'wǎnshang', meaning: 'buổi tối', partOfSpeech: 'Danh từ chỉ thời gian',
+      characters: [
+        { character: '晚', pinyin: 'wǎn', radical: '日', components: '日 + 免', strokes: 11, writingOrder: 'Viết 日 bên trái trước, rồi viết 免 bên phải.' },
+        { character: '上', pinyin: 'shàng', radical: '一', components: '丨 + 一 + 一', strokes: 3, writingOrder: 'Viết nét dọc trước, tiếp theo nét ngang ngắn rồi nét ngang dài.' },
+      ],
+      memoryTip: '晚 có bộ 日 liên quan đến mặt trời; 晚上 là lúc trời tối.',
+    },
+    {
+      hanzi: '睡觉', pinyin: 'shuìjiào', meaning: 'đi ngủ, ngủ', partOfSpeech: 'Động từ',
+      characters: [
+        { character: '睡', pinyin: 'shuì', radical: '目', components: '目 + 垂', strokes: 13, writingOrder: 'Viết 目 bên trái trước, sau đó viết 垂 ở bên phải.' },
+        { character: '觉', pinyin: 'jiào', radical: '见', components: '⺍ + 冖 + 见', strokes: 9, writingOrder: 'Viết phần trên ⺍, tiếp đến 冖, cuối cùng là 见.' },
+      ],
+      memoryTip: '睡 có bộ 目 (mắt); nhắm mắt lại là ngủ.',
+    },
+    {
+      hanzi: '每天', pinyin: 'měitiān', meaning: 'mỗi ngày', partOfSpeech: 'Cụm từ chỉ thời gian',
+      characters: [
+        { character: '每', pinyin: 'měi', radical: '母', components: '𠂉 + 母', strokes: 7, writingOrder: 'Viết phần trên trước, rồi hoàn thiện 母 ở phía dưới.' },
+        { character: '天', pinyin: 'tiān', radical: '大', components: '一 + 大', strokes: 4, writingOrder: 'Viết nét ngang trên cùng, rồi viết 大 bên dưới.' },
+      ],
+      memoryTip: 'Ghép 每 (mỗi) với 天 (ngày/trời) để nói “mỗi ngày”.',
+    },
+    {
+      hanzi: '点', pinyin: 'diǎn', meaning: 'giờ (giờ đồng hồ)', partOfSpeech: 'Lượng từ thời gian',
+      characters: [
+        { character: '点', pinyin: 'diǎn', radical: '灬', components: '占 + 灬', strokes: 9, writingOrder: 'Viết 占 phía trên trước, sau đó viết bốn chấm 灬 ở dưới.' },
+      ],
+      memoryTip: '点 là một điểm/mốc; dùng sau số để chỉ mốc giờ, ví dụ 七点 là 7 giờ.',
+    },
+    {
+      hanzi: '半', pinyin: 'bàn', meaning: 'rưỡi, một nửa', partOfSpeech: 'Số từ',
+      characters: [
+        { character: '半', pinyin: 'bàn', radical: '十', components: '丷 + 二 + 丨', strokes: 5, writingOrder: 'Viết hai nét 丷 phía trên, rồi phần 二 và nét dọc xuyên giữa.' },
+      ],
+      memoryTip: '半 nghĩa là một nửa; đặt sau 点 để nói giờ rưỡi, như 七点半.',
+    },
   ],
   patterns: [
     {
@@ -141,6 +225,134 @@ export const lesson: LessonData = {
     { id: 'q1', prompt: '“起床” nghĩa là gì?', options: ['Đi ngủ', 'Thức dậy', 'Đi làm', 'Ăn cơm'], answer: 1 },
     { id: 'q2', prompt: 'Chọn cách nói đúng của “8 giờ rưỡi”.', options: ['八点半', '半八点', '八半点', '点八半'], answer: 0 },
     { id: 'q3', prompt: 'Trong hội thoại, Anna dậy lúc mấy giờ?', options: ['6 giờ', '6 giờ rưỡi', '7 giờ', '8 giờ'], answer: 1 },
+  ],
+};
+
+export const hsk1Lesson: LessonData = {
+  course: 'HSK 1',
+  topic: 'Chào hỏi và phép lịch sự',
+  title: 'Bài 01: AI小语，你好！',
+  titleHanzi: 'AI小语，你好！',
+  description: 'Làm quen với lời chào, cách xưng hô lịch sự và lời tạm biệt.',
+  remaining: 'Khoảng 10 phút',
+  thumb: { tag: 'HSK 1 · Bài 01', hanzi: '小语', caption: 'AI小语，你好！' },
+  startStep: 0,
+  steps: [
+    { label: 'Từ vựng', intro: 'Học các từ cơ bản trong bài. Chọn chữ Hán để xem phân tích, hoặc bấm loa để nghe.' },
+    { label: 'Mẫu câu', intro: 'Luyện lời chào với thầy cô, bạn học và cách gọi lịch sự 您.' },
+    { label: 'Hội thoại', intro: 'Nghe các tình huống chào hỏi ở văn phòng và lớp học; bật hoặc tắt pinyin và nghĩa.' },
+    { label: 'Luyện tập', intro: 'Kiểm tra nhanh các từ và mẫu câu vừa học.' },
+    { label: 'Tổng kết', intro: 'Xem lại nội dung và chọn bước học tiếp theo.' },
+  ],
+  goals: ['Chào hỏi và tạm biệt đúng ngữ cảnh', 'Dùng 您 để thể hiện sự kính trọng', 'Gọi nhóm người với 你们 và 同学们'],
+  notes: [
+    { title: 'Xưng hô lịch sự', body: '您 là cách gọi “bạn/ông/bà” lịch sự hơn 你, thường dùng với thầy cô hoặc người cần tôn trọng.' },
+    { title: 'Nói với nhiều người', body: '们 tạo nghĩa số nhiều sau đại từ hoặc danh từ chỉ người: 你们, 同学们.' },
+    { title: 'Phản hồi lời cảm ơn', body: '谢谢 là “cảm ơn”; 不客气 là “không có gì/đừng khách sáo”.' },
+  ],
+  vocabulary: [
+    {
+      hanzi: '你好', pinyin: 'nǐ hǎo', meaning: 'xin chào', partOfSpeech: 'Cụm từ chào hỏi',
+      characters: [
+        { character: '你', pinyin: 'nǐ', radical: '亻', components: '亻 + 尔', strokes: 7, writingOrder: 'Viết bộ 亻 bên trái trước, sau đó viết 尔 bên phải.' },
+        { character: '好', pinyin: 'hǎo', radical: '女', components: '女 + 子', strokes: 6, writingOrder: 'Viết 女 bên trái trước, rồi viết 子 bên phải.' },
+      ],
+      memoryTip: '你好 ghép 你 (bạn) và 好 (tốt/lành), dùng như lời chào thân thiện.',
+    },
+    {
+      hanzi: '老师', pinyin: 'lǎoshī', meaning: 'thầy cô, giáo viên', partOfSpeech: 'Danh từ',
+      characters: [
+        { character: '老', pinyin: 'lǎo', radical: '老', components: '耂 + 匕', strokes: 6, writingOrder: 'Viết phần trên 耂 trước, rồi hoàn thành 匕 ở dưới.' },
+        { character: '师', pinyin: 'shī', radical: '巾', components: '丨 + 丿 + 巾', strokes: 6, writingOrder: 'Viết nét dọc và phẩy bên trái trước, sau đó viết 巾.' },
+      ],
+      memoryTip: '老师 là cách gọi người dạy học; thêm họ phía trước để gọi thầy cô cụ thể.',
+    },
+    {
+      hanzi: '您', pinyin: 'nín', meaning: 'ngài, ông/bà, bạn (lịch sự)', partOfSpeech: 'Đại từ',
+      characters: [
+        { character: '您', pinyin: 'nín', radical: '心', components: '你 + 心', strokes: 11, writingOrder: 'Viết phần 你 phía trên trước, rồi viết 心 ở dưới.' },
+      ],
+      memoryTip: '您 có 心 (tâm) ở dưới, gợi sắc thái kính trọng hơn cách gọi 你.',
+    },
+    {
+      hanzi: '大家', pinyin: 'dàjiā', meaning: 'mọi người', partOfSpeech: 'Đại từ',
+      characters: [
+        { character: '大', pinyin: 'dà', radical: '大', components: '一 + 人', strokes: 3, writingOrder: 'Viết nét ngang trước, rồi nét phẩy và nét mác.' },
+        { character: '家', pinyin: 'jiā', radical: '宀', components: '宀 + 豕', strokes: 10, writingOrder: 'Viết mái 宀 trước, sau đó viết 豕 bên dưới.' },
+      ],
+      memoryTip: '大家 dùng để gọi chung tất cả mọi người trong nhóm.',
+    },
+    {
+      hanzi: '学生', pinyin: 'xuésheng', meaning: 'học sinh, sinh viên', partOfSpeech: 'Danh từ',
+      characters: [
+        { character: '学', pinyin: 'xué', radical: '子', components: '⺍ + 冖 + 子', strokes: 8, writingOrder: 'Viết các nét trên cùng, tiếp theo 冖, cuối cùng là 子.' },
+        { character: '生', pinyin: 'shēng', radical: '生', components: '丿 + 一 + 亻 + 一', strokes: 5, writingOrder: 'Viết nét phẩy trước, tiếp theo các nét ngang và nét dọc.' },
+      ],
+      memoryTip: '学生 ghép 学 (học) và 生 (người/sinh), nghĩa là người đi học.',
+    },
+    {
+      hanzi: '你们', pinyin: 'nǐmen', meaning: 'các bạn', partOfSpeech: 'Đại từ số nhiều',
+      characters: [
+        { character: '你', pinyin: 'nǐ', radical: '亻', components: '亻 + 尔', strokes: 7, writingOrder: 'Viết bộ 亻 bên trái trước, sau đó viết 尔 bên phải.' },
+        { character: '们', pinyin: 'men', radical: '亻', components: '亻 + 门', strokes: 5, writingOrder: 'Viết 亻 bên trái trước, rồi viết 门 bên phải.' },
+      ],
+      memoryTip: '们 thêm sau đại từ chỉ người để tạo số nhiều: 你 → 你们.',
+    },
+    {
+      hanzi: '同学', pinyin: 'tóngxué', meaning: 'bạn học, bạn cùng lớp', partOfSpeech: 'Danh từ',
+      characters: [
+        { character: '同', pinyin: 'tóng', radical: '口', components: '冂 + 一 + 口', strokes: 6, writingOrder: 'Viết khung ngoài, nét ngang bên trong, rồi hoàn thành 口.' },
+        { character: '学', pinyin: 'xué', radical: '子', components: '⺍ + 冖 + 子', strokes: 8, writingOrder: 'Viết các nét trên cùng, tiếp theo 冖, cuối cùng là 子.' },
+      ],
+      memoryTip: '同学 là người cùng học với mình, thường dùng để gọi bạn cùng lớp.',
+    },
+    {
+      hanzi: '谢谢', pinyin: 'xièxie', meaning: 'cảm ơn', partOfSpeech: 'Động từ / lời cảm ơn',
+      characters: [
+        { character: '谢', pinyin: 'xiè', radical: '讠', components: '讠 + 射', strokes: 12, writingOrder: 'Viết 讠 bên trái trước, sau đó viết 射 bên phải.' },
+      ],
+      memoryTip: '谢谢 lặp lại 谢 để nói lời cảm ơn thân mật.',
+    },
+    {
+      hanzi: '不客气', pinyin: 'bú kèqi', meaning: 'không có gì; đừng khách sáo', partOfSpeech: 'Cụm từ đáp lời cảm ơn',
+      characters: [
+        { character: '不', pinyin: 'bù', radical: '一', components: '一 + 丿 + 丨 + 丶', strokes: 4, writingOrder: 'Viết nét ngang trên trước, rồi các nét phẩy, dọc và chấm.' },
+        { character: '客', pinyin: 'kè', radical: '宀', components: '宀 + 各', strokes: 9, writingOrder: 'Viết mái 宀 trước, rồi viết 各 bên dưới.' },
+        { character: '气', pinyin: 'qi', radical: '气', components: '丿 + 一 + 一 + 乙', strokes: 4, writingOrder: 'Viết nét phẩy, hai nét ngang, rồi nét cong cuối.' },
+      ],
+      memoryTip: '不客气 là lời đáp lịch sự khi người khác nói 谢谢.',
+    },
+    {
+      hanzi: '再见', pinyin: 'zàijiàn', meaning: 'tạm biệt; hẹn gặp lại', partOfSpeech: 'Cụm từ chào tạm biệt',
+      characters: [
+        { character: '再', pinyin: 'zài', radical: '冂', components: '一 + 冂 + 土', strokes: 6, writingOrder: 'Viết nét trên, khung 冂, rồi các nét ngang và dọc ở giữa.' },
+        { character: '见', pinyin: 'jiàn', radical: '见', components: '冂 + 儿', strokes: 4, writingOrder: 'Viết phần trên 冂 trước, kết thúc bằng 儿.' },
+      ],
+      memoryTip: '再见 dùng khi chia tay, mang ý hẹn gặp lại lần sau.',
+    },
+  ],
+  patterns: [
+    { structure: 'Chào lịch sự + người được gọi', hanzi: '王老师，您好！', pinyin: 'Wáng lǎoshī, nín hǎo!', meaning: 'Chào cô/thầy Vương ạ!' },
+    { structure: 'Lời chào + nhóm người', hanzi: '同学们，大家好！', pinyin: 'Tóngxuémen, dàjiā hǎo!', meaning: 'Chào tất cả các bạn học!' },
+    { structure: 'Cảm ơn → đáp lời cảm ơn', hanzi: '谢谢！— 不客气。', pinyin: 'Xièxie! — Bú kèqi.', meaning: 'Cảm ơn! — Không có gì.' },
+  ],
+  speakers: [
+    { name: 'Vương Nhất Phi', hanzi: '王一飞', avatar: '王' },
+    { name: 'Tiểu Ngữ', hanzi: '小语', avatar: '语' },
+    { name: 'Các bạn học', hanzi: '学生', avatar: '学' },
+  ],
+  dialogue: [
+    { speaker: 0, hanzi: 'AI小语，你好！', pinyin: 'AI Xiǎoyǔ, nǐ hǎo!', meaning: 'Chào AI Tiểu Ngữ!' },
+    { speaker: 1, hanzi: '王老师，您好！', pinyin: 'Wáng lǎoshī, nín hǎo!', meaning: 'Chào cô/thầy Vương ạ!' },
+    { speaker: 2, hanzi: '同学们，大家好！', pinyin: 'Tóngxuémen, dàjiā hǎo!', meaning: 'Chào tất cả các bạn học!' },
+    { speaker: 1, hanzi: '大家好！', pinyin: 'Dàjiā hǎo!', meaning: 'Xin chào mọi người!' },
+    { speaker: 2, hanzi: '谢谢老师！', pinyin: 'Xièxie lǎoshī!', meaning: 'Cảm ơn thầy cô!' },
+    { speaker: 1, hanzi: '不客气，再见！', pinyin: 'Bú kèqi, zàijiàn!', meaning: 'Không có gì, tạm biệt!' },
+  ],
+  quiz: [
+    { id: 'hsk1-q1', prompt: 'Cách nào lịch sự hơn khi chào thầy cô?', options: ['你好吗？', '您好！', '再见！', '不客气。'], answer: 1 },
+    { id: 'hsk1-q2', prompt: '“同学们” nói đến ai?', options: ['Một giáo viên', 'Các bạn học', 'Một người bạn', 'Gia đình'], answer: 1 },
+    { id: 'hsk1-q3', prompt: 'Đáp lại “谢谢” bằng câu nào?', options: ['你好', '再见', '不客气', '大家好'], answer: 2 },
   ],
 };
 

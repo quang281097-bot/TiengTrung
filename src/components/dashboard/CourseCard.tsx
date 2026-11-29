@@ -4,7 +4,7 @@ import { currentCourse } from '../../data/homeData';
 import Icon from '../ui/Icon';
 
 export default function CourseCard({ course }: { course: typeof currentCourse }) {
-  const percent = Math.round((course.lessonsDone / course.lessonsTotal) * 100);
+  const percent = course.lessonsTotal > 0 ? Math.round((course.lessonsDone / course.lessonsTotal) * 100) : 0;
 
   return (
     <article className="lx-card lx-course">

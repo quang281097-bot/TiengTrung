@@ -12,6 +12,7 @@ export type CourseLevel = {
   label: string;
   href: string;
   current?: boolean;
+  lessons?: { id: string; label: string; href: string }[];
 };
 
 export type HomeStat = {
@@ -46,8 +47,21 @@ export const primaryNav: NavLink[] = [
 ];
 
 export const courseLevels: CourseLevel[] = [
-  { id: 'hsk1', label: 'HSK 1', href: '/lessons?level=1' },
-  { id: 'hsk2', label: 'HSK 2', href: '/lessons?level=2', current: true },
+  {
+    id: 'hsk1',
+    label: 'HSK 1',
+    href: '/learn?level=1&lesson=1',
+    current: true,
+    lessons: Array.from({ length: 15 }, (_, index) => {
+      const lessonNumber = index + 1;
+      return {
+        id: `hsk1-lesson-${lessonNumber}`,
+        label: `Bài ${lessonNumber}`,
+        href: `/learn?level=1&lesson=${lessonNumber}`,
+      };
+    }),
+  },
+  { id: 'hsk2', label: 'HSK 2', href: '/lessons?level=2' },
   { id: 'hsk3', label: 'HSK 3', href: '/lessons?level=3' },
   { id: 'hsk4', label: 'HSK 4', href: '/lessons?level=4' },
   { id: 'hsk5', label: 'HSK 5', href: '/lessons?level=5' },

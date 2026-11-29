@@ -7,7 +7,7 @@ import '../../styles/writing.css';
 import '../../styles/review.css';
 import '../../styles/vocabulary.css';
 
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 
 import { mobileNav } from '../../data/homeData';
 import MobileBottomNav from './MobileBottomNav';
@@ -17,6 +17,33 @@ import { SidebarProvider, useSidebar } from './SidebarContext';
 
 function ShellLayout({ children }: { children: ReactNode }) {
   const { isCollapsed } = useSidebar();
+
+  useEffect(() => {
+    const reloadOnStaleChunk = (reason: unknown) => {
+      const msg = reason instanceof Error ? `${reason.name} ${reason.message}` : String(reason ?? '');
+      if (
+        msg.includes('ChunkLoadError') ||
+        msg.includes('Loading chunk') ||
+        msg.includes('Failed to fetch dynamically imported module')
+      ) {
+        const key = `dodo_chunk_reload_${window.location.pathname}`;
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, '1');
+          window.location.reload();
+        }
+      }
+    };
+
+    const onError = (event: ErrorEvent) => reloadOnStaleChunk(event.error ?? event.message);
+    const onRejection = (event: PromiseRejectionEvent) => reloadOnStaleChunk(event.reason);
+
+    window.addEventListener('error', onError);
+    window.addEventListener('unhandledrejection', onRejection);
+    return () => {
+      window.removeEventListener('error', onError);
+      window.removeEventListener('unhandledrejection', onRejection);
+    };
+  }, []);
 
   return (
     <div className={`lx-shell${isCollapsed ? ' is-sidebar-collapsed' : ''}`}>

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
-import type { LessonData } from '../../data/practiceData';
+import type { LessonData, VocabItem } from '../../data/practiceData';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
 import Dialogue from './Dialogue';
@@ -24,8 +24,9 @@ export default function LessonPlayer({ lesson, aside }: { lesson: LessonData; as
   const [step, setStep] = useState(lesson.startStep);
   const [completed, setCompleted] = useState<number[]>(() => Array.from({ length: lesson.startStep }, (_, i) => i));
   const [showPinyin, setShowPinyin] = useState(true);
-  const [showMeaning, setShowMeaning] = useState(false);
+  const [showMeaning, setShowMeaning] = useState(true);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [selectedWord, setSelectedWord] = useState<VocabItem | null>(null);
 
   const percent = Math.round((completed.length / lesson.steps.length) * 100);
   const correct = lesson.quiz.filter((q) => answers[q.id] === q.answer).length;
@@ -33,6 +34,7 @@ export default function LessonPlayer({ lesson, aside }: { lesson: LessonData; as
 
   const goTo = (target: number) => {
     stop();
+    setSelectedWord(null);
     setStep(target);
     const stage = stageRef.current;
     if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -61,21 +63,93 @@ export default function LessonPlayer({ lesson, aside }: { lesson: LessonData; as
 
   let content: ReactNode;
   if (step === 0) {
-    content = (
-      <ul className="lx-word-grid">
-        {lesson.vocabulary.map((word) => (
-          <li key={word.hanzi} className="lx-word">
-            <div className="lx-word-copy">
-              <span className="lx-word-hanzi" lang="zh-CN">
-                {word.hanzi}
-              </span>
-              <span className="lx-word-pinyin">{word.pinyin}</span>
-              <span className="lx-word-meaning">{word.meaning}</span>
-            </div>
-            <SpeakButton speech={speech} text={word.hanzi} label={`Nghe “${word.hanzi}”`} />
-          </li>
-        ))}
-      </ul>
+    content = selectedWord ? (
+      <section className="lx-vocab-detail" aria-label={`Phân tích từ ${selectedWord.hanzi}`}>
+        <div className="lx-vocab-detail-head">
+          <button type="button" className="lx-button lx-button-ghost" onClick={() => setSelectedWord(null)}>
+            <Icon name="arrow-left" size={15} />
+            Bảng từ vựng
+          </button>
+          <span className="lx-vocab-part-of-speech">{selectedWord.partOfSpeech}</span>
+        </div>
+        <div className="lx-vocab-detail-word">
+          <span className="lx-vocab-detail-hanzi" lang="zh-CN">{selectedWord.hanzi}</span>
+          <div>
+            <p className="lx-word-pinyin">{selectedWord.pinyin}</p>
+            <p className="lx-word-meaning">{selectedWord.meaning}</p>
+          </div>
+          <SpeakButton speech={speech} text={selectedWord.hanzi} label={`Nghe “${selectedWord.hanzi}”`} />
+        </div>
+        <h3 className="lx-vocab-detail-title">Cấu tạo và cách viết</h3>
+        <div className="lx-character-grid">
+          {selectedWord.characters.map((character) => (
+            <article key={character.character} className="lx-character-card">
+              <div className="lx-character-heading">
+                <span className="lx-character-glyph" lang="zh-CN">{character.character}</span>
+                <div>
+                  <p className="lx-word-pinyin">{character.pinyin}</p>
+                  <p className="lx-character-strokes">{character.strokes} nét</p>
+                </div>
+                <SpeakButton speech={speech} text={character.character} label={`Nghe chữ ${character.character}`} small />
+              </div>
+              <dl className="lx-character-facts">
+                <div>
+                  <dt>Bộ thủ</dt>
+                  <dd lang="zh-CN">{character.radical}</dd>
+                </div>
+                <div>
+                  <dt>Cấu tạo</dt>
+                  <dd lang="zh-CN">{character.components}</dd>
+                </div>
+              </dl>
+              <p className="lx-character-writing"><strong>Thứ tự viết:</strong> {character.writingOrder}</p>
+            </article>
+          ))}
+        </div>
+        <aside className="lx-memory-tip">
+          <Icon name="bulb" size={17} />
+          <p><strong>Mẹo ghi nhớ</strong>{selectedWord.memoryTip}</p>
+        </aside>
+      </section>
+    ) : (
+      <div className="lx-vocab-table-wrap">
+        <table className="lx-vocab-table">
+          <thead>
+            <tr>
+              <th scope="col">Chữ Hán</th>
+              <th scope="col">Loại từ</th>
+              <th scope="col">Pinyin</th>
+              <th scope="col">Nghĩa tiếng Việt</th>
+              <th scope="col"><span className="lx-sr-only">Phát âm</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {lesson.vocabulary.map((word) => (
+              <tr key={word.hanzi}>
+                <td>
+                  <button
+                    type="button"
+                    className="lx-vocab-word-link"
+                    lang="zh-CN"
+                    onClick={() => {
+                      stop();
+                      setSelectedWord(word);
+                    }}
+                    aria-label={`Xem phân tích từ ${word.hanzi}`}
+                  >
+                    {word.hanzi}
+                  </button>
+                </td>
+                <td><span className="lx-vocab-part-of-speech">{word.partOfSpeech}</span></td>
+                <td className="lx-word-pinyin">{word.pinyin}</td>
+                <td className="lx-word-meaning">{word.meaning}</td>
+                <td><SpeakButton speech={speech} text={word.hanzi} label={`Nghe “${word.hanzi}”`} small /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="lx-vocab-table-hint">Chọn chữ Hán để mở slide phân tích chi tiết.</p>
+      </div>
     );
   } else if (step === 1) {
     content = (
@@ -237,15 +311,22 @@ export default function LessonPlayer({ lesson, aside }: { lesson: LessonData; as
 
           <VoiceNotice speech={speech} />
 
-          <div className="lx-stage-body" key={step}>
+          <div className="lx-stage-body" key={`${step}-${selectedWord?.hanzi ?? 'list'}`}>
             {content}
           </div>
 
           <footer className="lx-stage-foot">
-            <button type="button" className="lx-button lx-button-ghost" onClick={() => goTo(step - 1)} disabled={step === 0}>
-              <Icon name="arrow-left" size={15} />
-              Phần trước
-            </button>
+            {selectedWord ? (
+              <button type="button" className="lx-button lx-button-ghost" onClick={() => setSelectedWord(null)}>
+                <Icon name="arrow-left" size={15} />
+                Bảng từ vựng
+              </button>
+            ) : (
+              <button type="button" className="lx-button lx-button-ghost" onClick={() => goTo(step - 1)} disabled={step === 0}>
+                <Icon name="arrow-left" size={15} />
+                Phần trước
+              </button>
+            )}
             {step < lastStep ? (
               <button type="button" className="lx-button" onClick={goNext}>
                 {step === lastStep - 1 ? 'Xem tổng kết' : 'Phần tiếp theo'}
