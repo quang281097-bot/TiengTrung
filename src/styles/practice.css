@@ -1989,6 +1989,241 @@ button.lx-button {
   }
 }
 
+.tb-added-exercises {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--lx-line);
+  border-radius: 12px;
+  background: var(--lx-surface);
+}
+
+.tb-added-exercises-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tb-added-exercises-heading h4 {
+  margin: 4px 0 0;
+  color: var(--lx-ink);
+  font-size: 16px;
+}
+
+.tb-admin-badge {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--lx-sage-soft);
+  color: var(--lx-forest);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tb-admin-exercise-form {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--lx-line-soft);
+  border-radius: 10px;
+  background: #fcfaf6;
+}
+
+.tb-admin-exercise-form > label,
+.tb-admin-exercise-form fieldset {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  color: var(--lx-ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tb-admin-exercise-form fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tb-admin-exercise-form legend {
+  margin-bottom: 8px;
+  color: var(--lx-ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tb-admin-exercise-form input[type='text'] {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--lx-line);
+  border-radius: 8px;
+  background: var(--lx-surface);
+  color: var(--lx-ink);
+  font: inherit;
+}
+
+.tb-admin-option-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.tb-admin-option-row input[type='radio'],
+.tb-admin-publish-toggle input,
+.tb-added-exercise-options input[type='radio'] {
+  accent-color: var(--lx-forest);
+}
+
+.tb-admin-publish-toggle {
+  display: flex !important;
+  grid-template-columns: none;
+  align-items: center;
+  gap: 8px !important;
+}
+
+.tb-admin-exercise-form > button {
+  justify-self: start;
+}
+
+.tb-admin-save-message {
+  margin: 0;
+  color: var(--lx-forest);
+  font-size: 12px;
+}
+
+.tb-added-exercise-list {
+  display: grid;
+  gap: 10px;
+}
+
+.tb-added-exercise-card {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--lx-line);
+  border-radius: 10px;
+}
+
+.tb-added-exercise-card legend {
+  max-width: 100%;
+  padding: 0 5px;
+  color: var(--lx-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tb-added-exercise-options {
+  display: grid;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.tb-added-exercise-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--lx-line-soft);
+  border-radius: 8px;
+  color: var(--lx-ink-soft);
+  cursor: pointer;
+}
+
+.tb-added-exercise-options label:hover {
+  border-color: var(--lx-forest);
+}
+
+.tb-added-exercise-options label.is-correct {
+  border-color: #9ac6a0;
+  background: #f0f8f0;
+  color: #275b32;
+}
+
+.tb-added-exercise-options label.is-wrong {
+  border-color: #e6aaa2;
+  background: #fff4f2;
+  color: #8d271d;
+}
+
+.tb-added-exercise-options label > span {
+  flex: 1;
+  font-family: var(--font-hanzi);
+  font-size: 17px;
+}
+
+.tb-added-exercise-options label > svg {
+  flex: 0 0 auto;
+}
+
+.tb-exercise-feedback,
+.tb-exercise-error,
+.tb-added-exercise-empty,
+.tb-completion-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.tb-exercise-feedback.is-correct,
+.tb-lesson-completed {
+  color: #27623b;
+}
+
+.tb-exercise-feedback.is-wrong,
+.tb-exercise-error {
+  color: #8d271d;
+}
+
+.tb-added-exercise-empty,
+.tb-completion-hint {
+  color: var(--lx-muted);
+}
+
+.tb-completion-hint a {
+  color: var(--lx-forest);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.tb-lesson-completed {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tb-admin-drafts {
+  padding-top: 10px;
+  border-top: 1px solid var(--lx-line-soft);
+  color: var(--lx-ink-soft);
+  font-size: 12px;
+}
+
+.tb-admin-drafts summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tb-admin-drafts ul {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding-left: 18px;
+}
+
+.tb-admin-drafts li small {
+  display: block;
+  margin-top: 3px;
+  color: var(--lx-muted);
+}
+
 /* ==========================================================================
    GIÁO TRÌNH 《新HSK教程 1》 (HSK 3.0) — SLIDE BÀI GIẢNG TƯƠNG TÁC (BÀI 1)
    ========================================================================== */

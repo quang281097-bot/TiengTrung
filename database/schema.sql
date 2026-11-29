@@ -291,6 +291,9 @@ CREATE TABLE cau_hoi_kiem_tra (
   correct_index     smallint,                 -- vị trí đáp án đúng, bắt đầu từ 0 như trên UI
   accepted_answers  text[],                   -- fill_blank / dictation
   explanation       text,
+  is_published      boolean NOT NULL DEFAULT true,
+  created_by        uuid REFERENCES nguoi_dung (id) ON DELETE SET NULL,
+  created_at        timestamptz NOT NULL DEFAULT now(),
   UNIQUE (quiz_id, position),
   CHECK (
     (kind = 'single_choice' AND options IS NOT NULL AND correct_index IS NOT NULL
@@ -434,6 +437,9 @@ CREATE TABLE tien_do_bai_hoc (
   PRIMARY KEY (user_id, lesson_id)
 );
 CREATE INDEX user_lesson_progress_recent_idx ON tien_do_bai_hoc (user_id, last_activity_at DESC);
+CREATE INDEX quiz_questions_published_idx
+  ON cau_hoi_kiem_tra (quiz_id, position)
+  WHERE is_published;
 
 CREATE TABLE tien_do_bai_doc (
   user_id           uuid    NOT NULL REFERENCES nguoi_dung (id) ON DELETE CASCADE,

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import {
   HSK1_L1_META,
@@ -158,6 +158,22 @@ type UnifiedTongueTwister = {
 };
 
 type SupportedHsk1LessonNumber = 1 | 2 | 3 | 4 | 5;
+
+type AddedHsk1Exercise = {
+  id: string;
+  promptVi: string;
+  optionsZh: string[];
+  correctOptionIndex: number | null;
+  isPublished: boolean;
+};
+
+type Hsk1ExerciseResult = {
+  id: string;
+  selectedIndex: number;
+  correct: boolean;
+  correctOptionIndex: number;
+  correctOptionZh: string;
+};
 
 type UnifiedLessonBundle = {
   lessonNumber: SupportedHsk1LessonNumber;
@@ -574,8 +590,10 @@ function CharacterStrokeBox({ detail, speech }: { detail: Hsk1CharacterBreakdown
 }
 
 export default function Hsk1Lesson1Slides({
+  courseSlug = 'hsk-1',
   lessonNumber = 1,
 }: {
+  courseSlug?: string;
   lessonNumber?: SupportedHsk1LessonNumber;
 }) {
   const bundle = ALL_LESSON_BUNDLES[lessonNumber] ?? LESSON_1_BUNDLE;
@@ -594,6 +612,22 @@ export default function Hsk1Lesson1Slides({
   const [selectedWord, setSelectedWord] = useState<Hsk1VocabEntry | null>(null);
   const [previewPage, setPreviewPage] = useState<number | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
+  const [isSignedIn, setIsSignedIn] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [isLessonCompleted, setIsLessonCompleted] = useState(false);
+  const [isSavingCompletion, setIsSavingCompletion] = useState(false);
+  const [completionError, setCompletionError] = useState('');
+  const [addedExercises, setAddedExercises] = useState<AddedHsk1Exercise[]>([]);
+  const [exerciseSelections, setExerciseSelections] = useState<Record<string, number>>({});
+  const [exerciseResults, setExerciseResults] = useState<Record<string, Hsk1ExerciseResult>>({});
+  const [exerciseError, setExerciseError] = useState('');
+  const [isSubmittingExercises, setIsSubmittingExercises] = useState(false);
+  const [newExercisePrompt, setNewExercisePrompt] = useState('');
+  const [newExerciseOptions, setNewExerciseOptions] = useState(['', '', '', '']);
+  const [newExerciseCorrectIndex, setNewExerciseCorrectIndex] = useState(0);
+  const [publishNewExercise, setPublishNewExercise] = useState(true);
+  const [isSavingExercise, setIsSavingExercise] = useState(false);
+  const [exerciseSaveMessage, setExerciseSaveMessage] = useState('');
 
   // Trình phát Audio gốc chuẩn phòng thu của giáo trình 《新HSK教程 1》 (1-1.mp3 .. 5-6.mp3)
   const officialAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -690,6 +724,69 @@ export default function Hsk1Lesson1Slides({
       }
     };
   }, [lessonNumber, stop]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const lessonApiUrl = `/api/courses/${encodeURIComponent(courseSlug)}/lessons/${lessonNumber}`;
+    const progressUrl = `${lessonApiUrl}/progress`;
+    const exercisesUrl = `${lessonApiUrl}/exercises`;
+
+    setIsLessonCompleted(false);
+    setCompletionError('');
+    setAddedExercises([]);
+    setExerciseSelections({});
+    setExerciseResults({});
+    setExerciseError('');
+    setIsSignedIn(false);
+    setIsAdmin(false);
+
+    fetch('/api/auth/me', { cache: 'no-store', signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Không thể kiểm tra phiên đăng nhập.');
+        return response.json();
+      })
+      .then((result: { user: { role: 'admin' | 'learner' } | null }) => {
+        if (controller.signal.aborted) return;
+        const signedIn = Boolean(result.user);
+        const admin = result.user?.role === 'admin';
+        setIsSignedIn(signedIn);
+        setIsAdmin(admin);
+
+        fetch(exercisesUrl, { cache: 'no-store', signal: controller.signal })
+          .then(async (response) => {
+            const exercisesResult = await response.json();
+            if (!response.ok) throw new Error(exercisesResult.error ?? 'Không thể tải bài tập bổ sung.');
+            if (!controller.signal.aborted) setAddedExercises(exercisesResult.exercises);
+          })
+          .catch((error: unknown) => {
+            if (!(error instanceof Error && error.name === 'AbortError') && !controller.signal.aborted) {
+              setExerciseError(error instanceof Error ? error.message : 'Không thể tải bài tập bổ sung.');
+            }
+          });
+
+        if (signedIn) {
+          fetch(progressUrl, { cache: 'no-store', signal: controller.signal })
+            .then(async (response) => {
+              const progress = await response.json();
+              if (!response.ok) throw new Error(progress.error ?? 'Không thể tải tiến độ bài học.');
+              if (!controller.signal.aborted) setIsLessonCompleted(progress.completed === true);
+            })
+            .catch((error: unknown) => {
+              if (!(error instanceof Error && error.name === 'AbortError') && !controller.signal.aborted) {
+                setCompletionError(error instanceof Error ? error.message : 'Không thể tải tiến độ bài học.');
+              }
+            });
+        }
+      })
+      .catch((error: unknown) => {
+        if (error instanceof Error && error.name === 'AbortError') return;
+        if (!controller.signal.aborted) {
+          setExerciseError(error instanceof Error ? error.message : 'Không thể tải dữ liệu bài học.');
+        }
+      });
+
+    return () => controller.abort();
+  }, [courseSlug, lessonNumber]);
 
   const vocabById = new Map(vocabulary.map((v) => [v.id, v]));
 
@@ -1114,12 +1211,14 @@ export default function Hsk1Lesson1Slides({
                       <button
                         type="button"
                         className="tb-speech-bubble"
-                        onClick={() =>
-                          speak([{ text: turn.hanzi, voice: speaker.voiceIndex }], {
+                        onClick={() => {
+                          stopOfficialAudio();
+                          speak([{ text: turn.hanzi, pinyin: turn.pinyin, voice: speaker.voiceIndex }], {
                             key: `${slideKey}:${idx}`,
                             rate: speechRate,
-                          })
-                        }
+                            pinyin: turn.pinyin,
+                          });
+                        }}
                         title="Bấm vào câu thoại để nghe phát âm"
                       >
                         {showPinyin && <span className="tb-bubble-pinyin">{turn.pinyin}</span>}
@@ -1138,6 +1237,7 @@ export default function Hsk1Lesson1Slides({
                       <SpeakButton
                         speech={speech}
                         text={turn.hanzi}
+                        pinyin={turn.pinyin}
                         voice={speaker.voiceIndex}
                         rate={speechRate}
                         speakKey={`${slideKey}:${idx}`}
@@ -1600,6 +1700,7 @@ export default function Hsk1Lesson1Slides({
   /** Slide 5: 跟读绕口令 (Shadow the Tongue Twister) & 小语的彩蛋 / 学习小结 */
   const renderPinyinBonusSlide = () => {
     const ttFullText = tongueTwister.lines.map((l) => l.hanzi).join(' ');
+    const ttFullPinyin = tongueTwister.lines.map((l) => l.pinyin).join(' ');
     const bonus = tongueTwister.bonusContent;
     const ttPreviewPage = tongueTwister.previewStartPage ?? pages[pages.length - 1];
 
@@ -1627,7 +1728,10 @@ export default function Hsk1Lesson1Slides({
             <button
               type="button"
               className={`tb-audio-track-pill${speech.activeKey === 'tt-normal' ? ' is-playing' : ''}`}
-              onClick={() => playSingleText(ttFullText, 'tt-normal', 0.85)}
+              onClick={() => {
+                stopOfficialAudio();
+                playSingleText(ttFullText, 'tt-normal', 0.85, ttFullPinyin);
+              }}
             >
               <Icon name={speech.activeKey === 'tt-normal' ? 'stop' : 'volume'} size={14} />
               <span>Nghe cả bài vè (Tốc độ chuẩn)</span>
@@ -1635,7 +1739,10 @@ export default function Hsk1Lesson1Slides({
             <button
               type="button"
               className={`tb-audio-track-pill${speech.activeKey === 'tt-slow' ? ' is-playing' : ''}`}
-              onClick={() => playSingleText(ttFullText, 'tt-slow', 0.55)}
+              onClick={() => {
+                stopOfficialAudio();
+                playSingleText(ttFullText, 'tt-slow', 0.55, ttFullPinyin);
+              }}
             >
               <Icon name={speech.activeKey === 'tt-slow' ? 'stop' : 'volume'} size={14} />
               <span>🐢 Nghe chậm từng chữ (0.55x)</span>
@@ -1651,9 +1758,12 @@ export default function Hsk1Lesson1Slides({
                       key={idx}
                       type="button"
                       className={`tb-tt-char-box${w.tone === 0 ? ' is-punct' : ''}`}
-                      onClick={() =>
-                        w.tone > 0 && playSingleText(w.hanzi, `tt-char-${line.id}-${idx}`, 0.7, w.pinyin)
-                      }
+                      onClick={() => {
+                        if (w.tone > 0) {
+                          stopOfficialAudio();
+                          playSingleText(w.hanzi, `tt-char-${line.id}-${idx}`, 0.7, w.pinyin);
+                        }
+                      }}
                       title={w.tone > 0 ? `Bấm để nghe chữ ${w.hanzi} (${w.pinyin})` : undefined}
                     >
                       {showPinyin && <span className="tb-tt-pinyin">{w.pinyin || '\u00A0'}</span>}
@@ -1666,6 +1776,7 @@ export default function Hsk1Lesson1Slides({
                 <SpeakButton
                   speech={speech}
                   text={line.hanzi}
+                  pinyin={line.pinyin}
                   rate={speechRate}
                   speakKey={`tt-line-${line.id}`}
                   label={`Nghe câu: ${line.hanzi}`}
@@ -1776,10 +1887,110 @@ export default function Hsk1Lesson1Slides({
     );
   };
 
+  const markLessonComplete = async () => {
+    if (isLessonCompleted || isSavingCompletion) return;
+    setIsSavingCompletion(true);
+    setCompletionError('');
+    try {
+      const response = await fetch(
+        `/api/courses/${encodeURIComponent(courseSlug)}/lessons/${lessonNumber}/progress`,
+        { method: 'POST' },
+      );
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? 'Không thể lưu tiến độ bài học.');
+      setIsLessonCompleted(true);
+    } catch (error) {
+      setCompletionError(error instanceof Error ? error.message : 'Không thể lưu tiến độ bài học.');
+    } finally {
+      setIsSavingCompletion(false);
+    }
+  };
+
+  const refreshAddedExercises = async () => {
+    const response = await fetch(
+      `/api/courses/${encodeURIComponent(courseSlug)}/lessons/${lessonNumber}/exercises`,
+      { cache: 'no-store' },
+    );
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error ?? 'Không thể tải bài tập.');
+    setAddedExercises(result.exercises);
+  };
+
+  const saveAddedExercise = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setIsSavingExercise(true);
+    setExerciseError('');
+    setExerciseSaveMessage('');
+    try {
+      const response = await fetch(
+        `/api/courses/${encodeURIComponent(courseSlug)}/lessons/${lessonNumber}/exercises`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            promptVi: newExercisePrompt,
+            optionsZh: newExerciseOptions,
+            correctOptionIndex: newExerciseCorrectIndex,
+            isPublished: publishNewExercise,
+          }),
+        },
+      );
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? 'Không thể lưu bài tập.');
+      await refreshAddedExercises();
+      setNewExercisePrompt('');
+      setNewExerciseOptions(['', '', '', '']);
+      setNewExerciseCorrectIndex(0);
+      setExerciseSaveMessage(publishNewExercise ? 'Đã đăng bài tập cho học viên.' : 'Đã lưu bài tập ở dạng nháp.');
+    } catch (error) {
+      setExerciseError(error instanceof Error ? error.message : 'Không thể lưu bài tập.');
+    } finally {
+      setIsSavingExercise(false);
+    }
+  };
+
+  const submitAddedExercises = async () => {
+    const publishedExercises = addedExercises.filter((item) => item.isPublished);
+    if (publishedExercises.length === 0 || isSubmittingExercises) return;
+    const unanswered = publishedExercises.filter((item) => exerciseSelections[item.id] === undefined);
+    if (unanswered.length > 0) {
+      setExerciseError(`Hãy chọn đáp án cho ${unanswered.length} câu trước khi nộp.`);
+      return;
+    }
+
+    setIsSubmittingExercises(true);
+    setExerciseError('');
+    try {
+      const response = await fetch(
+        `/api/courses/${encodeURIComponent(courseSlug)}/lessons/${lessonNumber}/exercises/submit`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            answers: publishedExercises.map((item) => ({
+              id: item.id,
+              selectedIndex: exerciseSelections[item.id],
+            })),
+          }),
+        },
+      );
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? 'Không thể chấm bài tập.');
+      setExerciseResults(
+        Object.fromEntries((result.results as Hsk1ExerciseResult[]).map((item) => [item.id, item])),
+      );
+    } catch (error) {
+      setExerciseError(error instanceof Error ? error.message : 'Không thể chấm bài tập.');
+    } finally {
+      setIsSubmittingExercises(false);
+    }
+  };
+
   /** Slide 6: Luyện tập trắc nghiệm & Tổng kết */
   const renderQuizSlide = () => {
     const correctCount = quiz.filter((q) => quizAnswers[q.id] === q.answer).length;
     const answeredAll = quiz.every((q) => quizAnswers[q.id] !== undefined);
+    const viewedAllSlides = slideMeta.every((_, index) => visitedSlides.includes(index));
     const nextLessonNum = (bundle.lessonNumber < 5 ? bundle.lessonNumber + 1 : 1) as SupportedHsk1LessonNumber;
     const nextLessonMeta = ALL_LESSON_BUNDLES[nextLessonNum].meta;
 
@@ -1815,6 +2026,153 @@ export default function Hsk1Lesson1Slides({
           ))}
         </div>
 
+        <section className="tb-added-exercises" aria-label="Bài tập bổ sung">
+          <div className="tb-added-exercises-heading">
+            <div>
+              <span className="tb-section-kicker">Luyện dịch</span>
+              <h4>Bài tập dịch Việt → Trung</h4>
+            </div>
+            {isAdmin && <span className="tb-admin-badge">Quản trị viên</span>}
+          </div>
+
+          {isAdmin && (
+            <form className="tb-admin-exercise-form" onSubmit={saveAddedExercise}>
+              <label>
+                Câu tiếng Việt
+                <input
+                  type="text"
+                  value={newExercisePrompt}
+                  onChange={(event) => setNewExercisePrompt(event.target.value)}
+                  maxLength={500}
+                  required
+                  placeholder="Ví dụ: Chào cô Vương ạ!"
+                />
+              </label>
+              <fieldset>
+                <legend>Các lựa chọn tiếng Trung · chọn đáp án đúng</legend>
+                {newExerciseOptions.map((option, index) => (
+                  <div className="tb-admin-option-row" key={`new-option-${index}`}>
+                    <input
+                      type="radio"
+                      name="new-exercise-correct-option"
+                      checked={newExerciseCorrectIndex === index}
+                      onChange={() => setNewExerciseCorrectIndex(index)}
+                      aria-label={`Đánh dấu lựa chọn ${index + 1} là đáp án đúng`}
+                    />
+                    <input
+                      type="text"
+                      value={option}
+                      onChange={(event) =>
+                        setNewExerciseOptions((previous) =>
+                          previous.map((item, itemIndex) => (itemIndex === index ? event.target.value : item)),
+                        )
+                      }
+                      maxLength={100}
+                      required
+                      lang="zh-CN"
+                      placeholder={`Lựa chọn ${index + 1} bằng tiếng Trung`}
+                    />
+                  </div>
+                ))}
+              </fieldset>
+              <label className="tb-admin-publish-toggle">
+                <input
+                  type="checkbox"
+                  checked={publishNewExercise}
+                  onChange={(event) => setPublishNewExercise(event.target.checked)}
+                />
+                Hiển thị bài tập cho học viên ngay khi lưu
+              </label>
+              <button type="submit" className="lx-button" disabled={isSavingExercise}>
+                {isSavingExercise ? 'Đang lưu…' : publishNewExercise ? 'Đăng bài tập' : 'Lưu bài tập nháp'}
+              </button>
+              {exerciseSaveMessage && <p className="tb-admin-save-message" role="status">{exerciseSaveMessage}</p>}
+            </form>
+          )}
+
+          {exerciseError && <p className="tb-exercise-error" role="alert">{exerciseError}</p>}
+
+          {addedExercises.filter((item) => item.isPublished).length > 0 ? (
+            <div className="tb-added-exercise-list">
+              {addedExercises.filter((item) => item.isPublished).map((item, index) => {
+                const result = exerciseResults[item.id];
+                return (
+                  <fieldset className="tb-added-exercise-card" key={item.id}>
+                    <legend>{index + 1}. {item.promptVi}</legend>
+                    <div className="tb-added-exercise-options">
+                      {item.optionsZh.map((option, optionIndex) => {
+                        const isCorrectOption = result?.correctOptionIndex === optionIndex;
+                        const isSelectedWrong = result?.selectedIndex === optionIndex && !result.correct;
+                        return (
+                          <label
+                            key={`${item.id}-${optionIndex}`}
+                            className={`${isCorrectOption ? 'is-correct' : ''}${isSelectedWrong ? ' is-wrong' : ''}`}
+                          >
+                            <input
+                              type="radio"
+                              name={`exercise-${item.id}`}
+                              value={optionIndex}
+                              checked={exerciseSelections[item.id] === optionIndex}
+                              disabled={Boolean(result)}
+                              onChange={() => {
+                                setExerciseSelections((previous) => ({ ...previous, [item.id]: optionIndex }));
+                                setExerciseResults((previous) => {
+                                  const next = { ...previous };
+                                  delete next[item.id];
+                                  return next;
+                                });
+                              }}
+                            />
+                            <span lang="zh-CN">{option}</span>
+                            {isCorrectOption && <Icon name="check" size={15} />}
+                          </label>
+                        );
+                      })}
+                    </div>
+                    {result && (
+                      <p className={result.correct ? 'tb-exercise-feedback is-correct' : 'tb-exercise-feedback is-wrong'}>
+                        {result.correct
+                          ? 'Chính xác!'
+                          : `Chưa đúng. Đáp án là: ${result.correctOptionZh}`}
+                      </p>
+                    )}
+                  </fieldset>
+                );
+              })}
+              <button
+                type="button"
+                className="lx-button lx-button-ghost"
+                onClick={submitAddedExercises}
+                disabled={
+                  isSubmittingExercises
+                  || addedExercises.filter((item) => item.isPublished).length === 0
+                  || addedExercises.filter((item) => item.isPublished).every((item) => exerciseResults[item.id])
+                }
+              >
+                {isSubmittingExercises ? 'Đang chấm…' : 'Nộp bài dịch'}
+              </button>
+            </div>
+          ) : (
+            <p className="tb-added-exercise-empty">
+              {isAdmin ? 'Chưa có bài tập đã đăng.' : 'Chưa có bài tập bổ sung cho bài này.'}
+            </p>
+          )}
+
+          {isAdmin && addedExercises.some((item) => !item.isPublished) && (
+            <details className="tb-admin-drafts">
+              <summary>Bài tập nháp ({addedExercises.filter((item) => !item.isPublished).length})</summary>
+              <ul>
+                {addedExercises.filter((item) => !item.isPublished).map((item) => (
+                  <li key={item.id}>
+                    <span>{item.promptVi}</span>
+                    <small>Đáp án: {item.optionsZh[item.correctOptionIndex ?? -1] ?? 'Chưa chọn'}</small>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
+
         {answeredAll && (
           <div className="lx-summary" style={{ marginTop: 18 }}>
             <span className="lx-summary-badge" aria-hidden="true">
@@ -1830,6 +2188,24 @@ export default function Hsk1Lesson1Slides({
               <button type="button" className="lx-button" onClick={() => goToSlide(3)}>
                 Xem lại Bảng từ vựng &amp; Bộ thủ
               </button>
+              {isLessonCompleted ? (
+                <p className="tb-lesson-completed" role="status">
+                  <Icon name="check" size={16} />
+                  Đã học xong Bài {meta.lessonNumber}
+                </p>
+              ) : viewedAllSlides ? (
+                <button
+                  type="button"
+                  className="lx-button"
+                  onClick={markLessonComplete}
+                  disabled={isSavingCompletion}
+                >
+                  <Icon name="check" size={15} />
+                  {isSavingCompletion ? 'Đang lưu tiến độ…' : 'Đã học xong bài này'}
+                </button>
+              ) : (
+                <p className="tb-completion-hint">Mở đủ các slide để đánh dấu hoàn thành bài.</p>
+              )}
               <Link
                 href={`/learn?level=1&lesson=${nextLessonNum}`}
                 className="lx-button lx-button-ghost"
@@ -1842,6 +2218,14 @@ export default function Hsk1Lesson1Slides({
                 Ôn tập Flashcard HSK 1
               </Link>
             </div>
+            {completionError && <p className="tb-exercise-error" role="alert">{completionError}</p>}
+            {!isSignedIn && !isLessonCompleted && (
+              <p className="tb-completion-hint">
+                Đăng nhập để lưu tiến độ bài học.
+                {' '}
+                <Link href="/login">Đăng nhập</Link>
+              </p>
+            )}
           </div>
         )}
       </div>

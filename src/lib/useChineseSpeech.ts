@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export type SpeakItem = {
   text: string;
-  /** Văn bản thay thế đồng âm (nếu chữ gốc là chữ đa âm 多音字 khi đứng độc lập). */
+  /** Văn bản thay thế đồng âm (nếu chữ gốc là chữ đa âm 多音字). */
   ttsText?: string;
   /** Gợi ý Pinyin để bộ đọc tự động chọn đúng âm của chữ đa âm (ví dụ: 种 zhòng vs zhǒng, 还 hái vs huán). */
   pinyin?: string;
@@ -16,7 +16,7 @@ export type SpeakOptions = {
   /** Định danh của lượt đọc, để giao diện biết nút/câu nào đang được đọc. */
   key?: string;
   rate?: number;
-  /** Gợi ý Pinyin khi gọi speak(text, { pinyin }) cho chữ đơn. */
+  /** Gợi ý Pinyin khi gọi speak(text, { pinyin }). */
   pinyin?: string;
   /** Bắt đầu đọc từ phần tử thứ mấy trong danh sách. */
   startIndex?: number;
@@ -34,86 +34,203 @@ export type ChineseSpeech = {
 };
 
 /**
- * Từ điển đồng âm chuẩn hoá các chữ đa âm (多音字) khi phát âm độc lập 1 chữ/từ,
- * tránh việc bộ TTS đọc nhầm sang âm khác khi không có ngữ cảnh câu.
+ * Bảng ánh xạ chữ đa âm (多音字) -> chữ đơn âm (单音字 - chỉ có duy nhất 1 cách đọc trong tiếng Trung)
+ * theo từng âm Pinyin cụ thể. Giúp mọi bộ TTS (kể cả Google TTS và Web Speech API) đọc đúng 100%.
  */
-const ISOLATED_POLYPHONE_MAP: Record<string, string> = {
-  // Bài 3 HSK 1: 还 (hái - vẫn, còn) khi đứng một mình thường bị TTS đọc thành huán (trả lại)
-  还: '孩',
-  // Bài 3 HSK 1: 的 (de - trợ từ kết cấu thanh nhẹ) khi đứng một mình thường bị đọc thành dì (目的)
-  的: '得',
-  // Bài 3 HSK 1: 吗 (ma - trợ từ nghi vấn thanh nhẹ) khi đứng một mình hay bị đọc thành mǎ (thanh 3)
-  吗: '嘛',
-  // Bài 4 HSK 1: 呢 (ne - trợ từ ngữ khí cuối câu hỏi) khi đứng một mình hay bị đọc thành ní (毛呢)
-  呢: '呐',
-  // Bài 5 HSK 1: 号 (hào - ngày, thanh 4) khi đứng một mình tránh bị đọc thành háo (thanh 2)
-  号: '浩',
-  // Bài 3 HSK 1: 作 trong 工作 (gōngzuò - thanh 4) khi tách riêng 1 chữ hay bị đọc thành zuō (thanh 1)
-  作: '做',
-  // Bài 3 HSK 1: 喂 (wèi - thanh 4 theo sách giáo trình 《新HSK教程 1》)
-  喂: '为',
-  // Bài 1 HSK 1 (Vè luyện âm 妈种麻): 种 (zhòng - trồng, thanh 4) khi tách lẻ bị đọc thành zhǒng (hạt giống, thanh 3)
-  种: '众',
+const POLYPHONE_BY_PINYIN: Record<string, Record<string, string>> = {
+  种: {
+    zhòng: '众', // trồng (妈种麻 Mā zhòng má)
+    zhǒng: '肿', // hạt giống, chủng loại
+    chóng: '虫', // họ Trùng
+  },
+  还: {
+    hái: '孩', // vẫn, còn (你工作还忙吗？)
+    huán: '环', // trả lại
+  },
+  乐: {
+    lè: '勒', // vui vẻ (杨同乐 Yáng Tónglè, 快乐 kuàilè)
+    yuè: '月', // âm nhạc (音乐 yīnyuè)
+  },
+  好: {
+    hǎo: '好', // tốt, khỏe (你好)
+    hào: '号', // yêu thích (爱好 àihào)
+  },
+  少: {
+    shǎo: '少', // ít
+    shao: '少', // bao nhiêu (多少 duōshao)
+    shào: '绍', // thiếu niên (少年 shàonián)
+  },
+  长: {
+    cháng: '常', // dài
+    zhǎng: '掌', // trưởng, lớn lên
+  },
+  行: {
+    xíng: '形', // được, đi bộ
+    háng: '航', // ngân hàng, ngành nghề
+  },
+  教: {
+    jiāo: '交', // dạy học (教书)
+    jiào: '叫', // giáo viên, phòng học (教室, 教程)
+  },
+  觉: {
+    jué: '决', // cảm thấy (觉得)
+    jiào: '叫', // ngủ (睡觉 shuìjiào)
+  },
+  只: {
+    zhǐ: '纸', // chỉ (只有)
+    zhī: '汁', // lượng từ con vật (一只猫)
+  },
+  发: {
+    fā: '伐', // phát triển, gửi
+    fà: '法', // tóc (头发)
+  },
+  为: {
+    wèi: '胃', // vì, để (因为, 为了)
+    wéi: '围', // làm, trở thành (成为)
+  },
+  重: {
+    zhòng: '众', // nặng, quan trọng
+    chóng: '虫', // lặp lại (重新)
+  },
+  都: {
+    dōu: '兜', // đều (都是)
+    dū: '督', // thủ đô (首都)
+  },
+  看: {
+    kàn: '看', // nhìn, xem (好看)
+    kān: '刊', // trông coi (看门)
+  },
+  分: {
+    fēn: '芬', // phút, phân chia
+    fèn: '奋', // thành phần, bổn phận
+  },
+  作: {
+    zuò: '做', // làm việc (工作 gōngzuò)
+    zuō: '桌', // xưởng (作坊)
+  },
+  喂: {
+    wèi: '胃', // alo (thanh 4 theo giáo trình HSK 1 Bài 3)
+    wéi: '围', // alo (thanh 2)
+  },
+  号: {
+    hào: '浩', // ngày, số hiệu (几号)
+    háo: '毫', // gào thét
+  },
 };
 
 /**
+ * Từ điển đồng âm chuẩn hoá khi phát âm độc lập 1 chữ/từ không kèm Pinyin.
+ */
+const ISOLATED_POLYPHONE_MAP: Record<string, string> = {
+  种: '众', // zhòng (Bài 1: 妈种麻)
+  还: '孩', // hái (Bài 3: 还忙)
+  的: '得', // de
+  吗: '嘛', // ma
+  呢: '呐', // ne
+  号: '浩', // hào
+  作: '做', // zuò
+  喂: '胃', // wèi
+};
+
+/**
+ * Chuẩn hoá các cụm từ/câu có chữ đa âm dễ bị TTS phân tích sai ngữ cảnh (như 妈种麻, 杨同乐, 还很忙...).
+ */
+function applyPhrasePolyphoneFixes(text: string): string {
+  return (
+    text
+      // Bài 1 (Vè luyện âm): "妈种麻" -> chữ 种 là động từ thanh 4 (zhòng = trồng), ép bằng chữ đồng âm "众" (zhòng)
+      .replace(/妈种麻/g, '妈众麻')
+      .replace(/种麻/g, '众麻')
+      .replace(/种花/g, '众花')
+      .replace(/种树/g, '众树')
+      .replace(/种菜/g, '众菜')
+      // Bài 3, 4, 5: Tên riêng "杨同乐" (Yáng Tónglè) -> chữ 乐 đọc là lè, ép bằng "勒" để không đọc nhầm thành yuè
+      .replace(/同乐/g, '同勒')
+      // Bài 2, 3: "还" khi đứng trước 忙 / 很 / 是 / 会 / 有 / 没 đều đọc là hái (vẫn/còn)
+      .replace(/还(?=[忙很是会有没不])/g, '孩')
+      // Bài 3: "喂，一飞" -> giữ đúng thanh 4 (Wèi) theo sách giáo trình
+      .replace(/^喂([，,！!])/g, '胃$1')
+  );
+}
+
+/**
+ * Căn chỉnh từng chữ Hán với từng âm tiết Pinyin (nếu được truyền vào)
+ * để tự động thay thế mọi chữ đa âm (多音字) trong câu hoặc từ bằng chữ đơn âm chuẩn 100%.
+ */
+function alignHanziWithPinyin(hanziText: string, pinyinHint?: string): string {
+  if (!pinyinHint) return hanziText;
+
+  // Tách danh sách âm tiết Pinyin (bỏ dấu câu, tách cả các từ dính liền nếu có)
+  const rawSyllables = pinyinHint
+    .toLowerCase()
+    .replace(/[^a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s']/g, ' ')
+    .split(/[\s']+/)
+    .filter(Boolean);
+
+  // Chỉ trích xuất các chữ Hán trong câu
+  const hanziChars = Array.from(hanziText).filter((ch) => /\p{Script=Han}/u.test(ch));
+
+  // Nếu số lượng âm tiết Pinyin khớp với số chữ Hán (ví dụ câu vè, từ đơn, hoặc câu có Pinyin tách chữ)
+  if (rawSyllables.length === hanziChars.length && hanziChars.length > 0) {
+    let hanziIdx = 0;
+    return Array.from(hanziText)
+      .map((ch) => {
+        if (!/\p{Script=Han}/u.test(ch)) return ch;
+        const syllable = rawSyllables[hanziIdx++];
+        const mapForChar = POLYPHONE_BY_PINYIN[ch];
+        if (mapForChar && syllable && mapForChar[syllable]) {
+          return mapForChar[syllable];
+        }
+        return ch;
+      })
+      .join('');
+  }
+
+  // Trường hợp chỉ có 1 chữ Hán đơn lẻ và có pinyinHint
+  if (hanziChars.length === 1) {
+    const ch = hanziChars[0];
+    const mapForChar = POLYPHONE_BY_PINYIN[ch];
+    if (mapForChar) {
+      for (const [py, replacement] of Object.entries(mapForChar)) {
+        if (rawSyllables.includes(py) || pinyinHint.toLowerCase().includes(py)) {
+          return hanziText.replace(ch, replacement);
+        }
+      }
+    }
+  }
+
+  return hanziText;
+}
+
+/**
  * Chuẩn hoá văn bản tiếng Trung trước khi đưa vào bộ phát âm (TTS):
- * 1. Xử lý chữ đa âm (多音字) dựa theo Pinyin hoặc bảng đồng âm chuẩn HSK.
- * 2. Chuẩn hoá chữ viết tắt tiếng Anh như "AI小语" -> "A.I.小语" để không bị đọc dính thành "ài".
- * 3. Loại bỏ dấu gạch chéo "/" (như "十四 / 四十") để TTS không đọc chữ "斜杠" (gạch chéo).
+ * 1. Sửa các cụm từ chứa chữ đa âm trong bài học (như 妈种麻 -> 妈众麻).
+ * 2. Đối chiếu từng chữ Hán với Pinyin của bài học để ép đúng thanh điệu cho chữ đa âm (多音字).
+ * 3. Chuẩn hoá chữ viết tắt tiếng Anh như "AI小语" -> "A.I. 小语" và bỏ ký hiệu "/".
  */
 export function normalizeChineseTtsText(rawText: string, pinyinHint?: string): string {
   const trimmed = rawText.trim();
   if (!trimmed) return '';
 
-  const lowerPinyin = (pinyinHint ?? '').trim().toLowerCase();
-
-  // 1. Nếu có gợi ý Pinyin cụ thể cho các chữ đa âm phổ biến
-  if (trimmed === '种') {
-    return lowerPinyin.includes('zhǒng') ? '肿' : '众';
-  }
-  if (trimmed === '还') {
-    return lowerPinyin.includes('huán') ? '环' : '孩';
-  }
-  if (trimmed === '好') {
-    return lowerPinyin.includes('hào') ? '号' : '好';
-  }
-  if (trimmed === '少') {
-    return lowerPinyin.includes('shào') ? '绍' : '少';
-  }
-  if (trimmed === '长') {
-    return lowerPinyin.includes('zhǎng') ? '掌' : '常';
-  }
-  if (trimmed === '行') {
-    return lowerPinyin.includes('háng') ? '航' : '形';
-  }
-  if (trimmed === '乐') {
-    return lowerPinyin.includes('yuè') ? '月' : '勒';
-  }
-  if (trimmed === '教') {
-    return lowerPinyin.includes('jiào') ? '叫' : '交';
-  }
-  if (trimmed === '觉') {
-    return lowerPinyin.includes('jiào') ? '叫' : '决';
-  }
-
-  // 2. Nếu là chữ đơn nằm trong bảng chữ đa âm mặc định của giáo trình HSK 1
-  if (ISOLATED_POLYPHONE_MAP[trimmed]) {
-    return ISOLATED_POLYPHONE_MAP[trimmed];
-  }
-
-  // 3. Chuẩn hoá các cụm câu đặc biệt trong bài khóa
-  let normalized = trimmed
-    // Loại bỏ chú thích tiếng Anh/Pinyin trong ngoặc nếu có, ví dụ "你有（yǒu, have）姐姐吗？"
+  // Bước 1: Loại bỏ chú thích tiếng Anh/Pinyin trong ngoặc nếu có, thay "/" bằng dấu phẩy
+  let cleaned = trimmed
     .replace(/[（(][a-zA-Z0-9\s,，āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü/]+[)）]/g, '')
-    // "AI小语" -> "A.I.小语" để đọc tách 2 chữ cái A - I
     .replace(/\bAI(?=\s*小语)/gi, 'A.I. ')
-    // "喂，一飞" -> giữ đúng thanh 4 "Wèi" theo sách giáo trình Bài 3
-    .replace(/^喂([，,])/g, '为$1')
-    // Thay dấu gạch chéo " / " giữa các chữ Hán bằng dấu phẩy nghỉ nhịp
-    .replace(/\s*\/\s*/g, '，');
+    .replace(/\s*\/\s*/g, '，')
+    .trim();
 
-  return normalized.trim();
+  // Bước 2: Sửa các cụm từ có chữ đa âm đặc trưng trong giáo trình (như 妈种麻 -> 妈众麻)
+  cleaned = applyPhrasePolyphoneFixes(cleaned);
+
+  // Bước 3: Đối chiếu Pinyin với từng chữ Hán trong câu/từ
+  cleaned = alignHanziWithPinyin(cleaned, pinyinHint);
+
+  // Bước 4: Nếu vẫn là 1 chữ đơn nằm trong bảng chữ đa âm mặc định
+  if (ISOLATED_POLYPHONE_MAP[cleaned]) {
+    return ISOLATED_POLYPHONE_MAP[cleaned];
+  }
+
+  return cleaned;
 }
 
 /** Giọng phổ thông (Trung Quốc đại lục) trước, giọng tự nhiên/online được ưu tiên; bỏ giọng Quảng Đông. */
@@ -127,15 +244,15 @@ function pickMandarinVoices(all: SpeechSynthesisVoice[]) {
 
 /**
  * Đọc tiếng Trung kết hợp:
- * - Chuẩn hoá chữ đa âm (多音字) & quy tắc biến điệu
- * - Phát âm Cloud AI Mandarin (/api/tts) chuẩn Phổ thông Bắc Kinh trên mọi thiết bị
+ * - Chuẩn hoá chữ đa âm (多音字) theo Pinyin từng chữ & cụm từ
+ * - Ưu tiên phát âm Cloud AI Mandarin (/api/tts) chuẩn Phổ thông Bắc Kinh trên mọi thiết bị
  * - Tự động fallback sang Web Speech API (window.speechSynthesis) khi offline
  */
 export function useChineseSpeech(): ChineseSpeech {
   const [supported, setSupported] = useState(true);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [voicesReady, setVoicesReady] = useState(false);
-  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const [activeKey, setActiveKey] = useState(null as string | null);
   const [activeIndex, setActiveIndex] = useState(-1);
   const token = useRef(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -219,7 +336,6 @@ export function useChineseSpeech(): ChineseSpeech {
 
       const rate = options.rate ?? 0.9;
 
-      // Phát một mục bằng Web Speech API (dùng khi có giọng Natural chất lượng cao hoặc khi fallback offline)
       const speakItemWithWebSpeech = (item: SpeakItem): Promise<void> =>
         new Promise((resolve) => {
           if (token.current !== current || !('speechSynthesis' in window)) {
@@ -238,7 +354,6 @@ export function useChineseSpeech(): ChineseSpeech {
           synth.speak(utterance);
         });
 
-      // Phát một mục bằng Cloud AI Mandarin Audio (/api/tts) giúp phát âm chuẩn Bắc Kinh trên mọi thiết bị
       const speakItemWithCloudAudio = (item: SpeakItem): Promise<boolean> =>
         new Promise((resolve) => {
           if (token.current !== current || typeof Audio === 'undefined') {
@@ -252,7 +367,6 @@ export function useChineseSpeech(): ChineseSpeech {
           }
           const audio = new Audio(`/api/tts?text=${encodeURIComponent(spokenText)}`);
           audioRef.current = audio;
-          // Điều chỉnh tốc độ phát mượt mà (0.55x .. 1.15x)
           audio.playbackRate = Math.max(0.5, Math.min(1.25, rate / 0.92));
 
           const cleanup = () => {
@@ -275,25 +389,16 @@ export function useChineseSpeech(): ChineseSpeech {
           });
         });
 
-      // Kiểm tra xem trình duyệt có sẵn giọng Neural/Natural zh-CN chất lượng cao (như Edge Xiaoxiao/Yunxi) hay không
-      const hasHighQualityLocalVoice = voices.some(
-        (v) => /(cn|hans)/i.test(v.lang) && /(xiaoxiao|yunxi|xiaoyi|yunjian|natural|neural)/i.test(v.name),
-      );
-
       (async () => {
         for (let i = 0; i < queue.length; i++) {
           if (token.current !== current) return;
           setActiveIndex(start + i);
           const item = queue[i];
 
-          // Nếu không có giọng Neural local hoặc chỉ đọc từ/câu ngắn, ưu tiên Cloud TTS chuẩn Bắc Kinh;
-          // nếu offline hoặc Cloud TTS lỗi thì tự động chuyển ngay sang Web Speech API.
-          if (!hasHighQualityLocalVoice) {
-            const ok = await speakItemWithCloudAudio(item);
-            if (!ok && token.current === current) {
-              await speakItemWithWebSpeech(item);
-            }
-          } else {
+          // Luôn ưu tiên phát qua Cloud TTS (/api/tts) đã chuẩn hoá chữ đa âm để đồng nhất giọng chuẩn Bắc Kinh;
+          // nếu offline hoặc lỗi mạng thì fallback tức thì sang Web Speech API (cũng đã chuẩn hoá chữ đa âm).
+          const ok = await speakItemWithCloudAudio(item);
+          if (!ok && token.current === current) {
             await speakItemWithWebSpeech(item);
           }
         }

@@ -8,8 +8,12 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 | [seed.sql](seed.sql) | Dữ liệu mẫu chuyển từ `src/data/*.ts` và một người học mẫu (Minh Anh). |
 | [queries.sql](queries.sql) | Truy vấn cho từng khối trên UI, viết sẵn tham số `$1, $2` để dùng với `pg`. |
 | [2026-11-24-normalize-vocabulary.sql](migrations/2026-11-24-normalize-vocabulary.sql) | Chuẩn hóa nghĩa từ, nhập từ bài đọc vào từ điển và phân cấp HSK. |
+| [2026-11-29-add-hsk1-lesson-progress-and-exercises.sql](migrations/2026-11-29-add-hsk1-lesson-progress-and-exercises.sql) | Migration HSK 1 đời đầu; được chuẩn hóa bởi migration kế tiếp. |
+| [2026-11-29-normalize-hsk1-learning-data.sql](migrations/2026-11-29-normalize-hsk1-learning-data.sql) | Chuyển tiến độ và bài tập HSK 1 sang mô hình bài học/kiểm tra dùng chung, đồng thời lưu trạng thái xuất bản và người tạo câu hỏi. |
 
 **Hệ quản trị:** PostgreSQL 14 trở lên, cần extension `pg_trgm` (Supabase, Neon, Vercel Postgres đều có sẵn).
+
+**Mô hình bài tập HSK:** Dùng `khoa_hoc` + `bai_hoc` để xác định khóa/bài; dùng `bai_kiem_tra` + `cau_hoi_kiem_tra` cho câu hỏi; và `lan_lam_bai_kiem_tra` để lưu từng lượt nộp cùng điểm. Vì vậy thêm HSK mới không cần tạo bảng tiến độ/bài tập riêng theo cấp độ.
 
 **Tại sao PostgreSQL:** có `jsonb` và mảng cho nội dung bài học, partial index (ví dụ "mỗi người chỉ một khoá đang học"), cột sinh tự động (pinyin không dấu), xử lý múi giờ tốt (cần cho streak), và tìm kiếm gần đúng bằng trigram.
 
@@ -17,7 +21,7 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 
 ## 1. Tổng quan
 
-38 bảng, chia 5 nhóm:
+40 bảng, chia 5 nhóm:
 
 | Nhóm | Tên bảng trong PostgreSQL | Chức năng |
 |---|---|---|
@@ -410,6 +414,8 @@ $env:PGCLIENTENCODING = 'UTF8'
 **Database đã có schema trước khi thêm Luyện đọc:** chạy lần lượt `migrations/2026-11-24-add-reading.sql`, `migrations/2026-11-24-add-reading-samples.sql`, `migrations/2026-11-24-fix-reading-sample-count.sql`, `migrations/2026-11-24-add-reading-vocabulary.sql` và `migrations/2026-11-24-add-reading-image.sql` một lần. Kết quả có 10 bài đọc cho mỗi cấp HSK 1–6 (60 bài tổng cộng), mỗi bài có từ vựng trọng tâm và có thể gắn ảnh.
 
 **Database mới:** sau `schema.sql` và `seed.sql`, chạy `migrations/2026-11-24-add-reading-samples.sql`, `migrations/2026-11-24-add-reading-vocabulary.sql`, `migrations/2026-11-24-add-reading-image.sql`, `migrations/2026-11-24-add-reading-progress.sql` và cuối cùng `migrations/2026-11-24-normalize-vocabulary.sql` để nạp nội dung và liên kết từ bài đọc với từ điển.
+
+**Tính năng bài giảng HSK 1:** chạy `migrations/2026-11-29-add-hsk1-lesson-progress-and-exercises.sql` một lần trên database hiện tại để bật lưu trạng thái hoàn thành và chức năng admin đăng bài tập.
 
 **Chuẩn hóa database đang có:** sau các migration Luyện đọc ở trên, chạy `migrations/2026-11-24-normalize-vocabulary.sql` một lần. Migration chuyển nghĩa và từ loại hiện tại sang `tu_vung_nghia`, nhập từ trong `important_vocabulary` vào `tu_vung`, tạo liên kết `bai_doc_tu_vung`, gán cấp HSK thấp nhất mà từ xuất hiện trong bài đọc và bỏ các cột nghĩa cũ khỏi `tu_vung`. Từ điển mẫu giữ nguyên cấp HSK đã có; cấp được suy ra từ bài đọc nên cần rà soát trước khi coi là cấp HSK chính thức. Cột JSONB `bai_doc.important_vocabulary` được giữ làm dữ liệu tương thích và được API đồng bộ; sau migration, màn hình đọc lấy từ chuẩn qua `bai_doc_tu_vung`.
 
