@@ -17,6 +17,16 @@ import {
   type Hsk1VocabEntry,
 } from '../../data/hsk1Lesson1Data';
 import {
+  HSK1_L2_META,
+  HSK1_L2_OBJECTIVES,
+  HSK1_L2_QUIZ,
+  HSK1_L2_SPEAKERS,
+  HSK1_L2_TEXT_SLIDES,
+  HSK1_L2_TONGUE_TWISTER,
+  HSK1_L2_VOCABULARY,
+  HSK1_L2_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson2Data';
+import {
   HSK1_L3_META,
   HSK1_L3_OBJECTIVES,
   HSK1_L3_QUIZ,
@@ -27,6 +37,30 @@ import {
   HSK1_L3_XIAOYU_TIP_AVATAR_CROP,
   type Hsk1GrammarPoint,
 } from '../../data/hsk1Lesson3Data';
+import {
+  HSK1_L4_META,
+  HSK1_L4_OBJECTIVES,
+  HSK1_L4_QUIZ,
+  HSK1_L4_SPEAKERS,
+  HSK1_L4_TEXT_SLIDES,
+  HSK1_L4_TONGUE_TWISTER,
+  HSK1_L4_VOCABULARY,
+  HSK1_L4_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson4Data';
+import {
+  HSK1_L5_META,
+  HSK1_L5_OBJECTIVES,
+  HSK1_L5_QUIZ,
+  HSK1_L5_SPEAKERS,
+  HSK1_L5_TEXT_SLIDES,
+  HSK1_L5_TONGUE_TWISTER,
+  HSK1_L5_VOCABULARY,
+  HSK1_L5_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson5Data';
+import {
+  HSK1_OFFICIAL_AUDIO_TRACKS,
+  getOfficialLessonTracks,
+} from '../../data/hsk1OfficialAudio';
 import type { QuizItem } from '../../data/practiceData';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
@@ -123,10 +157,13 @@ type UnifiedTongueTwister = {
   };
 };
 
+type SupportedHsk1LessonNumber = 1 | 2 | 3 | 4 | 5;
+
 type UnifiedLessonBundle = {
-  lessonNumber: 1 | 3;
-  folder: 'hsk1-lesson1' | 'hsk1-lesson3';
+  lessonNumber: SupportedHsk1LessonNumber;
+  folder: `hsk1-lesson${SupportedHsk1LessonNumber}`;
   pages: number[];
+  exercisePage?: number;
   meta: typeof HSK1_L1_META;
   tipAvatarCrop: CropRect;
   speakers: Record<string, UnifiedSpeaker>;
@@ -171,10 +208,33 @@ const LESSON_1_BUNDLE: UnifiedLessonBundle = {
   ],
 };
 
+const LESSON_2_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 2,
+  folder: 'hsk1-lesson2',
+  pages: [5, 6, 7, 8, 9],
+  meta: HSK1_L2_META,
+  tipAvatarCrop: HSK1_L2_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L2_SPEAKERS,
+  objectives: HSK1_L2_OBJECTIVES,
+  textSlides: HSK1_L2_TEXT_SLIDES,
+  vocabulary: HSK1_L2_VOCABULARY,
+  tongueTwister: HSK1_L2_TONGUE_TWISTER,
+  quiz: HSK1_L2_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 005–006', title: 'Bài khóa 1: Hỏi tên lịch sự', subtitle: '课文 1: 请问，你叫什么名字？' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 007–008', title: 'Bài khóa 2: Xin lỗi & Trật tự câu', subtitle: '课文 2: 对不起 / 没关系' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 008–009', title: 'Bài khóa 3: Làm quen bạn mới', subtitle: '课文 3: 很高兴认识你' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: 'Bảng Từ vựng Bài 2 (15 từ)', subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 009', title: 'Vè luyện âm j/q/x & Tên nước', subtitle: '跟读绕口令: 七加一，再减一' },
+    { id: 'quiz', badge: 'Slide 6 · Thực hành', title: 'Kiểm tra & Tổng kết Bài 2', subtitle: '5 câu hỏi ôn tập trọng tâm' },
+  ],
+};
+
 const LESSON_3_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 3,
   folder: 'hsk1-lesson3',
   pages: [10, 11, 12, 13, 14, 15, 16, 17],
+  exercisePage: 15,
   meta: HSK1_L3_META,
   tipAvatarCrop: HSK1_L3_XIAOYU_TIP_AVATAR_CROP,
   speakers: HSK1_L3_SPEAKERS,
@@ -193,12 +253,70 @@ const LESSON_3_BUNDLE: UnifiedLessonBundle = {
   ],
 };
 
+const LESSON_4_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 4,
+  folder: 'hsk1-lesson4',
+  pages: [18, 19, 20, 21, 22, 23, 24, 25, 26],
+  exercisePage: 25,
+  meta: HSK1_L4_META,
+  tipAvatarCrop: HSK1_L4_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L4_SPEAKERS,
+  objectives: HSK1_L4_OBJECTIVES,
+  textSlides: HSK1_L4_TEXT_SLIDES,
+  vocabulary: HSK1_L4_VOCABULARY,
+  tongueTwister: HSK1_L4_TONGUE_TWISTER,
+  quiz: HSK1_L4_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 018–021', title: 'Bài khóa 1: Câu chữ “有” & Số đếm', subtitle: '课文 1: 她有二十个学生' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 021–023', title: 'Bài khóa 2: Gia đình & Trợ từ “呢”', subtitle: '课文 2: 你家有几口人？' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 024–025', title: 'Bài khóa 3: Hỏi tuổi “几岁 / 多大”', subtitle: '课文 3: 我有两个孩子' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: 'Bảng Từ vựng Bài 4 (21 từ)', subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 026', title: 'Thực hành & Cách hỏi tuổi', subtitle: '小语的彩蛋 4-1: 年龄的问法' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 025', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 4' },
+  ],
+};
+
+const LESSON_5_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 5,
+  folder: 'hsk1-lesson5',
+  pages: [27, 28, 29, 30, 31, 32, 33, 34],
+  exercisePage: 33,
+  meta: HSK1_L5_META,
+  tipAvatarCrop: HSK1_L5_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L5_SPEAKERS,
+  objectives: HSK1_L5_OBJECTIVES,
+  textSlides: HSK1_L5_TEXT_SLIDES,
+  vocabulary: HSK1_L5_VOCABULARY,
+  tongueTwister: HSK1_L5_TONGUE_TWISTER,
+  quiz: HSK1_L5_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 027–030', title: 'Bài khóa 1: Ngày tháng & Thứ', subtitle: '课文 1: 今天9月8号，星期日' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 030–031', title: 'Bài khóa 2: Động từ năng nguyện “会”', subtitle: '课文 2: 你会做饭吗？' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 031–032', title: 'Bài khóa 3: Tan làm & Khen ngợi', subtitle: '课文 3: 这是你的新电脑吗？' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: 'Bảng Từ vựng Bài 5 (22 từ)', subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 034', title: 'Ẩm thực Trung Hoa: Sủi cảo (饺子)', subtitle: '小语的彩蛋 5-1: 中国美食——饺子' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 033', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 5' },
+  ],
+};
+
+const ALL_LESSON_BUNDLES: Record<SupportedHsk1LessonNumber, UnifiedLessonBundle> = {
+  1: LESSON_1_BUNDLE,
+  2: LESSON_2_BUNDLE,
+  3: LESSON_3_BUNDLE,
+  4: LESSON_4_BUNDLE,
+  5: LESSON_5_BUNDLE,
+};
+
 function formatPageNum(page: number): string {
   return String(page).padStart(3, '0');
 }
 
 function getPageImageSrc(page: number): string {
-  const folder = page >= 10 && page <= 17 ? 'hsk1-lesson3' : 'hsk1-lesson1';
+  let folder = 'hsk1-lesson1';
+  if (page >= 5 && page <= 9) folder = 'hsk1-lesson2';
+  else if (page >= 10 && page <= 17) folder = 'hsk1-lesson3';
+  else if (page >= 18 && page <= 26) folder = 'hsk1-lesson4';
+  else if (page >= 27 && page <= 34) folder = 'hsk1-lesson5';
   return `/lessons/${folder}/page-${formatPageNum(page)}.webp`;
 }
 
@@ -396,7 +514,12 @@ function CharacterStrokeBox({ detail, speech }: { detail: Hsk1CharacterBreakdown
                 <span className="tb-char-meaning">“{detail.meaningVi}”</span>
               </h4>
             </div>
-            <SpeakButton speech={speech} text={detail.character} label={`Nghe chữ ${detail.character}`} />
+            <SpeakButton
+              speech={speech}
+              text={detail.character}
+              pinyin={detail.pinyin}
+              label={`Nghe chữ ${detail.character}`}
+            />
           </div>
 
           <div className="tb-char-meta-grid">
@@ -450,8 +573,12 @@ function CharacterStrokeBox({ detail, speech }: { detail: Hsk1CharacterBreakdown
   );
 }
 
-export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?: 1 | 3 }) {
-  const bundle = lessonNumber === 3 ? LESSON_3_BUNDLE : LESSON_1_BUNDLE;
+export default function Hsk1Lesson1Slides({
+  lessonNumber = 1,
+}: {
+  lessonNumber?: SupportedHsk1LessonNumber;
+}) {
+  const bundle = ALL_LESSON_BUNDLES[lessonNumber] ?? LESSON_1_BUNDLE;
   const { meta, speakers, objectives, textSlides, vocabulary, tongueTwister, quiz, slideMeta, pages, tipAvatarCrop } =
     bundle;
 
@@ -468,19 +595,169 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
   const [previewPage, setPreviewPage] = useState<number | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
 
+  // Trình phát Audio gốc chuẩn phòng thu của giáo trình 《新HSK教程 1》 (1-1.mp3 .. 5-6.mp3)
+  const officialAudioRef = useRef<HTMLAudioElement | null>(null);
+  const [activeTrackId, setActiveTrackId] = useState<string | null>(null);
+  const [isTrackPlaying, setIsTrackPlaying] = useState(false);
+  const [trackTime, setTrackTime] = useState(0);
+  const [trackDuration, setTrackDuration] = useState(0);
+
+  const stopOfficialAudio = () => {
+    if (officialAudioRef.current) {
+      officialAudioRef.current.pause();
+      officialAudioRef.current.currentTime = 0;
+    }
+    setIsTrackPlaying(false);
+    setActiveTrackId(null);
+    setTrackTime(0);
+    setTrackDuration(0);
+  };
+
+  const toggleOfficialTrack = (trackId: string) => {
+    const metaTrack = HSK1_OFFICIAL_AUDIO_TRACKS[trackId];
+    if (!metaTrack) return;
+
+    stop(); // Dừng TTS nếu đang đọc
+
+    if (activeTrackId === trackId && officialAudioRef.current) {
+      if (isTrackPlaying) {
+        officialAudioRef.current.pause();
+        setIsTrackPlaying(false);
+      } else {
+        officialAudioRef.current.playbackRate = speechRate < 0.75 ? 0.78 : 1.0;
+        officialAudioRef.current.play().catch(() => setIsTrackPlaying(false));
+        setIsTrackPlaying(true);
+      }
+      return;
+    }
+
+    if (officialAudioRef.current) {
+      officialAudioRef.current.pause();
+      officialAudioRef.current = null;
+    }
+
+    const audio = new Audio(metaTrack.localSrc);
+    officialAudioRef.current = audio;
+    audio.playbackRate = speechRate < 0.75 ? 0.78 : 1.0;
+    setActiveTrackId(trackId);
+    setTrackTime(0);
+    setTrackDuration(0);
+    setIsTrackPlaying(true);
+
+    audio.onloadedmetadata = () => {
+      setTrackDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
+    };
+    audio.ontimeupdate = () => {
+      setTrackTime(audio.currentTime);
+    };
+    audio.onended = () => {
+      setIsTrackPlaying(false);
+      setTrackTime(0);
+    };
+    audio.onerror = () => {
+      setIsTrackPlaying(false);
+    };
+    audio.play().catch(() => {
+      setIsTrackPlaying(false);
+    });
+  };
+
+  const seekOfficialTrack = (trackId: string, seconds: number) => {
+    if (activeTrackId === trackId && officialAudioRef.current) {
+      officialAudioRef.current.currentTime = seconds;
+      setTrackTime(seconds);
+    }
+  };
+
+  useEffect(() => {
+    if (officialAudioRef.current) {
+      officialAudioRef.current.playbackRate = speechRate < 0.75 ? 0.78 : 1.0;
+    }
+  }, [speechRate]);
+
   useEffect(() => {
     stop();
+    stopOfficialAudio();
     setSlideIndex(0);
     setVisitedSlides([0]);
     setSelectedWord(null);
     setPreviewPage(null);
     setQuizAnswers({});
+    return () => {
+      if (officialAudioRef.current) {
+        officialAudioRef.current.pause();
+        officialAudioRef.current = null;
+      }
+    };
   }, [lessonNumber, stop]);
 
   const vocabById = new Map(vocabulary.map((v) => [v.id, v]));
 
+  const formatClock = (sec: number) => {
+    if (!Number.isFinite(sec) || sec < 0) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  /** Thanh trình phát file Audio MP3 gốc của giáo trình 《新HSK教程 1》 */
+  const renderOfficialTrackPlayer = (trackId: string, compact = false) => {
+    const trackMeta = HSK1_OFFICIAL_AUDIO_TRACKS[trackId];
+    if (!trackMeta) return null;
+    const isCurrent = activeTrackId === trackId;
+    const playing = isCurrent && isTrackPlaying;
+    const currentSec = isCurrent ? trackTime : 0;
+    const totalSec = isCurrent && trackDuration > 0 ? trackDuration : 0;
+
+    return (
+      <div className={`tb-official-player${compact ? ' is-compact' : ''}${playing ? ' is-playing' : ''}`}>
+        <button
+          type="button"
+          className="tb-official-play-btn"
+          onClick={() => toggleOfficialTrack(trackId)}
+          title={playing ? `Tạm dừng Audio gốc ${trackMeta.fileName}` : `Phát Audio gốc ${trackMeta.fileName}`}
+        >
+          <Icon name={playing ? 'stop' : 'play'} size={14} />
+          <span>{playing ? 'Tạm dừng' : 'Phát Audio gốc'}</span>
+        </button>
+
+        <div className="tb-official-info">
+          <div className="tb-official-title-row">
+            <span className="tb-official-file-badge">🎧 {trackMeta.fileName}</span>
+            <strong className="tb-official-title">{trackMeta.titleVi}</strong>
+            <span className="tb-official-time">
+              {formatClock(currentSec)}
+              {totalSec > 0 ? ` / ${formatClock(totalSec)}` : ''}
+            </span>
+          </div>
+          <input
+            type="range"
+            className="tb-official-slider"
+            min={0}
+            max={totalSec > 0 ? totalSec : 100}
+            step={0.1}
+            value={currentSec}
+            disabled={!isCurrent || totalSec <= 0}
+            onChange={(e) => seekOfficialTrack(trackId, Number(e.target.value))}
+            aria-label={`Thanh tua Audio gốc ${trackMeta.fileName}`}
+          />
+        </div>
+
+        <a
+          href={trackMeta.localSrc}
+          download={trackMeta.fileName}
+          className="tb-official-download"
+          title={`Tải file ${trackMeta.fileName}`}
+        >
+          ⬇ MP3
+        </a>
+      </div>
+    );
+  };
+
   const goToSlide = (index: number) => {
     stop();
+    stopOfficialAudio();
     setSelectedWord(null);
     const bounded = Math.max(0, Math.min(slideMeta.length - 1, index));
     setSlideIndex(bounded);
@@ -492,17 +769,22 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
 
   const openWordDetailSlide = (word: Hsk1VocabEntry) => {
     stop();
+    stopOfficialAudio();
     setSelectedWord(word);
     if (stageRef.current && stageRef.current.getBoundingClientRect().top < 0) {
       stageRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
-  const playSingleText = (text: string, key: string, rateOverride?: number) => {
+  const playSingleText = (text: string, key: string, rateOverride?: number, pinyinHint?: string) => {
     if (speech.activeKey === key) {
       stop();
     } else {
-      speak([{ text, voice: 0 }], { key, rate: rateOverride ?? speechRate });
+      speak([{ text, pinyin: pinyinHint, voice: 0 }], {
+        key,
+        rate: rateOverride ?? speechRate,
+        pinyin: pinyinHint,
+      });
     }
   };
 
@@ -514,6 +796,7 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
     }
     const items = textSlide.turns.map((turn) => ({
       text: turn.hanzi,
+      pinyin: turn.pinyin,
       voice: speakers[turn.speakerId]?.voiceIndex ?? 0,
     }));
     speak(items, { key, rate: speechRate });
@@ -525,7 +808,7 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
       return;
     }
     speak(
-      words.map((w, i) => ({ text: w.hanzi, voice: i % 2 })),
+      words.map((w, i) => ({ text: w.hanzi, pinyin: w.pinyin, voice: i % 2 })),
       { key, rate: speechRate },
     );
   };
@@ -728,11 +1011,30 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
             <span>{showMeaning ? 'Đọc to đoạn hội thoại.' : 'Read the dialogue aloud.'}</span>
             <button
               type="button"
-              className={`tb-audio-track-pill${isPlayingAll ? ' is-playing' : ''}`}
-              onClick={() => playDialogueSlide(textSlide)}
+              className={`tb-audio-track-pill${activeTrackId === textSlide.audioTrackLabel && isTrackPlaying ? ' is-playing' : ''}`}
+              onClick={() => toggleOfficialTrack(textSlide.audioTrackLabel)}
             >
-              <Icon name={isPlayingAll ? 'stop' : 'volume'} size={14} />
-              <span>{isPlayingAll ? 'Đang đọc...' : `Nghe bài khóa (${textSlide.audioTrackLabel})`}</span>
+              <Icon
+                name={activeTrackId === textSlide.audioTrackLabel && isTrackPlaying ? 'stop' : 'volume'}
+                size={14}
+              />
+              <span>
+                {activeTrackId === textSlide.audioTrackLabel && isTrackPlaying
+                  ? `Đang phát Audio gốc (${textSlide.audioTrackLabel}.mp3)`
+                  : `🎧 Nghe Audio gốc (${textSlide.audioTrackLabel}.mp3)`}
+              </span>
+            </button>
+            <button
+              type="button"
+              className={`tb-audio-track-pill is-compact${isPlayingAll ? ' is-playing' : ''}`}
+              onClick={() => {
+                stopOfficialAudio();
+                playDialogueSlide(textSlide);
+              }}
+              title="Đọc tự động từng câu kèm hiệu ứng sáng câu đang đọc"
+            >
+              <Icon name={isPlayingAll ? 'stop' : 'play'} size={13} />
+              <span>{isPlayingAll ? 'Dừng đọc từng câu' : 'Đọc từng câu (Highlight)'}</span>
             </button>
           </div>
 
@@ -745,6 +1047,9 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
             </Toggle>
           </div>
         </div>
+
+        {/* Trình phát file Audio MP3 gốc của Bài khóa */}
+        {renderOfficialTrackPlayer(textSlide.audioTrackLabel)}
 
         {/* Hộp 小语助力 Xiaoyu's Tip (nếu có, ví dụ Bài 1 chữ 您, Bài 3 chữ 谁) */}
         {textSlide.xiaoyuTip && (
@@ -907,15 +1212,31 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
           <span className="tb-newwords-en">New Words</span>
           <button
             type="button"
-            className={`tb-audio-track-pill is-compact${speech.activeKey === audioKey ? ' is-playing' : ''}`}
-            onClick={() => playVocabList(allWords, audioKey)}
+            className={`tb-audio-track-pill is-compact${activeTrackId === textSlide.newWordsAudioLabel && isTrackPlaying ? ' is-playing' : ''}`}
+            onClick={() => toggleOfficialTrack(textSlide.newWordsAudioLabel)}
+            title={`Phát file Audio gốc ${textSlide.newWordsAudioLabel}.mp3 của mục Từ mới`}
           >
-            <Icon name={speech.activeKey === audioKey ? 'stop' : 'volume'} size={13} />
-            <span>{textSlide.newWordsAudioLabel}</span>
+            <Icon
+              name={activeTrackId === textSlide.newWordsAudioLabel && isTrackPlaying ? 'stop' : 'volume'}
+              size={13}
+            />
+            <span>🎧 {textSlide.newWordsAudioLabel}.mp3</span>
+          </button>
+          <button
+            type="button"
+            className={`tb-audio-track-pill is-compact${speech.activeKey === audioKey ? ' is-playing' : ''}`}
+            onClick={() => {
+              stopOfficialAudio();
+              playVocabList(allWords, audioKey);
+            }}
+          >
+            <Icon name={speech.activeKey === audioKey ? 'stop' : 'play'} size={12} />
+            <span>Đọc lần lượt</span>
           </button>
         </header>
 
         <div className="tb-newwords-body">
+          {renderOfficialTrackPlayer(textSlide.newWordsAudioLabel, true)}
           <ul className="tb-newwords-list">
             {regularWords.map((word) => (
               <li key={word.id} className="tb-newword-row">
@@ -937,6 +1258,7 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
                 <SpeakButton
                   speech={speech}
                   text={word.hanzi}
+                  pinyin={word.pinyin}
                   rate={speechRate}
                   speakKey={`nw-l${bundle.lessonNumber}-${word.id}`}
                   label={`Nghe từ ${word.hanzi}`}
@@ -970,6 +1292,7 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
                     <SpeakButton
                       speech={speech}
                       text={word.hanzi}
+                      pinyin={word.pinyin}
                       rate={speechRate}
                       speakKey={`nw-l${bundle.lessonNumber}-${word.id}`}
                       label={`Nghe từ ${word.hanzi}`}
@@ -1072,7 +1395,7 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
                 <button
                   type="button"
                   className={`tb-big-speak-btn${speech.activeKey === `hero-${word.id}` ? ' is-active' : ''}`}
-                  onClick={() => playSingleText(word.hanzi, `hero-${word.id}`, 0.85)}
+                  onClick={() => playSingleText(word.hanzi, `hero-${word.id}`, 0.85, word.pinyin)}
                 >
                   <Icon name={speech.activeKey === `hero-${word.id}` ? 'stop' : 'volume'} size={20} />
                   <span>Nghe từ vựng</span>
@@ -1080,7 +1403,7 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
                 <button
                   type="button"
                   className="tb-slow-speak-btn"
-                  onClick={() => playSingleText(word.hanzi, `hero-slow-${word.id}`, 0.55)}
+                  onClick={() => playSingleText(word.hanzi, `hero-slow-${word.id}`, 0.55, word.pinyin)}
                 >
                   🐢 Nghe chậm
                 </button>
@@ -1179,6 +1502,14 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
         </button>
       </div>
 
+      <div className="tb-vocab-official-tracks">
+        {getOfficialLessonTracks(bundle.lessonNumber)
+          .filter((t) => t.category === 'newwords')
+          .map((t) => (
+            <div key={t.trackId}>{renderOfficialTrackPlayer(t.trackId, true)}</div>
+          ))}
+      </div>
+
       <div className="lx-vocab-table-wrap tb-vocab-table-card">
         <table className="lx-vocab-table tb-vocab-full-table">
           <thead>
@@ -1239,6 +1570,7 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
                   <SpeakButton
                     speech={speech}
                     text={word.hanzi}
+                    pinyin={word.pinyin}
                     rate={speechRate}
                     speakKey={`tbl-l${meta.lessonNumber}-${word.id}`}
                     label={`Nghe từ ${word.hanzi}`}
@@ -1290,6 +1622,7 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
         </div>
 
         <div className="tb-tongue-twister-card">
+          {renderOfficialTrackPlayer(tongueTwister.audioTrackLabel)}
           <div className="tb-tt-controls">
             <button
               type="button"
@@ -1318,7 +1651,9 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
                       key={idx}
                       type="button"
                       className={`tb-tt-char-box${w.tone === 0 ? ' is-punct' : ''}`}
-                      onClick={() => w.tone > 0 && playSingleText(w.hanzi, `tt-char-${line.id}-${idx}`, 0.7)}
+                      onClick={() =>
+                        w.tone > 0 && playSingleText(w.hanzi, `tt-char-${line.id}-${idx}`, 0.7, w.pinyin)
+                      }
                       title={w.tone > 0 ? `Bấm để nghe chữ ${w.hanzi} (${w.pinyin})` : undefined}
                     >
                       {showPinyin && <span className="tb-tt-pinyin">{w.pinyin || '\u00A0'}</span>}
@@ -1445,6 +1780,8 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
   const renderQuizSlide = () => {
     const correctCount = quiz.filter((q) => quizAnswers[q.id] === q.answer).length;
     const answeredAll = quiz.every((q) => quizAnswers[q.id] !== undefined);
+    const nextLessonNum = (bundle.lessonNumber < 5 ? bundle.lessonNumber + 1 : 1) as SupportedHsk1LessonNumber;
+    const nextLessonMeta = ALL_LESSON_BUNDLES[nextLessonNum].meta;
 
     return (
       <div className="tb-page-sheet">
@@ -1458,10 +1795,10 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
               Chọn đáp án đúng cho {quiz.length} câu hỏi dưới đây để củng cố từ vựng và ngữ pháp trọng tâm của Bài {meta.lessonNumber}.
             </p>
           </div>
-          {bundle.lessonNumber === 3 && (
-            <button type="button" className="tb-view-original-btn" onClick={() => setPreviewPage(15)}>
+          {bundle.exercisePage && (
+            <button type="button" className="tb-view-original-btn" onClick={() => setPreviewPage(bundle.exercisePage!)}>
               <Icon name="book" size={14} />
-              Xem trang bài tập gốc (015)
+              Xem trang bài tập gốc ({formatPageNum(bundle.exercisePage)})
             </button>
           )}
         </div>
@@ -1494,10 +1831,12 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
                 Xem lại Bảng từ vựng &amp; Bộ thủ
               </button>
               <Link
-                href={bundle.lessonNumber === 1 ? '/learn?level=1&lesson=3' : '/learn?level=1&lesson=1'}
+                href={`/learn?level=1&lesson=${nextLessonNum}`}
                 className="lx-button lx-button-ghost"
               >
-                {bundle.lessonNumber === 1 ? 'Chuyển sang Bài 3: 我是中国人 →' : '← Xem lại Bài 1: AI小语，你好！'}
+                {bundle.lessonNumber < 5
+                  ? `Học tiếp Bài 0${nextLessonNum}: ${nextLessonMeta.titleZh} →`
+                  : '← Ôn lại từ Bài 01: AI小语，你好！'}
               </Link>
               <Link href="/review" className="lx-button lx-button-ghost">
                 Ôn tập Flashcard HSK 1
@@ -1514,22 +1853,52 @@ export default function Hsk1Lesson1Slides({ lessonNumber = 1 }: { lessonNumber?:
 
   return (
     <div className="tb-deck-wrapper">
-      {/* Thanh chuyển nhanh Bài 1 / Bài 3 trong giáo trình 《新HSK教程 1》 */}
+      {/* Thanh chuyển nhanh Bài 1, 2, 3, 4, 5 trong giáo trình 《新HSK教程 1》 */}
       <nav className="tb-lesson-switcher" aria-label="Chọn bài học HSK 1 (3.0)">
         <span className="tb-switcher-label">Giáo trình 《新HSK教程 1》:</span>
-        <Link
-          href="/learn?level=1&lesson=1"
-          className={`tb-switcher-pill${bundle.lessonNumber === 1 ? ' is-active' : ''}`}
-        >
-          <strong>Bài 01:</strong> <span lang="zh-CN">AI小语，你好！</span> (Chào AI Tiểu Ngữ!)
-        </Link>
-        <Link
-          href="/learn?level=1&lesson=3"
-          className={`tb-switcher-pill${bundle.lessonNumber === 3 ? ' is-active' : ''}`}
-        >
-          <strong>Bài 03:</strong> <span lang="zh-CN">我是中国人</span> (Tôi là người Trung Quốc)
-        </Link>
+        {([1, 2, 3, 4, 5] as const).map((num) => {
+          const item = ALL_LESSON_BUNDLES[num].meta;
+          return (
+            <Link
+              key={num}
+              href={`/learn?level=1&lesson=${num}`}
+              className={`tb-switcher-pill${bundle.lessonNumber === num ? ' is-active' : ''}`}
+            >
+              <strong>Bài 0{num}:</strong> <span lang="zh-CN">{item.titleZh}</span> ({item.titleVi})
+            </Link>
+          );
+        })}
       </nav>
+
+      {/* Danh sách toàn bộ Mục Audio gốc (MP3) của Bài học hiện tại */}
+      <section className="tb-lesson-audio-strip" aria-label={`Danh mục Audio gốc Bài ${meta.lessonNumber}`}>
+        <div className="tb-audio-strip-head">
+          <span className="tb-audio-strip-badge">🎧 Audio gốc Giáo trình Bài {meta.lessonNumber}</span>
+          <div className="tb-audio-strip-chips">
+            {getOfficialLessonTracks(bundle.lessonNumber).map((track) => {
+              const active = activeTrackId === track.trackId && isTrackPlaying;
+              return (
+                <button
+                  key={track.trackId}
+                  type="button"
+                  className={`tb-audio-chip${active ? ' is-playing' : ''}${activeTrackId === track.trackId ? ' is-selected' : ''}`}
+                  onClick={() => toggleOfficialTrack(track.trackId)}
+                  title={track.titleVi}
+                >
+                  <Icon name={active ? 'stop' : 'volume'} size={13} />
+                  <strong>{track.fileName}</strong>
+                  <span>{track.titleVi.replace(/^Bài \d+ · /, '')}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        {activeTrackId && HSK1_OFFICIAL_AUDIO_TRACKS[activeTrackId]?.lessonNumber === bundle.lessonNumber && (
+          <div className="tb-audio-strip-active">
+            {renderOfficialTrackPlayer(activeTrackId, true)}
+          </div>
+        )}
+      </section>
 
       {/* Thanh Stepper chọn Slide 1..6 */}
       <section className="lx-card lx-steps tb-slide-stepper" aria-label="Danh sách Slide bài giảng">

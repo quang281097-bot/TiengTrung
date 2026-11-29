@@ -10,6 +10,7 @@ import '../../styles/vocabulary.css';
 import { useEffect, type ReactNode } from 'react';
 
 import { mobileNav } from '../../data/homeData';
+import FloatingDictionaryChat from '../vocabulary/FloatingDictionaryChat';
 import MobileBottomNav from './MobileBottomNav';
 import Sidebar from './Sidebar';
 import TopHeader from './TopHeader';
@@ -55,6 +56,7 @@ function ShellLayout({ children }: { children: ReactNode }) {
       </div>
 
       <MobileBottomNav items={mobileNav} />
+      <FloatingDictionaryChat />
     </div>
   );
 }

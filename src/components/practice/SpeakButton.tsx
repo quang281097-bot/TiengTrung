@@ -6,6 +6,7 @@ import Icon from '../ui/Icon';
 export default function SpeakButton({
   speech,
   text,
+  pinyin,
   label,
   speakKey,
   rate,
@@ -14,6 +15,7 @@ export default function SpeakButton({
 }: {
   speech: ChineseSpeech;
   text: string;
+  pinyin?: string;
   label: string;
   speakKey?: string;
   rate?: number;
@@ -27,7 +29,7 @@ export default function SpeakButton({
     <button
       type="button"
       className={`lx-speak${active ? ' is-active' : ''}${small ? ' is-small' : ''}`}
-      onClick={() => (active ? speech.stop() : speech.speak([{ text, voice }], { key, rate }))}
+      onClick={() => (active ? speech.stop() : speech.speak([{ text, pinyin, voice }], { key, rate, pinyin }))}
       disabled={!speech.supported}
       aria-label={active ? 'Dừng đọc' : label}
       title={active ? 'Dừng đọc' : label}

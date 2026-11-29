@@ -4,11 +4,22 @@ import Hsk1Lesson1Slides from '../../../components/practice/Hsk1Lesson1Slides';
 import PracticeHeader from '../../../components/practice/PracticeHeader';
 import LessonPlayer from '../../../components/practice/LessonPlayer';
 import Icon from '../../../components/ui/Icon';
-import { HSK1_L1_META } from '../../../data/hsk1Lesson1Data';
-import { HSK1_L3_META } from '../../../data/hsk1Lesson3Data';
+import { HSK1_L1_META, HSK1_L1_VOCABULARY } from '../../../data/hsk1Lesson1Data';
+import { HSK1_L2_META, HSK1_L2_VOCABULARY } from '../../../data/hsk1Lesson2Data';
+import { HSK1_L3_META, HSK1_L3_VOCABULARY } from '../../../data/hsk1Lesson3Data';
+import { HSK1_L4_META, HSK1_L4_VOCABULARY } from '../../../data/hsk1Lesson4Data';
+import { HSK1_L5_META, HSK1_L5_VOCABULARY } from '../../../data/hsk1Lesson5Data';
 import { hsk1Lesson, lesson } from '../../../data/practiceData';
 
 export const metadata = { title: 'Học ngay · Giáo trình HSK 1 (3.0) 《新HSK教程 1》' };
+
+const HSK1_LESSONS_MAP = {
+  1: { meta: HSK1_L1_META, vocabCount: HSK1_L1_VOCABULARY.length },
+  2: { meta: HSK1_L2_META, vocabCount: HSK1_L2_VOCABULARY.length },
+  3: { meta: HSK1_L3_META, vocabCount: HSK1_L3_VOCABULARY.length },
+  4: { meta: HSK1_L4_META, vocabCount: HSK1_L4_VOCABULARY.length },
+  5: { meta: HSK1_L5_META, vocabCount: HSK1_L5_VOCABULARY.length },
+} as const;
 
 export default function LearnPage({ searchParams }: { searchParams: { level?: string; lesson?: string } }) {
   const requestedLesson = Number(searchParams.lesson ?? '1');
@@ -16,9 +27,9 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
   const isHsk2 = searchParams.level === '2';
   const lessonData = isHsk2 ? lesson : hsk1Lesson;
 
-  if (!isHsk2 && (lessonNumber === 1 || lessonNumber === 3)) {
-    const activeMeta = lessonNumber === 3 ? HSK1_L3_META : HSK1_L1_META;
-    const vocabCount = lessonNumber === 3 ? 22 : 13;
+  if (!isHsk2 && lessonNumber >= 1 && lessonNumber <= 5) {
+    const typedNum = lessonNumber as 1 | 2 | 3 | 4 | 5;
+    const { meta: activeMeta, vocabCount } = HSK1_LESSONS_MAP[typedNum];
     return (
       <>
         <PracticeHeader
@@ -28,12 +39,12 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
           description="Bài giảng Slide tương tác chuẩn thiết kế giáo trình 《新HSK教程 1》 (HSK 3.0): Bài khóa 1–3 kèm hình minh họa gốc, bật/tắt Pinyin & nghĩa tiếng Việt ngay trong bài khóa, loa nghe từng câu, bảng từ vựng và slide phân tích chi tiết bộ thủ, thứ tự nét viết, mẹo nhớ."
           aside={<span className="lx-date">6 Slide · {vocabCount} từ mới</span>}
         />
-        <Hsk1Lesson1Slides lessonNumber={lessonNumber} />
+        <Hsk1Lesson1Slides lessonNumber={typedNum} />
       </>
     );
   }
 
-  if (!isHsk2 && lessonNumber > 1) {
+  if (!isHsk2 && lessonNumber > 5) {
     return (
       <>
         <PracticeHeader
@@ -43,15 +54,14 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
         />
         <section className="lx-card lx-stage" aria-live="polite">
           <p className="lx-stage-intro">
-            Bạn có thể chọn Bài 1 hoặc Bài 3 đã có đầy đủ Slide bài giảng tương tác chuẩn sách giáo trình 《新HSK教程 1》.
+            Bạn có thể chọn Bài 1 đến Bài 5 đã có đầy đủ Slide bài giảng tương tác chuẩn sách giáo trình 《新HSK教程 1》:
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <Link href="/learn?level=1&lesson=1" className="lx-button">
-              Mở Bài 1: AI小语，你好！
-            </Link>
-            <Link href="/learn?level=1&lesson=3" className="lx-button">
-              Mở Bài 3: 我是中国人
-            </Link>
+            {([1, 2, 3, 4, 5] as const).map((num) => (
+              <Link key={num} href={`/learn?level=1&lesson=${num}`} className="lx-button">
+                Bài 0{num}: {HSK1_LESSONS_MAP[num].meta.titleZh}
+              </Link>
+            ))}
           </div>
         </section>
       </>

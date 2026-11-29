@@ -3986,3 +3986,200 @@ button.lx-button {
 .tb-grammar-note-vi {
   margin-top: 4px !important;
 }
+
+/* ---------- Trình phát Audio MP3 gốc Giáo trình 《新HSK教程 1》 ---------- */
+.tb-lesson-audio-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid #ead3bc;
+  border-radius: 12px;
+  background: #fff9f2;
+}
+
+.tb-audio-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tb-audio-strip-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fde8e6;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #b91c1c;
+  white-space: nowrap;
+}
+
+.tb-audio-strip-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.tb-audio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid #e2c5ab;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  color: #334155;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.tb-audio-chip strong {
+  color: #c8241b;
+  font-weight: 700;
+}
+
+.tb-audio-chip span {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--lx-ink-soft);
+}
+
+.tb-audio-chip:hover,
+.tb-audio-chip.is-selected {
+  border-color: #c8241b;
+  background: #fff2f0;
+}
+
+.tb-audio-chip.is-playing {
+  border-color: #c8241b;
+  background: #c8241b;
+  color: #fff;
+}
+
+.tb-audio-chip.is-playing strong,
+.tb-audio-chip.is-playing span {
+  color: #fff;
+}
+
+.tb-official-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1.5px solid #e6c6a8;
+  border-radius: 12px;
+  background: #fffdf9;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.tb-official-player.is-compact {
+  padding: 8px 11px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.tb-official-player.is-playing {
+  border-color: #c8241b;
+  background: #fff7f5;
+}
+
+.tb-official-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #c8241b;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.tb-official-play-btn:hover {
+  background: #9e1912;
+}
+
+.tb-official-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 180px;
+}
+
+.tb-official-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.tb-official-file-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fde8e6;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.tb-official-title {
+  color: var(--lx-ink);
+  font-weight: 600;
+  flex: 1;
+  min-width: 120px;
+}
+
+.tb-official-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--lx-muted);
+}
+
+.tb-official-slider {
+  width: 100%;
+  height: 5px;
+  accent-color: #c8241b;
+  cursor: pointer;
+}
+
+.tb-official-slider:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.tb-official-download {
+  padding: 5px 10px;
+  border: 1px solid var(--lx-line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--lx-ink-soft);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.tb-official-download:hover {
+  border-color: #c8241b;
+  color: #c8241b;
+}
+
+.tb-vocab-official-tracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.tb-vocab-official-tracks .tb-official-player.is-compact {
+  margin-bottom: 0;
+}
