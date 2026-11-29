@@ -28,7 +28,10 @@ async function findLessonId(courseSlug: string, lessonNumber: number) {
     `SELECT lesson.id
      FROM khoa_hoc AS course
      JOIN bai_hoc AS lesson ON lesson.course_id = course.id
-     WHERE course.slug = $1 AND lesson.number = $2`,
+     WHERE course.slug = $1
+       AND lesson.number = $2
+       AND course.is_published
+       AND lesson.is_published`,
     [courseSlug, lessonNumber],
   );
   return result.rows[0]?.id ?? null;

@@ -1,3 +1,5 @@
+import { courseLevels } from './homeData';
+
 export type StatItem = {
   label: string;
   value: string;
@@ -13,6 +15,7 @@ export type FeatureCard = {
   cta: string;
   href?: string;
   tone?: 'primary' | 'neutral' | 'success';
+  locked?: boolean;
 };
 
 export type FeatureSection = {
@@ -198,18 +201,23 @@ export const hskPageData: FeaturePageConfig = {
   primaryAction: { label: 'Vào ôn tập HSK', href: '/review' },
   secondaryAction: { label: 'Luyện đọc HSK', href: '/practice' },
   stats: [
-    { label: 'Mức hiện tại', value: 'HSK 2', hint: 'đang học' },
+    { label: 'Mức hiện tại', value: 'HSK 1', hint: 'đang học' },
     { label: 'Từ vựng', value: '600+', hint: 'đã ghi nhớ' },
     { label: 'Đạt mục tiêu', value: '75%', hint: 'tiến độ' },
   ],
   sections: [
     {
-      title: 'Đường cong HSK',
-      cards: [
-        { id: 'hsk-1', title: 'HSK 1', subtitle: 'Hoàn thành', meta: 'Đã xong', cta: 'Xem lại', href: '/review?deck=hsk-1', tone: 'success' },
-        { id: 'hsk-2', title: 'HSK 2', subtitle: 'Đang học', meta: 'Bạn đang ở đây', cta: 'Tiếp tục', href: '/review?deck=hsk-2', tone: 'primary' },
-        { id: 'hsk-3', title: 'HSK 3', subtitle: 'Khóa tiếp theo', meta: 'Mở khóa lộ trình', cta: 'Khám phá', href: '/review?deck=hsk-3', tone: 'neutral' },
-      ],
+      title: 'Các khóa học HSK',
+      cards: courseLevels.map((level) => ({
+        id: level.id,
+        title: level.label,
+        subtitle: level.locked ? 'Đang biên soạn' : 'Đang mở',
+        meta: level.locked ? 'Chưa mở khóa' : 'Bài 1–15',
+        cta: level.locked ? 'Sắp ra mắt' : 'Vào học',
+        href: level.href,
+        tone: level.locked ? 'neutral' : 'primary',
+        locked: level.locked,
+      })),
     },
   ],
 };

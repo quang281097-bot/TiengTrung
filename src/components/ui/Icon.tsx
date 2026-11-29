@@ -27,6 +27,7 @@ export type IconName =
   | 'bulb'
   | 'menu'
   | 'panel-left'
+  | 'lock'
   | 'x';
 
 const paths: Record<IconName, JSX.Element> = {
@@ -138,6 +139,12 @@ const paths: Record<IconName, JSX.Element> = {
     <>
       <path d="M9 18h6M10 22h4" />
       <path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3" />
     </>
   ),
   x: <path d="M18 6 6 18M6 6l12 12" />,

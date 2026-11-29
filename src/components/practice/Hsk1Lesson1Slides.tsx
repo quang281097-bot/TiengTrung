@@ -873,14 +873,21 @@ export default function Hsk1Lesson1Slides({
     }
   };
 
-  const playSingleText = (text: string, key: string, rateOverride?: number, pinyinHint?: string) => {
+  const playSingleText = (
+    text: string,
+    key: string,
+    rateOverride?: number,
+    pinyinHint?: string,
+    mode?: 'auto' | 'pinyin',
+  ) => {
     if (speech.activeKey === key) {
       stop();
     } else {
-      speak([{ text, pinyin: pinyinHint, voice: 0 }], {
+      speak([{ text, pinyin: pinyinHint, mode, voice: 0 }], {
         key,
         rate: rateOverride ?? speechRate,
         pinyin: pinyinHint,
+        mode,
       });
     }
   };
@@ -1734,18 +1741,18 @@ export default function Hsk1Lesson1Slides({
               }}
             >
               <Icon name={speech.activeKey === 'tt-normal' ? 'stop' : 'volume'} size={14} />
-              <span>Nghe cả bài vè (Tốc độ chuẩn)</span>
+              <span>Đọc mẫu cả bài (Tốc độ chuẩn)</span>
             </button>
             <button
               type="button"
               className={`tb-audio-track-pill${speech.activeKey === 'tt-slow' ? ' is-playing' : ''}`}
               onClick={() => {
                 stopOfficialAudio();
-                playSingleText(ttFullText, 'tt-slow', 0.55, ttFullPinyin);
+                playSingleText(ttFullText, 'tt-slow', 0.65, ttFullPinyin);
               }}
             >
               <Icon name={speech.activeKey === 'tt-slow' ? 'stop' : 'volume'} size={14} />
-              <span>🐢 Nghe chậm từng chữ (0.55x)</span>
+              <span>🐢 Đọc chậm từng chữ</span>
             </button>
           </div>
 
@@ -1761,10 +1768,10 @@ export default function Hsk1Lesson1Slides({
                       onClick={() => {
                         if (w.tone > 0) {
                           stopOfficialAudio();
-                          playSingleText(w.hanzi, `tt-char-${line.id}-${idx}`, 0.7, w.pinyin);
+                          playSingleText(w.hanzi, `tt-char-${line.id}-${idx}`, 0.8, w.pinyin, 'pinyin');
                         }
                       }}
-                      title={w.tone > 0 ? `Bấm để nghe chữ ${w.hanzi} (${w.pinyin})` : undefined}
+                      title={w.tone > 0 ? `Bấm để nghe âm Pinyin: ${w.pinyin} (${w.hanzi})` : undefined}
                     >
                       {showPinyin && <span className="tb-tt-pinyin">{w.pinyin || '\u00A0'}</span>}
                       <span className="tb-tt-hanzi" lang="zh-CN">
@@ -1854,7 +1861,15 @@ export default function Hsk1Lesson1Slides({
                   key={t.tone}
                   type="button"
                   className={`tb-tone-card${speech.activeKey === `tone-${t.tone}` ? ' is-active' : ''}`}
-                  onClick={() => playSingleText(t.hanzi, `tone-${t.tone}`, 0.75)}
+                  onClick={() => {
+                    stopOfficialAudio();
+                    playSingleText(
+                      t.hanzi,
+                      `tone-${t.tone}`,
+                      0.8,
+                      t.hanzi.length === 1 ? t.mark.split(' ')[0] : undefined,
+                    );
+                  }}
                 >
                   <div className="tb-tone-top">
                     <span className="tb-tone-badge">Mẫu {t.tone}</span>

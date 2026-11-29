@@ -37,8 +37,9 @@ export async function POST(_request: Request, { params }: RouteContext) {
     const prev = await client.query<{ completed: boolean; estMinutes: number }>(
       `SELECT (p.completed_at IS NOT NULL) AS completed, coalesce(r.est_minutes, 4)::int AS "estMinutes"
        FROM bai_doc r
-       LEFT JOIN tien_do_bai_doc p ON p.reading_id = r.id AND p.user_id = $1
-       WHERE r.id = $2`,
+      JOIN khoa_hoc c ON c.id = r.course_id
+      LEFT JOIN tien_do_bai_doc p ON p.reading_id = r.id AND p.user_id = $1
+      WHERE r.id = $2 AND c.is_published AND r.is_published`,
       [user.id, readingId],
     );
 
@@ -94,8 +95,9 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
               ((p.completed_at AT TIME ZONE user_tz($1))::date = local_today($1)) AS "completedToday",
               coalesce(r.est_minutes, 4)::int AS "estMinutes"
        FROM bai_doc r
-       LEFT JOIN tien_do_bai_doc p ON p.reading_id = r.id AND p.user_id = $1
-       WHERE r.id = $2`,
+      JOIN khoa_hoc c ON c.id = r.course_id
+      LEFT JOIN tien_do_bai_doc p ON p.reading_id = r.id AND p.user_id = $1
+      WHERE r.id = $2 AND c.is_published AND r.is_published`,
       [user.id, readingId],
     );
 

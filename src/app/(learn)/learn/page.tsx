@@ -9,7 +9,8 @@ import { HSK1_L2_META, HSK1_L2_VOCABULARY } from '../../../data/hsk1Lesson2Data'
 import { HSK1_L3_META, HSK1_L3_VOCABULARY } from '../../../data/hsk1Lesson3Data';
 import { HSK1_L4_META, HSK1_L4_VOCABULARY } from '../../../data/hsk1Lesson4Data';
 import { HSK1_L5_META, HSK1_L5_VOCABULARY } from '../../../data/hsk1Lesson5Data';
-import { hsk1Lesson, lesson } from '../../../data/practiceData';
+import { courseLevels } from '../../../data/homeData';
+import { hsk1Lesson } from '../../../data/practiceData';
 
 export const metadata = { title: 'Học ngay · Giáo trình HSK 1 (3.0) 《新HSK教程 1》' };
 
@@ -24,10 +25,40 @@ const HSK1_LESSONS_MAP = {
 export default function LearnPage({ searchParams }: { searchParams: { level?: string; lesson?: string } }) {
   const requestedLesson = Number(searchParams.lesson ?? '1');
   const lessonNumber = Number.isInteger(requestedLesson) && requestedLesson >= 1 && requestedLesson <= 15 ? requestedLesson : 1;
-  const isHsk2 = searchParams.level === '2';
-  const lessonData = isHsk2 ? lesson : hsk1Lesson;
+  const requestedLevel = Number(searchParams.level ?? '1');
 
-  if (!isHsk2 && lessonNumber >= 1 && lessonNumber <= 5) {
+  if (!Number.isInteger(requestedLevel) || requestedLevel < 1 || requestedLevel > 6) {
+    return (
+      <>
+        <PracticeHeader eyebrow="Khóa học" title="Không tìm thấy khóa học" description="Vui lòng chọn một khóa HSK từ 1 đến 6." />
+      </>
+    );
+  }
+
+  const selectedCourse = courseLevels.find((course) => course.id === `hsk${requestedLevel}`);
+  if (selectedCourse?.locked) {
+    return (
+      <>
+        <PracticeHeader
+          eyebrow={`HSK ${requestedLevel} · Khóa học`}
+          title={`HSK ${requestedLevel} đang được biên soạn`}
+          description="Khóa học này chưa mở. Hiện tại bạn có thể bắt đầu với các bài giảng HSK 1."
+        />
+        <section className="lx-card lx-stage" aria-live="polite">
+          <div className="lx-course-lock-icon" aria-hidden="true"><Icon name="lock" size={22} /></div>
+          <p className="lx-stage-intro">Nội dung HSK {requestedLevel} sẽ được mở khi hoàn thiện giáo trình và bài tập.</p>
+          <Link href="/learn?level=1&lesson=1" className="lx-button">
+            Học HSK 1
+            <Icon name="arrow-right" size={15} />
+          </Link>
+        </section>
+      </>
+    );
+  }
+
+  const lessonData = hsk1Lesson;
+
+  if (lessonNumber >= 1 && lessonNumber <= 5) {
     const typedNum = lessonNumber as 1 | 2 | 3 | 4 | 5;
     const { meta: activeMeta, vocabCount } = HSK1_LESSONS_MAP[typedNum];
     return (
@@ -44,7 +75,7 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
     );
   }
 
-  if (!isHsk2 && lessonNumber > 5) {
+  if (lessonNumber > 5) {
     return (
       <>
         <PracticeHeader

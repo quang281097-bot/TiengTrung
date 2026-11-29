@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 
 import { courseLevels, examNav, primaryNav, skillNav } from '../../data/homeData';
 import type { NavLink } from '../../data/homeData';
@@ -28,7 +28,7 @@ function NavItem({ item, pathname }: { item: NavLink; pathname: string }) {
   );
 }
 
-export default function Sidebar() {
+function SidebarInner() {
   const pathname = usePathname() ?? '/';
   const searchParams = useSearchParams();
   const [coursesOpen, setCoursesOpen] = useState(true);
@@ -92,11 +92,19 @@ export default function Sidebar() {
                     <div className={level.lessons ? 'lx-course-level-row' : undefined}>
                       <Link
                         href={level.href}
-                        className={`lx-subnav-item${isCurrent ? ' is-current' : ''}`}
+                        className={`lx-subnav-item${isCurrent ? ' is-current' : ''}${level.locked ? ' is-locked' : ''}`}
                         aria-current={isCurrent ? 'page' : undefined}
+                        aria-disabled={level.locked || undefined}
+                        tabIndex={level.locked ? -1 : undefined}
+                        onClick={level.locked ? (event) => event.preventDefault() : undefined}
+                        title={level.locked ? 'Khóa học đang được biên soạn' : undefined}
                       >
                         <span>{level.label}</span>
-                        {isCurrent && <small>Đang học</small>}
+                        {level.locked ? (
+                          <small className="lx-course-locked"><Icon name="lock" size={12} /> Sắp ra mắt</small>
+                        ) : isCurrent ? (
+                          <small>Đang học</small>
+                        ) : null}
                       </Link>
                       {level.lessons && (
                         <button
@@ -160,5 +168,13 @@ export default function Sidebar() {
         </Link>
       </div>
     </aside>
+  );
+}
+
+export default function Sidebar() {
+  return (
+    <Suspense fallback={<aside className="lx-sidebar" aria-label="Điều hướng chính" />}>
+      <SidebarInner />
+    </Suspense>
   );
 }

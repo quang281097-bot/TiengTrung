@@ -59,10 +59,17 @@ export default function FeaturePageLayout({ data }: { data: FeaturePageConfig })
                 <h3>{card.title}</h3>
                 {card.subtitle && <p className="lx-tile-sub">{card.subtitle}</p>}
                 {card.meta && <p className="lx-tile-meta">{card.meta}</p>}
-                <Link href={card.href ?? data.primaryAction.href} className="lx-tile-cta">
-                  {card.cta}
-                  <Icon name="arrow-right" size={14} />
-                </Link>
+                {card.locked ? (
+                  <span className="lx-tile-cta is-locked" aria-disabled="true">
+                    {card.cta}
+                    <Icon name="lock" size={14} />
+                  </span>
+                ) : (
+                  <Link href={card.href ?? data.primaryAction.href} className="lx-tile-cta">
+                    {card.cta}
+                    <Icon name="arrow-right" size={14} />
+                  </Link>
+                )}
               </article>
             ))}
           </div>

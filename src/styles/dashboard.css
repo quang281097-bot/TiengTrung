@@ -325,6 +325,23 @@ body:has(.lx-shell) {
   font-weight: 600;
 }
 
+.lx-subnav-item.is-locked {
+  color: rgba(255, 241, 213, 0.48);
+  cursor: not-allowed;
+}
+
+.lx-subnav-item.is-locked:hover {
+  background: transparent;
+  color: rgba(255, 241, 213, 0.62);
+}
+
+.lx-course-locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+}
+
 .lx-subnav-item small {
   padding: 2px 7px;
   border-radius: 999px;
@@ -1953,6 +1970,22 @@ body:has(.lx-shell) {
 .lx-tile-cta:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.lx-tile-cta.is-locked {
+  color: var(--lx-muted);
+  cursor: not-allowed;
+}
+
+.lx-course-lock-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--lx-muted);
+  background: rgba(0, 0, 0, 0.04);
 }
 
 /* ---------- Mobile bottom nav ---------- */

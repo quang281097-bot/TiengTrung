@@ -12,6 +12,7 @@ export type CourseLevel = {
   label: string;
   href: string;
   current?: boolean;
+  locked?: boolean;
   lessons?: { id: string; label: string; href: string }[];
 };
 
@@ -61,11 +62,11 @@ export const courseLevels: CourseLevel[] = [
       };
     }),
   },
-  { id: 'hsk2', label: 'HSK 2', href: '/lessons?level=2' },
-  { id: 'hsk3', label: 'HSK 3', href: '/lessons?level=3' },
-  { id: 'hsk4', label: 'HSK 4', href: '/lessons?level=4' },
-  { id: 'hsk5', label: 'HSK 5', href: '/lessons?level=5' },
-  { id: 'hsk6', label: 'HSK 6', href: '/lessons?level=6' },
+  { id: 'hsk2', label: 'HSK 2', href: '/learn?level=2', locked: true },
+  { id: 'hsk3', label: 'HSK 3', href: '/learn?level=3', locked: true },
+  { id: 'hsk4', label: 'HSK 4', href: '/learn?level=4', locked: true },
+  { id: 'hsk5', label: 'HSK 5', href: '/learn?level=5', locked: true },
+  { id: 'hsk6', label: 'HSK 6', href: '/learn?level=6', locked: true },
 ];
 
 /** Tên trang hiển thị trên breadcrumb của thanh trên cùng. */
@@ -129,24 +130,24 @@ export const dailyGoalMinutes = 30;
 
 export const recentLesson = {
   time: 'Hôm nay, 09:15',
-  thumbTag: 'HSK 2 · Bài 09',
-  thumbHanzi: '日常',
-  thumbCaption: 'Cuộc sống hằng ngày',
-  course: 'HSK 2',
-  topic: 'Giao tiếp đời sống',
-  title: 'Bài 09: Một ngày của tôi',
-  description: 'Nói về lịch trình và những thói quen mỗi ngày.',
-  partsDone: 2,
-  partsTotal: 5,
-  remaining: 'Khoảng 10 phút còn lại',
-  href: '/learn',
+  thumbTag: 'HSK 1 · Bài 01',
+  thumbHanzi: '你好',
+  thumbCaption: 'Chào AI Tiểu Ngữ',
+  course: 'HSK 1',
+  topic: 'Chào hỏi',
+  title: 'Bài 01: Chào AI Tiểu Ngữ!',
+  description: 'Làm quen với lời chào và cách giới thiệu cơ bản.',
+  partsDone: 0,
+  partsTotal: 6,
+  remaining: 'Bắt đầu bài học đầu tiên',
+  href: '/learn?level=1&lesson=1',
 };
 
 export const currentCourse = {
-  title: 'HSK 2 · Sơ cấp',
-  lessonsDone: 8,
-  lessonsTotal: 24,
-  previous: 'HSK 1 đã hoàn thành · 16 bài',
-  roadmapLabel: 'Xem lộ trình HSK 2',
-  href: '/hsk',
+  title: 'HSK 1 · Nhập môn',
+  lessonsDone: 0,
+  lessonsTotal: 15,
+  previous: 'HSK 2–6 đang được biên soạn',
+  roadmapLabel: 'Tiếp tục HSK 1',
+  href: '/learn?level=1&lesson=1',
 };

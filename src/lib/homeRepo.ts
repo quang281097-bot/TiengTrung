@@ -83,7 +83,7 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
          JOIN bai_hoc l ON l.id = p.lesson_id
          JOIN khoa_hoc c ON c.id = l.course_id
          LEFT JOIN chu_de t ON t.id = l.topic_id
-         WHERE p.user_id = $1 AND p.completed_at IS NULL
+         WHERE p.user_id = $1 AND p.completed_at IS NULL AND c.is_published
          ORDER BY p.last_activity_at DESC LIMIT 1`,
         [userId],
       ),
@@ -95,7 +95,7 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
          FROM tien_do_bai_doc p
          JOIN bai_doc r ON r.id = p.reading_id
          JOIN khoa_hoc c ON c.id = r.course_id
-         WHERE p.user_id = $1
+         WHERE p.user_id = $1 AND c.is_published AND r.is_published
          ORDER BY p.last_activity_at DESC LIMIT 1`,
         [userId],
       ),
@@ -105,8 +105,10 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
          JOIN khoa_hoc c ON c.id = uc.course_id
          JOIN bai_hoc l ON l.course_id = c.id AND l.is_published
          LEFT JOIN tien_do_bai_hoc p ON p.lesson_id = l.id AND p.user_id = uc.user_id
-         WHERE uc.user_id = $1 AND uc.status = 'current'
-         GROUP BY c.id`,
+         WHERE uc.user_id = $1 AND c.is_published
+         GROUP BY c.id, uc.status, uc.started_at
+         ORDER BY (uc.status = 'current') DESC, uc.started_at DESC
+         LIMIT 1`,
         [userId],
       ),
       pool.query(
@@ -116,6 +118,7 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
          FROM khoa_hoc c
          JOIN bai_doc r ON r.course_id = c.id AND r.is_published
          LEFT JOIN tien_do_bai_doc p ON p.reading_id = r.id AND p.user_id = $1
+         WHERE c.is_published
          GROUP BY c.id, c.title, c.hsk_level
          ORDER BY (count(p.completed_at) > 0) DESC, c.hsk_level ASC
          LIMIT 1`,

@@ -9,14 +9,15 @@ BEGIN;
 -- ---------------------------------------------------------------- Khoá học & chủ đề
 INSERT INTO khoa_hoc (slug, title, subtitle, hsk_level, position, is_published) VALUES
   ('hsk-1', 'HSK 1', 'Nhập môn',      1, 1, true),
-  ('hsk-2', 'HSK 2', 'Sơ cấp',        2, 2, true),
-  ('hsk-3', 'HSK 3', 'Sơ trung cấp',  3, 3, true),
-  ('hsk-4', 'HSK 4', 'Trung cấp',     4, 4, true),
-  ('hsk-5', 'HSK 5', 'Trung cao cấp', 5, 5, true),
-  ('hsk-6', 'HSK 6', 'Cao cấp',       6, 6, true);
+  ('hsk-2', 'HSK 2', 'Sơ cấp',        2, 2, false),
+  ('hsk-3', 'HSK 3', 'Sơ trung cấp',  3, 3, false),
+  ('hsk-4', 'HSK 4', 'Trung cấp',     4, 4, false),
+  ('hsk-5', 'HSK 5', 'Trung cao cấp', 5, 5, false),
+  ('hsk-6', 'HSK 6', 'Cao cấp',       6, 6, false);
 
 INSERT INTO bai_doc (course_id, slug, title_vi, title_zh, passage_zh, pinyin, translation_vi, est_minutes, is_published)
-SELECT c.id, r.slug, r.title_vi, r.title_zh, r.passage_zh, r.pinyin, r.translation_vi, r.est_minutes, true
+SELECT c.id, r.slug, r.title_vi, r.title_zh, r.passage_zh, r.pinyin, r.translation_vi, r.est_minutes,
+       r.course_slug = 'hsk-1'
 FROM (VALUES
   ('hsk-1', 'hsk1-buoi-sang', 'Buổi sáng của An', '安的早晨', '安早上七点起床。他喝牛奶，然后去学校。', 'Ān zǎoshang qī diǎn qǐchuáng. Tā hē niúnǎi, ránhòu qù xuéxiào.', 'An thức dậy lúc bảy giờ sáng. Bạn ấy uống sữa rồi đi học.', 3),
   ('hsk-2', 'hsk2-cuoi-tuan', 'Cuối tuần của tôi', '我的周末', '星期六我和朋友去公园。我们先跑步，再一起吃午饭。', 'Xīngqīliù wǒ hé péngyou qù gōngyuán. Wǒmen xiān pǎobù, zài yìqǐ chī wǔfàn.', 'Thứ Bảy tôi đi công viên với bạn. Chúng tôi chạy bộ trước rồi cùng ăn trưa.', 4),
@@ -34,7 +35,9 @@ ON CONFLICT (slug) DO UPDATE SET
   pinyin = EXCLUDED.pinyin,
   translation_vi = EXCLUDED.translation_vi,
   est_minutes = EXCLUDED.est_minutes,
-  is_published = true,
+  is_published = (
+    EXCLUDED.course_id = (SELECT id FROM khoa_hoc WHERE slug = 'hsk-1')
+  ),
   updated_at = now();
 
 INSERT INTO chu_de (slug, name_vi, name_zh) VALUES
@@ -46,11 +49,12 @@ INSERT INTO chu_de (slug, name_vi, name_zh) VALUES
   ('shopping',   'Mua sắm',            '购物');
 
 -- ---------------------------------------------------------------- Bài học
--- Khung: HSK 1 có 16 bài, HSK 2 có 24 bài. Bài 09 của HSK 2 có đủ nội dung.
+-- Khung khóa học: HSK 1 mở 15 bài; HSK 2 là khung nội dung chưa xuất bản.
 INSERT INTO bai_hoc (course_id, number, slug, title, is_published)
-SELECT c.id, n, c.slug || '-' || lpad(n::text, 2, '0'), 'Bài ' || lpad(n::text, 2, '0'), true
+SELECT c.id, n, c.slug || '-' || lpad(n::text, 2, '0'), 'Bài ' || lpad(n::text, 2, '0'),
+       c.slug = 'hsk-1'
 FROM khoa_hoc c
-CROSS JOIN LATERAL generate_series(1, CASE c.slug WHEN 'hsk-1' THEN 16 ELSE 24 END) AS n
+CROSS JOIN LATERAL generate_series(1, CASE c.slug WHEN 'hsk-1' THEN 15 ELSE 24 END) AS n
 WHERE c.slug IN ('hsk-1', 'hsk-2');
 
 UPDATE bai_hoc l

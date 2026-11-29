@@ -10,10 +10,13 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 | [2026-11-24-normalize-vocabulary.sql](migrations/2026-11-24-normalize-vocabulary.sql) | Chuẩn hóa nghĩa từ, nhập từ bài đọc vào từ điển và phân cấp HSK. |
 | [2026-11-29-add-hsk1-lesson-progress-and-exercises.sql](migrations/2026-11-29-add-hsk1-lesson-progress-and-exercises.sql) | Migration HSK 1 đời đầu; được chuẩn hóa bởi migration kế tiếp. |
 | [2026-11-29-normalize-hsk1-learning-data.sql](migrations/2026-11-29-normalize-hsk1-learning-data.sql) | Chuyển tiến độ và bài tập HSK 1 sang mô hình bài học/kiểm tra dùng chung, đồng thời lưu trạng thái xuất bản và người tạo câu hỏi. |
+| [2026-11-29-lock-unbuilt-hsk-courses.sql](migrations/2026-11-29-lock-unbuilt-hsk-courses.sql) | Khóa HSK 2–6 và bản nháp bài học/bài đọc bằng `is_published`; chỉ xuất bản nội dung khi khóa học sẵn sàng. |
 
 **Hệ quản trị:** PostgreSQL 14 trở lên, cần extension `pg_trgm` (Supabase, Neon, Vercel Postgres đều có sẵn).
 
 **Mô hình bài tập HSK:** Dùng `khoa_hoc` + `bai_hoc` để xác định khóa/bài; dùng `bai_kiem_tra` + `cau_hoi_kiem_tra` cho câu hỏi; và `lan_lam_bai_kiem_tra` để lưu từng lượt nộp cùng điểm. Vì vậy thêm HSK mới không cần tạo bảng tiến độ/bài tập riêng theo cấp độ.
+
+**Khóa/mở khóa khóa học:** `courseLevels` trong `src/data/homeData.ts` điều khiển trạng thái hiển thị và chặn điều hướng; `khoa_hoc.is_published` cùng `bai_hoc.is_published` / `bai_doc.is_published` chặn truy cập dữ liệu. Khi khóa học đã sẵn sàng, bỏ `locked: true` ở cấp HSK tương ứng và xuất bản khóa học cùng từng bài/nội dung đã hoàn thiện.
 
 **Tại sao PostgreSQL:** có `jsonb` và mảng cho nội dung bài học, partial index (ví dụ "mỗi người chỉ một khoá đang học"), cột sinh tự động (pinyin không dấu), xử lý múi giờ tốt (cần cho streak), và tìm kiếm gần đúng bằng trigram.
 

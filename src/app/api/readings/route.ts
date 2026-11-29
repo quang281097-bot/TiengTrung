@@ -68,6 +68,7 @@ export async function GET(request: Request) {
        FROM bai_doc r
        JOIN khoa_hoc c ON c.id = r.course_id
        WHERE ($1::smallint IS NULL OR c.hsk_level = $1)
+         AND ($2::boolean OR c.is_published)
          AND ($2::boolean OR r.is_published)
        ORDER BY c.hsk_level, r.id DESC`,
       [hskLevel, user?.role === 'admin'],

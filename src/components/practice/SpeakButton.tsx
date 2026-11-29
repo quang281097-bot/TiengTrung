@@ -7,6 +7,7 @@ export default function SpeakButton({
   speech,
   text,
   pinyin,
+  mode,
   label,
   speakKey,
   rate,
@@ -16,6 +17,7 @@ export default function SpeakButton({
   speech: ChineseSpeech;
   text: string;
   pinyin?: string;
+  mode?: 'auto' | 'pinyin';
   label: string;
   speakKey?: string;
   rate?: number;
@@ -29,7 +31,9 @@ export default function SpeakButton({
     <button
       type="button"
       className={`lx-speak${active ? ' is-active' : ''}${small ? ' is-small' : ''}`}
-      onClick={() => (active ? speech.stop() : speech.speak([{ text, pinyin, voice }], { key, rate, pinyin }))}
+      onClick={() =>
+        active ? speech.stop() : speech.speak([{ text, pinyin, mode, voice }], { key, rate, pinyin, mode })
+      }
       disabled={!speech.supported}
       aria-label={active ? 'Dừng đọc' : label}
       title={active ? 'Dừng đọc' : label}
