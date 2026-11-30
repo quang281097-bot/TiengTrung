@@ -1,12 +1,19 @@
-import { Be_Vietnam_Pro } from 'next/font/google';
+import { Be_Vietnam_Pro, Noto_Sans } from 'next/font/google';
 
 import './globals.css';
 
 const beVietnamPro = Be_Vietnam_Pro({
-  subsets: ['latin', 'vietnamese'],
+  subsets: ['latin', 'latin-ext', 'vietnamese'],
   weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-ui',
+});
+
+const notoSansPinyin = Noto_Sans({
+  subsets: ['latin', 'latin-ext', 'vietnamese'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-pinyin',
 });
 
 export const metadata = {
@@ -25,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={beVietnamPro.variable}>
+    <html lang="vi" className={`${beVietnamPro.variable} ${notoSansPinyin.variable}`}>
       <head>
         <link
           rel="preload"

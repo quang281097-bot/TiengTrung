@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import {
@@ -62,6 +63,7 @@ import {
   getOfficialLessonTracks,
 } from '../../data/hsk1OfficialAudio';
 import type { QuizItem } from '../../data/practiceData';
+import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
 import QuizQuestion from './QuizQuestion';
@@ -153,6 +155,13 @@ type UnifiedTongueTwister = {
       formula: string;
       explanationVi: string;
       sampleHanzi: string;
+      samplePinyin?: string;
+      examples?: {
+        hanzi: string;
+        pinyin: string;
+        speakPinyin?: string;
+        vi: string;
+      }[];
     };
   };
 };
@@ -240,7 +249,7 @@ const LESSON_2_BUNDLE: UnifiedLessonBundle = {
     { id: 'text-1', badge: 'Slide 1 · Trang 005–006', title: 'Bài khóa 1: Hỏi tên lịch sự', subtitle: '课文 1: 请问，你叫什么名字？' },
     { id: 'text-2', badge: 'Slide 2 · Trang 007–008', title: 'Bài khóa 2: Xin lỗi & Trật tự câu', subtitle: '课文 2: 对不起 / 没关系' },
     { id: 'text-3', badge: 'Slide 3 · Trang 008–009', title: 'Bài khóa 3: Làm quen bạn mới', subtitle: '课文 3: 很高兴认识你' },
-    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: 'Bảng Từ vựng Bài 2 (15 từ)', subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 2 (${HSK1_L2_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
     { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 009', title: 'Vè luyện âm j/q/x & Tên nước', subtitle: '跟读绕口令: 七加一，再减一' },
     { id: 'quiz', badge: 'Slide 6 · Thực hành', title: 'Kiểm tra & Tổng kết Bài 2', subtitle: '5 câu hỏi ôn tập trọng tâm' },
   ],
@@ -371,22 +380,70 @@ function TextbookCrop({
 
 type HanziStrokeJson = {
   strokes: string[];
+  medians?: number[][][];
 };
 
-const strokeCache = new Map<string, string[] | null>();
+const strokeCache = new Map<string, HanziStrokeJson | null>();
+
+/** Tự động suy luận tên nét viết tiếng Việt chuẩn từ tọa độ median (hanzi-writer-data) khi cần đồng bộ chính xác 1-1 */
+function inferVietnameseStrokeName(median: number[][] | undefined, index: number): string {
+  const num = index + 1;
+  if (!median || median.length < 2) return `${num}. Nét ${num}`;
+  const [x0, y0] = median[0];
+  const [xn, yn] = median[median.length - 1];
+  const dx = xn - x0;
+  const dy = yn - y0; // y trong hanzi-writer-data hướng lên trên
+  const totalDist = Math.hypot(dx, dy);
+
+  if (totalDist < 145) return `${num}. Chấm (点)`;
+
+  if (median.length >= 3) {
+    let maxTurn = 0;
+    for (let i = 1; i < median.length - 1; i++) {
+      const vx1 = median[i][0] - median[i - 1][0];
+      const vy1 = median[i][1] - median[i - 1][1];
+      const vx2 = median[i + 1][0] - median[i][0];
+      const vy2 = median[i + 1][1] - median[i][1];
+      const l1 = Math.hypot(vx1, vy1);
+      const l2 = Math.hypot(vx2, vy2);
+      if (l1 > 20 && l2 > 20) {
+        const cos = (vx1 * vx2 + vy1 * vy2) / (l1 * l2);
+        const angle = Math.acos(Math.max(-1, Math.min(1, cos)));
+        if (angle > maxTurn) maxTurn = angle;
+      }
+    }
+    if (maxTurn > 1.05) {
+      const dx1 = median[1][0] - median[0][0];
+      const dy1 = median[1][1] - median[0][1];
+      if (dx1 > Math.abs(dy1) * 0.8) {
+        const lastDy = median[median.length - 1][1] - median[median.length - 2][1];
+        if (lastDy > 25) return `${num}. Ngang gập móc/hất (横折钩/提)`;
+        return `${num}. Ngang gập (横折)`;
+      }
+      return `${num}. Nét gập / móc (折/钩)`;
+    }
+  }
+
+  if (dx > 0 && Math.abs(dy) < dx * 0.35) return `${num}. Ngang (横)`;
+  if (dy < 0 && Math.abs(dx) < Math.abs(dy) * 0.32) return `${num}. Sổ (竖)`;
+  if (dx > 40 && dy > 35) return `${num}. Hất (提)`;
+  if (dx < -35 && dy < -35) return `${num}. Phẩy (撇)`;
+  if (dx > 45 && dy < -45) return `${num}. Mác / Chấm dài (捺/点)`;
+  return `${num}. Nét ${num}`;
+}
 
 /** Ô Mễ (米字格) tương tác từng nét bút và tự động viết mẫu cho từng chữ Hán trong Slide Phân tích từ vựng */
 function CharacterStrokeBox({ detail, speech }: { detail: Hsk1CharacterBreakdown; speech: ReturnType<typeof useChineseSpeech> }) {
-  const [strokes, setStrokes] = useState<string[] | null>(() => strokeCache.get(detail.character) ?? null);
-  const [activeStep, setActiveStep] = useState<number>(-1); // -1 = hiển thị toàn bộ chữ hoàn chỉnh
+  const [strokeData, setStrokeData] = useState<HanziStrokeJson | null>(() => strokeCache.get(detail.character) ?? null);
+  const [activeStep, setActiveStep] = useState<number>(0); // Mặc định hiển thị ngay từ Nét số 1 màu đỏ
   const [isAnimating, setIsAnimating] = useState(false);
 
   useEffect(() => {
-    setActiveStep(-1);
+    setActiveStep(0);
     setIsAnimating(false);
     const cached = strokeCache.get(detail.character);
     if (cached !== undefined) {
-      setStrokes(cached);
+      setStrokeData(cached);
       return;
     }
     let cancelled = false;
@@ -394,17 +451,19 @@ function CharacterStrokeBox({ detail, speech }: { detail: Hsk1CharacterBreakdown
       .then((res) => (res.ok ? res.json() : null))
       .then((json: HanziStrokeJson | null) => {
         if (cancelled) return;
-        const list = json && Array.isArray(json.strokes) ? json.strokes : null;
-        strokeCache.set(detail.character, list);
-        setStrokes(list);
+        const valid = json && Array.isArray(json.strokes) ? json : null;
+        strokeCache.set(detail.character, valid);
+        setStrokeData(valid);
       })
       .catch(() => {
-        if (!cancelled) setStrokes(null);
+        if (!cancelled) setStrokeData(null);
       });
     return () => {
       cancelled = true;
     };
   }, [detail.character]);
+
+  const strokes = strokeData?.strokes ?? null;
 
   useEffect(() => {
     if (!isAnimating || !strokes || strokes.length === 0) return;
@@ -427,6 +486,10 @@ function CharacterStrokeBox({ detail, speech }: { detail: Hsk1CharacterBreakdown
   };
 
   const totalStrokes = strokes?.length ?? detail.strokes;
+  const strokeLabels =
+    strokes && strokes.length !== detail.strokeNamesVi.length
+      ? strokes.map((_, idx) => inferVietnameseStrokeName(strokeData?.medians?.[idx], idx))
+      : detail.strokeNamesVi;
 
   return (
     <article className="tb-char-analysis-card">
@@ -558,7 +621,7 @@ function CharacterStrokeBox({ detail, speech }: { detail: Hsk1CharacterBreakdown
           <div className="tb-stroke-steps-box">
             <span className="tb-meta-label">Các nét theo thứ tự bút thuận (bấm vào từng nét để xem trên ô Mễ):</span>
             <div className="tb-stroke-pills">
-              {detail.strokeNamesVi.map((sName, idx) => (
+              {strokeLabels.map((sName, idx) => (
                 <button
                   key={idx}
                   type="button"
@@ -600,17 +663,19 @@ export default function Hsk1Lesson1Slides({
   const { meta, speakers, objectives, textSlides, vocabulary, tongueTwister, quiz, slideMeta, pages, tipAvatarCrop } =
     bundle;
 
+  const router = useRouter();
   const speech = useChineseSpeech();
   const { speak, stop } = speech;
   const stageRef = useRef<HTMLElement>(null);
 
   const [slideIndex, setSlideIndex] = useState(0);
   const [visitedSlides, setVisitedSlides] = useState<number[]>([0]);
+  const [isCompletionView, setIsCompletionView] = useState(false);
+  const [isSavingFlashcards, setIsSavingFlashcards] = useState(false);
   const [showPinyin, setShowPinyin] = useState(true);
   const [showMeaning, setShowMeaning] = useState(true);
   const [speechRate, setSpeechRate] = useState(0.88);
   const [selectedWord, setSelectedWord] = useState<Hsk1VocabEntry | null>(null);
-  const [previewPage, setPreviewPage] = useState<number | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [isSignedIn, setIsSignedIn] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -713,17 +778,36 @@ export default function Hsk1Lesson1Slides({
     stop();
     stopOfficialAudio();
     setSlideIndex(0);
-    setVisitedSlides([0]);
+    setIsCompletionView(false);
     setSelectedWord(null);
-    setPreviewPage(null);
     setQuizAnswers({});
+    try {
+      const savedRaw = localStorage.getItem(`dodo_hsk1_visited_l${lessonNumber}`);
+      const parsed = savedRaw ? (JSON.parse(savedRaw) as number[]) : null;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        setVisitedSlides(Array.from(new Set([0, ...parsed.filter((n) => n >= 0 && n < slideMeta.length)])));
+      } else {
+        setVisitedSlides([0]);
+      }
+    } catch {
+      setVisitedSlides([0]);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     return () => {
       if (officialAudioRef.current) {
         officialAudioRef.current.pause();
         officialAudioRef.current = null;
       }
     };
-  }, [lessonNumber, stop]);
+  }, [lessonNumber, slideMeta.length, stop]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(`dodo_hsk1_visited_l${lessonNumber}`, JSON.stringify(visitedSlides));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [lessonNumber, visitedSlides]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -856,12 +940,42 @@ export default function Hsk1Lesson1Slides({
     stop();
     stopOfficialAudio();
     setSelectedWord(null);
+    setIsCompletionView(false);
     const bounded = Math.max(0, Math.min(slideMeta.length - 1, index));
     setSlideIndex(bounded);
     setVisitedSlides((prev) => (prev.includes(bounded) ? prev : [...prev, bounded]));
-    if (stageRef.current && stageRef.current.getBoundingClientRect().top < 0) {
-      stageRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAddAllToFlashcard = async () => {
+    if (isSavingFlashcards) return;
+    setIsSavingFlashcards(true);
+    try {
+      const response = await fetch('/api/review/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'save_lesson_flashcards',
+          title: `HSK 1 · Bài 0${meta.lessonNumber}: ${meta.titleZh}`,
+          words: vocabulary.map((w) => ({
+            hanzi: w.hanzi,
+            pinyin: w.pinyin,
+            meaningVi: w.meaningVi,
+            partOfSpeech: w.partOfSpeechVi,
+          })),
+        }),
+      });
+      const result = await response.json();
+      if (response.ok && result.deckSlug) {
+        router.push(`/review?deck=${encodeURIComponent(result.deckSlug)}&mode=flashcard`);
+        return;
+      }
+    } catch {
+      // fallback to HSK 1 flashcard mode
+    } finally {
+      setIsSavingFlashcards(false);
     }
+    router.push('/review?deck=hsk-1&mode=flashcard');
   };
 
   const openWordDetailSlide = (word: Hsk1VocabEntry) => {
@@ -1074,14 +1188,6 @@ export default function Hsk1Lesson1Slides({
             <span className="tb-ribbon-en">Text {textSlide.textNumber}</span>
           </div>
 
-          <button
-            type="button"
-            className="tb-view-original-btn"
-            onClick={() => setPreviewPage(textSlide.previewStartPage)}
-          >
-            <Icon name="book" size={14} />
-            Xem trang sách gốc ({textSlide.pageNumber})
-          </button>
         </div>
 
         {/* Dòng bối cảnh (📍 ...) */}
@@ -1358,8 +1464,8 @@ export default function Hsk1Lesson1Slides({
                   {word.hanzi}
                 </button>
                 {showPinyin && <span className="tb-newword-pinyin">{word.pinyin}</span>}
-                <span className="tb-newword-pos" title={word.partOfSpeechVi}>
-                  {word.posAbbr}
+                <span className="tb-newword-pos" title={`${word.partOfSpeechVi} (${word.posAbbr})`}>
+                  {word.partOfSpeechVi}
                 </span>
                 {showMeaning && <span className="tb-newword-meaning">{word.meaningVi}</span>}
                 <SpeakButton
@@ -1514,6 +1620,21 @@ export default function Hsk1Lesson1Slides({
                 >
                   🐢 Nghe chậm
                 </button>
+                <button
+                  type="button"
+                  className="tb-slow-speak-btn"
+                  onClick={() =>
+                    openQuickDictionaryLookup(word.hanzi, {
+                      hanzi: word.hanzi,
+                      pinyin: word.pinyin,
+                      meaningVi: word.meaningVi,
+                      partOfSpeech: word.partOfSpeechVi,
+                      hskLevel: 1,
+                    })
+                  }
+                >
+                  🔍 Tra từ điển
+                </button>
               </div>
             </div>
           </div>
@@ -1597,16 +1718,42 @@ export default function Hsk1Lesson1Slides({
             Bấm biểu tượng <strong>Loa</strong> để nghe phát âm, hoặc <strong>click trực tiếp vào từ vựng</strong> để chuyển qua Slide phân tích chi tiết bộ thủ, các nét, cách viết và mẹo nhớ.
           </p>
         </div>
-        <button
-          type="button"
-          className={`lx-button${speech.activeKey === `all-vocab-l${meta.lessonNumber}` ? ' lx-button-soft' : ''}`}
-          onClick={() => playVocabList(vocabulary, `all-vocab-l${meta.lessonNumber}`)}
-        >
-          <Icon name={speech.activeKey === `all-vocab-l${meta.lessonNumber}` ? 'stop' : 'volume'} size={15} />
-          {speech.activeKey === `all-vocab-l${meta.lessonNumber}`
-            ? 'Dừng phát'
-            : `Nghe toàn bộ ${vocabulary.length} từ`}
-        </button>
+        <div className="tb-vocab-header-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <button
+            type="button"
+            className={`lx-button${speech.activeKey === `all-vocab-l${meta.lessonNumber}` ? ' lx-button-soft' : ''}`}
+            onClick={() => playVocabList(vocabulary, `all-vocab-l${meta.lessonNumber}`)}
+          >
+            <Icon name={speech.activeKey === `all-vocab-l${meta.lessonNumber}` ? 'stop' : 'volume'} size={15} />
+            {speech.activeKey === `all-vocab-l${meta.lessonNumber}`
+              ? 'Dừng phát'
+              : `Nghe toàn bộ ${vocabulary.length} từ`}
+          </button>
+          <button
+            type="button"
+            className="lx-button lx-button-ghost"
+            onClick={() => void handleAddAllToFlashcard()}
+            disabled={isSavingFlashcards}
+          >
+            <Icon name="layers" size={15} />
+            {isSavingFlashcards ? 'Đang tạo Flashcard…' : 'Thêm tất cả vào Flashcard'}
+          </button>
+          <button
+            type="button"
+            className="lx-button lx-button-ghost"
+            onClick={() => {
+              const chars = Array.from(
+                new Set(
+                  vocabulary.flatMap((word) => Array.from(word.hanzi).filter((char) => /[\u3400-\u9fff\uF900-\uFAFF]/.test(char))),
+                ),
+              ).join('');
+              router.push(`/writing?chars=${encodeURIComponent(chars)}`);
+            }}
+          >
+            <Icon name="pen" size={15} />
+            In phiếu A4 luyện chữ
+          </button>
+        </div>
       </div>
 
       <div className="tb-vocab-official-tracks">
@@ -1623,11 +1770,11 @@ export default function Hsk1Lesson1Slides({
             <tr>
               <th scope="col">STT</th>
               <th scope="col">Chữ Hán</th>
-              <th scope="col">Loại từ vựng</th>
+              <th scope="col">Loại từ</th>
               <th scope="col">Pinyin</th>
               <th scope="col">Nghĩa tiếng Việt</th>
               <th scope="col">Nghe</th>
-              <th scope="col">Phân tích</th>
+              <th scope="col">Thao tác</th>
             </tr>
           </thead>
           <tbody>
@@ -1651,13 +1798,14 @@ export default function Hsk1Lesson1Slides({
                       e.stopPropagation();
                       openWordDetailSlide(word);
                     }}
+                    title={`Click xem phân tích nét viết từ “${word.hanzi}”`}
                   >
                     {word.hanzi}
                   </button>
                 </td>
                 <td>
                   <span className="lx-vocab-part-of-speech">
-                    {word.partOfSpeechVi} <small>({word.posAbbr})</small>
+                    {word.partOfSpeechVi}
                   </span>
                 </td>
                 <td className="lx-word-pinyin">
@@ -1684,17 +1832,32 @@ export default function Hsk1Lesson1Slides({
                     small
                   />
                 </td>
-                <td>
-                  <button
-                    type="button"
-                    className="tb-open-detail-pill"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openWordDetailSlide(word);
-                    }}
-                  >
-                    Bộ thủ &amp; Nét viết →
-                  </button>
+                <td onClick={(e) => e.stopPropagation()}>
+                  <div className="tb-table-actions">
+                    <button
+                      type="button"
+                      className="tb-open-detail-pill"
+                      onClick={() => openWordDetailSlide(word)}
+                    >
+                      Nét viết →
+                    </button>
+                    <button
+                      type="button"
+                      className="tb-open-lookup-pill"
+                      onClick={() =>
+                        openQuickDictionaryLookup(word.hanzi, {
+                          hanzi: word.hanzi,
+                          pinyin: word.pinyin,
+                          meaningVi: word.meaningVi,
+                          partOfSpeech: word.partOfSpeechVi,
+                          hskLevel: 1,
+                        })
+                      }
+                      title={`Tra từ trực tiếp “${word.hanzi}”`}
+                    >
+                      Tra từ
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -1723,10 +1886,6 @@ export default function Hsk1Lesson1Slides({
             </span>
           </div>
 
-          <button type="button" className="tb-view-original-btn" onClick={() => setPreviewPage(ttPreviewPage)}>
-            <Icon name="book" size={14} />
-            Xem trang sách gốc ({tongueTwister.pageNumber})
-          </button>
         </div>
 
         <div className="tb-tongue-twister-card">
@@ -1883,18 +2042,48 @@ export default function Hsk1Lesson1Slides({
               ))}
             </div>
 
-            <div className="tb-sandhi-box">
-              <div className="tb-sandhi-copy">
-                <strong>⭐ {bonus.sandhiRule.titleVi}</strong>
-                <p className="tb-sandhi-formula">{bonus.sandhiRule.formula}</p>
-                <p className="tb-sandhi-desc">{bonus.sandhiRule.explanationVi}</p>
+            <div className="tb-sandhi-box" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+                <div className="tb-sandhi-copy">
+                  <strong>⭐ {bonus.sandhiRule.titleVi}</strong>
+                  <p className="tb-sandhi-formula">{bonus.sandhiRule.formula}</p>
+                  <p className="tb-sandhi-desc">{bonus.sandhiRule.explanationVi}</p>
+                </div>
+                <SpeakButton
+                  speech={speech}
+                  text={bonus.sandhiRule.sampleHanzi}
+                  pinyin={bonus.sandhiRule.samplePinyin}
+                  speakKey="sandhi-sample"
+                  label={`Nghe mẫu: ${bonus.sandhiRule.sampleHanzi}`}
+                />
               </div>
-              <SpeakButton
-                speech={speech}
-                text={bonus.sandhiRule.sampleHanzi}
-                speakKey="sandhi-sample"
-                label={`Nghe mẫu: ${bonus.sandhiRule.sampleHanzi}`}
-              />
+
+              {bonus.sandhiRule.examples && bonus.sandhiRule.examples.length > 0 && (
+                <div className="tb-sandhi-examples">
+                  <span className="tb-sandhi-examples-label">Ví dụ minh họa biến điệu (bấm loa để nghe):</span>
+                  <div className="tb-sandhi-examples-grid">
+                    {bonus.sandhiRule.examples.map((ex, exIdx) => (
+                      <div key={exIdx} className="tb-sandhi-example-card">
+                        <div className="tb-sandhi-example-copy">
+                          <div className="tb-sandhi-example-top">
+                            <strong lang="zh-CN" className="tb-sandhi-ex-zh">{ex.hanzi}</strong>
+                            <span className="tb-sandhi-ex-py">{ex.pinyin}</span>
+                          </div>
+                          {showMeaning && <small className="tb-sandhi-ex-vi">{ex.vi}</small>}
+                        </div>
+                        <SpeakButton
+                          speech={speech}
+                          text={ex.hanzi}
+                          pinyin={ex.speakPinyin}
+                          speakKey={`sandhi-ex-${meta.lessonNumber}-${exIdx}`}
+                          label={`Nghe ví dụ biến điệu: ${ex.hanzi}`}
+                          small
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -2021,12 +2210,6 @@ export default function Hsk1Lesson1Slides({
               Chọn đáp án đúng cho {quiz.length} câu hỏi dưới đây để củng cố từ vựng và ngữ pháp trọng tâm của Bài {meta.lessonNumber}.
             </p>
           </div>
-          {bundle.exercisePage && (
-            <button type="button" className="tb-view-original-btn" onClick={() => setPreviewPage(bundle.exercisePage!)}>
-              <Icon name="book" size={14} />
-              Xem trang bài tập gốc ({formatPageNum(bundle.exercisePage)})
-            </button>
-          )}
         </div>
 
         <div className="lx-quiz-list">
@@ -2194,12 +2377,15 @@ export default function Hsk1Lesson1Slides({
               <Icon name="check" size={26} strokeWidth={2.4} />
             </span>
             <h3>
-              Bạn trả lời đúng {correctCount} / {quiz.length} câu của Bài 0{meta.lessonNumber}!
+              Chúc mừng bạn đã hoàn tất bài học!
             </h3>
             <p>
-              Bạn đã hoàn thành toàn bộ 3 bài khóa, {vocabulary.length} từ vựng và các điểm ngữ pháp trọng tâm của Bài {meta.lessonNumber} HSK 1 (3.0).
+              Bạn đã trả lời đúng {correctCount} / {quiz.length} câu và hoàn thành toàn bộ 3 bài khóa, {vocabulary.length} từ vựng và các điểm ngữ pháp trọng tâm của Bài {meta.lessonNumber} HSK 1 (3.0).
             </p>
             <div className="lx-summary-actions">
+              <button type="button" className="lx-button" onClick={() => goToSlide(0)}>
+                Học lại từ Slide 1
+              </button>
               <button type="button" className="lx-button" onClick={() => goToSlide(3)}>
                 Xem lại Bảng từ vựng &amp; Bộ thủ
               </button>
@@ -2348,10 +2534,18 @@ export default function Hsk1Lesson1Slides({
         <header className="tb-slide-toolbar">
           <div className="tb-slide-toolbar-left">
             <span className="tb-slide-badge">
-              {selectedWord ? `Phân tích từ vựng · Từ ${selectedWord.numberLabel}` : currentMeta.badge}
+              {selectedWord
+                ? `Phân tích từ vựng · Từ ${selectedWord.numberLabel}`
+                : isCompletionView
+                  ? `Hoàn thành · Bài 0${meta.lessonNumber}`
+                  : currentMeta.badge}
             </span>
             <h2 className="tb-slide-main-heading">
-              {selectedWord ? `Chi tiết từ vựng: ${selectedWord.hanzi} (${selectedWord.pinyin})` : currentMeta.title}
+              {selectedWord
+                ? `Chi tiết từ vựng: ${selectedWord.hanzi} (${selectedWord.pinyin})`
+                : isCompletionView
+                  ? `Tổng kết Bài 0${meta.lessonNumber}: ${meta.titleZh} (${meta.titleVi})`
+                  : currentMeta.title}
             </h2>
           </div>
 
@@ -2386,28 +2580,123 @@ export default function Hsk1Lesson1Slides({
 
         <VoiceNotice speech={speech} />
 
-        <div className="lx-stage-body" key={selectedWord ? `word-${selectedWord.id}` : `l${bundle.lessonNumber}-slide-${slideIndex}`}>
-          {selectedWord
-            ? renderWordDetailSlide(selectedWord)
-            : slideIndex === 0
-              ? renderTextSlide(textSlides[0])
-              : slideIndex === 1
-                ? renderTextSlide(textSlides[1])
-                : slideIndex === 2
-                  ? renderTextSlide(textSlides[2])
-                  : slideIndex === 3
-                    ? renderVocabTableSlide()
-                    : slideIndex === 4
-                      ? renderPinyinBonusSlide()
-                      : renderQuizSlide()}
+        <div
+          className="lx-stage-body"
+          key={
+            selectedWord
+              ? `word-${selectedWord.id}`
+              : isCompletionView
+                ? `l${bundle.lessonNumber}-completed`
+                : `l${bundle.lessonNumber}-slide-${slideIndex}`
+          }
+        >
+          {selectedWord ? (
+            renderWordDetailSlide(selectedWord)
+          ) : isCompletionView ? (
+            <div className="lx-summary" style={{ padding: '36px 24px' }}>
+              <span className="lx-summary-badge" aria-hidden="true">
+                <Icon name="check" size={28} strokeWidth={2.5} />
+              </span>
+              <h3>Chúc mừng bạn đã hoàn tất bài học!</h3>
+              <p>
+                Bạn đã hoàn thành toàn bộ {slideMeta.length} slide bài giảng, {vocabulary.length} mục từ vựng và điểm ngữ pháp trọng tâm của{' '}
+                <strong>
+                  Bài 0{meta.lessonNumber}: {meta.titleZh} ({meta.titleVi})
+                </strong>
+                .
+              </p>
+              <dl className="lx-summary-stats">
+                <div>
+                  <dt>Tiến độ slide</dt>
+                  <dd>
+                    {visitedSlides.length}/{slideMeta.length}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Từ vựng</dt>
+                  <dd>{vocabulary.length} từ</dd>
+                </div>
+                <div>
+                  <dt>Kiểm tra</dt>
+                  <dd>
+                    {quiz.filter((q) => quizAnswers[q.id] === q.answer).length}/{quiz.length}
+                  </dd>
+                </div>
+              </dl>
+              <div className="lx-summary-actions">
+                {bundle.lessonNumber < 5 ? (
+                  <Link
+                    href={`/learn?level=1&lesson=${bundle.lessonNumber + 1}`}
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    className="lx-button"
+                  >
+                    Học tiếp Bài 0{bundle.lessonNumber + 1}:{' '}
+                    {ALL_LESSON_BUNDLES[(bundle.lessonNumber + 1) as SupportedHsk1LessonNumber].meta.titleZh}
+                    <Icon name="arrow-right" size={15} />
+                  </Link>
+                ) : (
+                  <Link
+                    href="/learn?level=1&lesson=1"
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    className="lx-button"
+                  >
+                    Học tiếp (Ôn lại từ Bài 01)
+                    <Icon name="arrow-right" size={15} />
+                  </Link>
+                )}
+                <button type="button" className="lx-button lx-button-ghost" onClick={() => goToSlide(0)}>
+                  Học lại (Quay về Slide 1)
+                </button>
+                <button
+                  type="button"
+                  className="lx-button lx-button-ghost"
+                  onClick={() => void handleAddAllToFlashcard()}
+                  disabled={isSavingFlashcards}
+                >
+                  <Icon name="layers" size={15} />
+                  {isSavingFlashcards ? 'Đang tạo Flashcard…' : 'Ôn Flashcard bài này'}
+                </button>
+              </div>
+              {isLessonCompleted && (
+                <p className="tb-lesson-completed" role="status" style={{ marginTop: 10 }}>
+                  <Icon name="check" size={16} />
+                  Đã lưu hoàn thành Bài 0{meta.lessonNumber} vào hồ sơ học tập
+                </p>
+              )}
+            </div>
+          ) : slideIndex === 0 ? (
+            renderTextSlide(textSlides[0])
+          ) : slideIndex === 1 ? (
+            renderTextSlide(textSlides[1])
+          ) : slideIndex === 2 ? (
+            renderTextSlide(textSlides[2])
+          ) : slideIndex === 3 ? (
+            renderVocabTableSlide()
+          ) : slideIndex === 4 ? (
+            renderPinyinBonusSlide()
+          ) : (
+            renderQuizSlide()
+          )}
         </div>
 
-        {/* Footer chuyển Slide Trước / Slide Tiếp theo */}
+        {/* Footer chuyển Slide Trước / Slide Tiếp theo / Hoàn tất bài học */}
         <footer className="lx-stage-foot tb-stage-foot">
           {selectedWord ? (
             <button type="button" className="lx-button lx-button-ghost" onClick={() => setSelectedWord(null)}>
               <Icon name="arrow-left" size={15} />
               Quay lại slide bài học
+            </button>
+          ) : isCompletionView ? (
+            <button
+              type="button"
+              className="lx-button lx-button-ghost"
+              onClick={() => {
+                setIsCompletionView(false);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
+              <Icon name="arrow-left" size={15} />
+              Quay lại Slide 6
             </button>
           ) : (
             <button
@@ -2426,7 +2715,7 @@ export default function Hsk1Lesson1Slides({
               <button
                 key={s.id}
                 type="button"
-                className={`tb-dot${idx === slideIndex && !selectedWord ? ' is-active' : ''}`}
+                className={`tb-dot${idx === slideIndex && !selectedWord && !isCompletionView ? ' is-active' : ''}`}
                 onClick={() => goToSlide(idx)}
                 title={s.title}
                 aria-label={s.title}
@@ -2434,64 +2723,37 @@ export default function Hsk1Lesson1Slides({
             ))}
           </div>
 
-          {slideIndex < slideMeta.length - 1 ? (
+          {isCompletionView ? (
+            <button type="button" className="lx-button lx-button-ghost" onClick={() => goToSlide(0)}>
+              Học lại từ Slide 1
+            </button>
+          ) : slideIndex < slideMeta.length - 1 ? (
             <button type="button" className="lx-button" onClick={() => goToSlide(slideIndex + 1)}>
               Slide tiếp theo: {slideMeta[slideIndex + 1].title}
               <Icon name="arrow-right" size={15} />
             </button>
           ) : (
-            <button type="button" className="lx-button lx-button-ghost" onClick={() => goToSlide(0)}>
-              Học lại từ Slide 1
+            <button
+              type="button"
+              className="lx-button"
+              onClick={() => {
+                stop();
+                stopOfficialAudio();
+                setSelectedWord(null);
+                setVisitedSlides(slideMeta.map((_, idx) => idx));
+                setIsCompletionView(true);
+                if (isSignedIn && !isLessonCompleted) {
+                  void markLessonComplete();
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
+              Hoàn tất bài học
+              <Icon name="arrow-right" size={15} />
             </button>
           )}
         </footer>
       </article>
-
-      {/* Modal xem trang sách giáo trình gốc */}
-      {previewPage !== null && (
-        <div
-          className="tb-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Trang sách gốc ${formatPageNum(previewPage)}`}
-          onClick={() => setPreviewPage(null)}
-        >
-          <div className="tb-modal-content" onClick={(e) => e.stopPropagation()}>
-            <header className="tb-modal-header">
-              <div>
-                <strong>
-                  《新HSK教程 1》 · Bài {meta.lessonNumber}: {meta.titleZh}
-                </strong>
-                <span>
-                  Trang {formatPageNum(previewPage)} (Khoảng trang {meta.pageRange})
-                </span>
-              </div>
-              <div className="tb-modal-page-btns">
-                {pages.map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                    className={`tb-mini-btn${previewPage === p ? ' is-primary' : ''}`}
-                    onClick={() => setPreviewPage(p)}
-                  >
-                    Trang {formatPageNum(p)}
-                  </button>
-                ))}
-                <button type="button" className="tb-mini-btn" onClick={() => setPreviewPage(null)}>
-                  ✕ Đóng
-                </button>
-              </div>
-            </header>
-            <div className="tb-modal-body">
-              <img
-                src={getPageImageSrc(previewPage)}
-                alt={`Trang ${formatPageNum(previewPage)} giáo trình HSK 1`}
-                className="tb-modal-full-img"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

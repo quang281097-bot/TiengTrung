@@ -161,6 +161,7 @@ button.lx-button {
 .lx-pinyin {
   font-size: 13px;
   color: var(--lx-ink-soft);
+  font-family: var(--font-ui), 'Be Vietnam Pro', sans-serif;
 }
 
 .lx-meaning {
@@ -380,6 +381,30 @@ button.lx-button {
   min-width: 650px;
   border-collapse: collapse;
   text-align: left;
+  table-layout: fixed;
+}
+
+.lx-vocab-table.tb-vocab-full-table {
+  min-width: 780px;
+  table-layout: fixed;
+}
+.lx-vocab-table.tb-vocab-full-table th:nth-child(1),
+.lx-vocab-table.tb-vocab-full-table td:nth-child(1) { width: 10%; }
+.lx-vocab-table.tb-vocab-full-table th:nth-child(2),
+.lx-vocab-table.tb-vocab-full-table td:nth-child(2) { width: 14%; }
+.lx-vocab-table.tb-vocab-full-table th:nth-child(3),
+.lx-vocab-table.tb-vocab-full-table td:nth-child(3) { width: 15%; }
+.lx-vocab-table.tb-vocab-full-table th:nth-child(4),
+.lx-vocab-table.tb-vocab-full-table td:nth-child(4) { width: 15%; }
+.lx-vocab-table.tb-vocab-full-table th:nth-child(5),
+.lx-vocab-table.tb-vocab-full-table td:nth-child(5) { width: 23%; }
+.lx-vocab-table.tb-vocab-full-table th:nth-child(6),
+.lx-vocab-table.tb-vocab-full-table td:nth-child(6) { width: 6%; text-align: center; }
+.lx-vocab-table.tb-vocab-full-table th:nth-child(7),
+.lx-vocab-table.tb-vocab-full-table td:nth-child(7) { width: 17%; text-align: right; }
+
+.lx-vocab-table.tb-vocab-full-table td {
+  overflow-wrap: break-word;
 }
 
 .lx-vocab-table th,
@@ -783,9 +808,9 @@ button.lx-button {
 }
 
 .lx-option.is-correct {
-  border-color: #c49738;
-  background: var(--lx-sage-soft);
-  color: var(--lx-forest);
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #166534;
   font-weight: 600;
 }
 
@@ -795,9 +820,9 @@ button.lx-button {
 }
 
 .lx-option.is-wrong {
-  border-color: #c49738;
-  background: #fff1d5;
-  color: var(--lx-red-deep);
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .lx-option.is-wrong .lx-option-key {
@@ -4417,4 +4442,100 @@ button.lx-button {
 
 .tb-vocab-official-tracks .tb-official-player.is-compact {
   margin-bottom: 0;
+}
+
+
+/* ---------- Hành động trong Bảng Từ vựng & Ví dụ Biến điệu ---------- */
+.tb-table-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.tb-open-lookup-pill {
+  padding: 5px 9px;
+  border: 1px solid #d8c8b0;
+  border-radius: 999px;
+  background: #fffaf0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5b4639;
+  white-space: nowrap;
+}
+
+.tb-open-lookup-pill:hover {
+  border-color: #700900;
+  background: #700900;
+  color: #fff;
+}
+
+.tb-sandhi-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2c5ab;
+}
+
+.tb-sandhi-examples-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #7c3a1d;
+}
+
+.tb-sandhi-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .tb-sandhi-examples-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tb-sandhi-example-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid #ead3bc;
+  background: #ffffff;
+}
+
+.tb-sandhi-example-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tb-sandhi-example-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tb-sandhi-ex-zh {
+  font-family: var(--font-hanzi);
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.tb-sandhi-ex-py {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #c8241b;
+}
+
+.tb-sandhi-ex-vi {
+  font-size: 11.5px;
+  color: #5b4639;
 }

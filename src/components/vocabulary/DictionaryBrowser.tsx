@@ -19,7 +19,10 @@ type DictionaryWord = {
 };
 
 export default function DictionaryBrowser() {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('q') ?? '';
+  });
   const [level, setLevel] = useState('');
   const [words, setWords] = useState<DictionaryWord[]>([]);
   const [total, setTotal] = useState(0);

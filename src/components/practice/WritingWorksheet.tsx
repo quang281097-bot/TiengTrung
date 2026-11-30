@@ -188,6 +188,19 @@ function HanziGridCell({
           </g>
         )}
 
+        {mode === 'step' && strokes && strokes.length > 0 && (
+          <text
+            x="58"
+            y="142"
+            fontSize="112"
+            fontWeight="700"
+            fill="#94a3b8"
+            style={{ fontFamily: 'var(--font-pinyin), sans-serif' }}
+          >
+            {stepIndex + 1}
+          </text>
+        )}
+
         {mode !== 'blank' && (!strokes || strokes.length === 0) && (
           <text
             x="512"
@@ -212,10 +225,28 @@ function HanziGridCell({
   );
 }
 
+/**
+ * Phân bổ đầy đủ các bước nét từ nét 1 đến nét cuối cùng cho cả chữ ít nét lẫn chữ siêu nhiều nét (15–30+ nét),
+ * đảm bảo không bao giờ bị cụt mất các nét cuối và luôn giữ lại ô chữ mờ để người học tô theo.
+ */
+function buildDistributedStepIndices(totalStrokes: number, budget: number): number[] {
+  if (totalStrokes <= 0 || budget <= 0) return [];
+  if (totalStrokes <= budget) {
+    return Array.from({ length: totalStrokes }, (_, i) => i);
+  }
+  if (budget === 1) return [totalStrokes - 1];
+  return Array.from({ length: budget }, (_, i) => {
+    if (i === 0) return 0;
+    if (i === budget - 1) return totalStrokes - 1;
+    return Math.round((i * (totalStrokes - 1)) / (budget - 1));
+  });
+}
+
 function CharacterWorksheetRow({
   item,
   strokes,
   layoutMode,
+  activeSlotCount,
   gridType,
   gridColor,
   showPinyin,
@@ -226,6 +257,7 @@ function CharacterWorksheetRow({
   item: WritingCharItem;
   strokes: string[] | null;
   layoutMode: LayoutMode;
+  activeSlotCount: number;
   gridType: GridType;
   gridColor: GridColorKey;
   showPinyin: boolean;
@@ -236,8 +268,16 @@ function CharacterWorksheetRow({
   const totalStrokes = strokes?.length ?? item.strokeCount ?? 0;
 
   if (layoutMode === 'large_char') {
-    const stepCells = Math.min(totalStrokes, 9);
-    const remainingTopTrace = Math.max(0, 9 - stepCells);
+    const rightCols = activeSlotCount <= 2 ? 5 : activeSlotCount === 3 ? 7 : 9;
+    const minPracticeCells = Math.min(4, rightCols);
+    const maxStepBudget = rightCols + Math.max(0, rightCols - minPracticeCells);
+    const stepIndices = buildDistributedStepIndices(totalStrokes, maxStepBudget);
+    const row1Steps = stepIndices.slice(0, rightCols);
+    const row2Steps = stepIndices.slice(rightCols);
+    const remainingTopTrace = Math.max(0, rightCols - row1Steps.length);
+    const row2Remaining = Math.max(0, rightCols - row2Steps.length);
+    const row2Traces = Math.ceil(row2Remaining / 2);
+    const row2Blanks = Math.max(0, row2Remaining - row2Traces);
 
     return (
       <div className="ws-char-block is-large-layout">
@@ -257,13 +297,19 @@ function CharacterWorksheetRow({
             {showStrokeCount && totalStrokes > 0 && (
               <span className="ws-char-stroke-count">{totalStrokes} nét</span>
             )}
+            {totalStrokes > maxStepBudget && (
+              <span className="ws-char-stroke-count">· Tóm tắt đủ {totalStrokes} nét (bấm chữ để xem từng nét)</span>
+            )}
           </div>
           {showMeaning && item.meaning && (
             <span className="ws-char-meaning">{item.meaning}</span>
           )}
         </div>
 
-        <div className="ws-large-grid">
+        <div
+          className="ws-large-grid"
+          style={{ gridTemplateColumns: `2fr ${rightCols}fr` }}
+        >
           <div className="ws-large-master-col">
             <HanziGridCell
               char={item.char}
@@ -275,14 +321,17 @@ function CharacterWorksheetRow({
             />
           </div>
           <div className="ws-large-right-col">
-            <div className="ws-cells-row is-nine">
-              {Array.from({ length: stepCells }).map((_, idx) => (
+            <div
+              className="ws-cells-row"
+              style={{ gridTemplateColumns: `repeat(${rightCols}, 1fr)` }}
+            >
+              {row1Steps.map((sIdx, idx) => (
                 <HanziGridCell
                   key={`step-${idx}`}
                   char={item.char}
                   strokes={strokes}
                   mode="step"
-                  stepIndex={idx}
+                  stepIndex={sIdx}
                   gridType={gridType}
                   gridColor={gridColor}
                 />
@@ -298,8 +347,22 @@ function CharacterWorksheetRow({
                 />
               ))}
             </div>
-            <div className="ws-cells-row is-nine is-second-row">
-              {Array.from({ length: 4 }).map((_, idx) => (
+            <div
+              className="ws-cells-row is-second-row"
+              style={{ gridTemplateColumns: `repeat(${rightCols}, 1fr)` }}
+            >
+              {row2Steps.map((sIdx, idx) => (
+                <HanziGridCell
+                  key={`r2-step-${idx}`}
+                  char={item.char}
+                  strokes={strokes}
+                  mode="step"
+                  stepIndex={sIdx}
+                  gridType={gridType}
+                  gridColor={gridColor}
+                />
+              ))}
+              {Array.from({ length: row2Traces }).map((_, idx) => (
                 <HanziGridCell
                   key={`trace-${idx}`}
                   char={item.char}
@@ -309,7 +372,7 @@ function CharacterWorksheetRow({
                   gridColor={gridColor}
                 />
               ))}
-              {Array.from({ length: 5 }).map((_, idx) => (
+              {Array.from({ length: row2Blanks }).map((_, idx) => (
                 <HanziGridCell
                   key={`blank-${idx}`}
                   char={item.char}
@@ -326,14 +389,41 @@ function CharacterWorksheetRow({
     );
   }
 
-  // Default: stroke_steps (12 columns per row)
-  const stepCount = Math.min(totalStrokes, 8);
-  const row1Traces = Math.max(0, 12 - 1 - stepCount);
+  // Chế độ Theo thứ tự nét (stroke_steps):
+  // Tự động phóng to kích thước ô chữ khi số chữ trên trang ít hơn (8 -> 15 cột, 6 -> 11 cột, 4 -> 7 cột, 2 -> 5 cột, 1 -> 4 cột)
+  const colsPerRow =
+    activeSlotCount >= 7
+      ? 15
+      : activeSlotCount >= 5
+        ? 11
+        : activeSlotCount >= 3
+          ? 7
+          : activeSlotCount === 2
+            ? 5
+            : 4;
+  const useThreeRows = activeSlotCount <= 2;
+  const minPracticeRow2 = Math.min(3, colsPerRow);
+  const maxStepBudget = (colsPerRow - 1) + Math.max(0, colsPerRow - minPracticeRow2);
+  const stepIndices = buildDistributedStepIndices(totalStrokes, maxStepBudget);
+  const row1Steps = stepIndices.slice(0, colsPerRow - 1);
+  const row2Steps = stepIndices.slice(colsPerRow - 1);
+  const row1Traces = Math.max(0, colsPerRow - 1 - row1Steps.length);
+  const row2PracticeCount = Math.max(0, colsPerRow - row2Steps.length);
+  const row2Traces = useThreeRows ? row2PracticeCount : Math.ceil(row2PracticeCount / 2);
+  const row2Blanks = useThreeRows ? 0 : Math.max(0, row2PracticeCount - row2Traces);
 
   return (
     <div className="ws-char-block">
       <div className="ws-char-header">
         <div className="ws-char-meta-left">
+          <button
+            type="button"
+            className="ws-char-inline-tag"
+            onClick={() => onSelectInspect?.(item)}
+            title="Nhấn để xem hướng dẫn phát âm & tập viết từng nét"
+          >
+            {item.char}
+          </button>
           {showPinyin && item.pinyin && (
             <button
               type="button"
@@ -347,13 +437,19 @@ function CharacterWorksheetRow({
           {showStrokeCount && totalStrokes > 0 && (
             <span className="ws-char-stroke-count">({totalStrokes} nét)</span>
           )}
+          {totalStrokes > maxStepBudget && (
+            <span className="ws-char-stroke-count">· Đủ {totalStrokes} nét theo mốc</span>
+          )}
         </div>
         {showMeaning && item.meaning && (
           <span className="ws-char-meaning">{item.meaning}</span>
         )}
       </div>
 
-      <div className="ws-cells-row is-twelve">
+      <div
+        className="ws-cells-row"
+        style={{ gridTemplateColumns: `repeat(${colsPerRow}, 1fr)` }}
+      >
         <HanziGridCell
           char={item.char}
           strokes={strokes}
@@ -361,13 +457,13 @@ function CharacterWorksheetRow({
           gridType={gridType}
           gridColor={gridColor}
         />
-        {Array.from({ length: stepCount }).map((_, idx) => (
+        {row1Steps.map((sIdx, idx) => (
           <HanziGridCell
             key={`step-${idx}`}
             char={item.char}
             strokes={strokes}
             mode="step"
-            stepIndex={idx}
+            stepIndex={sIdx}
             gridType={gridType}
             gridColor={gridColor}
           />
@@ -384,8 +480,22 @@ function CharacterWorksheetRow({
         ))}
       </div>
 
-      <div className="ws-cells-row is-twelve is-second-row">
-        {Array.from({ length: 6 }).map((_, idx) => (
+      <div
+        className="ws-cells-row is-second-row"
+        style={{ gridTemplateColumns: `repeat(${colsPerRow}, 1fr)` }}
+      >
+        {row2Steps.map((sIdx, idx) => (
+          <HanziGridCell
+            key={`r2-step-${idx}`}
+            char={item.char}
+            strokes={strokes}
+            mode="step"
+            stepIndex={sIdx}
+            gridType={gridType}
+            gridColor={gridColor}
+          />
+        ))}
+        {Array.from({ length: row2Traces }).map((_, idx) => (
           <HanziGridCell
             key={`r2-trace-${idx}`}
             char={item.char}
@@ -395,7 +505,7 @@ function CharacterWorksheetRow({
             gridColor={gridColor}
           />
         ))}
-        {Array.from({ length: 6 }).map((_, idx) => (
+        {Array.from({ length: row2Blanks }).map((_, idx) => (
           <HanziGridCell
             key={`r2-blank-${idx}`}
             char={item.char}
@@ -406,6 +516,34 @@ function CharacterWorksheetRow({
           />
         ))}
       </div>
+
+      {useThreeRows && (
+        <div
+          className="ws-cells-row is-second-row"
+          style={{ gridTemplateColumns: `repeat(${colsPerRow}, 1fr)` }}
+        >
+          {Array.from({ length: Math.ceil(colsPerRow / 2) }).map((_, idx) => (
+            <HanziGridCell
+              key={`r3-trace-${idx}`}
+              char={item.char}
+              strokes={strokes}
+              mode="trace"
+              gridType={gridType}
+              gridColor={gridColor}
+            />
+          ))}
+          {Array.from({ length: Math.floor(colsPerRow / 2) }).map((_, idx) => (
+            <HanziGridCell
+              key={`r3-blank-${idx}`}
+              char={item.char}
+              strokes={strokes}
+              mode="blank"
+              gridType={gridType}
+              gridColor={gridColor}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -430,13 +568,13 @@ function InteractivePracticeModal({
   const isDrawingRef = useRef(false);
   const [userStrokesCount, setUserStrokesCount] = useState(0);
   const [showGhostTrace, setShowGhostTrace] = useState(true);
-  const [animStep, setAnimStep] = useState<number>(strokes ? strokes.length - 1 : 0);
+  const [animStep, setAnimStep] = useState<number>(0);
   const [isPlayingAnim, setIsPlayingAnim] = useState(false);
 
   const totalStrokes = strokes?.length ?? item.strokeCount ?? 0;
 
   useEffect(() => {
-    setAnimStep(strokes && strokes.length > 0 ? strokes.length - 1 : 0);
+    setAnimStep(0);
   }, [strokes, item.char]);
 
   useEffect(() => {
@@ -668,7 +806,7 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
 
   // Cấu hình 3: Định dạng bản in
   const [isFormatOpen, setIsFormatOpen] = useState<boolean>(true);
-  const [charsPerPage, setCharsPerPage] = useState<number>(6);
+  const [charsPerPage, setCharsPerPage] = useState<number>(8);
   const [gridType, setGridType] = useState<GridType>('mizige');
   const [gridColor, setGridColor] = useState<GridColorKey>('red');
   const [showPinyin, setShowPinyin] = useState<boolean>(true);
@@ -728,7 +866,7 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
 
   const handleLayoutChange = (mode: LayoutMode) => {
     setLayoutMode(mode);
-    setCharsPerPage(mode === 'large_char' ? 4 : 6);
+    setCharsPerPage(mode === 'large_char' ? 4 : 8);
   };
 
   // Lọc danh sách từ vựng HSK theo cấp độ và từ khóa
@@ -765,6 +903,21 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
       return additions.length > 0 ? [...prev, ...additions] : prev;
     });
   }, []);
+
+  useEffect(() => {
+    const charsParam = new URLSearchParams(window.location.search).get('chars');
+    if (!charsParam) return;
+    const items = Array.from(charsParam).filter(isHanziChar).map((ch) => {
+      const dict = data.charDictionary[ch];
+      return {
+        char: ch,
+        pinyin: dict?.pinyin ?? '',
+        meaning: dict?.meaning ?? '',
+        strokeCount: dict?.strokeCount,
+      };
+    });
+    if (items.length > 0) addCharsToSheet(items);
+  }, [data.charDictionary, addCharsToSheet]);
 
   const handleAddWord = (word: WritingWordItem) => {
     const split = splitWordToChars(word.hanzi, word.pinyin, word.meaning, data.charDictionary);
@@ -819,22 +972,20 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
     return result;
   }, [characters, charsPerPage]);
 
-  const charsPerPageOptions = layoutMode === 'large_char' ? [2, 3, 4] : [4, 5, 6];
+  const charsPerPageOptions = layoutMode === 'large_char' ? [2, 3, 4] : [8, 6, 4, 2];
 
   return (
     <div className="ws-page">
-      {/* Thanh tiêu đề & tác vụ nhanh */}
+      {/* Thanh tiêu đề & tác vụ nhanh gọn trên 1 hàng ngang */}
       <header className="ws-topbar ws-no-print">
-        <div className="ws-topbar-left">
-          <div className="ws-title-row">
-            <span className="ws-icon-badge">
-              <Icon name="pen" size={18} />
-            </span>
-            <h1 className="ws-title">Tập viết chữ Hán</h1>
-            <span className="ws-a4-badge">Chuẩn khổ A4 · Thứ tự nét</span>
-          </div>
-          <p className="ws-subtitle">
-            Tạo phiếu luyện viết chữ Hán theo từng nét bút đỏ (Ô Mễ / Ô Điền / Ô Vuông), tải PDF miễn phí hoặc nhấn vào từng chữ để tập viết trực tiếp trên màn hình.
+        <div className="ws-topbar-left is-inline">
+          <span className="ws-icon-badge">
+            <Icon name="pen" size={18} />
+          </span>
+          <h1 className="ws-title">Luyện chữ</h1>
+          <span className="ws-a4-badge">Khổ A4 · Thứ tự nét</span>
+          <p className="ws-subtitle is-inline">
+            Tạo phiếu in A4 theo từng nét đỏ (Ô Mễ / Điền / Vuông) hoặc bấm vào chữ để tập viết trực tiếp.
           </p>
         </div>
 
@@ -985,6 +1136,18 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
                   )}
                 </div>
 
+                {visibleHskWords.length > 0 && (
+                  <button
+                    type="button"
+                    className="ws-btn-add-all"
+                    onClick={() => {
+                      for (const word of visibleHskWords) handleAddWord(word);
+                    }}
+                  >
+                    + Thêm tất cả {visibleHskWords.length} từ đang hiển thị
+                  </button>
+                )}
+
                 <div className="ws-word-grid">
                   {visibleHskWords.map((word) => {
                     const charsInWord = Array.from(word.hanzi).filter((ch) =>
@@ -1124,7 +1287,7 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
                       className="ws-tray-restore"
                       onClick={() => setCharacters(data.starterCharacters)}
                     >
-                      Khôi phục 6 chữ mẫu
+                      Khôi phục 8 chữ mẫu
                     </button>
                   )}
                   {characters.length > 0 && (
@@ -1355,22 +1518,23 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
                   className="ws-btn-outline"
                   onClick={() => setCharacters(data.starterCharacters)}
                 >
-                  Nạp lại 6 chữ mẫu (永 远 学 习 汉 字)
+                  Nạp lại 8 chữ mẫu (永 远 学 习 汉 字 我 好)
                 </button>
               </div>
             ) : (
-              pages.map((pageChars, pageIdx) => (
+              pages.map((pageChars, pageIdx) => {
+                const activeSlotCount = Math.min(charsPerPage, pageChars.length);
+                return (
                 <div
                   key={pageIdx}
                   className="ws-a4-scale-box"
                   style={{
-                    height: `${Math.round(1123 * previewScale)}px`, 
+                    height: `${Math.round(1123 * previewScale)}px`,
                   }}
                 >
                   <div
                     className="ws-a4-sheet"
                     style={{
-                      width :"100%",
                       transform: `scale(${previewScale})`,
                     }}
                   >
@@ -1400,13 +1564,14 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
                     </header>
 
                     {/* Danh sách các dòng chữ Hán trên trang */}
-                    <div className="ws-sheet-body">
+                    <div className={`ws-sheet-body${activeSlotCount <= 6 ? ' is-sparse' : ''}`}>
                       {pageChars.map((item, idx) => (
                         <CharacterWorksheetRow
                           key={`${item.char}-${idx}`}
                           item={item}
                           strokes={strokeMap[item.char] ?? null}
                           layoutMode={layoutMode}
+                          activeSlotCount={activeSlotCount}
                           gridType={gridType}
                           gridColor={gridColor}
                           showPinyin={showPinyin}
@@ -1426,7 +1591,8 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
                     </footer>
                   </div>
                 </div>
-              ))
+                );
+              })
             )}
           </div>
         </section>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { FormEvent, useEffect, useState } from 'react';
 
 import type { ImportantVocabularyItem } from '../../lib/readingVocabulary';
@@ -39,6 +40,7 @@ const emptyForm: ReadingForm = {
 };
 
 export default function ReadingManager() {
+  const router = useRouter();
   const [readings, setReadings] = useState<Reading[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -140,8 +142,14 @@ export default function ReadingManager() {
         setRemoveImage(false);
       }
 
+      // Đóng ngay popup sau khi lưu thành công và làm mới dữ liệu
       setIsFormOpen(false);
+      setEditing(null);
+      setSelectedImage(null);
+      setImagePreview(null);
+      setRemoveImage(false);
       await loadReadings();
+      router.refresh();
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : 'Không lưu được bài đọc.');
     } finally {
@@ -225,8 +233,19 @@ export default function ReadingManager() {
                 <tr key={reading.id}>
                   <td><span className="reading-level-tag">HSK {reading.hskLevel}</span></td>
                   <td>
-                    <strong>{reading.title}</strong>
-                    {reading.titleZh && <small lang="zh-Hans">{reading.titleZh}</small>}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      {reading.imageUrl && (
+                        <img
+                          src={reading.imageUrl}
+                          alt=""
+                          style={{ width: 44, height: 32, objectFit: 'cover', borderRadius: 6, flexShrink: 0, border: '1px solid #e5d7b8' }}
+                        />
+                      )}
+                      <div>
+                        <strong>{reading.title}</strong>
+                        {reading.titleZh && <small lang="zh-Hans">{reading.titleZh}</small>}
+                      </div>
+                    </div>
                   </td>
                   <td>{reading.estMinutes} phút</td>
                   <td>
@@ -267,6 +286,7 @@ export default function ReadingManager() {
             </header>
 
             <form className="reading-form" onSubmit={handleSubmit}>
+              {error && <p className="reading-manager-error" role="alert">{error}</p>}
               <div className="reading-form-grid">
                 <label>
                   Cấp độ HSK

@@ -340,18 +340,52 @@
   gap: 7px;
 }
 
+.lx-reading-vocabulary-copy.is-lookup-btn {
+  text-align: left;
+  padding: 6px 8px;
+  margin: -6px -8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.lx-reading-vocabulary-copy.is-lookup-btn:hover {
+  background: #fff6e5;
+}
+
+.lx-reading-vocabulary-copy.is-lookup-btn:hover strong {
+  color: #700900;
+  text-decoration: underline dotted;
+}
+
+.lx-inline-lookup-word {
+  padding: 0 2px;
+  font-family: var(--font-hanzi);
+  font-size: 18px;
+  font-weight: 700;
+  color: #700900;
+  text-decoration: underline dotted #700900;
+  cursor: pointer;
+}
+
 .lx-reading-exercise-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   min-width: 0;
-  min-height: 38px;
-  padding: 8px 11px;
-  border: 1px solid var(--lx-line);
-  border-radius: 7px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--lx-line);
+  border-radius: 8px;
   background: var(--lx-surface);
   color: var(--lx-ink-soft);
   font: inherit;
-  font-size: 11px;
+  font-size: 12.5px;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 .lx-reading-exercise-option:hover {
@@ -360,29 +394,60 @@
 }
 
 .lx-reading-exercise-option.is-correct {
-  border-color: #c49738;
-  background: #fff6e5;
-  color: #700900;
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #15803d;
+  font-weight: 700;
+}
+
+.lx-reading-exercise-option.is-correct.is-correct-outline {
+  border: 2px solid #16a34a;
+  background: #f0fdf4;
+  color: #15803d;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
 }
 
 .lx-reading-exercise-option.is-incorrect {
-  border-color: #c49738;
-  background: #fff1d5;
-  color: #700900;
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.lx-reading-opt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.lx-reading-opt-badge.is-correct-badge {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.lx-reading-opt-badge.is-wrong-badge {
+  background: #dc2626;
+  color: #ffffff;
 }
 
 .lx-reading-exercise-feedback {
   margin: 7px 0 0;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .lx-reading-exercise-feedback.is-correct {
-  color: #700900;
+  color: #15803d;
 }
 
 .lx-reading-exercise-feedback.is-incorrect {
-  color: #700900;
+  color: #dc2626;
 }
 
 @media (max-width: 860px) {

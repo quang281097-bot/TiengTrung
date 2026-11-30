@@ -1308,11 +1308,17 @@ export const HSK1_L4_TONGUE_TWISTER = {
       { tone: 4, mark: 'Số đếm / Tuổi: 二', hanzi: '她今年十二。', meaningVi: 'Dùng 二 (èr) trong số đếm 12, 20, 22' },
     ],
     sandhiRule: {
-      titleVi: 'Quy tắc biến điệu của số “一 (yī)” trước lượng từ “个 (gè)”',
+      titleVi: 'Quy tắc biến điệu của số “一 (yī)” trước thanh 4',
       formula: '一 (yī, thanh 1) + 个 (gè, thanh 4)  ➔  đọc là  yí gè (thanh 2 + thanh 4)',
       explanationVi:
-        'Khi số “一 (yī)” đứng đơn lẻ hoặc ở cuối số đếm (như 十一, 二十一) thì đọc thanh 1 (yī); nhưng khi đứng trước một chữ mang thanh 4 (như 个 gè, 岁 suì), “一” biến điệu thành thanh 2 (yí gè érzi, yí gè nǚ’ér).',
+        'Khi số “一 (yī)” đứng đơn lẻ hoặc ở cuối số đếm (như 十一, 二十一) thì đọc thanh 1 (yī); nhưng khi đứng trước một chữ mang thanh 4 (như 个 gè, 岁 suì, 下 xià), “一” biến điệu thành thanh 2 (yí).',
       sampleHanzi: '一个儿子，一个女儿。',
+      examples: [
+        { hanzi: '一个孩子', pinyin: 'yī + gè háizi ➔ yí gè háizi', speakPinyin: 'yí gè háizi', vi: 'Một đứa trẻ (一 trước thanh 4 ➔ yí)' },
+        { hanzi: '一岁', pinyin: 'yī + suì ➔ yí suì', speakPinyin: 'yí suì', vi: 'Một tuổi (一 trước thanh 4 ➔ yí)' },
+        { hanzi: '一下', pinyin: 'yī + xià ➔ yí xià', speakPinyin: 'yí xià', vi: 'Một lát / một chút (一 trước thanh 4 ➔ yí)' },
+        { hanzi: '二十一', pinyin: 'èrshíyī (giữ nguyên yī)', speakPinyin: 'èrshíyī', vi: 'Số 21 (đứng cuối số đếm đọc thanh 1)' },
+      ],
     },
   },
 };

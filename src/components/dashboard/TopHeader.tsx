@@ -121,7 +121,7 @@ export default function TopHeader() {
                 </li>
                 <li>
                   <Link href="/writing" onClick={() => setBellOpen(false)}>
-                    <strong>Luyện viết chữ Hán A4</strong>
+                    <strong>Luyện chữ Hán A4</strong>
                     <span>Tạo phiếu tập viết theo thứ tự nét bút chuẩn.</span>
                   </Link>
                 </li>

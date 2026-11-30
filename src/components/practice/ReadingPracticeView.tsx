@@ -1,9 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
+import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import type { ReadingRecord } from '../../lib/readingRepository';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
@@ -12,24 +12,31 @@ import Toggle from './Toggle';
 import VoiceNotice from './VoiceNotice';
 
 const HSK_LEVELS = [1, 2, 3, 4, 5, 6];
-const FALLBACK_MEANINGS = ['trường học', 'cuối tuần', 'thời tiết', 'thư viện', 'gia đình', 'kế hoạch'];
+const FALLBACK_MEANINGS = ['Trường học', 'Cuối tuần', 'Thời tiết', 'Thư viện', 'Gia đình', 'Kế hoạch'];
+
+function capitalizeFirstLetter(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  return trimmed.charAt(0).toLocaleUpperCase('vi-VN') + trimmed.slice(1);
+}
 
 function makeQuestions(reading: ReadingRecord | null, readings: ReadingRecord[]) {
   if (!reading) return [];
   const meanings = [...new Set([
-    ...readings.flatMap((item) => item.importantVocabulary ?? []).map((item) => item.meaningVi),
+    ...readings.flatMap((item) => item.importantVocabulary ?? []).map((item) => capitalizeFirstLetter(item.meaningVi)),
     ...FALLBACK_MEANINGS,
-  ])];
+  ])].filter(Boolean);
 
   return (reading.importantVocabulary ?? []).slice(0, 3).map((item, index) => {
-    const wrongAnswers = meanings.filter((meaning) => meaning !== item.meaningVi);
+    const normalizedAnswer = capitalizeFirstLetter(item.meaningVi);
+    const wrongAnswers = meanings.filter((meaning) => meaning !== normalizedAnswer);
     const selectedWrongAnswers = Array.from({ length: 3 }, (_, offset) =>
       wrongAnswers[(reading.id * 7 + index * 3 + offset * 5) % wrongAnswers.length],
     );
     const correctIndex = (reading.id + index) % 4;
     const options = [...selectedWrongAnswers];
-    options.splice(correctIndex, 0, item.meaningVi);
-    return { id: `${reading.id}-${index}`, hanzi: item.hanzi, answer: item.meaningVi, options, correctIndex };
+    options.splice(correctIndex, 0, normalizedAnswer);
+    return { id: `${reading.id}-${index}`, hanzi: item.hanzi, answer: normalizedAnswer, options, correctIndex };
   });
 }
 
@@ -201,13 +208,10 @@ export default function ReadingPracticeView({ readings, isSignedIn }: { readings
 
               {currentReading.imageUrl && (
                 <figure className="lx-reading-illustration">
-                  <Image
+                  <img
                     src={currentReading.imageUrl}
                     alt={`Minh họa: ${currentReading.title}`}
-                    width={1200}
-                    height={720}
-                    sizes="(max-width: 900px) 100vw, 680px"
-                    priority
+                    loading="eager"
                   />
                 </figure>
               )}
@@ -282,7 +286,7 @@ export default function ReadingPracticeView({ readings, isSignedIn }: { readings
                 <section className="lx-reading-vocabulary" aria-labelledby="reading-vocabulary-title">
                   <header className="lx-reading-vocabulary-heading">
                     <div>
-                      <p className="lx-stage-kicker">ÔN TỪ TRONG BÀI</p>
+                      <p className="lx-stage-kicker">ÔN TỪ TRONG BÀI · CLICK VÀO TỪ ĐỂ TRA TRỰC TIẾP</p>
                       <h3 id="reading-vocabulary-title">Từ vựng quan trọng</h3>
                     </div>
                     <span>{currentReading.importantVocabulary.length} từ</span>
@@ -290,12 +294,24 @@ export default function ReadingPracticeView({ readings, isSignedIn }: { readings
                   <ul className="lx-reading-vocabulary-list">
                     {currentReading.importantVocabulary.map((item, index) => (
                       <li key={`${item.hanzi}-${index}`}>
-                        <div className="lx-reading-vocabulary-copy">
+                        <button
+                          type="button"
+                          className="lx-reading-vocabulary-copy is-lookup-btn"
+                          onClick={() =>
+                            openQuickDictionaryLookup(item.hanzi, {
+                              hanzi: item.hanzi,
+                              pinyin: item.pinyin,
+                              meaningVi: item.meaningVi,
+                              hskLevel: currentReading.hskLevel,
+                            })
+                          }
+                          title={`Click để tra chi tiết từ “${item.hanzi}”`}
+                        >
                           <strong lang="zh-CN">{item.hanzi}</strong>
                           <span className="lx-pinyin">{item.pinyin}</span>
-                          <span className="lx-meaning">{item.meaningVi}</span>
-                        </div>
-                        <SpeakButton speech={speech} text={item.hanzi} speakKey={`vocab:${currentReading.id}:${index}`} rate={0.85} label={`Nghe từ ${item.hanzi}`} small />
+                          <span className="lx-meaning">{capitalizeFirstLetter(item.meaningVi)}</span>
+                        </button>
+                        <SpeakButton speech={speech} text={item.hanzi} pinyin={item.pinyin} speakKey={`vocab:${currentReading.id}:${index}`} rate={0.85} label={`Nghe từ ${item.hanzi}`} small />
                       </li>
                     ))}
                   </ul>
@@ -318,13 +334,29 @@ export default function ReadingPracticeView({ readings, isSignedIn }: { readings
                       return (
                         <article className="lx-reading-exercise" key={question.id}>
                           <p className="lx-reading-exercise-question">
-                            <span>{index + 1}.</span> Từ <strong lang="zh-CN">{question.hanzi}</strong> trong bài có nghĩa là gì?
+                            <span>{index + 1}.</span> Từ{' '}
+                            <button
+                              type="button"
+                              className="lx-inline-lookup-word"
+                              lang="zh-CN"
+                              onClick={() => openQuickDictionaryLookup(question.hanzi, { hanzi: question.hanzi, meaningVi: question.answer })}
+                              title="Click để tra từ này"
+                            >
+                              {question.hanzi}
+                            </button>{' '}
+                            trong bài có nghĩa là gì?
                           </p>
                           <div className="lx-reading-exercise-options" role="group" aria-label={`Đáp án câu ${index + 1}`}>
                             {question.options.map((option, optionIndex) => {
                               const chosen = chosenIndex === optionIndex;
                               const correct = optionIndex === question.correctIndex;
-                              const stateClass = answered && correct ? 'is-correct' : chosen && !correct ? 'is-incorrect' : '';
+                              const stateClass = answered && correct
+                                ? chosen
+                                  ? 'is-correct'
+                                  : 'is-correct is-correct-outline'
+                                : chosen && !correct
+                                  ? 'is-incorrect'
+                                  : '';
                               return (
                                 <button
                                   key={`${question.id}-${optionIndex}`}
@@ -333,14 +365,20 @@ export default function ReadingPracticeView({ readings, isSignedIn }: { readings
                                   aria-pressed={chosen}
                                   onClick={() => setExerciseAnswers((answers) => ({ ...answers, [question.id]: optionIndex }))}
                                 >
-                                  {option}
+                                  <span>{option}</span>
+                                  {answered && correct && (
+                                    <span className="lx-reading-opt-badge is-correct-badge" aria-hidden="true">✓</span>
+                                  )}
+                                  {answered && chosen && !correct && (
+                                    <span className="lx-reading-opt-badge is-wrong-badge" aria-hidden="true">✕</span>
+                                  )}
                                 </button>
                               );
                             })}
                           </div>
                           {answered && (
                             <p className={`lx-reading-exercise-feedback${chosenIndex === question.correctIndex ? ' is-correct' : ' is-incorrect'}`} role="status">
-                              {chosenIndex === question.correctIndex ? 'Chính xác.' : `Chưa đúng. Đáp án: ${question.answer}.`}
+                              {chosenIndex === question.correctIndex ? '✓ Chính xác!' : `✕ Chưa đúng. Đáp án đúng là: ${question.answer}.`}
                             </p>
                           )}
                         </article>
@@ -375,6 +413,7 @@ export default function ReadingPracticeView({ readings, isSignedIn }: { readings
                       speech.stop();
                       clearRecording();
                       setActiveReadingId(nextReading.id);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
                   }}
                 >
@@ -406,6 +445,7 @@ export default function ReadingPracticeView({ readings, isSignedIn }: { readings
                         speech.stop();
                         clearRecording();
                         setActiveReadingId(reading.id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
                     >
                       <span className="lx-playlist-art" lang="zh-CN">{reading.titleZh?.slice(0, 2) || `B${index + 1}`}</span>

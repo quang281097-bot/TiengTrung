@@ -2,9 +2,9 @@ import WritingWorksheet from '../../../components/practice/WritingWorksheet';
 import { getWritingPageData } from '../../../lib/writingRepo';
 
 export const metadata = {
-  title: 'Luyện viết chữ Hán theo thứ tự nét & Tạo phiếu in A4 | DoDo.',
+  title: 'Luyện chữ · Tạo phiếu tập viết chữ Hán A4 | DoDo.',
   description:
-    'Tạo phiếu luyện viết chữ Hán khổ A4 theo từng nét bút đỏ (Ô Mễ, Ô Điền, Ô Vuông), chọn từ vựng HSK 1-6 hoặc tập viết trực tiếp trên màn hình.',
+    'Luyện chữ Hán theo từng nét bút đỏ (Ô Mễ, Ô Điền, Ô Vuông), tự động căn khít trang in A4 hoặc tập viết trực tiếp trên màn hình.',
 };
 
 export const dynamic = 'force-dynamic';

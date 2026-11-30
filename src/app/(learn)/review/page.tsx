@@ -13,10 +13,20 @@ export const dynamic = 'force-dynamic';
 export default async function ReviewPage({
   searchParams,
 }: {
-  searchParams?: { deck?: string };
+  searchParams?: { deck?: string; mode?: string };
 }) {
   const user = await getSessionUser();
   const data = await getReviewPageData(user?.id);
+  const validModes = new Set(['list', 'quiz', 'pronunciation', 'writing', 'flashcard']);
+  const initialMode = validModes.has(searchParams?.mode ?? '')
+    ? (searchParams!.mode as 'list' | 'quiz' | 'pronunciation' | 'writing' | 'flashcard')
+    : undefined;
 
-  return <ReviewNotebookHub initialData={data} initialDeckSlug={searchParams?.deck} />;
+  return (
+    <ReviewNotebookHub
+      initialData={data}
+      initialDeckSlug={searchParams?.deck}
+      initialMode={initialMode}
+    />
+  );
 }

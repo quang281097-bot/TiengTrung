@@ -16,6 +16,11 @@ export default function QuizQuestion({
 }) {
   const answered = selected !== undefined;
   const correct = selected === question.answer;
+  const normalizeOption = (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed) return trimmed;
+    return trimmed.charAt(0).toLocaleUpperCase('vi-VN') + trimmed.slice(1);
+  };
 
   return (
     <fieldset className="lx-question">
@@ -44,7 +49,7 @@ export default function QuizQuestion({
               <span className="lx-option-key" aria-hidden="true">
                 {String.fromCharCode(65 + i)}
               </span>
-              <span className="lx-option-text">{option}</span>
+              <span className="lx-option-text">{normalizeOption(option)}</span>
               {answered && i === question.answer && <Icon name="check" size={16} strokeWidth={2.2} />}
               {answered && i === selected && !correct && <Icon name="x" size={16} strokeWidth={2.2} />}
             </button>
@@ -54,7 +59,7 @@ export default function QuizQuestion({
 
       {answered && (
         <p className={`lx-feedback${correct ? ' is-correct' : ' is-wrong'}`} role="status">
-          {correct ? 'Chính xác!' : `Chưa đúng. Đáp án là “${question.options[question.answer]}”.`}
+          {correct ? 'Chính xác!' : `Chưa đúng. Đáp án là “${normalizeOption(question.options[question.answer])}”.`}
         </p>
       )}
     </fieldset>

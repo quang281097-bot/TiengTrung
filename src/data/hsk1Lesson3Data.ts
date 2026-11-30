@@ -1498,12 +1498,18 @@ export const HSK1_L3_TONGUE_TWISTER = {
       { tone: 4, mark: 'shísì / sìshí', hanzi: '十四 / 四十', meaningVi: '14 (shísì) và 40 (sìshí)' },
     ],
     sandhiRule: {
-      titleVi: 'Quy tắc biến điệu của “不 (bù)” và 3 thanh 3 liên tiếp trong Bài 3',
+      titleVi: 'Quy tắc biến điệu của “不 (bù)” và chuỗi thanh 3 trong Bài 3',
       formula: '不 (bù) + 太 (tài) → bú tài  |  我也想你 → Wó yě xiáng nǐ',
       sampleHanzi: '我不太忙。我也想你们。',
       samplePinyin: 'Wǒ bú tài máng. Wǒ yě xiǎng nǐmen.',
       explanationVi:
-        '1) Khi “不 (bù)” đứng trước một âm tiết mang thanh 4 (như 是 shì, 太 tài), “不” đổi thành thanh 2 (bú shì, bú tài). 2) Trong câu “我也想你们”, các thanh 3 đi liền nhau được biến điệu nhịp nhàng theo cụm nghĩa.',
+        '1) Khi “不 (bù)” đứng trước một âm tiết mang thanh 4 (như 是 shì, 太 tài), “不” đổi thành thanh 2 (bú shì, bú tài). 2) Khi nhiều thanh 3 đi liền nhau, biến điệu thành thanh 2 theo từng cụm nhịp ngữ pháp.',
+      examples: [
+        { hanzi: '不太忙', pinyin: 'bù + tài máng ➔ bú tài máng', speakPinyin: 'bú tài máng', vi: 'Không bận lắm (不 trước 太 thanh 4)' },
+        { hanzi: '不忙', pinyin: 'bù + máng ➔ bù máng', speakPinyin: 'bù máng', vi: 'Không bận (trước thanh 2 giữ nguyên bù)' },
+        { hanzi: '我也想你', pinyin: 'wǒ yě xiǎng nǐ ➔ wó yě xiáng nǐ', speakPinyin: 'wó yě xiáng nǐ', vi: 'Mình cũng nhớ bạn (biến điệu theo cụm đôi)' },
+        { hanzi: '我很好', pinyin: 'wǒ hěn hǎo ➔ wǒ hén hǎo', speakPinyin: 'wǒ hén hǎo', vi: 'Mình rất khỏe (nhịp 1 + 2: hěn ➔ hén)' },
+      ],
     },
   },
 };

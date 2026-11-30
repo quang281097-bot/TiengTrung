@@ -149,10 +149,10 @@ export const speakingPageData: FeaturePageConfig = {
 };
 
 export const writingPageData: FeaturePageConfig = {
-  eyebrow: 'Viết chữ',
+  eyebrow: 'Luyện chữ',
   title: 'Rèn nét chữ và ghi nhớ cấu trúc từ',
   description: 'Tập viết từng nét, hiểu từ khóa và nhớ đúng hình dạng ký tự.',
-  primaryAction: { label: 'Viết chữ', href: '/writing' },
+  primaryAction: { label: 'Luyện chữ', href: '/writing' },
   secondaryAction: { label: 'Xem từ mới', href: '/vocabulary' },
   stats: [
     { label: 'Ký tự', value: '96', hint: 'đã viết' },
@@ -163,9 +163,9 @@ export const writingPageData: FeaturePageConfig = {
     {
       title: 'Bài tập viết chữ',
       cards: [
-        { id: 'write-1', title: '你', subtitle: 'Nǐ', meta: 'Bạn', cta: 'Viết', tone: 'primary' },
-        { id: 'write-2', title: '好', subtitle: 'hǎo', meta: 'Tốt', cta: 'Viết', tone: 'neutral' },
-        { id: 'write-3', title: '吃', subtitle: 'chī', meta: 'Ăn', cta: 'Viết', tone: 'success' },
+        { id: 'write-1', title: '你', subtitle: 'Nǐ', meta: 'Bạn', cta: 'Luyện', tone: 'primary' },
+        { id: 'write-2', title: '好', subtitle: 'hǎo', meta: 'Tốt', cta: 'Luyện', tone: 'neutral' },
+        { id: 'write-3', title: '吃', subtitle: 'chī', meta: 'Ăn', cta: 'Luyện', tone: 'success' },
       ],
     },
   ],

@@ -39,6 +39,8 @@ export const STARTER_CHARACTERS: WritingCharItem[] = [
   { char: '习', pinyin: 'xí', meaning: 'thực hành, ôn tập', strokeCount: 3, hskLevel: 1 },
   { char: '汉', pinyin: 'hàn', meaning: 'chữ Hán, người Hán', strokeCount: 5, hskLevel: 1 },
   { char: '字', pinyin: 'zì', meaning: 'văn tự, chữ viết', strokeCount: 6, hskLevel: 1 },
+  { char: '我', pinyin: 'wǒ', meaning: 'tôi, ta', strokeCount: 7, hskLevel: 1 },
+  { char: '好', pinyin: 'hǎo', meaning: 'tốt, đẹp, khỏe', strokeCount: 6, hskLevel: 1 },
 ];
 
 export const STATIC_CHAR_DICTIONARY: Record<string, { pinyin: string; meaning: string; strokeCount?: number }> = {

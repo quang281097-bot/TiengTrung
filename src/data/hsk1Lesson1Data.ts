@@ -1095,6 +1095,12 @@ export const HSK1_L1_TONGUE_TWISTER = {
       explanationVi:
         'Khi hai âm tiết mang thanh 3 đứng liền nhau (như 你好 nǐ hǎo), âm tiết thứ nhất tự động đọc nâng lên thành thanh 2 (ní hǎo), nhưng khi viết Pinyin vẫn giữ nguyên dấu thanh 3 gốc (nǐ hǎo).',
       sampleHanzi: '你好',
+      examples: [
+        { hanzi: '你好', pinyin: 'nǐ hǎo ➔ ní hǎo', speakPinyin: 'ní hǎo', vi: 'Xin chào (3 + 3 ➔ 2 + 3)' },
+        { hanzi: '很好', pinyin: 'hěn hǎo ➔ hén hǎo', speakPinyin: 'hén hǎo', vi: 'Rất khỏe / rất tốt (3 + 3 ➔ 2 + 3)' },
+        { hanzi: '可以', pinyin: 'kěyǐ ➔ kéyǐ', speakPinyin: 'kéyǐ', vi: 'Có thể / được (3 + 3 ➔ 2 + 3)' },
+        { hanzi: '辅导', pinyin: 'fǔdǎo ➔ fúdǎo', speakPinyin: 'fúdǎo', vi: 'Phụ đạo, hướng dẫn (3 + 3 ➔ 2 + 3)' },
+      ],
     },
   },
 };

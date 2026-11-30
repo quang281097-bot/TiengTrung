@@ -8,9 +8,9 @@
 }
 
 :root {
-  --font-hanzi: 'DoDo KaiTi', var(--font-ui), 'Be Vietnam Pro', 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'KaiTi', '楷体', serif;
+  --font-hanzi: 'DoDo KaiTi', var(--font-pinyin), 'Noto Sans', 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'KaiTi', '楷体', serif;
   --font-hanzi-kaiti: var(--font-hanzi);
-  --dodo-font: var(--font-ui), 'Be Vietnam Pro', var(--font-hanzi);
+  --dodo-font: var(--font-ui), var(--font-pinyin), 'Be Vietnam Pro', 'Noto Sans', 'Segoe UI', sans-serif, var(--font-hanzi);
   --font-heading: var(--dodo-font);
   --bg: #fffaf0;
   --bg-soft: #fff1d5;
@@ -55,6 +55,17 @@ body {
   font-family: var(--font-hanzi);
   font-synthesis: weight;
   letter-spacing: 0.02em;
+}
+
+/* Pinyin uses Noto Sans (full Latin Extended-A/B coverage for ā á ǎ à ǖ ǘ ǚ ǜ) so tone marks never mismatch. */
+[class*="pinyin" i],
+.tb-tone-mark,
+.tb-sandhi-formula,
+.tb-sandhi-ex-py,
+.rv-example-py,
+.rv-fc-ex-py {
+  font-family: var(--font-pinyin), 'Noto Sans', 'Segoe UI', Arial, sans-serif !important;
+  letter-spacing: 0;
 }
 
 a { color: inherit; text-decoration: none; }

@@ -20,7 +20,7 @@ const QUICK_MODULES = [
   },
   {
     id: 'writing',
-    title: 'Luyện viết chữ Hán',
+    title: 'Luyện chữ',
     subtitle: 'Thứ tự nét bút & In phiếu A4',
     hanzi: '写',
     href: '/writing',

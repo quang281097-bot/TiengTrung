@@ -36,8 +36,7 @@ export default function LessonPlayer({ lesson, aside }: { lesson: LessonData; as
     stop();
     setSelectedWord(null);
     setStep(target);
-    const stage = stageRef.current;
-    if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const goNext = () => {
@@ -226,8 +225,8 @@ export default function LessonPlayer({ lesson, aside }: { lesson: LessonData; as
         <span className="lx-summary-badge" aria-hidden="true">
           <Icon name="check" size={26} strokeWidth={2.4} />
         </span>
-        <h3>Bạn đã hoàn thành {lesson.title.split(':')[0]}!</h3>
-        <p>Ôn lại từ vựng ngay hôm nay để nhớ lâu hơn, rồi luyện nói các câu trong bài.</p>
+        <h3>Chúc mừng bạn đã hoàn tất bài học!</h3>
+        <p>Bạn đã hoàn thành {lesson.title.split(':')[0]}. Ôn lại từ vựng hoặc học lại từ đầu để nhớ lâu hơn.</p>
         <dl className="lx-summary-stats">
           <div>
             <dt>Từ mới</dt>
@@ -245,6 +244,9 @@ export default function LessonPlayer({ lesson, aside }: { lesson: LessonData; as
           </div>
         </dl>
         <div className="lx-summary-actions">
+          <button type="button" className="lx-button" onClick={() => goTo(0)}>
+            Học lại
+          </button>
           <Link href="/review" className="lx-button">
             Ôn tập từ vựng
             <Icon name="arrow-right" size={15} />

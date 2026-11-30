@@ -76,12 +76,18 @@ export async function PATCH(request: Request, { params }: RouteContext) {
         return NextResponse.json({ error: 'Chưa có khóa học HSK này.' }, { status: 404 });
       }
 
+      const slugConflict = await client.query(
+        'SELECT id FROM bai_doc WHERE slug = $1 AND id <> $2 LIMIT 1',
+        [parsed.slug, id],
+      );
+      const safeSlug = slugConflict.rows[0] ? `${parsed.slug}-${id}` : parsed.slug;
+
       const result = await client.query(
         `UPDATE bai_doc SET course_id = $1, slug = $2, title_vi = $3, title_zh = $4,
            passage_zh = $5, pinyin = $6, translation_vi = $7, important_vocabulary = $8::jsonb,
            est_minutes = $9, is_published = $10, updated_at = now()
          WHERE id = $11 RETURNING id`,
-        [course.rows[0].id, parsed.slug, parsed.title, parsed.titleZh, parsed.passageZh,
+        [course.rows[0].id, safeSlug, parsed.title, parsed.titleZh, parsed.passageZh,
           parsed.pinyin, parsed.translationVi, JSON.stringify(parsed.importantVocabulary),
           parsed.estMinutes, parsed.isPublished, id],
       );

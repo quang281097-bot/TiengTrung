@@ -1745,6 +1745,16 @@
   gap: 8px;
 }
 
+.rv-fc-filter-label {
+  flex-basis: 100%;
+  margin: 0 0 2px;
+  color: #700900;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .rv-fc-stage {
   max-width: 680px;
   margin: 0 auto;

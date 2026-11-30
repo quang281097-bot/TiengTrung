@@ -31,7 +31,7 @@ export async function getPublishedReadings(userId?: string): Promise<ReadingReco
        FROM bai_doc r
        JOIN khoa_hoc c ON c.id = r.course_id
        LEFT JOIN tien_do_bai_doc p ON p.reading_id = r.id AND p.user_id = $1
-       WHERE r.is_published = true AND c.is_published = true
+       WHERE r.is_published = true
        ORDER BY c.hsk_level ASC, r.id ASC`,
       [userId ?? null],
     );

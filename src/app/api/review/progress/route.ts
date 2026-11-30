@@ -263,6 +263,75 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, word, deckId: rawDeckId ?? null });
     }
 
+    if (action === 'save_lesson_flashcards') {
+      const title = String(body.title || 'Từ vựng bài học').trim().slice(0, 60);
+      const rawWords = Array.isArray(body.words) ? body.words : [];
+      if (rawWords.length === 0) {
+        return NextResponse.json({ ok: false, error: 'Danh sách từ vựng trống.' }, { status: 400 });
+      }
+
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        const existingDeck = await client.query<{ id: number }>(
+          `SELECT id FROM bo_tu_vung WHERE owner_id = $1 AND kind = 'custom' AND title = $2 LIMIT 1`,
+          [userId, title],
+        );
+        let deckNumId: number;
+        if (existingDeck.rows[0]) {
+          deckNumId = existingDeck.rows[0].id;
+        } else {
+          const created = await client.query<{ id: number }>(
+            `INSERT INTO bo_tu_vung (owner_id, kind, title) VALUES ($1, 'custom', $2) RETURNING id`,
+            [userId, title],
+          );
+          deckNumId = created.rows[0].id;
+        }
+
+        let pos = 0;
+        for (const item of rawWords) {
+          const hanzi = String(item?.hanzi || '').trim();
+          const pinyin = String(item?.pinyin || '').trim();
+          const meaningVi = String(item?.meaningVi || '').trim();
+          const partOfSpeech = String(item?.partOfSpeech || '').trim() || null;
+          if (!hanzi || !meaningVi) continue;
+
+          const wordRes = await client.query<{ id: number }>(
+            `INSERT INTO tu_vung (hanzi, pinyin, hsk_level)
+             VALUES ($1, $2, 1)
+             ON CONFLICT (hanzi, pinyin) DO UPDATE
+               SET hsk_level = COALESCE(tu_vung.hsk_level, 1)
+             RETURNING id`,
+            [hanzi, pinyin || hanzi],
+          );
+          const wordId = wordRes.rows[0].id;
+
+          await client.query(
+            `INSERT INTO tu_vung_nghia (word_id, meaning_vi, part_of_speech, position)
+             VALUES ($1, $2, $3, 1)
+             ON CONFLICT (word_id, meaning_vi) DO NOTHING`,
+            [wordId, meaningVi, partOfSpeech],
+          );
+
+          await client.query(
+            `INSERT INTO tu_trong_bo_tu_vung (deck_id, word_id, position)
+             VALUES ($1, $2, $3)
+             ON CONFLICT (deck_id, word_id) DO NOTHING`,
+            [deckNumId, wordId, pos++],
+          );
+        }
+
+        await client.query('COMMIT');
+        revalidatePath('/review');
+        return NextResponse.json({ ok: true, deckSlug: `custom-${deckNumId}` });
+      } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+      } finally {
+        client.release();
+      }
+    }
+
     if (action === 'complete_session') {
       const wordsCount = Math.max(1, Number(body.wordsCount) || 5);
       const seconds = Math.max(60, Number(body.seconds) || wordsCount * 15);

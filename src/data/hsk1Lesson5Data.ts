@@ -1459,10 +1459,16 @@ export const HSK1_L5_TONGUE_TWISTER = {
     ],
     sandhiRule: {
       titleVi: 'Quy tắc biến điệu của “一 (yī)” và “不 (bù)” trong Bài 5',
-      formula: '一 + 些 (xiē, thanh 1) → yìxiē (thanh 4)  |  不 + 会 (huì, thanh 4) → bú huì (thanh 2)',
+      formula: '一 + Thanh 1/2/3 → yì (thanh 4)  |  不 + Thanh 4 → bú (thanh 2)',
       explanationVi:
-        '1) Khi “一 (yī)” đứng trước âm tiết mang thanh 1, 2, 3 (như 些 xiē), “一” biến điệu thành thanh 4 (yìxiē cài). 2) Khi “不 (bù)” đứng trước chữ thanh 4 (như 会 huì), “不” biến điệu thành thanh 2 (bú huì zuò).',
+        '1) Khi “一 (yī)” đứng trước âm tiết mang thanh 1, 2, 3 (như 些 xiē, 年 nián, 起 qǐ), “一” biến điệu thành thanh 4 (yì). 2) Khi “不 (bù)” đứng trước chữ thanh 4 (như 会 huì, 菜 cài), “不” biến điệu thành thanh 2 (bú).',
       sampleHanzi: '我会做一些菜。我不会做饭。',
+      examples: [
+        { hanzi: '一些菜', pinyin: 'yī + xiē cài ➔ yìxiē cài', speakPinyin: 'yìxiē cài', vi: 'Một số món ăn (一 trước thanh 1 ➔ yì)' },
+        { hanzi: '一年', pinyin: 'yī + nián ➔ yìnián', speakPinyin: 'yìnián', vi: 'Một năm (一 trước thanh 2 ➔ yì)' },
+        { hanzi: '一起', pinyin: 'yī + qǐ ➔ yìqǐ', speakPinyin: 'yìqǐ', vi: 'Cùng nhau (一 trước thanh 3 ➔ yì)' },
+        { hanzi: '不会做', pinyin: 'bù + huì zuò ➔ bú huì zuò', speakPinyin: 'bú huì zuò', vi: 'Không biết làm (不 trước thanh 4 ➔ bú)' },
+      ],
     },
   },
 };

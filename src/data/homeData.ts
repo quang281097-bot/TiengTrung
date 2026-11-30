@@ -78,7 +78,7 @@ export const pageTitles: Record<string, string> = {
   '/lessons': 'Khoá học',
   '/practice': 'Luyện đọc',
   '/practice/manage': 'Quản lý bài đọc',
-  '/writing': 'Luyện viết',
+  '/writing': 'Luyện chữ',
   '/hsk': 'Thi HSK',
   '/vocabulary': 'Từ điển',
   '/listening': 'Luyện nghe',
@@ -97,7 +97,7 @@ export const skillNav: NavLink[] = [
   { id: 'listening', label: 'Luyện nghe', href: '/listening', icon: 'headphones' },
   { id: 'speaking', label: 'Luyện nói', href: '/speaking', icon: 'mic' },
   { id: 'reading', label: 'Luyện đọc', href: '/practice', icon: 'read' },
-  { id: 'writing', label: 'Luyện viết', href: '/writing', icon: 'pen' },
+  { id: 'writing', label: 'Luyện chữ', href: '/writing', icon: 'pen' },
 ];
 
 export const mobileNav: NavLink[] = [

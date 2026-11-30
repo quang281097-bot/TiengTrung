@@ -56,7 +56,7 @@ export const sidebarItems: SidebarItem[] = [
   { id: 'vocabulary', label: 'Từ vựng', icon: '🧠', href: '/vocabulary' },
   { id: 'listening', label: 'Luyện nghe', icon: '🎧', href: '/listening' },
   { id: 'speaking', label: 'Luyện nói', icon: '🎤', href: '/speaking' },
-  { id: 'writing', label: 'Viết chữ', icon: '✍️', href: '/writing' },
+  { id: 'writing', label: 'Luyện chữ', icon: '✍️', href: '/writing' },
   { id: 'dialogues', label: 'Hội thoại', icon: '💬', href: '/dialogues' },
   { id: 'hsk', label: 'HSK', icon: '🎯', href: '/hsk' },
   { id: 'achievements', label: 'Thành tích', icon: '🏆', href: '/achievements' },
@@ -105,7 +105,7 @@ export const quickLearningCards: QuickCard[] = [
   { id: 'vocab', title: 'Từ vựng', description: 'Ôn lại 20 từ bạn đã học', icon: '🧠', cta: 'Ôn tập', href: '/vocabulary' },
   { id: 'listening', title: 'Luyện nghe', description: 'Nghe 5 đoạn hội thoại ngắn', icon: '🎧', cta: 'Nghe ngay', href: '/listening' },
   { id: 'speaking', title: 'Luyện nói', description: 'Lặp lại câu mẫu rõ ràng', icon: '🎤', cta: 'Luyện tập', href: '/speaking' },
-  { id: 'writing', title: 'Viết chữ', description: 'Rèn nét chữ và nhớ từ', icon: '✍️', cta: 'Viết chữ', href: '/writing' },
+  { id: 'writing', title: 'Luyện chữ', description: 'Rèn nét chữ và nhớ từ', icon: '✍️', cta: 'Luyện chữ', href: '/writing' },
 ];
 
 export const dailyChinese: DailyChinese = {

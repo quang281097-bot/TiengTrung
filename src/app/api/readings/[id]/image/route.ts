@@ -1,6 +1,4 @@
-import { randomUUID } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
-import path from 'node:path';
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 
 import { getSessionUser } from '../../../../../lib/auth';
@@ -11,11 +9,7 @@ export const runtime = 'nodejs';
 
 type RouteContext = { params: { id: string } };
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
-const extensions: Record<string, string> = {
-  'image/jpeg': 'jpg',
-  'image/png': 'png',
-  'image/webp': 'webp',
-};
+const allowedMimeTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 function parseId(value: string) {
   const id = Number(value);
@@ -62,8 +56,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     return NextResponse.json({ error: 'Ảnh không được vượt quá 5 MB.' }, { status: 413 });
   }
 
-  const extension = extensions[file.type];
-  if (!extension) {
+  if (!allowedMimeTypes.has(file.type)) {
     return NextResponse.json({ error: 'Chỉ chấp nhận ảnh JPEG, PNG hoặc WebP.' }, { status: 415 });
   }
 
@@ -79,20 +72,13 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
     if (!existing.rows[0]) return NextResponse.json({ error: 'Không tìm thấy bài đọc.' }, { status: 404 });
 
-    const fileName = `${randomUUID()}.${extension}`;
-    const directory = path.join(process.cwd(), 'public', 'uploads', 'readings');
-    await mkdir(directory, { recursive: true });
-    await writeFile(path.join(directory, fileName), bytes, { flag: 'wx' });
-
-    const imageUrl = `/uploads/readings/${fileName}`;
-    try {
-      await pool.query('UPDATE bai_doc SET image_url = $1, updated_at = now() WHERE id = $2', [imageUrl, id]);
-    } catch (error) {
-      await removeStoredReadingImage(imageUrl);
-      throw error;
-    }
+    // Lưu trực tiếp dạng Data URI vào PostgreSQL để hoạt động bền vững trên Vercel Serverless (không phụ thuộc ổ đĩa read-only)
+    const imageUrl = `data:${file.type};base64,${bytes.toString('base64')}`;
+    await pool.query('UPDATE bai_doc SET image_url = $1, updated_at = now() WHERE id = $2', [imageUrl, id]);
 
     await removeStoredReadingImage(existing.rows[0].image_url);
+    revalidatePath('/practice');
+    revalidatePath('/practice/manage');
     return NextResponse.json({ imageUrl });
   } catch {
     return NextResponse.json({ error: 'Không thể lưu ảnh cho bài đọc.' }, { status: 500 });
@@ -113,6 +99,8 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
     );
     if (!result.rowCount) return NextResponse.json({ error: 'Không tìm thấy bài đọc.' }, { status: 404 });
     await removeStoredReadingImage(result.rows[0].image_url);
+    revalidatePath('/practice');
+    revalidatePath('/practice/manage');
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: 'Không thể gỡ ảnh.' }, { status: 500 });
