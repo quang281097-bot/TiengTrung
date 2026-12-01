@@ -160,6 +160,164 @@ function ReviewHanziCell({
   );
 }
 
+/** Dropdown Multi-Select chọn 1 chặng, nhiều chặng hoặc tất cả các chặng gọn gàng */
+function BatchMultiSelectDropdown({
+  totalBatches,
+  totalWords,
+  selectedWordCount,
+  useAllBatches,
+  selectedBatchIndices,
+  onSelectAll,
+  onToggleBatch,
+  onResetFirstBatch,
+}: {
+  totalBatches: number;
+  totalWords: number;
+  selectedWordCount: number;
+  useAllBatches: boolean;
+  selectedBatchIndices: number[];
+  onSelectAll: () => void;
+  onToggleBatch: (batchIdx: number) => void;
+  onResetFirstBatch: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [filterText, setFilterText] = useState('');
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [open]);
+
+  const summaryLabel = useMemo(() => {
+    if (useAllBatches || totalBatches <= 1) {
+      return `Tất cả ${totalBatches} chặng (${totalWords} từ)`;
+    }
+    if (selectedBatchIndices.length === 1) {
+      const b = selectedBatchIndices[0];
+      const from = b * BATCH_SIZE + 1;
+      const to = Math.min(totalWords, (b + 1) * BATCH_SIZE);
+      return `Chặng ${b + 1}/${totalBatches} (Từ ${from} – ${to})`;
+    }
+    const previewNums = selectedBatchIndices.slice(0, 4).map((b) => b + 1).join(', ');
+    const more = selectedBatchIndices.length > 4 ? ` +${selectedBatchIndices.length - 4}` : '';
+    return `Đã chọn ${selectedBatchIndices.length} chặng: ${previewNums}${more} (${selectedWordCount} từ)`;
+  }, [useAllBatches, totalBatches, totalWords, selectedBatchIndices, selectedWordCount]);
+
+  const visibleBatchList = useMemo(() => {
+    const q = filterText.trim().toLowerCase();
+    const all = Array.from({ length: totalBatches }, (_, bIdx) => {
+      const from = bIdx * BATCH_SIZE + 1;
+      const to = Math.min(totalWords, (bIdx + 1) * BATCH_SIZE);
+      return {
+        bIdx,
+        label: `Chặng ${bIdx + 1}`,
+        rangeLabel: `Từ ${from} – ${to}`,
+      };
+    });
+    if (!q) return all;
+    return all.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) ||
+        String(item.bIdx + 1).includes(q) ||
+        item.rangeLabel.toLowerCase().includes(q),
+    );
+  }, [totalBatches, totalWords, filterText]);
+
+  return (
+    <div className="rv-ms-wrap" ref={wrapRef}>
+      <button
+        type="button"
+        className={`rv-ms-trigger${open ? ' is-open' : ''}`}
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+      >
+        <span className="rv-ms-trigger-text">{summaryLabel}</span>
+        <Icon name="chevron-down" size={15} className="rv-ms-chevron" />
+      </button>
+
+      {open && (
+        <div className="rv-ms-popover" role="listbox" aria-multiselectable="true">
+          <div className="rv-ms-head">
+            {totalBatches > 6 && (
+              <input
+                type="search"
+                value={filterText}
+                onChange={(e) => setFilterText(e.target.value)}
+                placeholder="Tìm nhanh chặng (VD: 5)..."
+                className="rv-ms-search"
+              />
+            )}
+            <div className="rv-ms-quick-actions">
+              <button type="button" className="rv-ms-quick-btn" onClick={onSelectAll}>
+                {useAllBatches ? '✓ Đang chọn tất cả' : 'Chọn tất cả'}
+              </button>
+              <button type="button" className="rv-ms-quick-btn" onClick={onResetFirstBatch}>
+                Chỉ Chặng 1
+              </button>
+              <button
+                type="button"
+                className="rv-ms-done-btn"
+                onClick={() => setOpen(false)}
+              >
+                Xong
+              </button>
+            </div>
+          </div>
+
+          <div className="rv-ms-list">
+            <label className={`rv-ms-option is-all${useAllBatches ? ' is-checked' : ''}`}>
+              <input
+                type="checkbox"
+                checked={useAllBatches}
+                onChange={onSelectAll}
+              />
+              <span className="rv-ms-opt-title">Tất cả các chặng</span>
+              <span className="rv-ms-opt-sub">{totalWords} từ</span>
+            </label>
+
+            {visibleBatchList.map((item) => {
+              const checked = !useAllBatches && selectedBatchIndices.includes(item.bIdx);
+              return (
+                <label
+                  key={item.bIdx}
+                  className={`rv-ms-option${checked ? ' is-checked' : ''}`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onToggleBatch(item.bIdx)}
+                  />
+                  <span className="rv-ms-opt-title">{item.label}</span>
+                  <span className="rv-ms-opt-sub">{item.rangeLabel}</span>
+                </label>
+              );
+            })}
+
+            {visibleBatchList.length === 0 && (
+              <p className="rv-ms-empty">Không tìm thấy chặng phù hợp.</p>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ReviewNotebookHub({
   initialData,
   initialDeckSlug,
@@ -1228,80 +1386,55 @@ export default function ReviewNotebookHub({
               </div>
               <h2 className="rv-hero-title">{currentDeck.title}</h2>
               <p className="rv-hero-subtitle">{currentDeck.subtitle}</p>
-              <div className="rv-batch-selector-row" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                  <span className="rv-batch-label">
-                    Chọn chặng ôn tập ({BATCH_SIZE} từ/chặng · có thể chọn nhiều chặng hoặc tất cả):
-                  </span>
-                  <button
-                    type="button"
-                    className={`rv-toggle-chip${fcUseAllBatches ? ' is-on' : ''}`}
-                    onClick={() => {
-                      const next = !fcUseAllBatches;
-                      setFcUseAllBatches(next);
-                      if (!next && fcSelectedBatchIndices.length === 0) {
-                        setFcSelectedBatchIndices([batchIndex]);
+              <div className="rv-batch-selector-row">
+                <span className="rv-batch-label">Chọn chặng ôn tập ({BATCH_SIZE} từ/chặng):</span>
+                <BatchMultiSelectDropdown
+                  totalBatches={totalBatches}
+                  totalWords={fullDeckWords.length}
+                  selectedWordCount={rawBatchWords.length}
+                  useAllBatches={fcUseAllBatches}
+                  selectedBatchIndices={fcSelectedBatchIndices}
+                  onSelectAll={() => {
+                    const next = !fcUseAllBatches;
+                    setFcUseAllBatches(next);
+                    if (!next && fcSelectedBatchIndices.length === 0) {
+                      setFcSelectedBatchIndices([batchIndex]);
+                    }
+                    setFcIndex(0);
+                    setFcFlipped(false);
+                    setPronIndex(0);
+                    setWriteWordIdx(0);
+                    setWriteCharIdx(0);
+                    resetQuiz();
+                  }}
+                  onToggleBatch={(bIdx) => {
+                    setFcUseAllBatches(false);
+                    setBatchIndex(bIdx);
+                    setFcSelectedBatchIndices((prev) => {
+                      if (prev.includes(bIdx)) {
+                        return prev.length > 1 ? prev.filter((x) => x !== bIdx) : prev;
                       }
-                      setFcIndex(0);
-                      setFcFlipped(false);
-                      setPronIndex(0);
-                      setWriteWordIdx(0);
-                      setWriteCharIdx(0);
-                      resetQuiz();
-                    }}
-                  >
-                    {fcUseAllBatches ? '✓ ' : ''}Tất cả ({fullDeckWords.length} từ)
-                  </button>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: '#700900' }}>
-                    Đang chọn: {rawBatchWords.length} từ
-                  </span>
-                </div>
-
-                {totalBatches > 1 && (
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      gap: 6,
-                      maxHeight: 84,
-                      overflowY: 'auto',
-                      paddingRight: 4,
-                      width: '100%',
-                    }}
-                  >
-                    {Array.from({ length: totalBatches }, (_, bIdx) => {
-                      const from = bIdx * BATCH_SIZE + 1;
-                      const to = Math.min(fullDeckWords.length, (bIdx + 1) * BATCH_SIZE);
-                      const isSelected = !fcUseAllBatches && fcSelectedBatchIndices.includes(bIdx);
-                      return (
-                        <button
-                          key={bIdx}
-                          type="button"
-                          className={`rv-toggle-chip${isSelected ? ' is-on' : ''}`}
-                          onClick={() => {
-                            setFcUseAllBatches(false);
-                            setBatchIndex(bIdx);
-                            setFcSelectedBatchIndices((prev) => {
-                              if (prev.includes(bIdx)) {
-                                return prev.length > 1 ? prev.filter((x) => x !== bIdx) : prev;
-                              }
-                              return [...prev, bIdx].sort((a, b) => a - b);
-                            });
-                            setFcIndex(0);
-                            setFcFlipped(false);
-                            setPronIndex(0);
-                            setWriteWordIdx(0);
-                            setWriteCharIdx(0);
-                            resetQuiz();
-                          }}
-                          title={`Từ ${from} đến ${to}`}
-                        >
-                          {isSelected ? '✓ ' : ''}Chặng {bIdx + 1} ({from}–{to})
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
+                      return [...prev, bIdx].sort((a, b) => a - b);
+                    });
+                    setFcIndex(0);
+                    setFcFlipped(false);
+                    setPronIndex(0);
+                    setWriteWordIdx(0);
+                    setWriteCharIdx(0);
+                    resetQuiz();
+                  }}
+                  onResetFirstBatch={() => {
+                    setFcUseAllBatches(false);
+                    setBatchIndex(0);
+                    setFcSelectedBatchIndices([0]);
+                    setFcIndex(0);
+                    setFcFlipped(false);
+                    setPronIndex(0);
+                    setWriteWordIdx(0);
+                    setWriteCharIdx(0);
+                    resetQuiz();
+                  }}
+                />
               </div>
             </div>
 
@@ -2430,38 +2563,35 @@ export default function ReviewNotebookHub({
           <div className="rv-fc-toolbar">
             <div className="rv-fc-toggles">
               <p className="rv-fc-filter-label">Lọc thẻ theo chặng và trạng thái</p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, maxHeight: 74, overflowY: 'auto', width: '100%' }}>
-                <button
-                  type="button"
-                  className={`rv-toggle-chip${fcUseAllBatches ? ' is-on' : ''}`}
-                  onClick={() => {
-                    setFcUseAllBatches((v) => !v);
-                    if (fcUseAllBatches && fcSelectedBatchIndices.length === 0) setFcSelectedBatchIndices([0]);
-                    setFcIndex(0);
-                  }}
-                >
-                  {fcUseAllBatches ? '✓ ' : ''}Tất cả chặng ({fullDeckWords.length} từ)
-                </button>
-                {Array.from({ length: totalBatches }, (_, batchIdx) => (
-                  <button
-                    key={batchIdx}
-                    type="button"
-                    className={`rv-toggle-chip${!fcUseAllBatches && fcSelectedBatchIndices.includes(batchIdx) ? ' is-on' : ''}`}
-                    onClick={() => {
-                      setFcUseAllBatches(false);
-                      setFcSelectedBatchIndices((current) => {
-                        if (current.includes(batchIdx)) {
-                          return current.length > 1 ? current.filter((selected) => selected !== batchIdx) : current;
-                        }
-                        return [...current, batchIdx].sort((a, b) => a - b);
-                      });
-                      setFcIndex(0);
-                    }}
-                  >
-                    {!fcUseAllBatches && fcSelectedBatchIndices.includes(batchIdx) ? '✓ ' : ''}Chặng {batchIdx + 1}
-                  </button>
-                ))}
-              </div>
+              <BatchMultiSelectDropdown
+                totalBatches={totalBatches}
+                totalWords={fullDeckWords.length}
+                selectedWordCount={rawBatchWords.length}
+                useAllBatches={fcUseAllBatches}
+                selectedBatchIndices={fcSelectedBatchIndices}
+                onSelectAll={() => {
+                  const next = !fcUseAllBatches;
+                  setFcUseAllBatches(next);
+                  if (!next && fcSelectedBatchIndices.length === 0) setFcSelectedBatchIndices([0]);
+                  setFcIndex(0);
+                }}
+                onToggleBatch={(batchIdx) => {
+                  setFcUseAllBatches(false);
+                  setFcSelectedBatchIndices((current) => {
+                    if (current.includes(batchIdx)) {
+                      return current.length > 1 ? current.filter((selected) => selected !== batchIdx) : current;
+                    }
+                    return [...current, batchIdx].sort((a, b) => a - b);
+                  });
+                  setFcIndex(0);
+                }}
+                onResetFirstBatch={() => {
+                  setFcUseAllBatches(false);
+                  setBatchIndex(0);
+                  setFcSelectedBatchIndices([0]);
+                  setFcIndex(0);
+                }}
+              />
               {(['unlearned', 'learning', 'memorized'] as const).map((status) => (
                 <button
                   key={status}

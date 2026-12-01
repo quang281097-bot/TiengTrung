@@ -2257,3 +2257,187 @@
   gap: 10px;
   margin-top: 6px;
 }
+
+
+/* ==========================================================================
+   MULTI-SELECT DROPDOWN CHỌN CHẶNG ÔN TẬP GỌN GÀNG (.rv-ms-*)
+   ========================================================================== */
+
+.rv-ms-wrap {
+  position: relative;
+  display: inline-block;
+  min-width: 270px;
+  max-width: 100%;
+}
+
+.rv-ms-trigger {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #d9cbb0;
+  background: #ffffff;
+  color: #2f211a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rv-ms-trigger:hover,
+.rv-ms-trigger.is-open {
+  border-color: #700900;
+  box-shadow: 0 0 0 2px rgba(112, 9, 0, 0.08);
+}
+
+.rv-ms-trigger-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv-ms-chevron {
+  flex-shrink: 0;
+  color: #700900;
+  transition: transform 0.18s ease;
+}
+
+.rv-ms-trigger.is-open .rv-ms-chevron {
+  transform: rotate(180deg);
+}
+
+.rv-ms-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 80;
+  width: min(360px, 90vw);
+  background: #ffffff;
+  border: 1.5px solid #dfcfb2;
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+.rv-ms-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fffaf0;
+  border-bottom: 1px solid #eadec6;
+}
+
+.rv-ms-search {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #d9cbb0;
+  background: #ffffff;
+  font-size: 0.82rem;
+  color: #2f211a;
+  outline: none;
+}
+
+.rv-ms-search:focus {
+  border-color: #700900;
+}
+
+.rv-ms-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rv-ms-quick-btn {
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid #d9cbb0;
+  background: #ffffff;
+  color: #5b4639;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rv-ms-quick-btn:hover {
+  border-color: #700900;
+  color: #700900;
+}
+
+.rv-ms-done-btn {
+  margin-left: auto;
+  padding: 4px 11px;
+  border-radius: 7px;
+  background: #700900;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rv-ms-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.rv-ms-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  color: #2f211a;
+  user-select: none;
+  transition: background 0.12s ease;
+}
+
+.rv-ms-option:hover {
+  background: #fff6e5;
+}
+
+.rv-ms-option.is-checked {
+  background: #fff1d5;
+  font-weight: 700;
+  color: #700900;
+}
+
+.rv-ms-option.is-all {
+  border-bottom: 1px dashed #eadec6;
+  margin-bottom: 3px;
+  border-radius: 8px 8px 0 0;
+}
+
+.rv-ms-option input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #700900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rv-ms-opt-title {
+  flex: 1;
+}
+
+.rv-ms-opt-sub {
+  font-size: 0.75rem;
+  color: #7c6a5d;
+  font-weight: 500;
+}
+
+.rv-ms-empty {
+  margin: 0;
+  padding: 14px 10px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #827064;
+}
