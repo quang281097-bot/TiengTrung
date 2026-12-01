@@ -1523,7 +1523,10 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
               </div>
             ) : (
               pages.map((pageChars, pageIdx) => {
-                const activeSlotCount = Math.min(charsPerPage, pageChars.length);
+                // Cỡ ô chữ luôn cố định theo cấu hình "Số chữ mỗi trang" (charsPerPage: 8 / 6 / 4 / 2),
+                // kể cả khi trang cuối chỉ còn lẻ 1–2 chữ thì vẫn giữ đúng cỡ chữ của loại đang chọn.
+                const activeSlotCount = charsPerPage;
+                const isFullPage = pageChars.length >= charsPerPage;
                 return (
                 <div
                   key={pageIdx}
@@ -1564,7 +1567,7 @@ export default function WritingWorksheet({ data }: { data: WritingPagePayload })
                     </header>
 
                     {/* Danh sách các dòng chữ Hán trên trang */}
-                    <div className={`ws-sheet-body${activeSlotCount <= 6 ? ' is-sparse' : ''}`}>
+                    <div className={`ws-sheet-body${isFullPage ? ' is-full-page' : ' is-partial-page'}`}>
                       {pageChars.map((item, idx) => (
                         <CharacterWorksheetRow
                           key={`${item.char}-${idx}`}
