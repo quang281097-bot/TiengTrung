@@ -140,7 +140,7 @@ export const lesson: LessonData = {
     {
       hanzi: '中午', pinyin: 'zhōngwǔ', meaning: 'buổi trưa', partOfSpeech: 'Danh từ chỉ thời gian',
       characters: [
-        { character: '中', pinyin: 'zhōng', radical: '丨', components: '丨 + 口', strokes: 4, writingOrder: 'Viết trục dọc, tạo khung 口, rồi kéo nét dọc xuyên qua giữa.' },
+        { character: '中', pinyin: 'zhōng', radical: '丨', components: '口 + 丨', strokes: 4, writingOrder: 'Viết khung 口 dẹt (sổ trái → ngang gập → ngang đáy) trước, rồi kéo nét sổ thẳng xuyên chính giữa từ trên xuống.' },
         { character: '午', pinyin: 'wǔ', radical: '十', components: '丿 + 一 + 十', strokes: 4, writingOrder: 'Viết nét phẩy trước, tiếp theo các nét ngang và nét dọc.' },
       ],
       memoryTip: '中午 là khoảng giữa ngày, khi mặt trời ở gần chính giữa bầu trời.',

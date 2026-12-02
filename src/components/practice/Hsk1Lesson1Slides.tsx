@@ -395,7 +395,7 @@ function inferVietnameseStrokeName(median: number[][] | undefined, index: number
   const dy = yn - y0; // y trong hanzi-writer-data hướng lên trên
   const totalDist = Math.hypot(dx, dy);
 
-  if (totalDist < 145) return `${num}. Chấm (点)`;
+  if (totalDist < 145) return `${num}. Chấm (丶)`;
 
   if (median.length >= 3) {
     let maxTurn = 0;
@@ -415,20 +415,27 @@ function inferVietnameseStrokeName(median: number[][] | undefined, index: number
     if (maxTurn > 1.05) {
       const dx1 = median[1][0] - median[0][0];
       const dy1 = median[1][1] - median[0][1];
+      const lastDx = median[median.length - 1][0] - median[median.length - 2][0];
+      const lastDy = median[median.length - 1][1] - median[median.length - 2][1];
       if (dx1 > Math.abs(dy1) * 0.8) {
-        const lastDy = median[median.length - 1][1] - median[median.length - 2][1];
-        if (lastDy > 25) return `${num}. Ngang gập móc/hất (横折钩/提)`;
-        return `${num}. Ngang gập (横折)`;
+        if (lastDx > 25 && lastDy > 20) return `${num}. Ngang gập hất (㇊)`;
+        if (lastDx < -20 && lastDy > 15) return `${num}. Ngang gập móc (𠃌)`;
+        return `${num}. Ngang gập (𠃍)`;
       }
-      return `${num}. Nét gập / móc (折/钩)`;
+      if (dy1 < -Math.abs(dx1) * 0.8) {
+        if (lastDx > 30 && lastDy > 15) return `${num}. Sổ hất (𠄌)`;
+        if (lastDx > 35 && Math.abs(lastDy) <= 25) return `${num}. Sổ gập (∟)`;
+        if (lastDx < -20 && lastDy > 15) return `${num}. Sổ móc (亅)`;
+      }
+      return `${num}. Nét gập / móc (𠃍)`;
     }
   }
 
-  if (dx > 0 && Math.abs(dy) < dx * 0.35) return `${num}. Ngang (横)`;
-  if (dy < 0 && Math.abs(dx) < Math.abs(dy) * 0.32) return `${num}. Sổ (竖)`;
-  if (dx > 40 && dy > 35) return `${num}. Hất (提)`;
-  if (dx < -35 && dy < -35) return `${num}. Phẩy (撇)`;
-  if (dx > 45 && dy < -45) return `${num}. Mác / Chấm dài (捺/点)`;
+  if (dx > 0 && Math.abs(dy) < dx * 0.35) return `${num}. Ngang (一)`;
+  if (dy < 0 && Math.abs(dx) < Math.abs(dy) * 0.32) return `${num}. Sổ (丨)`;
+  if (dx > 40 && dy > 35) return `${num}. Hất (㇀)`;
+  if (dx < -35 && dy < -35) return `${num}. Phẩy (丿)`;
+  if (dx > 45 && dy < -45) return `${num}. Mác / Chấm dài (㇏)`;
   return `${num}. Nét ${num}`;
 }
 
@@ -490,6 +497,9 @@ function CharacterStrokeBox({ detail, speech }: { detail: Hsk1CharacterBreakdown
     strokes && strokes.length !== detail.strokeNamesVi.length
       ? strokes.map((_, idx) => inferVietnameseStrokeName(strokeData?.medians?.[idx], idx))
       : detail.strokeNamesVi;
+  const activeMedian = activeStep >= 0 ? strokeData?.medians?.[activeStep] : undefined;
+  const activeStartPt = activeMedian && activeMedian.length > 0 ? activeMedian[0] : null;
+  const activeStrokeLabel = activeStep >= 0 ? strokeLabels[activeStep] : null;
 
   return (
     <article className="tb-char-analysis-card">
@@ -521,6 +531,17 @@ function CharacterStrokeBox({ detail, speech }: { detail: Hsk1CharacterBreakdown
                       />
                     );
                   })}
+
+                  {activeStartPt && (
+                    <circle
+                      cx={activeStartPt[0]}
+                      cy={activeStartPt[1]}
+                      r="20"
+                      fill="#fef08a"
+                      stroke="#991b1b"
+                      strokeWidth="8"
+                    />
+                  )}
                 </g>
               ) : (
                 <text
@@ -550,6 +571,24 @@ function CharacterStrokeBox({ detail, speech }: { detail: Hsk1CharacterBreakdown
               )}
             </svg>
           </div>
+
+          {activeStrokeLabel && (
+            <div
+              style={{
+                fontSize: 12.5,
+                fontWeight: 600,
+                color: '#b42318',
+                background: '#fef3f2',
+                border: '1px solid #fecdca',
+                borderRadius: 8,
+                padding: '5px 10px',
+                textAlign: 'center',
+                lineHeight: 1.35,
+              }}
+            >
+              Đang xem: {activeStrokeLabel} <span style={{ color: '#7a271a', fontWeight: 500 }}>(● điểm đặt bút)</span>
+            </div>
+          )}
 
           <div className="tb-mizige-controls">
             <button type="button" className="tb-mini-btn is-primary" onClick={startAutoWrite}>
