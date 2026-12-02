@@ -1,29 +1,31 @@
-import StatsCard from '../../../components/dashboard/StatsCard';
-import ListeningPractice from '../../../components/practice/ListeningPractice';
 import PracticeHeader from '../../../components/practice/PracticeHeader';
-import { listeningStats, listeningTips, listeningTracks } from '../../../data/practiceData';
+import YoutubeListeningStudio from '../../../components/practice/YoutubeListeningStudio';
+import { listeningTips, listeningTracks } from '../../../data/practiceData';
+import '../../../styles/listening.css';
 
-export const metadata = { title: 'Luyện nghe' };
+export const metadata = { title: 'Luyện nghe qua YouTube' };
 
-export default function ListeningPage() {
+export default function ListeningPage({
+  searchParams,
+}: {
+  searchParams?: { v?: string; url?: string };
+}) {
+  const initialVideo = searchParams?.v || searchParams?.url || undefined;
+
   return (
     <>
       <PracticeHeader
-        eyebrow="Luyện nghe"
-        title="Nghe hội thoại ngắn, trả lời câu hỏi"
-        description="Nghe các tình huống đời thường ở tốc độ phù hợp, rồi kiểm tra mức hiểu của bạn."
-        aside={<span className="lx-date">{listeningTracks.length} bài · HSK 2</span>}
+        eyebrow="Luyện nghe tương tác · YouTube & HSK"
+        title="Dán link YouTube, luyện nghe từng câu"
+        description="Tự động tách phụ đề Chữ Hán, Pinyin và nghĩa tiếng Việt bên dưới video. Click trực tiếp vào từ vựng bất kỳ để tra nghĩa, nghe từng câu và tùy chỉnh tốc độ chậm – vừa – nhanh."
+        aside={<span className="lx-date">0.5x – 1.5x · Tra từ trực tiếp</span>}
       />
 
-      <section className="lx-stats" aria-label="Thống kê luyện nghe">
-        {listeningStats.map((stat) => (
-          <StatsCard key={stat.id} stat={stat} />
-        ))}
-      </section>
-
-      <ListeningPractice tracks={listeningTracks} tips={listeningTips} />
-
-      <p className="lx-footnote">Số liệu minh hoạ cho giao diện học tập. Âm thanh được đọc bằng giọng tiếng Trung của trình duyệt.</p>
+      <YoutubeListeningStudio
+        initialVideoParam={initialVideo}
+        classicTracks={listeningTracks}
+        classicTips={listeningTips}
+      />
     </>
   );
 }
