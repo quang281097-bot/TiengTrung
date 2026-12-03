@@ -131,6 +131,7 @@ function getChineseSegmenter(): SegmenterLike | null {
 function normalizePunctuationToAsciiForPinyin(punct: string): string {
   return punct
     .replace(/，/g, ', ')
+    .replace(/,/g, ', ')
     .replace(/。/g, '. ')
     .replace(/？/g, '? ')
     .replace(/！/g, '! ')
@@ -142,7 +143,177 @@ function normalizePunctuationToAsciiForPinyin(punct: string): string {
 }
 
 /**
- * Tách từ tiếng Trung theo ngữ cảnh cả câu và sinh Pinyin chuẩn dấu thanh (xử lý từ đa âm 多音字).
+ * Từ điển chuẩn thanh nhẹ (轻声) & đa âm (多音字) phổ biến trong khẩu ngữ HSK 1–4
+ * để sửa các trường hợp thư viện pinyin-pro trả về thanh gốc thay vì thanh nhẹ tự nhiên.
+ */
+const STANDARD_WORD_PINYIN_OVERRIDES: Record<string, string[]> = {
+  早上: ['zǎo', 'shang'],
+  晚上: ['wǎn', 'shang'],
+  还是: ['hái', 'shi'],
+  谢谢: ['xiè', 'xie'],
+  饺子: ['jiǎo', 'zi'],
+  包子: ['bāo', 'zi'],
+  桌子: ['zhuō', 'zi'],
+  椅子: ['yǐ', 'zi'],
+  杯子: ['bēi', 'zi'],
+  筷子: ['kuài', 'zi'],
+  孩子: ['hái', 'zi'],
+  儿子: ['ér', 'zi'],
+  名字: ['míng', 'zi'],
+  日子: ['rì', 'zi'],
+  房子: ['fáng', 'zi'],
+  车子: ['chē', 'zi'],
+  盒子: ['hé', 'zi'],
+  瓶子: ['píng', 'zi'],
+  本子: ['běn', 'zi'],
+  镜子: ['jìng', 'zi'],
+  帽子: ['mào', 'zi'],
+  裤子: ['kù', 'zi'],
+  裙子: ['qún', 'zi'],
+  鞋子: ['xié', 'zi'],
+  鼻子: ['bí', 'zi'],
+  肚子: ['dù', 'zi'],
+  脑子: ['nǎo', 'zi'],
+  样子: ['yàng', 'zi'],
+  盘子: ['pán', 'zi'],
+  勺子: ['sháo', 'zi'],
+  被子: ['bèi', 'zi'],
+  果子: ['guǒ', 'zi'],
+  多少: ['duō', 'shao'],
+  东西: ['dōng', 'xi'],
+  朋友: ['péng', 'you'],
+  学生: ['xué', 'sheng'],
+  先生: ['xiān', 'sheng'],
+  意思: ['yì', 'si'],
+  认识: ['rèn', 'shi'],
+  休息: ['xiū', 'xi'],
+  喜欢: ['xǐ', 'huan'],
+  漂亮: ['piào', 'liang'],
+  客气: ['kè', 'qi'],
+  关系: ['guān', 'xi'],
+  衣服: ['yī', 'fu'],
+  舒服: ['shū', 'fu'],
+  便宜: ['pián', 'yi'],
+  地方: ['dì', 'fang'],
+  时候: ['shí', 'hou'],
+  明白: ['míng', 'bai'],
+  清楚: ['qīng', 'chu'],
+  故事: ['gù', 'shi'],
+  消息: ['xiāo', 'xi'],
+  眼睛: ['yǎn', 'jing'],
+  耳朵: ['ěr', 'duo'],
+  头发: ['tóu', 'fa'],
+  声音: ['shēng', 'yin'],
+  爸爸: ['bà', 'ba'],
+  妈妈: ['mā', 'ma'],
+  哥哥: ['gē', 'ge'],
+  姐姐: ['jiě', 'jie'],
+  弟弟: ['dì', 'di'],
+  妹妹: ['mèi', 'mei'],
+  爷爷: ['yé', 'ye'],
+  奶奶: ['nǎi', 'nai'],
+  叔叔: ['shū', 'shu'],
+  太太: ['tài', 'tai'],
+  小姐: ['xiǎo', 'jie'],
+  馒头: ['mán', 'tou'],
+  石头: ['shí', 'tou'],
+  木头: ['mù', 'tou'],
+  枕头: ['zhěn', 'tou'],
+  里头: ['lǐ', 'tou'],
+  外头: ['wài', 'tou'],
+  怎么: ['zěn', 'me'],
+  什么: ['shén', 'me'],
+  那么: ['nà', 'me'],
+  这么: ['zhè', 'me'],
+  我们: ['wǒ', 'men'],
+  你们: ['nǐ', 'men'],
+  他们: ['tā', 'men'],
+  她们: ['tā', 'men'],
+  它们: ['tā', 'men'],
+  人们: ['rén', 'men'],
+  朋友们: ['péng', 'you', 'men'],
+  同学们: ['tóng', 'xué', 'men'],
+  先生们: ['xiān', 'sheng', 'men'],
+  女士们: ['nǚ', 'shì', 'men'],
+};
+
+/** Ghép âm tiết cho 1 từ tiếng Trung và CHỈ chèn dấu cách âm (') giữa 2 âm tiết khi âm tiết sau bắt đầu bằng a/e/o (VD: nǚ'ér, xī'ān). */
+function joinWordSyllables(syllables: string[]): string {
+  if (syllables.length === 0) return '';
+  if (syllables.length > 3) return syllables.join(' ');
+  let out = syllables[0];
+  for (let i = 1; i < syllables.length; i++) {
+    const next = syllables[i];
+    if (/^[aāáǎàeēéěèoōóǒò]/i.test(next)) {
+      out += `'${next}`;
+    } else {
+      out += next;
+    }
+  }
+  return out;
+}
+
+/** Tách gọn các cụm mà Intl.Segmenter hay dính liền đại từ/trợ từ với động từ (VD: 你要 -> 你 + 要, 今天是 -> 今天 + 是). */
+const SPLIT_GLUED_TOKENS: Record<string, string[]> = {
+  你要: ['你', '要'],
+  我要: ['我', '要'],
+  他要: ['他', '要'],
+  她要: ['她', '要'],
+  也要: ['也', '要'],
+  我在: ['我', '在'],
+  你在: ['你', '在'],
+  他在: ['他', '在'],
+  她在: ['她', '在'],
+  我是: ['我', '是'],
+  你是: ['你', '是'],
+  他是: ['他', '是'],
+  她是: ['她', '是'],
+  今天是: ['今天', '是'],
+  明天是: ['明天', '是'],
+  昨天是: ['昨天', '是'],
+  这是: ['这', '是'],
+  那是: ['那', '是'],
+  又去: ['又', '去'],
+  我去: ['我', '去'],
+  你去: ['你', '去'],
+  好的: ['好', '的'],
+  我的: ['我', '的'],
+  你的: ['你', '的'],
+  他的: ['他', '的'],
+  她的: ['她', '的'],
+  多少钱: ['多少', '钱'],
+};
+
+/** Hợp nhất lại một số từ ghép phổ biến đôi khi bị Intl.Segmenter tách lẻ */
+const MERGE_ADJACENT_PAIRS = new Set(['凯丽', '煎饼', '麦片', '面条', '饺子', '果汁', '牛奶', '中超']);
+
+function refineChineseSegments(rawSegments: string[]): string[] {
+  const expanded: string[] = [];
+  for (const seg of rawSegments) {
+    const split = SPLIT_GLUED_TOKENS[seg];
+    if (split) {
+      expanded.push(...split);
+    } else {
+      expanded.push(seg);
+    }
+  }
+
+  const merged: string[] = [];
+  for (let i = 0; i < expanded.length; i++) {
+    const cur = expanded[i];
+    const next = expanded[i + 1];
+    if (next && MERGE_ADJACENT_PAIRS.has(cur + next)) {
+      merged.push(cur + next);
+      i += 1;
+    } else {
+      merged.push(cur);
+    }
+  }
+  return merged;
+}
+
+/**
+ * Tách từ tiếng Trung theo ngữ cảnh cả câu và sinh Pinyin chuẩn dấu thanh (xử lý từ đa âm 多音字 và thanh nhẹ 轻声).
  */
 export function tokenizeChineseSentence(rawHanzi: string): {
   tokens: ListeningWordToken[];
@@ -158,12 +329,28 @@ export function tokenizeChineseSentence(rawHanzi: string): {
   while ((match = HANZI_RUN_RE.exec(hanzi)) !== null) {
     const runText = match[0];
     const startOffset = match.index;
-    const syllables = pinyin(runText, { type: 'array', toneType: 'symbol', v: true });
+    const syllables = pinyin(runText, { type: 'array', toneType: 'symbol' });
     const chars = Array.from(runText);
     let utf16Offset = startOffset;
     for (let i = 0; i < chars.length; i++) {
       charPinyinMap.set(utf16Offset, syllables[i] ?? '');
       utf16Offset += chars[i].length;
+    }
+
+    // Áp dụng bảng chuẩn thanh nhẹ & từ đa âm thông dụng (VD: 早上 -> zǎoshang, 还是 -> háishi, 饺子 -> jiǎozi, 谢谢 -> xièxie)
+    for (const [word, overrideSyllables] of Object.entries(STANDARD_WORD_PINYIN_OVERRIDES)) {
+      let searchPos = 0;
+      while ((searchPos = runText.indexOf(word, searchPos)) !== -1) {
+        const wordChars = Array.from(word);
+        let wOff = startOffset + searchPos;
+        for (let k = 0; k < wordChars.length; k++) {
+          if (overrideSyllables[k]) {
+            charPinyinMap.set(wOff, overrideSyllables[k]);
+          }
+          wOff += wordChars[k].length;
+        }
+        searchPos += word.length;
+      }
     }
   }
 
@@ -171,11 +358,12 @@ export function tokenizeChineseSentence(rawHanzi: string): {
   const rawSegments: string[] = segmenter
     ? Array.from(segmenter.segment(hanzi), (s) => s.segment)
     : Array.from(hanzi);
+  const refinedSegments = refineChineseSegments(rawSegments);
 
   const tokens: ListeningWordToken[] = [];
   let cursor = 0;
 
-  for (const seg of rawSegments) {
+  for (const seg of refinedSegments) {
     const segLen = seg.length;
     if (!seg.trim()) {
       cursor += segLen;
@@ -201,11 +389,7 @@ export function tokenizeChineseSentence(rawHanzi: string): {
       innerOffset += ch.length;
     }
 
-    // Ghép âm tiết liền nhau cho từ ghép 2–3 chữ (ví dụ 什么 -> shénme, 老师 -> lǎoshī)
-    const wordPinyin =
-      segSyllables.length <= 3
-        ? segSyllables.join('').replace(/([a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü])(?=[āáǎàēéěèōóǒò])/g, "$1'")
-        : segSyllables.join(' ');
+    const wordPinyin = joinWordSyllables(segSyllables);
 
     tokens.push({
       text: seg,
@@ -215,7 +399,7 @@ export function tokenizeChineseSentence(rawHanzi: string): {
     cursor += segLen;
   }
 
-  // Xây dựng câu Pinyin hoàn chỉnh dễ đọc
+  // Xây dựng câu Pinyin hoàn chỉnh dễ đọc, viết hoa đầu câu và sau dấu . ? !
   let sentencePinyin = '';
   for (const tok of tokens) {
     if (tok.isWord) {
@@ -231,10 +415,12 @@ export function tokenizeChineseSentence(rawHanzi: string): {
     }
   }
 
-  sentencePinyin = sentencePinyin.replace(/\s+/g, ' ').trim();
-  if (sentencePinyin.length > 0) {
-    sentencePinyin = sentencePinyin[0].toUpperCase() + sentencePinyin.slice(1);
-  }
+  sentencePinyin = sentencePinyin
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/(^|[.?!]\s+)([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü])/g, (_, prefix: string, ch: string) => {
+      return prefix + ch.toLocaleUpperCase('en-US');
+    });
 
   return { tokens, sentencePinyin };
 }

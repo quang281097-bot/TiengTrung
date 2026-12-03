@@ -1,0 +1,175 @@
+# Agent.md — Quy Chuẩn Tạo & Bảo Trì Bài Học HSK (DoDo. Chinese Learning)
+
+Tài liệu này là **hướng dẫn chuẩn bắt buộc** dành cho AI Agent và lập trình viên khi biên soạn bài học mới (HSK 1 Bài 6–15, HSK 2–6) hoặc chỉnh sửa nội dung khóa học trong dự án **DoDo.** (`chinese-learning-learner`).
+
+---
+
+## 1. Kiến trúc tổng quan khóa học HSK
+
+- **Giáo trình tham chiếu:** Bộ 《新HSK教程》 (chuẩn HSK 3.0).
+- **Cấu trúc mỗi bài học:** Gồm đúng **6 Slide tương tác** thống nhất:
+  1. **Slide 1 — Mục tiêu & Bài khóa 1 (`课文 1`)**: Mục tiêu bài học (Trung – Pinyin – Việt – Anh), hình minh họa cắt từ trang sách gốc, hội thoại có loa từng câu + audio gốc MP3, hộp Từ mới (`生词`), mẹo Tiểu Ngữ (`小语助力`), điểm ngữ pháp (`小语讲堂` nếu có), hoạt động luyện tập.
+  2. **Slide 2 — Bài khóa 2 (`课文 2`)**: Cấu trúc tương tự Slide 1.
+  3. **Slide 3 — Bài khóa 3 (`课文 3`)**: Cấu trúc tương tự Slide 1.
+  4. **Slide 4 — Bảng Từ vựng tổng hợp (`生词表`)**: Bảng 7 cột (`STT`, `Chữ Hán`, `Loại từ`, `Pinyin`, `Nghĩa tiếng Việt`, `Nghe`, `Thao tác`), hỗ trợ:
+     - Click trực tiếp chữ Hán hoặc nút **`Nét viết →`** để mở **Slide Phân tích bộ thủ, Ô Mễ viết từng nét & Mẹo nhớ**.
+     - Nút **`Tra từ`** mở cửa sổ tra từ trực tiếp (`FloatingDictionaryChat`).
+     - Nút **`Thêm tất cả vào Flashcard`** (lưu toàn bộ từ vựng của bài vào sổ ôn tập).
+     - Nút **`In phiếu A4 luyện chữ`** (chuyển sang `/writing?chars=...`).
+  5. **Slide 5 — Vè luyện âm (`跟读绕口令`) & Trứng phục sinh (`小语的彩蛋`)**: Luyện phát âm từng chữ/từng câu, thẻ mẫu thanh điệu/thanh mẫu, và hộp **Quy tắc biến điệu (`sandhiRule`) kèm danh sách ví dụ có loa nghe**.
+  6. **Slide 6 — Kiểm tra nhanh & Tổng kết**: 5–6 câu trắc nghiệm trọng tâm (`QUIZ`), bài tập dịch bổ sung (nếu có), và màn hình tổng kết **"Chúc mừng bạn đã hoàn tất bài học!"** khi hoàn tất.
+
+---
+
+## 2. Quy trình từng bước để thêm 1 Bài học HSK mới
+
+Giả sử cần thêm **HSK 1 – Bài `N`** (ví dụ Bài 6):
+
+### Bước 1: Chuẩn bị tài nguyên tĩnh (Ảnh & Audio gốc)
+1. **Ảnh trang sách gốc (`.webp`):**
+   - Đặt vào thư mục `public/lessons/hsk1-lesson<N>/page-XXX.webp` (số trang 3 chữ số, ví dụ `page-035.webp`).
+   - Cập nhật hàm `getPageImageSrc(page)` trong `src/components/practice/Hsk1Lesson1Slides.tsx` để map dải trang mới sang thư mục `hsk1-lesson<N>`.
+2. **Audio phòng thu gốc (`.mp3`):**
+   - Đặt vào thư mục `public/audio/hsk1/<N>-1.mp3`, `<N>-2.mp3`, ...
+   - Đăng ký đầy đủ metadata vào `HSK1_OFFICIAL_AUDIO_TRACKS` trong `src/data/hsk1OfficialAudio.ts` với đúng `category: 'text' | 'newwords' | 'tonguetwister'`.
+
+### Bước 2: Tạo file dữ liệu bài học `src/data/hsk1Lesson<N>Data.ts`
+File dữ liệu phải export đủ **8 khối chuẩn** (khớp kiểu dữ liệu trong `hsk1Lesson1Data.ts` và `hsk1Lesson3Data.ts`):
+- `HSK1_L<N>_META`: `{ course, lessonNumber, pageRange, titleZh, titlePinyin, titleEn, titleVi }`
+- `HSK1_L<N>_XIAOYU_TIP_AVATAR_CROP`: `CropRect` (tọa độ % `x, y, w, h` trên trang sách)
+- `HSK1_L<N>_SPEAKERS`: danh sách nhân vật thoại (`id, nameZh, namePinyin, nameVi, roleVi, voiceIndex, avatarCrop`)
+- `HSK1_L<N>_OBJECTIVES`: mảng mục tiêu (`id, zh, pinyin, en, vi`)
+- `CHAR_DETAILS_L<N>`: bản đồ phân tích chi tiết từng chữ Hán (`Record<string, Hsk1CharacterBreakdown>`) — **xem Mục 3 bên dưới về quy tắc bút thuận bắt buộc!**
+- `HSK1_L<N>_VOCABULARY`: mảng `Hsk1VocabEntry[]` (gồm cả từ thường và `isProperNoun: true` cho danh từ riêng; mỗi từ gắn mảng `characters` lấy từ `CHAR_DETAILS_L<N>`)
+- `HSK1_L<N>_TEXT_SLIDES`: mảng 3 bài khóa (`textNumber: 1 | 2 | 3`, `turns`, `vocabIds`, `grammarPoints`, `activities`, `sceneImage`, `xiaoyuTip`)
+- `HSK1_L<N>_TONGUE_TWISTER`: vè luyện âm + `bonusContent` (**bắt buộc có `sandhiRule.examples`** với 3–4 ví dụ minh họa có `hanzi`, `pinyin`, `speakPinyin`, `vi`)
+- `HSK1_L<N>_QUIZ`: 5–6 câu `QuizItem[]` kiểm tra từ vựng, biến điệu, ngữ pháp trọng tâm của bài.
+
+### Bước 3: Đăng ký bài học vào Slide Deck & Trang `/learn`
+1. **`src/components/practice/Hsk1Lesson1Slides.tsx`:**
+   - Import toàn bộ export từ `src/data/hsk1Lesson<N>Data.ts`.
+   - Mở rộng kiểu `SupportedHsk1LessonNumber = 1 | 2 | ... | N`.
+   - Khai báo `LESSON_<N>_BUNDLE: UnifiedLessonBundle` và thêm vào `ALL_LESSON_BUNDLES`.
+   - Cập nhật danh sách nút chuyển bài trong `tb-lesson-switcher` và điều kiện nút `"Học tiếp Bài ..."` (so sánh với tổng số bài hiện có thay vì hardcode `< 5`).
+2. **`src/app/(learn)/learn/page.tsx`:**
+   - Import `HSK1_L<N>_META`, `HSK1_L<N>_VOCABULARY` và thêm vào `HSK1_LESSONS_MAP`.
+   - Mở rộng điều kiện `if (lessonNumber >= 1 && lessonNumber <= N)`.
+3. **`src/data/homeData.ts`:**
+   - Cập nhật `courseLevels` khi tăng số bài hoặc mở khóa khóa học mới (`HSK 2`–`HSK 6`, bỏ `locked: true` khi đã có bài).
+4. **Đồng bộ từ vựng ôn tập / từ điển (nếu cần):**
+   - Bổ sung từ mới vào database (`tu_vung`, `tu_vung_nghia`) qua `scripts/seed-review-vocab.mjs` để người học tra từ và ôn Flashcard xuyên suốt.
+
+---
+
+## 3. Quy tắc VÀNG về Bút thuận & Phân tích Chữ Hán (BẮT BUỘC)
+
+> **Bài học kinh nghiệm quan trọng:** Không bao giờ tự đoán hoặc viết thứ tự nét chữ Hán theo trí nhớ! Sai thứ tự nét hoặc sai tên nét (ví dụ gọi nét sổ hất `𠄌` của chữ `叫` là "sổ gập vuông góc `竖折`", hoặc chỉ ghi 5 nhãn `"Ngang (横)"` chung chung) sẽ làm người học mới hiểu sai hoàn toàn so với Ô Mễ (`米字格`).
+
+Khi biên soạn `CHAR_DETAILS` cho bất kỳ bài học HSK nào, **BẮT BUỘC** tuân thủ 5 nguyên tắc sau:
+
+1. **Đối chiếu tự động 1-1 với `hanzi-writer-data@2.0`:**
+   - Thành phần Ô Mễ (`CharacterStrokeBox`) tải nét vẽ từ `https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/<char>.json`.
+   - Trước khi hoàn tất bài học, phải chạy script kiểm tra đối chiếu từng chữ Hán:
+     - `detail.strokes === detail.strokeNamesVi.length === hanziWriterData.strokes.length`.
+     - Kiểm tra từng vector tọa độ `medians[i]` (hệ tọa độ `x` từ trái sang phải `0 → 1024`, `y` từ trên xuống dưới `900 → -124`) để xác nhận chính xác hướng bút, điểm đặt bút và loại nét của từng nét `1..N`.
+
+2. **Định dạng chuẩn của `strokeNamesVi`:**
+   - Công thức: `'<STT>. <Tên nét tiếng Việt kèm vị trí cụ thể> (<Ký hiệu nét trực quan>)'`
+   - **KHÔNG** ghi chữ Hán tên nét kiểu `(横折提)`, `(竖弯钩)` vì học viên HSK 1 chưa học các chữ đó.
+   - **KHÔNG** lặp lại các nhãn vô nghĩa giống hệt nhau (như 4 pill cùng ghi `'Ngang'`). Phải nêu rõ vị trí để học viên phân biệt ngay (ví dụ: `'3. Ngang trên của 青 (一)'`, `'4. Ngang giữa ngắn của 青 (一)'`, `'5. Sổ giữa phần trên 青 (丨)'`, `'6. Ngang dài đỡ phần trên 青 (一)'`).
+   - **Bảng ký hiệu nét trực quan thống nhất toàn dự án:**
+     | Loại nét | Ký hiệu | Tên tiếng Trung |
+     |---|---|---|
+     | Chấm | `丶` | 点 |
+     | Ngang | `一` | 横 |
+     | Sổ | `丨` | 竖 |
+     | Phẩy / Phẩy nằm / Phẩy sổ | `丿` | 撇 / 平撇 / 竖撇 |
+     | Mác / Mác phẳng | `㇏` | 捺 / 平捺 |
+     | Hất | `㇀` | 提 |
+     | Ngang gập | `𠃍` | 横折 |
+     | Ngang móc | `乛` | 横钩 |
+     | Ngang gập móc | `𠃌` | 横折钩 |
+     | Ngang phẩy | `㇇` | 横撇 |
+     | Ngang gập hất | `㇊` | 横折提 |
+     | Ngang gập cong (không móc) | `㇍` | 横折弯 |
+     | Ngang gập cong móc | `㇈` | 横折弯钩 |
+     | Ngang phẩy cong móc (tai 阝) | `㇌` | 横撇弯钩 |
+     | Ngang gập cong phẩy (bộ 辶) | `㇋` | 横折折撇 |
+     | Sổ móc | `亅` | 竖钩 |
+     | Cong móc (bộ 子, 豕) | `㇁` | 弯钩 |
+     | Sổ cong móc | `乚` | 竖弯钩 |
+     | Sổ hất (chữ 叫, 很, 饭) | `𠄌` | 竖提 |
+     | Sổ gập (chữ 山, 亡, 凶) | `∟` | 竖折 |
+     | Sổ gập gập móc (chữ 马, 号) | `㇉` | 竖折折钩 |
+     | Phẩy gập (chữ 么, 东, 云) | `𠃋` | 撇折 |
+     | Phẩy chấm (bộ 女) | `𡿨` | 撇点 |
+     | Nghiêng móc (chữ 我) | `㇂` | 斜钩 |
+     | Nằm móc (bộ 心) | `㇃` | 卧钩 |
+
+3. **Định dạng chuẩn của `writingOrderVi` ("Cách viết"):**
+   - Luôn nêu rõ **quy tắc bút thuận chi phối** (`Trái trước phải sau`, `Trên trước dưới sau`, `Ngang trước sổ sau`, `Phẩy trước mác sau`, `Ngoài trước trong sau`, `Vào trước đóng sau`, `Giữa trước hai bên sau`, `Bộ 辶 viết sau cùng`, `Bộ 走 viết trước làm bệ đỡ`).
+   - Liệt kê mạch lạc **từng bước từ nét 1 đến nét N** khớp 100% với mảng `strokeNamesVi`.
+   - Chủ động cảnh báo các chữ có bẫy bút thuận dễ viết sai:
+     - `叫`: nét 4 là **sổ hất (`𠄌`)**, không phải sổ gập vuông góc.
+     - `请 / 青`: viết 2 nét ngang trên rồi mới kéo nét sổ giữa; phần `月` ở đáy viết nét 7 sổ thẳng (`丨`).
+     - `门` (`问`, `们`): chấm trên trái trước → sổ trái → ngang gập móc phải.
+     - `我`: nét 2 là ngang dài xuyên suốt cả 2 bên chữ (không chỉ nửa trái).
+     - `很 / 艮`: viết 3 nét đầu trên (`𠃍 → 一 → 一`) trước rồi mới kéo nét sổ hất dài bên trái ở nét 7 (`𠄌`).
+     - `事`: viết đủ các tầng ngang từ trên xuống rồi mới kéo nét sổ móc xuyên tâm ở nét cuối cùng (nét 8).
+     - `没`: nét 5 là ngang gập cong (`㇍`), đuôi bằng **không móc lên** (phân biệt với `几`).
+     - `也`: ngang gập móc (`𠃌`) → sổ giữa (`丨`) → sổ cong móc (`乚`).
+     - `阝` (`陈`, `哪`): tai `㇌` viết liền 1 nét trước → nét sổ thẳng sau.
+     - `女` làm bộ thủ bên trái (`好`, `妮`, `妈`, `姐`, `她`, `妹`): nét 3 biến thành nét hất gọn (`㇀`).
+     - `艹` (`菜`, `草`): ngang → sổ trái → phẩy ngắn phải (`丿`).
+
+4. **Hiển thị trực quan trên Ô Mễ (`CharacterStrokeBox`):**
+   - Ô Mễ luôn hiển thị chấm tròn đánh dấu **điểm đặt bút (`medians[activeStep][0]`)** trên nét đỏ đang chọn và hiện tên nét đang xem ngay dưới ô Mễ để người học phân biệt rõ hướng bút (nhất là nét phẩy nằm `平撇` kéo từ phải sang trái).
+
+---
+
+## 4. Quy tắc chuẩn Pinyin, Phát âm (TTS) & Font chữ
+
+1. **Font Pinyin đồng nhất:**
+   - Mọi vị trí hiển thị Pinyin đều dùng `var(--font-pinyin)` (`Noto Sans` đã nạp `latin-ext` + `vietnamese`) để các dấu thanh `ā á ǎ à ǖ ǘ ǚ ǜ` có kích thước và nét chữ đồng đều.
+   - Không dùng `v` thay cho `ü` trong Pinyin hiển thị (`nǚ`, `lǜ`, `lǚyóu`, không viết `nv`, `lv`).
+
+2. **Quy tắc ghép âm tiết & dấu cách âm `'` (`隔音符号`):**
+   - **CHỈ** chèn dấu `'` **giữa 2 âm tiết liền nhau** khi âm tiết đứng sau bắt đầu bằng `a / e / o` (ví dụ: `nǚ'ér`, `xī'ān`, `tuō'érsuǒ`).
+   - **Tuyệt đối không** dùng regex chèn `'` lên chuỗi đã nối sẵn (dễ gây lỗi chèn nhầm vào trong 1 âm tiết như `l'ǎo`, `ji'ān`).
+
+3. **Chuẩn thanh nhẹ (`轻声`) trong khẩu ngữ HSK:**
+   - Luôn kiểm tra kỹ thanh nhẹ ở các từ thông dụng: `早上 zǎoshang`, `晚上 wǎnshang`, `还是 háishi`, `谢谢 xièxie`, `什么 shénme`, `名字 míngzi`, `饺子 jiǎozi`, `孩子 háizi`, `儿子 érzi`, `朋友 péngyou`, `学生 xuésheng`, `喜欢 xǐhuan`, `认识 rènshi`, `休息 xiūxi`, `多少 duōshao`, `客气 kèqi`, `关系 guānxi`, `漂亮 piàoliang`, `我们 wǒmen`, `你们 nǐmen`, `他们 tāmen`, `妈妈 māma`, `爸爸 bàba`, `哥哥 gēge`, `姐姐 jiějie`, `妹妹 mèimei`.
+
+4. **Quy tắc biến điệu (`变调`) trong bài học & TTS:**
+   - Thanh 3 + Thanh 3 (`你好` → đọc `ní hǎo`), biến điệu của `不` (`不是 bú shì`, `不对 bú duì`, `不客气 bú kèqi`), biến điệu của `一` (`一个 yígè`, `一起 yìqǐ`, `一些 yìxiē`).
+   - Với âm tiết đơn / chữ đa âm (`多音字` như `种 zhòng` trong câu vè Bài 1), luôn truyền trường `pinyin` hoặc `speakPinyin` vào `SpeakButton` / `playSingleText` để `/api/tts` chọn đúng âm đọc.
+
+---
+
+## 5. Quy tắc giao diện & trải nghiệm người học (UX)
+
+- **Không đưa nút `"Xem trang sách gốc"`** vào giao diện Slide bài giảng.
+- **Chuyển bài / chuyển slide:** luôn tự động cuộn mượt lên đầu trang (`window.scrollTo({ top: 0, behavior: 'smooth' })`).
+- **Bật/tắt Pinyin & Nghĩa tiếng Việt:** phải áp dụng đồng bộ trên toàn bộ bài khóa, từ mới, câu ví dụ và vè luyện âm.
+- **Tra từ trực tiếp tại chỗ:** mọi từ vựng trong bài học, bài đọc, bảng từ vựng và phụ đề luyện nghe YouTube đều gọi `openQuickDictionaryLookup(word, { hanzi, pinyin, meaningVi })` — tuyệt đối không chuyển hướng rời khỏi trang đang học.
+- **Viết hoa nhất quán:** chữ cái đầu các đáp án trắc nghiệm / nghĩa tiếng Việt hiển thị đồng bộ theo chuẩn tiếng Việt.
+
+---
+
+## 6. Checklist kiểm tra bắt buộc trước khi Commit & Deploy
+
+Trước khi đẩy code lên GitHub (`main`) và triển khai lên Vercel Production (`npx vercel --prod --yes`), Agent phải kiểm tra đủ các mục sau:
+
+- [ ] **Đối chiếu bút thuận:** 100% chữ Hán mới trong bài học khớp số nét và thứ tự nét với `hanzi-writer-data@2.0`; không có tên nét tiếng Trung thô trong ngoặc; `writingOrderVi` giải thích rõ từng nét.
+- [ ] **Đối chiếu Pinyin:** không có dấu `'` sai vị trí, không có `v` thay `ü`, đúng thanh nhẹ và biến điệu.
+- [ ] **Kiểm tra Audio & Hình ảnh:** mọi đường dẫn `/lessons/.../*.webp` và `/audio/.../*.mp3` tồn tại thật trong thư mục `public/`.
+- [ ] **Kiểm tra kiểu & biên dịch:**
+  ```bash
+  npx tsc --noEmit
+  npm run build
+  ```
+  phải chạy sạch **0 lỗi**.
+- [ ] **Không để lại file rác/script tạm** trong repository (script kiểm thử tạm lưu ngoài repo trong thư mục scratch).
+- [ ] **Commit, Push & Deploy Production:**
+  - `git add -A` → `git commit -m "..."` → `git push origin main`
+  - `npx vercel --prod --yes` và xác nhận `readyState: READY` trên `https://chinese-learning-learner.vercel.app`.

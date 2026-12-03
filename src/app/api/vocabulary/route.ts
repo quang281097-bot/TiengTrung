@@ -29,7 +29,7 @@ type LiveFallbackWord = {
 async function lookupExternalChineseWord(term: string): Promise<LiveFallbackWord | null> {
   if (!HANZI_QUERY_RE.test(term) || term.length > 20) return null;
 
-  const autoPinyin = pinyin(term, { toneType: 'symbol', v: true });
+  const autoPinyin = pinyin(term, { toneType: 'symbol' });
   try {
     const url = new URL('https://translate.googleapis.com/translate_a/single');
     url.searchParams.set('client', 'gtx');
