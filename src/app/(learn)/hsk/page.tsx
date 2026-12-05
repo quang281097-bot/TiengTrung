@@ -1,6 +1,18 @@
-import FeaturePageLayout from '../../../components/dashboard/FeaturePageLayout';
-import { hskPageData } from '../../../data/featureMenuData';
+import '../../../styles/hskExam.css';
+
+import HskExamCenter from '../../../components/practice/HskExamCenter';
+import PracticeHeader from '../../../components/practice/PracticeHeader';
 
 export default function HskPage() {
-  return <FeaturePageLayout data={hskPageData} />;
+  return (
+    <div className="lx-stack">
+      <PracticeHeader
+        eyebrow="PHÒNG THI HSK 5 CHUẨN HANBAN"
+        title="Thi thử & Luyện từng phần HSK 5"
+        titleHanzi="新汉语水平考试"
+        description="Bộ đề chuẩn Hanban kèm audio gốc, đếm ngược từng phần tự động chuyển khi hết giờ, đánh dấu câu lưu ý, highlight từ để tra lại sau khi nộp bài và chấm điểm chi tiết."
+      />
+      <HskExamCenter />
+    </div>
+  );
 }

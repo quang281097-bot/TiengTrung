@@ -1,0 +1,2393 @@
+'use client';
+
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
+
+import {
+  countHanziChars,
+  getHsk5ExamById,
+  gradeHsk5Attempt,
+  HSK5_EXAMS,
+  HSK5_NGUYENKHOI_ARCHIVE,
+  HSK5_SECTION_META,
+  HSK5_SECTION_ORDER,
+  isWritingOrderCorrect,
+  type ChoiceLetter,
+  type Hsk5Exam,
+  type Hsk5GradeReport,
+  type Hsk5SectionKey,
+} from '../../data/hsk5ExamsData';
+import { openQuickDictionaryLookup } from '../../lib/quickLookup';
+import { useChineseSpeech } from '../../lib/useChineseSpeech';
+import Icon from '../ui/Icon';
+
+type ExamMode = 'full' | Hsk5SectionKey;
+type ExamPhase = 'lobby' | 'taking' | 'review';
+type PaletteFilter = 'all' | 'unanswered' | 'answered' | 'flagged' | 'wrong';
+
+type HighlightedWordItem = {
+  word: string;
+  questionNumber: number | null;
+  section: Hsk5SectionKey;
+  createdAt: number;
+};
+
+type SavedExamAttempt = {
+  id: string;
+  examId: string;
+  examCode: string;
+  mode: ExamMode;
+  activeSections: Hsk5SectionKey[];
+  answers: Record<number, string>;
+  flagged: number[];
+  highlights: HighlightedWordItem[];
+  totalScore: number;
+  maxScore: number;
+  passed: boolean;
+  submittedAt: number;
+  elapsedSec: number;
+};
+
+type SelectionPopoverState = {
+  word: string;
+  questionNumber: number | null;
+  x: number;
+  y: number;
+};
+
+const HISTORY_STORAGE_KEY = 'dodo:hsk5-exam-attempts-v1';
+const CHOICE_LETTERS: ChoiceLetter[] = ['A', 'B', 'C', 'D'];
+const PLAYBACK_RATES = [0.85, 1, 1.15, 1.25];
+
+function formatCountdown(totalSec: number): string {
+  const safe = Math.max(0, Math.floor(totalSec));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function formatAudioTime(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return '00:00';
+  const mins = Math.floor(sec / 60);
+  const secs = Math.floor(sec % 60);
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function getSectionQuestionNumbers(section: Hsk5SectionKey): number[] {
+  const [start, end] = HSK5_SECTION_META[section].questionRange;
+  const nums: number[] = [];
+  for (let i = start; i <= end; i += 1) nums.push(i);
+  return nums;
+}
+
+function getModeLabel(mode: ExamMode): string {
+  if (mode === 'full') return 'Thi đủ đề (100 câu)';
+  return `Luyện ${HSK5_SECTION_META[mode].titleVi}`;
+}
+
+function getSectionOfQuestion(qNum: number): Hsk5SectionKey {
+  if (qNum <= 45) return 'listening';
+  if (qNum <= 90) return 'reading';
+  return 'writing';
+}
+
+export default function HskExamCenter() {
+  const { speak, stop: stopSpeech, activeKey: speakingKey } = useChineseSpeech();
+
+  // Lobby setup state
+  const [selectedExamId, setSelectedExamId] = useState<string>(HSK5_EXAMS[0].id);
+  const [selectedMode, setSelectedMode] = useState<ExamMode>('full');
+  const [timerEnabled, setTimerEnabled] = useState<boolean>(true);
+  const [showArchive, setShowArchive] = useState<boolean>(false);
+  const [attemptHistory, setAttemptHistory] = useState<SavedExamAttempt[]>([]);
+
+  // Active exam state
+  const [phase, setPhase] = useState<ExamPhase>('lobby');
+  const [activeSections, setActiveSections] = useState<Hsk5SectionKey[]>(HSK5_SECTION_ORDER);
+  const [currentSection, setCurrentSection] = useState<Hsk5SectionKey>('listening');
+  const [completedSections, setCompletedSections] = useState<Hsk5SectionKey[]>([]);
+  const [remainingSec, setRemainingSec] = useState<number>(30 * 60);
+  const [elapsedSec, setElapsedSec] = useState<number>(0);
+
+  // Answers, flags & highlighted words
+  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [flagged, setFlagged] = useState<number[]>([]);
+  const [highlights, setHighlights] = useState<HighlightedWordItem[]>([]);
+  const [manualWord, setManualWord] = useState<string>('');
+  const [paletteFilter, setPaletteFilter] = useState<PaletteFilter>('all');
+  const [focusedQuestion, setFocusedQuestion] = useState<number | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showSubmitModal, setShowSubmitModal] = useState<boolean>(false);
+  const [showNextSectionModal, setShowNextSectionModal] = useState<boolean>(false);
+  const [selectionPop, setSelectionPop] = useState<SelectionPopoverState | null>(null);
+
+  // Audio player state for Listening section
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isAudioPlaying, setIsAudioPlaying] = useState<boolean>(false);
+  const [audioCurrentTime, setAudioCurrentTime] = useState<number>(0);
+  const [audioDuration, setAudioDuration] = useState<number>(0);
+  const [audioRate, setAudioRate] = useState<number>(1);
+
+  const paperRef = useRef<HTMLDivElement | null>(null);
+
+  const exam: Hsk5Exam = useMemo(
+    () => getHsk5ExamById(selectedExamId) ?? HSK5_EXAMS[0],
+    [selectedExamId],
+  );
+
+  // Load saved history from localStorage
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(HISTORY_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        setAttemptHistory(parsed.slice(0, 12));
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const persistAttempt = useCallback((attempt: SavedExamAttempt) => {
+    setAttemptHistory((prev) => {
+      const next = [attempt, ...prev.filter((item) => item.id !== attempt.id)].slice(0, 12);
+      try {
+        window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore quota errors
+      }
+      return next;
+    });
+  }, []);
+
+  // Build answer map for quick correctness checking in review mode
+  const objectiveCorrectMap = useMemo(() => {
+    const map: Record<number, ChoiceLetter> = {};
+    for (const g of exam.listening.groups) {
+      for (const q of g.questions) map[q.number] = q.answer;
+    }
+    for (const g of exam.reading.part1Cloze) {
+      for (const q of g.questions) map[q.number] = q.answer;
+    }
+    for (const q of exam.reading.part2Single) {
+      map[q.number] = q.answer;
+    }
+    for (const g of exam.reading.part3Passages) {
+      for (const q of g.questions) map[q.number] = q.answer;
+    }
+    return map;
+  }, [exam]);
+
+  const writingOrderMap = useMemo(() => {
+    const map: Record<number, string[]> = {};
+    for (const q of exam.writing.part1Order) {
+      map[q.number] = q.acceptedAnswers;
+    }
+    return map;
+  }, [exam]);
+
+  const gradeReport: Hsk5GradeReport = useMemo(
+    () => gradeHsk5Attempt(exam, activeSections, answers),
+    [exam, activeSections, answers],
+  );
+
+  // Pause audio helper
+  const pauseAudio = useCallback(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    setIsAudioPlaying(false);
+  }, []);
+
+  // Finalize & submit exam
+  const finalizeSubmission = useCallback(
+    (reason: 'manual' | 'auto_timeout') => {
+      pauseAudio();
+      stopSpeech();
+      setShowSubmitModal(false);
+      setShowNextSectionModal(false);
+      setSelectionPop(null);
+      setPhase('review');
+      setCompletedSections(activeSections);
+      setPaletteFilter('all');
+
+      const report = gradeHsk5Attempt(exam, activeSections, answers);
+      const attempt: SavedExamAttempt = {
+        id: `${exam.id}-${Date.now()}`,
+        examId: exam.id,
+        examCode: exam.code,
+        mode: selectedMode,
+        activeSections,
+        answers,
+        flagged,
+        highlights,
+        totalScore: report.totalScore,
+        maxScore: report.maxScore,
+        passed: report.passed,
+        submittedAt: Date.now(),
+        elapsedSec,
+      };
+      persistAttempt(attempt);
+
+      if (reason === 'auto_timeout') {
+        setToastMessage(
+          'Hết thời gian làm bài! Hệ thống đã tự động nộp bài và chấm điểm. Bạn có thể xem đáp án, lời thoại nghe và tra lại các từ đã highlight bên dưới.',
+        );
+      } else {
+        setToastMessage(
+          'Đã nộp bài thành công! Hãy xem kết quả, kiểm tra lời thoại phần Nghe và nhấn vào các từ đã highlight để tra từ điển.',
+        );
+      }
+
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [
+      activeSections,
+      answers,
+      elapsedSec,
+      exam,
+      flagged,
+      highlights,
+      pauseAudio,
+      persistAttempt,
+      selectedMode,
+      stopSpeech,
+    ],
+  );
+
+  // Advance to next section (used both by auto-timeout and manual "Chuyển phần")
+  const advanceToNextSection = useCallback(
+    (isAuto: boolean) => {
+      const idx = activeSections.indexOf(currentSection);
+      const nextSection = idx >= 0 ? activeSections[idx + 1] : undefined;
+      if (!nextSection) {
+        finalizeSubmission(isAuto ? 'auto_timeout' : 'manual');
+        return;
+      }
+
+      pauseAudio();
+      stopSpeech();
+      setShowNextSectionModal(false);
+      setSelectionPop(null);
+      setCompletedSections((prev) => (prev.includes(currentSection) ? prev : [...prev, currentSection]));
+      setCurrentSection(nextSection);
+      setRemainingSec(exam.sectionDurationsSec[nextSection]);
+      setPaletteFilter('all');
+
+      const prevMeta = HSK5_SECTION_META[currentSection];
+      const nextMeta = HSK5_SECTION_META[nextSection];
+      setToastMessage(
+        isAuto
+          ? `Hết giờ ${prevMeta.titleVi} (${prevMeta.defaultMinutes} phút)! Hệ thống đã tự động chuyển sang ${nextMeta.titleVi} (${nextMeta.defaultMinutes} phút).`
+          : `Đã chuyển sang ${nextMeta.titleVi} (${nextMeta.defaultMinutes} phút).`,
+      );
+
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    [activeSections, currentSection, exam.sectionDurationsSec, finalizeSubmission, pauseAudio, stopSpeech],
+  );
+
+  // Countdown tick while taking exam
+  useEffect(() => {
+    if (phase !== 'taking') return;
+    const id = window.setInterval(() => {
+      setElapsedSec((prev) => prev + 1);
+      if (timerEnabled) {
+        setRemainingSec((prev) => (prev > 0 ? prev - 1 : 0));
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [phase, timerEnabled]);
+
+  // Trigger automatic section transition / auto-submit when remainingSec hits 0
+  useEffect(() => {
+    if (phase !== 'taking' || !timerEnabled || remainingSec > 0) return;
+    advanceToNextSection(true);
+  }, [advanceToNextSection, phase, remainingSec, timerEnabled]);
+
+  // Dismiss selection popover when scrolling or clicking outside
+  useEffect(() => {
+    if (!selectionPop) return;
+    const handleDismiss = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('.hsk-selection-pop')) return;
+      setSelectionPop(null);
+    };
+    const handleScroll = () => setSelectionPop(null);
+    window.addEventListener('mousedown', handleDismiss);
+    window.addEventListener('scroll', handleScroll, true);
+    return () => {
+      window.removeEventListener('mousedown', handleDismiss);
+      window.removeEventListener('scroll', handleScroll, true);
+    };
+  }, [selectionPop]);
+
+  // Sync audio playback rate
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.playbackRate = audioRate;
+    }
+  }, [audioRate]);
+
+  // Start a new exam or section practice
+  const handleStartExam = (overrideExamId?: string, overrideMode?: ExamMode) => {
+    const targetExamId = overrideExamId ?? selectedExamId;
+    const targetMode = overrideMode ?? selectedMode;
+    const targetExam = getHsk5ExamById(targetExamId) ?? HSK5_EXAMS[0];
+
+    setSelectedExamId(targetExam.id);
+    setSelectedMode(targetMode);
+
+    const sections: Hsk5SectionKey[] = targetMode === 'full' ? [...HSK5_SECTION_ORDER] : [targetMode];
+    const firstSection = sections[0];
+    const effectiveTimer = targetMode === 'full' ? true : timerEnabled;
+
+    setActiveSections(sections);
+    setCurrentSection(firstSection);
+    setCompletedSections([]);
+    setTimerEnabled(effectiveTimer);
+    setRemainingSec(targetExam.sectionDurationsSec[firstSection]);
+    setElapsedSec(0);
+    setAnswers({});
+    setFlagged([]);
+    setHighlights([]);
+    setManualWord('');
+    setPaletteFilter('all');
+    setToastMessage(null);
+    setSelectionPop(null);
+    setShowSubmitModal(false);
+    setShowNextSectionModal(false);
+    setAudioCurrentTime(0);
+    setIsAudioPlaying(false);
+    setPhase('taking');
+
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  // Reopen a saved past attempt in Review mode
+  const handleOpenSavedAttempt = (attempt: SavedExamAttempt) => {
+    setSelectedExamId(attempt.examId);
+    setSelectedMode(attempt.mode);
+    setActiveSections(attempt.activeSections);
+    setCurrentSection(attempt.activeSections[0]);
+    setCompletedSections(attempt.activeSections);
+    setAnswers(attempt.answers);
+    setFlagged(attempt.flagged);
+    setHighlights(attempt.highlights);
+    setElapsedSec(attempt.elapsedSec);
+    setPaletteFilter('all');
+    setToastMessage('Đang xem lại bài thi đã lưu. Bạn có thể kiểm tra đáp án và tra các từ đã highlight.');
+    setPhase('review');
+
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleBackToLobby = () => {
+    pauseAudio();
+    stopSpeech();
+    setPhase('lobby');
+    setToastMessage(null);
+    setSelectionPop(null);
+  };
+
+  const handleSelectChoice = (qNum: number, letter: ChoiceLetter) => {
+    if (phase !== 'taking') return;
+    setAnswers((prev) => ({ ...prev, [qNum]: letter }));
+  };
+
+  const handleSetTextAnswer = (qNum: number, value: string) => {
+    if (phase !== 'taking') return;
+    setAnswers((prev) => ({ ...prev, [qNum]: value }));
+  };
+
+  const handleAppendOrderWord = (qNum: number, word: string) => {
+    if (phase !== 'taking') return;
+    setAnswers((prev) => {
+      const current = prev[qNum] ?? '';
+      return { ...prev, [qNum]: current + word };
+    });
+  };
+
+  const toggleFlag = (qNum: number) => {
+    setFlagged((prev) =>
+      prev.includes(qNum) ? prev.filter((item) => item !== qNum) : [...prev, qNum],
+    );
+  };
+
+  const addHighlightWord = useCallback(
+    (rawWord: string, questionNumber: number | null) => {
+      const cleaned = rawWord
+        .trim()
+        .replace(/^[。！？，、；：“”‘’"'.,!?;:（）()【】\[\]\s]+|[。！？，、；：“”‘’"'.,!?;:（）()【】\[\]\s]+$/g, '');
+      if (!cleaned || !/[\u4e00-\u9fff]/.test(cleaned)) return;
+
+      setHighlights((prev) => {
+        if (prev.some((item) => item.word === cleaned)) return prev;
+        return [
+          {
+            word: cleaned,
+            questionNumber,
+            section: questionNumber ? getSectionOfQuestion(questionNumber) : currentSection,
+            createdAt: Date.now(),
+          },
+          ...prev,
+        ];
+      });
+    },
+    [currentSection],
+  );
+
+  const removeHighlightWord = (word: string) => {
+    setHighlights((prev) => prev.filter((item) => item.word !== word));
+  };
+
+  const handleManualHighlightSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!manualWord.trim()) return;
+    addHighlightWord(manualWord, null);
+    setManualWord('');
+  };
+
+  // Detect Chinese text selection inside exam paper
+  const handlePaperTextSelection = () => {
+    if (typeof window === 'undefined') return;
+    const selection = window.getSelection();
+    if (!selection || selection.isCollapsed) return;
+
+    const raw = selection.toString().trim();
+    const cleaned = raw.replace(
+      /^[。！？，、；：“”‘’"'.,!?;:（）()【】\[\]\s]+|[。！？，、；：“”‘’"'.,!?;:（）()【】\[\]\s]+$/g,
+      '',
+    );
+    if (!cleaned || cleaned.length > 20 || !/[\u4e00-\u9fff]/.test(cleaned)) {
+      return;
+    }
+
+    const range = selection.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) return;
+
+    const anchorNode = selection.anchorNode;
+    const anchorEl =
+      anchorNode instanceof HTMLElement ? anchorNode : anchorNode?.parentElement ?? null;
+    const qContainer = anchorEl?.closest('[data-question-number]') as HTMLElement | null;
+    const qNumAttr = qContainer?.getAttribute('data-question-number');
+    const questionNumber = qNumAttr ? Number.parseInt(qNumAttr, 10) : null;
+
+    const x = Math.min(window.innerWidth - 130, Math.max(130, rect.left + rect.width / 2));
+    const y = Math.max(64, rect.top - 10);
+
+    setSelectionPop({
+      word: cleaned,
+      questionNumber: Number.isFinite(questionNumber) ? questionNumber : null,
+      x,
+      y,
+    });
+  };
+
+  const jumpToQuestion = (qNum: number) => {
+    const targetSection = getSectionOfQuestion(qNum);
+    if (phase === 'review' && targetSection !== currentSection && activeSections.includes(targetSection)) {
+      setCurrentSection(targetSection);
+      window.setTimeout(() => {
+        const el = document.getElementById(`hsk-q-${qNum}`);
+        el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setFocusedQuestion(qNum);
+        window.setTimeout(() => setFocusedQuestion(null), 1600);
+      }, 60);
+      return;
+    }
+    const el = document.getElementById(`hsk-q-${qNum}`);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setFocusedQuestion(qNum);
+    window.setTimeout(() => setFocusedQuestion(null), 1600);
+  };
+
+  // Highlighted regex for rendering <mark> inside Chinese texts
+  const highlightRegex = useMemo(() => {
+    if (highlights.length === 0) return null;
+    const sorted = [...highlights]
+      .map((item) => item.word)
+      .filter(Boolean)
+      .sort((a, b) => b.length - a.length);
+    if (sorted.length === 0) return null;
+    return new RegExp(`(${sorted.map(escapeRegExp).join('|')})`, 'g');
+  }, [highlights]);
+
+  const highlightLookupAllowed = phase === 'review';
+
+  const renderMarkedText = useCallback(
+    (text: string): ReactNode => {
+      if (!highlightRegex) return text;
+      const parts = text.split(highlightRegex);
+      return parts.map((part, idx) => {
+        if (!part) return null;
+        const isHl = highlights.some((item) => item.word === part);
+        if (!isHl) return <Fragment key={idx}>{part}</Fragment>;
+        return (
+          <mark
+            key={idx}
+            className={`hsk-highlight-mark ${highlightLookupAllowed ? 'is-clickable' : ''}`}
+            title={
+              highlightLookupAllowed
+                ? `Nhấn để tra từ "${part}"`
+                : `Đã highlight "${part}" — nộp bài xong để tra từ điển`
+            }
+            onClick={(e) => {
+              if (!highlightLookupAllowed) return;
+              e.stopPropagation();
+              openQuickDictionaryLookup(part);
+            }}
+          >
+            {part}
+          </mark>
+        );
+      });
+    },
+    [highlightLookupAllowed, highlightRegex, highlights],
+  );
+
+  // Supports [[u]]underlined[[/u]] + highlighted words
+  const renderRichText = useCallback(
+    (text: string): ReactNode => {
+      const tokens = text.split(/(\[\[u\]\].*?\[\[\/u\]\])/g);
+      return tokens.map((token, idx) => {
+        if (token.startsWith('[[u]]') && token.endsWith('[[/u]]')) {
+          const inner = token.slice(5, -6);
+          return (
+            <span key={idx} className="hsk-passage-u">
+              {renderMarkedText(inner)}
+            </span>
+          );
+        }
+        return <Fragment key={idx}>{renderMarkedText(token)}</Fragment>;
+      });
+    },
+    [renderMarkedText],
+  );
+
+  // Supports __46__ cloze blanks + highlighted words
+  const renderClozeParagraph = (
+    paragraph: string,
+    clozeQuestions: { number: number; options: Record<ChoiceLetter, string>; answer: ChoiceLetter }[],
+  ): ReactNode => {
+    const qLookup = new Map(clozeQuestions.map((q) => [q.number, q]));
+    const parts = paragraph.split(/(__\d+__)/g);
+    return parts.map((part, idx) => {
+      const match = /^__(\d+)__$/.exec(part);
+      if (!match) return <Fragment key={idx}>{renderRichText(part)}</Fragment>;
+
+      const qNum = Number.parseInt(match[1], 10);
+      const qData = qLookup.get(qNum);
+      const chosen = answers[qNum] as ChoiceLetter | undefined;
+      const chosenWord = chosen && qData ? qData.options[chosen] : '';
+      let stateClass = '';
+      if (phase === 'review' && qData) {
+        stateClass = chosen === qData.answer ? 'is-correct' : 'is-wrong';
+      } else if (chosen) {
+        stateClass = 'is-filled';
+      }
+
+      return (
+        <button
+          key={idx}
+          type="button"
+          className={`hsk-cloze-blank ${stateClass}`}
+          onClick={() => jumpToQuestion(qNum)}
+          title={`Đi tới câu ${qNum}`}
+        >
+          <span>{qNum}</span>
+          {chosen && <span>· {chosenWord}</span>}
+        </button>
+      );
+    });
+  };
+
+  // Current section & overall question counts for palette
+  const visibleSectionQuestions = useMemo(
+    () => getSectionQuestionNumbers(currentSection),
+    [currentSection],
+  );
+
+  const allActiveQuestionNumbers = useMemo(
+    () => activeSections.flatMap((sec) => getSectionQuestionNumbers(sec)),
+    [activeSections],
+  );
+
+  const paletteQuestions = useMemo(() => {
+    return visibleSectionQuestions.filter((qNum) => {
+      const val = answers[qNum]?.trim() ?? '';
+      const isAnswered = val.length > 0;
+      const isFlagged = flagged.includes(qNum);
+      if (paletteFilter === 'answered') return isAnswered;
+      if (paletteFilter === 'unanswered') return !isAnswered;
+      if (paletteFilter === 'flagged') return isFlagged;
+      if (paletteFilter === 'wrong' && phase === 'review') {
+        if (qNum <= 90) return val !== objectiveCorrectMap[qNum];
+        if (qNum <= 98) return !isWritingOrderCorrect(val, writingOrderMap[qNum] ?? []);
+        return false;
+      }
+      return true;
+    });
+  }, [
+    answers,
+    flagged,
+    objectiveCorrectMap,
+    paletteFilter,
+    phase,
+    visibleSectionQuestions,
+    writingOrderMap,
+  ]);
+
+  const currentSectionAnsweredCount = useMemo(
+    () => visibleSectionQuestions.filter((q) => (answers[q]?.trim() ?? '').length > 0).length,
+    [answers, visibleSectionQuestions],
+  );
+
+  const totalAnsweredCount = useMemo(
+    () => allActiveQuestionNumbers.filter((q) => (answers[q]?.trim() ?? '').length > 0).length,
+    [allActiveQuestionNumbers, answers],
+  );
+
+  const currentSectionIdx = activeSections.indexOf(currentSection);
+  const nextSectionKey = currentSectionIdx >= 0 ? activeSections[currentSectionIdx + 1] : undefined;
+
+  // Audio controls
+  const toggleAudioPlay = () => {
+    const el = audioRef.current;
+    if (!el) return;
+    if (el.paused) {
+      el.play().catch(() => {});
+      setIsAudioPlaying(true);
+    } else {
+      el.pause();
+      setIsAudioPlaying(false);
+    }
+  };
+
+  const seekAudioBy = (delta: number) => {
+    const el = audioRef.current;
+    if (!el) return;
+    const next = Math.max(0, Math.min(el.duration || 0, el.currentTime + delta));
+    el.currentTime = next;
+    setAudioCurrentTime(next);
+  };
+
+  // Check correctness helper for palette & cards in review
+  const getQuestionReviewStatus = (qNum: number): 'correct' | 'wrong' | 'essay' | 'skipped' => {
+    const val = answers[qNum]?.trim() ?? '';
+    if (qNum === 99 || qNum === 100) return val ? 'essay' : 'skipped';
+    if (!val) return 'skipped';
+    if (qNum <= 90) return val === objectiveCorrectMap[qNum] ? 'correct' : 'wrong';
+    return isWritingOrderCorrect(val, writingOrderMap[qNum] ?? []) ? 'correct' : 'wrong';
+  };
+
+  // ========================================================================
+  // LOBBY VIEW
+  // ========================================================================
+  if (phase === 'lobby') {
+    return (
+      <div className="hsk-wrap">
+        <div className="hsk-lobby-grid">
+          {/* Left: Exam & Mode Selection */}
+          <div className="hsk-card">
+            <div className="hsk-card-head">
+              <div>
+                <h2 className="hsk-card-title">1. Chọn đề thi HSK 5 chuẩn Hanban</h2>
+                <p className="hsk-card-sub">
+                  Bộ đề chính thức tải từ{' '}
+                  <a
+                    href="http://nguyenkhoi.edu.vn/full-bo-de-luyen-thi-hsk-5-chuan-hanban"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: 'var(--lx-forest, #1f4334)', fontWeight: 700 }}
+                  >
+                    nguyenkhoi.edu.vn
+                  </a>
+                  , kèm file nghe MP3 phòng thu gốc lưu trực tiếp trên hệ thống.
+                </p>
+              </div>
+            </div>
+
+            <div className="hsk-exam-list">
+              {HSK5_EXAMS.map((item) => {
+                const isSelected = item.id === selectedExamId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`hsk-exam-choice ${isSelected ? 'is-selected' : ''}`}
+                    onClick={() => setSelectedExamId(item.id)}
+                  >
+                    <div className="hsk-exam-badge-row">
+                      <span className="hsk-code-pill">
+                        <Icon name="exam" size={13} />
+                        {item.code}
+                      </span>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: '#166534' }}>
+                        100 câu · Có MP3 gốc
+                      </span>
+                    </div>
+                    <div className="hsk-exam-name">{item.title}</div>
+                    <div className="hsk-exam-meta">
+                      Nghe 45 câu (30p) · Đọc 45 câu (45p) · Viết 10 câu (40p)
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="hsk-mode-section-label">2. Chọn chế độ làm bài</div>
+            <div className="hsk-mode-grid">
+              <button
+                type="button"
+                className={`hsk-mode-btn is-full ${selectedMode === 'full' ? 'is-selected' : ''}`}
+                onClick={() => setSelectedMode('full')}
+              >
+                <div className="hsk-mode-top">
+                  <span className="hsk-mode-title">
+                    Thi đủ đề chuẩn phòng thi (Full Test)
+                    <span className="hsk-mode-hanzi" lang="zh-CN">
+                      全真模拟
+                    </span>
+                  </span>
+                  <span className="hsk-mode-time">115 phút · 100 câu</span>
+                </div>
+                <div className="hsk-mode-desc">
+                  Nghe (30p) → hết giờ tự chuyển sang Đọc (45p) → hết giờ tự chuyển sang Viết (40p) →
+                  tự động nộp bài & chấm thang 300 điểm (Đạt ≥ 180).
+                </div>
+              </button>
+
+              {HSK5_SECTION_ORDER.map((secKey) => {
+                const meta = HSK5_SECTION_META[secKey];
+                return (
+                  <button
+                    key={secKey}
+                    type="button"
+                    className={`hsk-mode-btn ${selectedMode === secKey ? 'is-selected' : ''}`}
+                    onClick={() => setSelectedMode(secKey)}
+                  >
+                    <div className="hsk-mode-top">
+                      <span className="hsk-mode-title">
+                        Luyện {meta.titleVi}
+                        <span className="hsk-mode-hanzi" lang="zh-CN">
+                          {meta.hanzi}
+                        </span>
+                      </span>
+                      <span className="hsk-mode-time">
+                        {meta.defaultMinutes}p · {meta.questionCount} câu
+                      </span>
+                    </div>
+                    <div className="hsk-mode-desc">{meta.descriptionVi}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedMode !== 'full' && (
+              <div className="hsk-option-row">
+                <label className="hsk-switch-label">
+                  <input
+                    type="checkbox"
+                    checked={timerEnabled}
+                    onChange={(e) => setTimerEnabled(e.target.checked)}
+                  />
+                  <span>
+                    Bật đồng hồ đếm ngược {HSK5_SECTION_META[selectedMode].defaultMinutes} phút (hết giờ
+                    tự nộp bài)
+                  </span>
+                </label>
+                <span style={{ fontSize: 12.5, color: 'var(--lx-muted, #64748b)' }}>
+                  Tắt nếu muốn luyện tập không giới hạn thời gian
+                </span>
+              </div>
+            )}
+
+            <div className="hsk-start-bar">
+              <div style={{ fontSize: 13, color: 'var(--lx-muted, #64748b)' }}>
+                Đang chọn: <strong style={{ color: 'var(--lx-ink)' }}>{exam.code}</strong> ·{' '}
+                <strong style={{ color: 'var(--lx-ink)' }}>{getModeLabel(selectedMode)}</strong>
+              </div>
+              <button
+                type="button"
+                className="hsk-btn hsk-btn-primary"
+                onClick={() => handleStartExam()}
+              >
+                <Icon name="play" size={16} />
+                Bắt đầu làm bài ngay
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Rules & Past History */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div className="hsk-card">
+              <h3 className="hsk-card-title" style={{ marginBottom: 12 }}>
+                Quy chế & Tính năng phòng thi
+              </h3>
+              <ul className="hsk-rule-list">
+                <li className="hsk-rule-item">
+                  <span className="hsk-rule-num">1</span>
+                  <div>
+                    <strong>Tự động chuyển phần khi hết giờ:</strong> Nghe <strong>30 phút</strong> →
+                    Đọc <strong>45 phút</strong> → Viết <strong>40 phút</strong>. Hết phần cuối tự nộp
+                    và chấm điểm ngay.
+                  </div>
+                </li>
+                <li className="hsk-rule-item">
+                  <span className="hsk-rule-num">2</span>
+                  <div>
+                    <strong>Đánh dấu câu cần lưu ý & câu đã làm:</strong> Bảng câu hỏi bên phải cập nhật
+                    trực tiếp câu đã làm, câu chưa làm và câu gắn cờ lưu ý.
+                  </div>
+                </li>
+                <li className="hsk-rule-item">
+                  <span className="hsk-rule-num">3</span>
+                  <div>
+                    <strong>Highlight từ vựng để tra sau:</strong> Bôi đen bất kỳ chữ Hán nào trong đề
+                    để đánh dấu vàng; sau khi nộp bài nhấn 1 chạm để tra từ điển & nghe phát âm.
+                  </div>
+                </li>
+                <li className="hsk-rule-item">
+                  <span className="hsk-rule-num">4</span>
+                  <div>
+                    <strong>Xem lại đề, đáp án & lời thoại nghe:</strong> Sau khi nộp bài, mở khóa toàn
+                    bộ lời thoại 听力材料, đáp án chuẩn Hanban và bài viết mẫu câu 99–100.
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div className="hsk-card">
+              <div className="hsk-card-head" style={{ marginBottom: 6 }}>
+                <div>
+                  <h3 className="hsk-card-title">Lịch sử bài làm gần đây</h3>
+                  <p className="hsk-card-sub">
+                    Nhấn vào bất kỳ lượt thi nào để xem lại đáp án & từ đã highlight.
+                  </p>
+                </div>
+              </div>
+
+              {attemptHistory.length === 0 ? (
+                <p style={{ margin: '10px 0 0', fontSize: 13, color: 'var(--lx-muted, #64748b)' }}>
+                  Chưa có lượt làm bài nào. Hãy bắt đầu đề H51001 hoặc H51002 bên trái!
+                </p>
+              ) : (
+                <div className="hsk-history-list">
+                  {attemptHistory.map((item) => (
+                    <div key={item.id} className="hsk-history-row">
+                      <div className="hsk-history-main">
+                        <span className="hsk-history-title">
+                          {item.examCode} · {getModeLabel(item.mode)}
+                        </span>
+                        <span className="hsk-history-sub">
+                          {item.totalScore}/{item.maxScore} điểm ({item.passed ? 'Đạt' : 'Chưa đạt'}) ·{' '}
+                          {item.highlights.length} từ highlight ·{' '}
+                          {new Date(item.submittedAt).toLocaleDateString('vi-VN')}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        className="hsk-btn hsk-btn-secondary hsk-btn-sm"
+                        onClick={() => handleOpenSavedAttempt(item)}
+                      >
+                        Xem lại
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Full 12-set official archive from nguyenkhoi.edu.vn */}
+        <div className="hsk-card">
+          <div className="hsk-card-head" style={{ marginBottom: showArchive ? 12 : 0 }}>
+            <div>
+              <h3 className="hsk-card-title">
+                Kho 12 bộ đề HSK 5 chuẩn Hanban gốc (PDF + MP3 từ Nguyễn Khôi Edu)
+              </h3>
+              <p className="hsk-card-sub">
+                Đề 1 (H51001) và Đề 2 (H51002) đã được số hóa đầy đủ 100 câu làm trực tiếp trên web.
+                Bạn cũng có thể tải trọn bộ 12 đề PDF & MP3 gốc để ôn luyện thêm.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="hsk-btn hsk-btn-secondary hsk-btn-sm"
+              onClick={() => setShowArchive((prev) => !prev)}
+            >
+              {showArchive ? 'Thu gọn danh sách' : 'Xem đủ 12 bộ đề PDF/MP3'}
+            </button>
+          </div>
+
+          {showArchive && (
+            <div className="hsk-archive-grid">
+              {HSK5_NGUYENKHOI_ARCHIVE.map((item) => (
+                <div
+                  key={item.code}
+                  className={`hsk-archive-item ${item.interactiveExamId ? 'is-ready' : ''}`}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                    <strong style={{ fontSize: 13.5, color: 'var(--lx-ink)' }}>{item.title}</strong>
+                    <span className="hsk-code-pill">{item.code}</span>
+                  </div>
+                  <div className="hsk-archive-links">
+                    {item.interactiveExamId && (
+                      <button
+                        type="button"
+                        className="hsk-mini-link is-primary"
+                        onClick={() => handleStartExam(item.interactiveExamId, 'full')}
+                      >
+                        Làm bài ngay
+                      </button>
+                    )}
+                    <a
+                      className="hsk-mini-link"
+                      href={item.pdfUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      PDF gốc <Icon name="external" size={12} />
+                    </a>
+                    <a
+                      className="hsk-mini-link"
+                      href={item.mp3Url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      MP3 gốc <Icon name="external" size={12} />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ========================================================================
+  // TAKING & REVIEW ROOM VIEW
+  // ========================================================================
+  const timerStateClass =
+    phase === 'taking' && timerEnabled
+      ? remainingSec <= 60
+        ? 'is-danger'
+        : remainingSec <= 300
+          ? 'is-warning'
+          : ''
+      : '';
+
+  const currentMeta = HSK5_SECTION_META[currentSection];
+
+  return (
+    <div className="hsk-wrap">
+      {/* Floating Selection Highlight Popover */}
+      {selectionPop && (
+        <div
+          className="hsk-selection-pop"
+          style={{ left: selectionPop.x, top: selectionPop.y }}
+          role="dialog"
+          aria-label="Highlight từ vựng"
+        >
+          <button
+            type="button"
+            className="hsk-sel-hl-btn"
+            onClick={() => {
+              addHighlightWord(selectionPop.word, selectionPop.questionNumber);
+              window.getSelection()?.removeAllRanges();
+              setSelectionPop(null);
+            }}
+          >
+            🖍 Highlight &ldquo;{selectionPop.word}&rdquo;
+          </button>
+          {phase === 'review' && (
+            <button
+              type="button"
+              className="hsk-sel-lookup-btn"
+              onClick={() => {
+                openQuickDictionaryLookup(selectionPop.word);
+                setSelectionPop(null);
+              }}
+            >
+              🔍 Tra từ
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Sticky Top Exam Header */}
+      <div className="hsk-topbar">
+        <div className="hsk-topbar-left">
+          <button
+            type="button"
+            className="hsk-btn hsk-btn-secondary hsk-btn-sm"
+            onClick={handleBackToLobby}
+          >
+            <Icon name="arrow-left" size={14} />
+            Đổi đề
+          </button>
+
+          <span className="hsk-code-pill">{exam.code}</span>
+
+          <div className="hsk-stepper" role="tablist" aria-label="Các phần thi">
+            {activeSections.map((secKey) => {
+              const meta = HSK5_SECTION_META[secKey];
+              const isActive = secKey === currentSection;
+              const isDone = completedSections.includes(secKey) && !isActive;
+              const canClick = phase === 'review';
+              return (
+                <button
+                  key={secKey}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  disabled={!canClick}
+                  className={`hsk-step-pill ${isActive ? 'is-active' : isDone ? 'is-done' : ''}`}
+                  onClick={() => {
+                    if (canClick) {
+                      setCurrentSection(secKey);
+                      setPaletteFilter('all');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                >
+                  <span>
+                    {meta.order}. {meta.hanzi} ({meta.defaultMinutes}p)
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="hsk-topbar-right">
+          {phase === 'taking' ? (
+            <>
+              <div
+                className={`hsk-timer-pill ${timerStateClass}`}
+                title={
+                  timerEnabled
+                    ? 'Thời gian còn lại của phần hiện tại — hết giờ tự động chuyển phần'
+                    : 'Thời gian đã làm (chế độ luyện tự do)'
+                }
+              >
+                <Icon name="clock" size={16} />
+                <span>{timerEnabled ? formatCountdown(remainingSec) : formatCountdown(elapsedSec)}</span>
+              </div>
+
+              {nextSectionKey && (
+                <button
+                  type="button"
+                  className="hsk-btn hsk-btn-amber hsk-btn-sm"
+                  onClick={() => setShowNextSectionModal(true)}
+                >
+                  Qua phần {HSK5_SECTION_META[nextSectionKey].hanzi}
+                  <Icon name="arrow-right" size={14} />
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="hsk-btn hsk-btn-primary hsk-btn-sm"
+                onClick={() => setShowSubmitModal(true)}
+              >
+                <Icon name="check" size={15} />
+                Nộp bài ({totalAnsweredCount}/{allActiveQuestionNumbers.length})
+              </button>
+            </>
+          ) : (
+            <>
+              <span className={`hsk-pass-pill ${gradeReport.passed ? 'is-pass' : 'is-fail'}`}>
+                {gradeReport.totalScore}/{gradeReport.maxScore} điểm ·{' '}
+                {gradeReport.passed ? 'ĐẠT' : 'CHƯA ĐẠT'}
+              </span>
+              <button
+                type="button"
+                className="hsk-btn hsk-btn-primary hsk-btn-sm"
+                onClick={() => handleStartExam(exam.id, selectedMode)}
+              >
+                <Icon name="rotate" size={14} />
+                Làm lại đề này
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Auto-switch / submit notification toast */}
+      {toastMessage && (
+        <div className="hsk-toast" role="status">
+          <span>{toastMessage}</span>
+          <button
+            type="button"
+            className="hsk-hl-icon-btn"
+            onClick={() => setToastMessage(null)}
+            aria-label="Đóng thông báo"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      {/* Post-Submit Official Score Report & Highlight Lookup Hub */}
+      {phase === 'review' && (
+        <div className="hsk-result-card">
+          <div className="hsk-result-top">
+            <div>
+              <p className="lx-eyebrow" style={{ margin: '0 0 4px' }}>
+                KẾT QUẢ CHẤM ĐIỂM · {exam.code} · {getModeLabel(selectedMode)}
+              </p>
+              <div className="hsk-score-big">
+                <span className="hsk-score-num">{gradeReport.totalScore}</span>
+                <span className="hsk-score-max">/ {gradeReport.maxScore} điểm</span>
+                <span className={`hsk-pass-pill ${gradeReport.passed ? 'is-pass' : 'is-fail'}`}>
+                  {gradeReport.passed ? '✓ ĐẠT CHUẨN HSK 5' : 'Chưa đạt (cần ≥ 60%)'}
+                </span>
+              </div>
+            </div>
+            <div style={{ fontSize: 13, color: 'var(--lx-muted, #64748b)', textAlign: 'right' }}>
+              <div>
+                Đã trả lời: <strong>{gradeReport.answeredCount}</strong>/
+                {gradeReport.totalActiveQuestions} câu
+              </div>
+              <div>
+                Thời gian làm bài: <strong>{formatCountdown(elapsedSec)}</strong>
+              </div>
+              <div>
+                Câu lưu ý: <strong>{flagged.length}</strong> · Từ highlight:{' '}
+                <strong>{highlights.length}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="hsk-score-grid">
+            {activeSections.includes('listening') && (
+              <div className="hsk-score-box">
+                <span className="hsk-score-box-label">Phần 1 · Nghe hiểu (听力)</span>
+                <span className="hsk-score-box-val">{gradeReport.listeningScore} / 100</span>
+                <span className="hsk-score-box-sub">
+                  Đúng {gradeReport.listeningCorrect}/{gradeReport.listeningTotal} câu
+                </span>
+              </div>
+            )}
+            {activeSections.includes('reading') && (
+              <div className="hsk-score-box">
+                <span className="hsk-score-box-label">Phần 2 · Đọc hiểu (阅读)</span>
+                <span className="hsk-score-box-val">{gradeReport.readingScore} / 100</span>
+                <span className="hsk-score-box-sub">
+                  Đúng {gradeReport.readingCorrect}/{gradeReport.readingTotal} câu
+                </span>
+              </div>
+            )}
+            {activeSections.includes('writing') && (
+              <div className="hsk-score-box">
+                <span className="hsk-score-box-label">Phần 3 · Viết (书写 · ước tính)</span>
+                <span className="hsk-score-box-val">{gradeReport.writingScore} / 100</span>
+                <span className="hsk-score-box-sub">
+                  Sắp xếp câu: {gradeReport.writingOrderCorrect}/8 · Câu 99:{' '}
+                  {gradeReport.q99UsedKeywords.length}/5 từ ({gradeReport.q99CharCount} chữ) · Câu 100:{' '}
+                  {gradeReport.q100CharCount} chữ
+                </span>
+              </div>
+            )}
+          </div>
+
+          {highlights.length > 0 && (
+            <div className="hsk-hl-review-box">
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                <strong style={{ fontSize: 14, color: '#78350f' }}>
+                  🖍 Tra cứu nhanh {highlights.length} từ vựng bạn đã highlight trong bài:
+                </strong>
+                <span style={{ fontSize: 12.5, color: '#92400e' }}>
+                  Nhấn vào bất kỳ từ nào để mở từ điển Trung–Việt + phát âm ngay trên trang
+                </span>
+              </div>
+              <div className="hsk-hl-chip-wrap">
+                {highlights.map((item) => (
+                  <button
+                    key={item.word}
+                    type="button"
+                    className="hsk-hl-review-chip"
+                    onClick={() => openQuickDictionaryLookup(item.word)}
+                  >
+                    <span lang="zh-CN">{item.word}</span>
+                    {item.questionNumber && (
+                      <span style={{ fontSize: 11, opacity: 0.75 }}>#{item.questionNumber}</span>
+                    )}
+                    <span style={{ fontSize: 12 }}>🔍</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Main 2-column Exam Workspace */}
+      <div className="hsk-workspace">
+        {/* LEFT: Active Section Paper */}
+        <div
+          ref={paperRef}
+          className="hsk-paper"
+          onMouseUp={handlePaperTextSelection}
+          onTouchEnd={handlePaperTextSelection}
+        >
+          {/* Section Banner */}
+          <div className="hsk-section-banner">
+            <div>
+              <h2>
+                {currentMeta.titleVi}{' '}
+                <span lang="zh-CN" style={{ opacity: 0.9, marginLeft: 6 }}>
+                  {currentMeta.hanzi}
+                </span>
+              </h2>
+              <p>{currentMeta.descriptionVi}</p>
+            </div>
+            <div style={{ textAlign: 'right', fontSize: 13 }}>
+              <div>
+                <strong>
+                  {currentSectionAnsweredCount}/{visibleSectionQuestions.length}
+                </strong>{' '}
+                câu đã làm trong phần này
+              </div>
+              {phase === 'taking' && timerEnabled && nextSectionKey && (
+                <div style={{ opacity: 0.85, fontSize: 12 }}>
+                  Hết giờ sẽ tự động chuyển sang {HSK5_SECTION_META[nextSectionKey].titleVi}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Highlight instruction tip */}
+          <div className="hsk-tip-strip">
+            <span>
+              💡 <strong>Mẹo Highlight từ vựng:</strong> Bôi đen bất kỳ chữ Hán nào trong đề để đánh dấu
+              lưu lại; {phase === 'review' ? 'nhấn trực tiếp vào chữ được tô vàng để tra từ điển ngay.' : 'sau khi nộp bài bạn có thể tra từ điển từng từ chỉ với 1 chạm.'}
+            </span>
+          </div>
+
+          {/* ===================== SECTION 1: LISTENING ===================== */}
+          {currentSection === 'listening' && (
+            <>
+              <div className="hsk-audio-dock">
+                <audio
+                  ref={audioRef}
+                  src={exam.audioUrl}
+                  preload="metadata"
+                  onTimeUpdate={(e) => setAudioCurrentTime(e.currentTarget.currentTime)}
+                  onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration)}
+                  onEnded={() => setIsAudioPlaying(false)}
+                />
+                <div className="hsk-audio-top">
+                  <div className="hsk-audio-title">
+                    <Icon name="headphones" size={18} />
+                    <span>File nghe chuẩn Hanban · {exam.code}.mp3</span>
+                  </div>
+                  <div className="hsk-audio-controls">
+                    <button
+                      type="button"
+                      className="hsk-btn hsk-btn-primary hsk-btn-sm"
+                      onClick={toggleAudioPlay}
+                    >
+                      <Icon name={isAudioPlaying ? 'stop' : 'play'} size={14} />
+                      {isAudioPlaying ? 'Tạm dừng' : 'Phát Audio'}
+                    </button>
+                    <button
+                      type="button"
+                      className="hsk-btn hsk-btn-secondary hsk-btn-sm"
+                      onClick={() => seekAudioBy(-10)}
+                    >
+                      -10s
+                    </button>
+                    <button
+                      type="button"
+                      className="hsk-btn hsk-btn-secondary hsk-btn-sm"
+                      onClick={() => seekAudioBy(10)}
+                    >
+                      +10s
+                    </button>
+                    {PLAYBACK_RATES.map((rate) => (
+                      <button
+                        key={rate}
+                        type="button"
+                        className={`hsk-filter-pill ${audioRate === rate ? 'is-active' : ''}`}
+                        onClick={() => setAudioRate(rate)}
+                      >
+                        {rate}x
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="hsk-audio-scrubber">
+                  <input
+                    type="range"
+                    min={0}
+                    max={audioDuration || 100}
+                    step={0.5}
+                    value={audioCurrentTime}
+                    onChange={(e) => {
+                      const nextTime = Number(e.target.value);
+                      if (audioRef.current) audioRef.current.currentTime = nextTime;
+                      setAudioCurrentTime(nextTime);
+                    }}
+                    aria-label="Thanh tua audio phần nghe"
+                  />
+                  <span className="hsk-audio-time">
+                    {formatAudioTime(audioCurrentTime)} / {formatAudioTime(audioDuration)}
+                  </span>
+                </div>
+              </div>
+
+              {exam.listening.groups.map((group) => {
+                const sharedSpeechText = group.sharedTranscript?.join(' ') ?? '';
+                return (
+                  <div key={group.id} className="hsk-group-card">
+                    <div className="hsk-group-header">
+                      <span className="hsk-group-badge">{group.rangeLabel}</span>
+                      <span style={{ fontSize: 12.5, color: 'var(--lx-muted, #64748b)' }}>
+                        Chọn 1 đáp án đúng (A / B / C / D)
+                      </span>
+                    </div>
+
+                    {/* Shared transcript for Q31–45 revealed in Review mode */}
+                    {phase === 'review' && group.sharedTranscript && (
+                      <div className="hsk-transcript-box">
+                        <div className="hsk-transcript-head">
+                          <span>📜 Lời thoại chung ({group.rangeLabel}) · 听力材料</span>
+                          <button
+                            type="button"
+                            className="hsk-btn hsk-btn-secondary hsk-btn-sm"
+                            onClick={() => {
+                              const speechKey = `group-${group.id}`;
+                              if (speakingKey === speechKey) {
+                                stopSpeech();
+                              } else {
+                                speak(sharedSpeechText, { key: speechKey, rate: 0.92 });
+                              }
+                            }}
+                          >
+                            <Icon name={speakingKey === `group-${group.id}` ? 'stop' : 'volume'} size={13} />
+                            {speakingKey === `group-${group.id}` ? 'Dừng đọc' : 'Nghe đoạn thoại này'}
+                          </button>
+                        </div>
+                        {group.sharedTranscript.map((line, i) => (
+                          <p key={i} className="hsk-transcript-line" lang="zh-CN">
+                            {renderRichText(line)}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+
+                    {group.questions.map((q) => {
+                      const chosen = answers[q.number] as ChoiceLetter | undefined;
+                      const isFlagged = flagged.includes(q.number);
+                      const isCorrect = phase === 'review' && chosen === q.answer;
+                      const isWrong = phase === 'review' && chosen !== q.answer;
+                      const singleSpeechText = q.transcript
+                        ? `${q.transcript.join(' ')} ${q.questionPrompt}`
+                        : q.questionPrompt;
+
+                      return (
+                        <div
+                          key={q.number}
+                          id={`hsk-q-${q.number}`}
+                          data-question-number={q.number}
+                          className={`hsk-q-card ${chosen ? 'is-answered' : ''} ${
+                            isFlagged ? 'is-flagged' : ''
+                          } ${isCorrect ? 'is-review-correct' : ''} ${
+                            isWrong ? 'is-review-wrong' : ''
+                          } ${focusedQuestion === q.number ? 'is-focused' : ''}`}
+                        >
+                          <div className="hsk-q-head">
+                            <div className="hsk-q-num-group">
+                              <span className="hsk-q-num">Câu {q.number}</span>
+                              {phase === 'taking' && chosen && (
+                                <span className="hsk-status-tag is-done">Đã chọn {chosen}</span>
+                              )}
+                              {phase === 'review' && (
+                                <span
+                                  className={`hsk-status-tag ${
+                                    isCorrect ? 'is-correct' : chosen ? 'is-wrong' : 'is-skipped'
+                                  }`}
+                                >
+                                  {isCorrect
+                                    ? `✓ Đúng (${q.answer})`
+                                    : chosen
+                                      ? `✕ Bạn chọn ${chosen} · Đáp án đúng: ${q.answer}`
+                                      : `Chưa làm · Đáp án đúng: ${q.answer}`}
+                                </span>
+                              )}
+                            </div>
+                            <button
+                              type="button"
+                              className={`hsk-flag-btn ${isFlagged ? 'is-active' : ''}`}
+                              onClick={() => toggleFlag(q.number)}
+                            >
+                              {isFlagged ? '🚩 Đã lưu ý' : '⚑ Lưu ý'}
+                            </button>
+                          </div>
+
+                          <div className="hsk-options-grid">
+                            {CHOICE_LETTERS.map((letter) => {
+                              const isSelected = chosen === letter;
+                              let optClass = '';
+                              if (phase === 'review') {
+                                if (letter === q.answer) optClass = 'is-correct';
+                                else if (isSelected && letter !== q.answer) optClass = 'is-wrong';
+                              } else if (isSelected) {
+                                optClass = 'is-selected';
+                              }
+                              return (
+                                <button
+                                  key={letter}
+                                  type="button"
+                                  disabled={phase !== 'taking'}
+                                  className={`hsk-option-btn ${optClass}`}
+                                  onClick={() => handleSelectChoice(q.number, letter)}
+                                >
+                                  <span className="hsk-option-letter">{letter}</span>
+                                  <span lang="zh-CN">{renderRichText(q.options[letter])}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {phase === 'review' && (
+                            <div className="hsk-transcript-box">
+                              <div className="hsk-transcript-head">
+                                <span>🎧 Lời thoại & câu hỏi câu {q.number}</span>
+                                <button
+                                  type="button"
+                                  className="hsk-btn hsk-btn-secondary hsk-btn-sm"
+                                  onClick={() => {
+                                    const speechKey = `q-${q.number}`;
+                                    if (speakingKey === speechKey) {
+                                      stopSpeech();
+                                    } else {
+                                      speak(singleSpeechText, { key: speechKey, rate: 0.92 });
+                                    }
+                                  }}
+                                >
+                                  <Icon
+                                    name={speakingKey === `q-${q.number}` ? 'stop' : 'volume'}
+                                    size={13}
+                                  />
+                                  {speakingKey === `q-${q.number}` ? 'Dừng' : 'Nghe lại câu này'}
+                                </button>
+                              </div>
+                              {q.transcript?.map((line, i) => (
+                                <p key={i} className="hsk-transcript-line" lang="zh-CN">
+                                  {renderRichText(line)}
+                                </p>
+                              ))}
+                              <p
+                                className="hsk-transcript-line"
+                                lang="zh-CN"
+                                style={{ fontWeight: 700, color: 'var(--lx-forest, #1f4334)' }}
+                              >
+                                {renderRichText(q.questionPrompt)}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </>
+          )}
+
+          {/* ===================== SECTION 2: READING ===================== */}
+          {currentSection === 'reading' && (
+            <>
+              {/* Part 1: Cloze 46-60 */}
+              <div className="hsk-group-card">
+                <div className="hsk-group-header">
+                  <span className="hsk-group-badge">Đọc phần 1 · Câu 46–60 (Điền từ vào chỗ trống)</span>
+                </div>
+                {exam.reading.part1Cloze.map((group) => (
+                  <div
+                    key={group.id}
+                    style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+                    data-question-number={group.questions[0]?.number}
+                  >
+                    <div style={{ fontWeight: 800, fontSize: 13.5, color: 'var(--lx-forest)' }}>
+                      Đoạn văn {group.rangeLabel}
+                    </div>
+                    <div className="hsk-passage-box" lang="zh-CN">
+                      {group.paragraphs.map((p, idx) => (
+                        <p key={idx}>{renderClozeParagraph(p, group.questions)}</p>
+                      ))}
+                    </div>
+
+                    {group.questions.map((q) => {
+                      const chosen = answers[q.number] as ChoiceLetter | undefined;
+                      const isFlagged = flagged.includes(q.number);
+                      const isCorrect = phase === 'review' && chosen === q.answer;
+                      const isWrong = phase === 'review' && chosen !== q.answer;
+                      return (
+                        <div
+                          key={q.number}
+                          id={`hsk-q-${q.number}`}
+                          data-question-number={q.number}
+                          className={`hsk-q-card ${chosen ? 'is-answered' : ''} ${
+                            isFlagged ? 'is-flagged' : ''
+                          } ${isCorrect ? 'is-review-correct' : ''} ${
+                            isWrong ? 'is-review-wrong' : ''
+                          } ${focusedQuestion === q.number ? 'is-focused' : ''}`}
+                        >
+                          <div className="hsk-q-head">
+                            <div className="hsk-q-num-group">
+                              <span className="hsk-q-num">Câu {q.number}</span>
+                              {phase === 'taking' && chosen && (
+                                <span className="hsk-status-tag is-done">Đã chọn {chosen}</span>
+                              )}
+                              {phase === 'review' && (
+                                <span
+                                  className={`hsk-status-tag ${
+                                    isCorrect ? 'is-correct' : chosen ? 'is-wrong' : 'is-skipped'
+                                  }`}
+                                >
+                                  {isCorrect
+                                    ? `✓ Đúng (${q.answer})`
+                                    : chosen
+                                      ? `✕ Bạn chọn ${chosen} · Đáp án đúng: ${q.answer}`
+                                      : `Chưa làm · Đáp án đúng: ${q.answer}`}
+                                </span>
+                              )}
+                            </div>
+                            <button
+                              type="button"
+                              className={`hsk-flag-btn ${isFlagged ? 'is-active' : ''}`}
+                              onClick={() => toggleFlag(q.number)}
+                            >
+                              {isFlagged ? '🚩 Đã lưu ý' : '⚑ Lưu ý'}
+                            </button>
+                          </div>
+
+                          <div className="hsk-options-grid">
+                            {CHOICE_LETTERS.map((letter) => {
+                              const isSelected = chosen === letter;
+                              let optClass = '';
+                              if (phase === 'review') {
+                                if (letter === q.answer) optClass = 'is-correct';
+                                else if (isSelected && letter !== q.answer) optClass = 'is-wrong';
+                              } else if (isSelected) {
+                                optClass = 'is-selected';
+                              }
+                              return (
+                                <button
+                                  key={letter}
+                                  type="button"
+                                  disabled={phase !== 'taking'}
+                                  className={`hsk-option-btn ${optClass}`}
+                                  onClick={() => handleSelectChoice(q.number, letter)}
+                                >
+                                  <span className="hsk-option-letter">{letter}</span>
+                                  <span lang="zh-CN">{renderRichText(q.options[letter])}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+
+              {/* Part 2: Single paragraph matching 61-70 */}
+              <div className="hsk-group-card">
+                <div className="hsk-group-header">
+                  <span className="hsk-group-badge">
+                    Đọc phần 2 · Câu 61–70 (Chọn câu phù hợp với nội dung đoạn văn)
+                  </span>
+                </div>
+                {exam.reading.part2Single.map((q) => {
+                  const chosen = answers[q.number] as ChoiceLetter | undefined;
+                  const isFlagged = flagged.includes(q.number);
+                  const isCorrect = phase === 'review' && chosen === q.answer;
+                  const isWrong = phase === 'review' && chosen !== q.answer;
+                  return (
+                    <div
+                      key={q.number}
+                      id={`hsk-q-${q.number}`}
+                      data-question-number={q.number}
+                      className={`hsk-q-card ${chosen ? 'is-answered' : ''} ${
+                        isFlagged ? 'is-flagged' : ''
+                      } ${isCorrect ? 'is-review-correct' : ''} ${
+                        isWrong ? 'is-review-wrong' : ''
+                      } ${focusedQuestion === q.number ? 'is-focused' : ''}`}
+                    >
+                      <div className="hsk-q-head">
+                        <div className="hsk-q-num-group">
+                          <span className="hsk-q-num">Câu {q.number}</span>
+                          {phase === 'taking' && chosen && (
+                            <span className="hsk-status-tag is-done">Đã chọn {chosen}</span>
+                          )}
+                          {phase === 'review' && (
+                            <span
+                              className={`hsk-status-tag ${
+                                isCorrect ? 'is-correct' : chosen ? 'is-wrong' : 'is-skipped'
+                              }`}
+                            >
+                              {isCorrect
+                                ? `✓ Đúng (${q.answer})`
+                                : chosen
+                                  ? `✕ Bạn chọn ${chosen} · Đáp án đúng: ${q.answer}`
+                                  : `Chưa làm · Đáp án đúng: ${q.answer}`}
+                            </span>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          className={`hsk-flag-btn ${isFlagged ? 'is-active' : ''}`}
+                          onClick={() => toggleFlag(q.number)}
+                        >
+                          {isFlagged ? '🚩 Đã lưu ý' : '⚑ Lưu ý'}
+                        </button>
+                      </div>
+
+                      <div className="hsk-passage-box" lang="zh-CN">
+                        <p style={{ textIndent: 0 }}>{renderRichText(q.passage)}</p>
+                      </div>
+
+                      <div className="hsk-options-grid">
+                        {CHOICE_LETTERS.map((letter) => {
+                          const isSelected = chosen === letter;
+                          let optClass = '';
+                          if (phase === 'review') {
+                            if (letter === q.answer) optClass = 'is-correct';
+                            else if (isSelected && letter !== q.answer) optClass = 'is-wrong';
+                          } else if (isSelected) {
+                            optClass = 'is-selected';
+                          }
+                          return (
+                            <button
+                              key={letter}
+                              type="button"
+                              disabled={phase !== 'taking'}
+                              className={`hsk-option-btn ${optClass}`}
+                              onClick={() => handleSelectChoice(q.number, letter)}
+                            >
+                              <span className="hsk-option-letter">{letter}</span>
+                              <span lang="zh-CN">{renderRichText(q.options[letter])}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Part 3: Long reading passages 71-90 */}
+              {exam.reading.part3Passages.map((group) => (
+                <div
+                  key={group.id}
+                  className="hsk-group-card"
+                  data-question-number={group.questions[0]?.number}
+                >
+                  <div className="hsk-group-header">
+                    <span className="hsk-group-badge">Đọc phần 3 · {group.rangeLabel}</span>
+                    <span style={{ fontSize: 12.5, color: 'var(--lx-muted, #64748b)' }}>
+                      Đọc kỹ bài văn và trả lời các câu hỏi bên dưới
+                    </span>
+                  </div>
+
+                  <div className="hsk-passage-box" lang="zh-CN">
+                    {group.paragraphs.map((p, idx) => (
+                      <p key={idx}>{renderRichText(p)}</p>
+                    ))}
+                  </div>
+
+                  {group.questions.map((q) => {
+                    const chosen = answers[q.number] as ChoiceLetter | undefined;
+                    const isFlagged = flagged.includes(q.number);
+                    const isCorrect = phase === 'review' && chosen === q.answer;
+                    const isWrong = phase === 'review' && chosen !== q.answer;
+                    return (
+                      <div
+                        key={q.number}
+                        id={`hsk-q-${q.number}`}
+                        data-question-number={q.number}
+                        className={`hsk-q-card ${chosen ? 'is-answered' : ''} ${
+                          isFlagged ? 'is-flagged' : ''
+                        } ${isCorrect ? 'is-review-correct' : ''} ${
+                          isWrong ? 'is-review-wrong' : ''
+                        } ${focusedQuestion === q.number ? 'is-focused' : ''}`}
+                      >
+                        <div className="hsk-q-head">
+                          <div className="hsk-q-num-group">
+                            <span className="hsk-q-num">Câu {q.number}</span>
+                            {phase === 'taking' && chosen && (
+                              <span className="hsk-status-tag is-done">Đã chọn {chosen}</span>
+                            )}
+                            {phase === 'review' && (
+                              <span
+                                className={`hsk-status-tag ${
+                                  isCorrect ? 'is-correct' : chosen ? 'is-wrong' : 'is-skipped'
+                                }`}
+                              >
+                                {isCorrect
+                                  ? `✓ Đúng (${q.answer})`
+                                  : chosen
+                                    ? `✕ Bạn chọn ${chosen} · Đáp án đúng: ${q.answer}`
+                                    : `Chưa làm · Đáp án đúng: ${q.answer}`}
+                              </span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            className={`hsk-flag-btn ${isFlagged ? 'is-active' : ''}`}
+                            onClick={() => toggleFlag(q.number)}
+                          >
+                            {isFlagged ? '🚩 Đã lưu ý' : '⚑ Lưu ý'}
+                          </button>
+                        </div>
+
+                        <p className="hsk-q-prompt" lang="zh-CN">
+                          {renderRichText(q.prompt)}
+                        </p>
+
+                        <div className="hsk-options-grid">
+                          {CHOICE_LETTERS.map((letter) => {
+                            const isSelected = chosen === letter;
+                            let optClass = '';
+                            if (phase === 'review') {
+                              if (letter === q.answer) optClass = 'is-correct';
+                              else if (isSelected && letter !== q.answer) optClass = 'is-wrong';
+                            } else if (isSelected) {
+                              optClass = 'is-selected';
+                            }
+                            return (
+                              <button
+                                key={letter}
+                                type="button"
+                                disabled={phase !== 'taking'}
+                                className={`hsk-option-btn ${optClass}`}
+                                onClick={() => handleSelectChoice(q.number, letter)}
+                              >
+                                <span className="hsk-option-letter">{letter}</span>
+                                <span lang="zh-CN">{renderRichText(q.options[letter])}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </>
+          )}
+
+          {/* ===================== SECTION 3: WRITING ===================== */}
+          {currentSection === 'writing' && (
+            <>
+              {/* Part 1: Q91–98 Sentence ordering */}
+              <div className="hsk-group-card">
+                <div className="hsk-group-header">
+                  <span className="hsk-group-badge">Viết phần 1 · Câu 91–98 (Sắp xếp từ thành câu)</span>
+                  <span style={{ fontSize: 12.5, color: 'var(--lx-muted, #64748b)' }}>
+                    Nhấn lần lượt vào các thẻ từ hoặc gõ trực tiếp vào ô bên dưới
+                  </span>
+                </div>
+
+                {exam.writing.part1Order.map((q) => {
+                  const val = answers[q.number] ?? '';
+                  const isFlagged = flagged.includes(q.number);
+                  const isCorrect =
+                    phase === 'review' && isWritingOrderCorrect(val, q.acceptedAnswers);
+                  const isWrong = phase === 'review' && !isCorrect;
+
+                  return (
+                    <div
+                      key={q.number}
+                      id={`hsk-q-${q.number}`}
+                      data-question-number={q.number}
+                      className={`hsk-q-card ${val.trim() ? 'is-answered' : ''} ${
+                        isFlagged ? 'is-flagged' : ''
+                      } ${isCorrect ? 'is-review-correct' : ''} ${
+                        isWrong ? 'is-review-wrong' : ''
+                      } ${focusedQuestion === q.number ? 'is-focused' : ''}`}
+                    >
+                      <div className="hsk-q-head">
+                        <div className="hsk-q-num-group">
+                          <span className="hsk-q-num">Câu {q.number}</span>
+                          {phase === 'taking' && val.trim() && (
+                            <span className="hsk-status-tag is-done">Đã viết</span>
+                          )}
+                          {phase === 'review' && (
+                            <span
+                              className={`hsk-status-tag ${
+                                isCorrect ? 'is-correct' : val.trim() ? 'is-wrong' : 'is-skipped'
+                              }`}
+                            >
+                              {isCorrect ? '✓ Chính xác' : val.trim() ? '✕ Chưa khớp đáp án' : 'Chưa làm'}
+                            </span>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          className={`hsk-flag-btn ${isFlagged ? 'is-active' : ''}`}
+                          onClick={() => toggleFlag(q.number)}
+                        >
+                          {isFlagged ? '🚩 Đã lưu ý' : '⚑ Lưu ý'}
+                        </button>
+                      </div>
+
+                      <div className="hsk-word-chips">
+                        {q.words.map((word, idx) => {
+                          const alreadyUsed = val.includes(word);
+                          return (
+                            <button
+                              key={`${word}-${idx}`}
+                              type="button"
+                              disabled={phase !== 'taking'}
+                              className={`hsk-word-chip ${alreadyUsed ? 'is-used' : ''}`}
+                              onClick={() => handleAppendOrderWord(q.number, word)}
+                              lang="zh-CN"
+                            >
+                              {renderRichText(word)}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="hsk-writing-input-row">
+                        <input
+                          type="text"
+                          className="hsk-text-input"
+                          lang="zh-CN"
+                          disabled={phase !== 'taking'}
+                          placeholder="Nhấn các từ ở trên hoặc nhập câu hoàn chỉnh..."
+                          value={val}
+                          onChange={(e) => handleSetTextAnswer(q.number, e.target.value)}
+                        />
+                        {phase === 'taking' && val && (
+                          <button
+                            type="button"
+                            className="hsk-btn hsk-btn-secondary hsk-btn-sm"
+                            onClick={() => handleSetTextAnswer(q.number, '')}
+                          >
+                            Xóa
+                          </button>
+                        )}
+                      </div>
+
+                      {phase === 'review' && (
+                        <div className="hsk-sample-box">
+                          <span className="hsk-sample-label">Đáp án chuẩn Hanban:</span>
+                          <p className="hsk-sample-zh" lang="zh-CN">
+                            {renderRichText(q.acceptedAnswers.join(' / '))}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Part 2: Q99 Keyword Essay */}
+              {(() => {
+                const q99 = exam.writing.part2Keyword;
+                const val = answers[99] ?? '';
+                const hanziCount = countHanziChars(val);
+                const isFlagged = flagged.includes(99);
+                return (
+                  <div
+                    id="hsk-q-99"
+                    data-question-number={99}
+                    className={`hsk-q-card ${val.trim() ? 'is-answered' : ''} ${
+                      isFlagged ? 'is-flagged' : ''
+                    } ${focusedQuestion === 99 ? 'is-focused' : ''}`}
+                  >
+                    <div className="hsk-q-head">
+                      <div className="hsk-q-num-group">
+                        <span className="hsk-q-num">Câu 99</span>
+                        <span className="hsk-status-tag is-done">
+                          {hanziCount} / ~80 chữ Hán
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        className={`hsk-flag-btn ${isFlagged ? 'is-active' : ''}`}
+                        onClick={() => toggleFlag(99)}
+                      >
+                        {isFlagged ? '🚩 Đã lưu ý' : '⚑ Lưu ý'}
+                      </button>
+                    </div>
+
+                    <p className="hsk-q-prompt" lang="zh-CN">
+                      {renderRichText(q99.instruction)}
+                    </p>
+
+                    <div className="hsk-kw-row">
+                      {q99.keywords.map((kw) => {
+                        const used = val.includes(kw);
+                        return (
+                          <span
+                            key={kw}
+                            className={`hsk-kw-badge ${used ? 'is-used' : ''}`}
+                            lang="zh-CN"
+                          >
+                            {used ? '✓' : '○'} {renderRichText(kw)}
+                          </span>
+                        );
+                      })}
+                    </div>
+
+                    <textarea
+                      className="hsk-textarea"
+                      lang="zh-CN"
+                      disabled={phase !== 'taking'}
+                      placeholder="Viết đoạn văn khoảng 80 chữ Hán sử dụng đủ cả 5 từ khóa trên..."
+                      value={val}
+                      onChange={(e) => handleSetTextAnswer(99, e.target.value)}
+                    />
+
+                    {phase === 'review' && (
+                      <div className="hsk-sample-box">
+                        <span className="hsk-sample-label">
+                          Bài viết mẫu tham khảo câu 99 ({countHanziChars(q99.sampleEssay)} chữ Hán):
+                        </span>
+                        <p className="hsk-sample-zh" lang="zh-CN">
+                          {renderRichText(q99.sampleEssay)}
+                        </p>
+                        <p className="hsk-sample-vi">{q99.sampleTranslationVi}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
+              {/* Part 2: Q100 Picture Essay */}
+              {(() => {
+                const q100 = exam.writing.part2Picture;
+                const val = answers[100] ?? '';
+                const hanziCount = countHanziChars(val);
+                const isFlagged = flagged.includes(100);
+                return (
+                  <div
+                    id="hsk-q-100"
+                    data-question-number={100}
+                    className={`hsk-q-card ${val.trim() ? 'is-answered' : ''} ${
+                      isFlagged ? 'is-flagged' : ''
+                    } ${focusedQuestion === 100 ? 'is-focused' : ''}`}
+                  >
+                    <div className="hsk-q-head">
+                      <div className="hsk-q-num-group">
+                        <span className="hsk-q-num">Câu 100</span>
+                        <span className="hsk-status-tag is-done">
+                          {hanziCount} / ~80 chữ Hán
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        className={`hsk-flag-btn ${isFlagged ? 'is-active' : ''}`}
+                        onClick={() => toggleFlag(100)}
+                      >
+                        {isFlagged ? '🚩 Đã lưu ý' : '⚑ Lưu ý'}
+                      </button>
+                    </div>
+
+                    <p className="hsk-q-prompt" lang="zh-CN">
+                      {renderRichText(q100.instruction)}
+                    </p>
+
+                    <div className="hsk-picture-frame">
+                      <img
+                        src={q100.imageUrl}
+                        alt={q100.imageAlt}
+                        className="hsk-picture-img"
+                      />
+                      <div style={{ flex: 1, minWidth: 200, fontSize: 13.5, color: '#475569', lineHeight: 1.6 }}>
+                        <strong style={{ color: 'var(--lx-ink)' }}>Quan sát tranh & viết đoạn văn ~80 chữ:</strong>
+                        <p style={{ margin: '6px 0 0' }}>{q100.sceneHintVi}</p>
+                      </div>
+                    </div>
+
+                    <textarea
+                      className="hsk-textarea"
+                      lang="zh-CN"
+                      disabled={phase !== 'taking'}
+                      placeholder="Viết đoạn văn khoảng 80 chữ Hán mô tả / kể chuyện theo bức tranh..."
+                      value={val}
+                      onChange={(e) => handleSetTextAnswer(100, e.target.value)}
+                    />
+
+                    {phase === 'review' && (
+                      <div className="hsk-sample-box">
+                        <span className="hsk-sample-label">
+                          Bài viết mẫu tham khảo câu 100 ({countHanziChars(q100.sampleEssay)} chữ Hán):
+                        </span>
+                        <p className="hsk-sample-zh" lang="zh-CN">
+                          {renderRichText(q100.sampleEssay)}
+                        </p>
+                        <p className="hsk-sample-vi">{q100.sampleTranslationVi}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+            </>
+          )}
+
+          {/* Bottom section action bar */}
+          {phase === 'taking' && (
+            <div className="hsk-card" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+              <div style={{ fontSize: 13.5, color: 'var(--lx-muted, #64748b)' }}>
+                Đã làm{' '}
+                <strong style={{ color: 'var(--lx-ink)' }}>
+                  {currentSectionAnsweredCount}/{visibleSectionQuestions.length}
+                </strong>{' '}
+                câu trong {currentMeta.titleVi}.
+              </div>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                {nextSectionKey ? (
+                  <button
+                    type="button"
+                    className="hsk-btn hsk-btn-primary"
+                    onClick={() => setShowNextSectionModal(true)}
+                  >
+                    Hoàn thành phần này & chuyển sang {HSK5_SECTION_META[nextSectionKey].titleVi}
+                    <Icon name="arrow-right" size={15} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="hsk-btn hsk-btn-primary"
+                    onClick={() => setShowSubmitModal(true)}
+                  >
+                    <Icon name="check" size={16} />
+                    Nộp bài & Chấm điểm
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* RIGHT STICKY SIDEBAR: Question Palette + Highlighted Words */}
+        <aside className="hsk-sidebar">
+          {/* Question Navigator */}
+          <div className="hsk-side-card">
+            <h3 className="hsk-side-title">
+              <span>Bảng câu hỏi ({currentMeta.hanzi})</span>
+              <span style={{ fontSize: 12, color: 'var(--lx-forest)' }}>
+                {currentSectionAnsweredCount}/{visibleSectionQuestions.length} đã làm
+              </span>
+            </h3>
+
+            <div className="hsk-palette-filters">
+              <button
+                type="button"
+                className={`hsk-filter-pill ${paletteFilter === 'all' ? 'is-active' : ''}`}
+                onClick={() => setPaletteFilter('all')}
+              >
+                Tất cả
+              </button>
+              <button
+                type="button"
+                className={`hsk-filter-pill ${paletteFilter === 'unanswered' ? 'is-active' : ''}`}
+                onClick={() => setPaletteFilter('unanswered')}
+              >
+                Chưa làm
+              </button>
+              <button
+                type="button"
+                className={`hsk-filter-pill ${paletteFilter === 'answered' ? 'is-active' : ''}`}
+                onClick={() => setPaletteFilter('answered')}
+              >
+                Đã làm
+              </button>
+              <button
+                type="button"
+                className={`hsk-filter-pill ${paletteFilter === 'flagged' ? 'is-active' : ''}`}
+                onClick={() => setPaletteFilter('flagged')}
+              >
+                Lưu ý ({visibleSectionQuestions.filter((q) => flagged.includes(q)).length})
+              </button>
+              {phase === 'review' && (
+                <button
+                  type="button"
+                  className={`hsk-filter-pill ${paletteFilter === 'wrong' ? 'is-active' : ''}`}
+                  onClick={() => setPaletteFilter('wrong')}
+                >
+                  Câu sai
+                </button>
+              )}
+            </div>
+
+            {paletteQuestions.length === 0 ? (
+              <p style={{ margin: 0, fontSize: 12.5, color: 'var(--lx-muted, #64748b)' }}>
+                Không có câu hỏi nào khớp bộ lọc này.
+              </p>
+            ) : (
+              <div className="hsk-palette-grid">
+                {paletteQuestions.map((qNum) => {
+                  const isAnswered = (answers[qNum]?.trim() ?? '').length > 0;
+                  const isFlagged = flagged.includes(qNum);
+                  let statusClass = '';
+                  if (phase === 'review') {
+                    const st = getQuestionReviewStatus(qNum);
+                    if (st === 'correct') statusClass = 'is-correct';
+                    else if (st === 'wrong') statusClass = 'is-wrong';
+                    else if (st === 'essay') statusClass = 'is-essay';
+                  } else if (isAnswered) {
+                    statusClass = 'is-answered';
+                  }
+
+                  return (
+                    <button
+                      key={qNum}
+                      type="button"
+                      className={`hsk-p-btn ${statusClass} ${isFlagged ? 'is-flagged' : ''}`}
+                      onClick={() => jumpToQuestion(qNum)}
+                      title={`Câu ${qNum}${isAnswered ? ' · Đã làm' : ' · Chưa làm'}${isFlagged ? ' · Cần lưu ý' : ''}`}
+                    >
+                      {qNum}
+                      {isFlagged && <span className="hsk-p-flag-dot" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="hsk-legend">
+              {phase === 'taking' ? (
+                <>
+                  <span className="hsk-legend-item">
+                    <span className="hsk-legend-swatch is-done" /> Đã làm
+                  </span>
+                  <span className="hsk-legend-item">
+                    <span className="hsk-legend-swatch" /> Chưa làm
+                  </span>
+                  <span className="hsk-legend-item">
+                    <span className="hsk-legend-swatch is-flag" /> Lưu ý
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="hsk-legend-item">
+                    <span className="hsk-legend-swatch is-ok" /> Đúng
+                  </span>
+                  <span className="hsk-legend-item">
+                    <span className="hsk-legend-swatch is-bad" /> Sai
+                  </span>
+                  <span className="hsk-legend-item">
+                    <span className="hsk-legend-swatch is-flag" /> Lưu ý
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Highlighted Words Panel */}
+          <div className="hsk-side-card">
+            <h3 className="hsk-side-title">
+              <span>🖍 Từ đã highlight ({highlights.length})</span>
+              <span style={{ fontSize: 11, fontWeight: 600, color: '#92400e' }}>
+                {phase === 'review' ? 'Sẵn sàng tra cứu' : 'Tra sau khi nộp'}
+              </span>
+            </h3>
+
+            <form className="hsk-hl-manual-row" onSubmit={handleManualHighlightSubmit}>
+              <input
+                type="text"
+                lang="zh-CN"
+                placeholder="Bôi đen trong đề hoặc gõ chữ Hán..."
+                value={manualWord}
+                onChange={(e) => setManualWord(e.target.value)}
+              />
+              <button type="submit" className="hsk-btn hsk-btn-amber hsk-btn-sm">
+                Lưu
+              </button>
+            </form>
+
+            {highlights.length === 0 ? (
+              <p style={{ margin: 0, fontSize: 12.5, color: 'var(--lx-muted, #64748b)', lineHeight: 1.5 }}>
+                Bôi đen bất kỳ từ tiếng Trung nào bạn chưa rõ trong đề thi để highlight. Sau khi nộp
+                bài, bấm <strong>Tra từ</strong> để xem Pinyin + nghĩa Việt ngay.
+              </p>
+            ) : (
+              <div className="hsk-hl-list">
+                {highlights.map((item) => (
+                  <div key={item.word} className="hsk-hl-item">
+                    <div className="hsk-hl-word-info">
+                      <span className="hsk-hl-word" lang="zh-CN">
+                        {item.word}
+                      </span>
+                      <span className="hsk-hl-meta">
+                        {item.questionNumber ? `Câu #${item.questionNumber}` : HSK5_SECTION_META[item.section].hanzi}
+                      </span>
+                    </div>
+                    <div className="hsk-hl-actions">
+                      {phase === 'review' ? (
+                        <>
+                          <button
+                            type="button"
+                            className="hsk-hl-icon-btn is-lookup"
+                            onClick={() => openQuickDictionaryLookup(item.word)}
+                          >
+                            Tra từ
+                          </button>
+                          <button
+                            type="button"
+                            className="hsk-hl-icon-btn"
+                            title="Nghe phát âm"
+                            onClick={() => speak(item.word)}
+                          >
+                            🔊
+                          </button>
+                        </>
+                      ) : (
+                        <span style={{ fontSize: 11, color: '#92400e' }}>🔒</span>
+                      )}
+                      {item.questionNumber && (
+                        <button
+                          type="button"
+                          className="hsk-hl-icon-btn"
+                          title={`Tới câu ${item.questionNumber}`}
+                          onClick={() => jumpToQuestion(item.questionNumber!)}
+                        >
+                          ↗
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="hsk-hl-icon-btn"
+                        title="Bỏ highlight"
+                        onClick={() => removeHighlightWord(item.word)}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </aside>
+      </div>
+
+      {/* Confirm Next Section Modal */}
+      {showNextSectionModal && nextSectionKey && (
+        <div className="hsk-modal-backdrop" role="dialog" aria-modal="true">
+          <div className="hsk-modal">
+            <h3>Chuyển sang {HSK5_SECTION_META[nextSectionKey].titleVi}?</h3>
+            <p style={{ margin: 0, fontSize: 14, color: '#475569', lineHeight: 1.55 }}>
+              Theo đúng quy chế thi HSK 5, sau khi chuyển sang phần tiếp theo bạn sẽ không quay lại sửa
+              bài của <strong>{currentMeta.titleVi}</strong> cho đến khi nộp bài.
+            </p>
+            <div className="hsk-modal-stats">
+              <div className="hsk-modal-stat">
+                <span>Đã làm phần này</span>
+                <strong>
+                  {currentSectionAnsweredCount}/{visibleSectionQuestions.length}
+                </strong>
+              </div>
+              <div className="hsk-modal-stat">
+                <span>Chưa làm</span>
+                <strong>{visibleSectionQuestions.length - currentSectionAnsweredCount}</strong>
+              </div>
+            </div>
+            <div className="hsk-modal-actions">
+              <button
+                type="button"
+                className="hsk-btn hsk-btn-secondary"
+                onClick={() => setShowNextSectionModal(false)}
+              >
+                Làm tiếp phần này
+              </button>
+              <button
+                type="button"
+                className="hsk-btn hsk-btn-primary"
+                onClick={() => advanceToNextSection(false)}
+              >
+                Chuyển ngay →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Confirm Submit Modal */}
+      {showSubmitModal && (
+        <div className="hsk-modal-backdrop" role="dialog" aria-modal="true">
+          <div className="hsk-modal">
+            <h3>Xác nhận nộp bài & chấm điểm?</h3>
+            <p style={{ margin: 0, fontSize: 14, color: '#475569', lineHeight: 1.55 }}>
+              Sau khi nộp bài, hệ thống sẽ chấm điểm tự động, mở khóa toàn bộ đáp án + lời thoại phần
+              Nghe và cho phép tra cứu tất cả từ vựng bạn đã highlight.
+            </p>
+            <div className="hsk-modal-stats">
+              <div className="hsk-modal-stat">
+                <span>Câu đã làm</span>
+                <strong>
+                  {totalAnsweredCount}/{allActiveQuestionNumbers.length}
+                </strong>
+              </div>
+              <div className="hsk-modal-stat">
+                <span>Câu chưa làm</span>
+                <strong>{allActiveQuestionNumbers.length - totalAnsweredCount}</strong>
+              </div>
+              <div className="hsk-modal-stat">
+                <span>Câu đánh dấu lưu ý</span>
+                <strong>{flagged.length}</strong>
+              </div>
+              <div className="hsk-modal-stat">
+                <span>Từ đã highlight</span>
+                <strong>{highlights.length}</strong>
+              </div>
+            </div>
+            <div className="hsk-modal-actions">
+              <button
+                type="button"
+                className="hsk-btn hsk-btn-secondary"
+                onClick={() => setShowSubmitModal(false)}
+              >
+                Quay lại kiểm tra
+              </button>
+              <button
+                type="button"
+                className="hsk-btn hsk-btn-primary"
+                onClick={() => finalizeSubmission('manual')}
+              >
+                Nộp bài ngay
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
