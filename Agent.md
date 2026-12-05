@@ -156,20 +156,83 @@ Khi biên soạn `CHAR_DETAILS` cho bất kỳ bài học HSK nào, **BẮT BU�
 
 ---
 
-## 6. Checklist kiểm tra bắt buộc trước khi Commit & Deploy
+## 6. Quy Chuẩn Tạo & Số Hóa Đề Thi HSK (Phòng Thi `/hsk`)
+
+Mục này hướng dẫn chuẩn cách **tải đề, số hóa, kiểm chứng và mở rộng đề thi HSK** (hiện đã có đủ **12/12 đề HSK 5 chuẩn Hanban**: `H51001`, `H51002`, `H51003`, `H51004`, `H51005`, `H51006`, `H51008`, `H51113`, `H51328`, `H51329`, `H51332`, `H51333`, và dùng lại cùng quy chuẩn khi mở rộng thêm HSK 1–4 hoặc HSK 6).
+
+### 6.1. Kiến trúc file & cơ chế nạp động (Lazy-loading)
+- **Trang route:** `src/app/(learn)/hsk/page.tsx`
+- **Giao diện phòng thi & menu chọn đề:** `src/components/practice/HskExamCenter.tsx` + `src/styles/hskExam.css`
+- **Kiểu dữ liệu & công thức chấm điểm:** `src/data/hsk5Types.ts` (`Hsk5Exam`, `Hsk5ExamSummary`, `gradeHsk5Attempt`)
+- **Danh mục metadata nhẹ + bộ nạp động:** `src/data/hsk5ExamsData.ts`
+  - **Bắt buộc dùng nạp động (`loadHsk5ExamById` với `await import('./hsk5<CODE>')`)** — **KHÔNG** import tĩnh toàn bộ các đề vào `HskExamCenter.tsx` để giữ First Load JS của `/hsk` thật nhẹ (~16 kB).
+- **Dữ liệu từng đề thi:** `src/data/hsk5<CODE>.ts` (ví dụ `src/data/hsk5H51001.ts` .. `src/data/hsk5H51333.ts`).
+- **Tài nguyên tĩnh đi kèm:**
+  - Audio phòng thu gốc: `public/audio/hsk5/<CODE>.mp3`
+  - Ảnh đề viết theo tranh (Câu 100): `public/images/hsk5/<code-lower>-q100.jpg` (hoặc `.svg`).
+
+### 6.2. Cấu trúc chuẩn 1 đề thi HSK 5 (100 câu · 115 phút · Thang 300 điểm)
+1. **Phần 1 — Nghe hiểu (`听力`, 45 câu, 30 phút = `1800s`):**
+   - `part: 1` (Câu 1–20): Hội thoại ngắn 2 lượt + 4 lựa chọn `A/B/C/D`.
+   - `part: 2` (Câu 21–30): Hội thoại dài 4–5 lượt; Câu 31–45: Nhóm theo đoạn thoại/đoạn văn chung (`sharedTranscript?: string[]`).
+   - Nếu PDF gốc có lời thoại (`听力材料`): điền đầy đủ `transcript` / `sharedTranscript` + `questionPrompt` và đặt `hasTranscript: true` trong `HSK5_EXAM_SUMMARIES`.
+   - Nếu PDF gốc không có lời thoại văn bản: vẫn giữ đủ 4 lựa chọn + đáp án chính thức, đặt `questionPrompt: '听录音，选出正确答案（Đề gốc không kèm lời thoại văn bản）'` và `hasTranscript: false`.
+2. **Phần 2 — Đọc hiểu (`阅读`, 45 câu, 45 phút = `2700s`):**
+   - `part1Cloze` (Câu 46–60): 4 đoạn văn điền từ; **mọi chỗ trống trong `paragraphs` phải dùng đúng định dạng `__46__` .. `__60__`** để UI hiển thị ô tương tác trực tiếp trong đoạn văn.
+   - `part2Single` (Câu 61–70): 10 đoạn ngắn chọn câu đồng nghĩa.
+   - `part3Passages` (Câu 71–90): 5 đoạn văn dài. **Mọi từ/câu gạch chân trong đề gốc phải bọc bằng `[[u]]...[[/u]]`** (ví dụ `[[u]]倾诉[[/u]]`) để giao diện tự gạch chân đúng vị trí câu hỏi yêu cầu.
+3. **Phần 3 — Viết (`书写`, 10 câu, 40 phút = `2400s`):**
+   - `part1Order` (Câu 91–98): Sắp xếp từ thành câu — `words: string[]` đúng thứ tự in trên đề, `acceptedAnswers: string[]` liệt kê **đầy đủ mọi phương án được Hanban chấp nhận** (chấm tự động bỏ qua dấu câu/khoảng trắng).
+   - `part2Keyword` (Câu 99): Đủ đúng 5 từ khóa `keywords`, kèm `sampleEssay` (~80–95 chữ Hán dùng đủ cả 5 từ khóa) và `sampleTranslationVi`.
+   - `part2Picture` (Câu 100): Kèm `imageUrl`, `imageAlt`, `sceneHintVi`, `sampleEssay` (~80–95 chữ Hán) và `sampleTranslationVi`.
+
+### 6.3. Quy trình 5 bước để tải & số hóa thêm đề thi HSK mới
+1. **Bước 1 — Tải PDF & MP3 gốc:**
+   - Lưu file PDF tạm vào thư mục scratch ngoài repo (**tuyệt đối không commit PDF gốc vào repo**); lưu file MP3 trực tiếp vào `public/audio/hsk<cấp>/<CODE>.mp3`.
+   - Kiểm tra kỹ link Google Drive dạng thư mục (folder) để lấy đúng ID file PDF tương ứng (tránh tải nhầm file đầu tiên trong thư mục).
+   - Luôn xác minh magic bytes sau khi tải: `%PDF` (`25504446`) cho PDF và `ID3` (`494433`) hoặc `fffb` cho MP3.
+2. **Bước 2 — Đọc & số hóa PDF chuẩn xác:**
+   - Dùng `read_file` đọc trực tiếp file PDF (đọc cả OCR lẫn ảnh chụp từng trang để đối chiếu các từ gạch chân `[[u]]...[[/u]]`, phát hiện lỗi đánh máy của bản PDF gõ lại, và xem tranh câu 100).
+   - Khi số hóa nhiều đề cùng lúc (từ 4 đề trở lên), chia nhỏ chạy song song bằng subagent (2 đề/subagent) để đảm bảo tốc độ và độ chính xác.
+3. **Bước 3 — Tạo ảnh câu 100 khớp đề gốc:**
+   - Tạo ảnh minh họa sắc nét (không chữ, không watermark) khớp đúng bối cảnh trong tranh gốc và lưu vào `public/images/hsk5/<code-lower>-q100.jpg` (hoặc tạo SVG minh họa sạch nếu công cụ sinh ảnh hết hạn mức).
+4. **Bước 4 — Đăng ký vào hệ thống:**
+   - Thêm metadata vào `HSK5_EXAM_SUMMARIES` và thêm `case` nạp động trong `loadHsk5ExamById()` tại `src/data/hsk5ExamsData.ts`.
+   - Cập nhật danh sách link lưu trữ trong `HSK5_NGUYENKHOI_ARCHIVE` tại `src/data/hsk5Types.ts`.
+5. **Bước 5 — Chạy script kiểm chứng toàn bộ đề:**
+   - Xác minh **100/100 câu hỏi** (`1..100`, 0 thiếu, 0 trùng), đủ 15 chỗ trống `__46__..__60__`, đáp án 1–90 hợp lệ (`A|B|C|D`), câu 91–98 khớp tổ hợp chữ, câu 99 dùng đủ 5 từ khóa, và 100% file `audioUrl` + `imageUrl` tồn tại thật trong `public/`.
+
+### 6.4. Chuẩn UX bắt buộc của Phòng thi HSK (`/hsk`)
+- **Đồng hồ từng phần & tự động chuyển phần:** Hết giờ phần hiện tại trong chế độ *Thi đủ đề* tự động dừng audio, khóa phần cũ và chuyển sang phần tiếp theo; hết phần cuối tự động nộp bài và chấm điểm.
+- **Luyện thi từng phần:** Cho phép chọn riêng từng kỹ năng (Nghe / Đọc / Viết) kèm công tắc bật/tắt giới hạn thời gian.
+- **Đánh dấu câu đã làm & câu cần lưu ý (`⚑ Lưu ý`):** Hiển thị trực quan trên từng thẻ câu hỏi và **Bảng câu hỏi** cố định bên phải (có lọc `Tất cả / Chưa làm / Đã làm / Lưu ý / Câu sai`).
+- **Highlight từ để tra cứu lại sau khi làm:** Bôi đen bất kỳ chữ Hán nào trong đề để đánh dấu vàng và lưu kèm số câu; **khóa tra từ điển trong lúc đang làm bài** để giữ đúng chuẩn thi thử; sau khi nộp bài mở khóa tra 1 chạm qua `openQuickDictionaryLookup(word)`.
+- **Menu chọn đề trực quan, dễ thao tác:** Lưới thẻ 3 cột hiển thị đủ toàn bộ đề kèm ô tìm kiếm nhanh theo số đề/mã đề, bộ lọc trạng thái cá nhân (`Chưa làm / Đã làm / Đạt / Có lời thoại Nghe`), hiển thị điểm cao nhất của từng đề, và dropdown **Chuyển đề nhanh** ngay trên thanh tiêu đề phòng thi.
+- **Tham chiếu thời gian chuẩn Hanban khi mở rộng sang các cấp khác:**
+  - **HSK 1:** Nghe 15p (20 câu) · Đọc 17p (20 câu) — Tổng 200 điểm (Đạt ≥ 120).
+  - **HSK 2:** Nghe 25p (35 câu) · Đọc 22p (25 câu) — Tổng 200 điểm (Đạt ≥ 120).
+  - **HSK 3:** Nghe 35p (40 câu) · Đọc 30p (30 câu) · Viết 15p (10 câu) — Tổng 300 điểm (Đạt ≥ 180).
+  - **HSK 4:** Nghe 30p (45 câu) · Đọc 40p (40 câu) · Viết 25p (15 câu) — Tổng 300 điểm (Đạt ≥ 180).
+  - **HSK 5:** Nghe 30p (45 câu) · Đọc 45p (45 câu) · Viết 40p (10 câu) — Tổng 300 điểm (Đạt ≥ 180).
+  - **HSK 6:** Nghe 35p (50 câu) · Đọc 50p (50 câu) · Viết 45p (1 bài tóm tắt) — Tổng 300 điểm (Đạt ≥ 180).
+
+---
+
+## 7. Checklist kiểm tra bắt buộc trước khi Commit & Deploy
 
 Trước khi đẩy code lên GitHub (`main`) và triển khai lên Vercel Production (`npx vercel --prod --yes`), Agent phải kiểm tra đủ các mục sau:
 
-- [ ] **Đối chiếu bút thuận:** 100% chữ Hán mới trong bài học khớp số nét và thứ tự nét với `hanzi-writer-data@2.0`; không có tên nét tiếng Trung thô trong ngoặc; `writingOrderVi` giải thích rõ từng nét.
+- [ ] **Đối chiếu bút thuận (khi thêm bài học):** 100% chữ Hán mới khớp số nét và thứ tự nét với `hanzi-writer-data@2.0`; không có tên nét tiếng Trung thô trong ngoặc; `writingOrderVi` giải thích rõ từng nét.
 - [ ] **Đối chiếu Pinyin:** không có dấu `'` sai vị trí, không có `v` thay `ü`, đúng thanh nhẹ và biến điệu.
-- [ ] **Kiểm tra Audio & Hình ảnh:** mọi đường dẫn `/lessons/.../*.webp` và `/audio/.../*.mp3` tồn tại thật trong thư mục `public/`.
+- [ ] **Kiểm chứng đề thi HSK (khi thêm đề thi):** đủ 100% số câu không thiếu/trùng, đủ chỗ trống `__46__..__60__`, giữ nguyên chữ gạch chân `[[u]]...[[/u]]`, nạp động qua `import()`, đủ file MP3 và ảnh câu 100 trong `public/`.
+- [ ] **Kiểm tra Audio & Hình ảnh:** mọi đường dẫn `/lessons/...`, `/audio/...`, `/images/...` tồn tại thật trong thư mục `public/`.
 - [ ] **Kiểm tra kiểu & biên dịch:**
   ```bash
   npx tsc --noEmit
   npm run build
   ```
   phải chạy sạch **0 lỗi**.
-- [ ] **Không để lại file rác/script tạm** trong repository (script kiểm thử tạm lưu ngoài repo trong thư mục scratch).
+- [ ] **Không để lại file rác/script tạm/PDF gốc** trong repository (script và PDF tạm lưu ngoài repo trong thư mục scratch).
 - [ ] **Commit, Push & Deploy Production:**
   - `git add -A` → `git commit -m "..."` → `git push origin main`
   - `npx vercel --prod --yes` và xác nhận `readyState: READY` trên `https://chinese-learning-learner.vercel.app`.
