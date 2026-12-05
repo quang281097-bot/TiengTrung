@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f4ec"/>
+      <stop offset="100%" stop-color="#ebe5d8"/>
+    </linearGradient>
+    <linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e6e5d"/>
+      <stop offset="100%" stop-color="#354f42"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b88b5a"/>
+      <stop offset="100%" stop-color="#8f683e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Living room background -->
+  <rect width="640" height="420" fill="url(#wall)"/>
+  <rect x="44" y="34" width="130" height="82" rx="8" fill="#ffffff" stroke="#d8cfc0" stroke-width="3"/>
+  <rect x="54" y="44" width="110" height="62" rx="4" fill="#d9eadf"/>
+  <circle cx="88" cy="68" r="10" fill="#f3c969"/>
+  <path d="M54 106 L94 74 L124 94 L144 82 L164 106 Z" fill="#6b967e"/>
+
+  <!-- Floor -->
+  <rect x="0" y="320" width="640" height="100" fill="#dfd5c3"/>
+
+  <!-- Sofa back & cushions -->
+  <rect x="58" y="170" width="524" height="135" rx="22" fill="url(#sofa)"/>
+  <rect x="40" y="218" width="42" height="96" rx="14" fill="#2e463a"/>
+  <rect x="558" y="218" width="42" height="96" rx="14" fill="#2e463a"/>
+  <rect x="78" y="256" width="484" height="62" rx="14" fill="#3d5a4b"/>
+
+  <!-- Friend 1 (left, red jersey, cheering) -->
+  <g transform="translate(135, 132)">
+    <path d="M-24 64 Q-44 26 -52 2" stroke="#c84b31" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <circle cx="-54" cy="-2" r="10" fill="#f0c19d"/>
+    <rect x="-28" y="54" width="56" height="74" rx="16" fill="#c84b31"/>
+    <path d="M-12 54 L0 70 L12 54" fill="#ffffff"/>
+    <circle cx="0" cy="24" r="24" fill="#f0c19d"/>
+    <path d="M-24 18 Q-20 -6 4 -4 Q24 -2 24 18 Q12 6 -12 8 Z" fill="#2b2623"/>
+    <circle cx="-8" cy="22" r="2.6" fill="#1f1b18"/>
+    <circle cx="8" cy="22" r="2.6" fill="#1f1b18"/>
+    <path d="M-8 33 Q0 43 8 33 Z" fill="#8b2635"/>
+    <path d="M-6 33 Q0 36 6 33" stroke="#ffffff" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Friend 2 (mid-left, navy jersey holding soccer ball) -->
+  <g transform="translate(262, 128)">
+    <rect x="-30" y="56" width="60" height="78" rx="16" fill="#284b63"/>
+    <rect x="-30" y="84" width="60" height="10" fill="#ffffff" opacity="0.85"/>
+    <circle cx="0" cy="25" r="25" fill="#f2c6a4"/>
+    <path d="M-24 18 Q-18 -8 6 -5 Q26 -2 24 18 Q8 6 -14 10 Z" fill="#231f20"/>
+    <circle cx="-8" cy="23" r="2.6" fill="#1f1b18"/>
+    <circle cx="8" cy="23" r="2.6" fill="#1f1b18"/>
+    <path d="M-9 34 Q0 44 9 34 Z" fill="#8b2635"/>
+    <!-- Soccer ball held in lap -->
+    <g transform="translate(0, 118)">
+      <circle r="28" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+      <polygon points="0,-11 10,-4 6,8 -6,8 -10,-4" fill="#1e293b"/>
+      <path d="M0,-11 L0,-28 M10,-4 L26,-8 M6,8 L18,22 M-6,8 L-18,22 M-10,-4 L-26,-8" stroke="#1e293b" stroke-width="2"/>
+    </g>
+    <circle cx="-27" cy="116" r="9" fill="#f2c6a4"/>
+    <circle cx="27" cy="116" r="9" fill="#f2c6a4"/>
+  </g>
+
+  <!-- Friend 3 (mid-right, yellow/gold jersey clapping) -->
+  <g transform="translate(388, 130)">
+    <rect x="-29" y="56" width="58" height="76" rx="16" fill="#e09f3e"/>
+    <path d="M-24 72 Q-34 94 -14 102" stroke="#e09f3e" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <path d="M24 72 Q34 94 14 102" stroke="#e09f3e" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <circle cx="-8" cy="100" r="9" fill="#eab892"/>
+    <circle cx="8" cy="100" r="9" fill="#eab892"/>
+    <circle cx="0" cy="25" r="24" fill="#eab892"/>
+    <path d="M-24 18 Q-20 -7 4 -6 Q24 -4 24 18 Q10 4 -12 8 Z" fill="#3a2c24"/>
+    <circle cx="-8" cy="23" r="2.6" fill="#1f1b18"/>
+    <circle cx="8" cy="23" r="2.6" fill="#1f1b18"/>
+    <path d="M-8 34 Q0 43 8 34 Z" fill="#8b2635"/>
+  </g>
+
+  <!-- Friend 4 (right, green jersey raising arm high celebrating) -->
+  <g transform="translate(506, 128)">
+    <path d="M24 64 Q46 24 54 -4" stroke="#2f6f4e" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <circle cx="56" cy="-8" r="10" fill="#f0c19d"/>
+    <rect x="-28" y="56" width="56" height="76" rx="16" fill="#2f6f4e"/>
+    <circle cx="0" cy="25" r="24" fill="#f0c19d"/>
+    <path d="M-24 19 Q-18 -6 4 -5 Q24 -2 24 19 Q10 6 -12 9 Z" fill="#1f1c1b"/>
+    <circle cx="-8" cy="23" r="2.6" fill="#1f1b18"/>
+    <circle cx="8" cy="23" r="2.6" fill="#1f1b18"/>
+    <path d="M-8 34 Q0 44 8 34 Z" fill="#8b2635"/>
+  </g>
+
+  <!-- Celebration sparkles -->
+  <g stroke="#d97706" stroke-width="3" stroke-linecap="round">
+    <line x1="78" y1="88" x2="78" y2="74"/>
+    <line x1="65" y1="98" x2="54" y2="90"/>
+    <line x1="566" y1="84" x2="566" y2="70"/>
+    <line x1="580" y1="94" x2="592" y2="86"/>
+  </g>
+
+  <!-- Coffee table in foreground -->
+  <rect x="130" y="324" width="380" height="22" rx="6" fill="url(#table)"/>
+  <rect x="156" y="346" width="16" height="56" rx="4" fill="#75532f"/>
+  <rect x="468" y="346" width="16" height="56" rx="4" fill="#75532f"/>
+
+  <!-- Glass beverage bottles & snacks on coffee table -->
+  <g transform="translate(196, 286)">
+    <rect x="0" y="14" width="16" height="26" rx="4" fill="#2d6a4f"/>
+    <rect x="4" y="0" width="8" height="16" rx="2" fill="#2d6a4f"/>
+    <rect x="2" y="21" width="12" height="10" fill="#fef3c7"/>
+  </g>
+  <g transform="translate(222, 290)">
+    <rect x="0" y="12" width="15" height="24" rx="4" fill="#b45309"/>
+    <rect x="4" y="0" width="7" height="14" rx="2" fill="#b45309"/>
+    <rect x="2" y="18" width="11" height="9" fill="#fde68a"/>
+  </g>
+  <!-- Snack bowl -->
+  <path d="M292 312 Q320 342 348 312 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="310" cy="310" r="6" fill="#f59e0b"/>
+  <circle cx="322" cy="308" r="6" fill="#fbbf24"/>
+  <circle cx="332" cy="310" r="5.5" fill="#f59e0b"/>
+  <g transform="translate(412, 288)">
+    <rect x="0" y="13" width="16" height="25" rx="4" fill="#2d6a4f"/>
+    <rect x="4" y="0" width="8" height="15" rx="2" fill="#2d6a4f"/>
+    <rect x="2" y="20" width="12" height="9" fill="#fef3c7"/>
+  </g>
+  <g transform="translate(442, 292)">
+    <rect x="0" y="11" width="14" height="23" rx="4" fill="#3b82f6"/>
+    <rect x="4" y="0" width="6" height="13" rx="2" fill="#3b82f6"/>
+    <rect x="2" y="17" width="10" height="8" fill="#ffffff"/>
+  </g>
+</svg>

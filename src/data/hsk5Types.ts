@@ -109,6 +109,19 @@ export type Hsk5Exam = {
   };
 };
 
+export type Hsk5ExamSummary = {
+  id: string;
+  index: number;
+  code: string;
+  shortTitle: string;
+  title: string;
+  hasTranscript: boolean;
+  audioUrl: string;
+  pdfDriveUrl: string;
+  mp3DriveUrl: string;
+  q99TopicHintVi: string;
+};
+
 export type Hsk5ArchiveItem = {
   index: number;
   code: string;
@@ -185,72 +198,82 @@ export const HSK5_NGUYENKHOI_ARCHIVE: Hsk5ArchiveItem[] = [
   {
     index: 3,
     code: 'H51003',
-    title: 'Đề thi thử HSK 5 số 3',
+    title: 'Đề thi thử HSK 5 số 3 (Chuẩn Hanban H51003)',
     pdfUrl: 'https://drive.google.com/file/d/1Bmf4kn3FDQTMh5vzjdPHIzaEB4EZB4MV/view?usp=sharing',
     mp3Url: 'https://drive.google.com/file/d/1SYrnTTs7wrJcAbqao04xui5iSYI0aSJD/view?usp=sharing',
+    interactiveExamId: 'h51003',
   },
   {
     index: 4,
     code: 'H51004',
-    title: 'Đề thi thử HSK 5 số 4',
+    title: 'Đề thi thử HSK 5 số 4 (Chuẩn Hanban H51004)',
     pdfUrl: 'https://drive.google.com/file/d/1vZU70bATOMF-Eg56yNFX5zMUGYx9W08t/view?usp=sharing',
     mp3Url: 'https://drive.google.com/file/d/1xgutsBQKg89Br6hHb9KkEyQVfi4u1xva/view?usp=sharing',
+    interactiveExamId: 'h51004',
   },
   {
     index: 5,
     code: 'H51005',
-    title: 'Đề thi thử HSK 5 số 5',
+    title: 'Đề thi thử HSK 5 số 5 (Chuẩn Hanban H51005)',
     pdfUrl: 'https://drive.google.com/file/d/1MJVhlupgKej7ZXr4S9Cp7vTqL9WoR-HX/view?usp=sharing',
     mp3Url: 'https://drive.google.com/file/d/1xI2-x5GHd1pNbwYB_Z3EB7adwfDFLjRI/view?usp=sharing',
+    interactiveExamId: 'h51005',
   },
   {
     index: 6,
     code: 'H51006',
-    title: 'Đề thi thử HSK 5 số 6',
+    title: 'Đề thi thử HSK 5 số 6 (Chuẩn Hanban H51006)',
     pdfUrl: 'https://drive.google.com/file/d/1PRPVkRGXBYaNEnYjzbjDbJsRtALQ4Ofr/view?usp=sharing',
     mp3Url: 'https://drive.google.com/file/d/1ZT2xflejadPGeH1JoK-8HS7v03C5HmKG/view?usp=sharing',
+    interactiveExamId: 'h51006',
   },
   {
     index: 7,
-    code: 'H51007',
-    title: 'Đề thi thử HSK 5 số 7',
+    code: 'H51008',
+    title: 'Đề thi thử HSK 5 số 7 (Chuẩn Hanban H51008)',
     pdfUrl: 'https://drive.google.com/file/d/10D-qwZoJu8DkJVt3hraLZgX1HwEgA5CH/view?usp=sharing',
     mp3Url: 'https://drive.google.com/file/d/1S9u59fw59DsU6iOVC26x_tLRJYfzoCeh/view?usp=sharing',
+    interactiveExamId: 'h51008',
   },
   {
     index: 8,
-    code: 'H51008',
-    title: 'Đề thi thử HSK 5 số 8',
+    code: 'H51113',
+    title: 'Đề thi thử HSK 5 số 8 (Chuẩn Hanban H51113)',
     pdfUrl: 'https://drive.google.com/file/d/1tymuUr_VYk3kIFKgjPJqNHnXW7dr3cIp/view?usp=sharing',
     mp3Url: 'https://drive.google.com/file/d/1rvnJ5xBRzWcNB84FRQCqThD8Y8iyIbLC/view?usp=sharing',
+    interactiveExamId: 'h51113',
   },
   {
     index: 9,
-    code: 'H51009',
-    title: 'Đề thi thử HSK 5 số 9',
+    code: 'H51328',
+    title: 'Đề thi thử HSK 5 số 9 (Chuẩn Hanban H51328)',
     pdfUrl: 'https://drive.google.com/file/d/1OP_rK1fXHluPH2F8ZOuMy9NteIKs2huX/view?usp=sharing',
     mp3Url: 'https://drive.google.com/file/d/1vbT1ofoIjkNYRUmJaulA7tRzkoLveXPO/view?usp=sharing',
+    interactiveExamId: 'h51328',
   },
   {
     index: 10,
-    code: 'H51010',
-    title: 'Đề thi thử HSK 5 số 10',
-    pdfUrl: 'https://drive.google.com/drive/folders/1VM7mVrCltqkDdi5IkzYduQxbLgBKUuSd?usp=sharing',
+    code: 'H51329',
+    title: 'Đề thi thử HSK 5 số 10 (Chuẩn Hanban H51329)',
+    pdfUrl: 'https://drive.google.com/file/d/1yZuTGG2pa3pAaCjBId8nvc_0JdJAE5nV/view?usp=sharing',
     mp3Url: 'https://drive.google.com/file/d/11NmgVLndwq3rLGQ_HksIaxIF4PD-VeM2/view?usp=sharing',
+    interactiveExamId: 'h51329',
   },
   {
     index: 11,
-    code: 'H51011',
-    title: 'Đề thi thử HSK 5 số 11',
+    code: 'H51332',
+    title: 'Đề thi thử HSK 5 số 11 (Chuẩn Hanban H51332)',
     pdfUrl: 'https://drive.google.com/file/d/1EJF4k2-cnuzmgGjgPQDbW6lWFOQ8sMhf/view?usp=sharing',
     mp3Url: 'https://drive.google.com/file/d/1hLyt8aqadYcJh5gLKuzU1fm9SO31YDGy/view?usp=sharing',
+    interactiveExamId: 'h51332',
   },
   {
     index: 12,
-    code: 'H51012',
-    title: 'Đề thi thử HSK 5 số 12',
+    code: 'H51333',
+    title: 'Đề thi thử HSK 5 số 12 (Chuẩn Hanban H51333)',
     pdfUrl: 'https://drive.google.com/file/d/1lFzbPr_mYF-kEPXnmfrgUmy0Rc8yqFlX/view?usp=sharing',
     mp3Url: 'https://drive.google.com/file/d/1CHCLPwYvp1F3KAmGFDTcQw_tp0Xn6iKa/view?usp=sharing',
+    interactiveExamId: 'h51333',
   },
 ];
 
