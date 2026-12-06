@@ -17,7 +17,20 @@ import TopHeader from './TopHeader';
 import { SidebarProvider, useSidebar } from './SidebarContext';
 
 function ShellLayout({ children }: { children: ReactNode }) {
-  const { isCollapsed } = useSidebar();
+  const { isCollapsed, closeSidebar } = useSidebar();
+
+  useEffect(() => {
+    if (isCollapsed) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest('.lx-sidebar, .lx-toggle-sidebar-btn')) return;
+      closeSidebar();
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [closeSidebar, isCollapsed]);
 
   useEffect(() => {
     const reloadOnStaleChunk = (reason: unknown) => {

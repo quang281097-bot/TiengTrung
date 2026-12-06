@@ -61,7 +61,11 @@ export default function TopHeader() {
 
   return (
     <header className="lx-topbar">
-      {pendingHref && <div className="lx-route-progress" aria-hidden="true" />}
+      {pendingHref && (
+        <div className="lx-loading-overlay" role="status" aria-label="Đang tải trang">
+          <span className="lx-loading-spinner" aria-hidden="true" />
+        </div>
+      )}
       <div className="lx-topbar-left">
         <button
           type="button"

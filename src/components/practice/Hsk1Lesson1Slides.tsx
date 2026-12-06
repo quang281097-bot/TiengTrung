@@ -1335,7 +1335,7 @@ export default function Hsk1Lesson1Slides({
     const bounded = Math.max(0, Math.min(slideMeta.length - 1, index));
     setSlideIndex(bounded);
     setVisitedSlides((prev) => (prev.includes(bounded) ? prev : [...prev, bounded]));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleAddAllToFlashcard = async () => {

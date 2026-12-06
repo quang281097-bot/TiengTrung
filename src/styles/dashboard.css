@@ -505,20 +505,23 @@ body:has(.lx-shell) {
   min-width: 0;
 }
 
-.lx-route-progress {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: linear-gradient(90deg, #ef6f5e 0%, #f6b2a8 60%, transparent 100%);
-  transform-origin: left;
-  animation: lx-route-progress 1.2s ease-in-out infinite;
-  z-index: 12;
+.lx-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 250, 240, 0.56);
+  backdrop-filter: blur(1px);
 }
 
-@keyframes lx-route-progress {
-  0% { transform: scaleX(0.12); }
-  55% { transform: scaleX(0.72); }
-  100% { transform: scaleX(1); opacity: 0.2; }
+.lx-loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(112, 9, 0, 0.16);
+  border-top-color: #700900;
+  border-radius: 50%;
+  animation: lx-spin 0.75s linear infinite;
 }
 
 @keyframes lx-spin {

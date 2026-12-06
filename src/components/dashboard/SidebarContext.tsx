@@ -14,7 +14,7 @@ type SidebarContextType = {
 };
 
 const SidebarContext = createContext<SidebarContextType>({
-  isCollapsed: false,
+  isCollapsed: true,
   toggleSidebar: () => {},
   openSidebar: () => {},
   closeSidebar: () => {},
@@ -24,18 +24,11 @@ const SidebarContext = createContext<SidebarContextType>({
 
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? '/';
-  // Mở menu trái theo mặc định để giao diện có ngữ cảnh điều hướng đầy đủ.
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(true);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const pendingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    try {
-      localStorage.removeItem('lx_sidebar_collapsed');
-    } catch {
-      // Bỏ qua nếu trình duyệt chặn storage
-    }
-
     return () => {
       if (pendingTimer.current) clearTimeout(pendingTimer.current);
     };
