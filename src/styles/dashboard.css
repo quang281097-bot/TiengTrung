@@ -445,6 +445,14 @@ body:has(.lx-shell) {
   font-size: 12px;
 }
 
+.lx-lesson-completed-check {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: #86efac;
+}
+
 .lx-sidebar-foot {
   flex-shrink: 0;
   padding-top: 12px;

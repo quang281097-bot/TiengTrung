@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 
 import { courseLevels, examNav, primaryNav, skillNav } from '../../data/homeData';
 import type { NavLink } from '../../data/homeData';
@@ -32,15 +32,66 @@ function NavItem({ item, pathname }: { item: NavLink; pathname: string }) {
   );
 }
 
+type CompletedLesson = { courseSlug: string; lessonNumber: number };
+
 function SidebarInner() {
   const pathname = usePathname() ?? '/';
   const searchParams = useSearchParams();
   const [coursesOpen, setCoursesOpen] = useState(true);
   const activeLevel = pathname === '/learn' ? searchParams.get('level') ?? '1' : searchParams.get('level');
   const [openLessonLevel, setOpenLessonLevel] = useState<string | null>(null);
+  const [completedLessons, setCompletedLessons] = useState<Set<string>>(() => new Set());
   const { isCollapsed, toggleSidebar, beginNavigation } = useSidebar();
   const coursesActive = pathname === '/lessons' || pathname === '/learn';
   const activeLesson = pathname === '/learn' && activeLevel === '1' ? searchParams.get('lesson') ?? '1' : null;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const loadCompletedLessons = async () => {
+      const response = await fetch('/api/courses/progress', {
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      if (response.status === 401) {
+        setCompletedLessons(new Set());
+        return;
+      }
+      const result = (await response.json()) as { completedLessons?: unknown; error?: string };
+      if (!response.ok) throw new Error(result.error ?? 'Không thể tải tiến độ khóa học.');
+      if (!Array.isArray(result.completedLessons)) {
+        throw new Error('Dữ liệu tiến độ khóa học không hợp lệ.');
+      }
+      const completed = result.completedLessons
+        .filter(
+          (lesson): lesson is CompletedLesson =>
+            typeof lesson === 'object'
+            && lesson !== null
+            && 'courseSlug' in lesson
+            && typeof lesson.courseSlug === 'string'
+            && 'lessonNumber' in lesson
+            && typeof lesson.lessonNumber === 'number',
+        )
+        .map(({ courseSlug, lessonNumber }) => `${courseSlug}:${lessonNumber}`);
+      setCompletedLessons(new Set(completed));
+    };
+
+    void loadCompletedLessons().catch((error: unknown) => {
+      if (error instanceof Error && error.name === 'AbortError') return;
+      console.error('[Sidebar] Không thể tải tiến độ khóa học:', error);
+    });
+
+    const handleLessonCompleted = (event: Event) => {
+      const detail = (event as CustomEvent<CompletedLesson>).detail;
+      if (!detail?.courseSlug || !Number.isInteger(detail.lessonNumber)) return;
+      setCompletedLessons((current) => new Set(current).add(`${detail.courseSlug}:${detail.lessonNumber}`));
+    };
+    window.addEventListener('course-progress-updated', handleLessonCompleted);
+
+    return () => {
+      controller.abort();
+      window.removeEventListener('course-progress-updated', handleLessonCompleted);
+    };
+  }, [pathname]);
 
   return (
     <aside className={`lx-sidebar${isCollapsed ? ' is-collapsed' : ''}`} aria-label="Điều hướng chính">
@@ -132,6 +183,11 @@ function SidebarInner() {
                         hidden={openLessonLevel !== level.id}
                       >
                         {level.lessons.map((lessonItem) => {
+                          const lessonNumber = Number(lessonItem.id.match(/lesson-(\d+)$/)?.[1]);
+                          const courseSlug = level.id.replace(/^hsk/, 'hsk-');
+                          const isLessonCompleted =
+                            Number.isInteger(lessonNumber)
+                            && completedLessons.has(`${courseSlug}:${lessonNumber}`);
                           const isLessonCurrent = lessonItem.href.endsWith(`lesson=${activeLesson}`);
                           return (
                             <li key={lessonItem.id}>
@@ -141,8 +197,13 @@ function SidebarInner() {
                                 aria-current={isLessonCurrent ? 'page' : undefined}
                                 onClick={() => beginNavigation(lessonItem.href)}
                               >
-                                {lessonItem.label}
-                                {isLessonCurrent && <small>Đang học</small>}
+                                <span>{lessonItem.label}</span>
+                                {isLessonCurrent && !isLessonCompleted && <small>Đang học</small>}
+                                {isLessonCompleted && (
+                                  <span className="lx-lesson-completed-check" title="Đã hoàn thành" aria-label="Đã hoàn thành">
+                                    <Icon name="check" size={14} strokeWidth={2.5} />
+                                  </span>
+                                )}
                               </Link>
                             </li>
                           );

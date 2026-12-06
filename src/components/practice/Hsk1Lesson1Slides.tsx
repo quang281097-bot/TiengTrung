@@ -2494,6 +2494,9 @@ export default function Hsk1Lesson1Slides({
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? 'Không thể lưu tiến độ bài học.');
       setIsLessonCompleted(true);
+      window.dispatchEvent(
+        new CustomEvent('course-progress-updated', { detail: { courseSlug, lessonNumber } }),
+      );
     } catch (error) {
       setCompletionError(error instanceof Error ? error.message : 'Không thể lưu tiến độ bài học.');
     } finally {
