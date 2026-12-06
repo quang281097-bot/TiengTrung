@@ -109,6 +109,56 @@ import {
   HSK1_L10_XIAOYU_TIP_AVATAR_CROP,
 } from '../../data/hsk1Lesson10Data';
 import {
+  HSK1_L11_META,
+  HSK1_L11_OBJECTIVES,
+  HSK1_L11_QUIZ,
+  HSK1_L11_SPEAKERS,
+  HSK1_L11_TEXT_SLIDES,
+  HSK1_L11_TONGUE_TWISTER,
+  HSK1_L11_VOCABULARY,
+  HSK1_L11_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson11Data';
+import {
+  HSK1_L12_META,
+  HSK1_L12_OBJECTIVES,
+  HSK1_L12_QUIZ,
+  HSK1_L12_SPEAKERS,
+  HSK1_L12_TEXT_SLIDES,
+  HSK1_L12_TONGUE_TWISTER,
+  HSK1_L12_VOCABULARY,
+  HSK1_L12_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson12Data';
+import {
+  HSK1_L13_META,
+  HSK1_L13_OBJECTIVES,
+  HSK1_L13_QUIZ,
+  HSK1_L13_SPEAKERS,
+  HSK1_L13_TEXT_SLIDES,
+  HSK1_L13_TONGUE_TWISTER,
+  HSK1_L13_VOCABULARY,
+  HSK1_L13_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson13Data';
+import {
+  HSK1_L14_META,
+  HSK1_L14_OBJECTIVES,
+  HSK1_L14_QUIZ,
+  HSK1_L14_SPEAKERS,
+  HSK1_L14_TEXT_SLIDES,
+  HSK1_L14_TONGUE_TWISTER,
+  HSK1_L14_VOCABULARY,
+  HSK1_L14_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson14Data';
+import {
+  HSK1_L15_META,
+  HSK1_L15_OBJECTIVES,
+  HSK1_L15_QUIZ,
+  HSK1_L15_SPEAKERS,
+  HSK1_L15_TEXT_SLIDES,
+  HSK1_L15_TONGUE_TWISTER,
+  HSK1_L15_VOCABULARY,
+  HSK1_L15_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson15Data';
+import {
   HSK1_OFFICIAL_AUDIO_TRACKS,
   getOfficialLessonTracks,
 } from '../../data/hsk1OfficialAudio';
@@ -216,9 +266,11 @@ type UnifiedTongueTwister = {
   };
 };
 
-type SupportedHsk1LessonNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
-const SUPPORTED_HSK1_LESSONS: SupportedHsk1LessonNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-const MAX_SUPPORTED_LESSON = 10;
+type SupportedHsk1LessonNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
+const SUPPORTED_HSK1_LESSONS: SupportedHsk1LessonNumber[] = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+];
+const MAX_SUPPORTED_LESSON = 15;
 const formatLessonNum = (num: number): string => String(num).padStart(2, '0');
 
 type AddedHsk1Exercise = {
@@ -492,6 +544,121 @@ const LESSON_10_BUNDLE: UnifiedLessonBundle = {
   ],
 };
 
+const LESSON_11_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 11,
+  folder: 'hsk1-lesson11',
+  pages: [78, 79, 80, 81, 82, 83, 84, 85],
+  exercisePage: 84,
+  meta: HSK1_L11_META,
+  tipAvatarCrop: HSK1_L11_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L11_SPEAKERS,
+  objectives: HSK1_L11_OBJECTIVES,
+  textSlides: HSK1_L11_TEXT_SLIDES,
+  vocabulary: HSK1_L11_VOCABULARY,
+  tongueTwister: HSK1_L11_TONGUE_TWISTER,
+  quiz: HSK1_L11_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 078–080', title: 'Mục tiêu & Bài khóa 1: Câu hỏi chính phản', subtitle: '课文 1: 你什么时候能到饭店？' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 080–082', title: 'Bài khóa 2: Hành động đang diễn ra “在/正在”', subtitle: '课文 2: 你还在读大学吗？' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 082–084', title: 'Bài khóa 3: Động từ năng nguyện “要”', subtitle: '课文 3: 弟弟起床没起床呢？' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 11 (${HSK1_L11_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 085', title: 'Hoạt động đôi & Biến điệu “不”', subtitle: '课堂活动 · 双人活动（小语的例子）' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 084', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 11' },
+  ],
+};
+
+const LESSON_12_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 12,
+  folder: 'hsk1-lesson12',
+  pages: [86, 87, 88, 89, 90, 91, 92, 93, 94],
+  exercisePage: 92,
+  meta: HSK1_L12_META,
+  tipAvatarCrop: HSK1_L12_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L12_SPEAKERS,
+  objectives: HSK1_L12_OBJECTIVES,
+  textSlides: HSK1_L12_TEXT_SLIDES,
+  vocabulary: HSK1_L12_VOCABULARY,
+  tongueTwister: HSK1_L12_TONGUE_TWISTER,
+  quiz: HSK1_L12_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 086–088', title: 'Mục tiêu & Bài khóa 1: Thời tiết & “了 (1)”', subtitle: '课文 1: 今天天气怎么样？' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 089–090', title: 'Bài khóa 2: Tuyết rơi & “太……了”', subtitle: '课文 2: 昨天下雪了' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 090–091', title: 'Bài khóa 3: Khám bệnh & Uống nước ấm', subtitle: '课文 3: 医生，我病了' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 12 (${HSK1_L12_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 093–094', title: 'Thực hành & Tổng kết Bài 10–12', subtitle: '课堂活动 & 学习小结（第10～12课）' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 092', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 12' },
+  ],
+};
+
+const LESSON_13_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 13,
+  folder: 'hsk1-lesson13',
+  pages: [95, 96, 97, 98, 99, 100, 101, 102],
+  exercisePage: 101,
+  meta: HSK1_L13_META,
+  tipAvatarCrop: HSK1_L13_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L13_SPEAKERS,
+  objectives: HSK1_L13_OBJECTIVES,
+  textSlides: HSK1_L13_TEXT_SLIDES,
+  vocabulary: HSK1_L13_VOCABULARY,
+  tongueTwister: HSK1_L13_TONGUE_TWISTER,
+  quiz: HSK1_L13_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 095–097', title: 'Mục tiêu & Bài khóa 1: “可以” & “动词+一下”', subtitle: '课文 1: 我可以再问您一个问题吗？' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 098–099', title: 'Bài khóa 2 & Câu hai tân ngữ', subtitle: '课文 2: 请给我一杯牛奶' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 099–100', title: 'Bài khóa 3: Gọi món tại nhà hàng', subtitle: '课文 3: 我要一斤饺子 / 请给我一杯茶吧' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 13 (${HSK1_L13_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 102', title: 'Gọi món & Văn hóa Trà Trung Hoa', subtitle: '课堂活动 & 小语的彩蛋 13-1: 中国茶' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 101', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 13' },
+  ],
+};
+
+const LESSON_14_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 14,
+  folder: 'hsk1-lesson14',
+  pages: [103, 104, 105, 106, 107, 108, 109, 110, 111],
+  exercisePage: 110,
+  meta: HSK1_L14_META,
+  tipAvatarCrop: HSK1_L14_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L14_SPEAKERS,
+  objectives: HSK1_L14_OBJECTIVES,
+  textSlides: HSK1_L14_TEXT_SLIDES,
+  vocabulary: HSK1_L14_VOCABULARY,
+  tongueTwister: HSK1_L14_TONGUE_TWISTER,
+  quiz: HSK1_L14_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 103–106', title: 'Mục tiêu & Bài khóa 1: “了 (2)” & Từ ly hợp', subtitle: '课文 1: 我看了一个电影' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 106–108', title: 'Bài khóa 2: Phó từ “都” & Học chữ Hán', subtitle: '课文 2: 你们都会写哪些汉字了？' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 108–110', title: 'Bài khóa 3: Đi học & 他们/她们/它们', subtitle: '课文 3: 上学后，他们都忙了' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 14 (${HSK1_L14_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 111', title: 'Thực hành đôi & Biến điệu Bài 14', subtitle: '课堂活动 双人活动 & Quy tắc biến điệu 一 / 不' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 110–111', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 14' },
+  ],
+};
+
+const LESSON_15_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 15,
+  folder: 'hsk1-lesson15',
+  pages: [112, 113, 114, 115, 116, 117, 118, 119, 120, 121],
+  exercisePage: 118,
+  meta: HSK1_L15_META,
+  tipAvatarCrop: HSK1_L15_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L15_SPEAKERS,
+  objectives: HSK1_L15_OBJECTIVES,
+  textSlides: HSK1_L15_TEXT_SLIDES,
+  vocabulary: HSK1_L15_VOCABULARY,
+  tongueTwister: HSK1_L15_TONGUE_TWISTER,
+  quiz: HSK1_L15_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 112–114', title: 'Mục tiêu & Bài khóa 1: Câu phức “还/也”', subtitle: '课文 1: 你们爱吃哪个菜？' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 114–115', title: 'Bài khóa 2: Du lịch Tây An & Bắc Kinh', subtitle: '课文 2: 你们都想去哪儿？' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 116–117', title: 'Bài khóa 3: Hẹn gặp ở Sân bay Đại Hưng', subtitle: '课文 3: 大兴机场见！' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 15 (${HSK1_L15_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 119–121', title: 'Bắc Kinh chào đón & Tổng kết 13–15', subtitle: '小语的彩蛋 15-1: 北京欢迎你 & 学习小结' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 118', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 15' },
+  ],
+};
+
 const ALL_LESSON_BUNDLES: Record<SupportedHsk1LessonNumber, UnifiedLessonBundle> = {
   1: LESSON_1_BUNDLE,
   2: LESSON_2_BUNDLE,
@@ -503,6 +670,11 @@ const ALL_LESSON_BUNDLES: Record<SupportedHsk1LessonNumber, UnifiedLessonBundle>
   8: LESSON_8_BUNDLE,
   9: LESSON_9_BUNDLE,
   10: LESSON_10_BUNDLE,
+  11: LESSON_11_BUNDLE,
+  12: LESSON_12_BUNDLE,
+  13: LESSON_13_BUNDLE,
+  14: LESSON_14_BUNDLE,
+  15: LESSON_15_BUNDLE,
 };
 
 function formatPageNum(page: number): string {
@@ -520,6 +692,11 @@ function getPageImageSrc(page: number): string {
   else if (page >= 54 && page <= 60) folder = 'hsk1-lesson8';
   else if (page >= 61 && page <= 69) folder = 'hsk1-lesson9';
   else if (page >= 70 && page <= 77) folder = 'hsk1-lesson10';
+  else if (page >= 78 && page <= 85) folder = 'hsk1-lesson11';
+  else if (page >= 86 && page <= 94) folder = 'hsk1-lesson12';
+  else if (page >= 95 && page <= 102) folder = 'hsk1-lesson13';
+  else if (page >= 103 && page <= 111) folder = 'hsk1-lesson14';
+  else if (page >= 112 && page <= 121) folder = 'hsk1-lesson15';
   return `/lessons/${folder}/page-${formatPageNum(page)}.webp`;
 }
 

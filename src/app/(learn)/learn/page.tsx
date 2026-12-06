@@ -14,6 +14,11 @@ import { HSK1_L7_META, HSK1_L7_VOCABULARY } from '../../../data/hsk1Lesson7Data'
 import { HSK1_L8_META, HSK1_L8_VOCABULARY } from '../../../data/hsk1Lesson8Data';
 import { HSK1_L9_META, HSK1_L9_VOCABULARY } from '../../../data/hsk1Lesson9Data';
 import { HSK1_L10_META, HSK1_L10_VOCABULARY } from '../../../data/hsk1Lesson10Data';
+import { HSK1_L11_META, HSK1_L11_VOCABULARY } from '../../../data/hsk1Lesson11Data';
+import { HSK1_L12_META, HSK1_L12_VOCABULARY } from '../../../data/hsk1Lesson12Data';
+import { HSK1_L13_META, HSK1_L13_VOCABULARY } from '../../../data/hsk1Lesson13Data';
+import { HSK1_L14_META, HSK1_L14_VOCABULARY } from '../../../data/hsk1Lesson14Data';
+import { HSK1_L15_META, HSK1_L15_VOCABULARY } from '../../../data/hsk1Lesson15Data';
 import { courseLevels } from '../../../data/homeData';
 import { hsk1Lesson } from '../../../data/practiceData';
 
@@ -30,10 +35,15 @@ const HSK1_LESSONS_MAP = {
   8: { meta: HSK1_L8_META, vocabCount: HSK1_L8_VOCABULARY.length },
   9: { meta: HSK1_L9_META, vocabCount: HSK1_L9_VOCABULARY.length },
   10: { meta: HSK1_L10_META, vocabCount: HSK1_L10_VOCABULARY.length },
+  11: { meta: HSK1_L11_META, vocabCount: HSK1_L11_VOCABULARY.length },
+  12: { meta: HSK1_L12_META, vocabCount: HSK1_L12_VOCABULARY.length },
+  13: { meta: HSK1_L13_META, vocabCount: HSK1_L13_VOCABULARY.length },
+  14: { meta: HSK1_L14_META, vocabCount: HSK1_L14_VOCABULARY.length },
+  15: { meta: HSK1_L15_META, vocabCount: HSK1_L15_VOCABULARY.length },
 } as const;
 
 type ReadyHsk1LessonNumber = keyof typeof HSK1_LESSONS_MAP;
-const READY_HSK1_LESSONS: ReadyHsk1LessonNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const READY_HSK1_LESSONS: ReadyHsk1LessonNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 const formatLessonNumber = (num: number) => String(num).padStart(2, '0');
 
 export default function LearnPage({ searchParams }: { searchParams: { level?: string; lesson?: string } }) {
@@ -72,7 +82,7 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
 
   const lessonData = hsk1Lesson;
 
-  if (lessonNumber >= 1 && lessonNumber <= 10) {
+  if (lessonNumber >= 1 && lessonNumber <= 15) {
     const typedNum = lessonNumber as ReadyHsk1LessonNumber;
     const { meta: activeMeta, vocabCount } = HSK1_LESSONS_MAP[typedNum];
     const lessonLabel = formatLessonNumber(activeMeta.lessonNumber);
@@ -90,7 +100,7 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
     );
   }
 
-  if (lessonNumber > 10) {
+  if (lessonNumber > 15) {
     return (
       <>
         <PracticeHeader
@@ -100,7 +110,7 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
         />
         <section className="lx-card lx-stage" aria-live="polite">
           <p className="lx-stage-intro">
-            Bạn có thể chọn Bài 1 đến Bài 10 đã có đầy đủ Slide bài giảng tương tác chuẩn sách giáo trình 《新HSK教程 1》:
+            Bạn có thể chọn trọn bộ Bài 1 đến Bài 15 đã có đầy đủ Slide bài giảng tương tác chuẩn sách giáo trình 《新HSK教程 1》:
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             {READY_HSK1_LESSONS.map((num) => (
