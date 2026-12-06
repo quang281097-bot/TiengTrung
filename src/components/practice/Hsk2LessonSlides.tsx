@@ -552,10 +552,10 @@ export default function Hsk2LessonSlides({
           type="button"
           className="tb-official-play-btn"
           onClick={() => toggleOfficialTrack(trackId)}
+          aria-label={playing ? `Tạm dừng Audio gốc ${trackMeta.fileName}` : `Phát Audio gốc ${trackMeta.fileName}`}
           title={playing ? `Tạm dừng Audio gốc ${trackMeta.fileName}` : `Phát Audio gốc ${trackMeta.fileName}`}
         >
-          <Icon name={playing ? 'stop' : 'play'} size={14} />
-          <span>{playing ? 'Tạm dừng' : 'Phát Audio gốc'}</span>
+          <Icon name="volume" size={18} />
         </button>
 
         <div className="tb-official-info">
@@ -1389,9 +1389,6 @@ export default function Hsk2LessonSlides({
           <h3 className="tb-vocab-slide-title">
             Bảng Từ vựng Bài {meta.lessonNumber}: {meta.titleZh} ({vocabulary.length} từ vựng &amp; danh từ riêng)
           </h3>
-          <p className="tb-vocab-slide-desc">
-            Bấm biểu tượng <strong>Loa</strong> để nghe phát âm, hoặc <strong>click trực tiếp vào từ vựng</strong> để mở Slide phân tích chi tiết bộ thủ, Ô Mễ viết từng nét và mẹo nhớ.
-          </p>
         </div>
         <div className="tb-vocab-header-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
           <button

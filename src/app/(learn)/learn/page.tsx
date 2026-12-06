@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 
 import Hsk1Lesson1Slides from '../../../components/practice/Hsk1Lesson1Slides';
 import Hsk2LessonSlides from '../../../components/practice/Hsk2LessonSlides';
@@ -50,6 +52,14 @@ const READY_HSK1_LESSONS: ReadyHsk1LessonNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 
 const formatLessonNumber = (num: number) => String(num).padStart(2, '0');
 
 export default async function LearnPage({ searchParams }: { searchParams: { level?: string; lesson?: string } }) {
+  if (!searchParams.level && !searchParams.lesson) {
+    const recentLesson = cookies().get('dodo_recent_lesson')?.value;
+    const match = recentLesson?.match(/^([12])-(\d{1,2})$/);
+    const lesson = match ? Number(match[2]) : 1;
+    const level = match && lesson >= 1 && lesson <= 15 ? Number(match[1]) : 1;
+    redirect(`/learn?level=${level}&lesson=${lesson}`);
+  }
+
   const requestedLesson = Number(searchParams.lesson ?? '1');
   const lessonNumber = Number.isInteger(requestedLesson) && requestedLesson >= 1 && requestedLesson <= 15 ? requestedLesson : 1;
   const requestedLevel = Number(searchParams.level ?? '1');

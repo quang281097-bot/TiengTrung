@@ -39,11 +39,22 @@ function SidebarInner() {
   const searchParams = useSearchParams();
   const [coursesOpen, setCoursesOpen] = useState(true);
   const activeLevel = pathname === '/learn' ? searchParams.get('level') ?? '1' : searchParams.get('level');
+  const lessonLevel = pathname === '/learn' ? searchParams.get('level') : null;
+  const lessonNumber = pathname === '/learn' ? searchParams.get('lesson') : null;
   const [openLessonLevel, setOpenLessonLevel] = useState<string | null>(null);
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(() => new Set());
   const { isCollapsed, toggleSidebar, beginNavigation } = useSidebar();
   const coursesActive = pathname === '/lessons' || pathname === '/learn';
-  const activeLesson = pathname === '/learn' && activeLevel === '1' ? searchParams.get('lesson') ?? '1' : null;
+  const activeLesson = pathname === '/learn' ? lessonNumber ?? '1' : null;
+
+  useEffect(() => {
+    if (!lessonLevel || !lessonNumber || !['1', '2'].includes(lessonLevel)) return;
+    const parsedLessonNumber = Number(lessonNumber);
+    if (!Number.isInteger(parsedLessonNumber) || parsedLessonNumber < 1 || parsedLessonNumber > 15) return;
+
+    const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `dodo_recent_lesson=${lessonLevel}-${parsedLessonNumber}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+  }, [lessonLevel, lessonNumber]);
 
   useEffect(() => {
     const controller = new AbortController();

@@ -4430,15 +4430,15 @@ button.lx-button {
 
 .tb-official-play-btn {
   display: inline-flex;
+  flex: 0 0 40px;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 999px;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
   background: #c8241b;
   color: #fff;
-  font-size: 12.5px;
-  font-weight: 700;
-  flex-shrink: 0;
   transition: background 0.15s ease;
 }
 
@@ -4517,11 +4517,20 @@ button.lx-button {
 .tb-vocab-official-tracks {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-auto-rows: 1fr;
   gap: 10px;
 }
 
+.tb-vocab-official-tracks > div {
+  display: flex;
+  min-width: 0;
+}
+
 .tb-vocab-official-tracks .tb-official-player.is-compact {
+  width: 100%;
+  min-height: 132px;
   margin-bottom: 0;
+  align-content: center;
 }
 
 
