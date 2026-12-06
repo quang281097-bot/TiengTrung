@@ -14,6 +14,8 @@ import { DEMO_USER_ID, getPool } from './db';
 export type HomeData = {
   learner: { name: string; role: string };
   todayLabel: string;
+  streak: number;
+  longestStreak: number;
   stats: HomeStat[];
   studyWeek: StudyDay[];
   dailyGoalMinutes: number;
@@ -27,9 +29,12 @@ const DOW_LONG = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ N
 const pad = (n: number) => String(n).padStart(2, '0');
 
 function fallback(): HomeData {
+  const fallbackStreak = Number(fallbackStats[1]?.value) || 7;
   return {
     learner: fallbackLearner,
     todayLabel: fallbackToday,
+    streak: fallbackStreak,
+    longestStreak: fallbackStreak,
     stats: fallbackStats,
     studyWeek: fallbackWeek,
     dailyGoalMinutes: fallbackGoal,
@@ -49,7 +54,8 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
       pool.query(
         `SELECT u.display_name,
                 u.role,
-                CASE WHEN u.last_study_date >= local_today(u.id) - 1 THEN u.current_streak ELSE 0 END AS streak,
+                CASE WHEN u.last_study_date >= local_today(u.id) - 1 THEN coalesce(u.current_streak, 0) ELSE 0 END::int AS streak,
+                coalesce(u.longest_streak, 0)::int AS longest_streak,
                 local_today(u.id)::text AS today
          FROM nguoi_dung u WHERE u.id = $1`,
         [userId],
@@ -70,7 +76,10 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
         [userId],
       ),
       pool.query(
-        `SELECT d::date::text AS day, (coalesce(sum(a.seconds), 0) / 60)::int AS minutes, d::date = local_today($1) AS is_today
+        `SELECT d::date::text AS day,
+                (coalesce(sum(a.seconds), 0) / 60)::int AS minutes,
+                ((coalesce(sum(a.seconds), 0) > 0) OR (coalesce(sum(a.items), 0) > 0)) AS active,
+                d::date = local_today($1) AS is_today
          FROM generate_series(local_today($1) - 6, local_today($1), interval '1 day') AS d
          LEFT JOIN hoat_dong_hang_ngay a ON a.user_id = $1 AND a.day = d::date
          GROUP BY d ORDER BY d`,
@@ -134,9 +143,14 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
     const [y, m, d] = (h.today as string).split('-').map(Number);
     const todayDate = new Date(Date.UTC(y, m - 1, d));
 
+    const currentStreak = Number(h.streak) || 0;
+    const longestStreak = Math.max(currentStreak, Number(h.longest_streak) || 0);
+
     const result: HomeData = {
       ...fallback(),
       fromDatabase: true,
+      streak: currentStreak,
+      longestStreak,
       learner: {
         name: h.display_name,
         role: h.role === 'admin' ? 'Quản trị viên' : fallbackLearner.role,
@@ -145,14 +159,24 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
       dailyGoalMinutes: goal,
       stats: [
         { ...fallbackStats[0], value: String(s.lessons_done), hint: `+${s.lessons_7d} bài trong 7 ngày qua` },
-        { ...fallbackStats[1], value: String(h.streak) },
+        {
+          ...fallbackStats[1],
+          value: String(currentStreak),
+          hint: longestStreak > 0 ? `Kỷ lục: ${longestStreak} ngày` : fallbackStats[1].hint,
+        },
         { ...fallbackStats[2], value: String(s.today_minutes), hint: `Mục tiêu: ${goal} phút / ngày` },
         { ...fallbackStats[3], value: String(s.total_hours).replace('.', ',') },
       ],
       studyWeek: week.rows.map((r) => {
         const [ry, rm, rd] = (r.day as string).split('-').map(Number);
         const dow = new Date(Date.UTC(ry, rm - 1, rd)).getUTCDay();
-        return { day: DOW[dow], date: `${pad(rd)}/${pad(rm)}`, minutes: r.minutes, today: r.is_today || undefined };
+        return {
+          day: DOW[dow],
+          date: `${pad(rd)}/${pad(rm)}`,
+          minutes: r.minutes,
+          active: Boolean(r.active),
+          today: r.is_today || undefined,
+        };
       }),
     };
 

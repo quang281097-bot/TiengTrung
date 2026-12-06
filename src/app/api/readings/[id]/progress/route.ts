@@ -18,6 +18,7 @@ function revalidateLearningPages() {
   revalidatePath('/dashboard');
   revalidatePath('/practice');
   revalidatePath('/profile');
+  revalidatePath('/achievements');
 }
 
 export async function POST(_request: Request, { params }: RouteContext) {

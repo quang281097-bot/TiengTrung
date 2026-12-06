@@ -229,16 +229,16 @@ export const achievementsPageData: FeaturePageConfig = {
   primaryAction: { label: 'Vào ôn tập nhận XP', href: '/review' },
   secondaryAction: { label: 'Tiếp tục học', href: '/dashboard' },
   stats: [
-    { label: 'Streak', value: '12 ngày', hint: 'liên tiếp' },
+    { label: 'Streak', value: '7 ngày', hint: 'liên tiếp' },
     { label: 'XP', value: '1,280', hint: 'tổng điểm' },
-    { label: 'Huy chương', value: '9', hint: 'đã đạt' },
+    { label: 'Huy chương', value: '6/6', hint: 'đã mở khóa' },
   ],
   sections: [
     {
       title: 'Đạt được gần đây',
       cards: [
         { id: 'award-1', title: 'Huy chương 7 ngày', subtitle: 'hoàn thành', meta: 'Streak', cta: 'Giữ chuỗi học', href: '/learn', tone: 'primary' },
-        { id: 'award-2', title: 'Người học chăm chỉ', subtitle: '35 bài học', meta: 'Thành tích tháng', cta: 'Đọc thêm bài', href: '/practice', tone: 'neutral' },
+        { id: 'award-2', title: 'Người học chăm chỉ', subtitle: '24 bài học', meta: 'Bài học', cta: 'Học tiếp', href: '/learn', tone: 'neutral' },
         { id: 'award-3', title: 'Nói tốt hơn', subtitle: '7 lần luyện', meta: 'Speaking', cta: 'Luyện phát âm', href: '/speaking', tone: 'success' },
       ],
     },
@@ -269,12 +269,12 @@ export const practicePageData: FeaturePageConfig = {
 
 export const profilePageData: FeaturePageConfig = {
   eyebrow: 'Tài khoản',
-  title: 'Quang · Người học tiếng Trung đang tiến bộ',
+  title: 'Minh Anh · Người học tiếng Trung đang tiến bộ',
   description: 'Cập nhật mục tiêu, tiến độ và các chỉ số học tập cá nhân trong một nơi duy nhất.',
   primaryAction: { label: 'Vào học ngay', href: '/learn' },
   secondaryAction: { label: 'Trang chủ', href: '/dashboard' },
   stats: [
-    { label: 'Streak', value: '12 ngày', hint: 'liên tiếp' },
+    { label: 'Streak', value: '7 ngày', hint: 'liên tiếp' },
     { label: 'XP', value: '1,280', hint: 'của bạn' },
     { label: 'Mức', value: 'Level 8', hint: 'đạt được' },
   ],
@@ -282,9 +282,9 @@ export const profilePageData: FeaturePageConfig = {
     {
       title: 'Hồ sơ học tập',
       cards: [
-        { id: 'profile-1', title: 'Mục tiêu tháng', subtitle: 'HSK 2', meta: 'Đang theo dõi', cta: 'Cập nhật', href: '/hsk', tone: 'primary' },
-        { id: 'profile-2', title: 'Bộ từ yêu thích', subtitle: 'Gia đình · Món ăn', meta: '7 chủ đề', cta: 'Mở sổ tay', href: '/review', tone: 'neutral' },
-        { id: 'profile-3', title: 'Chế độ học', subtitle: '15 phút/ngày', meta: 'Dễ duy trì', cta: 'Luyện đọc', href: '/practice', tone: 'success' },
+        { id: 'profile-1', title: 'Bài học hoàn thành', subtitle: '24 bài', meta: '+3 bài trong 7 ngày qua', cta: 'Học tiếp', href: '/learn', tone: 'primary' },
+        { id: 'profile-2', title: 'Sổ tay & Từ vựng', subtitle: '60 từ đã thuộc', meta: 'Sổ tay HSK 1–9', cta: 'Mở sổ tay', href: '/review', tone: 'neutral' },
+        { id: 'profile-3', title: 'Mục tiêu hằng ngày', subtitle: '30 phút/ngày', meta: 'Dễ duy trì', cta: 'Xem thành tích', href: '/achievements', tone: 'success' },
       ],
     },
   ],

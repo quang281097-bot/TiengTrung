@@ -344,6 +344,7 @@ export async function POST(request: Request) {
       revalidatePath('/dashboard');
       revalidatePath('/review');
       revalidatePath('/profile');
+      revalidatePath('/achievements');
       return NextResponse.json({ ok: true });
     }
 
@@ -388,6 +389,9 @@ export async function POST(request: Request) {
 
     revalidatePath('/review');
     revalidatePath('/');
+    revalidatePath('/dashboard');
+    revalidatePath('/profile');
+    revalidatePath('/achievements');
     return NextResponse.json({
       ok: true,
       status: rating === 'easy' || rating === 'good' ? 'memorized' : rating === 'hard' ? 'learning' : 'unlearned',

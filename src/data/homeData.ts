@@ -31,6 +31,7 @@ export type StudyDay = {
   day: string;
   date: string;
   minutes: number;
+  active?: boolean;
   today?: boolean;
 };
 

@@ -71,7 +71,7 @@ export const mobileNavItems: SidebarItem[] = [
 ];
 
 export const statCards: StatCard[] = [
-  { id: 'streak', label: 'Streak', value: '12 ngày', detail: 'liên tiếp', icon: '🔥', accent: 'red' },
+  { id: 'streak', label: 'Streak', value: '7 ngày', detail: 'liên tiếp', icon: '🔥', accent: 'red' },
   { id: 'xp', label: 'XP', value: '1,280', detail: 'điểm', icon: '⭐', accent: 'gold' },
   { id: 'progress', label: 'Tiến độ', value: '75%', detail: 'học tập', icon: '🎯', accent: 'blue' },
   { id: 'level', label: 'Level', value: 'Level 8', detail: 'đạt được', icon: '🏆', accent: 'green' },
@@ -126,7 +126,7 @@ export const footerLinks: FooterLink[] = [
 
 export const userProfile = {
   name: 'Quang',
-  streak: 12,
+  streak: 7,
   xp: 1280,
   level: 8,
 };

@@ -131,6 +131,7 @@ export async function POST(_request: Request, { params }: RouteContext) {
     revalidatePath('/dashboard');
     revalidatePath('/learn');
     revalidatePath('/profile');
+    revalidatePath('/achievements');
     return NextResponse.json({ completed: true, completedAt });
   } catch (error) {
     await client.query('ROLLBACK');

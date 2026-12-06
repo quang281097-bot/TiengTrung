@@ -47,7 +47,7 @@ const QUICK_MODULES = [
 /** Nội dung trang chủ — khung sidebar/header nằm ở app/(learn)/layout.tsx. */
 export default async function HomeDashboard() {
   const sessionUser = await getSessionUser();
-  const { learner, todayLabel, stats, studyWeek, dailyGoalMinutes, recentLesson, currentCourse, fromDatabase } =
+  const { learner, todayLabel, streak, stats, studyWeek, dailyGoalMinutes, recentLesson, currentCourse, fromDatabase } =
     await getHomeData(sessionUser?.id);
 
   return (
@@ -111,7 +111,7 @@ export default async function HomeDashboard() {
 
       <section className="lx-row lx-row-chart">
         <StudyTimeCard days={studyWeek} />
-        <StreakCard days={studyWeek} goalMinutes={dailyGoalMinutes} />
+        <StreakCard days={studyWeek} goalMinutes={dailyGoalMinutes} streak={streak} />
       </section>
 
       <section className="lx-row lx-row-lesson">

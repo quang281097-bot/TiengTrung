@@ -1,42 +1,71 @@
 import FeaturePageLayout from '../../../components/dashboard/FeaturePageLayout';
 import { profilePageData } from '../../../data/featureMenuData';
 import { getSessionUser } from '../../../lib/auth';
-import { getPool } from '../../../lib/db';
+import { getUserLearningStats } from '../../../lib/userStatsRepo';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ProfilePage() {
   const sessionUser = await getSessionUser();
-  const pool = getPool();
+  const stats = await getUserLearningStats(sessionUser?.id);
 
-  if (sessionUser && pool) {
-    try {
-      const res = await pool.query(
-        `SELECT display_name, role, total_xp, level,
-                CASE WHEN last_study_date >= local_today(id) - 1 THEN current_streak ELSE 0 END AS streak
-         FROM nguoi_dung WHERE id = $1`,
-        [sessionUser.id],
-      );
-      const u = res.rows[0];
-      if (u) {
-        return (
-          <FeaturePageLayout
-            data={{
-              ...profilePageData,
-              title: `${u.display_name} · ${u.role === 'admin' ? 'Quản trị viên hệ thống' : 'Người học tiếng Trung'}`,
-              stats: [
-                { label: 'Streak', value: `${u.streak} ngày`, hint: 'liên tiếp' },
-                { label: 'XP', value: Number(u.total_xp).toLocaleString('en-US'), hint: 'của bạn' },
-                { label: 'Mức', value: `Level ${u.level}`, hint: 'đạt được' },
-              ],
-            }}
-          />
-        );
-      }
-    } catch {
-      // Fallback sang dữ liệu tĩnh bên dưới nếu lỗi kết nối
-    }
-  }
-
-  return <FeaturePageLayout data={profilePageData} />;
+  return (
+    <FeaturePageLayout
+      data={{
+        ...profilePageData,
+        title: `${stats.displayName} · ${stats.role === 'admin' ? 'Quản trị viên hệ thống' : 'Người học tiếng Trung'}`,
+        stats: [
+          {
+            label: 'Streak',
+            value: `${stats.streak} ngày`,
+            hint: stats.longestStreak > 0 ? `Kỷ lục: ${stats.longestStreak} ngày` : 'liên tiếp',
+          },
+          {
+            label: 'XP',
+            value: stats.totalXp.toLocaleString('en-US'),
+            hint: 'của bạn',
+          },
+          {
+            label: 'Mức',
+            value: `Level ${stats.level}`,
+            hint: `${stats.lessonsDone} bài đã học`,
+          },
+        ],
+        sections: [
+          {
+            title: 'Hồ sơ học tập',
+            cards: [
+              {
+                id: 'profile-1',
+                title: 'Bài học hoàn thành',
+                subtitle: `${stats.lessonsDone} bài`,
+                meta: `+${stats.lessons7d} bài trong 7 ngày qua`,
+                cta: 'Học tiếp',
+                href: '/learn',
+                tone: 'primary',
+              },
+              {
+                id: 'profile-2',
+                title: 'Sổ tay & Từ vựng',
+                subtitle: `${stats.memorizedWords} từ đã thuộc`,
+                meta: stats.customDecks > 0 ? `${stats.customDecks} sổ tay cá nhân` : 'Sổ tay HSK 1–9',
+                cta: 'Mở sổ tay',
+                href: '/review',
+                tone: 'neutral',
+              },
+              {
+                id: 'profile-3',
+                title: 'Mục tiêu hằng ngày',
+                subtitle: `${stats.dailyGoalMinutes} phút/ngày`,
+                meta: `Hôm nay: ${stats.todayMinutes}/${stats.dailyGoalMinutes} phút · Tổng ${String(stats.totalHours).replace('.', ',')} giờ`,
+                cta: 'Xem thành tích',
+                href: '/achievements',
+                tone: 'success',
+              },
+            ],
+          },
+        ],
+      }}
+    />
+  );
 }
