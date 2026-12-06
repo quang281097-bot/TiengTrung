@@ -3030,11 +3030,11 @@ export default function Hsk1Lesson1Slides({
                   </Link>
                 ) : (
                   <Link
-                    href="/learn?level=1&lesson=1"
+                    href="/learn?level=2&lesson=1"
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                     className="lx-button"
                   >
-                    Học tiếp (Ôn lại từ Bài 01)
+                    Lên khóa HSK 2 · Bài 01: 她请我们吃了北京烤鸭
                     <Icon name="arrow-right" size={15} />
                   </Link>
                 )}

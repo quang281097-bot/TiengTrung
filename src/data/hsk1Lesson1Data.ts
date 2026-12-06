@@ -51,7 +51,7 @@ export type Hsk1CharacterBreakdown = {
 export type Hsk1VocabEntry = {
   id: string;
   numberLabel: string;
-  textIndex: 1 | 2 | 3;
+  textIndex: 1 | 2 | 3 | 4;
   isProperNoun?: boolean;
   hanzi: string;
   pinyin: string;

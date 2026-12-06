@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import Hsk1Lesson1Slides from '../../../components/practice/Hsk1Lesson1Slides';
+import Hsk2LessonSlides from '../../../components/practice/Hsk2LessonSlides';
 import PracticeHeader from '../../../components/practice/PracticeHeader';
 import LessonPlayer from '../../../components/practice/LessonPlayer';
 import Icon from '../../../components/ui/Icon';
@@ -19,10 +20,12 @@ import { HSK1_L12_META, HSK1_L12_VOCABULARY } from '../../../data/hsk1Lesson12Da
 import { HSK1_L13_META, HSK1_L13_VOCABULARY } from '../../../data/hsk1Lesson13Data';
 import { HSK1_L14_META, HSK1_L14_VOCABULARY } from '../../../data/hsk1Lesson14Data';
 import { HSK1_L15_META, HSK1_L15_VOCABULARY } from '../../../data/hsk1Lesson15Data';
+import { loadHsk2Lesson } from '../../../data/hsk2Catalog';
+import type { SupportedHsk2LessonNumber } from '../../../data/hsk2Types';
 import { courseLevels } from '../../../data/homeData';
 import { hsk1Lesson } from '../../../data/practiceData';
 
-export const metadata = { title: 'Học ngay · Giáo trình HSK 1 (3.0) 《新HSK教程 1》' };
+export const metadata = { title: 'Học ngay · Giáo trình HSK 1 & HSK 2 (3.0) 《新HSK教程》' };
 
 const HSK1_LESSONS_MAP = {
   1: { meta: HSK1_L1_META, vocabCount: HSK1_L1_VOCABULARY.length },
@@ -46,7 +49,7 @@ type ReadyHsk1LessonNumber = keyof typeof HSK1_LESSONS_MAP;
 const READY_HSK1_LESSONS: ReadyHsk1LessonNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 const formatLessonNumber = (num: number) => String(num).padStart(2, '0');
 
-export default function LearnPage({ searchParams }: { searchParams: { level?: string; lesson?: string } }) {
+export default async function LearnPage({ searchParams }: { searchParams: { level?: string; lesson?: string } }) {
   const requestedLesson = Number(searchParams.lesson ?? '1');
   const lessonNumber = Number.isInteger(requestedLesson) && requestedLesson >= 1 && requestedLesson <= 15 ? requestedLesson : 1;
   const requestedLevel = Number(searchParams.level ?? '1');
@@ -66,16 +69,41 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
         <PracticeHeader
           eyebrow={`HSK ${requestedLevel} · Khóa học`}
           title={`HSK ${requestedLevel} đang được biên soạn`}
-          description="Khóa học này chưa mở. Hiện tại bạn có thể bắt đầu với các bài giảng HSK 1."
+          description="Khóa học này chưa mở. Hiện tại bạn có thể học trọn bộ HSK 1 và HSK 2."
         />
         <section className="lx-card lx-stage" aria-live="polite">
           <div className="lx-course-lock-icon" aria-hidden="true"><Icon name="lock" size={22} /></div>
           <p className="lx-stage-intro">Nội dung HSK {requestedLevel} sẽ được mở khi hoàn thiện giáo trình và bài tập.</p>
-          <Link href="/learn?level=1&lesson=1" className="lx-button">
-            Học HSK 1
-            <Icon name="arrow-right" size={15} />
-          </Link>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <Link href="/learn?level=1&lesson=1" className="lx-button">
+              Học HSK 1
+              <Icon name="arrow-right" size={15} />
+            </Link>
+            <Link href="/learn?level=2&lesson=1" className="lx-button lx-button-ghost">
+              Học HSK 2
+              <Icon name="arrow-right" size={15} />
+            </Link>
+          </div>
         </section>
+      </>
+    );
+  }
+
+  if (requestedLevel === 2) {
+    const typedHsk2Num = lessonNumber as SupportedHsk2LessonNumber;
+    const hsk2Bundle = await loadHsk2Lesson(typedHsk2Num);
+    const activeMeta = hsk2Bundle.meta;
+    const lessonLabel = formatLessonNumber(activeMeta.lessonNumber);
+    return (
+      <>
+        <PracticeHeader
+          eyebrow={`${activeMeta.course} / Bài ${lessonLabel} (Trang ${activeMeta.pageRange})`}
+          title={`Bài ${lessonLabel}: ${activeMeta.titleVi}`}
+          titleHanzi={activeMeta.titleZh}
+          description="Bài giảng Slide tương tác chuẩn giáo trình 《新HSK教程 2》 (HSK 3.0): 4 bài khóa (3 hội thoại + 1 bài tự sự) kèm 8 track Audio gốc phòng thu, 3 điểm ngữ pháp 小语讲堂, bảng từ vựng phân tích bộ thủ & Ô Mễ viết từng nét, sách bài tập & tập viết đi kèm."
+          aside={<span className="lx-date">7 Slide · {hsk2Bundle.vocabulary.length} từ mới</span>}
+        />
+        <Hsk2LessonSlides bundle={hsk2Bundle} />
       </>
     );
   }

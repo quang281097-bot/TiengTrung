@@ -16,11 +16,15 @@ function isActive(pathname: string, href: string) {
 
 function NavItem({ item, pathname }: { item: NavLink; pathname: string }) {
   const active = isActive(pathname, item.href);
+  const { pendingHref, beginNavigation } = useSidebar();
+  const pending = pendingHref === item.href;
   return (
     <Link
       href={item.href}
-      className={`lx-nav-item${active ? ' is-active' : ''}`}
+      className={`lx-nav-item${active ? ' is-active' : ''}${pending ? ' is-pending' : ''}`}
       aria-current={active ? 'page' : undefined}
+      aria-busy={pending || undefined}
+      onClick={() => beginNavigation(item.href)}
     >
       <Icon name={item.icon} />
       <span>{item.label}</span>
@@ -34,7 +38,7 @@ function SidebarInner() {
   const [coursesOpen, setCoursesOpen] = useState(true);
   const activeLevel = pathname === '/learn' ? searchParams.get('level') ?? '1' : searchParams.get('level');
   const [hsk1LessonsOpen, setHsk1LessonsOpen] = useState(pathname === '/learn' && activeLevel === '1');
-  const { isCollapsed, toggleSidebar } = useSidebar();
+  const { isCollapsed, toggleSidebar, beginNavigation } = useSidebar();
   const coursesActive = pathname === '/lessons' || pathname === '/learn';
   const activeLesson = pathname === '/learn' && activeLevel === '1' ? searchParams.get('lesson') ?? '1' : null;
 
@@ -96,7 +100,7 @@ function SidebarInner() {
                         aria-current={isCurrent ? 'page' : undefined}
                         aria-disabled={level.locked || undefined}
                         tabIndex={level.locked ? -1 : undefined}
-                        onClick={level.locked ? (event) => event.preventDefault() : undefined}
+                        onClick={level.locked ? (event) => event.preventDefault() : () => beginNavigation(level.href)}
                         title={level.locked ? 'Khóa học đang được biên soạn' : undefined}
                       >
                         <span>{level.label}</span>
@@ -129,6 +133,7 @@ function SidebarInner() {
                                 href={lessonItem.href}
                                 className={`lx-subnav-item lx-subnav-lesson${isLessonCurrent ? ' is-current' : ''}`}
                                 aria-current={isLessonCurrent ? 'page' : undefined}
+                                onClick={() => beginNavigation(lessonItem.href)}
                               >
                                 {lessonItem.label}
                                 {isLessonCurrent && <small>Đang học</small>}

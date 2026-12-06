@@ -12,7 +12,15 @@ Tài liệu này là **hướng dẫn chuẩn bắt buộc** dành cho AI Agent 
     - FlipHTML5 dự phòng (ảnh `.webp` sạch): `https://online.fliphtml5.com/Leo_Ebooks/zvwq/` (xuất ảnh `.webp` trực tiếp từng trang sách vào `public/lessons/hsk1-lesson<N>/page-XXX.webp`; quy đổi chỉ số trang `printedPage = flipIndex - 14`).
   - **Nguồn sách bài tập HSK 1 (《新HSK教程 1 学练手册》 Workbook — FlipHTML5):** `https://online.fliphtml5.com/zpmay/fuqd/`.
   - **Nguồn Audio phòng thu gốc HSK 1 (MP3):** `https://audiotiengtrung.com/audio-giao-trinh-chuan-hsk-1-ban-3-0/` — mục *Audio Giáo trình chuẩn HSK 1 New (HSK 3.0)* (lưu vào `public/audio/hsk1/<N>-<track>.mp3` và đăng ký tại `src/data/hsk1OfficialAudio.ts`).
-- **Cấu trúc mỗi bài học:** Gồm đúng **6 Slide tương tác** thống nhất:
+  - **Nguồn chính thức khóa học HSK 2 (《新HSK教程 2》 — Baulchino New HSK 2026):**
+    - Trang tổng hợp sách New HSK 2026: `https://www.baulchino.com/new-hsk-books-2026`
+    - Giáo trình gốc (Textbook PDF, 15 bài, trang `001–140`, `printedPage = pdfPage - 16`): `https://cdn.baulchino.com/new-hsk-books/hsk-course-2.pdf` (trích xuất từng trang `.jpg` vào `public/lessons/hsk2-lesson<N>/page-XXX.jpg`).
+    - Sách bài tập (Workbook PDF): `https://cdn.baulchino.com/new-hsk-books/hsk-course-2-workbook.pdf`
+    - Sách tập viết chữ Hán (Writing PDF): `https://cdn.baulchino.com/new-hsk-books/hsk-course-2-writing.pdf`
+    - Nguồn Audio phòng thu gốc HSK 2 (120 track MP3 `1-1.mp3` .. `15-8.mp3`, 8 track/bài): `https://www.baulchino.com/new-hsk-audios-2026#hsk-2` (gói ZIP `https://cdn.baulchino.com/new-hsk-books-audios/HSK-2-textbook-audio-files.zip`, lưu vào `public/audio/hsk2/<N>-<track>.mp3` và đăng ký tại `src/data/hsk2OfficialAudio.ts`).
+- **Cấu trúc bài học:**
+  - **HSK 1:** Gồm đúng **6 Slide tương tác** thống nhất (`Bài khóa 1–3`, `Bảng Từ vựng`, `Vè luyện âm / Trứng phục sinh`, `Kiểm tra & Tổng kết`).
+  - **HSK 2:** Gồm đúng **7 Slide tương tác** thống nhất (vì mỗi bài 《新HSK教程 2》 có **4 bài khóa**: 3 bài hội thoại `课文 1–3` + 1 bài tự sự `课文 4 叙述体`, kèm `Bảng Từ vựng & Nét viết`, `Hoạt động lớp học & Trứng phục sinh`, `Bài tập tổng hợp & Kiểm tra`), nạp động theo từng bài từ Server Component (`loadHsk2Lesson`) để giữ bundle `/learn` gọn nhẹ.
   1. **Slide 1 — Mục tiêu & Bài khóa 1 (`课文 1`)**: Mục tiêu bài học (Trung – Pinyin – Việt – Anh), hình minh họa cắt từ trang sách gốc, hội thoại có loa từng câu + audio gốc MP3, hộp Từ mới (`生词`), mẹo Tiểu Ngữ (`小语助力`), điểm ngữ pháp (`小语讲堂` nếu có), hoạt động luyện tập.
   2. **Slide 2 — Bài khóa 2 (`课文 2`)**: Cấu trúc tương tự Slide 1.
   3. **Slide 3 — Bài khóa 3 (`课文 3`)**: Cấu trúc tương tự Slide 1.

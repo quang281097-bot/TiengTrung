@@ -42,7 +42,6 @@ export const learner = {
 export const todayLabel = 'Thứ Hai, 23/11/2026';
 
 export const primaryNav: NavLink[] = [
-  { id: 'account', label: 'Tài khoản', href: '/profile', icon: 'user' },
   { id: 'home', label: 'Trang chủ', href: '/', icon: 'home' },
   { id: 'learn', label: 'Học ngay', href: '/learn', icon: 'play' },
 ];
@@ -62,7 +61,19 @@ export const courseLevels: CourseLevel[] = [
       };
     }),
   },
-  { id: 'hsk2', label: 'HSK 2', href: '/learn?level=2', locked: true },
+  {
+    id: 'hsk2',
+    label: 'HSK 2',
+    href: '/learn?level=2&lesson=1',
+    lessons: Array.from({ length: 15 }, (_, index) => {
+      const lessonNumber = index + 1;
+      return {
+        id: `hsk2-lesson-${lessonNumber}`,
+        label: `Bài ${lessonNumber}`,
+        href: `/learn?level=2&lesson=${lessonNumber}`,
+      };
+    }),
+  },
   { id: 'hsk3', label: 'HSK 3', href: '/learn?level=3', locked: true },
   { id: 'hsk4', label: 'HSK 4', href: '/learn?level=4', locked: true },
   { id: 'hsk5', label: 'HSK 5', href: '/learn?level=5', locked: true },
@@ -147,7 +158,7 @@ export const currentCourse = {
   title: 'HSK 1 · Nhập môn',
   lessonsDone: 0,
   lessonsTotal: 15,
-  previous: 'HSK 2–6 đang được biên soạn',
+  previous: 'HSK 2 đã mở (15 bài) · HSK 3–6 đang biên soạn',
   roadmapLabel: 'Tiếp tục HSK 1',
   href: '/learn?level=1&lesson=1',
 };

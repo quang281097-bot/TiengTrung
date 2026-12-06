@@ -22,10 +22,11 @@ export default function TopHeader() {
   const router = useRouter();
   const isHome = pathname === '/' || pathname === '/dashboard';
   const title = pageTitles[pathname];
-  const { isCollapsed, toggleSidebar } = useSidebar();
+  const { isCollapsed, toggleSidebar, pendingHref } = useSidebar();
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -60,6 +61,7 @@ export default function TopHeader() {
 
   return (
     <header className="lx-topbar">
+      {pendingHref && <div className="lx-route-progress" aria-hidden="true" />}
       <div className="lx-topbar-left">
         <button
           type="button"
@@ -137,8 +139,14 @@ export default function TopHeader() {
         </div>
 
         {user ? (
-          <>
-            <Link href="/profile" className="lx-user" aria-label={`Tài khoản của ${user.displayName}`}>
+          <div className="lx-user-wrap">
+            <button
+              type="button"
+              className="lx-user"
+              aria-label={`Mở menu tài khoản của ${user.displayName}`}
+              aria-expanded={userMenuOpen}
+              onClick={() => setUserMenuOpen((open) => !open)}
+            >
               <span className="lx-user-avatar" aria-hidden="true">
                 {getInitial(user.displayName)}
               </span>
@@ -146,16 +154,30 @@ export default function TopHeader() {
                 <span className="lx-user-name">{user.displayName}</span>
                 <span className="lx-user-role">{user.role === 'admin' ? 'Quản trị viên' : 'Học viên'}</span>
               </span>
-            </Link>
-            <button
-              type="button"
-              className="lx-auth-button lx-auth-logout"
-              onClick={handleLogout}
-              disabled={isLoggingOut}
-            >
-              {isLoggingOut ? 'Đang thoát...' : 'Đăng xuất'}
+              <Icon name="chevron-down" size={14} />
             </button>
-          </>
+            {userMenuOpen && (
+              <div className="lx-user-popover" role="menu" aria-label="Menu tài khoản">
+                <Link href="/profile" role="menuitem" onClick={() => setUserMenuOpen(false)}>
+                  <Icon name="user" size={16} />
+                  <span>Hồ sơ cá nhân</span>
+                </Link>
+                <Link href="/settings" role="menuitem" onClick={() => setUserMenuOpen(false)}>
+                  <Icon name="settings" size={16} />
+                  <span>Cài đặt</span>
+                </Link>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={handleLogout}
+                  disabled={isLoggingOut}
+                >
+                  <Icon name="logout" size={16} />
+                  <span>{isLoggingOut ? 'Đang thoát...' : 'Đăng xuất'}</span>
+                </button>
+              </div>
+            )}
+          </div>
         ) : (
           <Link href="/login" className="lx-auth-button lx-auth-login">
             Đăng nhập
