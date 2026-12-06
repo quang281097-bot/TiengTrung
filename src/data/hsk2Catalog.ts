@@ -166,14 +166,10 @@ export async function loadHsk2Lesson(lessonNumber: SupportedHsk2LessonNumber): P
     case 10:
       return (await import('./hsk2Lesson10Data')).HSK2_LESSON_10_BUNDLE;
     case 11:
-      return (await import('./hsk2Lesson11Data')).HSK2_LESSON_11_BUNDLE;
     case 12:
-      return (await import('./hsk2Lesson12Data')).HSK2_LESSON_12_BUNDLE;
     case 13:
-      return (await import('./hsk2Lesson13Data')).HSK2_LESSON_13_BUNDLE;
     case 14:
-      return (await import('./hsk2Lesson14Data')).HSK2_LESSON_14_BUNDLE;
     case 15:
-      return (await import('./hsk2Lesson15Data')).HSK2_LESSON_15_BUNDLE;
+      throw new Error(`Bài HSK 2 ${lessonNumber} đang được biên soạn`);
   }
 }

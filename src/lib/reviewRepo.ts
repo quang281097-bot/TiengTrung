@@ -38,13 +38,13 @@ export type ReviewPageData = {
 };
 
 const HSK_NOTEBOOK_META: Record<number, { title: string; subtitle: string; badge: string }> = {
-  1: { title: 'Sổ tay HSK 1', subtitle: '500+ từ vựng giao tiếp sơ cấp nền tảng (Chuẩn Hanzii HSK 3.0)', badge: 'HSK 1' },
+  1: { title: 'Sổ tay HSK 1', subtitle: '500+ từ vựng giao tiếp sơ cấp nền tảng', badge: 'HSK 1' },
   2: { title: 'Sổ tay HSK 2', subtitle: '750+ từ vựng sinh hoạt & hội thoại hàng ngày', badge: 'HSK 2' },
   3: { title: 'Sổ tay HSK 3', subtitle: '950+ từ vựng trung cấp & giao tiếp công việc', badge: 'HSK 3' },
   4: { title: 'Sổ tay HSK 4', subtitle: '980+ từ vựng thảo luận chuyên đề & xã hội', badge: 'HSK 4' },
   5: { title: 'Sổ tay HSK 5', subtitle: '1.440+ từ vựng báo chí, văn hóa & học thuật', badge: 'HSK 5' },
   6: { title: 'Sổ tay HSK 6', subtitle: '1.210+ từ vựng cao cấp & diễn đạt tinh tế', badge: 'HSK 6' },
-  7: { title: 'Sổ tay HSK 7-9', subtitle: '5.610+ từ vựng & thành ngữ HSK 3.0 Cao cấp (Chuẩn Hanzii)', badge: 'HSK 7-9' },
+  7: { title: 'Sổ tay HSK 7-9', subtitle: '5.610+ từ vựng & thành ngữ HSK 3.0 Cao cấp', badge: 'HSK 7-9' },
 };
 
 export async function getReviewPageData(userId?: string): Promise<ReviewPageData> {

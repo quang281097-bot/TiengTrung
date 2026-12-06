@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from 'react';
 import { HSK2_CATALOG, HSK2_CATALOG_LIST } from '../../data/hsk2Catalog';
 import { HSK2_OFFICIAL_AUDIO_TRACKS, getOfficialHsk2LessonTracks } from '../../data/hsk2OfficialAudio';
 import {
-  HSK2_OFFICIAL_RESOURCES,
   type CropRect,
   type Hsk1CharacterBreakdown,
   type Hsk1GrammarPoint,
@@ -580,15 +579,6 @@ export default function Hsk2LessonSlides({
             aria-label={`Thanh tua Audio gốc ${trackMeta.fileName}`}
           />
         </div>
-
-        <a
-          href={trackMeta.localSrc}
-          download={`hsk2-${trackMeta.fileName}`}
-          className="tb-official-download"
-          title={`Tải file ${trackMeta.fileName}`}
-        >
-          ⬇ MP3
-        </a>
       </div>
     );
   };
@@ -1785,13 +1775,10 @@ export default function Hsk2LessonSlides({
           {quiz.map((item, idx) => (
             <QuizQuestion
               key={item.id}
-              item={item}
+              question={item}
               index={idx}
-              selected={quizAnswers[item.id] ?? null}
+              selected={quizAnswers[item.id]}
               onSelect={(choiceIndex) => setQuizAnswers((prev) => ({ ...prev, [item.id]: choiceIndex }))}
-              speech={speech}
-              showPinyin={showPinyin}
-              showMeaning={showMeaning}
             />
           ))}
         </div>
@@ -1803,29 +1790,37 @@ export default function Hsk2LessonSlides({
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <Icon name="book" size={18} />
             <div>
-              <strong>Luyện tập thêm với Sách Bài tập &amp; Sách Tập viết HSK 2 chính thức:</strong>
+              <strong>Luyện tập thêm từ vựng &amp; viết chữ Hán Bài {formatLessonNum(meta.lessonNumber)}:</strong>
               <p style={{ margin: '2px 0 0' }}>
-                Tải hoặc mở trực tiếp bộ PDF <em>Workbook</em> &amp; <em>Writing Book</em> chuẩn HSK 3.0 của khóa học.
+                Lưu toàn bộ từ mới vào bộ Flashcard ôn tập hoặc in phiếu A4 luyện viết Ô Mễ theo đúng thứ tự nét.
               </p>
             </div>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            <a
-              href={HSK2_OFFICIAL_RESOURCES.workbookPdfUrl}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
               className="lx-button lx-button-ghost"
+              onClick={() => void handleAddAllToFlashcard()}
+              disabled={isSavingFlashcards}
             >
-              📘 Sách bài tập (PDF)
-            </a>
-            <a
-              href={HSK2_OFFICIAL_RESOURCES.writingPdfUrl}
-              target="_blank"
-              rel="noreferrer"
+              <Icon name="layers" size={15} />
+              {isSavingFlashcards ? 'Đang tạo Flashcard…' : 'Ôn Flashcard bài này'}
+            </button>
+            <button
+              type="button"
               className="lx-button lx-button-ghost"
+              onClick={() => {
+                const chars = Array.from(
+                  new Set(
+                    vocabulary.flatMap((word) => Array.from(word.hanzi).filter((c) => /[\u3400-\u9fff\uF900-\uFAFF]/.test(c))),
+                  ),
+                ).join('');
+                router.push(`/writing?chars=${encodeURIComponent(chars)}`);
+              }}
             >
-              ✍️ Sách tập viết (PDF)
-            </a>
+              <Icon name="pen" size={15} />
+              In phiếu A4 luyện chữ
+            </button>
           </div>
         </div>
         {completionError && <p className="lx-error-text">{completionError}</p>}
@@ -1851,30 +1846,6 @@ export default function Hsk2LessonSlides({
           <Link href="/learn?level=1&lesson=1" className="tb-lesson-tab">
             ← Khóa HSK 1
           </Link>
-          <a
-            href={HSK2_OFFICIAL_RESOURCES.textbookPdfUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="tb-lesson-tab"
-          >
-            📖 Giáo trình PDF
-          </a>
-          <a
-            href={HSK2_OFFICIAL_RESOURCES.workbookPdfUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="tb-lesson-tab"
-          >
-            📘 Bài tập PDF
-          </a>
-          <a
-            href={HSK2_OFFICIAL_RESOURCES.writingPdfUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="tb-lesson-tab"
-          >
-            ✍️ Tập viết PDF
-          </a>
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, width: '100%', marginTop: 6 }}>

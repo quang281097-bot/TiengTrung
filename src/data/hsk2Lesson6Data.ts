@@ -884,7 +884,7 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
     activities: [
       {
         zh: '听两遍对话，选择正确答案：（1）王一雪和刘明要准备什么礼物？（C 画笔）（2）王一雪什么时候去买礼物？（B 明天上午）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
+        pinyin: "Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá'àn.",
         vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Vương Nhất Tuyết và Lưu Minh định chuẩn bị quà gì? (Đáp án: C 画笔) (2) Khi nào Vương Nhất Tuyết đi mua quà? (Đáp án: B 明天上午).',
         en: 'Listen to the dialogue twice and choose the correct answer.',
       },
@@ -1022,9 +1022,9 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
     ],
     activities: [
       {
-        zh: '听两遍对话，选择正确答案：（1）刘小雪想画什么？（B 黑色的猫）（2）刘小明想画什么？（C 姐姐）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Lưu Tiểu Tuyết muốn vẽ gì? (Đáp án: B 黑色的猫 — chú ý trong bài là chó đen và mèo trắng, kiểm tra theo audio 6-3) (2) Lưu Tiểu Minh muốn vẽ gì? (Đáp án: C 姐姐).',
+        zh: '听两遍对话，选择正确答案：（1）刘小雪想画什么？（A 黑色的狗）（2）刘小明想画什么？（C 姐姐）',
+        pinyin: "Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá'àn.",
+        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Lưu Tiểu Tuyết muốn vẽ gì? (Đáp án: A 黑色的狗 — Tiểu Tuyết muốn vẽ chó đen và mèo trắng) (2) Lưu Tiểu Minh muốn vẽ gì? (Đáp án: C 姐姐).',
         en: 'Listen to the dialogue twice and choose the correct answer.',
       },
       {
@@ -1168,7 +1168,7 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
     activities: [
       {
         zh: '听两遍对话，选择正确答案：（1）今天的东西都是谁爱吃的？（C 小雪）（2）他们吃完饭要做什么？（C 出去玩）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
+        pinyin: "Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá'àn.",
         vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Đồ ăn hôm nay đều là món ai thích ăn? (Đáp án: C 小雪) (2) Ăn cơm xong họ sẽ làm gì? (Đáp án: C 出去玩).',
         en: 'Listen to the dialogue twice and choose the correct answer.',
       },
@@ -1267,7 +1267,7 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
       },
       {
         zh: '朗读课文，读后选择正确答案：（1）今天他们一起做什么了？（A 看电影）（2）孩子们明天为什么要晚点儿起床？（B 不上学）',
-        pinyin: 'Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá’àn.',
+        pinyin: "Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá'àn.",
         vi: 'Đọc to bài khóa rồi chọn đáp án đúng: (1) A 看电影. (2) B 不上学.',
         en: 'Read the text and then choose the correct answer.',
       },

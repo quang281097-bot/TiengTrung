@@ -807,16 +807,7 @@ export default function HskExamCenter() {
                   1. Chọn đề thi HSK 5 ({HSK5_EXAM_SUMMARIES.length}/12 đề chuẩn Hanban)
                 </h2>
                 <p className="hsk-card-sub">
-                  Đủ cả 12 đề chính thức (1.200 câu + 12 file MP3 gốc) từ{' '}
-                  <a
-                    href="http://nguyenkhoi.edu.vn/full-bo-de-luyen-thi-hsk-5-chuan-hanban"
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ color: 'var(--lx-forest, #1f4334)', fontWeight: 700 }}
-                  >
-                    nguyenkhoi.edu.vn
-                  </a>
-                  . Nhấn 1 lần để chọn đề, nhấn đúp để vào thi ngay.
+                  Đủ cả 12 đề chính thức (1.200 câu + 12 file nghe chuẩn Hanban). Nhấn 1 lần để chọn đề, nhấn đúp để vào thi ngay.
                 </p>
               </div>
               <span className="hsk-code-pill">
@@ -889,7 +880,7 @@ export default function HskExamCenter() {
                       )}
 
                       <div className="hsk-tile-meta">
-                        <span>100 câu · MP3 gốc</span>
+                        <span>100 câu · Có file nghe</span>
                         {item.hasTranscript && <span className="hsk-tile-tag">Lời thoại</span>}
                       </div>
                     </button>
@@ -920,24 +911,8 @@ export default function HskExamCenter() {
                 <span style={{ fontSize: 12.5, color: '#334155' }} lang="zh-CN">
                   {selectedSummary.q99TopicHintVi}
                 </span>
-                <div className="hsk-archive-links" style={{ marginTop: 2 }}>
-                  <a
-                    className="hsk-mini-link"
-                    href={selectedSummary.pdfDriveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    PDF gốc <Icon name="external" size={12} />
-                  </a>
-                  <a
-                    className="hsk-mini-link"
-                    href={selectedSummary.mp3DriveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    MP3 gốc <Icon name="external" size={12} />
-                  </a>
-                  {selectedStats && (
+                {selectedStats && (
+                  <div className="hsk-archive-links" style={{ marginTop: 2 }}>
                     <button
                       type="button"
                       className="hsk-mini-link is-primary"
@@ -945,8 +920,8 @@ export default function HskExamCenter() {
                     >
                       Xem lại lần gần nhất
                     </button>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
 
               {/* Full Test vs Individual Sections */}

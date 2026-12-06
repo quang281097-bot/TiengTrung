@@ -1546,7 +1546,7 @@ export const HSK2_L7_SLIDE_META: Hsk2SlideMeta[] = [
     id: 'hsk2-l7-s5',
     badge: 'Slide 5 / 7 · 生词表',
     title: 'Bảng Từ vựng & Nét viết',
-    subtitle: '15 từ mới & 18 chữ Hán đối chiếu bút thuận 1-1 chuẩn hanzi-writer',
+    subtitle: '15 từ mới & 18 chữ Hán đối chiếu bút thuận 1-1 (Trang 056–063)',
   },
   {
     id: 'hsk2-l7-s6',

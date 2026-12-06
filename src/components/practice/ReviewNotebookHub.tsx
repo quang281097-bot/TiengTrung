@@ -291,7 +291,7 @@ function BatchMultiSelectDropdown({
             </label>
 
             {visibleBatchList.map((item) => {
-              const checked = !useAllBatches && selectedBatchIndices.includes(item.bIdx);
+              const checked = useAllBatches || selectedBatchIndices.includes(item.bIdx);
               return (
                 <label
                   key={item.bIdx}
@@ -1397,9 +1397,13 @@ export default function ReviewNotebookHub({
                   onSelectAll={() => {
                     const next = !fcUseAllBatches;
                     setFcUseAllBatches(next);
-                    if (!next && fcSelectedBatchIndices.length === 0) {
-                      setFcSelectedBatchIndices([batchIndex]);
-                    }
+                    setFcSelectedBatchIndices(
+                      next
+                        ? Array.from({ length: totalBatches }, (_, batchIdx) => batchIdx)
+                        : fcSelectedBatchIndices.length > 0
+                          ? [fcSelectedBatchIndices[0]]
+                          : [batchIndex],
+                    );
                     setFcIndex(0);
                     setFcFlipped(false);
                     setPronIndex(0);
@@ -1408,6 +1412,21 @@ export default function ReviewNotebookHub({
                     resetQuiz();
                   }}
                   onToggleBatch={(bIdx) => {
+                    if (fcUseAllBatches) {
+                      const next = Array.from({ length: totalBatches }, (_, index) => index).filter(
+                        (index) => index !== bIdx,
+                      );
+                      setFcUseAllBatches(false);
+                      setBatchIndex(bIdx === 0 ? 1 : 0);
+                      setFcSelectedBatchIndices(next.length > 0 ? next : [0]);
+                      setFcIndex(0);
+                      setFcFlipped(false);
+                      setPronIndex(0);
+                      setWriteWordIdx(0);
+                      setWriteCharIdx(0);
+                      resetQuiz();
+                      return;
+                    }
                     setFcUseAllBatches(false);
                     setBatchIndex(bIdx);
                     setFcSelectedBatchIndices((prev) => {
@@ -1540,7 +1559,7 @@ export default function ReviewNotebookHub({
       )}
 
       {/* ========================================================================
-          MÀN 0: CHI TIẾT SỔ TAY TỪ VỰNG (Chuẩn Hanzii Notebook Detail)
+          MÀN 0: CHI TIẾT SỔ TAY TỪ VỰNG
           ======================================================================== */}
       {activeMode === 'list' && currentDeck && (
         <section className="rv-panel">
@@ -2572,10 +2591,25 @@ export default function ReviewNotebookHub({
                 onSelectAll={() => {
                   const next = !fcUseAllBatches;
                   setFcUseAllBatches(next);
-                  if (!next && fcSelectedBatchIndices.length === 0) setFcSelectedBatchIndices([0]);
+                  setFcSelectedBatchIndices(
+                    next
+                      ? Array.from({ length: totalBatches }, (_, batchIdx) => batchIdx)
+                      : fcSelectedBatchIndices.length > 0
+                        ? [fcSelectedBatchIndices[0]]
+                        : [0],
+                  );
                   setFcIndex(0);
                 }}
                 onToggleBatch={(batchIdx) => {
+                  if (fcUseAllBatches) {
+                    const next = Array.from({ length: totalBatches }, (_, index) => index).filter(
+                      (index) => index !== batchIdx,
+                    );
+                    setFcUseAllBatches(false);
+                    setFcSelectedBatchIndices(next.length > 0 ? next : [0]);
+                    setFcIndex(0);
+                    return;
+                  }
                   setFcUseAllBatches(false);
                   setFcSelectedBatchIndices((current) => {
                     if (current.includes(batchIdx)) {
