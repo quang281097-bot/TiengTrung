@@ -4032,20 +4032,100 @@ button.lx-button {
 /* ---------- Thanh chuyển nhanh Bài 1 / Bài 3 & Tiểu Ngữ Giảng Đường (小语讲堂) ---------- */
 .tb-lesson-switcher {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
   padding: 10px 16px;
   border: 1px solid var(--lx-line);
   border-radius: 12px;
   background: var(--lx-surface);
 }
 
+.tb-switcher-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tb-switcher-current {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tb-switcher-current > strong {
+  overflow: hidden;
+  color: var(--lx-ink);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .tb-switcher-label {
   font-size: 12px;
   font-weight: 700;
   color: var(--lx-ink-soft);
-  margin-right: 4px;
+}
+
+.tb-switcher-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid var(--lx-line);
+  border-radius: 9px;
+  background: #fffaf0;
+  color: var(--lx-forest);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tb-switcher-toggle svg {
+  transition: transform 0.18s ease;
+}
+
+.tb-switcher-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.tb-switcher-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-top: 2px;
+}
+
+.tb-switcher-list[hidden] {
+  display: none;
+}
+
+.tb-switcher-list .tb-lesson-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--lx-line);
+  border-radius: 999px;
+  background: #fdf9f4;
+  color: var(--lx-ink);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.tb-switcher-list .tb-lesson-tab.is-current {
+  border-color: var(--lx-forest);
+  background: var(--lx-forest);
+  color: #fff;
 }
 
 .tb-switcher-pill {

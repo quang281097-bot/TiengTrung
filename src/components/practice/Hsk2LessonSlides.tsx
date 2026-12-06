@@ -372,6 +372,7 @@ export default function Hsk2LessonSlides({
 
   const [slideIndex, setSlideIndex] = useState(0);
   const [visitedSlides, setVisitedSlides] = useState<number[]>([0]);
+  const [isLessonMenuOpen, setIsLessonMenuOpen] = useState(false);
   const [isCompletionView, setIsCompletionView] = useState(false);
   const [isSavingFlashcards, setIsSavingFlashcards] = useState(false);
   const [showPinyin, setShowPinyin] = useState(true);
@@ -1839,16 +1840,27 @@ export default function Hsk2LessonSlides({
     <div className="tb-slides-wrapper">
       {/* Thanh chọn nhanh Bài 01–15 của HSK 2 + chuyển khóa HSK 1 + tài liệu gốc */}
       <nav className="tb-lesson-switcher" aria-label="Chuyển đổi giữa các bài học HSK 2">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', width: '100%' }}>
-          <span className="tb-slide-badge" style={{ background: '#c2410c', color: '#fff' }}>
-            《新HSK教程 2》 · 15 Bài
-          </span>
+        <div className="tb-switcher-header">
+          <div className="tb-switcher-current">
+            <span className="tb-switcher-label">《新HSK教程 2》 · 15 Bài</span>
+            <strong>Bài {formatLessonNum(lessonNumber)} · {meta.titleVi}</strong>
+          </div>
           <Link href="/learn?level=1&lesson=1" className="tb-lesson-tab">
             ← Khóa HSK 1
           </Link>
+          <button
+            type="button"
+            className="tb-switcher-toggle"
+            aria-expanded={isLessonMenuOpen}
+            aria-controls="hsk2-lesson-menu"
+            onClick={() => setIsLessonMenuOpen((open) => !open)}
+          >
+            {isLessonMenuOpen ? 'Thu gọn bài học' : 'Chọn bài học'}
+            <Icon name="chevron-down" size={16} />
+          </button>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, width: '100%', marginTop: 6 }}>
+        <div id="hsk2-lesson-menu" className="tb-switcher-list" hidden={!isLessonMenuOpen}>
           {HSK2_CATALOG_LIST.map((entry) => {
             const isCurrent = entry.lessonNumber === lessonNumber;
             return (

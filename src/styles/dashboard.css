@@ -418,6 +418,27 @@ body:has(.lx-shell) {
   list-style: none;
 }
 
+.lx-subnav-children[hidden] {
+  display: none;
+}
+
+.lx-subnav-children:not([hidden]) {
+  max-height: 210px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 241, 213, 0.28) transparent;
+}
+
+.lx-subnav-children::-webkit-scrollbar {
+  width: 4px;
+}
+
+.lx-subnav-children::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 241, 213, 0.28);
+}
+
 .lx-subnav-lesson {
   padding-top: 5px;
   padding-bottom: 5px;

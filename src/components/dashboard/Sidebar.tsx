@@ -37,7 +37,7 @@ function SidebarInner() {
   const searchParams = useSearchParams();
   const [coursesOpen, setCoursesOpen] = useState(true);
   const activeLevel = pathname === '/learn' ? searchParams.get('level') ?? '1' : searchParams.get('level');
-  const [hsk1LessonsOpen, setHsk1LessonsOpen] = useState(pathname === '/learn' && activeLevel === '1');
+  const [openLessonLevel, setOpenLessonLevel] = useState<string | null>(null);
   const { isCollapsed, toggleSidebar, beginNavigation } = useSidebar();
   const coursesActive = pathname === '/lessons' || pathname === '/learn';
   const activeLesson = pathname === '/learn' && activeLevel === '1' ? searchParams.get('lesson') ?? '1' : null;
@@ -113,18 +113,24 @@ function SidebarInner() {
                       {level.lessons && (
                         <button
                           type="button"
-                          className={`lx-course-expand${hsk1LessonsOpen ? ' is-open' : ''}`}
-                          aria-expanded={hsk1LessonsOpen}
-                          aria-controls="lx-hsk1-lessons"
-                          aria-label={`${hsk1LessonsOpen ? 'Thu gọn' : 'Mở'} các bài HSK 1`}
-                          onClick={() => setHsk1LessonsOpen((open) => !open)}
+                          className={`lx-course-expand${openLessonLevel === level.id ? ' is-open' : ''}`}
+                          aria-expanded={openLessonLevel === level.id}
+                          aria-controls={`lx-${level.id}-lessons`}
+                          aria-label={`${openLessonLevel === level.id ? 'Thu gọn' : 'Mở'} các bài ${level.label}`}
+                          onClick={() =>
+                            setOpenLessonLevel((openLevel) => (openLevel === level.id ? null : level.id))
+                          }
                         >
                           <Icon name="chevron-down" size={14} />
                         </button>
                       )}
                     </div>
                     {level.lessons && (
-                      <ul id="lx-hsk1-lessons" className="lx-subnav-children" hidden={!hsk1LessonsOpen}>
+                      <ul
+                        id={`lx-${level.id}-lessons`}
+                        className="lx-subnav-children"
+                        hidden={openLessonLevel !== level.id}
+                      >
                         {level.lessons.map((lessonItem) => {
                           const isLessonCurrent = lessonItem.href.endsWith(`lesson=${activeLesson}`);
                           return (

@@ -185,7 +185,11 @@ async function seedAllHanziiHsk() {
            FROM input
            JOIN upserted_words word USING (hanzi, pinyin)
            ON CONFLICT (word_id, meaning_vi) DO UPDATE
-             SET part_of_speech = COALESCE(EXCLUDED.part_of_speech, tu_vung_nghia.part_of_speech)
+             SET part_of_speech = CASE
+               WHEN EXCLUDED.part_of_speech IN ('Chưa phân loại', 'Từ vựng')
+                 THEN tu_vung_nghia.part_of_speech
+               ELSE EXCLUDED.part_of_speech
+             END
            RETURNING word_id AS id`,
           [hanzis, pinyins, meanings, posList, levels],
         );

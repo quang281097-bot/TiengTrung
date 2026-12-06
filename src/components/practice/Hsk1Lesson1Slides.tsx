@@ -1064,6 +1064,7 @@ export default function Hsk1Lesson1Slides({
 
   const [slideIndex, setSlideIndex] = useState(0);
   const [visitedSlides, setVisitedSlides] = useState<number[]>([0]);
+  const [isLessonMenuOpen, setIsLessonMenuOpen] = useState(false);
   const [isCompletionView, setIsCompletionView] = useState(false);
   const [isSavingFlashcards, setIsSavingFlashcards] = useState(false);
   const [showPinyin, setShowPinyin] = useState(true);
@@ -2834,19 +2835,36 @@ export default function Hsk1Lesson1Slides({
     <div className="tb-deck-wrapper">
       {/* Thanh chuyển nhanh Bài 1–10 trong giáo trình 《新HSK教程 1》 */}
       <nav className="tb-lesson-switcher" aria-label="Chọn bài học HSK 1 (3.0)">
-        <span className="tb-switcher-label">Giáo trình 《新HSK教程 1》:</span>
-        {SUPPORTED_HSK1_LESSONS.map((num) => {
-          const item = ALL_LESSON_BUNDLES[num].meta;
-          return (
-            <Link
-              key={num}
-              href={`/learn?level=1&lesson=${num}`}
-              className={`tb-switcher-pill${bundle.lessonNumber === num ? ' is-active' : ''}`}
-            >
-              <strong>Bài {formatLessonNum(num)}:</strong> <span lang="zh-CN">{item.titleZh}</span> ({item.titleVi})
-            </Link>
-          );
-        })}
+        <div className="tb-switcher-header">
+          <div className="tb-switcher-current">
+            <span className="tb-switcher-label">Giáo trình 《新HSK教程 1》</span>
+            <strong>Bài {formatLessonNum(bundle.lessonNumber)} · {meta.titleVi}</strong>
+          </div>
+          <button
+            type="button"
+            className="tb-switcher-toggle"
+            aria-expanded={isLessonMenuOpen}
+            aria-controls="hsk1-lesson-menu"
+            onClick={() => setIsLessonMenuOpen((open) => !open)}
+          >
+            {isLessonMenuOpen ? 'Thu gọn bài học' : 'Chọn bài học'}
+            <Icon name="chevron-down" size={16} />
+          </button>
+        </div>
+        <div id="hsk1-lesson-menu" className="tb-switcher-list" hidden={!isLessonMenuOpen}>
+          {SUPPORTED_HSK1_LESSONS.map((num) => {
+            const item = ALL_LESSON_BUNDLES[num].meta;
+            return (
+              <Link
+                key={num}
+                href={`/learn?level=1&lesson=${num}`}
+                className={`tb-switcher-pill${bundle.lessonNumber === num ? ' is-active' : ''}`}
+              >
+                <strong>Bài {formatLessonNum(num)}:</strong> <span lang="zh-CN">{item.titleZh}</span> ({item.titleVi})
+              </Link>
+            );
+          })}
+        </div>
       </nav>
 
       {/* Danh sách toàn bộ Mục Audio gốc (MP3) của Bài học hiện tại */}

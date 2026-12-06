@@ -2689,7 +2689,7 @@ export default function ReviewNotebookHub({
             ) : (
               <>
             <div
-              className={`rv-flashcard-box${fcFlipped ? ' is-flipped' : ''}`}
+              className={`rv-flashcard-box is-${currentFlashcard.status}${fcFlipped ? ' is-flipped' : ''}`}
               onClick={() => setFcFlipped((v) => !v)}
               role="button"
               tabIndex={0}
@@ -2704,28 +2704,45 @@ export default function ReviewNotebookHub({
                 /* MẶT TRƯỚC THẺ FLASHCARD */
                 <div className="rv-fc-face is-front">
                   <div className="rv-fc-card-top">
-                    <span className="rv-fc-deck-tag">
-                      {currentDeck?.badge} · {currentFlashcard.partOfSpeech}
-                    </span>
-                    <span className={`rv-fc-status-dot is-${currentFlashcard.status}`}>
-                      {currentFlashcard.status === 'memorized'
-                        ? 'Đã thuộc'
-                        : currentFlashcard.status === 'learning'
-                          ? 'Đang ôn'
-                          : 'Chưa thuộc'}
-                    </span>
+                    <span className="rv-fc-deck-tag">{currentDeck?.badge}</span>
+                    <button
+                      type="button"
+                      className="rv-fc-speaker-btn"
+                      aria-label="Phát âm từ này"
+                      title="Phát âm"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        speech.speak(currentFlashcard.hanzi, {
+                          key: `fc-front-${currentFlashcard.id}`,
+                        });
+                      }}
+                    >
+                      <Icon name="volume" size={18} />
+                    </button>
                   </div>
 
                   <div className="rv-fc-center">
                     {!fcReverseFace ? (
                       <>
                         <h3 className="rv-fc-big-hanzi">{currentFlashcard.hanzi}</h3>
-                        {fcShowHint ? (
-                          <p className="rv-fc-hint-pinyin">[{currentFlashcard.pinyin}]</p>
-                        ) : (
+                        {fcShowHint && (
+                          <div className="rv-fc-hint-row" onClick={(e) => e.stopPropagation()}>
+                            <p className="rv-fc-hint-pinyin">[{currentFlashcard.pinyin}]</p>
+                            <button
+                              type="button"
+                              className="rv-fc-hint-btn"
+                              aria-pressed="true"
+                              onClick={() => setFcShowHint(false)}
+                            >
+                              Ẩn gợi ý
+                            </button>
+                          </div>
+                        )}
+                        {!fcShowHint && (
                           <button
                             type="button"
                             className="rv-fc-hint-btn"
+                            aria-pressed="false"
                             onClick={(e) => {
                               e.stopPropagation();
                               setFcShowHint(true);
@@ -2742,27 +2759,17 @@ export default function ReviewNotebookHub({
                       </>
                     )}
 
-                    <div
-                      className="rv-fc-audio-btns"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <button
-                        type="button"
-                        className="rv-btn-listen"
-                        onClick={() =>
-                          speech.speak(currentFlashcard.hanzi, {
-                            key: `fc-front-${currentFlashcard.id}`,
-                          })
-                        }
-                      >
-                        <Icon name="volume" size={18} />
-                        Phát âm
-                      </button>
-                    </div>
                   </div>
 
                   <div className="rv-fc-card-foot">
                     <span>Nhấn vào thẻ hoặc bấm phím Space để lật mặt sau ↻</span>
+                    <span className={`rv-fc-status-dot is-${currentFlashcard.status}`}>
+                      {currentFlashcard.status === 'memorized'
+                        ? 'Đã thuộc'
+                        : currentFlashcard.status === 'learning'
+                          ? 'Đang ôn'
+                          : 'Chưa thuộc'}
+                    </span>
                   </div>
                 </div>
               ) : (
@@ -2787,6 +2794,7 @@ export default function ReviewNotebookHub({
                     <div className="rv-fc-back-head">
                       <h3 className="rv-fc-back-hanzi">{currentFlashcard.hanzi}</h3>
                       <span className="rv-fc-back-pinyin">[{currentFlashcard.pinyin}]</span>
+                      <span className="rv-fc-part-of-speech">{currentFlashcard.partOfSpeech}</span>
                       <button
                         type="button"
                         className="rv-icon-btn"
@@ -2858,7 +2866,7 @@ export default function ReviewNotebookHub({
                 className="rv-srs-btn is-good"
                 onClick={() => handleFlashcardRate('good')}
               >
-                <strong>Đã nhớ</strong>
+                <strong>Đã thuộc</strong>
                 <span>2 ngày sau</span>
               </button>
               <button
@@ -2866,7 +2874,7 @@ export default function ReviewNotebookHub({
                 className="rv-srs-btn is-easy"
                 onClick={() => handleFlashcardRate('easy')}
               >
-                <strong>Thuộc làu</strong>
+                <strong>Thuộc lâu</strong>
                 <span>4 ngày sau</span>
               </button>
             </div>

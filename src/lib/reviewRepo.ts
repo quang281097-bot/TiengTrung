@@ -1,4 +1,6 @@
 import { DEMO_USER_ID, getPool } from './db';
+import { loadHsk2Lesson } from '../data/hsk2Catalog';
+import type { Hsk1VocabEntry } from '../data/hsk1Lesson1Data';
 
 export type ReviewWordExample = {
   hanzi: string;
@@ -47,6 +49,60 @@ const HSK_NOTEBOOK_META: Record<number, { title: string; subtitle: string; badge
   7: { title: 'Sổ tay HSK 7-9', subtitle: '5.610+ từ vựng & thành ngữ HSK 3.0 Cao cấp', badge: 'HSK 7-9' },
 };
 
+let curatedPartOfSpeechMapPromise: Promise<Map<string, string>> | null = null;
+
+function vocabularyKey(hanzi: string, pinyin: string): string {
+  return `${hanzi.trim()}|${pinyin.trim().toLowerCase().replace(/\s+/g, '')}`;
+}
+
+async function getCuratedPartOfSpeechMap(): Promise<Map<string, string>> {
+  if (!curatedPartOfSpeechMapPromise) {
+    curatedPartOfSpeechMapPromise = (async () => {
+      const hsk1Vocabularies = await Promise.all([
+        import('../data/hsk1Lesson1Data').then((module) => module.HSK1_L1_VOCABULARY),
+        import('../data/hsk1Lesson2Data').then((module) => module.HSK1_L2_VOCABULARY),
+        import('../data/hsk1Lesson3Data').then((module) => module.HSK1_L3_VOCABULARY),
+        import('../data/hsk1Lesson4Data').then((module) => module.HSK1_L4_VOCABULARY),
+        import('../data/hsk1Lesson5Data').then((module) => module.HSK1_L5_VOCABULARY),
+        import('../data/hsk1Lesson6Data').then((module) => module.HSK1_L6_VOCABULARY),
+        import('../data/hsk1Lesson7Data').then((module) => module.HSK1_L7_VOCABULARY),
+        import('../data/hsk1Lesson8Data').then((module) => module.HSK1_L8_VOCABULARY),
+        import('../data/hsk1Lesson9Data').then((module) => module.HSK1_L9_VOCABULARY),
+        import('../data/hsk1Lesson10Data').then((module) => module.HSK1_L10_VOCABULARY),
+        import('../data/hsk1Lesson11Data').then((module) => module.HSK1_L11_VOCABULARY),
+        import('../data/hsk1Lesson12Data').then((module) => module.HSK1_L12_VOCABULARY),
+        import('../data/hsk1Lesson13Data').then((module) => module.HSK1_L13_VOCABULARY),
+        import('../data/hsk1Lesson14Data').then((module) => module.HSK1_L14_VOCABULARY),
+        import('../data/hsk1Lesson15Data').then((module) => module.HSK1_L15_VOCABULARY),
+      ]);
+      const hsk2Bundles = await Promise.all(
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((lessonNumber) =>
+          loadHsk2Lesson(lessonNumber as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10),
+        ),
+      );
+      const map = new Map<string, string>();
+      const addVocabulary = (vocabulary: Hsk1VocabEntry[]) => {
+        for (const entry of vocabulary) {
+          if (entry.partOfSpeechVi.trim()) {
+            map.set(vocabularyKey(entry.hanzi, entry.pinyin), entry.partOfSpeechVi);
+          }
+        }
+      };
+
+      hsk1Vocabularies.forEach(addVocabulary);
+      hsk2Bundles.forEach((bundle) => addVocabulary(bundle.vocabulary));
+      return map;
+    })();
+  }
+  return curatedPartOfSpeechMapPromise;
+}
+
+function getPartOfSpeech(value: string | null | undefined, curatedValue?: string): string {
+  if (curatedValue) return curatedValue;
+  const partOfSpeech = value?.trim();
+  return !partOfSpeech || partOfSpeech === 'Chưa phân loại' ? 'Từ vựng' : partOfSpeech;
+}
+
 export async function getReviewPageData(userId?: string): Promise<ReviewPageData> {
   const pool = getPool();
   const effectiveUserId = userId ?? DEMO_USER_ID;
@@ -86,9 +142,15 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
                     SELECT s.part_of_speech
                     FROM tu_vung_nghia s
                     WHERE s.word_id = w.id
-                    ORDER BY s.position, s.id
+                    ORDER BY CASE
+                               WHEN s.part_of_speech IS NULL
+                                 OR btrim(s.part_of_speech) = ''
+                                 OR s.part_of_speech IN ('Từ vựng', 'Chưa phân loại')
+                               THEN 1 ELSE 0
+                             END,
+                             s.position, s.id
                     LIMIT 1
-                  ), 'Từ vựng') AS "partOfSpeech",
+                  ), 'Chưa phân loại') AS "partOfSpeech",
                   COALESCE(w.hsk_level, 1) AS "hskLevel"
            FROM tu_vung w
            WHERE w.hsk_level IS NOT NULL
@@ -131,9 +193,15 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
                     SELECT s.part_of_speech
                     FROM tu_vung_nghia s
                     WHERE s.word_id = w.id
-                    ORDER BY s.position, s.id
+                    ORDER BY CASE
+                               WHEN s.part_of_speech IS NULL
+                                 OR btrim(s.part_of_speech) = ''
+                                 OR s.part_of_speech IN ('Từ vựng', 'Chưa phân loại')
+                               THEN 1 ELSE 0
+                             END,
+                             s.position, s.id
                     LIMIT 1
-                  ), 'Từ vựng') AS "partOfSpeech",
+                  ), 'Chưa phân loại') AS "partOfSpeech",
                   COALESCE(w.hsk_level, 1) AS "hskLevel"
            FROM bo_tu_vung d
            JOIN tu_trong_bo_tu_vung dw ON dw.deck_id = d.id
@@ -143,6 +211,7 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
           [effectiveUserId],
         ),
       ]);
+      const curatedPartOfSpeechMap = await getCuratedPartOfSpeechMap();
 
       if (userRes.rows[0]?.streak) {
         streakDays = Number(userRes.rows[0].streak) || 0;
@@ -189,7 +258,10 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
           pinyin: row.pinyin,
           meaningVi: row.meaningVi,
           hskLevel: lv,
-          partOfSpeech: row.partOfSpeech || 'Từ vựng',
+          partOfSpeech: getPartOfSpeech(
+            row.partOfSpeech,
+            curatedPartOfSpeechMap.get(vocabularyKey(row.hanzi, row.pinyin)),
+          ),
           status: st?.status ?? 'unlearned',
           reps: st?.reps ?? 0,
         };
@@ -227,7 +299,7 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
           pinyin: row.pinyin,
           meaningVi: row.meaningVi,
           hskLevel: Math.min(7, Math.max(1, Number(row.hskLevel) || 1)),
-          partOfSpeech: row.partOfSpeech || 'Từ vựng',
+          partOfSpeech: getPartOfSpeech(row.partOfSpeech),
           status: st?.status ?? 'unlearned',
           reps: st?.reps ?? 0,
         };
