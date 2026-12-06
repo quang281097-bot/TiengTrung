@@ -267,9 +267,6 @@ type UnifiedTongueTwister = {
 };
 
 type SupportedHsk1LessonNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
-const SUPPORTED_HSK1_LESSONS: SupportedHsk1LessonNumber[] = [
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
-];
 const MAX_SUPPORTED_LESSON = 15;
 const formatLessonNum = (num: number): string => String(num).padStart(2, '0');
 
@@ -1064,7 +1061,6 @@ export default function Hsk1Lesson1Slides({
 
   const [slideIndex, setSlideIndex] = useState(0);
   const [visitedSlides, setVisitedSlides] = useState<number[]>([0]);
-  const [isLessonMenuOpen, setIsLessonMenuOpen] = useState(false);
   const [isCompletionView, setIsCompletionView] = useState(false);
   const [isSavingFlashcards, setIsSavingFlashcards] = useState(false);
   const [showPinyin, setShowPinyin] = useState(true);
@@ -2833,70 +2829,6 @@ export default function Hsk1Lesson1Slides({
 
   return (
     <div className="tb-deck-wrapper">
-      {/* Thanh chuyển nhanh Bài 1–10 trong giáo trình 《新HSK教程 1》 */}
-      <nav className="tb-lesson-switcher" aria-label="Chọn bài học HSK 1 (3.0)">
-        <div className="tb-switcher-header">
-          <div className="tb-switcher-current">
-            <span className="tb-switcher-label">Giáo trình 《新HSK教程 1》</span>
-            <strong>Bài {formatLessonNum(bundle.lessonNumber)} · {meta.titleVi}</strong>
-          </div>
-          <button
-            type="button"
-            className="tb-switcher-toggle"
-            aria-expanded={isLessonMenuOpen}
-            aria-controls="hsk1-lesson-menu"
-            onClick={() => setIsLessonMenuOpen((open) => !open)}
-          >
-            {isLessonMenuOpen ? 'Thu gọn bài học' : 'Chọn bài học'}
-            <Icon name="chevron-down" size={16} />
-          </button>
-        </div>
-        <div id="hsk1-lesson-menu" className="tb-switcher-list" hidden={!isLessonMenuOpen}>
-          {SUPPORTED_HSK1_LESSONS.map((num) => {
-            const item = ALL_LESSON_BUNDLES[num].meta;
-            return (
-              <Link
-                key={num}
-                href={`/learn?level=1&lesson=${num}`}
-                className={`tb-switcher-pill${bundle.lessonNumber === num ? ' is-active' : ''}`}
-              >
-                <strong>Bài {formatLessonNum(num)}:</strong> <span lang="zh-CN">{item.titleZh}</span> ({item.titleVi})
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* Danh sách toàn bộ Mục Audio gốc (MP3) của Bài học hiện tại */}
-      <section className="tb-lesson-audio-strip" aria-label={`Danh mục Audio gốc Bài ${meta.lessonNumber}`}>
-        <div className="tb-audio-strip-head">
-          <span className="tb-audio-strip-badge">🎧 Audio gốc Giáo trình Bài {meta.lessonNumber}</span>
-          <div className="tb-audio-strip-chips">
-            {getOfficialLessonTracks(bundle.lessonNumber).map((track) => {
-              const active = activeTrackId === track.trackId && isTrackPlaying;
-              return (
-                <button
-                  key={track.trackId}
-                  type="button"
-                  className={`tb-audio-chip${active ? ' is-playing' : ''}${activeTrackId === track.trackId ? ' is-selected' : ''}`}
-                  onClick={() => toggleOfficialTrack(track.trackId)}
-                  title={track.titleVi}
-                >
-                  <Icon name={active ? 'stop' : 'volume'} size={13} />
-                  <strong>{track.fileName}</strong>
-                  <span>{track.titleVi.replace(/^Bài \d+ · /, '')}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        {activeTrackId && HSK1_OFFICIAL_AUDIO_TRACKS[activeTrackId]?.lessonNumber === bundle.lessonNumber && (
-          <div className="tb-audio-strip-active">
-            {renderOfficialTrackPlayer(activeTrackId, true)}
-          </div>
-        )}
-      </section>
-
       {/* Thanh Stepper chọn Slide 1..6 */}
       <section className="lx-card lx-steps tb-slide-stepper" aria-label="Danh sách Slide bài giảng">
         <ol className="lx-steps-list tb-steps-6">

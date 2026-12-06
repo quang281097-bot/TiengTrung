@@ -11,7 +11,7 @@ export default function PracticeHeader({
   eyebrow: string;
   title: string;
   titleHanzi?: string;
-  description: string;
+  description?: string;
   aside?: ReactNode;
 }) {
   return (
@@ -26,7 +26,7 @@ export default function PracticeHeader({
             </span>
           )}
         </h1>
-        <p>{description}</p>
+        {description && <p>{description}</p>}
       </div>
       {aside}
     </section>

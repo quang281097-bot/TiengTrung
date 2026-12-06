@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-import { HSK2_CATALOG, HSK2_CATALOG_LIST } from '../../data/hsk2Catalog';
+import { HSK2_CATALOG } from '../../data/hsk2Catalog';
 import { HSK2_OFFICIAL_AUDIO_TRACKS, getOfficialHsk2LessonTracks } from '../../data/hsk2OfficialAudio';
 import {
   type CropRect,
@@ -372,7 +372,6 @@ export default function Hsk2LessonSlides({
 
   const [slideIndex, setSlideIndex] = useState(0);
   const [visitedSlides, setVisitedSlides] = useState<number[]>([0]);
-  const [isLessonMenuOpen, setIsLessonMenuOpen] = useState(false);
   const [isCompletionView, setIsCompletionView] = useState(false);
   const [isSavingFlashcards, setIsSavingFlashcards] = useState(false);
   const [showPinyin, setShowPinyin] = useState(true);
@@ -1838,74 +1837,6 @@ export default function Hsk2LessonSlides({
 
   return (
     <div className="tb-slides-wrapper">
-      {/* Thanh chọn nhanh Bài 01–15 của HSK 2 + chuyển khóa HSK 1 + tài liệu gốc */}
-      <nav className="tb-lesson-switcher" aria-label="Chuyển đổi giữa các bài học HSK 2">
-        <div className="tb-switcher-header">
-          <div className="tb-switcher-current">
-            <span className="tb-switcher-label">《新HSK教程 2》 · 15 Bài</span>
-            <strong>Bài {formatLessonNum(lessonNumber)} · {meta.titleVi}</strong>
-          </div>
-          <Link href="/learn?level=1&lesson=1" className="tb-lesson-tab">
-            ← Khóa HSK 1
-          </Link>
-          <button
-            type="button"
-            className="tb-switcher-toggle"
-            aria-expanded={isLessonMenuOpen}
-            aria-controls="hsk2-lesson-menu"
-            onClick={() => setIsLessonMenuOpen((open) => !open)}
-          >
-            {isLessonMenuOpen ? 'Thu gọn bài học' : 'Chọn bài học'}
-            <Icon name="chevron-down" size={16} />
-          </button>
-        </div>
-
-        <div id="hsk2-lesson-menu" className="tb-switcher-list" hidden={!isLessonMenuOpen}>
-          {HSK2_CATALOG_LIST.map((entry) => {
-            const isCurrent = entry.lessonNumber === lessonNumber;
-            return (
-              <Link
-                key={entry.lessonNumber}
-                href={`/learn?level=2&lesson=${entry.lessonNumber}`}
-                className={`tb-lesson-tab${isCurrent ? ' is-current' : ''}`}
-                title={`Bài ${formatLessonNum(entry.lessonNumber)}: ${entry.titleZh} (${entry.titleVi})`}
-              >
-                <strong>Bài {formatLessonNum(entry.lessonNumber)}</strong>{' '}
-                <span lang="zh-CN">{entry.titleZh}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* Thanh Audio phòng thu gốc (8 track MP3 của bài học hiện tại) */}
-      <section className="tb-lesson-audio-strip" aria-label={`Danh mục Audio gốc HSK 2 Bài ${meta.lessonNumber}`}>
-        <div className="tb-audio-strip-head">
-          <span className="tb-audio-strip-badge">🎧 Audio gốc HSK 2 · Bài {formatLessonNum(meta.lessonNumber)} (8 track)</span>
-          <div className="tb-audio-strip-chips">
-            {getOfficialHsk2LessonTracks(lessonNumber).map((track) => {
-              const active = activeTrackId === track.trackId && isTrackPlaying;
-              return (
-                <button
-                  key={track.trackId}
-                  type="button"
-                  className={`tb-audio-chip${active ? ' is-playing' : ''}${activeTrackId === track.trackId ? ' is-selected' : ''}`}
-                  onClick={() => toggleOfficialTrack(track.trackId)}
-                  title={track.titleVi}
-                >
-                  <Icon name={active ? 'stop' : 'volume'} size={13} />
-                  <strong>{track.fileName}</strong>
-                  <span>{track.category === 'text' ? `Bài khóa ${track.textNumber}` : `Từ mới ${track.textNumber}`}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        {activeTrackId && HSK2_OFFICIAL_AUDIO_TRACKS[activeTrackId]?.lessonNumber === lessonNumber && (
-          <div className="tb-audio-strip-active">{renderOfficialTrackPlayer(activeTrackId, true)}</div>
-        )}
-      </section>
-
       {/* Thanh Stepper 7 Slide */}
       <section className="lx-card lx-steps tb-slide-stepper" aria-label="Danh sách Slide bài giảng HSK 2">
         <ol

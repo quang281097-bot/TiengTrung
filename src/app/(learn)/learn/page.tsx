@@ -98,9 +98,7 @@ export default async function LearnPage({ searchParams }: { searchParams: { leve
       <>
         <PracticeHeader
           eyebrow={`${activeMeta.course} / Bài ${lessonLabel} (Trang ${activeMeta.pageRange})`}
-          title={`Bài ${lessonLabel}: ${activeMeta.titleVi}`}
-          titleHanzi={activeMeta.titleZh}
-          description="Bài giảng Slide tương tác chuẩn giáo trình 《新HSK教程 2》 (HSK 3.0): 4 bài khóa (3 hội thoại + 1 bài tự sự) kèm 8 track Audio gốc phòng thu, 3 điểm ngữ pháp 小语讲堂, bảng từ vựng phân tích bộ thủ & Ô Mễ viết từng nét, sách bài tập & tập viết đi kèm."
+          title={`Bài ${lessonLabel}: ${activeMeta.titleZh} · ${activeMeta.titleVi}`}
           aside={<span className="lx-date">7 Slide · {hsk2Bundle.vocabulary.length} từ mới</span>}
         />
         <Hsk2LessonSlides bundle={hsk2Bundle} />
@@ -118,9 +116,7 @@ export default async function LearnPage({ searchParams }: { searchParams: { leve
       <>
         <PracticeHeader
           eyebrow={`${activeMeta.course} / Bài ${lessonLabel} (Trang ${activeMeta.pageRange})`}
-          title={`Bài ${lessonLabel}: ${activeMeta.titleVi}`}
-          titleHanzi={activeMeta.titleZh}
-          description="Bài giảng Slide tương tác chuẩn thiết kế giáo trình 《新HSK教程 1》 (HSK 3.0): Bài khóa 1–3 kèm hình minh họa gốc, bật/tắt Pinyin & nghĩa tiếng Việt ngay trong bài khóa, loa nghe từng câu, bảng từ vựng và slide phân tích chi tiết bộ thủ, thứ tự nét viết, mẹo nhớ."
+          title={`Bài ${lessonLabel}: ${activeMeta.titleZh} · ${activeMeta.titleVi}`}
           aside={<span className="lx-date">6 Slide · {vocabCount} từ mới</span>}
         />
         <Hsk1Lesson1Slides lessonNumber={typedNum} />
