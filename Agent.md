@@ -7,6 +7,11 @@ Tài liệu này là **hướng dẫn chuẩn bắt buộc** dành cho AI Agent 
 ## 1. Kiến trúc tổng quan khóa học HSK
 
 - **Giáo trình tham chiếu:** Bộ 《新HSK教程》 (chuẩn HSK 3.0).
+  - **Nguồn sách giáo khoa gốc HSK 1 (《新HSK教程 1》 Textbook):**
+    - AnyFlip chính thức: `https://online.anyflip.com/tipgo/pkak/mobile/index.html`
+    - FlipHTML5 dự phòng (ảnh `.webp` sạch): `https://online.fliphtml5.com/Leo_Ebooks/zvwq/` (xuất ảnh `.webp` trực tiếp từng trang sách vào `public/lessons/hsk1-lesson<N>/page-XXX.webp`; quy đổi chỉ số trang `printedPage = flipIndex - 14`).
+  - **Nguồn sách bài tập HSK 1 (《新HSK教程 1 学练手册》 Workbook — FlipHTML5):** `https://online.fliphtml5.com/zpmay/fuqd/`.
+  - **Nguồn Audio phòng thu gốc HSK 1 (MP3):** `https://audiotiengtrung.com/audio-giao-trinh-chuan-hsk-1-ban-3-0/` — mục *Audio Giáo trình chuẩn HSK 1 New (HSK 3.0)* (lưu vào `public/audio/hsk1/<N>-<track>.mp3` và đăng ký tại `src/data/hsk1OfficialAudio.ts`).
 - **Cấu trúc mỗi bài học:** Gồm đúng **6 Slide tương tác** thống nhất:
   1. **Slide 1 — Mục tiêu & Bài khóa 1 (`课文 1`)**: Mục tiêu bài học (Trung – Pinyin – Việt – Anh), hình minh họa cắt từ trang sách gốc, hội thoại có loa từng câu + audio gốc MP3, hộp Từ mới (`生词`), mẹo Tiểu Ngữ (`小语助力`), điểm ngữ pháp (`小语讲堂` nếu có), hoạt động luyện tập.
   2. **Slide 2 — Bài khóa 2 (`课文 2`)**: Cấu trúc tương tự Slide 1.

@@ -9,6 +9,11 @@ import { HSK1_L2_META, HSK1_L2_VOCABULARY } from '../../../data/hsk1Lesson2Data'
 import { HSK1_L3_META, HSK1_L3_VOCABULARY } from '../../../data/hsk1Lesson3Data';
 import { HSK1_L4_META, HSK1_L4_VOCABULARY } from '../../../data/hsk1Lesson4Data';
 import { HSK1_L5_META, HSK1_L5_VOCABULARY } from '../../../data/hsk1Lesson5Data';
+import { HSK1_L6_META, HSK1_L6_VOCABULARY } from '../../../data/hsk1Lesson6Data';
+import { HSK1_L7_META, HSK1_L7_VOCABULARY } from '../../../data/hsk1Lesson7Data';
+import { HSK1_L8_META, HSK1_L8_VOCABULARY } from '../../../data/hsk1Lesson8Data';
+import { HSK1_L9_META, HSK1_L9_VOCABULARY } from '../../../data/hsk1Lesson9Data';
+import { HSK1_L10_META, HSK1_L10_VOCABULARY } from '../../../data/hsk1Lesson10Data';
 import { courseLevels } from '../../../data/homeData';
 import { hsk1Lesson } from '../../../data/practiceData';
 
@@ -20,7 +25,16 @@ const HSK1_LESSONS_MAP = {
   3: { meta: HSK1_L3_META, vocabCount: HSK1_L3_VOCABULARY.length },
   4: { meta: HSK1_L4_META, vocabCount: HSK1_L4_VOCABULARY.length },
   5: { meta: HSK1_L5_META, vocabCount: HSK1_L5_VOCABULARY.length },
+  6: { meta: HSK1_L6_META, vocabCount: HSK1_L6_VOCABULARY.length },
+  7: { meta: HSK1_L7_META, vocabCount: HSK1_L7_VOCABULARY.length },
+  8: { meta: HSK1_L8_META, vocabCount: HSK1_L8_VOCABULARY.length },
+  9: { meta: HSK1_L9_META, vocabCount: HSK1_L9_VOCABULARY.length },
+  10: { meta: HSK1_L10_META, vocabCount: HSK1_L10_VOCABULARY.length },
 } as const;
+
+type ReadyHsk1LessonNumber = keyof typeof HSK1_LESSONS_MAP;
+const READY_HSK1_LESSONS: ReadyHsk1LessonNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const formatLessonNumber = (num: number) => String(num).padStart(2, '0');
 
 export default function LearnPage({ searchParams }: { searchParams: { level?: string; lesson?: string } }) {
   const requestedLesson = Number(searchParams.lesson ?? '1');
@@ -58,14 +72,15 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
 
   const lessonData = hsk1Lesson;
 
-  if (lessonNumber >= 1 && lessonNumber <= 5) {
-    const typedNum = lessonNumber as 1 | 2 | 3 | 4 | 5;
+  if (lessonNumber >= 1 && lessonNumber <= 10) {
+    const typedNum = lessonNumber as ReadyHsk1LessonNumber;
     const { meta: activeMeta, vocabCount } = HSK1_LESSONS_MAP[typedNum];
+    const lessonLabel = formatLessonNumber(activeMeta.lessonNumber);
     return (
       <>
         <PracticeHeader
-          eyebrow={`${activeMeta.course} / Bài 0${activeMeta.lessonNumber} (Trang ${activeMeta.pageRange})`}
-          title={`Bài 0${activeMeta.lessonNumber}: ${activeMeta.titleVi}`}
+          eyebrow={`${activeMeta.course} / Bài ${lessonLabel} (Trang ${activeMeta.pageRange})`}
+          title={`Bài ${lessonLabel}: ${activeMeta.titleVi}`}
           titleHanzi={activeMeta.titleZh}
           description="Bài giảng Slide tương tác chuẩn thiết kế giáo trình 《新HSK教程 1》 (HSK 3.0): Bài khóa 1–3 kèm hình minh họa gốc, bật/tắt Pinyin & nghĩa tiếng Việt ngay trong bài khóa, loa nghe từng câu, bảng từ vựng và slide phân tích chi tiết bộ thủ, thứ tự nét viết, mẹo nhớ."
           aside={<span className="lx-date">6 Slide · {vocabCount} từ mới</span>}
@@ -75,7 +90,7 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
     );
   }
 
-  if (lessonNumber > 5) {
+  if (lessonNumber > 10) {
     return (
       <>
         <PracticeHeader
@@ -85,12 +100,12 @@ export default function LearnPage({ searchParams }: { searchParams: { level?: st
         />
         <section className="lx-card lx-stage" aria-live="polite">
           <p className="lx-stage-intro">
-            Bạn có thể chọn Bài 1 đến Bài 5 đã có đầy đủ Slide bài giảng tương tác chuẩn sách giáo trình 《新HSK教程 1》:
+            Bạn có thể chọn Bài 1 đến Bài 10 đã có đầy đủ Slide bài giảng tương tác chuẩn sách giáo trình 《新HSK教程 1》:
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            {([1, 2, 3, 4, 5] as const).map((num) => (
+            {READY_HSK1_LESSONS.map((num) => (
               <Link key={num} href={`/learn?level=1&lesson=${num}`} className="lx-button">
-                Bài 0{num}: {HSK1_LESSONS_MAP[num].meta.titleZh}
+                Bài {formatLessonNumber(num)}: {HSK1_LESSONS_MAP[num].meta.titleZh}
               </Link>
             ))}
           </div>

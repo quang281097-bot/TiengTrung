@@ -59,6 +59,56 @@ import {
   HSK1_L5_XIAOYU_TIP_AVATAR_CROP,
 } from '../../data/hsk1Lesson5Data';
 import {
+  HSK1_L6_META,
+  HSK1_L6_OBJECTIVES,
+  HSK1_L6_QUIZ,
+  HSK1_L6_SPEAKERS,
+  HSK1_L6_TEXT_SLIDES,
+  HSK1_L6_TONGUE_TWISTER,
+  HSK1_L6_VOCABULARY,
+  HSK1_L6_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson6Data';
+import {
+  HSK1_L7_META,
+  HSK1_L7_OBJECTIVES,
+  HSK1_L7_QUIZ,
+  HSK1_L7_SPEAKERS,
+  HSK1_L7_TEXT_SLIDES,
+  HSK1_L7_TONGUE_TWISTER,
+  HSK1_L7_VOCABULARY,
+  HSK1_L7_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson7Data';
+import {
+  HSK1_L8_META,
+  HSK1_L8_OBJECTIVES,
+  HSK1_L8_QUIZ,
+  HSK1_L8_SPEAKERS,
+  HSK1_L8_TEXT_SLIDES,
+  HSK1_L8_TONGUE_TWISTER,
+  HSK1_L8_VOCABULARY,
+  HSK1_L8_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson8Data';
+import {
+  HSK1_L9_META,
+  HSK1_L9_OBJECTIVES,
+  HSK1_L9_QUIZ,
+  HSK1_L9_SPEAKERS,
+  HSK1_L9_TEXT_SLIDES,
+  HSK1_L9_TONGUE_TWISTER,
+  HSK1_L9_VOCABULARY,
+  HSK1_L9_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson9Data';
+import {
+  HSK1_L10_META,
+  HSK1_L10_OBJECTIVES,
+  HSK1_L10_QUIZ,
+  HSK1_L10_SPEAKERS,
+  HSK1_L10_TEXT_SLIDES,
+  HSK1_L10_TONGUE_TWISTER,
+  HSK1_L10_VOCABULARY,
+  HSK1_L10_XIAOYU_TIP_AVATAR_CROP,
+} from '../../data/hsk1Lesson10Data';
+import {
   HSK1_OFFICIAL_AUDIO_TRACKS,
   getOfficialLessonTracks,
 } from '../../data/hsk1OfficialAudio';
@@ -166,7 +216,10 @@ type UnifiedTongueTwister = {
   };
 };
 
-type SupportedHsk1LessonNumber = 1 | 2 | 3 | 4 | 5;
+type SupportedHsk1LessonNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+const SUPPORTED_HSK1_LESSONS: SupportedHsk1LessonNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const MAX_SUPPORTED_LESSON = 10;
+const formatLessonNum = (num: number): string => String(num).padStart(2, '0');
 
 type AddedHsk1Exercise = {
   id: string;
@@ -324,12 +377,132 @@ const LESSON_5_BUNDLE: UnifiedLessonBundle = {
   ],
 };
 
+const LESSON_6_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 6,
+  folder: 'hsk1-lesson6',
+  pages: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44],
+  exercisePage: 41,
+  meta: HSK1_L6_META,
+  tipAvatarCrop: HSK1_L6_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L6_SPEAKERS,
+  objectives: HSK1_L6_OBJECTIVES,
+  textSlides: HSK1_L6_TEXT_SLIDES,
+  vocabulary: HSK1_L6_VOCABULARY,
+  tongueTwister: HSK1_L6_TONGUE_TWISTER,
+  quiz: HSK1_L6_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 035–036', title: 'Mục tiêu & Bài khóa 1: Số điện thoại', subtitle: '课文 1: 你的手机号是多少？' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 037–038', title: 'Bài khóa 2 & Động từ năng nguyện “想”', subtitle: '课文 2: 我想去超市买东西' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 038–041', title: 'Bài khóa 3: Câu liên động & “怎么”', subtitle: '课文 3: 星期天我们去哪儿吃晚饭？' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 6 (${HSK1_L6_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 042–044', title: 'Hoạt động lớp học & Sơ kết Bài 4–6', subtitle: '课堂活动 & 4～6课学习小结' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 041–042', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 6' },
+  ],
+};
+
+const LESSON_7_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 7,
+  folder: 'hsk1-lesson7',
+  pages: [45, 46, 47, 48, 49, 50, 51, 52, 53],
+  exercisePage: 52,
+  meta: HSK1_L7_META,
+  tipAvatarCrop: HSK1_L7_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L7_SPEAKERS,
+  objectives: HSK1_L7_OBJECTIVES,
+  textSlides: HSK1_L7_TEXT_SLIDES,
+  vocabulary: HSK1_L7_VOCABULARY,
+  tongueTwister: HSK1_L7_TONGUE_TWISTER,
+  quiz: HSK1_L7_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 045–048', title: 'Mục tiêu & Bài khóa 1: Hỏi giờ & “吧”', subtitle: '课文 1: 现在几点？ / 下午两点见吧' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 048–050', title: 'Bài khóa 2: Trạng ngữ & “呢” (2)', subtitle: '课文 2: 下午我想去电影院看电影' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 050–051', title: 'Bài khóa 3: Lịch làm việc & “里”', subtitle: '课文 3: 我晚上六点半下班' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 7 (${HSK1_L7_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 053', title: 'Luyện đọc giờ & Trứng phục sinh', subtitle: '课堂活动 & 小语的彩蛋：学汉字' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 052', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 7' },
+  ],
+};
+
+const LESSON_8_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 8,
+  folder: 'hsk1-lesson8',
+  pages: [54, 55, 56, 57, 58, 59, 60],
+  exercisePage: 59,
+  meta: HSK1_L8_META,
+  tipAvatarCrop: HSK1_L8_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L8_SPEAKERS,
+  objectives: HSK1_L8_OBJECTIVES,
+  textSlides: HSK1_L8_TEXT_SLIDES,
+  vocabulary: HSK1_L8_VOCABULARY,
+  tongueTwister: HSK1_L8_TONGUE_TWISTER,
+  quiz: HSK1_L8_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 054–056', title: 'Mục tiêu & Bài khóa 1: Phương vị từ', subtitle: '课文 1: 房间外有一只小猫' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 056–058', title: 'Bài khóa 2: Giới từ “在” & “能”', subtitle: '课文 2: 我们在哪儿见呢？' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 058–059', title: 'Bài khóa 3: Công việc ở bệnh viện', subtitle: '课文 3: 我爸爸也在医院工作' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 8 (${HSK1_L8_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 060', title: 'Thực hành đôi & Biến điệu', subtitle: '课堂活动 双人活动 & Quy tắc biến điệu Bài 8' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 059–060', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 8' },
+  ],
+};
+
+const LESSON_9_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 9,
+  folder: 'hsk1-lesson9',
+  pages: [61, 62, 63, 64, 65, 66, 67, 68, 69],
+  exercisePage: 67,
+  meta: HSK1_L9_META,
+  tipAvatarCrop: HSK1_L9_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L9_SPEAKERS,
+  objectives: HSK1_L9_OBJECTIVES,
+  textSlides: HSK1_L9_TEXT_SLIDES,
+  vocabulary: HSK1_L9_VOCABULARY,
+  tongueTwister: HSK1_L9_TONGUE_TWISTER,
+  quiz: HSK1_L9_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 061–063', title: 'Mục tiêu & Bài khóa 1: Câu tồn tại', subtitle: '课文 1: 学校前边有一家电影院' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 063–065', title: 'Bài khóa 2: Số thứ tự “第” & “上”', subtitle: '课文 2: 我明天上午在学校学习' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 065–066', title: 'Bài khóa 3: Hoạt động cuối tuần', subtitle: '课文 3: 明天星期六，你做什么？' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 9 (${HSK1_L9_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 068–069', title: 'Thực hành & Tổng kết Bài 7–9', subtitle: '课堂活动 & 学习小结（第7～9课）' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 067', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 9' },
+  ],
+};
+
+const LESSON_10_BUNDLE: UnifiedLessonBundle = {
+  lessonNumber: 10,
+  folder: 'hsk1-lesson10',
+  pages: [70, 71, 72, 73, 74, 75, 76, 77],
+  exercisePage: 76,
+  meta: HSK1_L10_META,
+  tipAvatarCrop: HSK1_L10_XIAOYU_TIP_AVATAR_CROP,
+  speakers: HSK1_L10_SPEAKERS,
+  objectives: HSK1_L10_OBJECTIVES,
+  textSlides: HSK1_L10_TEXT_SLIDES,
+  vocabulary: HSK1_L10_VOCABULARY,
+  tongueTwister: HSK1_L10_TONGUE_TWISTER,
+  quiz: HSK1_L10_QUIZ,
+  slideMeta: [
+    { id: 'text-1', badge: 'Slide 1 · Trang 070–072', title: 'Mục tiêu & Bài khóa 1: Mua cốc & Giá tiền', subtitle: '课文 1: 请问，有杯子吗？' },
+    { id: 'text-2', badge: 'Slide 2 · Trang 072–074', title: 'Bài khóa 2: Mua hoa quả & Vị ngữ tính từ', subtitle: '课文 2: 这儿的水果真不少！' },
+    { id: 'text-3', badge: 'Slide 3 · Trang 074–076', title: 'Bài khóa 3: Mua quần áo & “怎么样”', subtitle: '课文 3: 这家商店衣服真多！' },
+    { id: 'vocab-table', badge: 'Slide 4 · Từ vựng', title: `Bảng Từ vựng Bài 10 (${HSK1_L10_VOCABULARY.length} từ)`, subtitle: '生词表 · Click từ để xem Bộ thủ & Nét viết' },
+    { id: 'pinyin-bonus', badge: 'Slide 5 · Trang 077', title: 'Làm quen với Nhân dân tệ (人民币)', subtitle: '小语的彩蛋 10-1: 认识人民币' },
+    { id: 'quiz', badge: 'Slide 6 · Trang 076', title: 'Bài tập tổng hợp & Kiểm tra', subtitle: '综合练习 · 6 câu hỏi trọng tâm Bài 10' },
+  ],
+};
+
 const ALL_LESSON_BUNDLES: Record<SupportedHsk1LessonNumber, UnifiedLessonBundle> = {
   1: LESSON_1_BUNDLE,
   2: LESSON_2_BUNDLE,
   3: LESSON_3_BUNDLE,
   4: LESSON_4_BUNDLE,
   5: LESSON_5_BUNDLE,
+  6: LESSON_6_BUNDLE,
+  7: LESSON_7_BUNDLE,
+  8: LESSON_8_BUNDLE,
+  9: LESSON_9_BUNDLE,
+  10: LESSON_10_BUNDLE,
 };
 
 function formatPageNum(page: number): string {
@@ -342,6 +515,11 @@ function getPageImageSrc(page: number): string {
   else if (page >= 10 && page <= 17) folder = 'hsk1-lesson3';
   else if (page >= 18 && page <= 26) folder = 'hsk1-lesson4';
   else if (page >= 27 && page <= 34) folder = 'hsk1-lesson5';
+  else if (page >= 35 && page <= 44) folder = 'hsk1-lesson6';
+  else if (page >= 45 && page <= 53) folder = 'hsk1-lesson7';
+  else if (page >= 54 && page <= 60) folder = 'hsk1-lesson8';
+  else if (page >= 61 && page <= 69) folder = 'hsk1-lesson9';
+  else if (page >= 70 && page <= 77) folder = 'hsk1-lesson10';
   return `/lessons/${folder}/page-${formatPageNum(page)}.webp`;
 }
 
@@ -995,7 +1173,7 @@ export default function Hsk1Lesson1Slides({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'save_lesson_flashcards',
-          title: `HSK 1 · Bài 0${meta.lessonNumber}: ${meta.titleZh}`,
+          title: `HSK 1 · Bài ${formatLessonNum(meta.lessonNumber)}: ${meta.titleZh}`,
           words: vocabulary.map((w) => ({
             hanzi: w.hanzi,
             pinyin: w.pinyin,
@@ -2234,7 +2412,7 @@ export default function Hsk1Lesson1Slides({
     const correctCount = quiz.filter((q) => quizAnswers[q.id] === q.answer).length;
     const answeredAll = quiz.every((q) => quizAnswers[q.id] !== undefined);
     const viewedAllSlides = slideMeta.every((_, index) => visitedSlides.includes(index));
-    const nextLessonNum = (bundle.lessonNumber < 5 ? bundle.lessonNumber + 1 : 1) as SupportedHsk1LessonNumber;
+    const nextLessonNum = (bundle.lessonNumber < MAX_SUPPORTED_LESSON ? bundle.lessonNumber + 1 : 1) as SupportedHsk1LessonNumber;
     const nextLessonMeta = ALL_LESSON_BUNDLES[nextLessonNum].meta;
 
     return (
@@ -2450,8 +2628,8 @@ export default function Hsk1Lesson1Slides({
                 href={`/learn?level=1&lesson=${nextLessonNum}`}
                 className="lx-button lx-button-ghost"
               >
-                {bundle.lessonNumber < 5
-                  ? `Học tiếp Bài 0${nextLessonNum}: ${nextLessonMeta.titleZh} →`
+                {bundle.lessonNumber < MAX_SUPPORTED_LESSON
+                  ? `Học tiếp Bài ${formatLessonNum(nextLessonNum)}: ${nextLessonMeta.titleZh} →`
                   : '← Ôn lại từ Bài 01: AI小语，你好！'}
               </Link>
               <Link href="/review" className="lx-button lx-button-ghost">
@@ -2477,10 +2655,10 @@ export default function Hsk1Lesson1Slides({
 
   return (
     <div className="tb-deck-wrapper">
-      {/* Thanh chuyển nhanh Bài 1, 2, 3, 4, 5 trong giáo trình 《新HSK教程 1》 */}
+      {/* Thanh chuyển nhanh Bài 1–10 trong giáo trình 《新HSK教程 1》 */}
       <nav className="tb-lesson-switcher" aria-label="Chọn bài học HSK 1 (3.0)">
         <span className="tb-switcher-label">Giáo trình 《新HSK教程 1》:</span>
-        {([1, 2, 3, 4, 5] as const).map((num) => {
+        {SUPPORTED_HSK1_LESSONS.map((num) => {
           const item = ALL_LESSON_BUNDLES[num].meta;
           return (
             <Link
@@ -2488,7 +2666,7 @@ export default function Hsk1Lesson1Slides({
               href={`/learn?level=1&lesson=${num}`}
               className={`tb-switcher-pill${bundle.lessonNumber === num ? ' is-active' : ''}`}
             >
-              <strong>Bài 0{num}:</strong> <span lang="zh-CN">{item.titleZh}</span> ({item.titleVi})
+              <strong>Bài {formatLessonNum(num)}:</strong> <span lang="zh-CN">{item.titleZh}</span> ({item.titleVi})
             </Link>
           );
         })}
@@ -2576,14 +2754,14 @@ export default function Hsk1Lesson1Slides({
               {selectedWord
                 ? `Phân tích từ vựng · Từ ${selectedWord.numberLabel}`
                 : isCompletionView
-                  ? `Hoàn thành · Bài 0${meta.lessonNumber}`
+                  ? `Hoàn thành · Bài ${formatLessonNum(meta.lessonNumber)}`
                   : currentMeta.badge}
             </span>
             <h2 className="tb-slide-main-heading">
               {selectedWord
                 ? `Chi tiết từ vựng: ${selectedWord.hanzi} (${selectedWord.pinyin})`
                 : isCompletionView
-                  ? `Tổng kết Bài 0${meta.lessonNumber}: ${meta.titleZh} (${meta.titleVi})`
+                  ? `Tổng kết Bài ${formatLessonNum(meta.lessonNumber)}: ${meta.titleZh} (${meta.titleVi})`
                   : currentMeta.title}
             </h2>
           </div>
@@ -2640,7 +2818,7 @@ export default function Hsk1Lesson1Slides({
               <p>
                 Bạn đã hoàn thành toàn bộ {slideMeta.length} slide bài giảng, {vocabulary.length} mục từ vựng và điểm ngữ pháp trọng tâm của{' '}
                 <strong>
-                  Bài 0{meta.lessonNumber}: {meta.titleZh} ({meta.titleVi})
+                  Bài {formatLessonNum(meta.lessonNumber)}: {meta.titleZh} ({meta.titleVi})
                 </strong>
                 .
               </p>
@@ -2663,13 +2841,13 @@ export default function Hsk1Lesson1Slides({
                 </div>
               </dl>
               <div className="lx-summary-actions">
-                {bundle.lessonNumber < 5 ? (
+                {bundle.lessonNumber < MAX_SUPPORTED_LESSON ? (
                   <Link
                     href={`/learn?level=1&lesson=${bundle.lessonNumber + 1}`}
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                     className="lx-button"
                   >
-                    Học tiếp Bài 0{bundle.lessonNumber + 1}:{' '}
+                    Học tiếp Bài {formatLessonNum(bundle.lessonNumber + 1)}:{' '}
                     {ALL_LESSON_BUNDLES[(bundle.lessonNumber + 1) as SupportedHsk1LessonNumber].meta.titleZh}
                     <Icon name="arrow-right" size={15} />
                   </Link>
@@ -2699,7 +2877,7 @@ export default function Hsk1Lesson1Slides({
               {isLessonCompleted && (
                 <p className="tb-lesson-completed" role="status" style={{ marginTop: 10 }}>
                   <Icon name="check" size={16} />
-                  Đã lưu hoàn thành Bài 0{meta.lessonNumber} vào hồ sơ học tập
+                  Đã lưu hoàn thành Bài {formatLessonNum(meta.lessonNumber)} vào hồ sơ học tập
                 </p>
               )}
             </div>
