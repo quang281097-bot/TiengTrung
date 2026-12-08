@@ -162,10 +162,20 @@ import {
   HSK1_OFFICIAL_AUDIO_TRACKS,
   getOfficialLessonTracks,
 } from '../../data/hsk1OfficialAudio';
+import { getHsk1LessonExtras } from '../../data/hsk1TextbookExtras';
 import type { QuizItem } from '../../data/practiceData';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
+import '../../styles/hsk1TextbookExtras.css';
 import Icon from '../ui/Icon';
+import {
+  ClassroomActivityWidget,
+  ComprehensiveExerciseWidget,
+  GrammarPracticeWidget,
+  LearningSummaryWidget,
+  ListeningCheckWidget,
+  WarmUpMatchWidget,
+} from './Hsk1TextbookInteractiveBlocks';
 import QuizQuestion from './QuizQuestion';
 import SpeakButton from './SpeakButton';
 import Toggle from './Toggle';
@@ -1053,6 +1063,7 @@ export default function Hsk1Lesson1Slides({
   const bundle = ALL_LESSON_BUNDLES[lessonNumber] ?? LESSON_1_BUNDLE;
   const { meta, speakers, objectives, textSlides, vocabulary, tongueTwister, quiz, slideMeta, pages, tipAvatarCrop } =
     bundle;
+  const lessonExtras = getHsk1LessonExtras(bundle.lessonNumber);
 
   const router = useRouter();
   const speech = useChineseSpeech();
@@ -1422,8 +1433,8 @@ export default function Hsk1Lesson1Slides({
     );
   };
 
-  /** Render khối Ngữ pháp 小语讲堂 Xiaoyu's Classroom chuẩn trang 011 & 014 (Bài 3) */
-  const renderGrammarClassroom = (points: Hsk1GrammarPoint[]) => (
+  /** Render khối Ngữ pháp 小语讲堂 Xiaoyu's Classroom chuẩn sách giáo trình kèm bài tập thực hành */
+  const renderGrammarClassroom = (points: Hsk1GrammarPoint[], textNumber: 1 | 2 | 3) => (
     <section className="tb-classroom-section" aria-label="Tiểu Ngữ Giảng Đường - Ngữ pháp trọng tâm">
       <div className="tb-section-ribbon-row">
         <div className="tb-section-ribbon">
@@ -1435,66 +1446,81 @@ export default function Hsk1Lesson1Slides({
       </div>
 
       <div className="tb-grammar-list">
-        {points.map((gp) => (
-          <article key={gp.id} className="tb-grammar-card">
-            <header className="tb-grammar-head">
-              <span className="tb-grammar-num">{gp.numberLabel}</span>
-              <div>
-                <h4 className="tb-grammar-title">
-                  <strong lang="zh-CN">{gp.titleZh}</strong> <span>{gp.titleEn}</span>
-                </h4>
-                {showMeaning && <p className="tb-grammar-title-vi">{gp.titleVi}</p>}
-              </div>
-            </header>
+        {points.map((gp) => {
+          const grammarPractice = lessonExtras?.grammarPractices?.find(
+            (p) => p.textNumber === textNumber && p.grammarNumberLabel === gp.numberLabel,
+          );
+          return (
+            <article key={gp.id} className="tb-grammar-card">
+              <header className="tb-grammar-head">
+                <span className="tb-grammar-num">{gp.numberLabel}</span>
+                <div>
+                  <h4 className="tb-grammar-title">
+                    <strong lang="zh-CN">{gp.titleZh}</strong> <span>{gp.titleEn}</span>
+                  </h4>
+                  {showMeaning && <p className="tb-grammar-title-vi">{gp.titleVi}</p>}
+                </div>
+              </header>
 
-            <div className="tb-grammar-exp">
-              <p className="tb-grammar-exp-zh" lang="zh-CN">
-                {gp.explanationZh}
-              </p>
-              {showMeaning ? (
-                <p className="tb-grammar-exp-vi">{gp.explanationVi}</p>
-              ) : (
-                <p className="tb-grammar-exp-en">{gp.explanationEn}</p>
+              <div className="tb-grammar-exp">
+                <p className="tb-grammar-exp-zh" lang="zh-CN">
+                  {gp.explanationZh}
+                </p>
+                {showMeaning ? (
+                  <p className="tb-grammar-exp-vi">{gp.explanationVi}</p>
+                ) : (
+                  <p className="tb-grammar-exp-en">{gp.explanationEn}</p>
+                )}
+              </div>
+
+              <div className="tb-grammar-examples">
+                <div className="tb-grammar-read-label">
+                  <span className="tb-red-square" aria-hidden="true" />
+                  <strong lang="zh-CN">大声朗读。</strong>
+                  <span>{showMeaning ? 'Đọc to các câu mẫu:' : 'Read aloud.'}</span>
+                </div>
+                <ol className="tb-grammar-ex-list">
+                  {gp.examples.map((ex, idx) => (
+                    <li key={idx} className="tb-grammar-ex-item">
+                      <div className="tb-grammar-ex-copy">
+                        <p className="tb-grammar-ex-zh" lang="zh-CN">
+                          （{idx + 1}）{ex.zh}
+                        </p>
+                        {showPinyin && <p className="tb-grammar-ex-pinyin">{ex.pinyin}</p>}
+                        {showMeaning && <p className="tb-grammar-ex-vi">{ex.vi}</p>}
+                      </div>
+                      <SpeakButton
+                        speech={speech}
+                        text={ex.zh}
+                        rate={speechRate}
+                        speakKey={`gp-${gp.id}-ex-${idx}`}
+                        label={`Nghe câu mẫu: ${ex.zh}`}
+                        small
+                      />
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {(gp.extraNoteZh || gp.extraNoteVi) && (
+                <div className="tb-grammar-note">
+                  <p lang="zh-CN">{gp.extraNoteZh}</p>
+                  {showMeaning && gp.extraNoteVi && <p className="tb-grammar-note-vi">{gp.extraNoteVi}</p>}
+                </div>
               )}
-            </div>
 
-            <div className="tb-grammar-examples">
-              <div className="tb-grammar-read-label">
-                <span className="tb-red-square" aria-hidden="true" />
-                <strong lang="zh-CN">大声朗读。</strong>
-                <span>{showMeaning ? 'Đọc to các câu mẫu:' : 'Read aloud.'}</span>
-              </div>
-              <ol className="tb-grammar-ex-list">
-                {gp.examples.map((ex, idx) => (
-                  <li key={idx} className="tb-grammar-ex-item">
-                    <div className="tb-grammar-ex-copy">
-                      <p className="tb-grammar-ex-zh" lang="zh-CN">
-                        （{idx + 1}）{ex.zh}
-                      </p>
-                      {showPinyin && <p className="tb-grammar-ex-pinyin">{ex.pinyin}</p>}
-                      {showMeaning && <p className="tb-grammar-ex-vi">{ex.vi}</p>}
-                    </div>
-                    <SpeakButton
-                      speech={speech}
-                      text={ex.zh}
-                      rate={speechRate}
-                      speakKey={`gp-${gp.id}-ex-${idx}`}
-                      label={`Nghe câu mẫu: ${ex.zh}`}
-                      small
-                    />
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {(gp.extraNoteZh || gp.extraNoteVi) && (
-              <div className="tb-grammar-note">
-                <p lang="zh-CN">{gp.extraNoteZh}</p>
-                {showMeaning && gp.extraNoteVi && <p className="tb-grammar-note-vi">{gp.extraNoteVi}</p>}
-              </div>
-            )}
-          </article>
-        ))}
+              {grammarPractice && (
+                <GrammarPracticeWidget
+                  practice={grammarPractice}
+                  lessonNumber={bundle.lessonNumber}
+                  showPinyin={showPinyin}
+                  showMeaning={showMeaning}
+                  speech={speech}
+                />
+              )}
+            </article>
+          );
+        })}
       </div>
     </section>
   );
@@ -1567,6 +1593,16 @@ export default function Hsk1Lesson1Slides({
                 ))}
               </ul>
             </section>
+
+            {lessonExtras?.warmUp && (
+              <WarmUpMatchWidget
+                section={lessonExtras.warmUp}
+                lessonNumber={bundle.lessonNumber}
+                showPinyin={showPinyin}
+                showMeaning={showMeaning}
+                speech={speech}
+              />
+            )}
           </>
         )}
 
@@ -1776,6 +1812,22 @@ export default function Hsk1Lesson1Slides({
           </div>
         </div>
 
+        {/* Bài tập chọn đáp án đúng / Đúng-Sai sau khi nghe hội thoại trong sách giáo trình */}
+        {(() => {
+          const listeningCheck = lessonExtras?.listeningChecks?.find(
+            (c) => c.textNumber === textSlide.textNumber,
+          );
+          if (!listeningCheck) return null;
+          return (
+            <ListeningCheckWidget
+              check={listeningCheck}
+              lessonNumber={bundle.lessonNumber}
+              showPinyin={showPinyin}
+              showMeaning={showMeaning}
+            />
+          );
+        })()}
+
         {/* Các hoạt động thực hành cuối bài khóa (■ 分角色朗读对话...) */}
         {textSlide.activities.length > 1 && (
           <div className="tb-activities-footer">
@@ -1793,7 +1845,7 @@ export default function Hsk1Lesson1Slides({
 
         {/* Khối Tiểu Ngữ Giảng Đường (小语讲堂 Xiaoyu's Classroom) nếu có trong bài khóa này */}
         {textSlide.grammarPoints && textSlide.grammarPoints.length > 0 &&
-          renderGrammarClassroom(textSlide.grammarPoints)}
+          renderGrammarClassroom(textSlide.grammarPoints, textSlide.textNumber)}
       </div>
     );
   };
@@ -2475,6 +2527,28 @@ export default function Hsk1Lesson1Slides({
             </div>
           </div>
         </div>
+
+        {/* Hoạt động lớp học (课堂活动 Classroom Activity) */}
+        {lessonExtras?.classroomActivity && (
+          <ClassroomActivityWidget
+            activity={lessonExtras.classroomActivity}
+            lessonNumber={bundle.lessonNumber}
+            showPinyin={showPinyin}
+            showMeaning={showMeaning}
+            speech={speech}
+          />
+        )}
+
+        {/* Tổng kết học tập định kỳ (学习小结 Learning Summary — Bài 3, 6, 9, 12, 15) */}
+        {lessonExtras?.learningSummary && (
+          <LearningSummaryWidget
+            summary={lessonExtras.learningSummary}
+            lessonNumber={bundle.lessonNumber}
+            showPinyin={showPinyin}
+            showMeaning={showMeaning}
+            speech={speech}
+          />
+        )}
       </div>
     );
   };
@@ -2591,6 +2665,17 @@ export default function Hsk1Lesson1Slides({
 
     return (
       <div className="tb-page-sheet">
+        {/* Bài tập tổng hợp chuẩn sách giáo trình (综合练习: 选词填空 + 看图完成句子/描述图片) */}
+        {lessonExtras?.comprehensiveExercises && (
+          <ComprehensiveExerciseWidget
+            exercises={lessonExtras.comprehensiveExercises}
+            lessonNumber={bundle.lessonNumber}
+            showPinyin={showPinyin}
+            showMeaning={showMeaning}
+            speech={speech}
+          />
+        )}
+
         <div className="tb-vocab-slide-header">
           <div>
             <span className="tb-section-kicker">Thực hành cuối bài · Lesson {meta.lessonNumber}</span>
