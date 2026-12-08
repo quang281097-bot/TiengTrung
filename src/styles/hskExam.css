@@ -1599,7 +1599,7 @@
 /* Floating text-selection popover */
 .hsk-selection-pop {
   position: fixed;
-  z-index: 90;
+  z-index: 140;
   transform: translate(-50%, -100%);
   display: inline-flex;
   align-items: center;
@@ -1609,7 +1609,12 @@
   background: #17251f;
   color: #ffffff;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  max-width: calc(100vw - 24px);
   white-space: nowrap;
+}
+
+.hsk-selection-pop.is-below {
+  transform: translate(-50%, 0);
 }
 
 .hsk-selection-pop button {
@@ -1619,16 +1624,58 @@
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .hsk-sel-hl-btn {
   background: #facc15;
   color: #422006;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hsk-sel-lookup-btn {
   background: #34d399;
   color: #064e3b;
+}
+
+.hsk-timer-pill.is-waiting {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.hsk-audio-wait-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.hsk-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef7f2;
+  color: #1f4334;
+  border: 1px solid #c6e0d2;
+}
+
+.hsk-sync-pill.is-local {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
 }
 
 /* ---------- Result / Score Summary Banner ---------- */

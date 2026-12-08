@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { pinyin as toPinyin } from 'pinyin-pro';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
@@ -31,6 +32,29 @@ type DictionaryLookupWord = {
 
 const strokeCache = new Map<string, string[] | null>();
 const BATCH_SIZE = 30;
+const HANZI_TEST_RE = /[\u3400-\u9fff\uF900-\uFAFF]/;
+
+function suggestPinyinForChinese(rawText: string, capitalizeSentence = false): string {
+  const trimmed = rawText.trim();
+  if (!trimmed || !HANZI_TEST_RE.test(trimmed)) return '';
+  const converted = toPinyin(trimmed, { toneType: 'symbol', type: 'string', v: false });
+  const normalized = converted
+    .replace(/，/g, ',')
+    .replace(/。/g, '.')
+    .replace(/？/g, '?')
+    .replace(/！/g, '!')
+    .replace(/、/g, ',')
+    .replace(/；/g, ';')
+    .replace(/：/g, ':')
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/\s+([,.?!;:])/g, '$1')
+    .replace(/([,.?!;:])(?=\S)/g, '$1 ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  if (!capitalizeSentence || !normalized) return normalized;
+  return normalized.charAt(0).toLocaleUpperCase('vi-VN') + normalized.slice(1);
+}
 
 function getWordExample(word: ReviewWordItem) {
   if (word.example && word.example.hanzi) return word.example;
@@ -367,7 +391,18 @@ export default function ReviewNotebookHub({
     exPinyin: '',
     exVi: '',
   });
+  const [isWordPinyinEdited, setIsWordPinyinEdited] = useState(false);
+  const [isExPinyinEdited, setIsExPinyinEdited] = useState(false);
   const [isSubmittingWord, setIsSubmittingWord] = useState(false);
+
+  const suggestedWordPinyin = useMemo(
+    () => suggestPinyinForChinese(newWordForm.hanzi, false),
+    [newWordForm.hanzi],
+  );
+  const suggestedExPinyin = useMemo(
+    () => suggestPinyinForChinese(newWordForm.exHanzi, true),
+    [newWordForm.exHanzi],
+  );
   const [isCreatingDeck, setIsCreatingDeck] = useState(false);
 
   // Sổ tay đang chọn
@@ -1108,6 +1143,8 @@ export default function ReviewNotebookHub({
           exPinyin: '',
           exVi: '',
         });
+        setIsWordPinyinEdited(false);
+        setIsExPinyinEdited(false);
         setIsAddModalOpen(false);
       }
     } catch (error) {
@@ -3000,9 +3037,16 @@ export default function ReviewNotebookHub({
                     type="text"
                     required
                     value={newWordForm.hanzi}
-                    onChange={(e) =>
-                      setNewWordForm((f) => ({ ...f, hanzi: e.target.value }))
-                    }
+                    onChange={(e) => {
+                      const nextHanzi = e.target.value;
+                      const autoPy = suggestPinyinForChinese(nextHanzi, false);
+                      setNewWordForm((f) => ({
+                        ...f,
+                        hanzi: nextHanzi,
+                        pinyin: !isWordPinyinEdited || !f.pinyin.trim() ? autoPy : f.pinyin,
+                      }));
+                      if (!nextHanzi.trim()) setIsWordPinyinEdited(false);
+                    }}
                     placeholder="Ví dụ: 笃行"
                   />
                 </label>
@@ -3011,11 +3055,51 @@ export default function ReviewNotebookHub({
                   <input
                     type="text"
                     value={newWordForm.pinyin}
-                    onChange={(e) =>
-                      setNewWordForm((f) => ({ ...f, pinyin: e.target.value }))
-                    }
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setIsWordPinyinEdited(val.trim().length > 0 && val.trim() !== suggestedWordPinyin);
+                      setNewWordForm((f) => ({ ...f, pinyin: val }));
+                    }}
                     placeholder="Ví dụ: dǔ xíng"
                   />
+                  {suggestedWordPinyin && (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        marginTop: 4,
+                        fontSize: 12,
+                        color: '#1f4334',
+                        flexWrap: 'wrap',
+                      }}
+                    >
+                      <span>
+                        Gợi ý Pinyin: <strong style={{ fontFamily: 'var(--font-pinyin, inherit)' }}>{suggestedWordPinyin}</strong>
+                      </span>
+                      {newWordForm.pinyin.trim() !== suggestedWordPinyin && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNewWordForm((f) => ({ ...f, pinyin: suggestedWordPinyin }));
+                            setIsWordPinyinEdited(false);
+                          }}
+                          style={{
+                            border: '1px solid #b6d5c4',
+                            background: '#eef7f2',
+                            color: '#1f4334',
+                            borderRadius: 6,
+                            padding: '1px 7px',
+                            fontSize: 11.5,
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Dùng gợi ý
+                        </button>
+                      )}
+                    </span>
+                  )}
                 </label>
               </div>
               <label>
@@ -3035,9 +3119,16 @@ export default function ReviewNotebookHub({
                 <input
                   type="text"
                   value={newWordForm.exHanzi}
-                  onChange={(e) =>
-                    setNewWordForm((f) => ({ ...f, exHanzi: e.target.value }))
-                  }
+                  onChange={(e) => {
+                    const nextExHanzi = e.target.value;
+                    const autoExPy = suggestPinyinForChinese(nextExHanzi, true);
+                    setNewWordForm((f) => ({
+                      ...f,
+                      exHanzi: nextExHanzi,
+                      exPinyin: !isExPinyinEdited || !f.exPinyin.trim() ? autoExPy : f.exPinyin,
+                    }));
+                    if (!nextExHanzi.trim()) setIsExPinyinEdited(false);
+                  }}
                   placeholder="Ví dụ: 博学而笃志，切问而近思。"
                 />
               </label>
@@ -3047,11 +3138,51 @@ export default function ReviewNotebookHub({
                   <input
                     type="text"
                     value={newWordForm.exPinyin}
-                    onChange={(e) =>
-                      setNewWordForm((f) => ({ ...f, exPinyin: e.target.value }))
-                    }
-                    placeholder="Bóxué ér dǔzhì..."
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setIsExPinyinEdited(val.trim().length > 0 && val.trim() !== suggestedExPinyin);
+                      setNewWordForm((f) => ({ ...f, exPinyin: val }));
+                    }}
+                    placeholder="Bó xué ér dǔ zhì..."
                   />
+                  {suggestedExPinyin && (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        marginTop: 4,
+                        fontSize: 12,
+                        color: '#1f4334',
+                        flexWrap: 'wrap',
+                      }}
+                    >
+                      <span>
+                        Gợi ý Pinyin: <strong style={{ fontFamily: 'var(--font-pinyin, inherit)' }}>{suggestedExPinyin}</strong>
+                      </span>
+                      {newWordForm.exPinyin.trim() !== suggestedExPinyin && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNewWordForm((f) => ({ ...f, exPinyin: suggestedExPinyin }));
+                            setIsExPinyinEdited(false);
+                          }}
+                          style={{
+                            border: '1px solid #b6d5c4',
+                            background: '#eef7f2',
+                            color: '#1f4334',
+                            borderRadius: 6,
+                            padding: '1px 7px',
+                            fontSize: 11.5,
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Dùng gợi ý
+                        </button>
+                      )}
+                    </span>
+                  )}
                 </label>
                 <label>
                   <span>Nghĩa câu ví dụ</span>

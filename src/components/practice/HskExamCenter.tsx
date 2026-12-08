@@ -45,6 +45,7 @@ type SavedExamAttempt = {
   id: string;
   examId: string;
   examCode: string;
+  examTitle?: string;
   mode: ExamMode;
   activeSections: Hsk5SectionKey[];
   answers: Record<number, string>;
@@ -62,6 +63,7 @@ type SelectionPopoverState = {
   questionNumber: number | null;
   x: number;
   y: number;
+  placement: 'above' | 'below';
 };
 
 const HISTORY_STORAGE_KEY = 'dodo:hsk5-exam-attempts-v1';
@@ -143,9 +145,12 @@ export default function HskExamCenter() {
   // Audio player state for Listening section
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isAudioPlaying, setIsAudioPlaying] = useState<boolean>(false);
+  const [listeningAudioStarted, setListeningAudioStarted] = useState<boolean>(false);
   const [audioCurrentTime, setAudioCurrentTime] = useState<number>(0);
   const [audioDuration, setAudioDuration] = useState<number>(0);
   const [audioRate, setAudioRate] = useState<number>(1);
+  const [isAccountSynced, setIsAccountSynced] = useState<boolean>(false);
+  const [syncedUserId, setSyncedUserId] = useState<string | null>(null);
 
   const paperRef = useRef<HTMLDivElement | null>(null);
 
@@ -154,31 +159,102 @@ export default function HskExamCenter() {
     [selectedExamId],
   );
 
-  // Load saved history from localStorage
+  // Load saved history from localStorage + sync with PostgreSQL when logged in
   useEffect(() => {
+    let localAttempts: SavedExamAttempt[] = [];
     try {
       const raw = window.localStorage.getItem(HISTORY_STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        setAttemptHistory(parsed.slice(0, 20));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          localAttempts = parsed.slice(0, 50);
+          setAttemptHistory(localAttempts);
+        }
       }
     } catch {
       // ignore storage errors
     }
+
+    let cancelled = false;
+    fetch('/api/hsk/attempts', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { authenticated?: boolean; userId?: string; attempts?: SavedExamAttempt[] } | null) => {
+        if (cancelled || !data) return;
+        if (!data.authenticated) {
+          setIsAccountSynced(false);
+          setSyncedUserId(null);
+          return;
+        }
+
+        const serverAttempts = Array.isArray(data.attempts) ? data.attempts : [];
+        const userKey = data.userId ? `${HISTORY_STORAGE_KEY}:${data.userId}` : HISTORY_STORAGE_KEY;
+        setIsAccountSynced(true);
+        setSyncedUserId(data.userId ?? null);
+
+        // Merge server history with any legacy unscoped local attempts (one-time migration)
+        const serverIds = new Set(serverAttempts.map((a) => a.id));
+        const unsyncedLocal = localAttempts.filter((a) => !serverIds.has(a.id));
+
+        const mergedMap = new Map<string, SavedExamAttempt>();
+        for (const item of [...serverAttempts, ...unsyncedLocal]) {
+          if (!mergedMap.has(item.id)) mergedMap.set(item.id, item);
+        }
+        const merged = [...mergedMap.values()]
+          .sort((a, b) => b.submittedAt - a.submittedAt)
+          .slice(0, 50);
+
+        setAttemptHistory(merged);
+        try {
+          window.localStorage.setItem(userKey, JSON.stringify(merged));
+          if (unsyncedLocal.length > 0) {
+            window.localStorage.removeItem(HISTORY_STORAGE_KEY);
+          }
+        } catch {
+          // ignore quota errors
+        }
+
+        // Back-sync unsynced local attempts to PostgreSQL so they appear on other devices
+        if (unsyncedLocal.length > 0) {
+          void fetch('/api/hsk/attempts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ attempts: unsyncedLocal, isSyncBatch: true }),
+          }).catch(() => {});
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const persistAttempt = useCallback((attempt: SavedExamAttempt) => {
-    setAttemptHistory((prev) => {
-      const next = [attempt, ...prev.filter((item) => item.id !== attempt.id)].slice(0, 20);
-      try {
-        window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // ignore quota errors
-      }
-      return next;
-    });
-  }, []);
+  const persistAttempt = useCallback(
+    (attempt: SavedExamAttempt) => {
+      setAttemptHistory((prev) => {
+        const next = [attempt, ...prev.filter((item) => item.id !== attempt.id)].slice(0, 50);
+        try {
+          const storageKey = syncedUserId ? `${HISTORY_STORAGE_KEY}:${syncedUserId}` : HISTORY_STORAGE_KEY;
+          window.localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {
+          // ignore quota errors
+        }
+        return next;
+      });
+
+      // Đồng bộ lên PostgreSQL nếu người dùng đã đăng nhập
+      void fetch('/api/hsk/attempts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ attempt }),
+      })
+        .then((res) => {
+          if (res.ok) setIsAccountSynced(true);
+        })
+        .catch(() => {});
+    },
+    [syncedUserId],
+  );
 
   // Per-exam best stats for the 12-exam picker tiles
   const examStatsMap = useMemo(() => {
@@ -284,6 +360,7 @@ export default function HskExamCenter() {
         id: `${loadedExam.id}-${Date.now()}`,
         examId: loadedExam.id,
         examCode: loadedExam.code,
+        examTitle: loadedExam.title,
         mode: selectedMode,
         activeSections,
         answers,
@@ -360,9 +437,13 @@ export default function HskExamCenter() {
     [activeSections, currentSection, finalizeSubmission, loadedExam, pauseAudio, stopSpeech],
   );
 
-  // Countdown tick while taking exam
+  // Countdown tick while taking exam (Listening waits until audio actually starts playing)
+  const isWaitingForListeningAudio =
+    phase === 'taking' && currentSection === 'listening' && !listeningAudioStarted;
+
   useEffect(() => {
     if (phase !== 'taking' || !loadedExam) return;
+    if (currentSection === 'listening' && !listeningAudioStarted) return;
     const id = window.setInterval(() => {
       setElapsedSec((prev) => prev + 1);
       if (timerEnabled) {
@@ -370,7 +451,7 @@ export default function HskExamCenter() {
       }
     }, 1000);
     return () => window.clearInterval(id);
-  }, [loadedExam, phase, timerEnabled]);
+  }, [currentSection, listeningAudioStarted, loadedExam, phase, timerEnabled]);
 
   // Trigger automatic section transition / auto-submit when remainingSec hits 0
   useEffect(() => {
@@ -438,6 +519,7 @@ export default function HskExamCenter() {
       setAudioCurrentTime(0);
       setAudioDuration(0);
       setIsAudioPlaying(false);
+      setListeningAudioStarted(false);
       setPhase('taking');
 
       if (typeof window !== 'undefined') {
@@ -499,6 +581,9 @@ export default function HskExamCenter() {
 
   const handleSelectChoice = (qNum: number, letter: ChoiceLetter) => {
     if (phase !== 'taking') return;
+    if (typeof window !== 'undefined' && (window.getSelection()?.toString().trim().length ?? 0) > 0) {
+      return;
+    }
     setAnswers((prev) => ({ ...prev, [qNum]: letter }));
   };
 
@@ -581,14 +666,18 @@ export default function HskExamCenter() {
     const qNumAttr = qContainer?.getAttribute('data-question-number');
     const questionNumber = qNumAttr ? Number.parseInt(qNumAttr, 10) : null;
 
-    const x = Math.min(window.innerWidth - 130, Math.max(130, rect.left + rect.width / 2));
-    const y = Math.max(64, rect.top - 10);
+    const x = Math.min(window.innerWidth - 150, Math.max(150, rect.left + rect.width / 2));
+    const placeBelow = rect.top < 155;
+    const y = placeBelow
+      ? Math.min(window.innerHeight - 56, rect.bottom + 10)
+      : Math.max(88, rect.top - 10);
 
     setSelectionPop({
       word: cleaned,
       questionNumber: Number.isFinite(questionNumber) ? questionNumber : null,
       x,
       y,
+      placement: placeBelow ? 'below' : 'above',
     });
   };
 
@@ -766,6 +855,7 @@ export default function HskExamCenter() {
     if (el.paused) {
       el.play().catch(() => {});
       setIsAudioPlaying(true);
+      setListeningAudioStarted(true);
     } else {
       el.pause();
       setIsAudioPlaying(false);
@@ -810,9 +900,16 @@ export default function HskExamCenter() {
                   Đủ cả 12 đề chính thức (1.200 câu + 12 file nghe chuẩn Hanban). Nhấn 1 lần để chọn đề, nhấn đúp để vào thi ngay.
                 </p>
               </div>
-              <span className="hsk-code-pill">
-                Đã làm {attemptedCount}/12 · Đạt {passedCount}
-              </span>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
+                <span className="hsk-code-pill">
+                  Đã làm {attemptedCount}/12 · Đạt {passedCount}
+                </span>
+                <span className={`hsk-sync-pill${isAccountSynced ? '' : ' is-local'}`}>
+                  {isAccountSynced
+                    ? '☁️ Đã đồng bộ theo tài khoản'
+                    : '💾 Lưu cục bộ · Đăng nhập để đồng bộ thiết bị'}
+                </span>
+              </div>
             </div>
 
             <div className="hsk-picker-toolbar">
@@ -1104,11 +1201,11 @@ export default function HskExamCenter() {
   const currentMeta = HSK5_SECTION_META[currentSection];
 
   return (
-    <div className="hsk-wrap">
+    <div className="hsk-wrap" data-disable-floating-lookup="true">
       {/* Floating Selection Highlight Popover */}
       {selectionPop && (
         <div
-          className="hsk-selection-pop"
+          className={`hsk-selection-pop${selectionPop.placement === 'below' ? ' is-below' : ''}`}
           style={{ left: selectionPop.x, top: selectionPop.y }}
           role="dialog"
           aria-label="Highlight từ vựng"
@@ -1199,15 +1296,23 @@ export default function HskExamCenter() {
           {phase === 'taking' ? (
             <>
               <div
-                className={`hsk-timer-pill ${timerStateClass}`}
+                className={`hsk-timer-pill ${isWaitingForListeningAudio ? 'is-waiting' : timerStateClass}`}
                 title={
-                  timerEnabled
-                    ? 'Thời gian còn lại của phần hiện tại — hết giờ tự động chuyển phần'
-                    : 'Thời gian đã làm (chế độ luyện tự do)'
+                  isWaitingForListeningAudio
+                    ? 'Bấm Phát Audio ở phần Nghe để bắt đầu tính giờ làm bài'
+                    : timerEnabled
+                      ? 'Thời gian còn lại của phần hiện tại — hết giờ tự động chuyển phần'
+                      : 'Thời gian đã làm (chế độ luyện tự do)'
                 }
               >
                 <Icon name="clock" size={16} />
-                <span>{timerEnabled ? formatCountdown(remainingSec) : formatCountdown(elapsedSec)}</span>
+                <span>
+                  {isWaitingForListeningAudio
+                    ? `⏸ ${timerEnabled ? formatCountdown(remainingSec) : '00:00'} · Chờ phát Audio`
+                    : timerEnabled
+                      ? formatCountdown(remainingSec)
+                      : formatCountdown(elapsedSec)}
+                </span>
               </div>
 
               {nextSectionKey && (
@@ -1413,10 +1518,23 @@ export default function HskExamCenter() {
                   ref={audioRef}
                   src={exam.audioUrl}
                   preload="metadata"
+                  onPlay={() => {
+                    setIsAudioPlaying(true);
+                    setListeningAudioStarted(true);
+                  }}
+                  onPause={() => setIsAudioPlaying(false)}
                   onTimeUpdate={(e) => setAudioCurrentTime(e.currentTarget.currentTime)}
                   onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration)}
                   onEnded={() => setIsAudioPlaying(false)}
                 />
+                {isWaitingForListeningAudio && (
+                  <div className="hsk-audio-wait-banner" role="status">
+                    <span>⏱</span>
+                    <span>
+                      Đồng hồ phần Nghe chưa chạy — hãy bấm <strong>&ldquo;Phát Audio&rdquo;</strong> khi bạn sẵn sàng để bắt đầu tính giờ làm bài!
+                    </span>
+                  </div>
+                )}
                 <div className="hsk-audio-top">
                   <div className="hsk-audio-title">
                     <Icon name="headphones" size={18} />

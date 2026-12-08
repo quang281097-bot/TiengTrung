@@ -96,6 +96,22 @@ export default function FloatingDictionaryChat() {
 
     const handleSelectionLookup = () => {
       const sel = window.getSelection();
+      const anchorEl =
+        sel?.anchorNode instanceof HTMLElement
+          ? sel.anchorNode
+          : sel?.anchorNode?.parentElement ?? null;
+      const focusEl =
+        sel?.focusNode instanceof HTMLElement
+          ? sel.focusNode
+          : sel?.focusNode?.parentElement ?? null;
+      if (
+        anchorEl?.closest?.('[data-disable-floating-lookup="true"]') ||
+        focusEl?.closest?.('[data-disable-floating-lookup="true"]')
+      ) {
+        setSelectionChip(null);
+        return;
+      }
+
       const raw = sel?.toString().trim() ?? '';
       const hanziOnly = Array.from(raw)
         .filter((ch) => /[\u3400-\u9fff\uF900-\uFAFF]/.test(ch))
