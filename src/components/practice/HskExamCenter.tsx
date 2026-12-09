@@ -459,19 +459,22 @@ export default function HskExamCenter() {
     advanceToNextSection(true);
   }, [advanceToNextSection, phase, remainingSec, timerEnabled]);
 
-  // Dismiss selection popover when scrolling or clicking outside
+  // Dismiss selection popover when scrolling or clicking outside / show menu
   useEffect(() => {
     if (!selectionPop) return;
     const handleDismiss = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (target?.closest('.hsk-selection-pop')) return;
       setSelectionPop(null);
+      if (target?.closest('.lx-topbar, .lx-sidebar, .lx-toggle-sidebar-btn, .lx-sidebar-close-btn, .lx-user-wrap, .lx-bell-wrap')) {
+        window.getSelection()?.removeAllRanges();
+      }
     };
     const handleScroll = () => setSelectionPop(null);
-    window.addEventListener('mousedown', handleDismiss);
+    window.addEventListener('mousedown', handleDismiss, true);
     window.addEventListener('scroll', handleScroll, true);
     return () => {
-      window.removeEventListener('mousedown', handleDismiss);
+      window.removeEventListener('mousedown', handleDismiss, true);
       window.removeEventListener('scroll', handleScroll, true);
     };
   }, [selectionPop]);
@@ -1221,18 +1224,17 @@ export default function HskExamCenter() {
           >
             🖍 Highlight &ldquo;{selectionPop.word}&rdquo;
           </button>
-          {phase === 'review' && (
-            <button
-              type="button"
-              className="hsk-sel-lookup-btn"
-              onClick={() => {
-                openQuickDictionaryLookup(selectionPop.word);
-                setSelectionPop(null);
-              }}
-            >
-              🔍 Tra từ
-            </button>
-          )}
+          <button
+            type="button"
+            className="hsk-sel-lookup-btn"
+            onClick={() => {
+              openQuickDictionaryLookup(selectionPop.word);
+              window.getSelection()?.removeAllRanges();
+              setSelectionPop(null);
+            }}
+          >
+            🔍 Tra từ
+          </button>
         </div>
       )}
 
