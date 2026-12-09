@@ -94,7 +94,29 @@ export default function FloatingDictionaryChat() {
       void runLookup(word, { hanzi: word, pinyin, meaningVi, partOfSpeech });
     };
 
-    const handleSelectionLookup = () => {
+    const MENU_CHROME_SELECTOR =
+      '.lx-topbar, .lx-sidebar, .lx-toggle-sidebar-btn, .lx-sidebar-close-btn, .lx-user-wrap, .lx-user-popover, .lx-bell-wrap, .lx-bell-popover, .lx-dictionary-chat, [role="menu"], [role="menuitem"], [aria-expanded], nav';
+
+    const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest?.('[data-selection-lookup-chip="true"]')) return;
+      setSelectionChip(null);
+      // Khi nhấn nút mở/đóng menu hoặc điều hướng, xóa luôn vùng bôi đen cũ để không bật lại chip tra từ
+      if (target?.closest?.(MENU_CHROME_SELECTOR)) {
+        window.getSelection()?.removeAllRanges();
+      }
+    };
+
+    const handleSelectionLookup = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target?.closest?.('[data-selection-lookup-chip="true"]') ||
+        target?.closest?.(MENU_CHROME_SELECTOR)
+      ) {
+        setSelectionChip(null);
+        return;
+      }
+
       const sel = window.getSelection();
       const anchorEl =
         sel?.anchorNode instanceof HTMLElement
@@ -130,13 +152,29 @@ export default function FloatingDictionaryChat() {
       setSelectionChip(null);
     };
 
+    const hideChip = () => setSelectionChip(null);
+    const hideChipOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectionChip(null);
+        window.getSelection()?.removeAllRanges();
+      }
+    };
+
     window.addEventListener(QUICK_LOOKUP_EVENT, handleCustomLookup);
     document.addEventListener('click', handleDataAttrClick);
+    document.addEventListener('mousedown', handlePointerDown, true);
     document.addEventListener('mouseup', handleSelectionLookup);
+    window.addEventListener('scroll', hideChip, true);
+    window.addEventListener('resize', hideChip);
+    window.addEventListener('keydown', hideChipOnEscape);
     return () => {
       window.removeEventListener(QUICK_LOOKUP_EVENT, handleCustomLookup);
       document.removeEventListener('click', handleDataAttrClick);
+      document.removeEventListener('mousedown', handlePointerDown, true);
       document.removeEventListener('mouseup', handleSelectionLookup);
+      window.removeEventListener('scroll', hideChip, true);
+      window.removeEventListener('resize', hideChip);
+      window.removeEventListener('keydown', hideChipOnEscape);
     };
   }, [runLookup]);
 
@@ -165,6 +203,7 @@ export default function FloatingDictionaryChat() {
       {selectionChip && (
         <button
           type="button"
+          data-selection-lookup-chip="true"
           onMouseDown={(e) => {
             e.preventDefault();
             e.stopPropagation();

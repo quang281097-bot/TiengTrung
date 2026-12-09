@@ -2657,6 +2657,7 @@ export default function Hsk1Lesson1Slides({
 
   /** Slide 6: Luyện tập trắc nghiệm & Tổng kết */
   const renderQuizSlide = () => {
+    const hasTextbookComprehensive = Boolean(lessonExtras?.comprehensiveExercises);
     const correctCount = quiz.filter((q) => quizAnswers[q.id] === q.answer).length;
     const answeredAll = quiz.every((q) => quizAnswers[q.id] !== undefined);
     const viewedAllSlides = slideMeta.every((_, index) => visitedSlides.includes(index));
@@ -2676,29 +2677,34 @@ export default function Hsk1Lesson1Slides({
           />
         )}
 
-        <div className="tb-vocab-slide-header">
-          <div>
-            <span className="tb-section-kicker">Thực hành cuối bài · Lesson {meta.lessonNumber}</span>
-            <h3 className="tb-vocab-slide-title">
-              Kiểm tra nhanh kiến thức Bài {meta.lessonNumber}: {meta.titleZh} ({meta.titleVi})
-            </h3>
-            <p className="tb-vocab-slide-desc">
-              Chọn đáp án đúng cho {quiz.length} câu hỏi dưới đây để củng cố từ vựng và ngữ pháp trọng tâm của Bài {meta.lessonNumber}.
-            </p>
-          </div>
-        </div>
+        {/* Chỉ hiển thị khối kiểm tra nhanh cũ ở các bài chưa có 综合练习 chuẩn SGK (Bài 1–2) để tránh trùng lặp */}
+        {!hasTextbookComprehensive && (
+          <>
+            <div className="tb-vocab-slide-header">
+              <div>
+                <span className="tb-section-kicker">Thực hành cuối bài · Lesson {meta.lessonNumber}</span>
+                <h3 className="tb-vocab-slide-title">
+                  Kiểm tra nhanh kiến thức Bài {meta.lessonNumber}: {meta.titleZh} ({meta.titleVi})
+                </h3>
+                <p className="tb-vocab-slide-desc">
+                  Chọn đáp án đúng cho {quiz.length} câu hỏi dưới đây để củng cố từ vựng và ngữ pháp trọng tâm của Bài {meta.lessonNumber}.
+                </p>
+              </div>
+            </div>
 
-        <div className="lx-quiz-list">
-          {quiz.map((question, idx) => (
-            <QuizQuestion
-              key={question.id}
-              index={idx}
-              question={question}
-              selected={quizAnswers[question.id]}
-              onSelect={(opt) => setQuizAnswers((prev) => ({ ...prev, [question.id]: opt }))}
-            />
-          ))}
-        </div>
+            <div className="lx-quiz-list">
+              {quiz.map((question, idx) => (
+                <QuizQuestion
+                  key={question.id}
+                  index={idx}
+                  question={question}
+                  selected={quizAnswers[question.id]}
+                  onSelect={(opt) => setQuizAnswers((prev) => ({ ...prev, [question.id]: opt }))}
+                />
+              ))}
+            </div>
+          </>
+        )}
 
         <section className="tb-added-exercises" aria-label="Bài tập bổ sung">
           <div className="tb-added-exercises-heading">
@@ -2847,7 +2853,7 @@ export default function Hsk1Lesson1Slides({
           )}
         </section>
 
-        {answeredAll && (
+        {(hasTextbookComprehensive || answeredAll) && (
           <div className="lx-summary" style={{ marginTop: 18 }}>
             <span className="lx-summary-badge" aria-hidden="true">
               <Icon name="check" size={26} strokeWidth={2.4} />
@@ -2856,7 +2862,9 @@ export default function Hsk1Lesson1Slides({
               Chúc mừng bạn đã hoàn tất bài học!
             </h3>
             <p>
-              Bạn đã trả lời đúng {correctCount} / {quiz.length} câu và hoàn thành toàn bộ 3 bài khóa, {vocabulary.length} từ vựng và các điểm ngữ pháp trọng tâm của Bài {meta.lessonNumber} HSK 1 (3.0).
+              {hasTextbookComprehensive
+                ? `Bạn đã hoàn thành toàn bộ 3 bài khóa, ${vocabulary.length} từ vựng, các điểm ngữ pháp trọng tâm và Bài tập tổng hợp (综合练习) của Bài ${meta.lessonNumber} HSK 1 (3.0).`
+                : `Bạn đã trả lời đúng ${correctCount} / ${quiz.length} câu và hoàn thành toàn bộ 3 bài khóa, ${vocabulary.length} từ vựng và các điểm ngữ pháp trọng tâm của Bài ${meta.lessonNumber} HSK 1 (3.0).`}
             </p>
             <div className="lx-summary-actions">
               <button type="button" className="lx-button" onClick={() => goToSlide(0)}>
