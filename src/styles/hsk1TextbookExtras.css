@@ -103,7 +103,14 @@
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
+}
+
+.tb-warmup-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
 }
 
 @media (max-width: 780px) {
@@ -122,11 +129,13 @@
   background: #ffedd5;
   border-radius: 8px;
   margin-bottom: 10px;
+  flex-shrink: 0;
 }
 
 .tb-warmup-list {
-  display: flex;
-  flex-direction: column;
+  flex: 1;
+  display: grid;
+  grid-auto-rows: 1fr;
   gap: 10px;
 }
 
@@ -135,6 +144,8 @@
   grid-template-columns: 112px 1fr;
   gap: 12px;
   align-items: center;
+  height: 100%;
+  box-sizing: border-box;
   padding: 8px;
   border-radius: 12px;
   background: #ffffff;
@@ -225,6 +236,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  height: 100%;
+  box-sizing: border-box;
   padding: 10px 12px;
   border-radius: 12px;
   background: #ffffff;
