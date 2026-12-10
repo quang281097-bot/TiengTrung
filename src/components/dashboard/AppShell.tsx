@@ -22,14 +22,32 @@ function ShellLayout({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (isCollapsed) return;
 
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!(event.target instanceof Element)) return;
-      if (event.target.closest('.lx-sidebar, .lx-toggle-sidebar-btn')) return;
+    const handleOutsidePress = (event: Event) => {
+      const rawTarget = event.target;
+      const targetEl =
+        rawTarget instanceof Element
+          ? rawTarget
+          : rawTarget instanceof Node
+            ? rawTarget.parentElement
+            : null;
+      if (targetEl?.closest('.lx-sidebar, .lx-toggle-sidebar-btn')) return;
       closeSidebar();
     };
 
-    document.addEventListener('pointerdown', handlePointerDown);
-    return () => document.removeEventListener('pointerdown', handlePointerDown);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeSidebar();
+    };
+
+    document.addEventListener('pointerdown', handleOutsidePress, true);
+    document.addEventListener('mousedown', handleOutsidePress, true);
+    document.addEventListener('touchstart', handleOutsidePress, { capture: true, passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutsidePress, true);
+      document.removeEventListener('mousedown', handleOutsidePress, true);
+      document.removeEventListener('touchstart', handleOutsidePress, true);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [closeSidebar, isCollapsed]);
 
   useEffect(() => {

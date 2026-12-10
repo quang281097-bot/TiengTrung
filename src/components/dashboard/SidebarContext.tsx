@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 
@@ -36,17 +36,18 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setPendingHref(null);
+    setIsCollapsed(true);
   }, [pathname]);
 
-  const beginNavigation = (href: string) => {
+  const beginNavigation = useCallback((href: string) => {
     if (pendingTimer.current) clearTimeout(pendingTimer.current);
     setPendingHref(href);
     pendingTimer.current = setTimeout(() => setPendingHref(null), 1800);
-  };
+  }, []);
 
-  const toggleSidebar = () => setIsCollapsed((prev) => !prev);
-  const openSidebar = () => setIsCollapsed(false);
-  const closeSidebar = () => setIsCollapsed(true);
+  const toggleSidebar = useCallback(() => setIsCollapsed((prev) => !prev), []);
+  const openSidebar = useCallback(() => setIsCollapsed(false), []);
+  const closeSidebar = useCallback(() => setIsCollapsed(true), []);
 
   return (
     <SidebarContext.Provider
