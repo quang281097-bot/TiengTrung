@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import type { CropRect } from '../../data/hsk1Lesson1Data';
 import {
@@ -29,6 +29,58 @@ function WorkbookCrop({ crop, className = '' }: { crop: CropRect; className?: st
           height: `${(100 / crop.h) * 100}%`,
           left: `${(-crop.x / crop.w) * 100}%`,
           top: `${(-crop.y / crop.h) * 100}%`,
+        }}
+      />
+    </div>
+  );
+}
+
+function WorkbookAudioBar({
+  src,
+  trackLabel,
+  titleVi,
+}: {
+  src: string;
+  trackLabel: string;
+  titleVi: string;
+}) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [rate, setRate] = useState(1);
+
+  const changeRate = (next: number) => {
+    setRate(next);
+    if (audioRef.current) audioRef.current.playbackRate = next;
+  };
+
+  return (
+    <div className="tb-wb-audio-bar">
+      <div className="tb-wb-audio-meta">
+        <span className="tb-wb-audio-badge">
+          <Icon name="volume" size={14} />
+          Audio gốc {trackLabel}
+        </span>
+        <strong>{titleVi}</strong>
+        <div className="tb-wb-audio-rates" role="group" aria-label="Tốc độ phát">
+          {[0.75, 1, 1.25].map((r) => (
+            <button
+              key={r}
+              type="button"
+              className={`tb-wb-rate-btn${rate === r ? ' is-active' : ''}`}
+              onClick={() => changeRate(r)}
+            >
+              {r}x
+            </button>
+          ))}
+        </div>
+      </div>
+      <audio
+        ref={audioRef}
+        controls
+        preload="metadata"
+        src={src}
+        className="tb-wb-audio-el"
+        onLoadedMetadata={() => {
+          if (audioRef.current) audioRef.current.playbackRate = rate;
         }}
       />
     </div>
@@ -109,6 +161,12 @@ export default function Hsk1WorkbookL1Widget({
             <span className="tb-ribbon-en">Pronunciation · Ngữ âm (Track {pronunciation.trackLabel} · Trang 001–003)</span>
           </div>
         </div>
+
+        <WorkbookAudioBar
+          src={pronunciation.audioSrc}
+          trackLabel={pronunciation.trackLabel}
+          titleVi={pronunciation.audioTitleVi}
+        />
 
         {/* 1. 汉语音节 Chinese Syllables */}
         <article className="tb-wb-card">
@@ -373,6 +431,12 @@ export default function Hsk1WorkbookL1Widget({
             <span className="tb-ribbon-en">Listen, Read, and Practice · Nghe, đọc &amp; luyện tập (Track {practice.trackLabel} · Trang 004)</span>
           </div>
         </div>
+
+        <WorkbookAudioBar
+          src={practice.audioSrc}
+          trackLabel={practice.trackLabel}
+          titleVi={practice.audioTitleVi}
+        />
 
         {/* Bài 1: 听录音，朗读音节 (32 âm tiết) */}
         <article className="tb-wb-card">
