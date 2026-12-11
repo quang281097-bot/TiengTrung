@@ -176,6 +176,7 @@ import {
   ListeningCheckWidget,
   WarmUpMatchWidget,
 } from './Hsk1TextbookInteractiveBlocks';
+import Hsk1WorkbookL1Widget from './Hsk1WorkbookL1Widget';
 import QuizQuestion from './QuizQuestion';
 import SpeakButton from './SpeakButton';
 import Toggle from './Toggle';
@@ -2657,7 +2658,8 @@ export default function Hsk1Lesson1Slides({
 
   /** Slide 6: Luyện tập trắc nghiệm & Tổng kết */
   const renderQuizSlide = () => {
-    const hasTextbookComprehensive = Boolean(lessonExtras?.comprehensiveExercises);
+    const hasWorkbookL1 = bundle.lessonNumber === 1;
+    const hasTextbookComprehensive = Boolean(lessonExtras?.comprehensiveExercises) || hasWorkbookL1;
     const correctCount = quiz.filter((q) => quizAnswers[q.id] === q.answer).length;
     const answeredAll = quiz.every((q) => quizAnswers[q.id] !== undefined);
     const viewedAllSlides = slideMeta.every((_, index) => visitedSlides.includes(index));
@@ -2666,6 +2668,15 @@ export default function Hsk1Lesson1Slides({
 
     return (
       <div className="tb-page-sheet">
+        {/* Bài tập chuẩn Sách bài tập (学练手册) cho Bài 1 */}
+        {hasWorkbookL1 && (
+          <Hsk1WorkbookL1Widget
+            showPinyin={showPinyin}
+            showMeaning={showMeaning}
+            speech={speech}
+          />
+        )}
+
         {/* Bài tập tổng hợp chuẩn sách giáo trình (综合练习: 选词填空 + 看图完成句子/描述图片) */}
         {lessonExtras?.comprehensiveExercises && (
           <ComprehensiveExerciseWidget
