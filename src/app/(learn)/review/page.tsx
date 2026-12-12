@@ -5,7 +5,7 @@ import { getReviewPageData } from '../../../lib/reviewRepo';
 export const metadata = {
   title: 'Sổ tay & Ôn tập từ vựng HSK 1 - HSK 7-9 | DoDo.',
   description:
-    'Hệ thống sổ tay từ vựng với đầy đủ 4 chế độ: Ôn tập trắc nghiệm, Luyện phát âm AI, Luyện viết chữ Hán theo nét và Thẻ ghi nhớ Flashcard.',
+    'Sổ tay từ vựng với 4 chế độ: Ôn tập trắc nghiệm, Luyện phát âm, Luyện viết chữ Hán theo nét và Flashcard.',
 };
 
 export const dynamic = 'force-dynamic';

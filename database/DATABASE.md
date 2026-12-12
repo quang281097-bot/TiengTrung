@@ -11,6 +11,7 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 | [2026-11-29-add-hsk1-lesson-progress-and-exercises.sql](migrations/2026-11-29-add-hsk1-lesson-progress-and-exercises.sql) | Migration HSK 1 đời đầu; được chuẩn hóa bởi migration kế tiếp. |
 | [2026-11-29-normalize-hsk1-learning-data.sql](migrations/2026-11-29-normalize-hsk1-learning-data.sql) | Chuyển tiến độ và bài tập HSK 1 sang mô hình bài học/kiểm tra dùng chung, đồng thời lưu trạng thái xuất bản và người tạo câu hỏi. |
 | [2026-11-29-lock-unbuilt-hsk-courses.sql](migrations/2026-11-29-lock-unbuilt-hsk-courses.sql) | Khóa HSK 2–6 và bản nháp bài học/bài đọc bằng `is_published`; chỉ xuất bản nội dung khi khóa học sẵn sàng. |
+| [2026-12-11-publish-hsk2-lessons.sql](migrations/2026-12-11-publish-hsk2-lessons.sql) | Chạy sau migration khóa các cấp HSK để mở 15 bài HSK 2 và lưu tiến độ học viên. |
 
 **Hệ quản trị:** PostgreSQL 14 trở lên, cần extension `pg_trgm` (Supabase, Neon, Vercel Postgres đều có sẵn).
 

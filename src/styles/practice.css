@@ -178,6 +178,21 @@ button.lx-button {
   cursor: pointer;
 }
 
+.lx-tone-select {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  margin-block: 12px;
+}
+
+.lx-tone-select select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 8px;
+}
+
 .lx-check input {
   width: 15px;
   height: 15px;
@@ -1896,6 +1911,10 @@ button.lx-button {
 
 @media (max-width: 1020px) {
   .lx-row-practice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lx-shell.is-sidebar-collapsed .lx-row-practice {
     grid-template-columns: minmax(0, 1fr);
   }
 }

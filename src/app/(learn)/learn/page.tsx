@@ -111,7 +111,7 @@ export default async function LearnPage({ searchParams }: { searchParams: { leve
           title={`Bài ${lessonLabel}: ${activeMeta.titleZh} · ${activeMeta.titleVi}`}
           aside={<span className="lx-date">7 Slide · {hsk2Bundle.vocabulary.length} từ mới</span>}
         />
-        <Hsk2LessonSlides bundle={hsk2Bundle} />
+        <Hsk2LessonSlides key={hsk2Bundle.lessonNumber} bundle={hsk2Bundle} />
       </>
     );
   }

@@ -80,7 +80,6 @@ export type SpeakingSentence = {
   syllables: string;
   meaning: string;
   tip: string;
-  best?: number;
 };
 
 export type ToneItem = { tone: number; mark: string; hanzi: string; meaning: string; hint: string; contour: string };
@@ -484,13 +483,6 @@ export const listeningTips = [
 
 /* ---------------------------------------------------------------- Luyện nói */
 
-export const speakingStats: HomeStat[] = [
-  { id: 'sentences', label: 'Câu đã luyện', value: '42', unit: 'câu', hint: '+9 câu trong 7 ngày qua', icon: 'mic' },
-  { id: 'score', label: 'Điểm phát âm', value: '86', unit: '/ 100', hint: 'Trung bình 10 lần gần nhất', icon: 'target' },
-  { id: 'time', label: 'Thời gian nói tuần này', value: '25', unit: 'phút', hint: 'Mục tiêu: 40 phút / tuần', icon: 'clock' },
-  { id: 'streak', label: 'Chuỗi luyện nói', value: '4', unit: 'ngày', hint: 'Giữ nhịp mỗi ngày', icon: 'flame', highlight: true },
-];
-
 export const speakingTopic = 'Giới thiệu bản thân & thói quen hằng ngày';
 
 export const speakingSentences: SpeakingSentence[] = [
@@ -500,7 +492,6 @@ export const speakingSentences: SpeakingSentence[] = [
     syllables: 'nǐ hǎo wǒ jiào Míng yīng',
     meaning: 'Xin chào, tôi tên là Minh Anh.',
     tip: '你好: hai thanh 3 đứng liền nhau thì chữ đầu đọc thành thanh 2 — “ní hǎo”.',
-    best: 96,
   },
   {
     id: 's2',
@@ -508,7 +499,6 @@ export const speakingSentences: SpeakingSentence[] = [
     syllables: 'wǒ shì Yuè nán rén',
     meaning: 'Tôi là người Việt Nam.',
     tip: '越南: “Yuè” thanh 4 hạ giọng dứt khoát, rồi “nán” thanh 2 đi lên.',
-    best: 91,
   },
   {
     id: 's3',
@@ -516,7 +506,6 @@ export const speakingSentences: SpeakingSentence[] = [
     syllables: 'wǒ měi tiān zǎo shang qī diǎn qǐ chuáng',
     meaning: 'Sáng nào tôi cũng dậy lúc 7 giờ.',
     tip: '起床: “q” bật hơi mạnh, môi dẹt; “chuáng” uốn lưỡi rồi lên giọng.',
-    best: 78,
   },
   {
     id: 's4',

@@ -1,5 +1,6 @@
 import { DEMO_USER_ID, getPool } from './db';
 import { loadHsk2Lesson } from '../data/hsk2Catalog';
+import { SUPPORTED_HSK2_LESSONS } from '../data/hsk2Types';
 import type { Hsk1VocabEntry } from '../data/hsk1Lesson1Data';
 
 export type ReviewWordExample = {
@@ -75,11 +76,7 @@ async function getCuratedPartOfSpeechMap(): Promise<Map<string, string>> {
         import('../data/hsk1Lesson14Data').then((module) => module.HSK1_L14_VOCABULARY),
         import('../data/hsk1Lesson15Data').then((module) => module.HSK1_L15_VOCABULARY),
       ]);
-      const hsk2Bundles = await Promise.all(
-        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((lessonNumber) =>
-          loadHsk2Lesson(lessonNumber as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10),
-        ),
-      );
+      const hsk2Bundles = await Promise.all(SUPPORTED_HSK2_LESSONS.map(loadHsk2Lesson));
       const map = new Map<string, string>();
       const addVocabulary = (vocabulary: Hsk1VocabEntry[]) => {
         for (const entry of vocabulary) {

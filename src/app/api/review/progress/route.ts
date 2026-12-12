@@ -264,6 +264,10 @@ export async function POST(request: Request) {
     }
 
     if (action === 'save_lesson_flashcards') {
+      const hskLevel = body.hskLevel ?? 1;
+      if (!Number.isInteger(hskLevel) || hskLevel < 1 || hskLevel > 7) {
+        return NextResponse.json({ ok: false, error: 'Cấp HSK không hợp lệ.' }, { status: 400 });
+      }
       const title = String(body.title || 'Từ vựng bài học').trim().slice(0, 60);
       const rawWords = Array.isArray(body.words) ? body.words : [];
       if (rawWords.length === 0) {
@@ -298,11 +302,11 @@ export async function POST(request: Request) {
 
           const wordRes = await client.query<{ id: number }>(
             `INSERT INTO tu_vung (hanzi, pinyin, hsk_level)
-             VALUES ($1, $2, 1)
+             VALUES ($1, $2, $3)
              ON CONFLICT (hanzi, pinyin) DO UPDATE
-               SET hsk_level = COALESCE(tu_vung.hsk_level, 1)
+               SET hsk_level = COALESCE(tu_vung.hsk_level, EXCLUDED.hsk_level)
              RETURNING id`,
-            [hanzi, pinyin || hanzi],
+            [hanzi, pinyin || hanzi, hskLevel],
           );
           const wordId = wordRes.rows[0].id;
 

@@ -10,7 +10,8 @@ Tài liệu này là **hướng dẫn chuẩn bắt buộc** dành cho AI Agent 
   - **Nguồn sách giáo khoa gốc HSK 1 (《新HSK教程 1》 Textbook):**
     - AnyFlip chính thức: `https://online.anyflip.com/tipgo/pkak/mobile/index.html`
     - FlipHTML5 dự phòng (ảnh `.webp` sạch): `https://online.fliphtml5.com/Leo_Ebooks/zvwq/` (xuất ảnh `.webp` trực tiếp từng trang sách vào `public/lessons/hsk1-lesson<N>/page-XXX.webp`; quy đổi chỉ số trang `printedPage = flipIndex - 14`).
-  - **Nguồn sách bài tập HSK 1 (《新HSK教程 1 学练手册》 Workbook — FlipHTML5):** `https://online.fliphtml5.com/zpmay/fuqd/`.
+  - **Nguồn sách bài tập HSK 1 (《新HSK教程 1 学练手册》 Workbook — FlipHTML5):** `https://online.fliphtml5.com/zpmay/fuqd/` (140 trang, kích thước chuẩn `978 × 1417.5`, quy đổi trang in `printedPage = flipIndex - 2`, lưu vào `public/lessons/hsk1-wb-lesson<N>/page-XXX.webp`).
+  - **Nguồn Audio phòng thu gốc Sách bài tập HSK 1 (MP3):** `https://audiotiengtrung.com/sbt-hsk-1-file-nghe-giao-trinh-chuan-hsk/` (34 track MP3 trong `data-shortcode-data`, tải trực tiếp qua `webContentLink` Google Drive vào `public/audio/hsk1-wb/<N>-<part>.mp3`).
   - **Nguồn Audio phòng thu gốc HSK 1 (MP3):** `https://audiotiengtrung.com/audio-giao-trinh-chuan-hsk-1-ban-3-0/` — mục *Audio Giáo trình chuẩn HSK 1 New (HSK 3.0)* (lưu vào `public/audio/hsk1/<N>-<track>.mp3` và đăng ký tại `src/data/hsk1OfficialAudio.ts`).
   - **Nguồn chính thức khóa học HSK 2 (《新HSK教程 2》 — Baulchino New HSK 2026):**
     - Trang tổng hợp sách New HSK 2026: `https://www.baulchino.com/new-hsk-books-2026`
@@ -231,7 +232,47 @@ Mục này hướng dẫn chuẩn cách **tải đề, số hóa, kiểm chứng
 
 ---
 
-## 7. Checklist kiểm tra bắt buộc trước khi Commit & Deploy
+## 7. Quy trình tạo Bài tập Sách bài tập (《新HSK教程 学练手册》 Workbook)
+
+Quy trình chuẩn bắt buộc khi số hóa trọn bộ bài tập từ Sách bài tập (`学练手册`) cho từng bài học HSK (ví dụ HSK 1 Bài 1–15), **tuyệt đối không cắt bớt bất kỳ mục hay câu hỏi nào trong sách gốc**:
+
+### Bước 1: Tải ảnh từng trang sách bài tập (FlipHTML5)
+1. Tải cấu hình FlipHTML5 (`https://online.fliphtml5.com/zpmay/fuqd/javascript/config.js`) và bộ giải mã WASM (`https://static.fliphtml5.com/resourceFiles/html5_templates/js/deString.js`) về thư mục **scratch ngoài repo**.
+2. Giải mã `htmlConfig.fliphtml5_pages` bằng hàm `_DeString` trong WASM (`wasmBinary` nhúng sẵn dạng base64 trong `deString.js`) để lấy mảng tên file `.webp` gốc cho toàn bộ 140 trang (`https://online.fliphtml5.com/zpmay/fuqd/files/large/<hash>.webp`).
+3. Đối chiếu trang Mục lục (`flip-002.webp`) để xác định chính xác dải trang của **Bài `N`** (ví dụ Bài 1: trang in `001–004` = `flip-003..006`; Bài 2: `005–008`; Bài 3: `009–012`; Bài 4: `013–021`; ...; `printedPage = flipIndex - 2`).
+4. Chỉ copy đúng các trang `.webp` của Bài `N` vào `public/lessons/hsk1-wb-lesson<N>/page-XXX.webp` (số trang in 3 chữ số). Không lưu ảnh thừa hay script tạm trong repo.
+
+### Bước 2: Tải Audio phòng thu gốc Sách bài tập (MP3)
+1. Tải HTML trang nguồn `https://audiotiengtrung.com/sbt-hsk-1-file-nghe-giao-trinh-chuan-hsk/` vào thư mục scratch.
+2. Giải mã base64 trong thuộc tính `data-shortcode-data="..."` của khối `.igd-shortcode-wrap` để lấy danh sách đầy đủ các track MP3 cùng `webContentLink` Google Drive và dung lượng chuẩn (`size`).
+3. Tải đủ các file MP3 của Bài `N` vào `public/audio/hsk1-wb/<N>-1.mp3`, `<N>-2.mp3`, `<N>-3.mp3` (tùy số phần của bài) và xác minh kích thước byte khớp 100% metadata (tránh file HTML lỗi).
+
+### Bước 3: Đọc trực quan từng trang sách & nghe băng gốc để đối chiếu đáp án
+1. Dùng `read_file` đọc **từng trang `.webp`** của Bài `N` và lập danh sách đủ 100% các phần:
+   - **一、语音 (Ngữ âm):** giải thích, bảng phân tích âm tiết, bảng thanh mẫu–vận mẫu, biểu đồ thanh điệu, toàn bộ âm tiết luyện đọc, và **đủ mọi thẻ ảnh minh họa** (cắt đúng vùng `CropRect` theo tỉ lệ trang `978 × 1417.5`).
+   - **二、听读练 (Nghe, đọc & luyện tập):** giữ nguyên 100% tất cả các bài (đọc âm tiết, nghe điền thanh mẫu, nghe điền vận mẫu, nghe chọn thanh điệu, nhìn tranh chọn hội thoại, và từ Bài 4 trở đi có thêm phần luyện thi mô phỏng HSK `模拟练习`).
+2. **BẮT BUỘC nghe trực tiếp file MP3 phòng thu gốc** (`read_file` trên `public/audio/hsk1-wb/<N>-2.mp3`, `<N>-3.mp3`) để ghi nhận **100% đáp án chính xác theo đúng băng gốc** cho mọi bài nghe điền thanh mẫu, điền vận mẫu, đánh dấu thanh điệu, chọn tranh/chọn đáp án — tuyệt đối không tự bịa đáp án khác với băng thu âm.
+
+### Bước 4: Tạo file dữ liệu & thành phần giao diện tương tác
+1. **File dữ liệu chuẩn hóa:** `src/data/hsk1WorkbookL<N>Data.ts` (tham khảo chuẩn mẫu `src/data/hsk1WorkbookL1Data.ts`):
+   - Khai báo hằng `HSK1_WB_L1_PAGE_WIDTH = 978`, `HSK1_WB_L1_PAGE_HEIGHT = 1417.5`.
+   - Gắn `audioSrc: '/audio/hsk1-wb/<N>-<part>.mp3'` cho từng phần có băng thu âm.
+   - Mọi ô điền vận mẫu/từ chấp nhận cả dạng không dấu lẫn có dấu (`acceptedFinals` / `acceptedAnswers`) để chấm điểm thân thiện với bàn phím thông thường.
+2. **Thành phần giao diện tương tác:** `src/components/practice/Hsk1WorkbookL<N>Widget.tsx` (hoặc widget dùng chung):
+   - Tích hợp thanh phát **Audio phòng thu gốc** (`WorkbookAudioBar` hỗ trợ tua + chỉnh tốc độ `0.75x / 1x / 1.25x`) ở đầu mỗi phần có băng thu âm.
+   - Gắn nút phát âm từng mục (`SpeakButton` / bấm trực tiếp vào thẻ ảnh & ô âm tiết) để học viên tự nghe lại từng từ lẻ.
+   - Hỗ trợ đầy đủ công tắc `showPinyin` và `showMeaning` của bài học.
+   - Có nút **Kiểm tra (Submit)** chấm điểm từng bài, hiển thị số câu đúng/tổng, tô xanh/đỏ từng ô và nút **Làm lại**.
+   - Dùng class `.tb-wb-*` trong `src/styles/hsk1TextbookExtras.css`.
+
+### Bước 5: Tích hợp vào Slide 6 bài học & tránh trùng lặp bài tập
+1. Gắn widget Sách bài tập vào `renderQuizSlide()` trong `src/components/practice/Hsk1Lesson1Slides.tsx`.
+2. **Tránh lặp đôi "Thực hành cuối bài":** Khi bài học đã có Sách bài tập (`hasWorkbook`) hoặc Bài tập tổng hợp chuẩn SGK (`lessonExtras?.comprehensiveExercises`), **ẩn khối `Kiểm tra nhanh kiến thức` cũ** bị trùng phía dưới, nhưng **giữ nguyên khối Tổng kết hoàn thành bài học (`lx-summary`)** để học viên vẫn đánh dấu hoàn thành và chuyển sang bài kế tiếp bình thường.
+3. Chạy `npx tsc --noEmit` và `npm run build` (0 lỗi), kiểm tra đủ mọi ảnh crop và file MP3 trong `public/`, sau đó commit & deploy Production.
+
+---
+
+## 8. Checklist kiểm tra bắt buộc trước khi Commit & Deploy
 
 Trước khi đẩy code lên GitHub (`main`) và triển khai lên Vercel Production (`npx vercel --prod --yes`), Agent phải kiểm tra đủ các mục sau:
 

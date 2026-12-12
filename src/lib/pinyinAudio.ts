@@ -1,8 +1,7 @@
 /**
- * Bộ xử lý ngữ âm Pinyin gốc (Native Pinyin Phonetics & SSML Builder):
+ * Bộ xử lý ngữ âm Pinyin:
  * - Chuyển đổi toán học mọi âm tiết Pinyin có dấu (zhòng, nǚ, lüè, de...) sang mã âm tiết chuẩn (zhong4, nv3, lve4, de5).
  * - Tách các từ ghép viết liền Pinyin (như gāoxìng, nǚpéngyou, duìbuqǐ) thành danh sách từng âm tiết khớp 1-1 với từng chữ Hán.
- * - Tạo tài liệu chuẩn W3C SSML <phoneme alphabet="sapi" ph="..."> cho Neural TTS mà KHÔNG cần đánh tráo hay ép bất kỳ chữ Hán đồng âm nào.
  */
 
 const TONE_MARK_MAP: Record<string, [string, number]> = {
@@ -204,59 +203,8 @@ export function applyMandarinToneSandhi(codes: string[]): string[] {
   return result;
 }
 
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
 /**
- * Tạo tài liệu chuẩn W3C SSML <phoneme alphabet="sapi" ph="..."> gắn trực tiếp Pinyin lên từng chữ Hán gốc
- * cho các dịch vụ Neural TTS hỗ trợ SSML (như Azure Cognitive Services Speech).
- * Giữ nguyên 100% chữ Hán gốc (không ép/đánh tráo chữ đồng âm).
- */
-export function buildChineseSsmlWithPhonemes(
-  hanziText: string,
-  pinyinText?: string,
-  voiceName = 'zh-CN-XiaoxiaoNeural',
-  ratePercent = 0,
-): string {
-  const codes = tokenizePinyinToCodes(pinyinText);
-  const hanziChars = Array.from(hanziText).filter((ch) => /\p{Script=Han}/u.test(ch));
-
-  let bodyXml = '';
-  if (codes.length > 0 && codes.length === hanziChars.length) {
-    let idx = 0;
-    for (const ch of Array.from(hanziText)) {
-      if (/\p{Script=Han}/u.test(ch)) {
-        const code = codes[idx++];
-        const base = code.slice(0, -1);
-        const tone = code.slice(-1);
-        const sapiPh = `${base} ${tone}`;
-        bodyXml += `<phoneme alphabet="sapi" ph="${escapeXml(sapiPh)}">${escapeXml(ch)}</phoneme>`;
-      } else {
-        bodyXml += escapeXml(ch);
-      }
-    }
-  } else {
-    bodyXml = escapeXml(hanziText);
-  }
-
-  const rateStr = ratePercent >= 0 ? `+${ratePercent}%` : `${ratePercent}%`;
-  return (
-    `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-CN">` +
-    `<voice name="${escapeXml(voiceName)}">` +
-    `<prosody rate="${rateStr}">${bodyXml}</prosody>` +
-    `</voice>` +
-    `</speak>`
-  );
-}
-
-/**
- * Dành cho các bộ tổng hợp câu dài (Sentence TTS) không hỗ trợ thẻ SSML <phoneme>:
+ * Dành cho các bộ tổng hợp câu dài:
  * Tự động đối chiếu mã âm tiết Pinyin đã phân tích (ví dụ "zhong4", "hai2", "le4") với từng chữ Hán trong câu
  * để đảm bảo các chữ đa âm (多音字) trong câu luôn được bộ đọc phát âm đúng thanh điệu của Pinyin bài học.
  */

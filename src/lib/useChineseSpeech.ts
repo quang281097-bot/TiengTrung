@@ -54,9 +54,9 @@ function cleanDisplayAnnotations(rawText: string): string {
 }
 
 /**
- * Hệ thống phát âm tiếng Trung lấy Pinyin & SSML làm gốc (KHÔNG ép chữ đồng âm thủ công):
+ * Hệ thống phát âm tiếng Trung dùng Pinyin của bài học:
  * - Chữ đơn / âm tiết Pinyin -> phát trực tiếp file thu âm người thật theo mã Pinyin (zhong4.mp3, nv3.mp3, de5.mp3...) qua /api/tts.
- * - Câu hội thoại & từ ghép -> phát qua SSML <phoneme> (khi có Azure Neural TTS) hoặc giọng câu Phổ thông Bắc Kinh chuẩn qua /api/tts.
+ * - Câu hội thoại & từ ghép -> phát giọng câu Phổ thông qua /api/tts.
  * - Offline fallback -> tự động chuyển về Web Speech API của trình duyệt khi mất kết nối mạng.
  */
 export function useChineseSpeech(): ChineseSpeech {

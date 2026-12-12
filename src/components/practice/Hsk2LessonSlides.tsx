@@ -603,6 +603,7 @@ export default function Hsk2LessonSlides({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'save_lesson_flashcards',
+          hskLevel: 2,
           title: `HSK 2 · Bài ${formatLessonNum(meta.lessonNumber)}: ${meta.titleZh}`,
           words: vocabulary.map((w) => ({
             hanzi: w.hanzi,

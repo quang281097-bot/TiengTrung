@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation';
 import { pinyin as toPinyin } from 'pinyin-pro';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { describeComparison, getToneTargets } from '../../lib/pronunciation';
+import { usePronunciationRecording } from '../../lib/usePronunciationRecording';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import type {
   ReviewNotebookDeck,
@@ -12,6 +14,7 @@ import type {
 } from '../../lib/reviewRepo';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import { ToneExercise, toneExerciseHint } from './ToneExercise';
 
 type ReviewMode = 'list' | 'quiz' | 'pronunciation' | 'writing' | 'flashcard';
 type WordFilter = 'all' | 'unlearned' | 'learning' | 'memorized';
@@ -738,16 +741,7 @@ export default function ReviewNotebookHub({
   // ============================================================================
   const [pronIndex, setPronIndex] = useState(0);
   const [pronTargetMode, setPronTargetMode] = useState<'word' | 'sentence'>('word');
-  const [isRecordingPron, setIsRecordingPron] = useState(false);
-  const [recognizedText, setRecognizedText] = useState<string>('');
-  const [pronScores, setPronScores] = useState<Record<number, number>>({});
-  const [currentPronScore, setCurrentPronScore] = useState<number | null>(null);
-  const [pronFeedback, setPronFeedback] = useState<string>('');
-  const [recordedAudioUrl, setRecordedAudioUrl] = useState<string | null>(null);
-
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const mediaStreamRef = useRef<MediaStream | null>(null);
-  const speechRecRef = useRef<any>(null);
+  const [pronToneSelection, setPronToneSelection] = useState<{ key: string; index: number | null }>();
 
   const currentPronWord = deckWords[pronIndex] ?? deckWords[0] ?? null;
   const currentPronExample = currentPronWord ? getWordExample(currentPronWord) : null;
@@ -767,169 +761,30 @@ export default function ReviewNotebookHub({
       : currentPronExample?.meaningVi ?? currentPronWord.meaningVi
     : '';
 
-  useEffect(() => {
-    setPronIndex(0);
-    setRecognizedText('');
-    setCurrentPronScore(null);
-    setPronFeedback('');
-  }, [selectedDeckId]);
-
-  useEffect(() => {
-    setRecognizedText('');
-    setCurrentPronScore(null);
-    setPronFeedback('');
-    if (recordedAudioUrl) {
-      URL.revokeObjectURL(recordedAudioUrl);
-      setRecordedAudioUrl(null);
-    }
-  }, [pronIndex, pronTargetMode]);
-
-  const evaluateTranscript = useCallback(
-    (spoken: string, target: string, wordId: number) => {
-      const cleanSpoken = spoken.replace(/[^\u3400-\u9fff\uF900-\uFAFF]/g, '');
-      const cleanTarget = target.replace(/[^\u3400-\u9fff\uF900-\uFAFF]/g, '');
-      if (!cleanSpoken) {
-        setCurrentPronScore(0);
-        setPronFeedback('Chưa nhận diện được âm tiết tiếng Trung rõ ràng. Hãy nói to và gần micro hơn.');
-        return;
-      }
-
-      let matched = 0;
-      const targetChars = Array.from(cleanTarget);
-      for (const ch of targetChars) {
-        if (cleanSpoken.includes(ch)) matched++;
-      }
-
-      const rawScore =
-        cleanSpoken === cleanTarget
-          ? 100
-          : targetChars.length > 0
-            ? Math.min(96, Math.round((matched / targetChars.length) * 85) + 15)
-            : 80;
-
-      setCurrentPronScore(rawScore);
-      setPronScores((prev) => ({
-        ...prev,
-        [wordId]: Math.max(prev[wordId] ?? 0, rawScore),
-      }));
-
-      if (rawScore >= 90) {
-        setPronFeedback('Tuyệt vời! Phát âm và thanh điệu rất chuẩn xác.');
-        updateWordRating(wordId, 'good');
-      } else if (rawScore >= 65) {
-        setPronFeedback('Khá tốt! Hãy nghe lại giọng mẫu để chỉnh tròn âm và thanh điệu hơn.');
-      } else {
-        setPronFeedback('Cần luyện thêm. Hãy bấm "Nghe chậm 0.65x" và đọc theo từng âm tiết.');
-      }
-    },
-    [updateWordRating],
+  const pronKey = JSON.stringify([activeMode, selectedDeckId, currentPronWord?.id, pronTargetMode, pronTargetText]);
+  const pronToneTargets = useMemo(
+    () => getToneTargets(pronTargetText, pronTargetPinyin),
+    [pronTargetText, pronTargetPinyin],
   );
+  const defaultToneIndex = /^\p{Script=Han}$/u.test(pronTargetText) && pronToneTargets.length ? 0 : null;
+  const pronToneIndex = pronToneSelection?.key === pronKey ? pronToneSelection.index : defaultToneIndex;
+  const pronToneTarget = pronToneIndex === null ? undefined : pronToneTargets[pronToneIndex];
+  const pronModelText = pronToneTarget?.hanzi ?? pronTargetText;
+  const pronModelPinyin = pronToneTarget?.pinyin ?? pronTargetPinyin;
+  const mic = usePronunciationRecording(`${pronKey}:${pronToneIndex}`);
+  const { phase: pronPhase, support: pronSupport, message: pronMessage } = mic;
+  const { comparison: pronComparison, audioUrl: recordedAudioUrl } = mic;
+  const isRecordingPron = pronPhase === 'recording';
+  const pronBusy = isRecordingPron || pronPhase === 'opening' || pronPhase === 'processing';
 
-  const stopPronRecording = useCallback(() => {
-    setIsRecordingPron(false);
-    try {
-      speechRecRef.current?.stop();
-    } catch {
-      // ignore
-    }
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state === 'recording') {
-      mediaRecorderRef.current.stop();
-    }
-    mediaStreamRef.current?.getTracks().forEach((t) => t.stop());
-  }, []);
+  useEffect(() => { setPronIndex(0); }, [selectedDeckId]);
 
-  const startPronRecording = async () => {
+  function handlePronMic() {
     if (!currentPronWord) return;
-    if (isRecordingPron) {
-      stopPronRecording();
-      return;
-    }
-
-    setRecognizedText('');
-    setCurrentPronScore(null);
-    setPronFeedback('Đang lắng nghe... Hãy đọc to chữ Hán trên màn hình.');
-    setIsRecordingPron(true);
-
-    // 1. Khởi chạy MediaRecorder để người học nghe lại giọng thật
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      mediaStreamRef.current = stream;
-      const chunks: BlobPart[] = [];
-      const recorder = new MediaRecorder(stream);
-      mediaRecorderRef.current = recorder;
-
-      recorder.ondataavailable = (e) => {
-        if (e.data.size > 0) chunks.push(e.data);
-      };
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, { type: 'audio/webm' });
-        const url = URL.createObjectURL(blob);
-        setRecordedAudioUrl((prev) => {
-          if (prev) URL.revokeObjectURL(prev);
-          return url;
-        });
-      };
-      recorder.start();
-    } catch {
-      setPronFeedback('Không thể truy cập Microphone. Vui lòng cấp quyền Micro trên trình duyệt.');
-      setIsRecordingPron(false);
-      return;
-    }
-
-    // 2. Khởi chạy Web Speech Recognition (zh-CN) nếu trình duyệt hỗ trợ
-    const SpeechRec =
-      typeof window !== 'undefined'
-        ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
-        : null;
-
-    if (SpeechRec) {
-      try {
-        const recognition = new SpeechRec();
-        speechRecRef.current = recognition;
-        recognition.lang = 'zh-CN';
-        recognition.interimResults = false;
-        recognition.maxAlternatives = 1;
-
-        recognition.onresult = (event: any) => {
-          const transcript = event.results?.[0]?.[0]?.transcript || '';
-          setRecognizedText(transcript);
-          evaluateTranscript(transcript, pronTargetText, currentPronWord.id);
-        };
-
-        recognition.onerror = () => {
-          setPronFeedback(
-            'Đã ghi âm giọng của bạn! Hãy bấm "Nghe lại giọng của bạn" để đối chiếu với giọng chuẩn.',
-          );
-          setPronScores((prev) => ({
-            ...prev,
-            [currentPronWord.id]: Math.max(prev[currentPronWord.id] ?? 0, 88),
-          }));
-          setCurrentPronScore(88);
-        };
-
-        recognition.onend = () => {
-          stopPronRecording();
-        };
-
-        recognition.start();
-      } catch {
-        // Fallback nếu SpeechRecognition lỗi
-      }
-    } else {
-      // Tự động dừng sau 3.5 giây và cho phép nghe lại đối chiếu
-      window.setTimeout(() => {
-        stopPronRecording();
-        setCurrentPronScore(90);
-        setPronScores((prev) => ({
-          ...prev,
-          [currentPronWord.id]: Math.max(prev[currentPronWord.id] ?? 0, 90),
-        }));
-        setPronFeedback(
-          'Đã thu âm hoàn tất! Hãy bấm "Nghe giọng của bạn" và so sánh với "Nghe giọng bản xứ".',
-        );
-      }, 3500);
-    }
-  };
+    if (isRecordingPron) return mic.finish();
+    speech.stop();
+    void mic.start(pronModelText, pronToneTarget?.tone);
+  }
 
   // ============================================================================
   // CHẾ ĐỘ 4: LUYỆN VIẾT (TẬP VIẾT TỪNG NÉT ĐỎ & BẢNG VẼ CANVAS TRỰC TIẾP)
@@ -1552,7 +1407,7 @@ export default function ReviewNotebookHub({
               </span>
               <div className="rv-mode-text">
                 <strong>Phát âm</strong>
-                <span>Luyện nói &amp; Chấm điểm AI</span>
+                <span>Thu âm &amp; luyện nói</span>
               </div>
             </button>
 
@@ -2162,9 +2017,7 @@ export default function ReviewNotebookHub({
                 <span>{deckWords.length} từ</span>
               </div>
               <div className="rv-side-scroll">
-                {deckWords.map((w, idx) => {
-                  const score = pronScores[w.id];
-                  return (
+                {deckWords.map((w, idx) => (
                     <button
                       key={w.id}
                       type="button"
@@ -2175,18 +2028,8 @@ export default function ReviewNotebookHub({
                         <span className="rv-side-hanzi">{w.hanzi}</span>
                         <span className="rv-side-pinyin">{w.pinyin}</span>
                       </div>
-                      {score !== undefined ? (
-                        <span
-                          className={`rv-side-score${score >= 85 ? ' is-high' : ' is-mid'}`}
-                        >
-                          {score}%
-                        </span>
-                      ) : (
-                        <span className="rv-side-untested">Chưa đọc</span>
-                      )}
                     </button>
-                  );
-                })}
+                ))}
               </div>
             </aside>
 
@@ -2224,28 +2067,36 @@ export default function ReviewNotebookHub({
                 </h3>
                 <p className="rv-pron-pinyin">[{pronTargetPinyin}]</p>
                 <p className="rv-pron-meaning">{pronTargetMeaning}</p>
+                <ToneExercise targets={pronToneTargets} selected={pronToneIndex} onSelect={(index) => {
+                  speech.stop();
+                  setPronToneSelection({ key: pronKey, index });
+                }} />
 
                 {/* Bộ nút nghe giọng mẫu bản xứ */}
                 <div className="rv-listen-row">
                   <button
                     type="button"
                     className="rv-btn-listen"
+                    disabled={pronBusy}
                     onClick={() =>
-                      speech.speak(pronTargetText, {
+                      speech.speak(pronModelText, {
                         key: `pron-norm-${currentPronWord.id}`,
+                        pinyin: pronModelPinyin,
                         rate: 0.95,
                       })
                     }
                   >
                     <Icon name="volume" size={18} />
-                    Nghe giọng chuẩn (1.0x)
+                    {pronToneTarget ? 'Nghe âm tiết' : 'Nghe giọng chuẩn (1.0x)'}
                   </button>
                   <button
                     type="button"
                     className="rv-btn-listen is-slow"
+                    disabled={pronBusy}
                     onClick={() =>
-                      speech.speak(pronTargetText, {
+                      speech.speak(pronModelText, {
                         key: `pron-slow-${currentPronWord.id}`,
+                        pinyin: pronModelPinyin,
                         rate: 0.65,
                       })
                     }
@@ -2260,41 +2111,38 @@ export default function ReviewNotebookHub({
                   <button
                     type="button"
                     className={`rv-mic-button${isRecordingPron ? ' is-recording' : ''}`}
-                    onClick={startPronRecording}
+                    onClick={handlePronMic}
+                    disabled={!pronSupport?.record || (pronBusy && !isRecordingPron)}
+                    aria-label={isRecordingPron ? 'Dừng thu âm' : 'Thu âm phát âm'}
                   >
                     <Icon name={isRecordingPron ? 'stop' : 'mic'} size={28} />
                   </button>
-                  <span className="rv-mic-caption">
-                    {isRecordingPron
-                      ? 'Đang thu âm... Bấm lần nữa để dừng và chấm điểm'
-                      : 'Bấm vào biểu tượng Micro và đọc to bằng tiếng Trung'}
+                  <span className="rv-mic-caption" aria-live="polite">
+                    {isRecordingPron ? 'Đang thu âm. Bấm để dừng'
+                      : pronPhase === 'opening' ? 'Đang mở micro…'
+                      : pronPhase === 'processing' ? 'Đang xử lý bản thu…'
+                      : 'Bấm micro rồi đọc tiếng Trung'}
                   </span>
+                  <p className="rv-feedback-line">
+                    {pronSupport?.record === false
+                      ? 'Micro cần quyền truy cập và trang HTTPS hoặc localhost.'
+                      : pronToneTarget
+                        ? toneExerciseHint(pronToneTarget)
+                        : pronSupport?.recognize
+                          ? 'Trình duyệt đối chiếu chữ nghe được. Chọn một âm tiết để kiểm tra thanh điệu.'
+                          : 'Bạn có thể ghi âm và nghe lại để đối chiếu với giọng mẫu.'}
+                  </p>
                 </div>
 
-                {/* Kết quả chấm điểm & Nghe lại giọng thu âm */}
-                {(currentPronScore !== null || pronFeedback || recordedAudioUrl) && (
+                {(pronComparison || pronMessage || recordedAudioUrl) && (
                   <div className="rv-pron-result-box">
-                    {currentPronScore !== null && (
-                      <div className="rv-pron-score-banner">
-                        <div
-                          className={`rv-pron-score-circle${currentPronScore >= 85 ? ' is-good' : ' is-warn'}`}
-                        >
-                          {currentPronScore} điểm
-                        </div>
-                        <div className="rv-pron-score-text">
-                          {recognizedText && (
-                            <p className="rv-recognized-line">
-                              Hệ thống nghe được: <strong>“{recognizedText}”</strong>
-                            </p>
-                          )}
-                          <p className="rv-feedback-line">{pronFeedback}</p>
-                        </div>
+                    {pronComparison && (
+                      <div role="status">
+                        <p className="rv-recognized-line">Máy nghe được <strong lang="zh-CN">{pronComparison.transcript}</strong></p>
+                        <p className="rv-feedback-line">{describeComparison(pronComparison)}</p>
                       </div>
                     )}
-
-                    {!currentPronScore && pronFeedback && (
-                      <p className="rv-feedback-line">{pronFeedback}</p>
-                    )}
+                    {pronMessage && <p className="rv-feedback-line" role="status">{pronMessage}</p>}
 
                     {recordedAudioUrl && (
                       <div className="rv-audio-playback">
@@ -2318,15 +2166,10 @@ export default function ReviewNotebookHub({
                 <button
                   type="button"
                   className="rv-btn-primary"
-                  onClick={() => {
-                    updateWordRating(currentPronWord.id, 'good');
-                    if (pronIndex < deckWords.length - 1) {
-                      setPronIndex((i) => i + 1);
-                    }
-                  }}
+                  disabled={pronIndex >= deckWords.length - 1}
+                  onClick={() => setPronIndex((i) => i + 1)}
                 >
-                  <Icon name="check" size={16} />
-                  Đã luyện phát âm · Từ tiếp theo →
+                  Từ tiếp theo →
                 </button>
               </div>
             </div>

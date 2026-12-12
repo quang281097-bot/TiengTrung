@@ -2182,20 +2182,64 @@ body:has(.lx-shell) {
     padding-bottom: 72px;
   }
 
+  .lx-shell.is-sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .lx-sidebar {
-    display: none;
+    position: fixed;
+    inset: 0 auto 0 0;
+    display: flex;
+    width: min(280px, calc(100vw - 48px));
+    height: 100vh;
+    height: 100dvh;
+    z-index: 15;
   }
 
   .lx-toggle-sidebar-btn {
-    display: none;
+    display: grid;
+  }
+
+  .lx-shell:not(.is-sidebar-collapsed)::before {
+    position: fixed;
+    inset: 0;
+    z-index: 14;
+    background: rgba(25, 16, 12, 0.48);
+    pointer-events: none;
+    content: '';
   }
 
   .lx-topbar-brand {
-    display: inline-flex;
+    display: none;
   }
 
   .lx-topbar {
-    padding: 0 16px;
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .lx-topbar-left {
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+
+  .lx-topbar-divider {
+    display: none;
+  }
+
+  .lx-breadcrumb {
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .lx-breadcrumb strong {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+
+  .lx-topbar-right {
+    gap: 6px;
   }
 
   .lx-shell.is-sidebar-collapsed .lx-content,
@@ -2243,6 +2287,21 @@ body:has(.lx-shell) {
 
   .lx-breadcrumb > :not(strong) {
     display: none;
+  }
+
+  .lx-user {
+    gap: 0;
+    padding-right: 7px;
+  }
+
+  .lx-user-info {
+    display: none;
+  }
+
+  .lx-auth-button {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 11px;
   }
 
   .lx-stats {

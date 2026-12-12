@@ -1,6 +1,5 @@
-const PUNCTUATION = /[\s，。？！、,.?!；;：:“”"'‘’…·—\-（）()《》]/g;
-
-const isPunctuation = (char: string) => /[\s，。？！、,.?!；;：:“”"'‘’…·—\-（）()《》]/.test(char);
+const PUNCTUATION = /[\s\p{P}]/gu;
+const isPunctuation = (char: string) => /[\s\p{P}]/u.test(char);
 
 const DIGITS = '零一二三四五六七八九';
 
@@ -16,7 +15,7 @@ function numberToChinese(n: number): string {
 
 /** Bỏ dấu câu/khoảng trắng và đổi chữ số (7点 → 七点) để so sánh với câu mẫu. */
 export function normalizeChinese(text: string) {
-  return text.replace(/\d+/g, (m) => numberToChinese(Number(m))).replace(PUNCTUATION, '');
+  return text.normalize('NFKC').replace(/\d+/g, (m) => numberToChinese(Number(m))).replace(PUNCTUATION, '');
 }
 
 export type RubyToken = { char: string; pinyin?: string; /** Vị trí trong các chữ Hán (không tính dấu câu), -1 nếu là dấu câu. */ index: number };
@@ -33,13 +32,11 @@ export function toRuby(hanzi: string, syllables: string): RubyToken[] {
   });
 }
 
-export type Attempt = { score: number; transcript: string; hits: boolean[] };
-
 /**
- * Chấm điểm câu nói: so khớp từng chữ Hán của câu mẫu với văn bản nhận dạng được
- * (dãy con chung dài nhất), trừ nhẹ điểm cho chữ thừa.
+ * Tìm các chữ khớp theo đúng thứ tự trong văn bản trình duyệt nhận dạng.
+ * Chỉ đánh dấu nội dung, không suy ra độ chính xác của âm tiết.
  */
-export function scoreAttempt(targetHanzi: string, transcript: string): Attempt {
+export function compareTranscript(targetHanzi: string, transcript: string) {
   const goal = Array.from(normalizeChinese(targetHanzi));
   const said = Array.from(normalizeChinese(transcript));
   const rows = goal.length + 1;
@@ -69,6 +66,5 @@ export function scoreAttempt(targetHanzi: string, transcript: string): Attempt {
 
   const matched = hits.filter(Boolean).length;
   const extra = Math.max(0, said.length - matched);
-  const raw = goal.length === 0 ? 0 : (matched / goal.length) * 100 - extra * 5;
-  return { score: Math.max(0, Math.min(100, Math.round(raw))), transcript, hits };
+  return { hits, extra, exact: goal.length > 0 && matched === goal.length && extra === 0 };
 }

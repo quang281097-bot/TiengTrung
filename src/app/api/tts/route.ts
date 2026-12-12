@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import {
   applyMandarinToneSandhi,
-  buildChineseSsmlWithPhonemes,
   compilePlainTtsTextFromPinyin,
   tokenizePinyinToCodes,
 } from '../../../lib/pinyinAudio';
@@ -54,38 +53,6 @@ async function fetchHumanPinyinSyllableMp3(code: string): Promise<Buffer | null>
     }
   }
   return null;
-}
-
-/**
- * Gọi Azure Cognitive Services Neural TTS bằng chuẩn W3C SSML <phoneme alphabet="sapi" ph="...">
- * khi hệ thống có cấu hình AZURE_SPEECH_KEY và AZURE_SPEECH_REGION.
- * Giữ nguyên 100% chữ Hán gốc và đọc chính xác theo Pinyin giáo trình.
- */
-async function synthesizeWithAzureSsml(text: string, pinyin?: string): Promise<Buffer | null> {
-  const key = process.env.AZURE_SPEECH_KEY;
-  const region = process.env.AZURE_SPEECH_REGION;
-  if (!key || !region) return null;
-
-  const voice = process.env.AZURE_SPEECH_VOICE || 'zh-CN-XiaoxiaoNeural';
-  const ssml = buildChineseSsmlWithPhonemes(text, pinyin, voice, 0);
-
-  try {
-    const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
-      method: 'POST',
-      headers: {
-        'Ocp-Apim-Subscription-Key': key,
-        'Content-Type': 'application/ssml+xml',
-        'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
-        'User-Agent': 'ChineseLearningLearner',
-      },
-      body: ssml,
-    });
-    if (!res.ok) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
-    return buf.length > 500 ? buf : null;
-  } catch {
-    return null;
-  }
 }
 
 /**
@@ -141,11 +108,7 @@ async function synthesizeNaturalSentenceMp3(text: string, pinyin?: string): Prom
 
 /**
  * GET /api/tts?text=...&pinyin=...&mode=...
- * Cơ chế phát âm chuẩn gốc dựa trực tiếp trên Pinyin & SSML (KHÔNG ép chữ đồng âm thủ công):
- * 1. Nếu có cấu hình AZURE_SPEECH_KEY -> phát bằng Azure Neural TTS kèm thẻ W3C SSML <phoneme> gắn Pinyin trực tiếp lên từng chữ Hán.
- * 2. Nếu là âm tiết đơn (ví dụ bấm vào chữ "种" với pinyin="zhòng", "女" với pinyin="nǚ", "的" với pinyin="de")
- *    hoặc mode="pinyin" -> chuyển thẳng Pinyin sang mã âm tiết (zhong4, nv3, de5...) và phát file thu âm người thật từ kho MP3 Pinyin chuẩn.
- * 3. Đối với câu hội thoại nhiều âm tiết (không cấu hình Azure) -> phát qua giọng câu Phổ thông Bắc Kinh tự nhiên.
+ * Phát audio người thật cho âm tiết đơn và giọng mẫu liền mạch cho từ ghép, câu.
  */
 export async function GET(request: NextRequest) {
   const text = (request.nextUrl.searchParams.get('text') ?? '').trim();
@@ -155,22 +118,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid text/pinyin parameter' }, { status: 400 });
   }
 
-  // 1. Ưu tiên cao nhất cho câu/từ: Azure Neural TTS với chuẩn W3C SSML <phoneme> (nếu có cấu hình key)
-  if (text && process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_REGION) {
-    const azureBuf = await synthesizeWithAzureSsml(text, pinyin || undefined);
-    if (azureBuf) {
-      return new NextResponse(new Uint8Array(azureBuf), {
-        status: 200,
-        headers: {
-          'Content-Type': 'audio/mpeg',
-          'Cache-Control': 'public, max-age=3600',
-          'X-TTS-Engine': 'azure-ssml-phoneme',
-        },
-      });
-    }
-  }
-
-  // 2. Phát trực tiếp từ Kho MP3 Âm tiết Pinyin người thật cho âm tiết đơn (codes.length === 1, ví dụ bấm chữ "种" -> zhong4.mp3).
+  // Phát trực tiếp từ Kho MP3 Âm tiết Pinyin người thật cho âm tiết đơn (codes.length === 1, ví dụ bấm chữ "种" -> zhong4.mp3).
   //    Không nối ghép (Buffer.concat) nhiều file MP3 rời cho cả câu vì mỗi file MP3 đơn có Xing/LAME header riêng
   //    khiến trình duyệt đọc rời rạc vài âm đầu rồi báo lỗi decode và kích hoạt đọc lặp lần 2.
   const rawCodes = tokenizePinyinToCodes(pinyin);
@@ -189,7 +137,7 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  // 3. Đối với từ ghép và câu hoàn chỉnh (như câu vè "妈种麻，我放马。"):
+  // Đối với từ ghép và câu hoàn chỉnh (như câu vè "妈种麻，我放马。"):
   //    Tổng hợp nguyên câu thành 1 luồng MP3 liền mạch duy nhất, có đối chiếu Pinyin từng âm tiết
   const sentenceBuf = await synthesizeNaturalSentenceMp3(text || pinyin, pinyin || undefined);
   if (sentenceBuf) {

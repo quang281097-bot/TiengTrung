@@ -9,7 +9,7 @@ BEGIN;
 -- ---------------------------------------------------------------- Khoá học & chủ đề
 INSERT INTO khoa_hoc (slug, title, subtitle, hsk_level, position, is_published) VALUES
   ('hsk-1', 'HSK 1', 'Nhập môn',      1, 1, true),
-  ('hsk-2', 'HSK 2', 'Sơ cấp',        2, 2, false),
+  ('hsk-2', 'HSK 2', 'Sơ cấp',        2, 2, true),
   ('hsk-3', 'HSK 3', 'Sơ trung cấp',  3, 3, false),
   ('hsk-4', 'HSK 4', 'Trung cấp',     4, 4, false),
   ('hsk-5', 'HSK 5', 'Trung cao cấp', 5, 5, false),
@@ -49,12 +49,12 @@ INSERT INTO chu_de (slug, name_vi, name_zh) VALUES
   ('shopping',   'Mua sắm',            '购物');
 
 -- ---------------------------------------------------------------- Bài học
--- Khung khóa học: HSK 1 mở 15 bài; HSK 2 là khung nội dung chưa xuất bản.
+-- HSK 1 và HSK 2 đều mở 15 bài theo giáo trình.
 INSERT INTO bai_hoc (course_id, number, slug, title, is_published)
 SELECT c.id, n, c.slug || '-' || lpad(n::text, 2, '0'), 'Bài ' || lpad(n::text, 2, '0'),
-       c.slug = 'hsk-1'
+       true
 FROM khoa_hoc c
-CROSS JOIN LATERAL generate_series(1, CASE c.slug WHEN 'hsk-1' THEN 15 ELSE 24 END) AS n
+CROSS JOIN generate_series(1, 15) AS n
 WHERE c.slug IN ('hsk-1', 'hsk-2');
 
 UPDATE bai_hoc l
