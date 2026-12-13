@@ -177,6 +177,7 @@ import {
   WarmUpMatchWidget,
 } from './Hsk1TextbookInteractiveBlocks';
 import Hsk1WorkbookL1Widget from './Hsk1WorkbookL1Widget';
+import Hsk1WorkbookL2L3Widget from './Hsk1WorkbookL2L3Widget';
 import QuizQuestion from './QuizQuestion';
 import SpeakButton from './SpeakButton';
 import Toggle from './Toggle';
@@ -2659,7 +2660,9 @@ export default function Hsk1Lesson1Slides({
   /** Slide 6: Luyện tập trắc nghiệm & Tổng kết */
   const renderQuizSlide = () => {
     const hasWorkbookL1 = bundle.lessonNumber === 1;
-    const hasTextbookComprehensive = Boolean(lessonExtras?.comprehensiveExercises) || hasWorkbookL1;
+    const hasWorkbookL2L3 = bundle.lessonNumber === 2 || bundle.lessonNumber === 3;
+    const hasTextbookComprehensive =
+      Boolean(lessonExtras?.comprehensiveExercises) || hasWorkbookL1 || hasWorkbookL2L3;
     const correctCount = quiz.filter((q) => quizAnswers[q.id] === q.answer).length;
     const answeredAll = quiz.every((q) => quizAnswers[q.id] !== undefined);
     const viewedAllSlides = slideMeta.every((_, index) => visitedSlides.includes(index));
@@ -2681,6 +2684,17 @@ export default function Hsk1Lesson1Slides({
         {lessonExtras?.comprehensiveExercises && (
           <ComprehensiveExerciseWidget
             exercises={lessonExtras.comprehensiveExercises}
+            lessonNumber={bundle.lessonNumber}
+            showPinyin={showPinyin}
+            showMeaning={showMeaning}
+            speech={speech}
+          />
+        )}
+
+        {/* Bài tập chuẩn Sách bài tập (学练手册) cho Bài 2 & Bài 3 */}
+        {(bundle.lessonNumber === 2 || bundle.lessonNumber === 3) && (
+          <Hsk1WorkbookL2L3Widget
+            key={bundle.lessonNumber}
             lessonNumber={bundle.lessonNumber}
             showPinyin={showPinyin}
             showMeaning={showMeaning}
