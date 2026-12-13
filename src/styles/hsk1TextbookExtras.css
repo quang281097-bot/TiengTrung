@@ -1580,3 +1580,344 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- 8. HSK 2 Workbook Interactive Section (学练手册 HSK 2) ---------- */
+.tb-wb-trace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (max-width: 720px) {
+  .tb-wb-trace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tb-wb-trace-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #fed7aa;
+  background: #fffdfb;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tb-wb-trace-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tb-wb-trace-top > :last-child {
+  margin-left: auto;
+}
+
+.tb-wb-trace-char {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px dashed #ea580c;
+  background: #fff7ed;
+  font-size: 26px;
+  font-weight: 700;
+  color: #9a3412;
+  flex-shrink: 0;
+}
+
+.tb-wb-trace-phrase {
+  font-size: 14.5px;
+  color: #0f172a;
+}
+
+.tb-wb-trace-sent {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: #1e293b;
+}
+
+.tb-wb-combo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 720px) {
+  .tb-wb-combo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tb-wb-combo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid #fed7aa;
+  background: #fffaf5;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.tb-wb-combo-card:hover {
+  border-color: #ea580c;
+  transform: translateY(-1px);
+}
+
+.tb-wb-combo-parts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.tb-wb-combo-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.tb-wb-combo-result strong {
+  font-size: 20px;
+  color: #c2410c;
+}
+
+.tb-wb-combo-result small {
+  font-size: 12px;
+  color: #475569;
+}
+
+.tb-wb-fill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.tb-wb-fill-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tb-wb-fill-row.is-correct {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.tb-wb-fill-row.is-wrong {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.tb-wb-fill-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.tb-wb-quick-chips {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 8px;
+}
+
+.tb-wb-hsk-q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.tb-wb-hsk-q-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.tb-wb-hsk-q-card.is-correct,
+.tb-wb-match-row.is-correct {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.tb-wb-hsk-q-card.is-wrong,
+.tb-wb-match-row.is-wrong {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.tb-wb-pic-choice-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .tb-wb-pic-choice-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tb-wb-pic-choice-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.tb-wb-pic-choice-btn:hover:not(:disabled) {
+  border-color: #ea580c;
+  transform: translateY(-1px);
+}
+
+.tb-wb-pic-choice-btn.is-picked {
+  border-color: #ea580c;
+  background: #fff7ed;
+}
+
+.tb-wb-pic-choice-btn.is-right {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.tb-wb-pic-choice-letter {
+  font-size: 14px;
+  font-weight: 800;
+  color: #334155;
+  text-align: center;
+}
+
+.tb-wb-shared-pic-card {
+  position: relative;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1.5px solid #fed7aa;
+  background: #fffaf5;
+}
+
+.tb-wb-shared-pic-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #c2410c;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.tb-wb-match-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tb-wb-match-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.tb-wb-match-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tb-wb-letter-btns {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.tb-wb-mcq-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 680px) {
+  .tb-wb-mcq-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tb-wb-mcq-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tb-wb-mcq-btn:hover:not(:disabled) {
+  border-color: #ea580c;
+  background: #fff7ed;
+}
+
+.tb-wb-mcq-btn.is-picked {
+  border-color: #ea580c;
+  background: #ffedd5;
+}
+
+.tb-wb-mcq-btn.is-right {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.tb-wb-mcq-key {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.tb-wb-transcript-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px dashed #fdba74;
+  font-size: 13.5px;
+}

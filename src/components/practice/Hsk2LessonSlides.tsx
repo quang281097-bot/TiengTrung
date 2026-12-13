@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 
 import { HSK2_CATALOG } from '../../data/hsk2Catalog';
 import { HSK2_OFFICIAL_AUDIO_TRACKS, getOfficialHsk2LessonTracks } from '../../data/hsk2OfficialAudio';
+import { getHsk2WorkbookLesson } from '../../data/hsk2WorkbookCatalog';
+import '../../styles/hsk1TextbookExtras.css';
 import {
   type CropRect,
   type Hsk1CharacterBreakdown,
@@ -18,6 +20,7 @@ import {
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import Hsk2WorkbookWidget from './Hsk2WorkbookWidget';
 import QuizQuestion from './QuizQuestion';
 import SpeakButton from './SpeakButton';
 import Toggle from './Toggle';
@@ -1747,11 +1750,22 @@ export default function Hsk2LessonSlides({
   };
 
   const renderQuizSlide = () => {
+    const workbookLesson = getHsk2WorkbookLesson(meta.lessonNumber);
     const answeredCount = Object.keys(quizAnswers).length;
     const correctCount = quiz.filter((q) => quizAnswers[q.id] === q.answer).length;
 
     return (
       <div className="tb-page-sheet">
+        {workbookLesson && (
+          <Hsk2WorkbookWidget
+            key={workbookLesson.lessonNumber}
+            data={workbookLesson}
+            showPinyin={showPinyin}
+            showMeaning={showMeaning}
+            speech={speech}
+          />
+        )}
+
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">
