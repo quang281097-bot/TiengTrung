@@ -44,6 +44,7 @@ export default function ReadingManager() {
   const [readings, setReadings] = useState<Reading[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [deletingReadingId, setDeletingReadingId] = useState<number | null>(null);
   const [error, setError] = useState('');
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editing, setEditing] = useState<Reading | null>(null);
@@ -180,7 +181,8 @@ export default function ReadingManager() {
   }
 
   async function deleteReading(reading: Reading) {
-    if (!window.confirm(`Xóa bài đọc “${reading.title}”?`)) return;
+    if (deletingReadingId !== null || !window.confirm(`Xóa bài đọc “${reading.title}”?`)) return;
+    setDeletingReadingId(reading.id);
     setError('');
     try {
       const response = await fetch(`/api/readings/${reading.id}`, { method: 'DELETE' });
@@ -189,6 +191,8 @@ export default function ReadingManager() {
       await loadReadings();
     } catch (deleteError) {
       setError(deleteError instanceof Error ? deleteError.message : 'Không xóa được bài đọc.');
+    } finally {
+      setDeletingReadingId(null);
     }
   }
 
@@ -258,8 +262,18 @@ export default function ReadingManager() {
                       <button type="button" className="reading-icon-action" onClick={() => openEditForm(reading)} aria-label={`Sửa ${reading.title}`} title="Sửa bài đọc">
                         <Icon name="pen" size={16} />
                       </button>
-                      <button type="button" className="reading-icon-action is-danger" onClick={() => void deleteReading(reading)} aria-label={`Xóa ${reading.title}`} title="Xóa bài đọc">
-                        <Icon name="x" size={16} />
+                      <button
+                        type="button"
+                        className="reading-icon-action is-danger"
+                        onClick={() => void deleteReading(reading)}
+                        aria-label={deletingReadingId === reading.id ? `Đang xóa ${reading.title}` : `Xóa ${reading.title}`}
+                        aria-busy={deletingReadingId === reading.id}
+                        disabled={deletingReadingId !== null}
+                        title={deletingReadingId === reading.id ? 'Đang xóa bài đọc' : 'Xóa bài đọc'}
+                      >
+                        {deletingReadingId === reading.id
+                          ? <span className="reading-button-spinner" aria-hidden="true" />
+                          : <Icon name="x" size={16} />}
                       </button>
                     </div>
                   </td>

@@ -19,7 +19,7 @@ export default function StudyTimeCard({ days }: { days: StudyDay[] }) {
     <article className="lx-card lx-study">
       <div className="lx-study-head">
         <div>
-          <h2 className="lx-card-title">Thời gian học</h2>
+          <h3 className="lx-card-title">Thời gian học</h3>
           <p className="lx-study-total">
             <strong>{formatDuration(total)}</strong>
             <span>Trung bình {average} phút / ngày</span>

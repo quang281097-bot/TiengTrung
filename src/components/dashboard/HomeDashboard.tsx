@@ -3,125 +3,99 @@ import Link from 'next/link';
 import { getSessionUser } from '../../lib/auth';
 import { getHomeData } from '../../lib/homeRepo';
 import Icon from '../ui/Icon';
-import CourseCard from './CourseCard';
+import HomeEffectsPreferenceSync from './HomeEffectsPreferenceSync';
 import RecentLessonCard from './RecentLessonCard';
 import StatsCard from './StatsCard';
 import StreakCard from './StreakCard';
 import StudyTimeCard from './StudyTimeCard';
+import '../../styles/home-dashboard.css';
 
 const QUICK_MODULES = [
   {
-    id: 'review',
-    title: 'Sổ tay & Ôn tập',
-    subtitle: '11.462 từ HSK 1–9 · Quiz, Flashcard',
-    hanzi: '词',
-    href: '/review',
-    tone: 'coral',
+    id: 'listening',
+    title: 'Luyện nghe',
+    subtitle: 'Nghe theo video và phụ đề',
+    hanzi: '听',
+    href: '/listening',
+  },
+  {
+    id: 'speaking',
+    title: 'Luyện nói',
+    subtitle: 'Thu âm và luyện phát âm',
+    hanzi: '说',
+    href: '/speaking',
+  },
+  {
+    id: 'reading',
+    title: 'Luyện đọc',
+    subtitle: 'Đọc hiểu theo cấp độ HSK',
+    hanzi: '读',
+    href: '/practice',
   },
   {
     id: 'writing',
     title: 'Luyện chữ',
-    subtitle: 'Thứ tự nét bút & In phiếu A4',
+    subtitle: 'Tập viết theo thứ tự nét',
     hanzi: '写',
     href: '/writing',
-    tone: 'jade',
   },
   {
-    id: 'reading',
-    title: 'Luyện đọc HSK',
-    subtitle: 'Đoạn văn, Pinyin & dịch nghĩa',
-    hanzi: '读',
-    href: '/practice',
-    tone: 'amber',
+    id: 'review',
+    title: 'Ôn tập & Sổ tay',
+    subtitle: 'Ôn từ vựng cùng flashcard',
+    hanzi: '词',
+    href: '/review',
   },
   {
     id: 'dictionary',
     title: 'Từ điển Hán Việt',
-    subtitle: 'Tra từ, mẫu câu & phát âm chuẩn',
+    subtitle: 'Tra nghĩa, ví dụ và phát âm',
     hanzi: '典',
     href: '/vocabulary',
-    tone: 'indigo',
   },
 ];
 
 /** Nội dung trang chủ — khung sidebar/header nằm ở app/(learn)/layout.tsx. */
 export default async function HomeDashboard() {
   const sessionUser = await getSessionUser();
-  const { learner, todayLabel, streak, stats, studyWeek, dailyGoalMinutes, recentLesson, currentCourse, fromDatabase } =
+  const { streak, stats, studyWeek, dailyGoalMinutes, recentLesson, fromDatabase, homeEffectsEnabled } =
     await getHomeData(sessionUser?.id);
 
   return (
-    <>
-      <section className="lx-greeting lx-hero-banner">
-        <div className="lx-hero-main">
-          <div className="lx-hero-badges">
-            <span className="lx-hero-pill">
-              <span className="lx-hero-pill-dot" />
-              DoDo Chinese Learning
-            </span>
-            <span className="lx-date">{todayLabel}</span>
-          </div>
-          <h1>Chào {learner.name}, cùng chinh phục tiếng Trung hôm nay nhé!</h1>
-          <p>Từng nét chữ, từng từ vựng mỗi ngày sẽ đưa bạn tiến xa hơn trên hành trình HSK.</p>
-          <div className="lx-hero-actions">
-            <Link href="/learn" className="lx-hero-btn-primary">
-              <Icon name="play" size={15} />
-              Vào học ngay
+    <div className={`dodo-home${homeEffectsEnabled ? '' : ' is-effects-disabled'}`}>
+      <HomeEffectsPreferenceSync isSignedIn={Boolean(sessionUser)} />
+      <section className="home-learning" aria-label="Bài học gần nhất của bạn">
+        <RecentLessonCard lesson={recentLesson} streak={streak} />
+      </section>
+
+      <section className="home-section" aria-labelledby="home-practice-heading">
+        <h2 id="home-practice-heading">Luyện tập mỗi ngày</h2>
+        <div className="home-skills">
+          {QUICK_MODULES.map((mod) => (
+            <Link key={mod.id} href={mod.href} className="home-skill">
+              <span className="home-skill-character" lang="zh" aria-hidden="true">{mod.hanzi}</span>
+              <div className="home-skill-info">
+                <strong>{mod.title}</strong>
+                <span>{mod.subtitle}</span>
+              </div>
+              <span className="home-skill-arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
             </Link>
-            <Link href="/review" className="lx-hero-btn-secondary">
-              <Icon name="layers" size={15} />
-              Ôn tập sổ tay HSK
-            </Link>
-            <Link href="/writing" className="lx-hero-btn-secondary">
-              <Icon name="pen" size={15} />
-              Tập viết chữ Hán
-            </Link>
-          </div>
-        </div>
-        <div className="lx-hero-art" aria-hidden="true">
-          <div className="lx-hero-seal">
-            <span>学</span>
-            <small>HSK 1–9</small>
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className="lx-stats" aria-label="Thống kê học tập">
-        {stats.map((stat) => (
-          <StatsCard key={stat.id} stat={stat} />
-        ))}
+      <section className="home-section" aria-labelledby="home-activity-heading">
+        <h2 id="home-activity-heading">Tiến độ học tập</h2>
+        <div className="lx-stats" aria-label="Thống kê học tập">
+          {stats.map((stat) => <StatsCard key={stat.id} stat={stat} />)}
+        </div>
+        <div className="lx-row lx-row-chart">
+          <StudyTimeCard days={studyWeek} />
+          <StreakCard days={studyWeek} goalMinutes={dailyGoalMinutes} streak={streak} />
+        </div>
       </section>
 
-      <section className="lx-quick-grid" aria-label="Lối tắt kỹ năng">
-        {QUICK_MODULES.map((mod) => (
-          <Link key={mod.id} href={mod.href} className={`lx-quick-card is-${mod.tone}`}>
-            <span className="lx-quick-hanzi" lang="zh">
-              {mod.hanzi}
-            </span>
-            <div className="lx-quick-info">
-              <strong>{mod.title}</strong>
-              <span>{mod.subtitle}</span>
-            </div>
-            <span className="lx-quick-arrow">
-              <Icon name="arrow-right" size={15} />
-            </span>
-          </Link>
-        ))}
-      </section>
-
-      <section className="lx-row lx-row-chart">
-        <StudyTimeCard days={studyWeek} />
-        <StreakCard days={studyWeek} goalMinutes={dailyGoalMinutes} streak={streak} />
-      </section>
-
-      <section className="lx-row lx-row-lesson">
-        <RecentLessonCard lesson={recentLesson} />
-        <CourseCard course={currentCourse} />
-      </section>
-
-      <p className="lx-footnote">
-        {fromDatabase ? 'Số liệu lấy từ database.' : 'Số liệu minh hoạ cho giao diện học tập.'}
-      </p>
-    </>
+      {!fromDatabase && <p className="lx-footnote">Số liệu học tập minh họa.</p>}
+    </div>
   );
 }

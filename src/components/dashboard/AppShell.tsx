@@ -17,38 +17,7 @@ import TopHeader from './TopHeader';
 import { SidebarProvider, useSidebar } from './SidebarContext';
 
 function ShellLayout({ children }: { children: ReactNode }) {
-  const { isCollapsed, closeSidebar } = useSidebar();
-
-  useEffect(() => {
-    if (isCollapsed) return;
-
-    const handleOutsidePress = (event: Event) => {
-      const rawTarget = event.target;
-      const targetEl =
-        rawTarget instanceof Element
-          ? rawTarget
-          : rawTarget instanceof Node
-            ? rawTarget.parentElement
-            : null;
-      if (targetEl?.closest('.lx-sidebar, .lx-toggle-sidebar-btn')) return;
-      closeSidebar();
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeSidebar();
-    };
-
-    document.addEventListener('pointerdown', handleOutsidePress, true);
-    document.addEventListener('mousedown', handleOutsidePress, true);
-    document.addEventListener('touchstart', handleOutsidePress, { capture: true, passive: true });
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', handleOutsidePress, true);
-      document.removeEventListener('mousedown', handleOutsidePress, true);
-      document.removeEventListener('touchstart', handleOutsidePress, true);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [closeSidebar, isCollapsed]);
+  const { isCollapsed, beginNavigation } = useSidebar();
 
   useEffect(() => {
     const reloadOnStaleChunk = (reason: unknown) => {
@@ -76,6 +45,33 @@ function ShellLayout({ children }: { children: ReactNode }) {
       window.removeEventListener('unhandledrejection', onRejection);
     };
   }, []);
+
+  useEffect(() => {
+    const handleInternalLinkClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented
+        || event.button !== 0
+        || event.metaKey
+        || event.ctrlKey
+        || event.shiftKey
+        || event.altKey
+      ) return;
+
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest<HTMLAnchorElement>('a[href]');
+      if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.href === window.location.href) return;
+
+      beginNavigation(`${url.pathname}${url.search}${url.hash}`);
+    };
+
+    document.addEventListener('click', handleInternalLinkClick);
+    return () => document.removeEventListener('click', handleInternalLinkClick);
+  }, [beginNavigation]);
 
   return (
     <div className={`lx-shell${isCollapsed ? ' is-sidebar-collapsed' : ''}`}>

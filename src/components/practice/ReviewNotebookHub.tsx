@@ -608,6 +608,8 @@ export default function ReviewNotebookHub({
   >([]);
   const [quizCombo, setQuizCombo] = useState(0);
   const [quizSessionSaved, setQuizSessionSaved] = useState(false);
+  const [isSavingQuizSession, setIsSavingQuizSession] = useState(false);
+  const [quizSessionSaveError, setQuizSessionSaveError] = useState('');
 
   const allAppWords = useMemo(
     () => notebooks.flatMap((n) => n.words),
@@ -663,6 +665,7 @@ export default function ReviewNotebookHub({
     setQuizHistory([]);
     setQuizCombo(0);
     setQuizSessionSaved(false);
+    setQuizSessionSaveError('');
   };
 
   useEffect(() => {
@@ -718,10 +721,11 @@ export default function ReviewNotebookHub({
   };
 
   const handleSaveQuizSession = async () => {
-    if (quizSessionSaved) return;
-    setQuizSessionSaved(true);
+    if (quizSessionSaved || isSavingQuizSession) return;
+    setIsSavingQuizSession(true);
+    setQuizSessionSaveError('');
     try {
-      await fetch('/api/review/progress', {
+      const response = await fetch('/api/review/progress', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -730,9 +734,14 @@ export default function ReviewNotebookHub({
           seconds: quizQuestions.length * 20,
         }),
       });
+      if (!response.ok) throw new Error('Không thể lưu kết quả ôn tập.');
+      setQuizSessionSaved(true);
       router.refresh();
-    } catch {
-      // ignore
+    } catch (error) {
+      console.error('[ReviewNotebookHub] Không thể lưu kết quả ôn tập:', error);
+      setQuizSessionSaveError('Không thể lưu kết quả. Vui lòng thử lại.');
+    } finally {
+      setIsSavingQuizSession(false);
     }
   };
 
@@ -1983,13 +1992,17 @@ export default function ReviewNotebookHub({
                   type="button"
                   className="rv-btn-primary"
                   onClick={handleSaveQuizSession}
-                  disabled={quizSessionSaved}
+                  disabled={quizSessionSaved || isSavingQuizSession}
+                  aria-busy={isSavingQuizSession}
                 >
                   <Icon name="check" size={16} />
-                  {quizSessionSaved
+                  {isSavingQuizSession
+                    ? 'Đang lưu kết quả...'
+                    : quizSessionSaved
                     ? 'Đã ghi nhận vào tiến độ học hôm nay!'
                     : 'Lưu kết quả & Cộng tiến độ học tập'}
                 </button>
+                {quizSessionSaveError && <p className="rv-form-error" role="alert">{quizSessionSaveError}</p>}
                 <button
                   type="button"
                   className="rv-btn-secondary"

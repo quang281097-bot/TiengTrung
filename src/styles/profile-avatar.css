@@ -1,0 +1,105 @@
+.profile-avatar-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px 22px;
+  border: 1px solid var(--lx-line);
+  border-radius: var(--lx-radius);
+  background: var(--lx-surface);
+  box-shadow: 0 8px 24px rgb(63 5 0 / 5%);
+}
+
+.profile-avatar-preview {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  overflow: hidden;
+  place-items: center;
+  border: 2px solid #ead8c7;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f8e9dc, #ecd0be);
+  color: #84271f;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.profile-avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-avatar-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--lx-ink);
+}
+
+.profile-avatar-info > span {
+  color: var(--lx-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.profile-avatar-info .profile-avatar-message {
+  color: #2f7250;
+}
+
+.profile-avatar-info .profile-avatar-message.is-error {
+  color: #a63e35;
+}
+
+.profile-avatar-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.profile-avatar-button {
+  min-height: 40px;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0 14px;
+  border: 1px solid #d9b8a7;
+  border-radius: 8px;
+  background: #fffaf3;
+  color: #84271f;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.profile-avatar-button:hover:not(:disabled) {
+  border-color: #84271f;
+  background: #f8eee4;
+}
+
+.profile-avatar-button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+@media (max-width: 520px) {
+  .profile-avatar-card {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .profile-avatar-preview {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+
+  .profile-avatar-info > span { font-size: 11px; }
+  .profile-avatar-button { padding-inline: 10px; font-size: 12px; }
+}

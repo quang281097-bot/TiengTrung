@@ -11,6 +11,7 @@ export type SessionUser = {
   email: string;
   displayName: string;
   role: 'admin' | 'learner';
+  avatarUrl: string | null;
 };
 
 function deriveKey(password: string, salt: Buffer): Promise<Buffer> {
@@ -64,7 +65,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     if (!token || !pool) return null;
 
     const result = await pool.query<SessionUser>(
-      `SELECT u.id, u.email, u.display_name AS "displayName", u.role
+      `SELECT u.id, u.email, u.display_name AS "displayName", u.role, u.avatar_url AS "avatarUrl"
        FROM nguoi_dung u
        JOIN phien_dang_nhap s ON s.user_id = u.id
        WHERE s.token_hash = $1 AND s.expires_at > now()

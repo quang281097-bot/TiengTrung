@@ -1097,6 +1097,24 @@
   cursor: pointer;
 }
 
+.reading-icon-action:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.reading-button-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: reading-button-spin .7s linear infinite;
+}
+
+@keyframes reading-button-spin {
+  to { transform: rotate(360deg); }
+}
+
 .reading-icon-action:hover {
   background: var(--lx-line-soft);
 }

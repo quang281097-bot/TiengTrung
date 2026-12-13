@@ -190,6 +190,7 @@ Quy ước: **PK** khoá chính, **FK** khoá ngoại, **UQ** duy nhất. Không
 | `weekly_listening_minutes` / `weekly_speaking_minutes` | 60 / 40 | mục tiêu tuần trên trang Nghe / Nói |
 | `new_words_per_day` | 20 | số từ mới đưa vào ôn mỗi ngày |
 | `show_pinyin`, `show_meaning` | true, false | công tắc trong LessonPlayer |
+| `home_effects_enabled` | true | bật/tắt hiệu ứng chuyển động và trang trí trên trang chủ |
 | `speech_rate` | 0.9 | tốc độ đọc mẫu (0.6 = "Chậm") |
 | `reminder_time` | NULL | giờ nhắc học, NULL = tắt |
 

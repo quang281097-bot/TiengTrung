@@ -1163,9 +1163,11 @@ export default function HskExamCenter() {
                       <button
                         type="button"
                         className="hsk-btn hsk-btn-secondary hsk-btn-sm"
+                        disabled={isLoadingExam}
+                        aria-busy={isLoadingExam}
                         onClick={() => void handleOpenSavedAttempt(item)}
                       >
-                        Xem lại
+                        {isLoadingExam ? 'Đang tải...' : 'Xem lại'}
                       </button>
                     </div>
                   ))}

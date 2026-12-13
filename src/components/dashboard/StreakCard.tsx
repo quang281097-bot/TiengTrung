@@ -18,8 +18,8 @@ export default function StreakCard({
 
   return (
     <article className="lx-streak">
-      <p className="lx-streak-kicker">Đều đặn là chìa khoá</p>
-      <h2 className="lx-streak-title">{activeStreak} ngày liên tiếp</h2>
+      <p className="lx-streak-kicker">Chuỗi ngày học</p>
+      <h3 className="lx-streak-title">{activeStreak} ngày liên tiếp</h3>
       <p className="lx-streak-sub">
         {activeStreak > 0
           ? `Bạn đang giữ chuỗi ${activeStreak} ngày học liên tiếp. Tiếp tục nhé!`
@@ -30,7 +30,7 @@ export default function StreakCard({
         {days.map((day) => {
           const isDone = day.minutes > 0 || Boolean(day.active);
           return (
-            <li key={day.date} className={day.today ? 'is-today' : undefined}>
+            <li key={day.date} className={day.today ? 'is-today' : undefined} aria-current={day.today ? 'date' : undefined}>
               <span className="lx-streak-dow">{day.day}</span>
               <span className={`lx-streak-dot${isDone ? ' is-done' : ''}`}>
                 {isDone && <Icon name="check" size={13} strokeWidth={2.4} />}
@@ -49,7 +49,7 @@ export default function StreakCard({
           </strong>
         </div>
         <div
-          className="lx-progress lx-progress-dark"
+          className="lx-progress"
           role="progressbar"
           aria-valuenow={percent}
           aria-valuemin={0}

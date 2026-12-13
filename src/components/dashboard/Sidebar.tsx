@@ -43,7 +43,7 @@ function SidebarInner() {
   const lessonNumber = pathname === '/learn' ? searchParams.get('lesson') : null;
   const [openLessonLevel, setOpenLessonLevel] = useState<string | null>(null);
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(() => new Set());
-  const { isCollapsed, toggleSidebar, beginNavigation } = useSidebar();
+  const { isCollapsed, closeSidebar, beginNavigation } = useSidebar();
   const coursesActive = pathname === '/lessons' || pathname === '/learn';
   const activeLesson = pathname === '/learn' ? lessonNumber ?? '1' : null;
 
@@ -121,7 +121,7 @@ function SidebarInner() {
         <button
           type="button"
           className="lx-icon-button lx-sidebar-close-btn"
-          onClick={toggleSidebar}
+          onClick={closeSidebar}
           aria-label="Thu gọn menu"
           title="Thu gọn menu"
         >
@@ -130,8 +130,7 @@ function SidebarInner() {
       </div>
 
       <div className="lx-sidebar-scroll">
-        <p className="lx-nav-heading">Không gian học tập</p>
-        <nav className="lx-nav" aria-label="Không gian học tập">
+        <nav className="lx-nav" aria-label="Điều hướng học tập">
           {primaryNav.map((item) => (
             <NavItem key={item.id} item={item} pathname={pathname} />
           ))}
@@ -245,7 +244,11 @@ function SidebarInner() {
           <p className="lx-motto-kicker">Chậm mà chắc</p>
           <p className="lx-motto-text">Mỗi bài học nhỏ, một bước tiến lớn.</p>
         </div>
-        <Link href="/settings" className="lx-help-link">
+        <Link
+          href="/settings"
+          className="lx-help-link"
+          onClick={() => beginNavigation('/settings')}
+        >
           Trung tâm trợ giúp
           <Icon name="external" size={13} />
         </Link>

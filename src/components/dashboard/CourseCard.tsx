@@ -8,8 +8,8 @@ export default function CourseCard({ course }: { course: typeof currentCourse })
 
   return (
     <article className="lx-card lx-course">
-      <h2 className="lx-card-title">Khoá học của bạn</h2>
-      <p className="lx-course-name">{course.title}</p>
+      <p className="lx-card-title"><Icon name="book" size={16} /> Khóa học hiện tại</p>
+      <h2 className="lx-course-name">{course.title}</h2>
 
       <div className="lx-progress-row">
         <span>

@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 
 type SidebarContextType = {
   isCollapsed: boolean;
-  toggleSidebar: () => void;
   openSidebar: () => void;
   closeSidebar: () => void;
   pendingHref: string | null;
@@ -15,7 +14,6 @@ type SidebarContextType = {
 
 const SidebarContext = createContext<SidebarContextType>({
   isCollapsed: true,
-  toggleSidebar: () => {},
   openSidebar: () => {},
   closeSidebar: () => {},
   pendingHref: null,
@@ -36,7 +34,6 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setPendingHref(null);
-    setIsCollapsed(true);
   }, [pathname]);
 
   const beginNavigation = useCallback((href: string) => {
@@ -45,13 +42,12 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
     pendingTimer.current = setTimeout(() => setPendingHref(null), 1800);
   }, []);
 
-  const toggleSidebar = useCallback(() => setIsCollapsed((prev) => !prev), []);
   const openSidebar = useCallback(() => setIsCollapsed(false), []);
   const closeSidebar = useCallback(() => setIsCollapsed(true), []);
 
   return (
     <SidebarContext.Provider
-      value={{ isCollapsed, toggleSidebar, openSidebar, closeSidebar, pendingHref, beginNavigation }}
+      value={{ isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation }}
     >
       {children}
     </SidebarContext.Provider>

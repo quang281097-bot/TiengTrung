@@ -8,7 +8,7 @@ import { pageTitles } from '../../data/homeData';
 import Icon from '../ui/Icon';
 import { useSidebar } from './SidebarContext';
 
-type HeaderUser = { displayName: string; role: 'admin' | 'learner' };
+type HeaderUser = { displayName: string; role: 'admin' | 'learner'; avatarUrl: string | null };
 
 function getInitial(name: string) {
   const trimmed = name.trim();
@@ -20,9 +20,7 @@ function getInitial(name: string) {
 export default function TopHeader() {
   const pathname = usePathname() ?? '/';
   const router = useRouter();
-  const isHome = pathname === '/' || pathname === '/dashboard';
-  const title = pageTitles[pathname];
-  const { isCollapsed, toggleSidebar, pendingHref } = useSidebar();
+  const { isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation } = useSidebar();
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
@@ -42,6 +40,18 @@ export default function TopHeader() {
     return () => {
       active = false;
     };
+  }, []);
+
+  useEffect(() => {
+    const handleAvatarUpdate = (event: Event) => {
+      const avatarUrl = (event as CustomEvent<string>).detail;
+      if (typeof avatarUrl === 'string') {
+        setUser((current) => current ? { ...current, avatarUrl } : current);
+      }
+    };
+
+    window.addEventListener('profile-avatar-updated', handleAvatarUpdate);
+    return () => window.removeEventListener('profile-avatar-updated', handleAvatarUpdate);
   }, []);
 
   async function handleLogout() {
@@ -70,7 +80,8 @@ export default function TopHeader() {
         <button
           type="button"
           className="lx-icon-button lx-toggle-sidebar-btn"
-          onClick={toggleSidebar}
+          onClick={isCollapsed ? openSidebar : closeSidebar}
+          aria-expanded={!isCollapsed}
           aria-label={isCollapsed ? 'Mở thanh menu bên trái' : 'Thu gọn thanh menu bên trái'}
           title={isCollapsed ? 'Mở menu' : 'Thu gọn menu'}
         >
@@ -84,16 +95,8 @@ export default function TopHeader() {
 
         <span className="lx-topbar-divider" aria-hidden="true" />
 
-        <nav className="lx-breadcrumb" aria-label="Breadcrumb">
-          {isHome ? <span>Không gian học tập</span> : <Link href="/">Không gian học tập</Link>}
-          {title && (
-            <>
-              <span className="lx-breadcrumb-sep" aria-hidden="true">
-                /
-              </span>
-              <strong aria-current="page">{title}</strong>
-            </>
-          )}
+        <nav className="lx-breadcrumb" aria-label="Trang hiện tại">
+          <strong aria-current="page">{pageTitles[pathname] ?? 'Trang chủ'}</strong>
         </nav>
       </div>
 
@@ -152,7 +155,9 @@ export default function TopHeader() {
               onClick={() => setUserMenuOpen((open) => !open)}
             >
               <span className="lx-user-avatar" aria-hidden="true">
-                {getInitial(user.displayName)}
+                {user.avatarUrl
+                  ? <img src={user.avatarUrl} alt="" />
+                  : getInitial(user.displayName)}
               </span>
               <span className="lx-user-info">
                 <span className="lx-user-name">{user.displayName}</span>
@@ -162,11 +167,25 @@ export default function TopHeader() {
             </button>
             {userMenuOpen && (
               <div className="lx-user-popover" role="menu" aria-label="Menu tài khoản">
-                <Link href="/profile" role="menuitem" onClick={() => setUserMenuOpen(false)}>
+                <Link
+                  href="/profile"
+                  role="menuitem"
+                  onClick={() => {
+                    setUserMenuOpen(false);
+                    beginNavigation('/profile');
+                  }}
+                >
                   <Icon name="user" size={16} />
                   <span>Hồ sơ cá nhân</span>
                 </Link>
-                <Link href="/settings" role="menuitem" onClick={() => setUserMenuOpen(false)}>
+                <Link
+                  href="/settings"
+                  role="menuitem"
+                  onClick={() => {
+                    setUserMenuOpen(false);
+                    beginNavigation('/settings');
+                  }}
+                >
                   <Icon name="settings" size={16} />
                   <span>Cài đặt</span>
                 </Link>

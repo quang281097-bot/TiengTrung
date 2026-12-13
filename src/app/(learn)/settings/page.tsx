@@ -1,6 +1,16 @@
-import FeaturePageLayout from '../../../components/dashboard/FeaturePageLayout';
-import { profilePageData } from '../../../data/featureMenuData';
+import HomeEffectsSetting from '../../../components/dashboard/HomeEffectsSetting';
 
 export default function SettingsPage() {
-  return <FeaturePageLayout data={profilePageData} />;
+  return (
+    <>
+      <section className="lx-greeting">
+        <div>
+          <p className="lx-eyebrow">Tài khoản</p>
+          <h1>Cài đặt</h1>
+          <p>Tùy chỉnh trải nghiệm học tập theo sở thích của bạn.</p>
+        </div>
+      </section>
+      <HomeEffectsSetting />
+    </>
+  );
 }

@@ -1,4 +1,5 @@
 import {
+  courseLevels,
   currentCourse as fallbackCourse,
   dailyGoalMinutes as fallbackGoal,
   homeStats as fallbackStats,
@@ -9,7 +10,7 @@ import {
   type HomeStat,
   type StudyDay,
 } from '../data/homeData';
-import { DEMO_USER_ID, getPool } from './db';
+import { getPool } from './db';
 
 export type HomeData = {
   learner: { name: string; role: string };
@@ -21,6 +22,7 @@ export type HomeData = {
   dailyGoalMinutes: number;
   recentLesson: typeof fallbackLesson;
   currentCourse: typeof fallbackCourse;
+  homeEffectsEnabled: boolean;
   fromDatabase: boolean;
 };
 
@@ -40,12 +42,15 @@ function fallback(): HomeData {
     dailyGoalMinutes: fallbackGoal,
     recentLesson: fallbackLesson,
     currentCourse: fallbackCourse,
+    homeEffectsEnabled: true,
     fromDatabase: false,
   };
 }
 
 /** Đọc dữ liệu trang chủ từ PostgreSQL; lỗi hoặc chưa cấu hình thì dùng dữ liệu tĩnh. */
-export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeData> {
+export async function getHomeData(userId?: string): Promise<HomeData> {
+  if (!userId) return fallback();
+
   const pool = getPool();
   if (!pool) return fallback();
 
@@ -86,7 +91,9 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
         [userId],
       ),
       pool.query(
-        `SELECT c.title AS course, t.name_vi AS topic, l.number, l.title, l.description, l.cover_hanzi, l.cover_caption,
+        `SELECT c.title AS course, c.hsk_level, t.name_vi AS topic, l.number, l.title, l.description, l.cover_hanzi, l.cover_caption,
+                to_char(p.last_activity_at AT TIME ZONE user_tz($1), 'HH24:MI') AS active_time,
+                (p.last_activity_at AT TIME ZONE user_tz($1))::date = local_today($1) AS active_today,
                 cardinality(p.completed_steps) AS parts_done, jsonb_array_length(l.steps) AS parts_total
          FROM tien_do_bai_hoc p
          JOIN bai_hoc l ON l.id = p.lesson_id
@@ -109,7 +116,7 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
         [userId],
       ),
       pool.query(
-        `SELECT c.title, count(l.id)::int AS lessons_total, count(p.completed_at)::int AS lessons_done
+        `SELECT c.title, c.hsk_level, count(l.id)::int AS lessons_total, count(p.completed_at)::int AS lessons_done
          FROM khoa_hoc_nguoi_dung uc
          JOIN khoa_hoc c ON c.id = uc.course_id
          JOIN bai_hoc l ON l.course_id = c.id AND l.is_published
@@ -135,6 +142,17 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
       ),
     ]);
 
+    let homeEffectsEnabled = true;
+    try {
+      const settings = await pool.query<{ home_effects_enabled: boolean }>(
+        'SELECT home_effects_enabled FROM cai_dat_nguoi_dung WHERE user_id = $1',
+        [userId],
+      );
+      homeEffectsEnabled = settings.rows[0]?.home_effects_enabled ?? true;
+    } catch (error) {
+      console.error('[homeRepo] Không thể đọc tùy chọn hiệu ứng trang chủ:', error);
+    }
+
     const h = header.rows[0];
     if (!h) return fallback();
     const s = stats.rows[0];
@@ -149,6 +167,7 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
     const result: HomeData = {
       ...fallback(),
       fromDatabase: true,
+      homeEffectsEnabled,
       streak: currentStreak,
       longestStreak,
       learner: {
@@ -183,8 +202,12 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
     const l = lesson.rows[0];
     const rr = recentReading.rows[0];
     if (l) {
+      const lessonId = `hsk${l.hsk_level}-lesson-${l.number}`;
+      const lessonLink = courseLevels.find((level) => level.id === `hsk${l.hsk_level}`)
+        ?.lessons?.find((item) => item.id === lessonId);
       result.recentLesson = {
         ...fallbackLesson,
+        time: l.active_today ? `Hôm nay, ${l.active_time}` : 'Gần đây',
         thumbTag: `${l.course} · Bài ${pad(l.number)}`,
         thumbHanzi: l.cover_hanzi ?? fallbackLesson.thumbHanzi,
         thumbCaption: l.cover_caption ?? '',
@@ -194,6 +217,8 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
         description: l.description ?? '',
         partsDone: l.parts_done,
         partsTotal: l.parts_total,
+        remaining: '',
+        href: lessonLink?.href ?? '/learn',
       };
     } else if (rr) {
       result.recentLesson = {
@@ -233,7 +258,15 @@ export async function getHomeData(userId: string = DEMO_USER_ID): Promise<HomeDa
     const c = course.rows[0];
     const rc = readingCourse.rows[0];
     if (c) {
-      result.currentCourse = { ...fallbackCourse, title: c.title, lessonsDone: c.lessons_done, lessonsTotal: c.lessons_total };
+      const courseLink = courseLevels.find((level) => level.id === `hsk${c.hsk_level}`);
+      result.currentCourse = {
+        ...fallbackCourse,
+        title: c.title,
+        lessonsDone: c.lessons_done,
+        lessonsTotal: c.lessons_total,
+        roadmapLabel: 'Mở khóa học',
+        href: courseLink?.href ?? '/lessons',
+      };
     } else if (rc) {
       result.currentCourse = {
         ...fallbackCourse,

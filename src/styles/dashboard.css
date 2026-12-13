@@ -31,7 +31,11 @@ body:has(.lx-shell) {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   min-height: 100vh;
-  background: var(--lx-bg);
+  --system-pattern-width: 410px;
+  background:
+    url('/images/home-hanzi-pattern.png') clamp(170px, 20vw, 310px) 60px / var(--system-pattern-width) auto repeat,
+    radial-gradient(ellipse at 80% 2%, #f2eadb 0, transparent 36rem),
+    var(--lx-bg);
   color: var(--lx-ink);
   font-family: var(--dodo-font);
   font-size: 14px;
@@ -524,6 +528,128 @@ body:has(.lx-shell) {
   animation: lx-spin 0.75s linear infinite;
 }
 
+.lx-settings-card {
+  max-width: 760px;
+  margin-top: 20px;
+  padding: clamp(18px, 2.5vw, 28px);
+}
+
+.lx-settings-heading,
+.lx-settings-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.lx-settings-heading h2 {
+  margin: 4px 0 0;
+  color: var(--lx-ink);
+  font-size: 19px;
+}
+
+.lx-settings-badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #fff0ee;
+  color: var(--primary-deep);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.lx-settings-option {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lx-line);
+}
+
+.lx-settings-option-copy {
+  min-width: 0;
+}
+
+.lx-settings-option-copy strong {
+  color: var(--lx-ink);
+  font-size: 14px;
+}
+
+.lx-settings-option-copy p,
+.lx-settings-feedback p {
+  margin: 6px 0 0;
+  color: var(--lx-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lx-settings-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 28px;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: #c9c7c2;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.lx-settings-switch.is-on {
+  background: var(--primary-deep);
+}
+
+.lx-settings-switch:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.lx-settings-switch:focus-visible {
+  outline: 3px solid rgb(112 9 0 / 24%);
+  outline-offset: 3px;
+}
+
+.lx-settings-switch-thumb {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+  transition: transform 160ms ease;
+}
+
+.lx-settings-switch.is-on .lx-settings-switch-thumb {
+  transform: translateX(20px);
+}
+
+.lx-settings-feedback {
+  min-height: 25px;
+  margin-top: 8px;
+}
+
+.lx-settings-feedback .is-success {
+  color: #26734d;
+}
+
+.lx-settings-feedback .is-error {
+  color: #a43828;
+}
+
+.lx-settings-feedback a {
+  color: var(--primary-deep);
+  font-weight: 650;
+}
+
+@media (max-width: 520px) {
+  .lx-settings-heading,
+  .lx-settings-option {
+    align-items: flex-start;
+  }
+
+  .lx-settings-badge {
+    white-space: nowrap;
+  }
+}
+
 @keyframes lx-spin {
   to { transform: rotate(360deg); }
 }
@@ -838,6 +964,7 @@ body:has(.lx-shell) {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  overflow: hidden;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -845,6 +972,12 @@ body:has(.lx-shell) {
   color: #8f2d22;
   font-size: 12.5px;
   font-weight: 700;
+}
+
+.lx-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .lx-user-info {

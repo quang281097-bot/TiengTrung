@@ -62,6 +62,7 @@ CREATE TABLE cai_dat_nguoi_dung (
   new_words_per_day        smallint NOT NULL DEFAULT 20,
   show_pinyin              boolean  NOT NULL DEFAULT true,
   show_meaning             boolean  NOT NULL DEFAULT false,
+  home_effects_enabled     boolean  NOT NULL DEFAULT true,
   speech_rate              real     NOT NULL DEFAULT 0.9,   -- tốc độ đọc mẫu, 0.6 = "Chậm"
   reminder_time            time,                            -- giờ nhắc học, NULL = tắt
   updated_at               timestamptz NOT NULL DEFAULT now()

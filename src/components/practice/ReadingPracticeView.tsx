@@ -395,9 +395,12 @@ export default function ReadingPracticeView({ readings, isSignedIn }: { readings
                     className={`lx-reading-complete-button${completedIds.has(currentReading.id) ? ' is-completed' : ''}`}
                     onClick={() => void toggleCompleted()}
                     disabled={isSavingProgress}
+                    aria-busy={isSavingProgress}
                   >
                     <Icon name="check" size={16} />
-                    {completedIds.has(currentReading.id) ? 'Đã học xong' : 'Đánh dấu đã học xong'}
+                    {isSavingProgress
+                      ? 'Đang lưu...'
+                      : completedIds.has(currentReading.id) ? 'Đã học xong' : 'Đánh dấu đã học xong'}
                   </button>
                 ) : (
                   <span className="lx-card-meta">Đăng nhập để lưu tiến độ đã học.</span>
