@@ -163,6 +163,7 @@ import {
   getOfficialLessonTracks,
 } from '../../data/hsk1OfficialAudio';
 import { getHsk1LessonExtras } from '../../data/hsk1TextbookExtras';
+import { getHsk1WorkbookFullLesson } from '../../data/hsk1WorkbookFullCatalog';
 import type { QuizItem } from '../../data/practiceData';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
@@ -176,6 +177,7 @@ import {
   ListeningCheckWidget,
   WarmUpMatchWidget,
 } from './Hsk1TextbookInteractiveBlocks';
+import Hsk1WorkbookFullWidget from './Hsk1WorkbookFullWidget';
 import Hsk1WorkbookL1Widget from './Hsk1WorkbookL1Widget';
 import Hsk1WorkbookL2L3Widget from './Hsk1WorkbookL2L3Widget';
 import QuizQuestion from './QuizQuestion';
@@ -2661,8 +2663,12 @@ export default function Hsk1Lesson1Slides({
   const renderQuizSlide = () => {
     const hasWorkbookL1 = bundle.lessonNumber === 1;
     const hasWorkbookL2L3 = bundle.lessonNumber === 2 || bundle.lessonNumber === 3;
+    const workbookFullLesson = getHsk1WorkbookFullLesson(bundle.lessonNumber);
     const hasTextbookComprehensive =
-      Boolean(lessonExtras?.comprehensiveExercises) || hasWorkbookL1 || hasWorkbookL2L3;
+      Boolean(lessonExtras?.comprehensiveExercises) ||
+      hasWorkbookL1 ||
+      hasWorkbookL2L3 ||
+      Boolean(workbookFullLesson);
     const correctCount = quiz.filter((q) => quizAnswers[q.id] === q.answer).length;
     const answeredAll = quiz.every((q) => quizAnswers[q.id] !== undefined);
     const viewedAllSlides = slideMeta.every((_, index) => visitedSlides.includes(index));
@@ -2696,6 +2702,17 @@ export default function Hsk1Lesson1Slides({
           <Hsk1WorkbookL2L3Widget
             key={bundle.lessonNumber}
             lessonNumber={bundle.lessonNumber}
+            showPinyin={showPinyin}
+            showMeaning={showMeaning}
+            speech={speech}
+          />
+        )}
+
+        {/* Bài tập chuẩn Sách bài tập (学练手册) cho Bài 4 → Bài 15 */}
+        {workbookFullLesson && (
+          <Hsk1WorkbookFullWidget
+            key={workbookFullLesson.lessonNumber}
+            data={workbookFullLesson}
             showPinyin={showPinyin}
             showMeaning={showMeaning}
             speech={speech}
