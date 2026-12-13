@@ -1,3 +1,4 @@
+import { diagram, picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 /* ============================================================================
@@ -5,7 +6,6 @@ import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
  * ============================================================================ */
 export const HSK1_WB_L6_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 6,
-  imageFolder: 'hsk1-wb-lesson6',
   titleZh: '你的手机号是多少？',
   titlePinyin: 'Nǐ de shǒujīhào shì duōshao?',
   titleEn: "What's your cell phone number?",
@@ -82,56 +82,56 @@ export const HSK1_WB_L6_DATA: Hsk1WorkbookFullLessonData = {
           pinyin: 'miàntiáor',
           hanzi: '面条儿',
           meaningVi: 'mì sợi',
-          crop: { page: 32, x: 18.2, y: 14.2, w: 17.2, h: 9.8, alt: 'Mì sợi (面条儿 miàntiáor)' },
+          crop: picture(32, 'words05', 13, 'Mì sợi (面条儿 miàntiáor)'),
         },
         {
           id: 'wb6-p32-haowanr',
           pinyin: 'hǎowánr',
           hanzi: '好玩儿',
           meaningVi: 'vui, thú vị',
-          crop: { page: 32, x: 37.3, y: 14.2, w: 17.2, h: 9.8, alt: 'Vui, thú vị (好玩儿 hǎowánr)' },
+          crop: picture(32, 'words05', 14, 'Vui, thú vị (好玩儿 hǎowánr)'),
         },
         {
           id: 'wb6-p32-yidianr',
           pinyin: 'yìdiǎnr',
           hanzi: '一点儿',
           meaningVi: 'một chút, một ít',
-          crop: { page: 32, x: 56.3, y: 14.2, w: 17.2, h: 9.8, alt: 'Một chút (一点儿 yìdiǎnr)' },
+          crop: picture(32, 'words05', 15, 'Một chút (一点儿 yìdiǎnr)'),
         },
         {
           id: 'wb6-p32-fanguanr',
           pinyin: 'fànguǎnr',
           hanzi: '饭馆（儿）',
           meaningVi: 'nhà hàng, quán ăn',
-          crop: { page: 32, x: 75.4, y: 14.2, w: 17.2, h: 9.8, alt: 'Nhà hàng (饭馆儿 fànguǎnr)' },
+          crop: picture(32, 'words05', 16, 'Nhà hàng (饭馆儿 fànguǎnr)'),
         },
         {
           id: 'wb6-p32-nar',
           pinyin: 'nàr',
           hanzi: '那儿',
           meaningVi: 'ở kia, chỗ đó',
-          crop: { page: 32, x: 18.2, y: 30.2, w: 17.2, h: 9.8, alt: 'Ở kia (那儿 nàr)' },
+          crop: picture(32, 'words05', 17, 'Ở kia (那儿 nàr)'),
         },
         {
           id: 'wb6-p32-zher',
           pinyin: 'zhèr',
           hanzi: '这儿',
           meaningVi: 'ở đây, chỗ này',
-          crop: { page: 32, x: 37.3, y: 30.2, w: 17.2, h: 9.8, alt: 'Ở đây (这儿 zhèr)' },
+          crop: picture(32, 'words05', 18, 'Ở đây (这儿 zhèr)'),
         },
         {
           id: 'wb6-p32-wanr',
           pinyin: 'wánr',
           hanzi: '玩（儿）',
           meaningVi: 'chơi',
-          crop: { page: 32, x: 56.3, y: 30.2, w: 17.2, h: 9.8, alt: 'Chơi (玩儿 wánr)' },
+          crop: picture(32, 'words05', 19, 'Chơi (玩儿 wánr)'),
         },
         {
           id: 'wb6-p32-ger',
           pinyin: 'gēr',
           hanzi: '歌（儿）',
           meaningVi: 'bài hát',
-          crop: { page: 32, x: 75.4, y: 30.2, w: 17.2, h: 9.8, alt: 'Bài hát (歌儿 gēr)' },
+          crop: picture(32, 'words05', 20, 'Bài hát (歌儿 gēr)'),
         },
       ],
     },
@@ -288,15 +288,15 @@ export const HSK1_WB_L6_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 33, x: 16.3, y: 56.8, w: 21.8, h: 8.8, alt: 'Điện thoại bàn (电话)' },
+            crop: picture(33, 'words06', 1, 'Điện thoại bàn (电话)'),
           },
           {
             key: 'B',
-            crop: { page: 33, x: 41.2, y: 56.8, w: 21.8, h: 8.8, alt: 'Điện thoại di động (手机)' },
+            crop: picture(33, 'words02', 5, 'Điện thoại di động (手机)'),
           },
           {
             key: 'C',
-            crop: { page: 33, x: 66.0, y: 56.8, w: 21.8, h: 8.8, alt: 'Xe ô tô màu đỏ (车)' },
+            crop: picture(33, 'words06', 2, 'Xe ô tô màu đỏ (车)'),
           },
         ],
         correctKey: 'B',
@@ -309,15 +309,15 @@ export const HSK1_WB_L6_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 33, x: 16.3, y: 69.9, w: 21.8, h: 8.8, alt: 'Ba ly sữa bò (三杯牛奶)' },
+            crop: picture(33, 'words06', 3, 'Ba ly sữa bò (三杯牛奶)'),
           },
           {
             key: 'B',
-            crop: { page: 33, x: 41.2, y: 69.9, w: 21.8, h: 8.8, alt: 'Một ly sữa bò (一杯牛奶)' },
+            crop: picture(33, 'words06', 4, 'Một ly sữa bò (一杯牛奶)'),
           },
           {
             key: 'C',
-            crop: { page: 33, x: 66.0, y: 69.9, w: 21.8, h: 8.8, alt: 'Nước ép trái cây (果汁)' },
+            crop: picture(33, 'words06', 5, 'Nước ép trái cây (果汁)'),
           },
         ],
         correctKey: 'B',
@@ -330,15 +330,15 @@ export const HSK1_WB_L6_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 33, x: 16.3, y: 83.0, w: 21.8, h: 8.8, alt: 'Ăn bánh mì / bữa sáng' },
+            crop: picture(33, 'words06', 6, 'Ăn bánh mì / bữa sáng'),
           },
           {
             key: 'B',
-            crop: { page: 33, x: 41.2, y: 83.0, w: 21.8, h: 8.8, alt: 'Nấu ăn (做饭)' },
+            crop: picture(33, 'words06', 7, 'Nấu ăn (做饭)'),
           },
           {
             key: 'C',
-            crop: { page: 33, x: 66.0, y: 83.0, w: 21.8, h: 8.8, alt: 'Ăn mì sợi (吃面条)' },
+            crop: picture(33, 'words06', 8, 'Ăn mì sợi (吃面条)'),
           },
         ],
         correctKey: 'C',
@@ -377,22 +377,22 @@ export const HSK1_WB_L6_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: { page: 34, x: 23.5, y: 63.4, w: 22.0, h: 9.2, alt: 'Bắt tay chào hỏi (ví dụ)' },
+        crop: picture(34, 'vocabulary', 13, 'Bắt tay chào hỏi (ví dụ)'),
         captionVi: 'Bắt tay chào hỏi (Ví dụ)',
       },
       {
         key: 'B',
-        crop: { page: 34, x: 64.5, y: 63.4, w: 21.8, h: 9.2, alt: 'Nhà hàng (饭店)' },
+        crop: picture(34, 'words06', 9, 'Nhà hàng (饭店)'),
         captionVi: 'Nhà hàng',
       },
       {
         key: 'C',
-        crop: { page: 34, x: 23.8, y: 75.4, w: 21.8, h: 9.2, alt: 'Xem số điện thoại trên di động' },
+        crop: picture(34, 'words06', 10, 'Xem số điện thoại trên di động'),
         captionVi: 'Trao đổi số điện thoại di động',
       },
       {
         key: 'D',
-        crop: { page: 34, x: 64.5, y: 75.4, w: 21.8, h: 9.2, alt: 'Cô giáo đứng trên bục giảng' },
+        crop: picture(34, 'words06', 11, 'Cô giáo đứng trên bục giảng'),
         captionVi: 'Giáo viên đứng lớp',
       },
     ],
@@ -494,22 +494,22 @@ export const HSK1_WB_L6_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 36, x: 28.0, y: 23.0, w: 14.5, h: 9.2, alt: 'Đọc sách (ví dụ)' },
+        crop: picture(36, 'words06', 12, 'Đọc sách (ví dụ)'),
         captionVi: 'Đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: { page: 36, x: 68.5, y: 23.0, w: 14.5, h: 8.8, alt: 'Thứ Ba (星期二)' },
+        crop: diagram(36, { kind: 'tuesday' }, 'Thứ Ba (星期二)'),
         captionVi: 'Giấy ghi chú Thứ Ba (星期二)',
       },
       {
         key: 'C',
-        crop: { page: 36, x: 27.5, y: 35.0, w: 16.0, h: 8.8, alt: 'Máy tính xách tay (电脑)' },
+        crop: picture(36, 'words05', 2, 'Máy tính xách tay (电脑)'),
         captionVi: 'Máy tính xách tay',
       },
       {
         key: 'D',
-        crop: { page: 36, x: 64.8, y: 34.8, w: 21.8, h: 9.0, alt: 'Siêu thị (超市)' },
+        crop: picture(36, 'words05', 6, 'Siêu thị (超市)'),
         captionVi: 'Siêu thị',
       },
     ],

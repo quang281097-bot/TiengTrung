@@ -1,4 +1,4 @@
-import type { CropRect } from './hsk1Lesson1Data';
+import { picture, type Hsk1Picture } from './hsk1Art';
 import type {
   WbDrillSyllable,
   WbFinalDictationItem,
@@ -6,9 +6,6 @@ import type {
   WbPictureCard,
   WbToneDictationItem,
 } from './hsk1WorkbookL1Data';
-
-export const HSK1_WB_PAGE_WIDTH = 978;
-export const HSK1_WB_PAGE_HEIGHT = 1417.5;
 
 export type WbSoundItem = {
   label: string;
@@ -48,14 +45,13 @@ export type WbDialogueOption4 = {
 export type WbDialoguePictureItem4 = {
   id: string;
   label: string;
-  crop: CropRect;
+  crop: Hsk1Picture;
   correctDialogueNum: 1 | 2 | 3 | 4;
   explanationVi: string;
 };
 
 export type Hsk1WorkbookPhoneticLesson = {
   lessonNumber: 2 | 3;
-  imageFolder: string;
   titleZh: string;
   titlePinyin: string;
   titleEn: string;
@@ -133,7 +129,6 @@ export type Hsk1WorkbookPhoneticLesson = {
  * ============================================================================ */
 export const HSK1_WB_L2_DATA: Hsk1WorkbookPhoneticLesson = {
   lessonNumber: 2,
-  imageFolder: 'hsk1-wb-lesson2',
   titleZh: '我叫李文',
   titlePinyin: 'Wǒ jiào Lǐ Wén',
   titleEn: 'My name is Li Wen',
@@ -231,56 +226,56 @@ export const HSK1_WB_L2_DATA: Hsk1WorkbookPhoneticLesson = {
           pinyin: 'jī',
           hanzi: '鸡',
           meaningVi: 'con gà',
-          crop: { page: 6, x: 18.6, y: 12.6, w: 17.2, h: 9.8, alt: 'Con gà (鸡 jī)' },
+          crop: picture(6, 'words01', 1, 'Con gà (鸡 jī)'),
         },
         {
           id: 'wb2-p6-qi',
           pinyin: 'qī',
           hanzi: '七',
           meaningVi: 'số bảy',
-          crop: { page: 6, x: 37.5, y: 12.6, w: 17.2, h: 9.8, alt: 'Số 7 (七 qī)' },
+          crop: picture(6, 'words01', 2, 'Số 7 (七 qī)'),
         },
         {
           id: 'wb2-p6-xie',
           pinyin: 'xiě',
           hanzi: '写',
           meaningVi: 'viết',
-          crop: { page: 6, x: 56.4, y: 12.6, w: 17.2, h: 9.8, alt: 'Viết (写 xiě)' },
+          crop: picture(6, 'words01', 3, 'Viết (写 xiě)'),
         },
         {
           id: 'wb2-p6-qing',
           pinyin: 'qǐng',
           hanzi: '请',
           meaningVi: 'mời, xin mời',
-          crop: { page: 6, x: 75.3, y: 12.6, w: 17.2, h: 9.8, alt: 'Mời (请 qǐng)' },
+          crop: picture(6, 'words01', 4, 'Mời (请 qǐng)'),
         },
         {
           id: 'wb2-p6-zaijian',
           pinyin: 'zàijiàn',
           hanzi: '再见',
           meaningVi: 'tạm biệt',
-          crop: { page: 6, x: 18.6, y: 28.5, w: 17.2, h: 9.8, alt: 'Tạm biệt (再见 zàijiàn)' },
+          crop: picture(6, 'words01', 5, 'Tạm biệt (再见 zàijiàn)'),
         },
         {
           id: 'wb2-p6-xiexie',
           pinyin: 'xièxie',
           hanzi: '谢谢',
           meaningVi: 'cảm ơn',
-          crop: { page: 6, x: 37.5, y: 28.5, w: 17.2, h: 9.8, alt: 'Cảm ơn (谢谢 xièxie)' },
+          crop: picture(6, 'words01', 6, 'Cảm ơn (谢谢 xièxie)'),
         },
         {
           id: 'wb2-p6-xingqi',
           pinyin: 'xīngqī',
           hanzi: '星期',
           meaningVi: 'tuần, thứ',
-          crop: { page: 6, x: 56.4, y: 28.5, w: 17.2, h: 9.8, alt: 'Tuần / lịch (星期 xīngqī)' },
+          crop: picture(6, 'words01', 7, 'Tuần / lịch (星期 xīngqī)'),
         },
         {
           id: 'wb2-p6-gaoxing',
           pinyin: 'gāoxìng',
           hanzi: '高兴',
           meaningVi: 'vui vẻ',
-          crop: { page: 6, x: 75.3, y: 28.5, w: 17.2, h: 9.8, alt: 'Vui vẻ (高兴 gāoxìng)' },
+          crop: picture(6, 'words01', 8, 'Vui vẻ (高兴 gāoxìng)'),
         },
       ],
     },
@@ -331,28 +326,28 @@ export const HSK1_WB_L2_DATA: Hsk1WorkbookPhoneticLesson = {
               pinyin: 'yǔ',
               hanzi: '雨',
               meaningVi: 'mưa',
-              crop: { page: 6, x: 18.8, y: 80.8, w: 17.2, h: 9.8, alt: 'Mưa (雨 yǔ)' },
+              crop: picture(6, 'words01', 9, 'Mưa (雨 yǔ)'),
             },
             {
               id: 'wb2-p6-wu',
               pinyin: 'wǔ',
               hanzi: '五',
               meaningVi: 'số năm',
-              crop: { page: 6, x: 37.7, y: 80.8, w: 17.2, h: 9.8, alt: 'Số 5 (五 wǔ)' },
+              crop: picture(6, 'words01', 10, 'Số 5 (五 wǔ)'),
             },
             {
               id: 'wb2-p6-yi',
               pinyin: 'yī',
               hanzi: '一',
               meaningVi: 'số một',
-              crop: { page: 6, x: 56.6, y: 80.8, w: 17.2, h: 9.8, alt: 'Số 1 (一 yī)' },
+              crop: picture(6, 'words01', 11, 'Số 1 (一 yī)'),
             },
             {
               id: 'wb2-p6-yizi',
               pinyin: 'yǐzi',
               hanzi: '椅子',
               meaningVi: 'cái ghế',
-              crop: { page: 6, x: 75.5, y: 80.8, w: 17.2, h: 9.8, alt: 'Ghế (椅子 yǐzi)' },
+              crop: picture(6, 'words01', 12, 'Ghế (椅子 yǐzi)'),
             },
           ],
         },
@@ -448,28 +443,28 @@ export const HSK1_WB_L2_DATA: Hsk1WorkbookPhoneticLesson = {
               pinyin: 'jiǔ',
               hanzi: '九',
               meaningVi: 'số chín',
-              crop: { page: 7, x: 16.5, y: 83.6, w: 17.3, h: 6.7, alt: 'Số 9 (九 jiǔ)' },
+              crop: picture(7, 'words01', 13, 'Số 9 (九 jiǔ)'),
             },
             {
               id: 'wb2-p7-pengyou',
               pinyin: 'péngyou',
               hanzi: '朋友',
               meaningVi: 'bạn bè',
-              crop: { page: 7, x: 35.4, y: 83.6, w: 17.3, h: 6.7, alt: 'Bạn bè (朋友 péngyou)' },
+              crop: picture(7, 'vocabulary', 14, 'Bạn bè (朋友 péngyou)'),
             },
             {
               id: 'wb2-p7-niunai',
               pinyin: 'niúnǎi',
               hanzi: '牛奶',
               meaningVi: 'sữa bò',
-              crop: { page: 7, x: 54.3, y: 83.6, w: 17.3, h: 6.7, alt: 'Sữa bò (牛奶 niúnǎi)' },
+              crop: picture(7, 'words01', 14, 'Sữa bò (牛奶 niúnǎi)'),
             },
             {
               id: 'wb2-p7-xiuxi',
               pinyin: 'xiūxi',
               hanzi: '休息',
               meaningVi: 'nghỉ ngơi',
-              crop: { page: 7, x: 73.2, y: 83.6, w: 17.3, h: 6.7, alt: 'Nghỉ ngơi (休息 xiūxi)' },
+              crop: picture(7, 'words01', 15, 'Nghỉ ngơi (休息 xiūxi)'),
             },
           ],
         },
@@ -595,28 +590,28 @@ export const HSK1_WB_L2_DATA: Hsk1WorkbookPhoneticLesson = {
         {
           id: 'wb2-p8-pic1',
           label: 'Hình 1',
-          crop: { page: 8, x: 13.5, y: 61.2, w: 18.0, h: 14.0, alt: 'Hai người đàn ông bắt tay làm quen nhau' },
+          crop: picture(8, 'words01', 16, 'Hai người đàn ông bắt tay làm quen nhau'),
           correctDialogueNum: 3,
           explanationVi: 'Hai người bắt tay chào hỏi khi mới gặp → Hội thoại ③ (很高兴认识你 — 认识你我也很高兴).',
         },
         {
           id: 'wb2-p8-pic2',
           label: 'Hình 2',
-          crop: { page: 8, x: 33.4, y: 61.2, w: 18.0, h: 14.0, alt: 'Hai nữ sinh vẫy tay chào tạm biệt cô giáo' },
+          crop: picture(8, 'words01', 17, 'Hai nữ sinh vẫy tay chào tạm biệt cô giáo'),
           correctDialogueNum: 1,
           explanationVi: 'Hai học sinh vẫy tay chào tạm biệt cô giáo → Hội thoại ① (老师，再见！— 再见！).',
         },
         {
           id: 'wb2-p8-pic3',
           label: 'Hình 3',
-          crop: { page: 8, x: 53.3, y: 61.2, w: 18.0, h: 14.0, alt: 'Cô gái tóc vàng mỉm cười tự giới thiệu bản thân' },
+          crop: picture(8, 'words01', 18, 'Cô gái tóc vàng mỉm cười tự giới thiệu bản thân'),
           correctDialogueNum: 4,
           explanationVi: 'Bạn nữ mỉm cười giới thiệu tên mình trước mọi người → Hội thoại ④ (大家好，我叫白家月).',
         },
         {
           id: 'wb2-p8-pic4',
           label: 'Hình 4',
-          crop: { page: 8, x: 73.2, y: 61.2, w: 18.0, h: 14.0, alt: 'Người đàn ông đang xin lỗi cô gái trên ghế sofa' },
+          crop: picture(8, 'words01', 19, 'Người đàn ông đang xin lỗi cô gái trên ghế sofa'),
           correctDialogueNum: 2,
           explanationVi: 'Người nam đang xin lỗi làm lành với cô gái → Hội thoại ② (对不起 — 没关系).',
         },
@@ -630,7 +625,6 @@ export const HSK1_WB_L2_DATA: Hsk1WorkbookPhoneticLesson = {
  * ============================================================================ */
 export const HSK1_WB_L3_DATA: Hsk1WorkbookPhoneticLesson = {
   lessonNumber: 3,
-  imageFolder: 'hsk1-wb-lesson3',
   titleZh: '我是中国人',
   titlePinyin: 'Wǒ shì Zhōngguó rén',
   titleEn: "I'm Chinese",
@@ -742,56 +736,56 @@ export const HSK1_WB_L3_DATA: Hsk1WorkbookPhoneticLesson = {
           pinyin: 'rén',
           hanzi: '人',
           meaningVi: 'người',
-          crop: { page: 10, x: 17.8, y: 32.3, w: 17.2, h: 9.8, alt: 'Mọi người (人 rén)' },
+          crop: picture(10, 'words02', 2, 'Mọi người (人 rén)'),
         },
         {
           id: 'wb3-p10-zuo',
           pinyin: 'zuò',
           hanzi: '坐',
           meaningVi: 'ngồi',
-          crop: { page: 10, x: 36.7, y: 32.3, w: 17.2, h: 9.8, alt: 'Ngồi (坐 zuò)' },
+          crop: picture(10, 'words02', 3, 'Ngồi (坐 zuò)'),
         },
         {
           id: 'wb3-p10-cai',
           pinyin: 'cài',
           hanzi: '菜',
           meaningVi: 'rau củ / món ăn',
-          crop: { page: 10, x: 55.5, y: 32.3, w: 17.2, h: 9.8, alt: 'Rau củ (菜 cài)' },
+          crop: picture(10, 'vocabulary', 4, 'Rau củ (菜 cài)'),
         },
         {
           id: 'wb3-p10-shu',
           pinyin: 'shū',
           hanzi: '书',
           meaningVi: 'sách',
-          crop: { page: 10, x: 74.4, y: 32.3, w: 17.2, h: 9.8, alt: 'Sách (书 shū)' },
+          crop: picture(10, 'words02', 4, 'Sách (书 shū)'),
         },
         {
           id: 'wb3-p10-shouji',
           pinyin: 'shǒujī',
           hanzi: '手机',
           meaningVi: 'điện thoại di động',
-          crop: { page: 10, x: 17.8, y: 48.2, w: 17.2, h: 9.8, alt: 'Điện thoại (手机 shǒujī)' },
+          crop: picture(10, 'words02', 5, 'Điện thoại (手机 shǒujī)'),
         },
         {
           id: 'wb3-p10-yisheng',
           pinyin: 'yīshēng',
           hanzi: '医生',
           meaningVi: 'bác sĩ',
-          crop: { page: 10, x: 36.7, y: 48.2, w: 17.2, h: 9.8, alt: 'Bác sĩ (医生 yīshēng)' },
+          crop: picture(10, 'words02', 6, 'Bác sĩ (医生 yīshēng)'),
         },
         {
           id: 'wb3-p10-zhuozi',
           pinyin: 'zhuōzi',
           hanzi: '桌子',
           meaningVi: 'cái bàn',
-          crop: { page: 10, x: 55.5, y: 48.2, w: 17.2, h: 9.8, alt: 'Cái bàn (桌子 zhuōzi)' },
+          crop: picture(10, 'words02', 7, 'Cái bàn (桌子 zhuōzi)'),
         },
         {
           id: 'wb3-p10-chuzuche',
           pinyin: 'chūzūchē',
           hanzi: '出租车',
           meaningVi: 'xe taxi',
-          crop: { page: 10, x: 74.4, y: 48.2, w: 17.2, h: 9.8, alt: 'Xe taxi (出租车 chūzūchē)' },
+          crop: picture(10, 'words02', 8, 'Xe taxi (出租车 chūzūchē)'),
         },
       ],
     },
@@ -846,28 +840,28 @@ export const HSK1_WB_L3_DATA: Hsk1WorkbookPhoneticLesson = {
               pinyin: 'chūn',
               hanzi: '春',
               meaningVi: 'mùa xuân',
-              crop: { page: 11, x: 15.8, y: 39.0, w: 17.3, h: 9.8, alt: 'Mùa xuân (春 chūn)' },
+              crop: picture(11, 'words02', 9, 'Mùa xuân (春 chūn)'),
             },
             {
               id: 'wb3-p11-cun',
               pinyin: 'cūn',
               hanzi: '村',
               meaningVi: 'ngôi làng',
-              crop: { page: 11, x: 34.7, y: 39.0, w: 17.3, h: 9.8, alt: 'Ngôi làng (村 cūn)' },
+              crop: picture(11, 'words02', 10, 'Ngôi làng (村 cūn)'),
             },
             {
               id: 'wb3-p11-shui',
               pinyin: 'shuì',
               hanzi: '睡',
               meaningVi: 'ngủ',
-              crop: { page: 11, x: 53.6, y: 39.0, w: 17.3, h: 9.8, alt: 'Ngủ (睡 shuì)' },
+              crop: picture(11, 'words02', 11, 'Ngủ (睡 shuì)'),
             },
             {
               id: 'wb3-p11-zui',
               pinyin: 'zuǐ',
               hanzi: '嘴',
               meaningVi: 'miệng, môi',
-              crop: { page: 11, x: 72.5, y: 39.0, w: 17.3, h: 9.8, alt: 'Miệng (嘴 zuǐ)' },
+              crop: picture(11, 'vocabulary', 9, 'Miệng (嘴 zuǐ)'),
             },
           ],
         },
@@ -999,28 +993,28 @@ export const HSK1_WB_L3_DATA: Hsk1WorkbookPhoneticLesson = {
         {
           id: 'wb3-p12-pic1',
           label: 'Hình 1',
-          crop: { page: 12, x: 15.8, y: 28.0, w: 18.0, h: 13.2, alt: 'Cô giáo đứng trước bảng xanh' },
+          crop: picture(12, 'words02', 12, 'Cô giáo đứng trước bảng xanh'),
           correctDialogueNum: 3,
           explanationVi: 'Cô giáo đứng trước bảng lớp → Hội thoại ③ (王老师是你的中文老师吗？— 是的。).',
         },
         {
           id: 'wb3-p12-pic2',
           label: 'Hình 2',
-          crop: { page: 12, x: 35.7, y: 28.0, w: 18.0, h: 13.2, alt: 'Người đàn ông mặc vest đang nghe điện thoại' },
+          crop: picture(12, 'words02', 13, 'Người đàn ông mặc vest đang nghe điện thoại'),
           correctDialogueNum: 4,
           explanationVi: 'Người đàn ông đang nghe điện thoại → Hội thoại ④ (喂，你工作忙吗？— 我工作不忙。).',
         },
         {
           id: 'wb3-p12-pic3',
           label: 'Hình 3',
-          crop: { page: 12, x: 55.5, y: 28.0, w: 18.0, h: 13.2, alt: 'Hai hành khách trò chuyện trên máy bay' },
+          crop: picture(12, 'words02', 14, 'Hai hành khách trò chuyện trên máy bay'),
           correctDialogueNum: 1,
           explanationVi: 'Hai hành khách nói chuyện làm quen trên máy bay → Hội thoại ① (我是法国人 — 我也是法国人).',
         },
         {
           id: 'wb3-p12-pic4',
           label: 'Hình 4',
-          crop: { page: 12, x: 75.4, y: 28.0, w: 18.0, h: 13.2, alt: 'Cặp đôi bắt tay giới thiệu với một người phụ nữ' },
+          crop: picture(12, 'words02', 15, 'Cặp đôi bắt tay giới thiệu với một người phụ nữ'),
           correctDialogueNum: 2,
           explanationVi: 'Bạn nam giới thiệu bạn gái mình với người đối diện → Hội thoại ② (这是我女朋友 — 你好，很高兴认识你).',
         },

@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L5_META = {
@@ -12,14 +13,7 @@ export const HSK1_L5_META = {
   titleVi: 'Hôm nay tôi nghỉ ngơi',
 };
 
-export const HSK1_L5_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 28,
-  x: 13.0,
-  y: 20.8,
-  w: 7.4,
-  h: 4.8,
-  alt: 'AI Tiểu Ngữ (小语助力)',
-};
+export const HSK1_L5_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(28, 'cast', 16, 'AI Tiểu Ngữ (小语助力)');
 
 export const HSK1_L5_SPEAKERS = {
   wang_yixue: {
@@ -29,14 +23,7 @@ export const HSK1_L5_SPEAKERS = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Chị gái của Vương Nhất Phi',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 28,
-      x: 11.4,
-      y: 30.8,
-      w: 9.4,
-      h: 6.5,
-      alt: 'Vương Nhất Tuyết (王一雪)',
-    } as CropRect,
+    avatarCrop: picture(28, 'cast', 5, 'Vương Nhất Tuyết (王一雪)'),
   },
   liu_ming: {
     id: 'liu_ming',
@@ -45,14 +32,7 @@ export const HSK1_L5_SPEAKERS = {
     nameVi: 'Lưu Minh',
     roleVi: 'Chồng của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 28,
-      x: 11.4,
-      y: 39.2,
-      w: 9.4,
-      h: 6.5,
-      alt: 'Lưu Minh (刘明)',
-    } as CropRect,
+    avatarCrop: picture(28, 'cast', 6, 'Lưu Minh (刘明)'),
   },
   yang_tongle: {
     id: 'yang_tongle',
@@ -61,14 +41,7 @@ export const HSK1_L5_SPEAKERS = {
     nameVi: 'Dương Đồng Lạc',
     roleVi: 'Đồng nghiệp của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 30,
-      x: 14.0,
-      y: 59.0,
-      w: 9.4,
-      h: 6.5,
-      alt: 'Dương Đồng Lạc (杨同乐)',
-    } as CropRect,
+    avatarCrop: picture(30, 'cast', 7, 'Dương Đồng Lạc (杨同乐)'),
   },
 };
 
@@ -1107,14 +1080,7 @@ export const HSK1_L5_TEXT_SLIDES = [
       meaningEn: '“9月8号” can also be expressed as “9月8日”. “星期日” can also be expressed as “星期天”.',
       targetChar: '号/日 · 星期日/星期天',
     },
-    sceneImage: {
-      page: 28,
-      x: 51.5,
-      y: 21.0,
-      w: 37.5,
-      h: 23.0,
-      alt: 'Cuốn lịch bàn mở trang ngày 08 tháng 9 Chủ nhật',
-    } as CropRect,
+    sceneImage: diagram(28, { kind: 'september' }, 'Cuốn lịch bàn mở trang ngày 08 tháng 9 Chủ nhật'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1210,14 +1176,7 @@ export const HSK1_L5_TEXT_SLIDES = [
     contextPinyin: 'Zài gōngsī lǐ, Wáng Yīxuě hé Yáng Tónglè xiūxi shí liáotiānr.',
     contextVi: 'Ở công ty, Vương Nhất Tuyết và Dương Đồng Lạc trò chuyện lúc nghỉ giải lao.',
     contextEn: 'At the company, Wang Yixue and Yang Tongle were chatting during a break.',
-    sceneImage: {
-      page: 30,
-      x: 46.5,
-      y: 50.0,
-      w: 46.2,
-      h: 27.8,
-      alt: 'Dương Đồng Lạc nấu ăn trong bếp vào ngày nghỉ Chủ nhật',
-    } as CropRect,
+    sceneImage: picture(30, 'family', 4, 'Dương Đồng Lạc nấu ăn trong bếp vào ngày nghỉ Chủ nhật'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1298,14 +1257,7 @@ export const HSK1_L5_TEXT_SLIDES = [
     contextPinyin: 'Zài gōngsī lǐ, Wáng Yīxuě hé Yáng Tónglè xiàbān shí liáotiānr.',
     contextVi: 'Ở công ty, Vương Nhất Tuyết và Dương Đồng Lạc trò chuyện lúc tan làm.',
     contextEn: 'At the company, Wang Yixue and Yang Tongle were chatting after work.',
-    sceneImage: {
-      page: 32,
-      x: 50.8,
-      y: 7.8,
-      w: 39.5,
-      h: 30.2,
-      alt: 'Vương Nhất Tuyết khen chiếc máy tính mới của Dương Đồng Lạc lúc tan làm',
-    } as CropRect,
+    sceneImage: picture(32, 'family', 5, 'Vương Nhất Tuyết khen chiếc máy tính mới của Dương Đồng Lạc lúc tan làm'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1444,14 +1396,7 @@ export const HSK1_L5_TONGUE_TWISTER = {
     titleZh: '中国美食——饺子',
     titleEn: 'Chinese Food—Jiaozi',
     titleVi: 'Ẩm thực truyền thống Trung Hoa — Sủi cảo (饺子)',
-    easelCrop: {
-      page: 34,
-      x: 15.0,
-      y: 48.0,
-      w: 58.0,
-      h: 25.0,
-      alt: '小语的彩蛋 5-1: 中国美食——饺子 Chinese Food—Jiaozi',
-    } as CropRect,
+    easelCrop: diagram(34, { kind: 'bonus', lesson: 5 }, '小语的彩蛋 5-1: 中国美食——饺子 Chinese Food—Jiaozi'),
     tones: [
       { tone: 1, mark: 'Tháng 1 → 12: 数字 + 月', hanzi: '九月八号', meaningVi: 'Tháng 9 ngày 8 (Tháng trước, Ngày sau)' },
       { tone: 2, mark: 'Thứ Hai → Bảy: 星期一..六', hanzi: '星期一', meaningVi: 'Thứ Hai là 星期一 (bắt đầu từ số 1)' },

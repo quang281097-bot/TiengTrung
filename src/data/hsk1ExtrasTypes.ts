@@ -1,10 +1,10 @@
-import type { CropRect } from './hsk1Lesson1Data';
+import { type Hsk1Picture } from './hsk1Art';
 
 /** Bài tập Khởi động (热身 Warm-Up): 1 cột ảnh cắt từ SGK ↔ 1 cột text để nối cặp & chấm điểm */
 export type Hsk1WarmUpMatchImage = {
   id: string;
   label: string;
-  crop: CropRect;
+  crop: Hsk1Picture;
   correctWordId: string;
 };
 
@@ -72,7 +72,7 @@ export type Hsk1GrammarPracticeItem = {
   promptZh: string;
   promptPinyin?: string;
   promptVi: string;
-  crop?: CropRect;
+  crop?: Hsk1Picture;
   options?: string[];
   correctOptionIndex?: number;
   acceptedAnswers?: string[];
@@ -110,7 +110,7 @@ export type Hsk1WordBankExercise = {
 
 export type Hsk1PictureCompleteItem = {
   id: string;
-  crop: CropRect;
+  crop: Hsk1Picture;
   /** Mẫu câu có chỗ trống ____ để học viên điền/hoàn thành */
   templateZh: string;
   templateVi: string;
@@ -136,7 +136,7 @@ export type Hsk1ExtraChoiceExercise = {
     id: string;
     promptZh: string;
     promptVi: string;
-    crop?: CropRect;
+    crop?: Hsk1Picture;
     options: string[];
     correctIndex: number;
     explanationVi: string;
@@ -166,7 +166,7 @@ export type Hsk1ClassroomActivity = {
     vi: string;
   }[];
   prompts?: { zh: string; pinyin: string; vi: string }[];
-  imageCrop?: CropRect;
+  imageCrop?: Hsk1Picture;
 };
 
 /** Tổng kết học tập định kỳ (学习小结 Learning Summary — Bài 3, 6, 9, 12, 15) */

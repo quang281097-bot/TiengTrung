@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L14_META = {
@@ -12,14 +13,7 @@ export const HSK1_L14_META = {
   titleVi: 'Tôi đã xem một bộ phim',
 };
 
-export const HSK1_L14_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 108,
-  x: 7.4,
-  y: 7.6,
-  w: 7.4,
-  h: 5.5,
-  alt: 'AI Tiểu Ngữ (小语讲堂)',
-};
+export const HSK1_L14_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(108, 'cast', 16, 'AI Tiểu Ngữ (小语讲堂)');
 
 export const HSK1_L14_SPEAKERS = {
   bai_jiayue: {
@@ -29,14 +23,7 @@ export const HSK1_L14_SPEAKERS = {
     nameVi: 'Bạch Gia Nguyệt',
     roleVi: 'Du học sinh học tiếng Trung',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 107,
-      x: 15.5,
-      y: 17.8,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Bạch Gia Nguyệt (白家月)',
-    } as CropRect,
+    avatarCrop: picture(107, 'cast', 2, 'Bạch Gia Nguyệt (白家月)'),
   },
   chen_tianzhong: {
     id: 'chen_tianzhong',
@@ -45,14 +32,7 @@ export const HSK1_L14_SPEAKERS = {
     nameVi: 'Trần Thiên Trung',
     roleVi: 'Bạn học cùng lớp của Bạch Gia Nguyệt',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 107,
-      x: 15.5,
-      y: 26.3,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Trần Thiên Trung (陈天中)',
-    } as CropRect,
+    avatarCrop: picture(107, 'cast', 1, 'Trần Thiên Trung (陈天中)'),
   },
   wang_yifei: {
     id: 'wang_yifei',
@@ -61,14 +41,7 @@ export const HSK1_L14_SPEAKERS = {
     nameVi: 'Vương Nhất Phi',
     roleVi: 'Cô giáo dạy tiếng Trung',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 107,
-      x: 15.5,
-      y: 8.0,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Cô giáo Vương Nhất Phi (王一飞)',
-    } as CropRect,
+    avatarCrop: picture(107, 'cast', 15, 'Cô giáo Vương Nhất Phi (王一飞)'),
   },
   liu_ming: {
     id: 'liu_ming',
@@ -77,14 +50,7 @@ export const HSK1_L14_SPEAKERS = {
     nameVi: 'Lưu Minh',
     roleVi: 'Chồng của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 109,
-      x: 15.8,
-      y: 7.9,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Lưu Minh (刘明)',
-    } as CropRect,
+    avatarCrop: picture(109, 'cast', 6, 'Lưu Minh (刘明)'),
   },
   wang_yixue: {
     id: 'wang_yixue',
@@ -93,14 +59,7 @@ export const HSK1_L14_SPEAKERS = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Chị gái của Vương Nhất Phi, vợ của Lưu Minh',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 109,
-      x: 15.8,
-      y: 16.5,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Vương Nhất Tuyết (王一雪)',
-    } as CropRect,
+    avatarCrop: picture(109, 'cast', 5, 'Vương Nhất Tuyết (王一雪)'),
   },
 };
 
@@ -1321,14 +1280,7 @@ export const HSK1_L14_TEXT_SLIDES = [
       meaningEn: 'In this lesson, “有些” can also be expressed as “有的”.',
       targetChar: '有些 / 有的',
     },
-    sceneImage: {
-      page: 104,
-      x: 47.8,
-      y: 38.9,
-      w: 37.2,
-      h: 13.7,
-      alt: 'Trần Thiên Trung và Bạch Gia Nguyệt ngồi trò chuyện trong phòng học sau giờ tan học',
-    } as CropRect,
+    sceneImage: picture(104, 'health', 6, 'Trần Thiên Trung và Bạch Gia Nguyệt ngồi trò chuyện trong phòng học sau giờ tan học'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1445,14 +1397,7 @@ export const HSK1_L14_TEXT_SLIDES = [
     contextPinyin: 'Zài kètáng shàng, Wáng Yīfēi xúnwèn xuéshengmen de xuéxí qíngkuàng.',
     contextVi: 'Trên lớp học, cô Vương Nhất Phi đang hỏi thăm tình hình học tập của các học sinh.',
     contextEn: 'In class, Wang Yifei was asking the students about their learning process.',
-    sceneImage: {
-      page: 106,
-      x: 27.6,
-      y: 74.5,
-      w: 38.0,
-      h: 18.3,
-      alt: 'Cô giáo Vương Nhất Phi đứng giảng bài và trao đổi với các học sinh trong lớp học',
-    } as CropRect,
+    sceneImage: picture(106, 'travel', 1, 'Cô giáo Vương Nhất Phi đứng giảng bài và trao đổi với các học sinh trong lớp học'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1565,14 +1510,7 @@ export const HSK1_L14_TEXT_SLIDES = [
         'There are two other similar pronouns: “她们”, referring to a group of females excluding the speaker and the listener, and “它们”, referring to more than one thing or object. These three words share the same pronunciation but differ in meaning.',
       targetChar: '他们 / 她们 / 它们',
     },
-    sceneImage: {
-      page: 108,
-      x: 23.3,
-      y: 72.1,
-      w: 46.7,
-      h: 20.7,
-      alt: 'Lưu Minh và Vương Nhất Tuyết cầm khung ảnh con gái và con trai trò chuyện tại nhà',
-    } as CropRect,
+    sceneImage: picture(108, 'travel', 2, 'Lưu Minh và Vương Nhất Tuyết cầm khung ảnh con gái và con trai trò chuyện tại nhà'),
     layoutStyle: 'top-banner' as const,
     turns: [
       {
@@ -1739,14 +1677,7 @@ export const HSK1_L14_TONGUE_TWISTER = {
     titleZh: '双人活动：说一说上星期六或星期日你都做了什么',
     titleEn: 'Pair Work: Talk About What You Did Last Weekend',
     titleVi: 'Thực hành đôi — Kể lại những việc bạn đã làm cuối tuần trước',
-    easelCrop: {
-      page: 111,
-      x: 15.0,
-      y: 38.5,
-      w: 67.5,
-      h: 16.5,
-      alt: 'Hoạt động đôi trên lớp (双人活动) và 小语的例子 trang 111',
-    } as CropRect,
+    easelCrop: diagram(111, { kind: 'bonus', lesson: 14 }, 'Hoạt động đôi trên lớp (双人活动) và 小语的例子 trang 111'),
     tones: [
       { tone: 1, mark: 'Trợ từ động thái: V + 了 (2)', hanzi: '看了一个电影', meaningVi: 'Hành động đã hoàn thành (phủ định dùng 没, bỏ 了)' },
       { tone: 2, mark: 'Từ ly hợp (离合词): Tách chèn giữa', hanzi: '上了中文课', meaningVi: 'Tách động-tân để chèn 了 / định ngữ (睡了一觉, 说了很多话)' },

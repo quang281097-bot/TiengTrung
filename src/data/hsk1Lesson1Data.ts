@@ -1,15 +1,17 @@
+import { illustrationSheet, type Hsk1Picture } from './hsk1Art';
+
 export type CropRect = {
   page: number;
-  /** Phần trăm từ mép trái trang sách (0 - 100) */
+  /** Vị trí và kích thước tính theo phần trăm của ảnh nguồn. */
   x: number;
-  /** Phần trăm từ mép trên trang sách (0 - 100) */
   y: number;
-  /** Chiều rộng tính theo % chiều rộng trang sách */
   w: number;
-  /** Chiều cao tính theo % chiều cao trang sách */
   h: number;
   alt: string;
 };
+
+const classroom = illustrationSheet('/lessons/hsk1-lesson1/classroom.webp', 1536, 1024);
+const office = illustrationSheet('/lessons/hsk1-lesson1/office-greeting.webp', 1536, 1024);
 
 export type Hsk1SpeakerId = 'wang_yifei' | 'xiaoyu' | 'students';
 
@@ -20,7 +22,7 @@ export type Hsk1SpeakerInfo = {
   nameVi: string;
   roleVi: string;
   voiceIndex: number;
-  avatarCrop: CropRect;
+  avatarCrop: Hsk1Picture;
 };
 
 export type Hsk1DialogueTurn = {
@@ -82,7 +84,7 @@ export type Hsk1TextSlide = {
     meaningEn: string;
     targetChar: string;
   };
-  sceneImage: CropRect;
+  sceneImage: Hsk1Picture;
   layoutStyle: 'side-by-side' | 'top-banner';
   turns: Hsk1DialogueTurn[];
   vocabIds: string[];
@@ -112,14 +114,7 @@ export const HSK1_L1_SPEAKERS: Record<Hsk1SpeakerId, Hsk1SpeakerInfo> = {
     nameVi: 'Vương Nhất Phi',
     roleVi: 'Giáo viên tiếng Trung tại trường đại học',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 1,
-      x: 11.2,
-      y: 57.8,
-      w: 6.7,
-      h: 4.8,
-      alt: 'Cô Vương Nhất Phi (王一飞)',
-    },
+    avatarCrop: classroom(1, 787, 636, 234, 234, 'Cô Vương Nhất Phi (王一飞)'),
   },
   xiaoyu: {
     id: 'xiaoyu',
@@ -128,14 +123,7 @@ export const HSK1_L1_SPEAKERS: Record<Hsk1SpeakerId, Hsk1SpeakerInfo> = {
     nameVi: 'Tiểu Ngữ (AI)',
     roleVi: 'Trợ giảng AI thông minh của khoá học',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 1,
-      x: 11.4,
-      y: 66.5,
-      w: 6.7,
-      h: 4.8,
-      alt: 'Trợ giảng AI Tiểu Ngữ (小语)',
-    },
+    avatarCrop: classroom(1, 1030, 637, 232, 232, 'Trợ giảng AI Tiểu Ngữ (小语)'),
   },
   students: {
     id: 'students',
@@ -144,23 +132,13 @@ export const HSK1_L1_SPEAKERS: Record<Hsk1SpeakerId, Hsk1SpeakerInfo> = {
     nameVi: 'Các bạn học sinh',
     roleVi: 'Học viên trong lớp của cô Vương Nhất Phi',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 2,
-      x: 11.0,
-      y: 41.9,
-      w: 5.7,
-      h: 4.0,
-      alt: 'Các bạn học sinh (学生们)',
-    },
+    avatarCrop: classroom(2, 1274, 633, 244, 244, 'Các bạn học sinh (学生们)'),
   },
 };
 
-export const XIAOYU_TIP_AVATAR_CROP: CropRect = {
+export const XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = {
+  ...HSK1_L1_SPEAKERS.xiaoyu.avatarCrop,
   page: 2,
-  x: 12.5,
-  y: 22.8,
-  w: 6.4,
-  h: 4.7,
   alt: '小语助力 - Mẹo của Tiểu Ngữ',
 };
 
@@ -870,14 +848,7 @@ export const HSK1_L1_TEXT_SLIDES: Hsk1TextSlide[] = [
     contextPinyin: 'Kāixué dì-yī tiān, zài bàngōngshì lǐ, Wáng Yīfēi hé AI zhùjiào Xiǎoyǔ dǎ zhāohu.',
     contextVi: 'Ngày đầu tiên khai giảng, trong văn phòng, cô Vương Nhất Phi chào trợ giảng AI Tiểu Ngữ.',
     contextEn: 'On the first day of school, in the office, Wang Yifei was greeting the AI assistant Xiaoyu.',
-    sceneImage: {
-      page: 1,
-      x: 54.0,
-      y: 57.5,
-      w: 35.8,
-      h: 17.8,
-      alt: 'Cô Vương Nhất Phi chào trợ giảng AI Tiểu Ngữ trong văn phòng',
-    },
+    sceneImage: office(1, 0, 0, 1536, 1024, 'Cô Vương Nhất Phi chào trợ giảng AI Tiểu Ngữ trong văn phòng'),
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -923,14 +894,7 @@ export const HSK1_L1_TEXT_SLIDES: Hsk1TextSlide[] = [
       meaningEn: '“您” is an honorific pronoun used to address elders or individuals you respect.',
       targetChar: '您',
     },
-    sceneImage: {
-      page: 2,
-      x: 41.4,
-      y: 32.7,
-      w: 49.2,
-      h: 18.7,
-      alt: 'Các bạn học sinh trên lớp học vẫy tay chào cô giáo và Tiểu Ngữ',
-    },
+    sceneImage: classroom(2, 776, 0, 760, 506, 'Các bạn học sinh trên lớp học vẫy tay chào cô giáo và Tiểu Ngữ'),
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -992,14 +956,7 @@ export const HSK1_L1_TEXT_SLIDES: Hsk1TextSlide[] = [
     contextPinyin: 'Kāixué dì-yī tiān, kètáng shàng, xuéshengmen xuéxí zhìxièyǔ, gàobiéyǔ.',
     contextVi: 'Ngày đầu tiên khai giảng, trên lớp học, các bạn học sinh học câu cảm ơn và chào tạm biệt.',
     contextEn: 'On the first day of school, in class, the students were learning expressions of gratitude and farewell.',
-    sceneImage: {
-      page: 3,
-      x: 10.6,
-      y: 24.5,
-      w: 78.8,
-      h: 24.8,
-      alt: 'Cô Vương Nhất Phi và Tiểu Ngữ vẫy tay chào tạm biệt các bạn học sinh',
-    },
+    sceneImage: classroom(3, 0, 518, 764, 506, 'Cô Vương Nhất Phi và Tiểu Ngữ vẫy tay chào tạm biệt các bạn học sinh'),
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1103,12 +1060,9 @@ export const HSK1_L1_TONGUE_TWISTER = {
     titleZh: '汉语拼音',
     titleEn: 'Pinyin',
     titleVi: 'Hệ thống Phiên âm Pinyin & 4 Thanh điệu',
-    easelCrop: {
-      page: 4 as const,
-      x: 11.2,
-      y: 52.3,
-      w: 58.2,
-      h: 24.4,
+    greeting: {
+      hanzi: '你好',
+      pinyin: 'nǐ hǎo',
       alt: '小语的彩蛋 1-1: 汉语拼音 - Bảng phấn 你好 nǐ hǎo',
     },
     tones: [

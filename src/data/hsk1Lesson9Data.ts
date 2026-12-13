@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L9_META = {
@@ -12,14 +13,7 @@ export const HSK1_L9_META = {
   titleVi: 'Sáng mai tôi học ở trường',
 };
 
-export const HSK1_L9_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 64,
-  x: 11.6,
-  y: 16.4,
-  w: 6.8,
-  h: 4.6,
-  alt: 'AI Tiểu Ngữ (小语助力)',
-};
+export const HSK1_L9_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(64, 'cast', 16, 'AI Tiểu Ngữ (小语助力)');
 
 export const HSK1_L9_SPEAKERS = {
   li_wen: {
@@ -29,14 +23,7 @@ export const HSK1_L9_SPEAKERS = {
     nameVi: 'Lý Văn',
     roleVi: 'Sinh viên Trung Quốc, bạn của Bạch Gia Nguyệt',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 62,
-      x: 9.4,
-      y: 30.4,
-      w: 6.6,
-      h: 4.8,
-      alt: 'Lý Văn (李文)',
-    } as CropRect,
+    avatarCrop: picture(62, 'cast', 3, 'Lý Văn (李文)'),
   },
   bai_jiayue: {
     id: 'bai_jiayue',
@@ -45,14 +32,7 @@ export const HSK1_L9_SPEAKERS = {
     nameVi: 'Bạch Gia Nguyệt',
     roleVi: 'Du học sinh học tiếng Trung',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 62,
-      x: 9.4,
-      y: 38.7,
-      w: 6.6,
-      h: 4.8,
-      alt: 'Bạch Gia Nguyệt (白家月)',
-    } as CropRect,
+    avatarCrop: picture(62, 'cast', 2, 'Bạch Gia Nguyệt (白家月)'),
   },
   chen_tianzhong: {
     id: 'chen_tianzhong',
@@ -61,14 +41,7 @@ export const HSK1_L9_SPEAKERS = {
     nameVi: 'Trần Thiên Trung',
     roleVi: 'Bạn cùng lớp của Bạch Gia Nguyệt',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 64,
-      x: 10.4,
-      y: 43.5,
-      w: 6.6,
-      h: 4.8,
-      alt: 'Trần Thiên Trung (陈天中)',
-    } as CropRect,
+    avatarCrop: picture(64, 'cast', 1, 'Trần Thiên Trung (陈天中)'),
   },
   wang_yixue: {
     id: 'wang_yixue',
@@ -77,14 +50,7 @@ export const HSK1_L9_SPEAKERS = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Chị gái của Vương Nhất Phi, đồng nghiệp của Dương Đồng Lạc',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 66,
-      x: 9.8,
-      y: 8.0,
-      w: 6.6,
-      h: 4.8,
-      alt: 'Vương Nhất Tuyết (王一雪)',
-    } as CropRect,
+    avatarCrop: picture(66, 'cast', 5, 'Vương Nhất Tuyết (王一雪)'),
   },
   yang_tongle: {
     id: 'yang_tongle',
@@ -93,14 +59,7 @@ export const HSK1_L9_SPEAKERS = {
     nameVi: 'Dương Đồng Lạc',
     roleVi: 'Đồng nghiệp của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 66,
-      x: 9.8,
-      y: 16.6,
-      w: 6.6,
-      h: 4.8,
-      alt: 'Dương Đồng Lạc (杨同乐)',
-    } as CropRect,
+    avatarCrop: picture(66, 'cast', 7, 'Dương Đồng Lạc (杨同乐)'),
   },
 };
 
@@ -1195,14 +1154,7 @@ export const HSK1_L9_TEXT_SLIDES = [
       meaningEn: '“前边” can take a retroflex suffix as “前边儿”. “边” as a suffix is neutral tone, and “biān” as a noun. “那个” is also pronounced “nèige” in colloquial speech.',
       targetChar: '前边 · 边 · 那个',
     },
-    sceneImage: {
-      page: 62,
-      x: 50.0,
-      y: 30.4,
-      w: 39.0,
-      h: 19.1,
-      alt: 'Bắp rang bơ, cuộn phim và vé xem phim rạp chiếu phim',
-    } as CropRect,
+    sceneImage: picture(62, 'leisure', 3, 'Bắp rang bơ, cuộn phim và vé xem phim rạp chiếu phim'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1314,14 +1266,7 @@ export const HSK1_L9_TEXT_SLIDES = [
         'When used as a positional word following a noun (“椅子上”, “书上”), “上” is neutral tone. When indicating a higher position or precedence in sequence/time (“上方”, “上半年”), it is pronounced with the fourth tone.',
       targetChar: '上 (shang / shàng)',
     },
-    sceneImage: {
-      page: 64,
-      x: 47.1,
-      y: 33.6,
-      w: 39.1,
-      h: 14.3,
-      alt: 'Quyển sách tiếng Trung đặt trên chiếc ghế màu xanh trong lớp học',
-    } as CropRect,
+    sceneImage: picture(64, 'leisure', 4, 'Quyển sách tiếng Trung đặt trên chiếc ghế màu xanh trong lớp học'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1414,14 +1359,7 @@ export const HSK1_L9_TEXT_SLIDES = [
       meaningEn: 'In colloquial speech, “玩” is often pronounced with a retroflex suffix as “玩儿”.',
       targetChar: '玩 / 玩儿',
     },
-    sceneImage: {
-      page: 66,
-      x: 54.2,
-      y: 7.9,
-      w: 34.3,
-      h: 11.4,
-      alt: 'Vương Nhất Tuyết chơi xếp hình cùng hai con ở nhà vào cuối tuần',
-    } as CropRect,
+    sceneImage: picture(66, 'leisure', 5, 'Vương Nhất Tuyết chơi xếp hình cùng hai con ở nhà vào cuối tuần'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1604,14 +1542,7 @@ export const HSK1_L9_TONGUE_TWISTER = {
     titleZh: '学习小结（第7～9课）',
     titleEn: 'Learning Summary (Lessons 7–9)',
     titleVi: 'Tổng kết ngữ pháp trọng tâm Bài 7–9 (Trang 068–069)',
-    easelCrop: {
-      page: 68,
-      x: 9.5,
-      y: 29.0,
-      w: 77.0,
-      h: 26.5,
-      alt: 'Tiểu Ngữ và bảng tổng kết 学习小结 (7~9课我的学习情况)',
-    } as CropRect,
+    easelCrop: diagram(68, { kind: 'bonus', lesson: 9 }, 'Tiểu Ngữ và bảng tổng kết 学习小结 (7~9课我的学习情况)'),
     tones: [
       { tone: 1, mark: '存现句(1): Nơi chốn + 有/是', hanzi: '学校前边有一家电影院', meaningVi: 'Phủ định KHÔNG kèm số lượng từ (桌子上没有小猫)' },
       { tone: 2, mark: 'Trạng ngữ: Thời gian → Nơi chốn', hanzi: '上午十点在书店见', meaningVi: 'Thời gian luôn đứng TRƯỚC cụm giới từ 在 + Nơi chốn' },

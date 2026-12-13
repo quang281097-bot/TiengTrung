@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L8_META = {
@@ -12,14 +13,7 @@ export const HSK1_L8_META = {
   titleVi: 'Bố tôi cũng làm việc ở bệnh viện',
 };
 
-export const HSK1_L8_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 59,
-  x: 17.2,
-  y: 5.4,
-  w: 6.8,
-  h: 4.8,
-  alt: 'AI Tiểu Ngữ (小语助力)',
-};
+export const HSK1_L8_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(59, 'cast', 16, 'AI Tiểu Ngữ (小语助力)');
 
 export const HSK1_L8_SPEAKERS = {
   bai_jiayue: {
@@ -29,14 +23,7 @@ export const HSK1_L8_SPEAKERS = {
     nameVi: 'Bạch Gia Nguyệt',
     roleVi: 'Sinh viên nước ngoài học tiếng Trung',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 55,
-      x: 15.6,
-      y: 24.1,
-      w: 6.4,
-      h: 4.7,
-      alt: 'Bạch Gia Nguyệt (白家月)',
-    } as CropRect,
+    avatarCrop: picture(55, 'cast', 2, 'Bạch Gia Nguyệt (白家月)'),
   },
   chen_tianzhong: {
     id: 'chen_tianzhong',
@@ -45,14 +32,7 @@ export const HSK1_L8_SPEAKERS = {
     nameVi: 'Trần Thiên Trung',
     roleVi: 'Bạn học cùng lớp của Bạch Gia Nguyệt',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 55,
-      x: 15.6,
-      y: 32.6,
-      w: 6.4,
-      h: 4.7,
-      alt: 'Trần Thiên Trung (陈天中)',
-    } as CropRect,
+    avatarCrop: picture(55, 'cast', 1, 'Trần Thiên Trung (陈天中)'),
   },
   li_wen: {
     id: 'li_wen',
@@ -61,14 +41,7 @@ export const HSK1_L8_SPEAKERS = {
     nameVi: 'Lý Văn',
     roleVi: 'Sinh viên Trung Quốc, bạn của Bạch Gia Nguyệt',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 57,
-      x: 15.3,
-      y: 17.8,
-      w: 6.4,
-      h: 4.7,
-      alt: 'Lý Văn (李文)',
-    } as CropRect,
+    avatarCrop: picture(57, 'cast', 3, 'Lý Văn (李文)'),
   },
   liu_ming: {
     id: 'liu_ming',
@@ -77,14 +50,7 @@ export const HSK1_L8_SPEAKERS = {
     nameVi: 'Lưu Minh',
     roleVi: 'Chồng của Vương Nhất Tuyết, bác sĩ tại bệnh viện',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 59,
-      x: 15.5,
-      y: 14.7,
-      w: 6.4,
-      h: 4.7,
-      alt: 'Lưu Minh (刘明)',
-    } as CropRect,
+    avatarCrop: picture(59, 'cast', 6, 'Lưu Minh (刘明)'),
   },
   hu_yisheng: {
     id: 'hu_yisheng',
@@ -93,14 +59,7 @@ export const HSK1_L8_SPEAKERS = {
     nameVi: 'Bác sĩ Hồ',
     roleVi: 'Đồng nghiệp trẻ của Lưu Minh tại bệnh viện',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 59,
-      x: 15.5,
-      y: 22.4,
-      w: 6.4,
-      h: 4.7,
-      alt: 'Bác sĩ Hồ (胡医生)',
-    } as CropRect,
+    avatarCrop: picture(59, 'cast', 10, 'Bác sĩ Hồ (胡医生)'),
   },
 };
 
@@ -1290,14 +1249,7 @@ export const HSK1_L8_TEXT_SLIDES = [
       meaningEn: 'Measure words can directly combine with demonstrative pronouns.',
       targetChar: '这只',
     },
-    sceneImage: {
-      page: 55,
-      x: 53.3,
-      y: 23.8,
-      w: 37.2,
-      h: 18.8,
-      alt: 'Chú mèo nhỏ đang nằm ngủ dưới gầm bàn bên ngoài phòng',
-    } as CropRect,
+    sceneImage: picture(55, 'outings', 6, 'Chú mèo nhỏ đang nằm ngủ dưới gầm bàn bên ngoài phòng'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1384,14 +1336,7 @@ export const HSK1_L8_TEXT_SLIDES = [
     contextPinyin: 'Zài jiàoshì lǐ, xiàkè hòu, Bái Jiāyuè gěi Lǐ Wén dǎ diànhuà.',
     contextVi: 'Trong lớp học, sau khi tan học, Bạch Gia Nguyệt gọi điện thoại cho Lý Văn.',
     contextEn: 'After class, Bai Jiayue was calling Li Wen in the classroom.',
-    sceneImage: {
-      page: 56,
-      x: 21.5,
-      y: 72.2,
-      w: 52.2,
-      h: 21.8,
-      alt: 'Bạch Gia Nguyệt gọi điện thoại hẹn gặp Lý Văn trong lớp học',
-    } as CropRect,
+    sceneImage: picture(56, 'leisure', 1, 'Bạch Gia Nguyệt gọi điện thoại hẹn gặp Lý Văn trong lớp học'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1505,14 +1450,7 @@ export const HSK1_L8_TEXT_SLIDES = [
       meaningEn: '“小+surname” is a term of endearment used to address someone younger than oneself.',
       targetChar: '小胡',
     },
-    sceneImage: {
-      page: 58,
-      x: 17.8,
-      y: 64.4,
-      w: 58.2,
-      h: 28.6,
-      alt: 'Lưu Minh và đồng nghiệp Bác sĩ Hồ trò chuyện tại bệnh viện',
-    } as CropRect,
+    sceneImage: picture(58, 'leisure', 2, 'Lưu Minh và đồng nghiệp Bác sĩ Hồ trò chuyện tại bệnh viện'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1655,14 +1593,7 @@ export const HSK1_L8_TONGUE_TWISTER = {
     titleZh: '双人活动：问答方位与处所',
     titleEn: 'Pair Work: Asking About Locations & Positions',
     titleVi: 'Thực hành đôi — Mô tả vị trí & nơi diễn ra hành động',
-    easelCrop: {
-      page: 60,
-      x: 15.0,
-      y: 72.5,
-      w: 66.0,
-      h: 19.5,
-      alt: 'Hoạt động đôi trên lớp (双人活动) và 小语的例子 trang 060',
-    } as CropRect,
+    easelCrop: diagram(60, { kind: 'bonus', lesson: 8 }, 'Hoạt động đôi trên lớp (双人活动) và 小语的例子 trang 060'),
     tones: [
       { tone: 1, mark: 'Phương vị từ: 上/下/里/外/前/后', hanzi: '桌子下', meaningVi: 'Đặt SAU danh từ: dưới bàn, ngoài phòng (房间外)' },
       { tone: 2, mark: 'Giới từ 在: 在 + Nơi chốn + V', hanzi: '在医院工作', meaningVi: 'Cụm địa điểm đứng TRƯỚC động từ chính' },

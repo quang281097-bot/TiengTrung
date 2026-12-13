@@ -1,3 +1,4 @@
+import { diagram, picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 /* ============================================================================
@@ -5,7 +6,6 @@ import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
  * ============================================================================ */
 export const HSK1_WB_L5_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 5,
-  imageFolder: 'hsk1-wb-lesson5',
   titleZh: '今天我休息',
   titlePinyin: 'Jīntiān wǒ xiūxi',
   titleEn: 'I’m off today',
@@ -138,9 +138,9 @@ export const HSK1_WB_L5_DATA: Hsk1WorkbookFullLessonData = {
         transcriptPinyin: 'zuò cài',
         transcriptVi: 'nấu ăn / làm món ăn',
         options: [
-          { key: 'A', crop: { page: 25, x: 17.8, y: 56.9, w: 21.6, h: 9.0, alt: 'Hai người đang chạy bộ' } },
-          { key: 'B', crop: { page: 25, x: 42.5, y: 56.9, w: 21.6, h: 9.0, alt: 'Cô gái ngồi đọc sách ngoài trời' } },
-          { key: 'C', crop: { page: 25, x: 67.2, y: 56.9, w: 21.6, h: 9.0, alt: 'Cặp đôi đang nấu ăn trong bếp' } },
+          { key: 'A', crop: picture(25, 'words04', 16, 'Hai người đang chạy bộ') },
+          { key: 'B', crop: picture(25, 'words04', 17, 'Cô gái ngồi đọc sách ngoài trời') },
+          { key: 'C', crop: picture(25, 'words04', 13, 'Cặp đôi đang nấu ăn trong bếp') },
         ],
         correctKey: 'C',
       },
@@ -150,9 +150,9 @@ export const HSK1_WB_L5_DATA: Hsk1WorkbookFullLessonData = {
         transcriptPinyin: 'sì gè rén',
         transcriptVi: 'bốn người',
         options: [
-          { key: 'A', crop: { page: 25, x: 17.8, y: 70.0, w: 21.6, h: 9.0, alt: 'Bốn bác sĩ và y tá đang xem phim chụp' } },
-          { key: 'B', crop: { page: 25, x: 42.5, y: 70.0, w: 21.6, h: 9.0, alt: 'Hai người đang cùng học bài' } },
-          { key: 'C', crop: { page: 25, x: 67.2, y: 70.0, w: 21.6, h: 9.0, alt: 'Ba người đang trò chuyện bên bàn' } },
+          { key: 'A', crop: picture(25, 'words04', 18, 'Bốn bác sĩ và y tá đang xem phim chụp') },
+          { key: 'B', crop: picture(25, 'words04', 19, 'Hai người đang cùng học bài') },
+          { key: 'C', crop: picture(25, 'words04', 20, 'Ba người đang trò chuyện bên bàn') },
         ],
         correctKey: 'A',
       },
@@ -162,9 +162,9 @@ export const HSK1_WB_L5_DATA: Hsk1WorkbookFullLessonData = {
         transcriptPinyin: 'liù yuè shí’èr rì',
         transcriptVi: 'ngày 12 tháng 6',
         options: [
-          { key: 'A', crop: { page: 25, x: 18.6, y: 82.8, w: 19.8, h: 9.2, alt: 'Lịch tháng 6 khoanh tròn ngày 3' } },
-          { key: 'B', crop: { page: 25, x: 43.3, y: 82.8, w: 19.8, h: 9.2, alt: 'Lịch tháng 6 khoanh tròn ngày 12' } },
-          { key: 'C', crop: { page: 25, x: 68.0, y: 82.8, w: 19.8, h: 9.2, alt: 'Lịch tháng 6 khoanh tròn ngày 21' } },
+          { key: 'A', crop: diagram(25, { kind: 'calendar', month: 6, day: 3 }, 'Lịch tháng 6 khoanh tròn ngày 3') },
+          { key: 'B', crop: diagram(25, { kind: 'calendar', month: 6, day: 12 }, 'Lịch tháng 6 khoanh tròn ngày 12') },
+          { key: 'C', crop: diagram(25, { kind: 'calendar', month: 6, day: 21 }, 'Lịch tháng 6 khoanh tròn ngày 21') },
         ],
         correctKey: 'B',
       },
@@ -200,22 +200,22 @@ export const HSK1_WB_L5_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: { page: 26, x: 23.2, y: 63.1, w: 21.6, h: 9.0, alt: 'Hai người bắt tay chào hỏi (Ví dụ)' },
+        crop: picture(26, 'vocabulary', 13, 'Hai người bắt tay chào hỏi (Ví dụ)'),
         captionVi: 'Bắt tay chào hỏi (Ví dụ)',
       },
       {
         key: 'B',
-        crop: { page: 26, x: 64.5, y: 62.9, w: 21.6, h: 9.2, alt: 'Lịch tháng 6 khoanh tròn ngày 8' },
+        crop: diagram(26, { kind: 'calendar', month: 6, day: 8 }, 'Lịch tháng 6 khoanh tròn ngày 8'),
         captionVi: 'Ngày 8 tháng 6',
       },
       {
         key: 'C',
-        crop: { page: 26, x: 23.2, y: 75.2, w: 21.6, h: 9.0, alt: 'Đĩa tôm xào rau củ' },
+        crop: picture(26, 'words05', 1, 'Đĩa tôm xào rau củ'),
         captionVi: 'Món ăn (tôm xào)',
       },
       {
         key: 'D',
-        crop: { page: 26, x: 64.5, y: 75.2, w: 21.6, h: 9.0, alt: 'Chiếc máy tính xách tay mới' },
+        crop: picture(26, 'words05', 2, 'Chiếc máy tính xách tay mới'),
         captionVi: 'Máy tính xách tay mới',
       },
     ],
@@ -285,22 +285,22 @@ export const HSK1_WB_L5_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 28, x: 24.5, y: 22.6, w: 21.8, h: 9.0, alt: 'Cô gái đang đọc sách (Ví dụ)' },
+        crop: picture(28, 'words04', 7, 'Cô gái đang đọc sách (Ví dụ)'),
         captionVi: 'Đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: { page: 28, x: 65.4, y: 22.6, w: 21.8, h: 9.0, alt: 'Cậu bé 7 tuổi đang viết bài' },
+        crop: picture(28, 'words05', 3, 'Cậu bé 7 tuổi đang viết bài'),
         captionVi: 'Con trai 7 tuổi',
       },
       {
         key: 'C',
-        crop: { page: 28, x: 24.5, y: 34.7, w: 21.8, h: 9.0, alt: 'Người đàn ông nằm nghỉ ngơi trên ghế sofa' },
+        crop: picture(28, 'words05', 4, 'Người đàn ông nằm nghỉ ngơi trên ghế sofa'),
         captionVi: 'Nghỉ ngơi ở nhà',
       },
       {
         key: 'D',
-        crop: { page: 28, x: 65.4, y: 34.7, w: 21.8, h: 9.0, alt: 'Nữ sinh vẫy tay chào tạm biệt thầy giáo' },
+        crop: picture(28, 'words05', 5, 'Nữ sinh vẫy tay chào tạm biệt thầy giáo'),
         captionVi: 'Chào tạm biệt thầy Vương',
       },
     ],

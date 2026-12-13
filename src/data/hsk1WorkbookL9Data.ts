@@ -1,8 +1,8 @@
+import { picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 export const HSK1_WB_L9_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 9,
-  imageFolder: 'hsk1-wb-lesson9',
   titleZh: '我明天上午在学校学习',
   titlePinyin: 'Wǒ míngtiān shàngwǔ zài xuéxiào xuéxí',
   titleEn: "I'll be studying at school tomorrow morning",
@@ -266,36 +266,15 @@ export const HSK1_WB_L9_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 60,
-              x: 19.3,
-              y: 57.1,
-              w: 22.0,
-              h: 9.0,
-              alt: 'Mọi người đá bóng trên sân cỏ',
-            },
+            crop: picture(60, 'words06', 14, 'Mọi người đá bóng trên sân cỏ'),
           },
           {
             key: 'B',
-            crop: {
-              page: 60,
-              x: 43.9,
-              y: 57.1,
-              w: 22.0,
-              h: 9.0,
-              alt: 'Mọi người ngồi xem tivi trong phòng khách',
-            },
+            crop: picture(60, 'words08', 10, 'Mọi người ngồi xem tivi trong phòng khách'),
           },
           {
             key: 'C',
-            crop: {
-              page: 60,
-              x: 68.7,
-              y: 57.1,
-              w: 22.0,
-              h: 9.0,
-              alt: 'Khán giả xem phim trong rạp chiếu phim',
-            },
+            crop: picture(60, 'words08', 11, 'Khán giả xem phim trong rạp chiếu phim'),
           },
         ],
         correctKey: 'B',
@@ -308,36 +287,15 @@ export const HSK1_WB_L9_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 60,
-              x: 19.3,
-              y: 70.1,
-              w: 22.0,
-              h: 9.0,
-              alt: 'Chồng sách đặt chồng lên nhau',
-            },
+            crop: picture(60, 'words08', 12, 'Chồng sách đặt chồng lên nhau'),
           },
           {
             key: 'B',
-            crop: {
-              page: 60,
-              x: 43.9,
-              y: 70.1,
-              w: 22.0,
-              h: 9.0,
-              alt: 'Chiếc điện thoại bàn',
-            },
+            crop: picture(60, 'words06', 1, 'Chiếc điện thoại bàn'),
           },
           {
             key: 'C',
-            crop: {
-              page: 60,
-              x: 68.7,
-              y: 70.1,
-              w: 22.0,
-              h: 9.0,
-              alt: 'Một quyển sách đang mở',
-            },
+            crop: picture(60, 'words08', 13, 'Một quyển sách đang mở'),
           },
         ],
         correctKey: 'C',
@@ -350,36 +308,15 @@ export const HSK1_WB_L9_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 60,
-              x: 19.3,
-              y: 83.1,
-              w: 22.0,
-              h: 9.0,
-              alt: 'Cô gái đang ngồi đọc sách ở nhà',
-            },
+            crop: picture(60, 'words08', 14, 'Cô gái đang ngồi đọc sách ở nhà'),
           },
           {
             key: 'B',
-            crop: {
-              page: 60,
-              x: 43.9,
-              y: 83.1,
-              w: 22.0,
-              h: 9.0,
-              alt: 'Người đàn ông đang nghe điện thoại',
-            },
+            crop: picture(60, 'words08', 15, 'Người đàn ông đang nghe điện thoại'),
           },
           {
             key: 'C',
-            crop: {
-              page: 60,
-              x: 68.7,
-              y: 83.1,
-              w: 22.0,
-              h: 9.0,
-              alt: 'Cô gái cầm micro đang hát',
-            },
+            crop: picture(60, 'words08', 16, 'Cô gái cầm micro đang hát'),
           },
         ],
         correctKey: 'A',
@@ -416,50 +353,22 @@ export const HSK1_WB_L9_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 61,
-          x: 21.3,
-          y: 63.3,
-          w: 21.5,
-          h: 9.0,
-          alt: 'Hai người bắt tay chào hỏi',
-        },
+        crop: picture(61, 'vocabulary', 13, 'Hai người bắt tay chào hỏi'),
         captionVi: 'Bắt tay chào hỏi (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 61,
-          x: 61.9,
-          y: 63.3,
-          w: 21.5,
-          h: 9.0,
-          alt: 'Nam sinh ngồi học trong thư viện trường',
-        },
+        crop: picture(61, 'words08', 17, 'Nam sinh ngồi học trong thư viện trường'),
         captionVi: 'Học tập ở trường',
       },
       {
         key: 'C',
-        crop: {
-          page: 61,
-          x: 21.3,
-          y: 75.3,
-          w: 21.5,
-          h: 9.0,
-          alt: 'Hai bố con đi siêu thị mua rau củ',
-        },
+        crop: picture(61, 'words08', 18, 'Hai bố con đi siêu thị mua rau củ'),
         captionVi: 'Bố và con gái đi siêu thị',
       },
       {
         key: 'D',
-        crop: {
-          page: 61,
-          x: 61.9,
-          y: 75.3,
-          w: 21.5,
-          h: 9.0,
-          alt: 'Chú chó trắng nhỏ ngồi bên ngoài cửa phòng',
-        },
+        crop: picture(61, 'words08', 19, 'Chú chó trắng nhỏ ngồi bên ngoài cửa phòng'),
         captionVi: 'Chú chó nhỏ ngoài cửa phòng',
       },
     ],
@@ -559,50 +468,22 @@ export const HSK1_WB_L9_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 63,
-          x: 22.3,
-          y: 22.2,
-          w: 21.7,
-          h: 9.0,
-          alt: 'Cô gái đang đọc sách',
-        },
+        crop: picture(63, 'words04', 7, 'Cô gái đang đọc sách'),
         captionVi: 'Đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 63,
-          x: 63.4,
-          y: 22.2,
-          w: 21.7,
-          h: 9.0,
-          alt: 'Cô gái cầm chiếc máy tính xách tay',
-        },
+        crop: picture(63, 'words08', 20, 'Cô gái cầm chiếc máy tính xách tay'),
         captionVi: 'Máy tính xách tay',
       },
       {
         key: 'C',
-        crop: {
-          page: 63,
-          x: 22.3,
-          y: 34.2,
-          w: 21.7,
-          h: 9.0,
-          alt: 'Con mèo nhỏ ngồi bên ngoài cửa phòng',
-        },
+        crop: picture(63, 'words09', 1, 'Con mèo nhỏ ngồi bên ngoài cửa phòng'),
         captionVi: 'Con mèo nhỏ ngoài phòng',
       },
       {
         key: 'D',
-        crop: {
-          page: 63,
-          x: 63.4,
-          y: 34.2,
-          w: 21.7,
-          h: 9.0,
-          alt: 'Em gái chơi cùng chú chó nhỏ trên ghế sofa ở nhà',
-        },
+        crop: picture(63, 'words09', 2, 'Em gái chơi cùng chú chó nhỏ trên ghế sofa ở nhà'),
         captionVi: 'Em gái và chú chó nhỏ ở nhà',
       },
     ],

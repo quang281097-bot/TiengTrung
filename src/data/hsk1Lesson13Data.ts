@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L13_META = {
@@ -12,14 +13,7 @@ export const HSK1_L13_META = {
   titleVi: 'Xin cho tôi một tách trà',
 };
 
-export const HSK1_L13_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 102,
-  x: 7.8,
-  y: 39.1,
-  w: 7.6,
-  h: 5.7,
-  alt: 'AI Tiểu Ngữ (小语讲堂)',
-};
+export const HSK1_L13_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(102, 'cast', 16, 'AI Tiểu Ngữ (小语讲堂)');
 
 export const HSK1_L13_SPEAKERS = {
   bai_jiayue: {
@@ -29,14 +23,7 @@ export const HSK1_L13_SPEAKERS = {
     nameVi: 'Bạch Gia Nguyệt',
     roleVi: 'Du học sinh học tiếng Trung',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 96,
-      x: 9.5,
-      y: 41.5,
-      w: 6.2,
-      h: 4.5,
-      alt: 'Bạch Gia Nguyệt (白家月)',
-    } as CropRect,
+    avatarCrop: picture(96, 'cast', 2, 'Bạch Gia Nguyệt (白家月)'),
   },
   wang_yifei: {
     id: 'wang_yifei',
@@ -45,14 +32,7 @@ export const HSK1_L13_SPEAKERS = {
     nameVi: 'Vương Nhất Phi',
     roleVi: 'Giáo viên tiếng Trung tại trường đại học',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 96,
-      x: 9.5,
-      y: 51.4,
-      w: 6.2,
-      h: 4.5,
-      alt: 'Vương Nhất Phi (王一飞)',
-    } as CropRect,
+    avatarCrop: picture(96, 'cast', 15, 'Vương Nhất Phi (王一飞)'),
   },
   fuwuyuan_1: {
     id: 'fuwuyuan_1',
@@ -61,14 +41,7 @@ export const HSK1_L13_SPEAKERS = {
     nameVi: 'Nhân viên phục vụ',
     roleVi: 'Nữ nhân viên phục vụ tại quán cà phê',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 98,
-      x: 9.8,
-      y: 36.5,
-      w: 6.2,
-      h: 4.5,
-      alt: 'Nữ nhân viên phục vụ (服务员)',
-    } as CropRect,
+    avatarCrop: picture(98, 'cast', 13, 'Nữ nhân viên phục vụ (服务员)'),
   },
   wang_yixue: {
     id: 'wang_yixue',
@@ -77,14 +50,7 @@ export const HSK1_L13_SPEAKERS = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Chị gái của Vương Nhất Phi',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 98,
-      x: 9.8,
-      y: 44.7,
-      w: 6.2,
-      h: 4.5,
-      alt: 'Vương Nhất Tuyết (王一雪)',
-    } as CropRect,
+    avatarCrop: picture(98, 'cast', 5, 'Vương Nhất Tuyết (王一雪)'),
   },
   fuwuyuan_2: {
     id: 'fuwuyuan_2',
@@ -93,14 +59,7 @@ export const HSK1_L13_SPEAKERS = {
     nameVi: 'Nhân viên phục vụ',
     roleVi: 'Nam nhân viên phục vụ tại nhà hàng',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 100,
-      x: 9.7,
-      y: 16.8,
-      w: 6.2,
-      h: 4.5,
-      alt: 'Nam nhân viên phục vụ (服务员)',
-    } as CropRect,
+    avatarCrop: picture(100, 'cast', 14, 'Nam nhân viên phục vụ (服务员)'),
   },
   liu_ming: {
     id: 'liu_ming',
@@ -109,14 +68,7 @@ export const HSK1_L13_SPEAKERS = {
     nameVi: 'Lưu Minh',
     roleVi: 'Chồng của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 100,
-      x: 9.7,
-      y: 26.8,
-      w: 6.2,
-      h: 4.5,
-      alt: 'Lưu Minh (刘明)',
-    } as CropRect,
+    avatarCrop: picture(100, 'cast', 6, 'Lưu Minh (刘明)'),
   },
 };
 
@@ -1236,14 +1188,7 @@ export const HSK1_L13_TEXT_SLIDES = [
       meaningEn: 'Adding “一下” after a verb indicates a brief action or quick attempt and makes requests sound softer and more polite.',
       targetChar: '可以 · 动词+一下',
     },
-    sceneImage: {
-      page: 96,
-      x: 49.0,
-      y: 41.3,
-      w: 35.6,
-      h: 18.3,
-      alt: 'Bạch Gia Nguyệt trao đổi và hỏi cô Vương Nhất Phi sau giờ học trong lớp',
-    } as CropRect,
+    sceneImage: picture(96, 'health', 3, 'Bạch Gia Nguyệt trao đổi và hỏi cô Vương Nhất Phi sau giờ học trong lớp'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1375,14 +1320,7 @@ export const HSK1_L13_TEXT_SLIDES = [
     contextPinyin: 'Zài kāfēiguǎn lǐ, Wáng Yīxuě xiǎng chī zǎocān.',
     contextVi: 'Trong quán cà phê, Vương Nhất Tuyết muốn ăn sáng.',
     contextEn: 'In the café, Wang Yixue wanted to have breakfast.',
-    sceneImage: {
-      page: 98,
-      x: 52.8,
-      y: 36.2,
-      w: 36.4,
-      h: 22.9,
-      alt: 'Nữ nhân viên phục vụ đứng ghi món cho Vương Nhất Tuyết đang xem thực đơn bánh mì trứng gà trong quán cà phê',
-    } as CropRect,
+    sceneImage: picture(98, 'health', 4, 'Nữ nhân viên phục vụ đứng ghi món cho Vương Nhất Tuyết đang xem thực đơn bánh mì trứng gà trong quán cà phê'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1497,14 +1435,7 @@ export const HSK1_L13_TEXT_SLIDES = [
     contextPinyin: 'Zài cānguǎn lǐ, Liú Míng zài diǎncān.',
     contextVi: 'Trong nhà hàng, Lưu Minh đang gọi món.',
     contextEn: 'In the restaurant, Liu Ming was ordering food.',
-    sceneImage: {
-      page: 100,
-      x: 45.3,
-      y: 16.5,
-      w: 39.4,
-      h: 16.3,
-      alt: 'Đĩa sủi cảo nóng hổi cùng bát nước chấm trên bàn ăn nhà hàng',
-    } as CropRect,
+    sceneImage: picture(100, 'health', 5, 'Đĩa sủi cảo nóng hổi cùng bát nước chấm trên bàn ăn nhà hàng'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1665,14 +1596,7 @@ export const HSK1_L13_TONGUE_TWISTER = {
     titleZh: '中国茶',
     titleEn: 'Chinese Tea',
     titleVi: 'Văn hóa Trà Trung Hoa (中国茶 · Chinese Tea)',
-    easelCrop: {
-      page: 102,
-      x: 9.6,
-      y: 44.5,
-      w: 52.0,
-      h: 23.8,
-      alt: '小语的彩蛋 13-1: 中国茶 Chinese Tea',
-    } as CropRect,
+    easelCrop: diagram(102, { kind: 'bonus', lesson: 13 }, '小语的彩蛋 13-1: 中国茶 Chinese Tea'),
     tones: [
       { tone: 1, mark: 'Gọi đồ uống lịch sự', hanzi: '请给我一杯茶', meaningVi: 'Xin cho tôi một tách trà (câu hai tân ngữ với 给)' },
       { tone: 2, mark: 'Xin phép & đồng ý', hanzi: '我可以坐这儿吗', meaningVi: 'Tôi có thể ngồi đây không? (động từ năng nguyện 可以)' },

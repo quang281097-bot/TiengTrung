@@ -1,5 +1,6 @@
 'use client';
 
+import type { Hsk1Picture } from '../../data/hsk1Art';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -13,7 +14,6 @@ import {
   HSK1_L1_TONGUE_TWISTER,
   HSK1_L1_VOCABULARY,
   XIAOYU_TIP_AVATAR_CROP,
-  type CropRect,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
 } from '../../data/hsk1Lesson1Data';
@@ -177,6 +177,7 @@ import {
   ListeningCheckWidget,
   WarmUpMatchWidget,
 } from './Hsk1TextbookInteractiveBlocks';
+import Hsk1ImageCrop from './Hsk1ImageCrop';
 import Hsk1WorkbookFullWidget from './Hsk1WorkbookFullWidget';
 import Hsk1WorkbookL1Widget from './Hsk1WorkbookL1Widget';
 import Hsk1WorkbookL2L3Widget from './Hsk1WorkbookL2L3Widget';
@@ -185,9 +186,6 @@ import SpeakButton from './SpeakButton';
 import Toggle from './Toggle';
 import VoiceNotice from './VoiceNotice';
 
-const PAGE_WIDTH = 595.276;
-const PAGE_HEIGHT = 841.89;
-
 type UnifiedSpeaker = {
   id: string;
   nameZh: string;
@@ -195,7 +193,7 @@ type UnifiedSpeaker = {
   nameVi: string;
   roleVi: string;
   voiceIndex: number;
-  avatarCrop: CropRect;
+  avatarCrop: Hsk1Picture;
 };
 
 type UnifiedTurn = {
@@ -226,7 +224,7 @@ type UnifiedTextSlide = {
     meaningEn: string;
     targetChar: string;
   };
-  sceneImage: CropRect;
+  sceneImage: Hsk1Picture;
   layoutStyle: 'side-by-side' | 'top-banner';
   turns: UnifiedTurn[];
   vocabIds: string[];
@@ -262,7 +260,6 @@ type UnifiedTongueTwister = {
     titleZh: string;
     titleEn: string;
     titleVi: string;
-    easelCrop: CropRect;
     tones: { tone: number; mark: string; hanzi: string; meaningVi: string }[];
     sandhiRule: {
       titleVi: string;
@@ -277,7 +274,7 @@ type UnifiedTongueTwister = {
         vi: string;
       }[];
     };
-  };
+  } & ({ easelCrop: Hsk1Picture } | { greeting: { hanzi: string; pinyin: string; alt: string } });
 };
 
 type SupportedHsk1LessonNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
@@ -302,11 +299,10 @@ type Hsk1ExerciseResult = {
 
 type UnifiedLessonBundle = {
   lessonNumber: SupportedHsk1LessonNumber;
-  folder: `hsk1-lesson${SupportedHsk1LessonNumber}`;
   pages: number[];
   exercisePage?: number;
   meta: typeof HSK1_L1_META;
-  tipAvatarCrop: CropRect;
+  tipAvatarCrop: Hsk1Picture;
   speakers: Record<string, UnifiedSpeaker>;
   objectives: typeof HSK1_L1_OBJECTIVES;
   textSlides: UnifiedTextSlide[];
@@ -323,7 +319,6 @@ type UnifiedLessonBundle = {
 
 const LESSON_1_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 1,
-  folder: 'hsk1-lesson1',
   pages: [1, 2, 3, 4],
   meta: HSK1_L1_META,
   tipAvatarCrop: XIAOYU_TIP_AVATAR_CROP,
@@ -351,7 +346,6 @@ const LESSON_1_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_2_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 2,
-  folder: 'hsk1-lesson2',
   pages: [5, 6, 7, 8, 9],
   meta: HSK1_L2_META,
   tipAvatarCrop: HSK1_L2_XIAOYU_TIP_AVATAR_CROP,
@@ -373,7 +367,6 @@ const LESSON_2_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_3_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 3,
-  folder: 'hsk1-lesson3',
   pages: [10, 11, 12, 13, 14, 15, 16, 17],
   exercisePage: 15,
   meta: HSK1_L3_META,
@@ -396,7 +389,6 @@ const LESSON_3_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_4_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 4,
-  folder: 'hsk1-lesson4',
   pages: [18, 19, 20, 21, 22, 23, 24, 25, 26],
   exercisePage: 25,
   meta: HSK1_L4_META,
@@ -419,7 +411,6 @@ const LESSON_4_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_5_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 5,
-  folder: 'hsk1-lesson5',
   pages: [27, 28, 29, 30, 31, 32, 33, 34],
   exercisePage: 33,
   meta: HSK1_L5_META,
@@ -442,7 +433,6 @@ const LESSON_5_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_6_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 6,
-  folder: 'hsk1-lesson6',
   pages: [35, 36, 37, 38, 39, 40, 41, 42, 43, 44],
   exercisePage: 41,
   meta: HSK1_L6_META,
@@ -465,7 +455,6 @@ const LESSON_6_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_7_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 7,
-  folder: 'hsk1-lesson7',
   pages: [45, 46, 47, 48, 49, 50, 51, 52, 53],
   exercisePage: 52,
   meta: HSK1_L7_META,
@@ -488,7 +477,6 @@ const LESSON_7_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_8_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 8,
-  folder: 'hsk1-lesson8',
   pages: [54, 55, 56, 57, 58, 59, 60],
   exercisePage: 59,
   meta: HSK1_L8_META,
@@ -511,7 +499,6 @@ const LESSON_8_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_9_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 9,
-  folder: 'hsk1-lesson9',
   pages: [61, 62, 63, 64, 65, 66, 67, 68, 69],
   exercisePage: 67,
   meta: HSK1_L9_META,
@@ -534,7 +521,6 @@ const LESSON_9_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_10_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 10,
-  folder: 'hsk1-lesson10',
   pages: [70, 71, 72, 73, 74, 75, 76, 77],
   exercisePage: 76,
   meta: HSK1_L10_META,
@@ -557,7 +543,6 @@ const LESSON_10_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_11_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 11,
-  folder: 'hsk1-lesson11',
   pages: [78, 79, 80, 81, 82, 83, 84, 85],
   exercisePage: 84,
   meta: HSK1_L11_META,
@@ -580,7 +565,6 @@ const LESSON_11_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_12_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 12,
-  folder: 'hsk1-lesson12',
   pages: [86, 87, 88, 89, 90, 91, 92, 93, 94],
   exercisePage: 92,
   meta: HSK1_L12_META,
@@ -603,7 +587,6 @@ const LESSON_12_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_13_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 13,
-  folder: 'hsk1-lesson13',
   pages: [95, 96, 97, 98, 99, 100, 101, 102],
   exercisePage: 101,
   meta: HSK1_L13_META,
@@ -626,7 +609,6 @@ const LESSON_13_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_14_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 14,
-  folder: 'hsk1-lesson14',
   pages: [103, 104, 105, 106, 107, 108, 109, 110, 111],
   exercisePage: 110,
   meta: HSK1_L14_META,
@@ -649,7 +631,6 @@ const LESSON_14_BUNDLE: UnifiedLessonBundle = {
 
 const LESSON_15_BUNDLE: UnifiedLessonBundle = {
   lessonNumber: 15,
-  folder: 'hsk1-lesson15',
   pages: [112, 113, 114, 115, 116, 117, 118, 119, 120, 121],
   exercisePage: 118,
   meta: HSK1_L15_META,
@@ -687,62 +668,6 @@ const ALL_LESSON_BUNDLES: Record<SupportedHsk1LessonNumber, UnifiedLessonBundle>
   14: LESSON_14_BUNDLE,
   15: LESSON_15_BUNDLE,
 };
-
-function formatPageNum(page: number): string {
-  return String(page).padStart(3, '0');
-}
-
-function getPageImageSrc(page: number): string {
-  let folder = 'hsk1-lesson1';
-  if (page >= 5 && page <= 9) folder = 'hsk1-lesson2';
-  else if (page >= 10 && page <= 17) folder = 'hsk1-lesson3';
-  else if (page >= 18 && page <= 26) folder = 'hsk1-lesson4';
-  else if (page >= 27 && page <= 34) folder = 'hsk1-lesson5';
-  else if (page >= 35 && page <= 44) folder = 'hsk1-lesson6';
-  else if (page >= 45 && page <= 53) folder = 'hsk1-lesson7';
-  else if (page >= 54 && page <= 60) folder = 'hsk1-lesson8';
-  else if (page >= 61 && page <= 69) folder = 'hsk1-lesson9';
-  else if (page >= 70 && page <= 77) folder = 'hsk1-lesson10';
-  else if (page >= 78 && page <= 85) folder = 'hsk1-lesson11';
-  else if (page >= 86 && page <= 94) folder = 'hsk1-lesson12';
-  else if (page >= 95 && page <= 102) folder = 'hsk1-lesson13';
-  else if (page >= 103 && page <= 111) folder = 'hsk1-lesson14';
-  else if (page >= 112 && page <= 121) folder = 'hsk1-lesson15';
-  return `/lessons/${folder}/page-${formatPageNum(page)}.webp`;
-}
-
-/** Hiển thị chính xác vùng hình ảnh cắt từ trang sách giáo trình gốc theo toạ độ % */
-function TextbookCrop({
-  crop,
-  className = '',
-  rounded = false,
-}: {
-  crop: CropRect;
-  className?: string;
-  rounded?: boolean;
-}) {
-  const aspect = (crop.w * PAGE_WIDTH) / (crop.h * PAGE_HEIGHT);
-  const src = getPageImageSrc(crop.page);
-
-  return (
-    <div
-      className={`tb-crop${rounded ? ' is-rounded' : ''}${className ? ` ${className}` : ''}`}
-      style={{ aspectRatio: `${aspect}` }}
-    >
-      <img
-        src={src}
-        alt={crop.alt}
-        loading="lazy"
-        style={{
-          width: `${(100 / crop.w) * 100}%`,
-          height: `${(100 / crop.h) * 100}%`,
-          left: `${(-crop.x / crop.w) * 100}%`,
-          top: `${(-crop.y / crop.h) * 100}%`,
-        }}
-      />
-    </div>
-  );
-}
 
 type HanziStrokeJson = {
   strokes: string[];
@@ -1696,7 +1621,7 @@ export default function Hsk1Lesson1Slides({
         {textSlide.xiaoyuTip && (
           <aside className="tb-xiaoyu-tip-box" aria-label="Mẹo của Tiểu Ngữ">
             <div className="tb-xiaoyu-tip-avatar">
-              <TextbookCrop crop={tipAvatarCrop} />
+              <Hsk1ImageCrop crop={tipAvatarCrop} />
               <span className="tb-xiaoyu-tip-tag" lang="zh-CN">
                 小语助力
               </span>
@@ -1726,7 +1651,7 @@ export default function Hsk1Lesson1Slides({
         {/* Bài khóa 3 có ảnh minh họa lớn nằm ngang phía trên hội thoại đúng theo sách */}
         {textSlide.layoutStyle === 'top-banner' && (
           <div className="tb-scene-top-banner">
-            <TextbookCrop crop={textSlide.sceneImage} className="tb-scene-photo" />
+            <Hsk1ImageCrop crop={textSlide.sceneImage} className="tb-scene-photo" />
           </div>
         )}
 
@@ -1742,7 +1667,7 @@ export default function Hsk1Lesson1Slides({
                   <li key={turn.id} className={`tb-speech-item${isTurnPlaying ? ' is-playing' : ''}`}>
                     <div className="tb-speaker-badge">
                       <div className="tb-speaker-avatar-wrap">
-                        <TextbookCrop crop={speaker.avatarCrop} rounded />
+                        <Hsk1ImageCrop crop={speaker.avatarCrop} rounded />
                       </div>
                       {showPinyin && <span className="tb-speaker-pinyin">{speaker.namePinyin}</span>}
                       <strong className="tb-speaker-zh" lang="zh-CN">
@@ -1803,7 +1728,7 @@ export default function Hsk1Lesson1Slides({
           <div className="tb-side-col">
             {textSlide.layoutStyle === 'side-by-side' && (
               <div className="tb-scene-card">
-                <TextbookCrop crop={textSlide.sceneImage} className="tb-scene-photo" />
+                <Hsk1ImageCrop crop={textSlide.sceneImage} className="tb-scene-photo" />
               </div>
             )}
 
@@ -2410,7 +2335,7 @@ export default function Hsk1Lesson1Slides({
         {/* Hộp 小语助力 / 小语的例子 */}
         <aside className="tb-xiaoyu-tip-box">
           <div className="tb-xiaoyu-tip-avatar">
-            <TextbookCrop crop={tipAvatarCrop} />
+            <Hsk1ImageCrop crop={tipAvatarCrop} />
             <span className="tb-xiaoyu-tip-tag" lang="zh-CN">
               {bundle.lessonNumber === 3 ? '小语的例子' : '小语助力'}
             </span>
@@ -2448,7 +2373,20 @@ export default function Hsk1Lesson1Slides({
 
         <div className="tb-bonus-grid">
           <div className="tb-bonus-card-preview">
-            <TextbookCrop crop={bonus.easelCrop} className="tb-scene-photo" />
+            {'greeting' in bonus ? (
+              <div className="tb-greeting-board" role="img" aria-label={bonus.greeting.alt}>
+                <div>
+                  <strong lang="zh-CN">{bonus.titleZh}</strong>
+                  <span lang="en">{bonus.titleEn}</span>
+                </div>
+                <div className="tb-greeting-chalk">
+                  <strong lang="zh-CN">{bonus.greeting.hanzi}</strong>
+                  <span lang="zh-Latn">{bonus.greeting.pinyin}</span>
+                </div>
+              </div>
+            ) : (
+              <Hsk1ImageCrop crop={bonus.easelCrop} className="tb-scene-photo" />
+            )}
           </div>
 
           <div className="tb-bonus-interactive">

@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L6_META = {
@@ -12,14 +13,7 @@ export const HSK1_L6_META = {
   titleVi: 'Số điện thoại di động của bạn là bao nhiêu?',
 };
 
-export const HSK1_L6_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 36,
-  x: 11.4,
-  y: 23.2,
-  w: 6.8,
-  h: 4.9,
-  alt: 'AI Tiểu Ngữ (小语助力)',
-};
+export const HSK1_L6_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(36, 'cast', 16, 'AI Tiểu Ngữ (小语助力)');
 
 export const HSK1_L6_SPEAKERS = {
   li_wen: {
@@ -29,14 +23,7 @@ export const HSK1_L6_SPEAKERS = {
     nameVi: 'Lý Văn',
     roleVi: 'Sinh viên Trung Quốc',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 36,
-      x: 9.9,
-      y: 35.8,
-      w: 5.9,
-      h: 4.3,
-      alt: 'Lý Văn (李文)',
-    } as CropRect,
+    avatarCrop: picture(36, 'cast', 3, 'Lý Văn (李文)'),
   },
   bai_jiayue: {
     id: 'bai_jiayue',
@@ -45,14 +32,7 @@ export const HSK1_L6_SPEAKERS = {
     nameVi: 'Bạch Gia Nguyệt',
     roleVi: 'Du học sinh người Pháp',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 36,
-      x: 9.9,
-      y: 45.7,
-      w: 5.9,
-      h: 4.3,
-      alt: 'Bạch Gia Nguyệt (白家月)',
-    } as CropRect,
+    avatarCrop: picture(36, 'cast', 2, 'Bạch Gia Nguyệt (白家月)'),
   },
   chen_tianzhong: {
     id: 'chen_tianzhong',
@@ -61,14 +41,7 @@ export const HSK1_L6_SPEAKERS = {
     nameVi: 'Trần Thiên Trung',
     roleVi: 'Du học sinh người Thái Lan',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 37,
-      x: 15.8,
-      y: 39.2,
-      w: 5.9,
-      h: 4.3,
-      alt: 'Trần Thiên Trung (陈天中)',
-    } as CropRect,
+    avatarCrop: picture(37, 'cast', 1, 'Trần Thiên Trung (陈天中)'),
   },
   wang_yixue: {
     id: 'wang_yixue',
@@ -77,14 +50,7 @@ export const HSK1_L6_SPEAKERS = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Mẹ của Lưu Tiểu Tuyết và Lưu Tiểu Minh',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 39,
-      x: 16.1,
-      y: 8.2,
-      w: 5.9,
-      h: 4.3,
-      alt: 'Vương Nhất Tuyết (王一雪)',
-    } as CropRect,
+    avatarCrop: picture(39, 'cast', 5, 'Vương Nhất Tuyết (王一雪)'),
   },
   liu_ming: {
     id: 'liu_ming',
@@ -93,14 +59,7 @@ export const HSK1_L6_SPEAKERS = {
     nameVi: 'Lưu Minh',
     roleVi: 'Chồng của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 39,
-      x: 16.1,
-      y: 17.8,
-      w: 5.9,
-      h: 4.3,
-      alt: 'Lưu Minh (刘明)',
-    } as CropRect,
+    avatarCrop: picture(39, 'cast', 6, 'Lưu Minh (刘明)'),
   },
   liu_xiaoxue: {
     id: 'liu_xiaoxue',
@@ -109,14 +68,7 @@ export const HSK1_L6_SPEAKERS = {
     nameVi: 'Lưu Tiểu Tuyết',
     roleVi: 'Con gái của Vương Nhất Tuyết và Lưu Minh',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 39,
-      x: 16.1,
-      y: 26.2,
-      w: 5.9,
-      h: 4.3,
-      alt: 'Lưu Tiểu Tuyết (刘小雪)',
-    } as CropRect,
+    avatarCrop: picture(39, 'cast', 8, 'Lưu Tiểu Tuyết (刘小雪)'),
   },
   liu_xiaoming: {
     id: 'liu_xiaoming',
@@ -125,14 +77,7 @@ export const HSK1_L6_SPEAKERS = {
     nameVi: 'Lưu Tiểu Minh',
     roleVi: 'Con trai của Vương Nhất Tuyết và Lưu Minh',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 39,
-      x: 16.1,
-      y: 35.4,
-      w: 5.9,
-      h: 4.3,
-      alt: 'Lưu Tiểu Minh (刘小明)',
-    } as CropRect,
+    avatarCrop: picture(39, 'cast', 9, 'Lưu Tiểu Minh (刘小明)'),
   },
 };
 
@@ -1421,14 +1366,7 @@ export const HSK1_L6_TEXT_SLIDES = [
         'Nowadays, people sometimes use “电话” to refer to cell phones. Cell phone numbers are pronounced digit by digit, and the number “1” should be pronounced as “yāo”.',
       targetChar: '电话/手机 · 1 → yāo',
     },
-    sceneImage: {
-      page: 36,
-      x: 50.0,
-      y: 24.0,
-      w: 35.8,
-      h: 19.6,
-      alt: 'Lý Văn và Bạch Gia Nguyệt trao đổi số điện thoại trên sân trường',
-    } as CropRect,
+    sceneImage: picture(36, 'family', 6, 'Lý Văn và Bạch Gia Nguyệt trao đổi số điện thoại trên sân trường'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1494,14 +1432,7 @@ export const HSK1_L6_TEXT_SLIDES = [
     contextPinyin: 'Zài jiàoshì lǐ, xiàkè hòu, Bái Jiāyuè hé Chén Tiānzhōng zài liáotiānr.',
     contextVi: 'Trong lớp học, sau giờ tan học, Bạch Gia Nguyệt và Trần Thiên Trung đang trò chuyện.',
     contextEn: 'After class, Bai Jiayue and Chen Tianzhong were chatting in the classroom.',
-    sceneImage: {
-      page: 37,
-      x: 56.0,
-      y: 38.8,
-      w: 36.8,
-      h: 33.7,
-      alt: 'Lối đi siêu thị với xe đẩy mua sắm và chai sữa tươi',
-    } as CropRect,
+    sceneImage: picture(37, 'supermarket', 1, 'Lối đi siêu thị với xe đẩy mua sắm và chai sữa tươi'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1591,14 +1522,7 @@ export const HSK1_L6_TEXT_SLIDES = [
     contextPinyin: 'Zài jiālǐ, Wáng Yīxuě quánjiā zài tǎolùn zhōumò wǎncān ānpái.',
     contextVi: 'Ở nhà, cả gia đình Vương Nhất Tuyết đang thảo luận kế hoạch ăn tối cuối tuần.',
     contextEn: "At home, Wang Yixue's family was discussing their plans for the weekend dinner.",
-    sceneImage: {
-      page: 39,
-      x: 55.8,
-      y: 7.6,
-      w: 35.4,
-      h: 52.2,
-      alt: 'Màn hình điện thoại giới thiệu Nhà hàng Tây An (西安饭店) với các món bánh bao và mì sợi',
-    } as CropRect,
+    sceneImage: picture(39, 'outings', 2, 'Màn hình điện thoại giới thiệu Nhà hàng Tây An (西安饭店) với các món bánh bao và mì sợi'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1783,14 +1707,7 @@ export const HSK1_L6_TONGUE_TWISTER = {
     titleZh: '课堂活动与4~6课学习小结',
     titleEn: 'Classroom Activity & Lessons 4–6 Learning Summary',
     titleVi: 'Hoạt động lớp học & Tổng kết trọng tâm Bài 4–6',
-    easelCrop: {
-      page: 42,
-      x: 12.0,
-      y: 50.0,
-      w: 73.5,
-      h: 26.0,
-      alt: 'Hoạt động lớp học trang 042: Bảng chọn món ăn sáng và ví dụ của Tiểu Ngữ (小语的例子)',
-    } as CropRect,
+    easelCrop: diagram(42, { kind: 'breakfast' }, 'Hoạt động lớp học trang 042: Bảng chọn món ăn sáng và ví dụ của Tiểu Ngữ (小语的例子)'),
     tones: [
       { tone: 1, mark: 'Số điện thoại: đọc từng số', hanzi: '手机号', meaningVi: 'Số “1” đọc thành “yāo” (+86 135...)' },
       { tone: 2, mark: 'Mong muốn: 想 + Động từ', hanzi: '想去买', meaningVi: 'Khẳng định: 想 + V · Phủ định: 不想 + V' },

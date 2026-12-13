@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L15_META = {
@@ -12,14 +13,7 @@ export const HSK1_L15_META = {
   titleVi: 'Hẹn gặp ở sân bay Đại Hưng!',
 };
 
-export const HSK1_L15_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 114,
-  x: 7.6,
-  y: 25.5,
-  w: 7.6,
-  h: 5.7,
-  alt: 'AI Tiểu Ngữ (小语讲堂)',
-};
+export const HSK1_L15_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(114, 'cast', 16, 'AI Tiểu Ngữ (小语讲堂)');
 
 export const HSK1_L15_SPEAKERS = {
   li_wen: {
@@ -29,14 +23,7 @@ export const HSK1_L15_SPEAKERS = {
     nameVi: 'Lý Văn',
     roleVi: 'Sinh viên Trung Quốc, người Bắc Kinh',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 113,
-      x: 15.2,
-      y: 39.0,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Lý Văn (李文)',
-    } as CropRect,
+    avatarCrop: picture(113, 'cast', 3, 'Lý Văn (李文)'),
   },
   bai_jiayue: {
     id: 'bai_jiayue',
@@ -45,14 +32,7 @@ export const HSK1_L15_SPEAKERS = {
     nameVi: 'Bạch Gia Nguyệt',
     roleVi: 'Lưu học sinh người Pháp',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 113,
-      x: 15.2,
-      y: 47.6,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Bạch Gia Nguyệt (白家月)',
-    } as CropRect,
+    avatarCrop: picture(113, 'cast', 2, 'Bạch Gia Nguyệt (白家月)'),
   },
   chen_tianzhong: {
     id: 'chen_tianzhong',
@@ -61,14 +41,7 @@ export const HSK1_L15_SPEAKERS = {
     nameVi: 'Trần Thiên Trung',
     roleVi: 'Lưu học sinh người Thái Lan',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 113,
-      x: 15.2,
-      y: 57.6,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Trần Thiên Trung (陈天中)',
-    } as CropRect,
+    avatarCrop: picture(113, 'cast', 1, 'Trần Thiên Trung (陈天中)'),
   },
   anni: {
     id: 'anni',
@@ -77,14 +50,7 @@ export const HSK1_L15_SPEAKERS = {
     nameVi: 'An Nhi',
     roleVi: 'Lưu học sinh học cùng lớp tiếng Trung',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 115,
-      x: 15.3,
-      y: 16.5,
-      w: 6.2,
-      h: 4.4,
-      alt: 'An Nhi (安妮)',
-    } as CropRect,
+    avatarCrop: picture(115, 'cast', 4, 'An Nhi (安妮)'),
   },
   wang_yifei: {
     id: 'wang_yifei',
@@ -93,14 +59,7 @@ export const HSK1_L15_SPEAKERS = {
     nameVi: 'Vương Nhất Phi',
     roleVi: 'Giáo viên tiếng Trung, người Bắc Kinh',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 117,
-      x: 15.6,
-      y: 8.0,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Cô Vương Nhất Phi (王一飞)',
-    } as CropRect,
+    avatarCrop: picture(117, 'cast', 15, 'Cô Vương Nhất Phi (王一飞)'),
   },
 };
 
@@ -1176,14 +1135,7 @@ export const HSK1_L15_TEXT_SLIDES = [
       meaningEn: 'Encouraging others to eat more is a part of Chinese dining culture that reflects the hospitality of Chinese people.',
       targetChar: '多吃点儿',
     },
-    sceneImage: {
-      page: 113,
-      x: 55.8,
-      y: 38.8,
-      w: 36.2,
-      h: 16.8,
-      alt: 'Bàn ăn thịnh soạn với cơm trắng và bốn món ăn Trung Quốc hấp dẫn tại nhà Lý Văn',
-    } as CropRect,
+    sceneImage: picture(113, 'travel', 3, 'Bàn ăn thịnh soạn với cơm trắng và bốn món ăn Trung Quốc hấp dẫn tại nhà Lý Văn'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1293,14 +1245,7 @@ export const HSK1_L15_TEXT_SLIDES = [
     contextPinyin: 'Zài Lǐ Wén jiā, dàjiā biān chīfàn biān tánlùn jiàqī jìhuà.',
     contextVi: 'Tại nhà Lý Văn, mọi người vừa ăn cơm vừa trò chuyện về kế hoạch kỳ nghỉ.',
     contextEn: "At Li Wen's home, everyone was talking about their holiday plans while eating.",
-    sceneImage: {
-      page: 115,
-      x: 62.2,
-      y: 7.2,
-      w: 29.5,
-      h: 37.8,
-      alt: 'Hai điểm đến du lịch nổi tiếng Trung Quốc: cố đô Tây An (西安) và thủ đô Bắc Kinh (北京)',
-    } as CropRect,
+    sceneImage: picture(115, 'travel', 4, 'Hai điểm đến du lịch nổi tiếng Trung Quốc: cố đô Tây An (西安) và thủ đô Bắc Kinh (北京)'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1372,14 +1317,7 @@ export const HSK1_L15_TEXT_SLIDES = [
     contextPinyin: 'Zài jiàoshì wài, Bái Jiāyuè, Ānnī hé Wáng lǎoshī zài tánlùn qù Běijīng lǚyóu de shì.',
     contextVi: 'Ngoài phòng học, Bạch Gia Nguyệt, An Nhi và cô Vương đang trò chuyện về chuyến đi du lịch Bắc Kinh.',
     contextEn: 'Outside the classroom, Bai Jiayue, Annie, and Ms. Wang were talking about traveling to Beijing.',
-    sceneImage: {
-      page: 116,
-      x: 9.4,
-      y: 38.6,
-      w: 75.4,
-      h: 44.2,
-      alt: 'Toàn cảnh kiến trúc sao biển khổng lồ của Sân bay Quốc tế Đại Hưng Bắc Kinh (北京大兴国际机场)',
-    } as CropRect,
+    sceneImage: picture(116, 'travel', 5, 'Toàn cảnh kiến trúc sao biển khổng lồ của Sân bay Quốc tế Đại Hưng Bắc Kinh (北京大兴国际机场)'),
     layoutStyle: 'top-banner' as const,
     turns: [
       {
@@ -1573,14 +1511,7 @@ export const HSK1_L15_TONGUE_TWISTER = {
     titleZh: '北京欢迎你 · 学习小结（13～15课）',
     titleEn: 'Beijing Welcomes You · Learning Summary (Lessons 13–15)',
     titleVi: 'Bắc Kinh chào đón bạn (北京欢迎你) & Tổng kết Bài 13–15',
-    easelCrop: {
-      page: 119,
-      x: 15.4,
-      y: 47.0,
-      w: 56.1,
-      h: 24.2,
-      alt: '小语的彩蛋 15-1: 北京欢迎你 Beijing Welcomes You',
-    } as CropRect,
+    easelCrop: diagram(119, { kind: 'bonus', lesson: 15 }, '小语的彩蛋 15-1: 北京欢迎你 Beijing Welcomes You'),
     tones: [
       {
         tone: 1,

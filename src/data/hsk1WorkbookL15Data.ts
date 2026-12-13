@@ -1,3 +1,4 @@
+import { picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 /* ============================================================================
@@ -6,7 +7,6 @@ import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
  * ============================================================================ */
 export const HSK1_WB_L15_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 15,
-  imageFolder: 'hsk1-wb-lesson15',
   titleZh: '大兴机场见！',
   titlePinyin: 'Dàxīng Jīchǎng jiàn!',
   titleEn: 'See you at Daxing Airport!',
@@ -210,36 +210,15 @@ export const HSK1_WB_L15_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 114,
-              x: 18.2,
-              y: 57.2,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Ấm trà và hai tách trà trên khay gỗ',
-            },
+            crop: picture(114, 'words15', 2, 'Ấm trà và hai tách trà trên khay gỗ'),
           },
           {
             key: 'B',
-            crop: {
-              page: 114,
-              x: 43.0,
-              y: 57.2,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Hai bé gái ngồi trên bãi cỏ ăn táo',
-            },
+            crop: picture(114, 'words15', 3, 'Hai bé gái ngồi trên bãi cỏ ăn táo'),
           },
           {
             key: 'C',
-            crop: {
-              page: 114,
-              x: 67.8,
-              y: 57.2,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Một tách cà phê latte trên bàn',
-            },
+            crop: picture(114, 'words15', 4, 'Một tách cà phê latte trên bàn'),
           },
         ],
         correctKey: 'A',
@@ -252,36 +231,15 @@ export const HSK1_WB_L15_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 114,
-              x: 18.2,
-              y: 70.3,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Các bạn nhỏ chuẩn bị lên xe ô tô trắng',
-            },
+            crop: picture(114, 'words15', 5, 'Các bạn nhỏ chuẩn bị lên xe ô tô trắng'),
           },
           {
             key: 'B',
-            crop: {
-              page: 114,
-              x: 43.0,
-              y: 70.3,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Hành khách đi cầu thang lên máy bay',
-            },
+            crop: picture(114, 'words15', 6, 'Hành khách đi cầu thang lên máy bay'),
           },
           {
             key: 'C',
-            crop: {
-              page: 114,
-              x: 67.8,
-              y: 70.3,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Cô gái bước lên xe buýt màu hồng',
-            },
+            crop: picture(114, 'words15', 7, 'Cô gái bước lên xe buýt màu hồng'),
           },
         ],
         correctKey: 'B',
@@ -294,36 +252,15 @@ export const HSK1_WB_L15_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 114,
-              x: 18.2,
-              y: 83.3,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Hai mẹ con ngồi đọc sách trên sàn nhà',
-            },
+            crop: picture(114, 'words15', 8, 'Hai mẹ con ngồi đọc sách trên sàn nhà'),
           },
           {
             key: 'B',
-            crop: {
-              page: 114,
-              x: 43.0,
-              y: 83.3,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Nhóm đồng nghiệp họp quanh bàn làm việc',
-            },
+            crop: picture(114, 'words15', 9, 'Nhóm đồng nghiệp họp quanh bàn làm việc'),
           },
           {
             key: 'C',
-            crop: {
-              page: 114,
-              x: 67.8,
-              y: 83.3,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Gia đình quây quần ăn cơm tối quanh bàn ăn',
-            },
+            crop: picture(114, 'words05', 11, 'Gia đình quây quần ăn cơm tối quanh bàn ăn'),
           },
         ],
         correctKey: 'C',
@@ -360,50 +297,22 @@ export const HSK1_WB_L15_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 115,
-          x: 23.0,
-          y: 63.2,
-          w: 21.5,
-          h: 9.0,
-          alt: 'Hai người bắt tay chào hỏi nhau',
-        },
+        crop: picture(115, 'vocabulary', 13, 'Hai người bắt tay chào hỏi nhau'),
         captionVi: 'Bắt tay chào hỏi (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 115,
-          x: 63.4,
-          y: 63.2,
-          w: 21.7,
-          h: 9.0,
-          alt: 'Khay thưởng trà gồm ấm trà trắng và các chén trà',
-        },
+        crop: picture(115, 'words15', 10, 'Khay thưởng trà gồm ấm trà trắng và các chén trà'),
         captionVi: 'Thưởng thức các loại trà',
       },
       {
         key: 'C',
-        crop: {
-          page: 115,
-          x: 22.1,
-          y: 75.3,
-          w: 21.7,
-          h: 9.0,
-          alt: 'Toàn cảnh thành phố Bắc Kinh với nhiều tòa nhà cao tầng',
-        },
+        crop: picture(115, 'words15', 11, 'Toàn cảnh thành phố Bắc Kinh với nhiều tòa nhà cao tầng'),
         captionVi: 'Thành phố Bắc Kinh',
       },
       {
         key: 'D',
-        crop: {
-          page: 115,
-          x: 63.3,
-          y: 75.3,
-          w: 21.7,
-          h: 9.0,
-          alt: 'Người đàn ông đang chọn mua quần áo trong cửa hàng',
-        },
+        crop: picture(115, 'words15', 12, 'Người đàn ông đang chọn mua quần áo trong cửa hàng'),
         captionVi: 'Mua quần áo ở cửa hàng',
       },
     ],
@@ -503,50 +412,22 @@ export const HSK1_WB_L15_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 117,
-          x: 24.5,
-          y: 22.2,
-          w: 17.0,
-          h: 9.2,
-          alt: 'Cô gái đang cầm sách đọc',
-        },
+        crop: picture(117, 'words04', 7, 'Cô gái đang cầm sách đọc'),
         captionVi: 'Đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 117,
-          x: 62.1,
-          y: 22.2,
-          w: 21.6,
-          h: 9.0,
-          alt: 'Đu quay ngựa gỗ rực rỡ trong khu vui chơi',
-        },
+        crop: picture(117, 'words15', 13, 'Đu quay ngựa gỗ rực rỡ trong khu vui chơi'),
         captionVi: 'Khu vui chơi giải trí',
       },
       {
         key: 'C',
-        crop: {
-          page: 117,
-          x: 21.3,
-          y: 34.4,
-          w: 21.6,
-          h: 9.0,
-          alt: 'Trang vở tập viết chữ Hán có phiên âm',
-        },
+        crop: picture(117, 'words15', 14, 'Trang vở tập viết chữ Hán có phiên âm'),
         captionVi: 'Tập viết chữ Hán',
       },
       {
         key: 'D',
-        crop: {
-          page: 117,
-          x: 62.1,
-          y: 34.4,
-          w: 21.6,
-          h: 9.0,
-          alt: 'Gia đình năm người ngồi trên ghế sofa',
-        },
+        crop: picture(117, 'words15', 15, 'Gia đình năm người ngồi trên ghế sofa'),
         captionVi: 'Gia đình năm người',
       },
     ],

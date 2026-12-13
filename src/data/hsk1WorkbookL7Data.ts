@@ -1,3 +1,4 @@
+import { diagram, picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 /* ============================================================================
@@ -5,7 +6,6 @@ import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
  * ============================================================================ */
 export const HSK1_WB_L7_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 7,
-  imageFolder: 'hsk1-wb-lesson7',
   titleZh: '我晚上六点半下班',
   titlePinyin: 'Wǒ wǎnshang liù diǎn bàn xiàbān',
   titleEn: "I'll finish work at 6:30 in the evening",
@@ -135,15 +135,15 @@ export const HSK1_WB_L7_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 42, x: 19.0, y: 56.9, w: 21.8, h: 9.0, alt: 'Đồng hồ báo thức chỉ 2 giờ 25' },
+            crop: diagram(42, { kind: 'clock', hour: 2, minute: 25, style: 'alarm' }, 'Đồng hồ báo thức chỉ 2 giờ 25'),
           },
           {
             key: 'B',
-            crop: { page: 42, x: 43.8, y: 56.9, w: 21.8, h: 9.0, alt: 'Đồng hồ treo tường xanh chỉ 8 giờ 10' },
+            crop: diagram(42, { kind: 'clock', hour: 8, minute: 10, style: 'blue' }, 'Đồng hồ treo tường xanh chỉ 8 giờ 10'),
           },
           {
             key: 'C',
-            crop: { page: 42, x: 68.7, y: 56.9, w: 21.8, h: 9.0, alt: 'Đồng hồ báo thức chỉ đúng 8 giờ (八点)' },
+            crop: diagram(42, { kind: 'clock', hour: 8, minute: 0, style: 'alarm' }, 'Đồng hồ báo thức chỉ đúng 8 giờ (八点)'),
           },
         ],
         correctKey: 'C',
@@ -156,15 +156,15 @@ export const HSK1_WB_L7_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 42, x: 19.0, y: 70.0, w: 21.8, h: 9.0, alt: 'Học sinh giơ tay phát biểu trong lớp (上课)' },
+            crop: picture(42, 'words06', 13, 'Học sinh giơ tay phát biểu trong lớp (上课)'),
           },
           {
             key: 'B',
-            crop: { page: 42, x: 43.8, y: 70.0, w: 21.8, h: 9.0, alt: 'Đá bóng trên sân cỏ (踢足球)' },
+            crop: picture(42, 'words06', 14, 'Đá bóng trên sân cỏ (踢足球)'),
           },
           {
             key: 'C',
-            crop: { page: 42, x: 68.7, y: 70.0, w: 21.8, h: 9.0, alt: 'Làm việc tại bàn làm việc (工作)' },
+            crop: picture(42, 'words06', 15, 'Làm việc tại bàn làm việc (工作)'),
           },
         ],
         correctKey: 'A',
@@ -177,15 +177,15 @@ export const HSK1_WB_L7_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 42, x: 19.0, y: 83.2, w: 21.8, h: 9.0, alt: 'Hát và đánh đàn guitar (唱歌)' },
+            crop: picture(42, 'words06', 16, 'Hát và đánh đàn guitar (唱歌)'),
           },
           {
             key: 'B',
-            crop: { page: 42, x: 43.8, y: 83.2, w: 21.8, h: 9.0, alt: 'Em bé vẽ tranh (画画儿)' },
+            crop: picture(42, 'words06', 17, 'Em bé vẽ tranh (画画儿)'),
           },
           {
             key: 'C',
-            crop: { page: 42, x: 68.7, y: 83.2, w: 21.8, h: 9.0, alt: 'Người phụ nữ chọn mua rau củ ở chợ (买菜)' },
+            crop: picture(42, 'words06', 18, 'Người phụ nữ chọn mua rau củ ở chợ (买菜)'),
           },
         ],
         correctKey: 'C',
@@ -224,22 +224,22 @@ export const HSK1_WB_L7_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: { page: 43, x: 22.0, y: 63.4, w: 22.0, h: 9.2, alt: 'Bắt tay chào hỏi (ví dụ)' },
+        crop: picture(43, 'vocabulary', 13, 'Bắt tay chào hỏi (ví dụ)'),
         captionVi: 'Bắt tay chào hỏi (Ví dụ)',
       },
       {
         key: 'B',
-        crop: { page: 43, x: 63.0, y: 63.4, w: 21.8, h: 9.2, alt: 'Đồng hồ báo thức chỉ 7 giờ 15' },
+        crop: diagram(43, { kind: 'clock', hour: 7, minute: 15, style: 'alarm' }, 'Đồng hồ báo thức chỉ 7 giờ 15'),
         captionVi: 'Đồng hồ chỉ 7 giờ 15',
       },
       {
         key: 'C',
-        crop: { page: 43, x: 22.0, y: 75.5, w: 21.8, h: 9.2, alt: 'Xửng bánh bao (包子)' },
+        crop: picture(43, 'words06', 19, 'Xửng bánh bao (包子)'),
         captionVi: 'Bánh bao hấp',
       },
       {
         key: 'D',
-        crop: { page: 43, x: 63.0, y: 75.5, w: 21.8, h: 9.2, alt: 'Xe taxi màu vàng (出租车)' },
+        crop: picture(43, 'words06', 20, 'Xe taxi màu vàng (出租车)'),
         captionVi: 'Xe taxi',
       },
     ],
@@ -341,22 +341,22 @@ export const HSK1_WB_L7_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 45, x: 26.5, y: 22.8, w: 14.5, h: 9.0, alt: 'Đọc sách (ví dụ)' },
+        crop: picture(45, 'words04', 7, 'Đọc sách (ví dụ)'),
         captionVi: 'Đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: { page: 45, x: 62.6, y: 22.6, w: 21.8, h: 9.0, alt: 'Mua sắm trong siêu thị (超市)' },
+        crop: picture(45, 'words07', 1, 'Mua sắm trong siêu thị (超市)'),
         captionVi: 'Đi siêu thị mua đồ',
       },
       {
         key: 'C',
-        crop: { page: 45, x: 21.8, y: 34.6, w: 21.8, h: 9.0, alt: 'Đồng hồ báo thức chỉ 7 giờ đúng' },
+        crop: diagram(45, { kind: 'clock', hour: 7, minute: 0, style: 'alarm' }, 'Đồng hồ báo thức chỉ 7 giờ đúng'),
         captionVi: 'Đồng hồ chỉ 7:00',
       },
       {
         key: 'D',
-        crop: { page: 45, x: 62.6, y: 34.6, w: 21.8, h: 9.0, alt: 'Giờ học trên lớp (上课)' },
+        crop: picture(45, 'words02', 18, 'Giờ học trên lớp (上课)'),
         captionVi: 'Đang lên lớp',
       },
     ],

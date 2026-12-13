@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L12_META = {
@@ -12,14 +13,7 @@ export const HSK1_L12_META = {
   titleVi: 'Hôm qua tuyết rơi rồi',
 };
 
-export const HSK1_L12_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 88,
-  x: 7.4,
-  y: 41.7,
-  w: 7.6,
-  h: 5.6,
-  alt: 'AI Tiểu Ngữ (小语讲堂)',
-};
+export const HSK1_L12_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(88, 'cast', 16, 'AI Tiểu Ngữ (小语讲堂)');
 
 export const HSK1_L12_SPEAKERS = {
   wang_yixue: {
@@ -29,14 +23,7 @@ export const HSK1_L12_SPEAKERS = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Chị gái của Vương Nhất Phi · Nhân viên công ty',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 87,
-      x: 15.2,
-      y: 41.2,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Vương Nhất Tuyết (王一雪)',
-    } as CropRect,
+    avatarCrop: picture(87, 'cast', 5, 'Vương Nhất Tuyết (王一雪)'),
   },
   wang_yifei: {
     id: 'wang_yifei',
@@ -45,14 +32,7 @@ export const HSK1_L12_SPEAKERS = {
     nameVi: 'Vương Nhất Phi',
     roleVi: 'Giáo viên tiếng Trung · Em gái của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 87,
-      x: 15.2,
-      y: 49.6,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Vương Nhất Phi (王一飞)',
-    } as CropRect,
+    avatarCrop: picture(87, 'cast', 15, 'Vương Nhất Phi (王一飞)'),
   },
   yang_tongle: {
     id: 'yang_tongle',
@@ -61,14 +41,7 @@ export const HSK1_L12_SPEAKERS = {
     nameVi: 'Dương Đồng Lạc',
     roleVi: 'Đồng nghiệp cùng công ty của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 89,
-      x: 15.1,
-      y: 46.5,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Dương Đồng Lạc (杨同乐)',
-    } as CropRect,
+    avatarCrop: picture(89, 'cast', 7, 'Dương Đồng Lạc (杨同乐)'),
   },
   hu_yisheng: {
     id: 'hu_yisheng',
@@ -77,14 +50,7 @@ export const HSK1_L12_SPEAKERS = {
     nameVi: 'Bác sĩ Hồ',
     roleVi: 'Bác sĩ tại bệnh viện',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 91,
-      x: 15.8,
-      y: 16.2,
-      w: 6.0,
-      h: 4.4,
-      alt: 'Bác sĩ Hồ (胡医生)',
-    } as CropRect,
+    avatarCrop: picture(91, 'cast', 10, 'Bác sĩ Hồ (胡医生)'),
   },
 };
 
@@ -1135,14 +1101,7 @@ export const HSK1_L12_TEXT_SLIDES = [
     contextPinyin: 'Wáng Yīxuě gěi Wáng Yīfēi dǎ diànhuà, xúnwèn Wáng Yīfēi nàbiān de qíngkuàng.',
     contextVi: 'Vương Nhất Tuyết gọi điện thoại cho Vương Nhất Phi hỏi thăm tình hình bên đó.',
     contextEn: 'Wang Yixue was calling Wang Yifei to ask about the situation on her end.',
-    sceneImage: {
-      page: 87,
-      x: 50.6,
-      y: 40.9,
-      w: 39.4,
-      h: 35.1,
-      alt: 'Vương Nhất Phi đứng bên khung cửa sổ trời đang mưa để nghe điện thoại của chị gái',
-    } as CropRect,
+    sceneImage: picture(87, 'shopping', 6, 'Vương Nhất Phi đứng bên khung cửa sổ trời đang mưa để nghe điện thoại của chị gái'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1261,14 +1220,7 @@ export const HSK1_L12_TEXT_SLIDES = [
     contextPinyin: 'Zài gōngsī diàntī lǐ, Wáng Yīxuě hé Yáng Tónglè zài liáotiānr.',
     contextVi: 'Trong thang máy công ty, Vương Nhất Tuyết và Dương Đồng Lạc đang trò chuyện.',
     contextEn: 'In the company elevator, Wang Yixue and Yang Tongle were chatting.',
-    sceneImage: {
-      page: 89,
-      x: 51.3,
-      y: 38.7,
-      w: 38.9,
-      h: 33.7,
-      alt: 'Vương Nhất Tuyết hỏi thăm Dương Đồng Lạc đang đeo khẩu trang và ho trong thang máy công ty',
-    } as CropRect,
+    sceneImage: picture(89, 'health', 1, 'Vương Nhất Tuyết hỏi thăm Dương Đồng Lạc đang đeo khẩu trang và ho trong thang máy công ty'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1366,14 +1318,7 @@ export const HSK1_L12_TEXT_SLIDES = [
       meaningEn: 'Chinese people like drinking warm water and believe that it is healthier.',
       targetChar: '喝些热水',
     },
-    sceneImage: {
-      page: 91,
-      x: 54.8,
-      y: 19.2,
-      w: 37.7,
-      h: 15.2,
-      alt: 'Dương Đồng Lạc ngồi trong phòng khám bệnh viện trao đổi với Bác sĩ Hồ',
-    } as CropRect,
+    sceneImage: picture(91, 'health', 2, 'Dương Đồng Lạc ngồi trong phòng khám bệnh viện trao đổi với Bác sĩ Hồ'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1559,14 +1504,7 @@ export const HSK1_L12_TONGUE_TWISTER = {
     titleZh: '学习小结（第10～12课）',
     titleEn: 'Learning Summary (Lessons 10–12)',
     titleVi: 'Tổng kết trọng tâm Bài 10–12 & Văn hóa “喝些热水” (Trang 093–094)',
-    easelCrop: {
-      page: 93,
-      x: 12.0,
-      y: 22.0,
-      w: 74.0,
-      h: 26.0,
-      alt: 'Tiểu Ngữ, ví dụ đóng vai khám bệnh và tiêu đề 学习小结 (10~12课)',
-    } as CropRect,
+    easelCrop: diagram(93, { kind: 'bonus', lesson: 12 }, 'Tiểu Ngữ, ví dụ đóng vai khám bệnh và tiêu đề 学习小结 (10~12课)'),
     tones: [
       { tone: 1, mark: '非主谓句 (Câu phi chủ vị)', hanzi: '下雨了 / 下雪了', meaningVi: 'Không cần chủ ngữ, dùng rất tự nhiên khi tả thời tiết & cảm thán' },
       { tone: 2, mark: '语气助词“了(1)” (Tình huống mới)', hanzi: '我去上课了', meaningVi: 'Phủ định dùng “没” và BỎ “了” ở cuối câu (没起床呢)' },

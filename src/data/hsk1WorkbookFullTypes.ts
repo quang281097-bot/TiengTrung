@@ -1,8 +1,5 @@
-import type { CropRect } from './hsk1Lesson1Data';
+import { type Hsk1Picture } from './hsk1Art';
 import type { WbPictureCard } from './hsk1WorkbookL1Data';
-
-export const HSK1_WB_FULL_PAGE_WIDTH = 978;
-export const HSK1_WB_FULL_PAGE_HEIGHT = 1417.5;
 
 export type Hsk1WbClassroomTableRow = {
   col1Zh: string;
@@ -52,7 +49,7 @@ export type Hsk1WbPicChoiceItem = {
   transcriptZh: string;
   transcriptPinyin: string;
   transcriptVi: string;
-  options: { key: 'A' | 'B' | 'C'; crop: CropRect }[];
+  options: { key: 'A' | 'B' | 'C'; crop: Hsk1Picture }[];
   correctKey: 'A' | 'B' | 'C';
 };
 
@@ -77,7 +74,7 @@ export type Hsk1WbListenQuestionItem = {
 
 export type Hsk1WbSharedPic = {
   key: 'A' | 'B' | 'C' | 'D';
-  crop: CropRect;
+  crop: Hsk1Picture;
   captionVi?: string;
 };
 
@@ -137,7 +134,6 @@ export type Hsk1WbReadCompItem = {
 
 export type Hsk1WorkbookFullLessonData = {
   lessonNumber: number;
-  imageFolder: string;
   titleZh: string;
   titlePinyin: string;
   titleEn: string;

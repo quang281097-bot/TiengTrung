@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L11_META = {
@@ -12,14 +13,7 @@ export const HSK1_L11_META = {
   titleVi: 'Tôi đang học đại học',
 };
 
-export const HSK1_L11_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 80,
-  x: 7.8,
-  y: 7.7,
-  w: 7.6,
-  h: 5.7,
-  alt: 'AI Tiểu Ngữ (小语讲堂)',
-};
+export const HSK1_L11_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(80, 'cast', 16, 'AI Tiểu Ngữ (小语讲堂)');
 
 export const HSK1_L11_SPEAKERS = {
   wang_yifei: {
@@ -29,14 +23,7 @@ export const HSK1_L11_SPEAKERS = {
     nameVi: 'Vương Nhất Phi',
     roleVi: 'Giáo viên tiếng Trung, bạn của Lý Văn',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 79,
-      x: 15.0,
-      y: 24.0,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Vương Nhất Phi (王一飞)',
-    } as CropRect,
+    avatarCrop: picture(79, 'cast', 15, 'Vương Nhất Phi (王一飞)'),
   },
   li_wen: {
     id: 'li_wen',
@@ -45,14 +32,7 @@ export const HSK1_L11_SPEAKERS = {
     nameVi: 'Lý Văn',
     roleVi: 'Sinh viên đại học ngành y, bạn của Vương Nhất Phi',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 79,
-      x: 15.0,
-      y: 31.8,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Lý Văn (李文)',
-    } as CropRect,
+    avatarCrop: picture(79, 'cast', 3, 'Lý Văn (李文)'),
   },
   liu_ming: {
     id: 'liu_ming',
@@ -61,14 +41,7 @@ export const HSK1_L11_SPEAKERS = {
     nameVi: 'Lưu Minh',
     roleVi: 'Bác sĩ, bố của Lưu Tiểu Tuyết và Tiểu Minh',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 83,
-      x: 14.8,
-      y: 17.5,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Lưu Minh (刘明)',
-    } as CropRect,
+    avatarCrop: picture(83, 'cast', 6, 'Lưu Minh (刘明)'),
   },
   liu_xiaoxue: {
     id: 'liu_xiaoxue',
@@ -77,14 +50,7 @@ export const HSK1_L11_SPEAKERS = {
     nameVi: 'Lưu Tiểu Tuyết',
     roleVi: 'Con gái của Lưu Minh, chị gái của Tiểu Minh',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 83,
-      x: 14.8,
-      y: 25.9,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Lưu Tiểu Tuyết (刘小雪)',
-    } as CropRect,
+    avatarCrop: picture(83, 'cast', 8, 'Lưu Tiểu Tuyết (刘小雪)'),
   },
 };
 
@@ -1301,14 +1267,7 @@ export const HSK1_L11_TEXT_SLIDES = [
       meaningEn: 'Affirmative-negative questions (“x+不/没+x”) already ask a question, so never add “吗” at the end.',
       targetChar: 'x + 不/没 + x',
     },
-    sceneImage: {
-      page: 79,
-      x: 54.2,
-      y: 38.8,
-      w: 38.0,
-      h: 20.0,
-      alt: 'Lý Văn đang ngồi trên xe ô tô nghe điện thoại tìm đường tới nhà hàng',
-    } as CropRect,
+    sceneImage: picture(79, 'shopping', 3, 'Lý Văn đang ngồi trên xe ô tô nghe điện thoại tìm đường tới nhà hàng'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1414,14 +1373,7 @@ export const HSK1_L11_TEXT_SLIDES = [
     contextPinyin: 'Zài fàndiàn li, Wáng Yīfēi hé Lǐ Wén jiànmiàn hòu liáotiānr.',
     contextVi: 'Trong nhà hàng, Vương Nhất Phi và Lý Văn trò chuyện sau khi gặp nhau.',
     contextEn: 'After meeting at the restaurant, Wang Yifei and Li Wen were chatting.',
-    sceneImage: {
-      page: 81,
-      x: 55.6,
-      y: 26.2,
-      w: 35.0,
-      h: 17.6,
-      alt: 'Lý Văn đang chăm chú học bài ngành y tại bàn học đại học',
-    } as CropRect,
+    sceneImage: picture(81, 'shopping', 4, 'Lý Văn đang chăm chú học bài ngành y tại bàn học đại học'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1533,14 +1485,7 @@ export const HSK1_L11_TEXT_SLIDES = [
     contextPinyin: 'Xīngqīliù zǎoshang, Liú Míng yào qù yīyuàn jiābān, chūmén qián hé nǚ’ér duìhuà.',
     contextVi: 'Sáng thứ Bảy, Lưu Minh định đến bệnh viện làm thêm giờ; trước khi ra khỏi nhà anh trò chuyện với con gái.',
     contextEn: 'On Saturday morning, Liu Ming was going to the hospital to work overtime. Before leaving, he talked with his daughter.',
-    sceneImage: {
-      page: 83,
-      x: 47.0,
-      y: 7.5,
-      w: 45.5,
-      h: 24.7,
-      alt: 'Lưu Minh trò chuyện với con gái Lưu Tiểu Tuyết về em trai vẫn đang ngủ trên giường',
-    } as CropRect,
+    sceneImage: picture(83, 'shopping', 5, 'Lưu Minh trò chuyện với con gái Lưu Tiểu Tuyết về em trai vẫn đang ngủ trên giường'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1721,14 +1666,7 @@ export const HSK1_L11_TONGUE_TWISTER = {
     titleZh: '双人活动：互相问答做不做某事',
     titleEn: 'Pair Work & Core Grammar Patterns (Lesson 11)',
     titleVi: 'Luyện hội thoại đôi (小语的例子) & Hệ thống 3 mẫu câu trọng tâm Bài 11',
-    easelCrop: {
-      page: 85,
-      x: 14.0,
-      y: 64.5,
-      w: 76.5,
-      h: 20.0,
-      alt: 'Hoạt động đôi trên lớp (课堂活动 · 双人活动) và ví dụ mẫu của Tiểu Ngữ (小语的例子)',
-    } as CropRect,
+    easelCrop: diagram(85, { kind: 'bonus', lesson: 11 }, 'Hoạt động đôi trên lớp (课堂活动 · 双人活动) và ví dụ mẫu của Tiểu Ngữ (小语的例子)'),
     tones: [
       { tone: 1, mark: 'Hành động đang diễn ra', hanzi: '在/正在 + V (+ 呢)', meaningVi: '我读大学呢 / 正在找呢 / 在睡觉 (Phủ định dùng 没)' },
       { tone: 2, mark: 'Câu hỏi chính phản', hanzi: 'x + 不/没 + x', meaningVi: '是不是 / 去不去 / 忙不忙 / 开车没开车 (Không thêm 吗)' },

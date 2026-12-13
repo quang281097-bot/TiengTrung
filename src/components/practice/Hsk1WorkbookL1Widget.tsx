@@ -1,37 +1,45 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
-import type { CropRect } from '../../data/hsk1Lesson1Data';
-import {
-  HSK1_WB_L1_DATA,
-  HSK1_WB_L1_PAGE_HEIGHT,
-  HSK1_WB_L1_PAGE_WIDTH,
-} from '../../data/hsk1WorkbookL1Data';
+import { HSK1_WB_L1_DATA } from '../../data/hsk1WorkbookL1Data';
 import type { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import Hsk1ImageCrop from './Hsk1ImageCrop';
 import SpeakButton from './SpeakButton';
 
-function WorkbookCrop({ crop, className = '' }: { crop: CropRect; className?: string }) {
-  const aspect = (crop.w * HSK1_WB_L1_PAGE_WIDTH) / (crop.h * HSK1_WB_L1_PAGE_HEIGHT);
-  const src = `/lessons/hsk1-wb-lesson1/page-${String(crop.page).padStart(3, '0')}.webp`;
+function ToneChart() {
+  const { alt, contours } = HSK1_WB_L1_DATA.pronunciation.part3Tones.toneChart;
+  const arrowId = useId();
+  const pitchY = (level: number) => 40 + (5 - level) * 23;
+
   return (
-    <div
-      className={`tb-crop tb-ex-crop${className ? ` ${className}` : ''}`}
-      style={{ aspectRatio: `${aspect}` }}
-    >
-      <img
-        src={src}
-        alt={crop.alt}
-        loading="lazy"
-        style={{
-          width: `${(100 / crop.w) * 100}%`,
-          height: `${(100 / crop.h) * 100}%`,
-          left: `${(-crop.x / crop.w) * 100}%`,
-          top: `${(-crop.y / crop.h) * 100}%`,
-        }}
-      />
-    </div>
+    <svg className="tb-wb-tone-chart" viewBox="0 0 440 152" role="img" aria-label={alt}>
+      <defs>
+        <marker id={arrowId} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+          <path d="M0 0 L8 4 L0 8 Z" fill="#16675d" />
+        </marker>
+      </defs>
+      {[5, 4, 3, 2, 1].map((level) => (
+        <g key={level} transform={`translate(0 ${pitchY(level)})`}>
+          <text x="10" y="5" fill="#526674" fontSize="15">{level}</text>
+          <line x1="28" x2="425" stroke="#c8d6d3" strokeDasharray="3 3" />
+        </g>
+      ))}
+      {contours.map(({ label, pitch }, index) => (
+        <g key={label} transform={`translate(${45 + index * 100} 0)`}>
+          <text x="30" y="23" textAnchor="middle" lang="zh-CN" fontSize="18" fill="#253936">{label}</text>
+          <polyline
+            points={pitch.map((level, i) => `${(60 * i) / (pitch.length - 1)},${pitchY(level)}`).join(' ')}
+            fill="none"
+            stroke="#16675d"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+            markerEnd={`url(#${arrowId})`}
+          />
+        </g>
+      ))}
+    </svg>
   );
 }
 
@@ -140,7 +148,7 @@ export default function Hsk1WorkbookL1Widget({
   };
 
   return (
-    <section className="tb-wb-wrapper" aria-label="Sách bài tập HSK 1 Bài 1">
+    <section className="tb-wb-wrapper tb-wb-l1" aria-label="Sách bài tập HSK 1 Bài 1">
       <div className="tb-wb-hero">
         <span className="tb-section-kicker">Sách bài tập chuẩn · 新HSK教程 1 学练手册 (Trang {wb.pageRange})</span>
         <h3 className="tb-vocab-slide-title">
@@ -245,7 +253,7 @@ export default function Hsk1WorkbookL1Widget({
                 title={`Bấm để nghe: ${card.hanzi} (${card.pinyin})`}
               >
                 <div className="tb-wb-pic-thumb">
-                  <WorkbookCrop crop={card.crop} />
+                  <Hsk1ImageCrop className="tb-ex-crop" crop={card.crop} />
                 </div>
                 <div className="tb-wb-pic-caption">
                   {showPinyin && <span className="tb-ex-py">{card.pinyin}</span>}
@@ -352,9 +360,7 @@ export default function Hsk1WorkbookL1Widget({
             {showMeaning ? pronunciation.part3Tones.descVi : pronunciation.part3Tones.descEn}
           </p>
 
-          <div className="tb-wb-tone-chart">
-            <WorkbookCrop crop={pronunciation.part3Tones.toneChartCrop} />
-          </div>
+          <ToneChart />
 
           <p className="tb-ex-instruction" style={{ marginTop: 12 }}>
             <span className="tb-red-square" aria-hidden="true" />
@@ -408,7 +414,7 @@ export default function Hsk1WorkbookL1Widget({
                 title={`Bấm để nghe: ${card.hanzi} (${card.pinyin})`}
               >
                 <div className="tb-wb-pic-thumb">
-                  <WorkbookCrop crop={card.crop} />
+                  <Hsk1ImageCrop className="tb-ex-crop" crop={card.crop} />
                 </div>
                 <div className="tb-wb-pic-caption">
                   {showPinyin && <span className="tb-ex-py">{card.pinyin}</span>}
@@ -763,7 +769,7 @@ export default function Hsk1WorkbookL1Widget({
                   className={`tb-wb-ex5-pic-card${isCorrect ? ' is-correct' : ''}${isWrong ? ' is-wrong' : ''}`}
                 >
                   <div className="tb-wb-ex5-photo">
-                    <WorkbookCrop crop={pic.crop} />
+                    <Hsk1ImageCrop className="tb-ex-crop" crop={pic.crop} />
                   </div>
                   <div className="tb-wb-ex5-pick-row">
                     <span>{pic.label}:</span>

@@ -1,3 +1,4 @@
+import { picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 /* ============================================================================
@@ -6,7 +7,6 @@ import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
  * ============================================================================ */
 export const HSK1_WB_L14_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 14,
-  imageFolder: 'hsk1-wb-lesson14',
   titleZh: '我看了一个电影',
   titlePinyin: 'Wǒ kànle yí gè diànyǐng',
   titleEn: 'I watched a movie',
@@ -215,36 +215,15 @@ export const HSK1_WB_L14_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 105,
-              x: 18.0,
-              y: 57.5,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Người đàn ông đang viết bài tại bàn học',
-            },
+            crop: picture(105, 'words13', 19, 'Người đàn ông đang viết bài tại bàn học'),
           },
           {
             key: 'B',
-            crop: {
-              page: 105,
-              x: 42.8,
-              y: 57.5,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Nhóm bạn ngồi trên sofa trò chuyện',
-            },
+            crop: picture(105, 'words13', 20, 'Nhóm bạn ngồi trên sofa trò chuyện'),
           },
           {
             key: 'C',
-            crop: {
-              page: 105,
-              x: 67.6,
-              y: 57.5,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Người phụ nữ đặt ngón tay lên môi ra hiệu im lặng',
-            },
+            crop: picture(105, 'words14', 1, 'Người phụ nữ đặt ngón tay lên môi ra hiệu im lặng'),
           },
         ],
         correctKey: 'C',
@@ -257,36 +236,15 @@ export const HSK1_WB_L14_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 105,
-              x: 18.0,
-              y: 70.6,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Cô gái ngồi đánh đàn ukulele',
-            },
+            crop: picture(105, 'words14', 2, 'Cô gái ngồi đánh đàn ukulele'),
           },
           {
             key: 'B',
-            crop: {
-              page: 105,
-              x: 42.8,
-              y: 70.6,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Ba người cùng xem điện thoại tại quán cà phê',
-            },
+            crop: picture(105, 'words14', 3, 'Ba người cùng xem điện thoại tại quán cà phê'),
           },
           {
             key: 'C',
-            crop: {
-              page: 105,
-              x: 67.6,
-              y: 70.6,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Bàn tay cầm bút viết chữ Hán trên giấy ô ly',
-            },
+            crop: picture(105, 'words14', 4, 'Bàn tay cầm bút viết chữ Hán trên giấy ô ly'),
           },
         ],
         correctKey: 'C',
@@ -299,36 +257,15 @@ export const HSK1_WB_L14_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 105,
-              x: 18.0,
-              y: 83.6,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Hai người đạp xe đạp trên đường rợp bóng cây',
-            },
+            crop: picture(105, 'words14', 5, 'Hai người đạp xe đạp trên đường rợp bóng cây'),
           },
           {
             key: 'B',
-            crop: {
-              page: 105,
-              x: 42.8,
-              y: 83.6,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Người đàn ông ngồi cạnh cửa sổ trên tàu hỏa',
-            },
+            crop: picture(105, 'words14', 6, 'Người đàn ông ngồi cạnh cửa sổ trên tàu hỏa'),
           },
           {
             key: 'C',
-            crop: {
-              page: 105,
-              x: 67.6,
-              y: 83.6,
-              w: 21.7,
-              h: 9.0,
-              alt: 'Cô gái đeo tai nghe ngồi trên tàu điện ngầm',
-            },
+            crop: picture(105, 'words14', 7, 'Cô gái đeo tai nghe ngồi trên tàu điện ngầm'),
           },
         ],
         correctKey: 'B',
@@ -365,50 +302,22 @@ export const HSK1_WB_L14_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 106,
-          x: 23.5,
-          y: 63.2,
-          w: 21.5,
-          h: 9.0,
-          alt: 'Hai người bắt tay chào hỏi nhau',
-        },
+        crop: picture(106, 'vocabulary', 13, 'Hai người bắt tay chào hỏi nhau'),
         captionVi: 'Bắt tay chào hỏi (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 106,
-          x: 64.2,
-          y: 63.2,
-          w: 21.6,
-          h: 9.0,
-          alt: 'Người đàn ông đang viết chữ bên cạnh máy tính xách tay',
-        },
+        crop: picture(106, 'words14', 8, 'Người đàn ông đang viết chữ bên cạnh máy tính xách tay'),
         captionVi: 'Viết chữ Hán',
       },
       {
         key: 'C',
-        crop: {
-          page: 106,
-          x: 23.3,
-          y: 75.3,
-          w: 21.6,
-          h: 9.0,
-          alt: 'Người đàn ông đeo tai nghe vươn vai thư giãn nghỉ ngơi',
-        },
+        crop: picture(106, 'words14', 9, 'Người đàn ông đeo tai nghe vươn vai thư giãn nghỉ ngơi'),
         captionVi: 'Nghỉ ngơi thư giãn',
       },
       {
         key: 'D',
-        crop: {
-          page: 106,
-          x: 64.2,
-          y: 75.3,
-          w: 21.6,
-          h: 9.0,
-          alt: 'Cô gái ngồi trên tàu hỏa xem phim trên điện thoại',
-        },
+        crop: picture(106, 'words14', 10, 'Cô gái ngồi trên tàu hỏa xem phim trên điện thoại'),
         captionVi: 'Xem phim trên điện thoại trên tàu hỏa',
       },
     ],
@@ -508,50 +417,22 @@ export const HSK1_WB_L14_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 108,
-          x: 25.0,
-          y: 22.2,
-          w: 17.0,
-          h: 9.2,
-          alt: 'Cô gái đang cầm sách đọc',
-        },
+        crop: picture(108, 'words04', 7, 'Cô gái đang cầm sách đọc'),
         captionVi: 'Đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 108,
-          x: 63.3,
-          y: 22.2,
-          w: 21.6,
-          h: 9.0,
-          alt: 'Trên tàu hỏa có ông lão đang ngủ và cậu bé đang đọc sách',
-        },
+        crop: picture(108, 'words14', 11, 'Trên tàu hỏa có ông lão đang ngủ và cậu bé đang đọc sách'),
         captionVi: 'Trên tàu hỏa: người đọc sách, người ngủ',
       },
       {
         key: 'C',
-        crop: {
-          page: 108,
-          x: 22.5,
-          y: 34.5,
-          w: 21.6,
-          h: 9.0,
-          alt: 'Người đàn ông bị ốm quấn chăn và lau mũi',
-        },
+        crop: picture(108, 'words14', 12, 'Người đàn ông bị ốm quấn chăn và lau mũi'),
         captionVi: 'Bị ốm ở nhà',
       },
       {
         key: 'D',
-        crop: {
-          page: 108,
-          x: 63.3,
-          y: 34.4,
-          w: 21.6,
-          h: 9.0,
-          alt: 'Người phụ nữ vừa nấu ăn trong bếp vừa nghe điện thoại',
-        },
+        crop: picture(108, 'words14', 13, 'Người phụ nữ vừa nấu ăn trong bếp vừa nghe điện thoại'),
         captionVi: 'Gọi điện mời bạn đến nhà',
       },
     ],

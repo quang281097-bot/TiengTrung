@@ -1,8 +1,8 @@
+import { picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 export const HSK1_WB_L8_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 8,
-  imageFolder: 'hsk1-wb-lesson8',
   titleZh: '我爸爸也在医院工作',
   titlePinyin: 'Wǒ bàba yě zài yīyuàn gōngzuò',
   titleEn: 'My father also works at a hospital',
@@ -259,36 +259,15 @@ export const HSK1_WB_L8_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 51,
-              x: 17.2,
-              y: 57.3,
-              w: 22.4,
-              h: 9.0,
-              alt: 'Nhóm học sinh ngồi học quanh bàn',
-            },
+            crop: picture(51, 'words07', 9, 'Nhóm học sinh ngồi học quanh bàn'),
           },
           {
             key: 'B',
-            crop: {
-              page: 51,
-              x: 42.1,
-              y: 57.3,
-              w: 22.4,
-              h: 9.0,
-              alt: 'Quầy bán rau củ tươi',
-            },
+            crop: picture(51, 'words07', 10, 'Quầy bán rau củ tươi'),
           },
           {
             key: 'C',
-            crop: {
-              page: 51,
-              x: 67.0,
-              y: 57.3,
-              w: 22.4,
-              h: 9.0,
-              alt: 'Bên trong hiệu sách nhiều kệ sách',
-            },
+            crop: picture(51, 'words07', 2, 'Bên trong hiệu sách nhiều kệ sách'),
           },
         ],
         correctKey: 'C',
@@ -301,36 +280,15 @@ export const HSK1_WB_L8_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 51,
-              x: 17.2,
-              y: 70.4,
-              w: 22.4,
-              h: 9.0,
-              alt: 'Con mèo ngồi trên bàn làm việc',
-            },
+            crop: picture(51, 'words07', 11, 'Con mèo ngồi trên bàn làm việc'),
           },
           {
             key: 'B',
-            crop: {
-              page: 51,
-              x: 42.1,
-              y: 70.4,
-              w: 22.4,
-              h: 9.0,
-              alt: 'Con mèo nằm dưới gầm bàn',
-            },
+            crop: picture(51, 'outings', 6, 'Con mèo nằm dưới gầm bàn'),
           },
           {
             key: 'C',
-            crop: {
-              page: 51,
-              x: 67.0,
-              y: 70.4,
-              w: 22.4,
-              h: 9.0,
-              alt: 'Con mèo ngồi trên ghế cạnh bàn',
-            },
+            crop: picture(51, 'words07', 12, 'Con mèo ngồi trên ghế cạnh bàn'),
           },
         ],
         correctKey: 'B',
@@ -343,36 +301,15 @@ export const HSK1_WB_L8_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 51,
-              x: 17.2,
-              y: 83.5,
-              w: 22.4,
-              h: 9.0,
-              alt: 'Người phụ nữ đang làm việc bận rộn ở bàn máy tính',
-            },
+            crop: picture(51, 'words07', 13, 'Người phụ nữ đang làm việc bận rộn ở bàn máy tính'),
           },
           {
             key: 'B',
-            crop: {
-              page: 51,
-              x: 42.1,
-              y: 83.5,
-              w: 22.4,
-              h: 9.0,
-              alt: 'Hai bố con đá bóng trên bãi cỏ',
-            },
+            crop: picture(51, 'words07', 14, 'Hai bố con đá bóng trên bãi cỏ'),
           },
           {
             key: 'C',
-            crop: {
-              page: 51,
-              x: 67.0,
-              y: 83.5,
-              w: 22.4,
-              h: 9.0,
-              alt: 'Người đàn ông đang ngủ trên giường',
-            },
+            crop: picture(51, 'words07', 15, 'Người đàn ông đang ngủ trên giường'),
           },
         ],
         correctKey: 'A',
@@ -409,50 +346,22 @@ export const HSK1_WB_L8_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 52,
-          x: 24.0,
-          y: 63.3,
-          w: 21.8,
-          h: 9.1,
-          alt: 'Hai người bắt tay chào hỏi',
-        },
+        crop: picture(52, 'vocabulary', 13, 'Hai người bắt tay chào hỏi'),
         captionVi: 'Bắt tay chào hỏi (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 52,
-          x: 65.0,
-          y: 63.3,
-          w: 21.8,
-          h: 9.1,
-          alt: 'Các gian hàng trong một siêu thị nhỏ',
-        },
+        crop: picture(52, 'words05', 6, 'Các gian hàng trong một siêu thị nhỏ'),
         captionVi: 'Siêu thị nhỏ',
       },
       {
         key: 'C',
-        crop: {
-          page: 52,
-          x: 24.0,
-          y: 75.5,
-          w: 21.8,
-          h: 9.1,
-          alt: 'Học sinh ăn cơm trưa ở căng tin trường',
-        },
+        crop: picture(52, 'words07', 16, 'Học sinh ăn cơm trưa ở căng tin trường'),
         captionVi: 'Ăn cơm trưa ở trường',
       },
       {
         key: 'D',
-        crop: {
-          page: 52,
-          x: 65.0,
-          y: 75.5,
-          w: 21.8,
-          h: 9.1,
-          alt: 'Người đàn ông ngồi đọc sách trong phòng',
-        },
+        crop: picture(52, 'words07', 17, 'Người đàn ông ngồi đọc sách trong phòng'),
         captionVi: 'Bố ở trong phòng',
       },
     ],
@@ -552,50 +461,22 @@ export const HSK1_WB_L8_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 54,
-          x: 24.0,
-          y: 23.1,
-          w: 21.5,
-          h: 9.0,
-          alt: 'Cô gái đang đọc sách',
-        },
+        crop: picture(54, 'words04', 7, 'Cô gái đang đọc sách'),
         captionVi: 'Đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 54,
-          x: 64.5,
-          y: 23.1,
-          w: 21.5,
-          h: 9.0,
-          alt: 'Chiếc điện thoại đặt trên bàn',
-        },
+        crop: picture(54, 'words07', 18, 'Chiếc điện thoại đặt trên bàn'),
         captionVi: 'Điện thoại trên bàn',
       },
       {
         key: 'C',
-        crop: {
-          page: 54,
-          x: 24.0,
-          y: 35.1,
-          w: 21.5,
-          h: 9.0,
-          alt: 'Các bác sĩ và y tá đang khám cho bệnh nhân trong bệnh viện',
-        },
+        crop: picture(54, 'words07', 19, 'Các bác sĩ và y tá đang khám cho bệnh nhân trong bệnh viện'),
         captionVi: 'Bác sĩ và bệnh nhân ở bệnh viện',
       },
       {
         key: 'D',
-        crop: {
-          page: 54,
-          x: 64.5,
-          y: 35.1,
-          w: 21.5,
-          h: 9.0,
-          alt: 'Cô gái đang vui vẻ ăn cơm trưa',
-        },
+        crop: picture(54, 'words07', 20, 'Cô gái đang vui vẻ ăn cơm trưa'),
         captionVi: 'Ăn cơm trưa',
       },
     ],

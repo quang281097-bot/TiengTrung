@@ -1005,6 +1005,17 @@
   background: #ffffff;
 }
 
+.tb-wb-l1 .tb-wb-pic-thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 5%;
+}
+
+.tb-wb-l1 .tb-wb-pic-thumb .tb-crop {
+  width: 94%;
+}
+
 .tb-wb-pic-caption {
   display: flex;
   flex-direction: column;
@@ -1110,6 +1121,8 @@
 }
 
 .tb-wb-tone-chart {
+  display: block;
+  width: 100%;
   max-width: 560px;
   margin: 12px auto 6px;
   border-radius: 12px;

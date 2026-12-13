@@ -2,46 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import type { CropRect } from '../../data/hsk1Lesson1Data';
-import {
-  HSK1_WB_PAGE_HEIGHT,
-  HSK1_WB_PAGE_WIDTH,
-  HSK1_WB_PHONETIC_LESSONS,
-} from '../../data/hsk1WorkbookL2L3Data';
+import { HSK1_WB_PHONETIC_LESSONS } from '../../data/hsk1WorkbookL2L3Data';
 import type { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import Hsk1ImageCrop from './Hsk1ImageCrop';
 import SpeakButton from './SpeakButton';
-
-function WorkbookCrop({
-  folder,
-  crop,
-  className = '',
-}: {
-  folder: string;
-  crop: CropRect;
-  className?: string;
-}) {
-  const aspect = (crop.w * HSK1_WB_PAGE_WIDTH) / (crop.h * HSK1_WB_PAGE_HEIGHT);
-  const src = `/lessons/${folder}/page-${String(crop.page).padStart(3, '0')}.webp`;
-  return (
-    <div
-      className={`tb-crop tb-ex-crop${className ? ` ${className}` : ''}`}
-      style={{ aspectRatio: `${aspect}` }}
-    >
-      <img
-        src={src}
-        alt={crop.alt}
-        loading="lazy"
-        style={{
-          width: `${(100 / crop.w) * 100}%`,
-          height: `${(100 / crop.h) * 100}%`,
-          left: `${(-crop.x / crop.w) * 100}%`,
-          top: `${(-crop.y / crop.h) * 100}%`,
-        }}
-      />
-    </div>
-  );
-}
 
 function WorkbookAudioBar({
   src,
@@ -340,7 +305,7 @@ export default function Hsk1WorkbookL2L3Widget({
                 title={`Bấm để nghe: ${card.hanzi} (${card.pinyin})`}
               >
                 <div className="tb-wb-pic-thumb">
-                  <WorkbookCrop folder={wb.imageFolder} crop={card.crop} />
+                  <Hsk1ImageCrop className="tb-ex-crop" crop={card.crop} />
                 </div>
                 <div className="tb-wb-pic-caption">
                   {showPinyin && <span className="tb-ex-py">{card.pinyin}</span>}
@@ -431,7 +396,7 @@ export default function Hsk1WorkbookL2L3Widget({
                           title={`Bấm để nghe: ${card.hanzi} (${card.pinyin})`}
                         >
                           <div className="tb-wb-pic-thumb">
-                            <WorkbookCrop folder={wb.imageFolder} crop={card.crop} />
+                            <Hsk1ImageCrop className="tb-ex-crop" crop={card.crop} />
                           </div>
                           <div className="tb-wb-pic-caption">
                             {showPinyin && <span className="tb-ex-py">{card.pinyin}</span>}
@@ -759,7 +724,7 @@ export default function Hsk1WorkbookL2L3Widget({
                   className={`tb-wb-ex5-pic-card${isCorrect ? ' is-correct' : ''}${isWrong ? ' is-wrong' : ''}`}
                 >
                   <div className="tb-wb-ex5-photo">
-                    <WorkbookCrop folder={wb.imageFolder} crop={pic.crop} />
+                    <Hsk1ImageCrop className="tb-ex-crop" crop={pic.crop} />
                   </div>
                   <div className="tb-wb-ex5-pick-row">
                     <span>{pic.label}:</span>

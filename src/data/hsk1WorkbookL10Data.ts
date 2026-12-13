@@ -1,3 +1,4 @@
+import { picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 /* ============================================================================
@@ -5,7 +6,6 @@ import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
  * ============================================================================ */
 export const HSK1_WB_L10_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 10,
-  imageFolder: 'hsk1-wb-lesson10',
   titleZh: '这儿的苹果真便宜！',
   titlePinyin: 'Zhèr de píngguǒ zhēn piányi!',
   titleEn: 'The apples here are really affordable!',
@@ -140,15 +140,15 @@ export const HSK1_WB_L10_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 69, x: 17.5, y: 56.8, w: 21.8, h: 9.0, alt: 'Bắp cải thảo' },
+            crop: picture(69, 'words09', 13, 'Bắp cải thảo'),
           },
           {
             key: 'B',
-            crop: { page: 69, x: 42.3, y: 56.8, w: 21.8, h: 9.0, alt: 'Quầy bán nhiều loại hoa quả' },
+            crop: picture(69, 'shopping', 1, 'Quầy bán nhiều loại hoa quả'),
           },
           {
             key: 'C',
-            crop: { page: 69, x: 67.3, y: 56.8, w: 21.8, h: 9.0, alt: 'Bánh mì vừng' },
+            crop: picture(69, 'words09', 14, 'Bánh mì vừng'),
           },
         ],
         correctKey: 'B',
@@ -161,15 +161,15 @@ export const HSK1_WB_L10_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 69, x: 17.5, y: 69.8, w: 21.8, h: 9.2, alt: 'Một đôi giày thể thao trắng' },
+            crop: picture(69, 'words09', 15, 'Một đôi giày thể thao trắng'),
           },
           {
             key: 'B',
-            crop: { page: 69, x: 42.3, y: 69.8, w: 21.8, h: 9.2, alt: 'Chồng sách buộc nơ' },
+            crop: picture(69, 'words09', 16, 'Chồng sách buộc nơ'),
           },
           {
             key: 'C',
-            crop: { page: 69, x: 67.3, y: 69.8, w: 21.8, h: 9.2, alt: 'Ba chiếc quần áo phơi trên dây' },
+            crop: picture(69, 'words09', 17, 'Ba chiếc quần áo phơi trên dây'),
           },
         ],
         correctKey: 'C',
@@ -182,15 +182,15 @@ export const HSK1_WB_L10_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 69, x: 17.5, y: 82.9, w: 21.8, h: 9.2, alt: 'Một đĩa salad rau quả' },
+            crop: picture(69, 'words09', 18, 'Một đĩa salad rau quả'),
           },
           {
             key: 'B',
-            crop: { page: 69, x: 42.3, y: 82.9, w: 21.8, h: 9.2, alt: 'Cô gái đang chọn mua cốc trên kệ' },
+            crop: picture(69, 'words09', 19, 'Cô gái đang chọn mua cốc trên kệ'),
           },
           {
             key: 'C',
-            crop: { page: 69, x: 67.3, y: 82.9, w: 21.8, h: 9.2, alt: 'Chiếc chăn trắng gấp gọn' },
+            crop: picture(69, 'words09', 20, 'Chiếc chăn trắng gấp gọn'),
           },
         ],
         correctKey: 'B',
@@ -227,22 +227,22 @@ export const HSK1_WB_L10_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: { page: 70, x: 24.0, y: 63.1, w: 20.5, h: 9.2, alt: 'Hai người bắt tay chào nhau' },
+        crop: picture(70, 'vocabulary', 13, 'Hai người bắt tay chào nhau'),
         captionVi: 'Hai người bắt tay chào hỏi (Ví dụ)',
       },
       {
         key: 'B',
-        crop: { page: 70, x: 64.4, y: 63.0, w: 22.0, h: 9.1, alt: 'Bốn quả táo đỏ trên đĩa' },
+        crop: picture(70, 'words10', 1, 'Bốn quả táo đỏ trên đĩa'),
         captionVi: 'Bốn quả táo đỏ trên đĩa',
       },
       {
         key: 'C',
-        crop: { page: 70, x: 23.5, y: 75.2, w: 21.5, h: 9.0, alt: 'Ba chiếc cốc nhiều màu sắc' },
+        crop: picture(70, 'words10', 2, 'Ba chiếc cốc nhiều màu sắc'),
         captionVi: 'Ba chiếc cốc nhiều màu',
       },
       {
         key: 'D',
-        crop: { page: 70, x: 64.5, y: 75.1, w: 22.0, h: 9.0, alt: 'Cô gái đang cầm xem điện thoại trong cửa hàng' },
+        crop: picture(70, 'words10', 3, 'Cô gái đang cầm xem điện thoại trong cửa hàng'),
         captionVi: 'Cô gái xem điện thoại trong cửa hàng',
       },
     ],
@@ -342,22 +342,22 @@ export const HSK1_WB_L10_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 72, x: 26.8, y: 22.3, w: 12.6, h: 9.2, alt: 'Cô gái đang đọc sách' },
+        crop: picture(72, 'words04', 7, 'Cô gái đang đọc sách'),
         captionVi: 'Cô gái đang đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: { page: 72, x: 66.5, y: 22.6, w: 14.2, h: 8.8, alt: 'Một giỏ táo đỏ' },
+        crop: picture(72, 'words10', 4, 'Một giỏ táo đỏ'),
         captionVi: 'Một giỏ táo đỏ',
       },
       {
         key: 'C',
-        crop: { page: 72, x: 25.5, y: 34.4, w: 14.0, h: 9.0, alt: 'Ba chiếc bánh bao trong xửng hấp' },
+        crop: picture(72, 'words10', 5, 'Ba chiếc bánh bao trong xửng hấp'),
         captionVi: 'Ba chiếc bánh bao trong xửng',
       },
       {
         key: 'D',
-        crop: { page: 72, x: 62.7, y: 34.3, w: 21.8, h: 9.1, alt: 'Cậu bé đang xem quần áo trong cửa hàng' },
+        crop: picture(72, 'words10', 6, 'Cậu bé đang xem quần áo trong cửa hàng'),
         captionVi: 'Bé trai xem quần áo trong cửa hàng',
       },
     ],

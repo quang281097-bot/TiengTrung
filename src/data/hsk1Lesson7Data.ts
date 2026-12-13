@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L7_META = {
@@ -12,14 +13,7 @@ export const HSK1_L7_META = {
   titleVi: 'Tôi tan làm lúc 6 giờ rưỡi tối',
 };
 
-export const HSK1_L7_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 51,
-  x: 55.0,
-  y: 7.0,
-  w: 6.4,
-  h: 4.6,
-  alt: 'AI Tiểu Ngữ (小语助力)',
-};
+export const HSK1_L7_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(51, 'cast', 16, 'AI Tiểu Ngữ (小语助力)');
 
 export const HSK1_L7_SPEAKERS = {
   bai_jiayue: {
@@ -29,14 +23,7 @@ export const HSK1_L7_SPEAKERS = {
     nameVi: 'Bạch Gia Nguyệt',
     roleVi: 'Lưu học sinh người Pháp',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 46,
-      x: 9.4,
-      y: 40.9,
-      w: 5.8,
-      h: 4.2,
-      alt: 'Bạch Gia Nguyệt (白家月)',
-    } as CropRect,
+    avatarCrop: picture(46, 'cast', 2, 'Bạch Gia Nguyệt (白家月)'),
   },
   anni: {
     id: 'anni',
@@ -45,14 +32,7 @@ export const HSK1_L7_SPEAKERS = {
     nameVi: 'Annie',
     roleVi: 'Lưu học sinh, bạn của Bạch Gia Nguyệt',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 46,
-      x: 9.4,
-      y: 49.4,
-      w: 5.8,
-      h: 4.2,
-      alt: 'Annie (安妮)',
-    } as CropRect,
+    avatarCrop: picture(46, 'cast', 4, 'Annie (安妮)'),
   },
   li_wen: {
     id: 'li_wen',
@@ -61,14 +41,7 @@ export const HSK1_L7_SPEAKERS = {
     nameVi: 'Lý Văn',
     roleVi: 'Sinh viên Trung Quốc',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 49,
-      x: 15.1,
-      y: 8.1,
-      w: 5.9,
-      h: 4.2,
-      alt: 'Lý Văn (李文)',
-    } as CropRect,
+    avatarCrop: picture(49, 'cast', 3, 'Lý Văn (李文)'),
   },
   wang_yixue: {
     id: 'wang_yixue',
@@ -77,14 +50,7 @@ export const HSK1_L7_SPEAKERS = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Chị gái của Vương Nhất Phi',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 51,
-      x: 15.6,
-      y: 8.0,
-      w: 5.9,
-      h: 4.2,
-      alt: 'Vương Nhất Tuyết (王一雪)',
-    } as CropRect,
+    avatarCrop: picture(51, 'cast', 5, 'Vương Nhất Tuyết (王一雪)'),
   },
   liu_ming: {
     id: 'liu_ming',
@@ -93,14 +59,7 @@ export const HSK1_L7_SPEAKERS = {
     nameVi: 'Lưu Minh',
     roleVi: 'Chồng của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 51,
-      x: 15.6,
-      y: 16.2,
-      w: 5.9,
-      h: 4.2,
-      alt: 'Lưu Minh (刘明)',
-    } as CropRect,
+    avatarCrop: picture(51, 'cast', 6, 'Lưu Minh (刘明)'),
   },
 };
 
@@ -1227,14 +1186,7 @@ export const HSK1_L7_TEXT_SLIDES = [
         'Use “点” for whole hours; do not omit “分” for 10 minutes, pronounce “零” under 10 minutes, and always say “两点” for 2:00.',
       targetChar: '点 / 分 / 两点',
     },
-    sceneImage: {
-      page: 46,
-      x: 12.4,
-      y: 20.4,
-      w: 75.2,
-      h: 18.6,
-      alt: 'Bạch Gia Nguyệt và Annie đang nói chuyện điện thoại hỏi giờ và hẹn gặp buổi chiều',
-    } as CropRect,
+    sceneImage: picture(46, 'outings', 3, 'Bạch Gia Nguyệt và Annie đang nói chuyện điện thoại hỏi giờ và hẹn gặp buổi chiều'),
     layoutStyle: 'top-banner' as const,
     turns: [
       {
@@ -1340,14 +1292,7 @@ export const HSK1_L7_TEXT_SLIDES = [
     contextPinyin: 'Zài xiàoyuán lǐ, Lǐ Wén yùdào Bái Jiāyuè.',
     contextVi: 'Trong khuôn viên trường, Lý Văn tình cờ gặp Bạch Gia Nguyệt.',
     contextEn: 'On campus, Li Wen came across Bai Jiayue.',
-    sceneImage: {
-      page: 48,
-      x: 9.3,
-      y: 61.6,
-      w: 75.4,
-      h: 31.4,
-      alt: 'Lý Văn gặp Bạch Gia Nguyệt trong khuôn viên trường và rủ đi xem phim',
-    } as CropRect,
+    sceneImage: picture(48, 'outings', 4, 'Lý Văn gặp Bạch Gia Nguyệt trong khuôn viên trường và rủ đi xem phim'),
     layoutStyle: 'top-banner' as const,
     turns: [
       {
@@ -1457,14 +1402,7 @@ export const HSK1_L7_TEXT_SLIDES = [
         'When “里” is used as a positional word, it is generally pronounced in the neutral tone after nouns/nominal phrases like “家” and “超市”, but should be pronounced in the third tone in words such as “里边”.',
       targetChar: '里 (li / lǐ)',
     },
-    sceneImage: {
-      page: 51,
-      x: 53.3,
-      y: 26.2,
-      w: 38.6,
-      h: 20.8,
-      alt: 'Vương Nhất Tuyết gọi điện cho Lưu Minh đang ở nhà để dặn giờ tan làm và nhờ mua rau',
-    } as CropRect,
+    sceneImage: picture(51, 'outings', 5, 'Vương Nhất Tuyết gọi điện cho Lưu Minh đang ở nhà để dặn giờ tan làm và nhờ mua rau'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1614,14 +1552,7 @@ export const HSK1_L7_TONGUE_TWISTER = {
     titleZh: '学汉字',
     titleEn: 'Learning Chinese Characters',
     titleVi: 'Học viết chữ Hán (学汉字) & Bảng nhớ nhanh cách nói giờ',
-    easelCrop: {
-      page: 53,
-      x: 15.2,
-      y: 59.5,
-      w: 52.0,
-      h: 23.8,
-      alt: '小语的彩蛋 7-1: 学汉字 Learning Chinese Characters',
-    } as CropRect,
+    easelCrop: diagram(53, { kind: 'bonus', lesson: 7 }, '小语的彩蛋 7-1: 学汉字 Learning Chinese Characters'),
     tones: [
       { tone: 1, mark: 'Giờ chẵn: 数字 + 点', hanzi: '九点', meaningVi: '9:00 (2 giờ luôn dùng 两点, không dùng 二点)' },
       { tone: 2, mark: 'Dưới 10 phút: 点零 + 数字', hanzi: '二十二点零五', meaningVi: '22:05 (bắt buộc đọc 零 líng)' },

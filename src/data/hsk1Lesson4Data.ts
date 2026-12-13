@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L4_META = {
@@ -12,14 +13,7 @@ export const HSK1_L4_META = {
   titleVi: 'Tôi có hai người con',
 };
 
-export const HSK1_L4_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 24,
-  x: 52.8,
-  y: 57.0,
-  w: 7.4,
-  h: 4.8,
-  alt: 'AI Tiểu Ngữ (小语助力)',
-};
+export const HSK1_L4_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(24, 'cast', 16, 'AI Tiểu Ngữ (小语助力)');
 
 export const HSK1_L4_SPEAKERS = {
   liu_ming: {
@@ -29,14 +23,7 @@ export const HSK1_L4_SPEAKERS = {
     nameVi: 'Lưu Minh',
     roleVi: 'Chồng của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 19,
-      x: 9.8,
-      y: 21.8,
-      w: 9.4,
-      h: 6.5,
-      alt: 'Lưu Minh (刘明)',
-    } as CropRect,
+    avatarCrop: picture(19, 'cast', 6, 'Lưu Minh (刘明)'),
   },
   wang_yixue: {
     id: 'wang_yixue',
@@ -45,14 +32,7 @@ export const HSK1_L4_SPEAKERS = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Chị gái của Vương Nhất Phi',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 19,
-      x: 9.8,
-      y: 30.0,
-      w: 9.4,
-      h: 6.5,
-      alt: 'Vương Nhất Tuyết (王一雪)',
-    } as CropRect,
+    avatarCrop: picture(19, 'cast', 5, 'Vương Nhất Tuyết (王一雪)'),
   },
   yang_tongle: {
     id: 'yang_tongle',
@@ -61,14 +41,7 @@ export const HSK1_L4_SPEAKERS = {
     nameVi: 'Dương Đồng Lạc',
     roleVi: 'Đồng nghiệp của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 22,
-      x: 13.0,
-      y: 18.6,
-      w: 9.4,
-      h: 6.5,
-      alt: 'Dương Đồng Lạc (杨同乐)',
-    } as CropRect,
+    avatarCrop: picture(22, 'cast', 7, 'Dương Đồng Lạc (杨同乐)'),
   },
 };
 
@@ -933,14 +906,7 @@ export const HSK1_L4_TEXT_SLIDES = [
     contextPinyin: 'Zài jiālǐ, Liú Míng hé Wáng Yīxuě zài liáotiānr.',
     contextVi: 'Ở nhà, Lưu Minh và Vương Nhất Tuyết đang trò chuyện.',
     contextEn: 'At home, Liu Ming and Wang Yixue were chatting.',
-    sceneImage: {
-      page: 19,
-      x: 46.5,
-      y: 21.6,
-      w: 43.2,
-      h: 16.8,
-      alt: 'Lưu Minh và Vương Nhất Tuyết trò chuyện ở nhà',
-    } as CropRect,
+    sceneImage: picture(19, 'family', 1, 'Lưu Minh và Vương Nhất Tuyết trò chuyện ở nhà'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1036,14 +1002,7 @@ export const HSK1_L4_TEXT_SLIDES = [
     contextPinyin: 'Zài gōngsī lǐ, Wáng Yīxuě hé Yáng Tónglè xiūxi shí liáotiānr.',
     contextVi: 'Ở công ty, Vương Nhất Tuyết và Dương Đồng Lạc trò chuyện lúc nghỉ giải lao.',
     contextEn: 'At the company, Wang Yixue and Yang Tongle were chatting during a break.',
-    sceneImage: {
-      page: 22,
-      x: 45.2,
-      y: 8.4,
-      w: 44.2,
-      h: 18.6,
-      alt: 'Vương Nhất Tuyết và Dương Đồng Lạc trò chuyện lúc nghỉ giải lao ở công ty',
-    } as CropRect,
+    sceneImage: picture(22, 'family', 2, 'Vương Nhất Tuyết và Dương Đồng Lạc trò chuyện lúc nghỉ giải lao ở công ty'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1148,14 +1107,7 @@ export const HSK1_L4_TEXT_SLIDES = [
       meaningEn: 'For children under ten years old, ask “几岁?”. For people over ten years old, generally ask “多大?”.',
       targetChar: '几岁 / 多大',
     },
-    sceneImage: {
-      page: 24,
-      x: 50.5,
-      y: 38.8,
-      w: 38.6,
-      h: 17.5,
-      alt: 'Vương Nhất Tuyết dẫn con trai gặp Dương Đồng Lạc trên đường phố',
-    } as CropRect,
+    sceneImage: picture(24, 'family', 3, 'Vương Nhất Tuyết dẫn con trai gặp Dương Đồng Lạc trên đường phố'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1295,14 +1247,7 @@ export const HSK1_L4_TONGUE_TWISTER = {
     titleZh: '年龄的问法',
     titleEn: 'How to Ask about Age',
     titleVi: 'Văn hóa hỏi tuổi trong tiếng Trung theo từng lứa tuổi',
-    easelCrop: {
-      page: 26,
-      x: 11.2,
-      y: 64.2,
-      w: 54.5,
-      h: 24.5,
-      alt: '小语的彩蛋 4-1: 年龄的问法 How to Ask about Age',
-    } as CropRect,
+    easelCrop: diagram(26, { kind: 'bonus', lesson: 4 }, '小语的彩蛋 4-1: 年龄的问法 How to Ask about Age'),
     tones: [
       { tone: 1, mark: '< 10 tuổi: 几岁？', hanzi: '您儿子几岁？', meaningVi: 'Hỏi các bé dưới 10 tuổi (jǐ suì)' },
       { tone: 2, mark: 'Đồng trang lứa: 多大？', hanzi: '你今年多大？', meaningVi: 'Hỏi bạn bè / người trên 10 tuổi (duō dà)' },

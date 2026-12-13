@@ -9,8 +9,8 @@ Tài liệu này là **hướng dẫn chuẩn bắt buộc** dành cho AI Agent 
 - **Giáo trình tham chiếu:** Bộ 《新HSK教程》 (chuẩn HSK 3.0).
   - **Nguồn sách giáo khoa gốc HSK 1 (《新HSK教程 1》 Textbook):**
     - AnyFlip chính thức: `https://online.anyflip.com/tipgo/pkak/mobile/index.html`
-    - FlipHTML5 dự phòng (ảnh `.webp` sạch): `https://online.fliphtml5.com/Leo_Ebooks/zvwq/` (xuất ảnh `.webp` trực tiếp từng trang sách vào `public/lessons/hsk1-lesson<N>/page-XXX.webp`; quy đổi chỉ số trang `printedPage = flipIndex - 14`).
-  - **Nguồn sách bài tập HSK 1 (《新HSK教程 1 学练手册》 Workbook — FlipHTML5):** `https://online.fliphtml5.com/zpmay/fuqd/` (140 trang, kích thước chuẩn `978 × 1417.5`, quy đổi trang in `printedPage = flipIndex - 2`, lưu vào `public/lessons/hsk1-wb-lesson<N>/page-XXX.webp`).
+    - FlipHTML5 dự phòng để đối chiếu nội dung và số trang `https://online.fliphtml5.com/Leo_Ebooks/zvwq/` (`printedPage = flipIndex - 14`).
+  - **Nguồn sách bài tập HSK 1 (《新HSK教程 1 学练手册》 Workbook — FlipHTML5):** `https://online.fliphtml5.com/zpmay/fuqd/` (140 trang, kích thước chuẩn `978 × 1417.5`, quy đổi trang in `printedPage = flipIndex - 2`). Tranh hiển thị trong bài học và bài tập HSK 1 theo mục 1.1.
   - **Nguồn Audio phòng thu gốc Sách bài tập HSK 1 (MP3):** `https://audiotiengtrung.com/sbt-hsk-1-file-nghe-giao-trinh-chuan-hsk/` (34 track MP3 trong `data-shortcode-data`, tải trực tiếp qua `webContentLink` Google Drive vào `public/audio/hsk1-wb/<N>-<part>.mp3`).
   - **Nguồn Audio phòng thu gốc HSK 1 (MP3):** `https://audiotiengtrung.com/audio-giao-trinh-chuan-hsk-1-ban-3-0/` — mục *Audio Giáo trình chuẩn HSK 1 New (HSK 3.0)* (lưu vào `public/audio/hsk1/<N>-<track>.mp3` và đăng ký tại `src/data/hsk1OfficialAudio.ts`).
   - **Nguồn chính thức khóa học HSK 2 (《新HSK教程 2》 — Baulchino New HSK 2026):**
@@ -22,7 +22,7 @@ Tài liệu này là **hướng dẫn chuẩn bắt buộc** dành cho AI Agent 
 - **Cấu trúc bài học:**
   - **HSK 1:** Gồm đúng **6 Slide tương tác** thống nhất (`Bài khóa 1–3`, `Bảng Từ vựng`, `Vè luyện âm / Trứng phục sinh`, `Kiểm tra & Tổng kết`).
   - **HSK 2:** Gồm đúng **7 Slide tương tác** thống nhất (vì mỗi bài 《新HSK教程 2》 có **4 bài khóa**: 3 bài hội thoại `课文 1–3` + 1 bài tự sự `课文 4 叙述体`, kèm `Bảng Từ vựng & Nét viết`, `Hoạt động lớp học & Trứng phục sinh`, `Bài tập tổng hợp & Kiểm tra`), nạp động theo từng bài từ Server Component (`loadHsk2Lesson`) để giữ bundle `/learn` gọn nhẹ.
-  1. **Slide 1 — Mục tiêu & Bài khóa 1 (`课文 1`)**: Mục tiêu bài học (Trung – Pinyin – Việt – Anh), hình minh họa cắt từ trang sách gốc, hội thoại có loa từng câu + audio gốc MP3, hộp Từ mới (`生词`), mẹo Tiểu Ngữ (`小语助力`), điểm ngữ pháp (`小语讲堂` nếu có), hoạt động luyện tập.
+  1. **Slide 1 — Mục tiêu & Bài khóa 1 (`课文 1`)**: Mục tiêu bài học (Trung – Pinyin – Việt – Anh), hình minh họa theo bài khóa, hội thoại có loa từng câu + audio gốc MP3, hộp Từ mới (`生词`), mẹo Tiểu Ngữ (`小语助力`), điểm ngữ pháp (`小语讲堂` nếu có), hoạt động luyện tập.
   2. **Slide 2 — Bài khóa 2 (`课文 2`)**: Cấu trúc tương tự Slide 1.
   3. **Slide 3 — Bài khóa 3 (`课文 3`)**: Cấu trúc tương tự Slide 1.
   4. **Slide 4 — Bảng Từ vựng tổng hợp (`生词表`)**: Bảng 7 cột (`STT`, `Chữ Hán`, `Loại từ`, `Pinyin`, `Nghĩa tiếng Việt`, `Nghe`, `Thao tác`), hỗ trợ:
@@ -35,14 +35,82 @@ Tài liệu này là **hướng dẫn chuẩn bắt buộc** dành cho AI Agent 
 
 ---
 
+### 1.1. Nhân vật và phong cách minh họa HSK 1
+
+**Giữ nguyên nội dung bài học và nội dung chính của tranh.** Trước khi vẽ, đọc hội thoại, mô tả ảnh (`alt`) và yêu cầu bài tập. Ghi rõ ai làm gì với ai, ở đâu, có bao nhiêu người và đồ vật, chi tiết nào quyết định đáp án. Giữ nguyên cả hướng chỉ tay, vị trí tương đối, thời điểm và cảm xúc nếu chúng mang nghĩa. Không sửa lời thoại, từ vựng, âm thanh hay đáp án để khớp với tranh mới.
+
+#### Ảnh mẫu cần mở trước khi vẽ
+
+- **Nhận diện nhân vật** — [Bảng 16 chân dung](public/lessons/hsk1-art/cast.webp). Tra `id` trong `HSK1_L<N>_SPEAKERS` của `src/data/hsk1Lesson<N>Data.ts`. Đếm ô từ 1, trái sang phải, trên xuống dưới, mỗi hàng 4 ô. Dùng đúng ô kể cả khi hai người có cùng tên vai trò.
+- **Nét vẽ và ánh sáng** — [Bài 1, slide 1](public/lessons/hsk1-lesson1/office-greeting.webp). Tiểu Ngữ đứng bên trái ôm sách, cô Vương Nhất Phi ngồi bên phải. Dùng [các cảnh lớp học](public/lessons/hsk1-lesson1/classroom.webp) để đối chiếu cùng nhân vật ở góc khác.
+- **Bài tập** — [Tranh hội thoại](public/lessons/hsk1-wb-lesson1/dialogues.webp) làm mẫu cho cảnh có bối cảnh. [Thẻ từ vựng](public/lessons/hsk1-wb-lesson1/vocabulary.webp) làm mẫu cho hình tách riêng trên nền trắng.
+
+#### Bảng nhận diện
+
+| Ô | ID | Nhân vật | Đặc điểm cần giữ và trang phục mẫu |
+|---|---|---|---|
+| 1 | `chen_tianzhong` | 陈天中 · Trần Thiên Trung | Nam du học sinh Thái Lan. Tóc đen ngắn, mái dày vuốt lệch hơi rối, lông mày đậm, không kính. Áo thun xanh navy. |
+| 2 | `bai_jiayue` | 白家月 · Bạch Gia Nguyệt | Nữ du học sinh Pháp. Tóc vàng mật ong gợn sóng ngang vai, mái thưa, khuyên ngọc trai. Áo tím nhạt. |
+| 3 | `li_wen` | 李文 · Lý Văn | Nam sinh viên Trung Quốc. Tóc đen rẽ giữa, mái cong hai bên, kính đen mảnh bo tròn. Áo có mũ xanh rêu. |
+| 4 | `anni` | 安妮 · Annie / An Nhi | Nữ du học sinh. Tóc nâu hạt dẻ dài qua vai, uốn sóng lớn, rẽ ngôi, khuyên ngọc trai thả. Sơ mi màu san hô. |
+| 5 | `wang_yixue` | 王一雪 · Vương Nhất Tuyết | Chị của Nhất Phi, vợ Lưu Minh. Tóc sẫm uốn nhẹ buộc thấp lệch bên, vài lọn ôm má, khuyên ngọc trai. Áo khoác len cam đất ngoài áo kem. |
+| 6 | `liu_ming` | 刘明 · Lưu Minh | Bác sĩ, chồng Nhất Tuyết. Mặt hơi vuông, tóc đen cắt gọn, trán thoáng, sơ mi xanh da trời nhạt. Có thể khoác blouse trắng ở bệnh viện. |
+| 7 | `yang_tongle` | 杨同乐 · Dương Đồng Lạc | Nam đồng nghiệp của Nhất Tuyết. Tóc đen rẽ lệch, mái cong phủ một phần trán. Sơ mi trắng, cà vạt xanh cổ vịt khi đi làm. |
+| 8 | `liu_xiaoxue` | 刘小雪 · Lưu Tiểu Tuyết | Con gái của Nhất Tuyết và Lưu Minh, chị Tiểu Minh. Mặt tròn, mái thưa, tóc buộc hai bên bằng nơ hồng. Áo hồng. |
+| 9 | `liu_xiaoming` | 刘小明 · Lưu Tiểu Minh | Em trai Tiểu Tuyết. Bé trai nhỏ hơn chị, má tròn, tóc đen ngắn lòa xòa trên trán. Áo thun trắng. |
+| 10 | `hu_yisheng` | 胡医生 · Bác sĩ Hồ | Nam bác sĩ trẻ, đồng nghiệp Lưu Minh. Mái đen gợn sóng, khẩu trang xanh y tế, ống nghe, blouse trắng ngoài áo xanh. |
+| 11 | `shouhuoyuan_1` | 售货员 · Nữ nhân viên cửa tiệm | Tóc nâu sẫm búi thấp, lọn tóc cong cạnh má. Sơ mi kem, tạp dề xanh lá có cúc vàng. |
+| 12 | `shouhuoyuan_2` | 售货员 · Người bán hoa quả | Nam trung niên, mặt đầy, đuôi mắt có nếp cười, mũ nâu dẹt. Sơ mi ca rô vàng, dây tạp dề xanh. |
+| 13 | `fuwuyuan_1` | 服务员 · Nữ phục vụ quán cà phê | Tóc sẫm búi cao trên đỉnh đầu, vài lọn tóc mai. Sơ mi trắng, tạp dề đỏ san hô. |
+| 14 | `fuwuyuan_2` | 服务员 · Nam phục vụ nhà hàng | Nam trẻ, tóc đen ngắn, mái rẽ lệch bồng nhẹ. Sơ mi trắng, dây tạp dề nâu nhạt. |
+| 15 | `wang_yifei` | 王一飞 · Vương Nhất Phi | Cô giáo tiếng Trung, em gái Nhất Tuyết. Tóc đen dài thẳng thả qua vai, khuyên ngọc trai thả. Blazer kem, sơ mi xanh cổ vịt. |
+| 16 | `xiaoyu` | 小语 · Tiểu Ngữ | Trợ giảng AI mang hình dáng cô gái trẻ. Tóc đen nâu dài gợn sóng, buộc đuôi ngựa cao bằng dây xanh ngọc, tai nghe xanh ngọc có mic, áo len xám nhạt. Không vẽ thành robot. |
+
+**Nhóm `students` (学生们) của Bài 1** dùng mẫu ở ô trên bên phải của [tranh lớp học](public/lessons/hsk1-lesson1/classroom.webp). Từ trái qua phải là nam tóc đen áo xanh navy, nữ tóc vàng áo tím nhạt và nữ tóc nâu búi thấp áo xanh lá. Chân dung nhóm ở góc dưới bên phải. Không tự gán tên riêng cho từng người trong nhóm.
+
+#### Cách giữ cùng nét vẽ qua các bài
+
+- **Chất liệu và màu sắc** — Gouache vẽ tay trên giấy có vân mịn, mảng màu chồng lớp, thấy nét cọ ở tóc, nếp vải và tán lá. Viền mềm, bóng đổ có màu. Phối vàng nắng, kem, cam đất với xanh ngọc, xanh lá và xanh trời. Ánh nắng lọc qua cửa sổ khi phù hợp với thời gian, địa điểm.
+- **Khuôn mặt và dáng** — Giữ dáng mặt, tỉ lệ tuổi, đường ngôi, độ dài tóc, kính và phụ kiện nhận diện theo đúng ô mẫu. Mắt nâu đậm có điểm sáng, mũi nhỏ, má ửng hồng. Hướng mắt và cử chỉ theo lời thoại. Khi ốm, ngạc nhiên hay lo lắng, thể hiện đúng cảm xúc. Chỉ đổi trang phục theo tình huống và giữ nhất quán giữa các cảnh liên tiếp.
+- **Bố cục** — Ưu tiên trung cảnh, tách rõ từng người, chừa chỗ cho bàn tay và vật được nhắc đến. Giữ nền vừa đủ gợi bối cảnh. Tránh nét viền đen dày, ảnh chụp, 3D bóng nhựa, chữ trang trí, logo và watermark.
+
+#### Mẫu prompt dùng lại
+
+Đính kèm tranh Bài 1 làm mẫu nét vẽ và `cast.webp` làm mẫu nhận diện khi có nhân vật. Ghi rõ số ô, hàng, cột, đặc điểm và vị trí của từng người. Nếu có cảnh đã duyệt của cùng nhân vật, đính kèm để đối chiếu trang phục. Thay các phần trong ngoặc vuông trước khi tạo ảnh.
+
+```text
+Use reference 1 for painting style and lighting only. Use reference 2 (4 × 4 cast)
+for character identity. Count cells from the top left, across each row.
+Draw only [participants and exact count]. For each person match [cell, row, column,
+face, hair, signature accessories, outfit, position]. Keep each identity distinct.
+Scene: [place, time, who does what to whom, gaze, gesture, expression].
+Preserve [essential objects, counts, positions and clues needed to answer the exercise].
+Warm hand-painted gouache on finely textured paper, layered brushwork, soft edges,
+expressive dark eyes, rosy cheeks, natural poses, warm cream and terracotta with
+teal and leafy greens. Keep faces, hands and key objects clear of the crop edges.
+Output [one scene with aspect ratio OR specified sheet layout in reading order].
+Do not reproduce the reference grid or import its background or extra people.
+No heavy outlines, photorealism, glossy 3D, captions, logos or watermarks.
+```
+
+**Ví dụ cho Bài 1, slide 1** — `Left: Xiaoyu (cell 16, row 4, column 4), high wavy ponytail and teal headset, standing with two books. Right: Wang Yifei (cell 15, row 4, column 3), long straight hair, pearl earrings and cream blazer, seated behind her desk. They look at each other and wave hello. One 3:2 landscape scene.`
+
+#### Kiểm tra trước khi thay ảnh
+
+1. So mặt và phụ kiện với đúng ô trong bảng. Kiểm tra số người, hành động, đồ vật và đáp án theo từng cảnh. Nếu sai, sửa tranh và giữ nguyên dữ liệu học.
+2. Giữ tỉ lệ của vị trí hiển thị. Tranh đơn như slide 1 dùng khung ngang 3:2. Các bảng cảnh như [campus.webp](public/lessons/hsk1-art/campus.webp) có 2 cột × 3 hàng. Thẻ từ có 4 cột × 5 hàng, mỗi hình nằm gọn trên nền trắng. Tra đúng tên bảng và số ô trong dữ liệu, tránh suy ra từ số bài.
+3. Xem từng vùng cắt trên slide thực tế, kể cả slide 1, ảnh đại diện và bài tập. Không để lẹm mặt, mất đồ vật hay lẫn hình ô bên cạnh. Giữ nguyên thứ tự 16 ô của `cast.webp`. Khi cần nhân vật mới, lưu mẫu riêng và bổ sung ID, ảnh tham chiếu cùng mô tả vào mục này.
+
+---
+
 ## 2. Quy trình từng bước để thêm 1 Bài học HSK mới
 
 Giả sử cần thêm **HSK 1 – Bài `N`** (ví dụ Bài 6):
 
 ### Bước 1: Chuẩn bị tài nguyên tĩnh (Ảnh & Audio gốc)
-1. **Ảnh trang sách gốc (`.webp`):**
-   - Đặt vào thư mục `public/lessons/hsk1-lesson<N>/page-XXX.webp` (số trang 3 chữ số, ví dụ `page-035.webp`).
-   - Cập nhật hàm `getPageImageSrc(page)` trong `src/components/practice/Hsk1Lesson1Slides.tsx` để map dải trang mới sang thư mục `hsk1-lesson<N>`.
+1. **Tranh minh họa HSK 1 (`.webp`)** theo mục 1.1.
+   - Lưu tranh mới trong `public/lessons/hsk1-art/`. Dùng [hsk1Art.ts](src/data/hsk1Art.ts) để khai báo bảng ảnh và chọn ô bằng `picture(page, sheet, cell, alt)` hoặc xác định vùng cắt bằng `illustrationSheet`.
+   - Giữ `page` để đối chiếu nội dung. Tính tọa độ theo tranh mới. Với giờ, ngày tháng và sơ đồ cần chính xác, dùng `diagram` nếu đã có kiểu tương ứng.
 2. **Audio phòng thu gốc (`.mp3`):**
    - Đặt vào thư mục `public/audio/hsk1/<N>-1.mp3`, `<N>-2.mp3`, ...
    - Đăng ký đầy đủ metadata vào `HSK1_OFFICIAL_AUDIO_TRACKS` trong `src/data/hsk1OfficialAudio.ts` với đúng `category: 'text' | 'newwords' | 'tonguetwister'`.
@@ -50,7 +118,7 @@ Giả sử cần thêm **HSK 1 – Bài `N`** (ví dụ Bài 6):
 ### Bước 2: Tạo file dữ liệu bài học `src/data/hsk1Lesson<N>Data.ts`
 File dữ liệu phải export đủ **8 khối chuẩn** (khớp kiểu dữ liệu trong `hsk1Lesson1Data.ts` và `hsk1Lesson3Data.ts`):
 - `HSK1_L<N>_META`: `{ course, lessonNumber, pageRange, titleZh, titlePinyin, titleEn, titleVi }`
-- `HSK1_L<N>_XIAOYU_TIP_AVATAR_CROP`: `CropRect` (tọa độ % `x, y, w, h` trên trang sách)
+- `HSK1_L<N>_XIAOYU_TIP_AVATAR_CROP` dùng `Hsk1Picture`, ví dụ `picture(page, 'cast', 16, 'Tiểu Ngữ')`. Bài 1 có vùng cắt riêng trong `classroom.webp`.
 - `HSK1_L<N>_SPEAKERS`: danh sách nhân vật thoại (`id, nameZh, namePinyin, nameVi, roleVi, voiceIndex, avatarCrop`)
 - `HSK1_L<N>_OBJECTIVES`: mảng mục tiêu (`id, zh, pinyin, en, vi`)
 - `CHAR_DETAILS_L<N>`: bản đồ phân tích chi tiết từng chữ Hán (`Record<string, Hsk1CharacterBreakdown>`) — **xem Mục 3 bên dưới về quy tắc bút thuận bắt buộc!**
@@ -240,7 +308,7 @@ Quy trình chuẩn bắt buộc khi số hóa trọn bộ bài tập từ Sách 
 1. Tải cấu hình FlipHTML5 (`https://online.fliphtml5.com/zpmay/fuqd/javascript/config.js`) và bộ giải mã WASM (`https://static.fliphtml5.com/resourceFiles/html5_templates/js/deString.js`) về thư mục **scratch ngoài repo**.
 2. Giải mã `htmlConfig.fliphtml5_pages` bằng hàm `_DeString` trong WASM (`wasmBinary` nhúng sẵn dạng base64 trong `deString.js`) để lấy mảng tên file `.webp` gốc cho toàn bộ 140 trang (`https://online.fliphtml5.com/zpmay/fuqd/files/large/<hash>.webp`).
 3. Đối chiếu trang Mục lục (`flip-002.webp`) để xác định chính xác dải trang của **Bài `N`** (ví dụ Bài 1: trang in `001–004` = `flip-003..006`; Bài 2: `005–008`; Bài 3: `009–012`; Bài 4: `013–021`; ...; `printedPage = flipIndex - 2`).
-4. Chỉ copy đúng các trang `.webp` của Bài `N` vào `public/lessons/hsk1-wb-lesson<N>/page-XXX.webp` (số trang in 3 chữ số). Không lưu ảnh thừa hay script tạm trong repo.
+4. Giữ trang sách HSK 1 trong thư mục tạm ngoài repo để đối chiếu. Dùng tranh minh họa theo mục 1.1 cho phần hiển thị trong ứng dụng.
 
 ### Bước 2: Tải Audio phòng thu gốc Sách bài tập (MP3)
 1. Tải HTML trang nguồn `https://audiotiengtrung.com/sbt-hsk-1-file-nghe-giao-trinh-chuan-hsk/` vào thư mục scratch.
@@ -249,7 +317,7 @@ Quy trình chuẩn bắt buộc khi số hóa trọn bộ bài tập từ Sách 
 
 ### Bước 3: Đọc trực quan từng trang sách & nghe băng gốc để đối chiếu đáp án
 1. Dùng `read_file` đọc **từng trang `.webp`** của Bài `N` và lập danh sách đủ 100% các phần:
-   - **一、语音 (Ngữ âm):** giải thích, bảng phân tích âm tiết, bảng thanh mẫu–vận mẫu, biểu đồ thanh điệu, toàn bộ âm tiết luyện đọc, và **đủ mọi thẻ ảnh minh họa** (cắt đúng vùng `CropRect` theo tỉ lệ trang `978 × 1417.5`).
+   - **一、语音 (Ngữ âm):** giải thích, bảng phân tích âm tiết, bảng thanh mẫu–vận mẫu, biểu đồ thanh điệu, toàn bộ âm tiết luyện đọc, và **đủ mọi thẻ ảnh minh họa** (đối chiếu từng thẻ với đúng ô trong bảng tranh theo mục 1.1).
    - **二、听读练 (Nghe, đọc & luyện tập):** giữ nguyên 100% tất cả các bài (đọc âm tiết, nghe điền thanh mẫu, nghe điền vận mẫu, nghe chọn thanh điệu, nhìn tranh chọn hội thoại, và từ Bài 4 trở đi có thêm phần luyện thi mô phỏng HSK `模拟练习`).
 2. **BẮT BUỘC nghe trực tiếp file MP3 phòng thu gốc** (`read_file` trên `public/audio/hsk1-wb/<N>-2.mp3`, `<N>-3.mp3`) để ghi nhận **100% đáp án chính xác theo đúng băng gốc** cho mọi bài nghe điền thanh mẫu, điền vận mẫu, đánh dấu thanh điệu, chọn tranh/chọn đáp án — tuyệt đối không tự bịa đáp án khác với băng thu âm.
 

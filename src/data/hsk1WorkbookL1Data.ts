@@ -1,7 +1,6 @@
-import type { CropRect } from './hsk1Lesson1Data';
+import { illustrationSheet, picture, type Hsk1Picture } from './hsk1Art';
 
-export const HSK1_WB_L1_PAGE_WIDTH = 978;
-export const HSK1_WB_L1_PAGE_HEIGHT = 1417.5;
+const dialogue = illustrationSheet('/lessons/hsk1-wb-lesson1/dialogues.webp', 1024, 1536);
 
 export type WbSyllableRow = {
   initial: string;
@@ -17,7 +16,7 @@ export type WbPictureCard = {
   pinyin: string;
   hanzi: string;
   meaningVi: string;
-  crop: CropRect;
+  crop: Hsk1Picture;
 };
 
 export type WbDrillSyllable = {
@@ -64,7 +63,7 @@ export type WbDialogueOption = {
 export type WbDialoguePictureItem = {
   id: string;
   label: string;
-  crop: CropRect;
+  crop: Hsk1Picture;
   correctDialogueNum: 1 | 2 | 3;
   explanationVi: string;
 };
@@ -109,56 +108,56 @@ export const HSK1_WB_L1_DATA = {
           pinyin: 'chá',
           hanzi: '茶',
           meaningVi: 'trà',
-          crop: { page: 1, x: 15.2, y: 80.2, w: 17.8, h: 10.2, alt: 'Trà (茶 chá)' },
+          crop: picture(1, 'vocabulary', 1, 'Trà (茶 chá)'),
         },
         {
           id: 'wb1-p1-gou',
           pinyin: 'gǒu',
           hanzi: '狗',
           meaningVi: 'chó',
-          crop: { page: 1, x: 34.4, y: 80.2, w: 17.8, h: 10.2, alt: 'Chó (狗 gǒu)' },
+          crop: picture(1, 'vocabulary', 2, 'Chó (狗 gǒu)'),
         },
         {
           id: 'wb1-p1-mao',
           pinyin: 'māo',
           hanzi: '猫',
           meaningVi: 'mèo',
-          crop: { page: 1, x: 53.6, y: 80.2, w: 17.8, h: 10.2, alt: 'Mèo (猫 māo)' },
+          crop: picture(1, 'vocabulary', 3, 'Mèo (猫 māo)'),
         },
         {
           id: 'wb1-p1-cai',
           pinyin: 'cài',
           hanzi: '菜',
           meaningVi: 'rau / món ăn',
-          crop: { page: 1, x: 72.8, y: 80.2, w: 17.8, h: 10.2, alt: 'Rau củ (菜 cài)' },
+          crop: picture(1, 'vocabulary', 4, 'Rau củ (菜 cài)'),
         },
         {
           id: 'wb1-p2-beizi',
           pinyin: 'bēizi',
           hanzi: '杯子',
           meaningVi: 'cốc, ly',
-          crop: { page: 2, x: 16.5, y: 7.2, w: 17.2, h: 10.2, alt: 'Cốc (杯子 bēizi)' },
+          crop: picture(2, 'vocabulary', 5, 'Cốc (杯子 bēizi)'),
         },
         {
           id: 'wb1-p2-xuesheng',
           pinyin: 'xuéshēng',
           hanzi: '学生',
           meaningVi: 'học sinh',
-          crop: { page: 2, x: 35.6, y: 7.2, w: 17.2, h: 10.2, alt: 'Học sinh (学生 xuéshēng)' },
+          crop: picture(2, 'vocabulary', 6, 'Học sinh (学生 xuéshēng)'),
         },
         {
           id: 'wb1-p2-laoshi',
           pinyin: 'lǎoshī',
           hanzi: '老师',
           meaningVi: 'giáo viên',
-          crop: { page: 2, x: 54.6, y: 7.2, w: 17.2, h: 10.2, alt: 'Giáo viên (老师 lǎoshī)' },
+          crop: picture(2, 'vocabulary', 7, 'Giáo viên (老师 lǎoshī)'),
         },
         {
           id: 'wb1-p2-jidan',
           pinyin: 'jīdàn',
           hanzi: '鸡蛋',
           meaningVi: 'trứng gà',
-          crop: { page: 2, x: 73.6, y: 7.2, w: 17.2, h: 10.2, alt: 'Trứng gà (鸡蛋 jīdàn)' },
+          crop: picture(2, 'vocabulary', 8, 'Trứng gà (鸡蛋 jīdàn)'),
         },
       ] as WbPictureCard[],
     },
@@ -236,14 +235,15 @@ export const HSK1_WB_L1_DATA = {
         'There are four basic tones in Chinese: the first tone (55), the second tone (35), the third tone (214), and the fourth tone (51). Tone marks are placed above the main vowel of the final. Different tones can change the meaning of a syllable.',
       descVi:
         'Tiếng Trung có 4 thanh điệu cơ bản: Thanh 1 (55 — cao đều), Thanh 2 (35 — lên cao), Thanh 3 (214 — xuống rồi lên), Thanh 4 (51 — dứt khoát đi xuống). Dấu thanh đánh trên nguyên âm chính của vận mẫu; khác thanh điệu sẽ khác nghĩa.',
-      toneChartCrop: {
-        page: 3,
-        x: 13.5,
-        y: 6.2,
-        w: 77.5,
-        h: 13.8,
+      toneChart: {
         alt: 'Biểu đồ cao độ 4 thanh điệu tiếng Trung (55, 35, 214, 51)',
-      } as CropRect,
+        contours: [
+          { label: '一声', pitch: [5, 5] },
+          { label: '二声', pitch: [3, 5] },
+          { label: '三声', pitch: [2, 1, 4] },
+          { label: '四声', pitch: [5, 1] },
+        ],
+      },
       drillInstructionZh: '先跟读音节，再大声朗读。',
       drillInstructionEn: 'Listen and repeat the syllables, then read aloud.',
       drillInstructionVi: 'Nghe và lặp lại đủ 19 âm tiết theo 4 thanh điệu, sau đó đọc to:',
@@ -288,84 +288,84 @@ export const HSK1_WB_L1_DATA = {
           pinyin: 'kǒu',
           hanzi: '口',
           meaningVi: 'miệng',
-          crop: { page: 3, x: 15.2, y: 48.2, w: 17.5, h: 10.0, alt: 'Miệng (口 kǒu)' },
+          crop: picture(3, 'vocabulary', 9, 'Miệng (口 kǒu)'),
         },
         {
           id: 'wb1-p3-fan',
           pinyin: 'fàn',
           hanzi: '饭',
           meaningVi: 'cơm',
-          crop: { page: 3, x: 34.2, y: 48.2, w: 17.5, h: 10.0, alt: 'Cơm (饭 fàn)' },
+          crop: picture(3, 'vocabulary', 10, 'Cơm (饭 fàn)'),
         },
         {
           id: 'wb1-p3-he',
           pinyin: 'hē',
           hanzi: '喝',
           meaningVi: 'uống',
-          crop: { page: 3, x: 53.2, y: 48.2, w: 17.5, h: 10.0, alt: 'Uống (喝 hē)' },
+          crop: picture(3, 'vocabulary', 11, 'Uống (喝 hē)'),
         },
         {
           id: 'wb1-p3-er',
           pinyin: 'èr',
           hanzi: '二',
           meaningVi: 'số hai',
-          crop: { page: 3, x: 72.2, y: 48.2, w: 17.5, h: 10.0, alt: 'Số 2 (二 èr)' },
+          crop: picture(3, 'vocabulary', 12, 'Số 2 (二 èr)'),
         },
         {
           id: 'wb1-p3-nihao',
           pinyin: 'nǐ hǎo',
           hanzi: '你好',
           meaningVi: 'xin chào',
-          crop: { page: 3, x: 15.2, y: 64.2, w: 17.5, h: 10.0, alt: 'Xin chào (你好 nǐ hǎo)' },
+          crop: picture(3, 'vocabulary', 13, 'Xin chào (你好 nǐ hǎo)'),
         },
         {
           id: 'wb1-p3-pengyou',
           pinyin: 'péngyou',
           hanzi: '朋友',
           meaningVi: 'bạn bè',
-          crop: { page: 3, x: 34.2, y: 64.2, w: 17.5, h: 10.0, alt: 'Bạn bè (朋友 péngyou)' },
+          crop: picture(3, 'vocabulary', 14, 'Bạn bè (朋友 péngyou)'),
         },
         {
           id: 'wb1-p3-mianbao',
           pinyin: 'miànbāo',
           hanzi: '面包',
           meaningVi: 'bánh mì',
-          crop: { page: 3, x: 53.2, y: 64.2, w: 17.5, h: 10.0, alt: 'Bánh mì (面包 miànbāo)' },
+          crop: picture(3, 'vocabulary', 15, 'Bánh mì (面包 miànbāo)'),
         },
         {
           id: 'wb1-p3-meimei',
           pinyin: 'mèimei',
           hanzi: '妹妹',
           meaningVi: 'em gái',
-          crop: { page: 3, x: 72.2, y: 64.2, w: 17.5, h: 10.0, alt: 'Em gái (妹妹 mèimei)' },
+          crop: picture(3, 'vocabulary', 16, 'Em gái (妹妹 mèimei)'),
         },
         {
           id: 'wb1-p3-fangjian',
           pinyin: 'fángjiān',
           hanzi: '房间',
           meaningVi: 'căn phòng',
-          crop: { page: 3, x: 15.2, y: 80.2, w: 17.5, h: 10.0, alt: 'Căn phòng (房间 fángjiān)' },
+          crop: picture(3, 'vocabulary', 17, 'Căn phòng (房间 fángjiān)'),
         },
         {
           id: 'wb1-p3-baitian',
           pinyin: 'báitiān',
           hanzi: '白天',
           meaningVi: 'ban ngày',
-          crop: { page: 3, x: 34.2, y: 80.2, w: 17.5, h: 10.0, alt: 'Ban ngày (白天 báitiān)' },
+          crop: picture(3, 'vocabulary', 18, 'Ban ngày (白天 báitiān)'),
         },
         {
           id: 'wb1-p3-fandian',
           pinyin: 'fàndiàn',
           hanzi: '饭店',
           meaningVi: 'nhà hàng / khách sạn',
-          crop: { page: 3, x: 53.2, y: 80.2, w: 17.5, h: 10.0, alt: 'Nhà hàng (饭店 fàndiàn)' },
+          crop: picture(3, 'vocabulary', 19, 'Nhà hàng (饭店 fàndiàn)'),
         },
         {
           id: 'wb1-p3-diannao',
           pinyin: 'diànnǎo',
           hanzi: '电脑',
           meaningVi: 'máy tính',
-          crop: { page: 3, x: 72.2, y: 80.2, w: 17.5, h: 10.0, alt: 'Máy tính (电脑 diànnǎo)' },
+          crop: picture(3, 'vocabulary', 20, 'Máy tính (电脑 diànnǎo)'),
         },
       ] as WbPictureCard[],
     },
@@ -540,21 +540,21 @@ export const HSK1_WB_L1_DATA = {
         {
           id: 'wb1-p4-pic1',
           label: 'Hình 1',
-          crop: { page: 4, x: 13.0, y: 78.3, w: 25.0, h: 9.2, alt: 'Hai người chào nhau ở quầy lễ tân' },
+          crop: dialogue(4, 0, 0, 1024, 504, 'Hai người chào nhau ở quầy lễ tân'),
           correctDialogueNum: 1,
           explanationVi: 'Hai người (1 nam, 1 nữ) vẫy tay chào nhau ở quầy lễ tân → Hội thoại ① (你好！— 你好！).',
         },
         {
           id: 'wb1-p4-pic2',
           label: 'Hình 2',
-          crop: { page: 4, x: 39.2, y: 78.3, w: 25.0, h: 9.2, alt: 'Một bạn giúp đỡ bạn bị ngã trên sân trượt băng' },
+          crop: dialogue(4, 0, 516, 1024, 504, 'Một bạn giúp đỡ bạn bị ngã trên sân trượt băng'),
           correctDialogueNum: 3,
           explanationVi: 'Một người đỡ bạn bị ngã trên sân trượt băng → Hội thoại ③ (谢谢！— 不客气！).',
         },
         {
           id: 'wb1-p4-pic3',
           label: 'Hình 3',
-          crop: { page: 4, x: 65.5, y: 78.3, w: 25.2, h: 9.2, alt: 'Thầy giáo chào hai bạn học sinh' },
+          crop: dialogue(4, 0, 1028, 1024, 504, 'Thầy giáo chào hai bạn học sinh'),
           correctDialogueNum: 2,
           explanationVi: 'Thầy giáo chào 2 học sinh (số nhiều) → Hội thoại ② (你好！— 你们好！).',
         },

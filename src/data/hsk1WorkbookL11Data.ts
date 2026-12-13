@@ -1,3 +1,4 @@
+import { picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 /* ============================================================================
@@ -5,7 +6,6 @@ import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
  * ============================================================================ */
 export const HSK1_WB_L11_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 11,
-  imageFolder: 'hsk1-wb-lesson11',
   titleZh: '我读大学呢',
   titlePinyin: 'Wǒ dú dàxué ne',
   titleEn: "I'm studying at university",
@@ -148,15 +148,15 @@ export const HSK1_WB_L11_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 78, x: 18.6, y: 56.8, w: 21.8, h: 9.0, alt: 'Cô gái ngồi đọc sách trong ô tô' },
+            crop: picture(78, 'words10', 14, 'Cô gái ngồi đọc sách trong ô tô'),
           },
           {
             key: 'B',
-            crop: { page: 78, x: 43.5, y: 56.8, w: 21.8, h: 9.0, alt: 'Cô gái xem điện thoại ở ghế sau ô tô' },
+            crop: picture(78, 'words10', 15, 'Cô gái xem điện thoại ở ghế sau ô tô'),
           },
           {
             key: 'C',
-            crop: { page: 78, x: 68.4, y: 56.8, w: 21.8, h: 9.0, alt: 'Người đàn ông đang lái xe ô tô' },
+            crop: picture(78, 'words10', 16, 'Người đàn ông đang lái xe ô tô'),
           },
         ],
         correctKey: 'C',
@@ -169,15 +169,15 @@ export const HSK1_WB_L11_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 78, x: 18.6, y: 69.9, w: 21.8, h: 9.0, alt: 'Người đàn ông căng thẳng ôm đầu' },
+            crop: picture(78, 'words10', 17, 'Người đàn ông căng thẳng ôm đầu'),
           },
           {
             key: 'B',
-            crop: { page: 78, x: 43.5, y: 69.9, w: 21.8, h: 9.0, alt: 'Hai cậu bé cười nói rất vui vẻ' },
+            crop: picture(78, 'words10', 18, 'Hai cậu bé cười nói rất vui vẻ'),
           },
           {
             key: 'C',
-            crop: { page: 78, x: 68.4, y: 69.9, w: 21.8, h: 9.0, alt: 'Cô gái trông có vẻ bực bội' },
+            crop: picture(78, 'words10', 19, 'Cô gái trông có vẻ bực bội'),
           },
         ],
         correctKey: 'B',
@@ -190,15 +190,15 @@ export const HSK1_WB_L11_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: { page: 78, x: 18.6, y: 83.0, w: 21.8, h: 9.0, alt: 'Hai bạn nhỏ đang vẽ tranh tại bàn' },
+            crop: picture(78, 'words10', 20, 'Hai bạn nhỏ đang vẽ tranh tại bàn'),
           },
           {
             key: 'B',
-            crop: { page: 78, x: 43.5, y: 83.0, w: 21.8, h: 9.0, alt: 'Người mẹ hướng dẫn bé học cùng máy tính' },
+            crop: picture(78, 'words11', 1, 'Người mẹ hướng dẫn bé học cùng máy tính'),
           },
           {
             key: 'C',
-            crop: { page: 78, x: 68.4, y: 83.0, w: 21.8, h: 9.0, alt: 'Nhóm sinh viên đại học học tập trong thư viện' },
+            crop: picture(78, 'words11', 2, 'Nhóm sinh viên đại học học tập trong thư viện'),
           },
         ],
         correctKey: 'C',
@@ -235,22 +235,22 @@ export const HSK1_WB_L11_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: { page: 79, x: 23.0, y: 63.3, w: 20.5, h: 9.0, alt: 'Hai người bắt tay chào nhau' },
+        crop: picture(79, 'vocabulary', 13, 'Hai người bắt tay chào nhau'),
         captionVi: 'Hai người bắt tay chào hỏi (Ví dụ)',
       },
       {
         key: 'B',
-        crop: { page: 79, x: 63.0, y: 63.1, w: 20.5, h: 9.1, alt: 'Em bé đang ngủ say' },
+        crop: picture(79, 'words11', 3, 'Em bé đang ngủ say'),
         captionVi: 'Em bé đang ngủ',
       },
       {
         key: 'C',
-        crop: { page: 79, x: 22.3, y: 75.3, w: 21.8, h: 9.0, alt: 'Nam sinh viên đại học ôm sách mỉm cười' },
+        crop: picture(79, 'words04', 8, 'Nam sinh viên đại học ôm sách mỉm cười'),
         captionVi: 'Nam sinh viên đại học cầm sách',
       },
       {
         key: 'D',
-        crop: { page: 79, x: 63.1, y: 75.2, w: 21.8, h: 9.0, alt: 'Bên trong một cửa hàng quần áo' },
+        crop: picture(79, 'shopping', 2, 'Bên trong một cửa hàng quần áo'),
         captionVi: 'Cửa hàng bán quần áo',
       },
     ],
@@ -350,22 +350,22 @@ export const HSK1_WB_L11_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 81, x: 26.2, y: 22.5, w: 12.6, h: 9.1, alt: 'Cô gái đang đọc sách' },
+        crop: picture(81, 'words04', 7, 'Cô gái đang đọc sách'),
         captionVi: 'Cô gái đang đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: { page: 81, x: 62.3, y: 22.5, w: 21.8, h: 9.1, alt: 'Mẹ nói chuyện với cậu bé đeo ba lô không muốn đi học' },
+        crop: picture(81, 'words11', 4, 'Mẹ nói chuyện với cậu bé đeo ba lô không muốn đi học'),
         captionVi: 'Mẹ dỗ cậu bé không muốn đi học',
       },
       {
         key: 'C',
-        crop: { page: 81, x: 21.3, y: 34.7, w: 21.8, h: 9.1, alt: 'Người mẹ đang nấu cơm trong bếp cùng con gái' },
+        crop: picture(81, 'words11', 5, 'Người mẹ đang nấu cơm trong bếp cùng con gái'),
         captionVi: 'Mẹ đang nấu cơm trong bếp',
       },
       {
         key: 'D',
-        crop: { page: 81, x: 62.3, y: 34.6, w: 21.8, h: 9.1, alt: 'Nhóm bạn đang cắm trại vui chơi ngoài trời' },
+        crop: picture(81, 'words11', 6, 'Nhóm bạn đang cắm trại vui chơi ngoài trời'),
         captionVi: 'Nhóm bạn đi chơi cắm trại bên ngoài',
       },
     ],

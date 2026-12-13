@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export const HSK1_L10_META = {
@@ -12,14 +13,7 @@ export const HSK1_L10_META = {
   titleVi: 'Táo ở đây thật rẻ!',
 };
 
-export const HSK1_L10_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 72,
-  x: 7.8,
-  y: 7.7,
-  w: 7.6,
-  h: 5.7,
-  alt: 'AI Tiểu Ngữ (小语讲堂)',
-};
+export const HSK1_L10_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(72, 'cast', 16, 'AI Tiểu Ngữ (小语讲堂)');
 
 export const HSK1_L10_SPEAKERS = {
   wang_yixue: {
@@ -29,14 +23,7 @@ export const HSK1_L10_SPEAKERS = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Chị gái của Vương Nhất Phi',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 71,
-      x: 15.3,
-      y: 21.8,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Vương Nhất Tuyết (王一雪)',
-    } as CropRect,
+    avatarCrop: picture(71, 'cast', 5, 'Vương Nhất Tuyết (王一雪)'),
   },
   shouhuoyuan_1: {
     id: 'shouhuoyuan_1',
@@ -45,14 +32,7 @@ export const HSK1_L10_SPEAKERS = {
     nameVi: 'Nhân viên bán hàng',
     roleVi: 'Nhân viên bán hàng tại cửa tiệm nhỏ',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 71,
-      x: 15.3,
-      y: 29.6,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Nhân viên bán hàng (售货员)',
-    } as CropRect,
+    avatarCrop: picture(71, 'cast', 11, 'Nhân viên bán hàng (售货员)'),
   },
   shouhuoyuan_2: {
     id: 'shouhuoyuan_2',
@@ -61,14 +41,7 @@ export const HSK1_L10_SPEAKERS = {
     nameVi: 'Người bán hàng',
     roleVi: 'Người bán hoa quả ở chợ',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 73,
-      x: 15.0,
-      y: 16.7,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Người bán hoa quả (售货员)',
-    } as CropRect,
+    avatarCrop: picture(73, 'cast', 12, 'Người bán hoa quả (售货员)'),
   },
   liu_ming: {
     id: 'liu_ming',
@@ -77,14 +50,7 @@ export const HSK1_L10_SPEAKERS = {
     nameVi: 'Lưu Minh',
     roleVi: 'Chồng của Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 75,
-      x: 15.6,
-      y: 22.0,
-      w: 6.2,
-      h: 4.4,
-      alt: 'Lưu Minh (刘明)',
-    } as CropRect,
+    avatarCrop: picture(75, 'cast', 6, 'Lưu Minh (刘明)'),
   },
 };
 
@@ -1244,14 +1210,7 @@ export const HSK1_L10_TEXT_SLIDES = [
       meaningEn: 'Colloquially, RMB units are “块, 毛, 分”; in written form, they are “元, 角, 分”.',
       targetChar: '元/块 · 角/毛 · 分',
     },
-    sceneImage: {
-      page: 71,
-      x: 48.2,
-      y: 21.6,
-      w: 44.0,
-      h: 20.4,
-      alt: 'Nhiều chiếc cốc sứ đủ màu sắc treo trên kệ trong cửa hàng nhỏ',
-    } as CropRect,
+    sceneImage: picture(71, 'leisure', 6, 'Nhiều chiếc cốc sứ đủ màu sắc treo trên kệ trong cửa hàng nhỏ'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1351,14 +1310,7 @@ export const HSK1_L10_TEXT_SLIDES = [
     contextPinyin: 'Zài càishìchǎng, Wáng Yīxuě zài mǎi shuǐguǒ.',
     contextVi: 'Ở chợ thực phẩm, Vương Nhất Tuyết đang mua hoa quả.',
     contextEn: 'At the market, Wang Yixue was buying fruit.',
-    sceneImage: {
-      page: 73,
-      x: 52.1,
-      y: 8.0,
-      w: 37.9,
-      h: 24.9,
-      alt: 'Quầy hoa quả đầy ắp táo, chuối, cam, nho và lê ở chợ',
-    } as CropRect,
+    sceneImage: picture(73, 'shopping', 1, 'Quầy hoa quả đầy ắp táo, chuối, cam, nho và lê ở chợ'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1459,14 +1411,7 @@ export const HSK1_L10_TEXT_SLIDES = [
     contextPinyin: 'Zài shāngchǎng lǐ, Liú Míng hé Wáng Yīxuě zài gěi háizi mǎi yīfu.',
     contextVi: 'Trong trung tâm thương mại, Lưu Minh và Vương Nhất Tuyết đang mua quần áo cho các con.',
     contextEn: 'In the shopping mall, Liu Ming and Wang Yixue were shopping for clothes for their children.',
-    sceneImage: {
-      page: 74,
-      x: 9.8,
-      y: 69.7,
-      w: 75.4,
-      h: 23.4,
-      alt: 'Không gian cửa hàng quần áo rộng rãi trong trung tâm thương mại',
-    } as CropRect,
+    sceneImage: picture(74, 'shopping', 2, 'Không gian cửa hàng quần áo rộng rãi trong trung tâm thương mại'),
     layoutStyle: 'top-banner' as const,
     turns: [
       {
@@ -1642,14 +1587,7 @@ export const HSK1_L10_TONGUE_TWISTER = {
     titleZh: '认识人民币',
     titleEn: 'Getting to Know Renminbi',
     titleVi: 'Làm quen với tiền Nhân dân tệ (人民币 · ¥ RMB)',
-    easelCrop: {
-      page: 77,
-      x: 15.0,
-      y: 69.5,
-      w: 54.0,
-      h: 24.2,
-      alt: '小语的彩蛋 10-1: 认识人民币 Getting to Know Renminbi',
-    } as CropRect,
+    easelCrop: diagram(77, { kind: 'bonus', lesson: 10 }, '小语的彩蛋 10-1: 认识人民币 Getting to Know Renminbi'),
     tones: [
       { tone: 1, mark: 'Đơn vị lớn nhất: 元 / 块', hanzi: '一百元', meaningVi: '100 tệ (元 văn viết = 块 khẩu ngữ)' },
       { tone: 2, mark: 'Đơn vị hào (1/10 tệ): 角 / 毛', hanzi: '两毛', meaningVi: '2 hào = 0,2 tệ (角 văn viết = 毛 khẩu ngữ)' },

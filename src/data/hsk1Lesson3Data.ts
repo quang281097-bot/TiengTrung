@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 
 export type Hsk1L3SpeakerId =
   | 'li_wen'
@@ -16,7 +17,7 @@ export type Hsk1L3SpeakerInfo = {
   nameVi: string;
   roleVi: string;
   voiceIndex: number;
-  avatarCrop: CropRect;
+  avatarCrop: Hsk1Picture;
 };
 
 export type Hsk1GrammarPoint = {
@@ -65,7 +66,7 @@ export type Hsk1L3TextSlide = {
     meaningEn: string;
     targetChar: string;
   };
-  sceneImage: CropRect;
+  sceneImage: Hsk1Picture;
   layoutStyle: 'side-by-side' | 'top-banner';
   turns: Hsk1L3DialogueTurn[];
   vocabIds: string[];
@@ -88,14 +89,7 @@ export const HSK1_L3_META = {
   titleVi: 'Tôi là người Trung Quốc',
 };
 
-export const HSK1_L3_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 12,
-  x: 52.8,
-  y: 47.0,
-  w: 7.4,
-  h: 4.8,
-  alt: 'AI Tiểu Ngữ (小语助力)',
-};
+export const HSK1_L3_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(12, 'cast', 16, 'AI Tiểu Ngữ (小语助力)');
 
 export const HSK1_L3_SPEAKERS: Record<Hsk1L3SpeakerId, Hsk1L3SpeakerInfo> = {
   li_wen: {
@@ -105,14 +99,7 @@ export const HSK1_L3_SPEAKERS: Record<Hsk1L3SpeakerId, Hsk1L3SpeakerInfo> = {
     nameVi: 'Lý Văn',
     roleVi: 'Sinh viên Trung Quốc',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 10,
-      x: 14.3,
-      y: 57.1,
-      w: 9.2,
-      h: 6.5,
-      alt: 'Lý Văn (李文)',
-    },
+    avatarCrop: picture(10, 'cast', 3, 'Lý Văn (李文)'),
   },
   bai_jiayue: {
     id: 'bai_jiayue',
@@ -121,14 +108,7 @@ export const HSK1_L3_SPEAKERS: Record<Hsk1L3SpeakerId, Hsk1L3SpeakerInfo> = {
     nameVi: 'Bạch Gia Nguyệt',
     roleVi: 'Lưu học sinh người Pháp',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 10,
-      x: 14.3,
-      y: 65.8,
-      w: 9.2,
-      h: 6.5,
-      alt: 'Bạch Gia Nguyệt (白家月)',
-    },
+    avatarCrop: picture(10, 'cast', 2, 'Bạch Gia Nguyệt (白家月)'),
   },
   anni: {
     id: 'anni',
@@ -137,14 +117,7 @@ export const HSK1_L3_SPEAKERS: Record<Hsk1L3SpeakerId, Hsk1L3SpeakerInfo> = {
     nameVi: 'Annie',
     roleVi: 'Lưu học sinh',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 12,
-      x: 10.6,
-      y: 51.0,
-      w: 9.6,
-      h: 6.5,
-      alt: 'Annie (安妮)',
-    },
+    avatarCrop: picture(12, 'cast', 4, 'Annie (安妮)'),
   },
   chen_tianzhong: {
     id: 'chen_tianzhong',
@@ -153,14 +126,7 @@ export const HSK1_L3_SPEAKERS: Record<Hsk1L3SpeakerId, Hsk1L3SpeakerInfo> = {
     nameVi: 'Trần Thiên Trung',
     roleVi: 'Lưu học sinh người Thái Lan',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 12,
-      x: 10.6,
-      y: 59.7,
-      w: 9.6,
-      h: 6.5,
-      alt: 'Trần Thiên Trung (陈天中)',
-    },
+    avatarCrop: picture(12, 'cast', 1, 'Trần Thiên Trung (陈天中)'),
   },
   wang_yixue: {
     id: 'wang_yixue',
@@ -169,14 +135,7 @@ export const HSK1_L3_SPEAKERS: Record<Hsk1L3SpeakerId, Hsk1L3SpeakerInfo> = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Chị gái của Vương Nhất Phi',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 14,
-      x: 12.2,
-      y: 8.2,
-      w: 9.6,
-      h: 6.5,
-      alt: 'Vương Nhất Tuyết (王一雪)',
-    },
+    avatarCrop: picture(14, 'cast', 5, 'Vương Nhất Tuyết (王一雪)'),
   },
   wang_yifei: {
     id: 'wang_yifei',
@@ -185,14 +144,7 @@ export const HSK1_L3_SPEAKERS: Record<Hsk1L3SpeakerId, Hsk1L3SpeakerInfo> = {
     nameVi: 'Vương Nhất Phi',
     roleVi: 'Giáo viên tiếng Trung',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 14,
-      x: 12.2,
-      y: 16.9,
-      w: 9.6,
-      h: 6.5,
-      alt: 'Vương Nhất Phi (王一飞)',
-    },
+    avatarCrop: picture(14, 'cast', 15, 'Vương Nhất Phi (王一飞)'),
   },
 };
 
@@ -1157,14 +1109,7 @@ export const HSK1_L3_TEXT_SLIDES: Hsk1L3TextSlide[] = [
     contextPinyin: 'Zài xiàoyuán lǐ, Lǐ Wén hé Bái Jiāyuè dì-yī cì xiāngyù, liǎng rén jìxù liáotiānr.',
     contextVi: 'Trong khuôn viên trường, Lý Văn và Bạch Gia Nguyệt lần đầu gặp nhau, hai người tiếp tục trò chuyện.',
     contextEn: 'On campus, Li Wen and Bai Jiayue met for the first time and continued chatting.',
-    sceneImage: {
-      page: 10,
-      x: 51.5,
-      y: 56.4,
-      w: 41.5,
-      h: 34.0,
-      alt: 'Lý Văn và Bạch Gia Nguyệt trò chuyện tại bàn nước trong khuôn viên trường',
-    },
+    sceneImage: picture(10, 'campus', 4, 'Lý Văn và Bạch Gia Nguyệt trò chuyện tại bàn nước trong khuôn viên trường'),
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1259,14 +1204,7 @@ export const HSK1_L3_TEXT_SLIDES: Hsk1L3TextSlide[] = [
       meaningEn: '“谁” can also be pronounced as “shuí”.',
       targetChar: '谁',
     },
-    sceneImage: {
-      page: 12,
-      x: 48.0,
-      y: 56.1,
-      w: 42.5,
-      h: 14.5,
-      alt: 'Annie và Trần Thiên Trung cùng xem ảnh trên điện thoại trong lớp học',
-    },
+    sceneImage: picture(12, 'campus', 5, 'Annie và Trần Thiên Trung cùng xem ảnh trên điện thoại trong lớp học'),
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1336,14 +1274,7 @@ export const HSK1_L3_TEXT_SLIDES: Hsk1L3TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Wáng Yīxuě gěi Wáng Yīfēi dǎ shìpín diànhuà.',
     contextVi: 'Ở nhà, Vương Nhất Tuyết gọi điện thoại video cho Vương Nhất Phi.',
     contextEn: 'At home, Wang Yixue was making a video call to Wang Yifei.',
-    sceneImage: {
-      page: 13,
-      x: 11.8,
-      y: 63.0,
-      w: 77.5,
-      h: 29.2,
-      alt: 'Vương Nhất Tuyết gọi điện thoại video hỏi thăm em gái Vương Nhất Phi',
-    },
+    sceneImage: picture(13, 'campus', 6, 'Vương Nhất Tuyết gọi điện thoại video hỏi thăm em gái Vương Nhất Phi'),
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1486,14 +1417,7 @@ export const HSK1_L3_TONGUE_TWISTER = {
     titlePinyin: 'Píng-qiàoshéyīn & Xuéxí xiǎojié',
     titleEn: 'Flat vs. Retroflex Initials & Learning Summary',
     titleVi: 'Phân biệt âm đầu lưỡi thẳng (s) – âm cuốn lưỡi (sh) & Sơ kết Bài 1–3',
-    easelCrop: {
-      page: 16,
-      x: 61.5,
-      y: 45.0,
-      w: 23.0,
-      h: 15.0,
-      alt: 'Tiểu Ngữ hướng dẫn đọc vè phân biệt 四 (sì) và 十 (shí)',
-    } as CropRect,
+    easelCrop: diagram(16, { kind: 'bonus', lesson: 3 }, 'Tiểu Ngữ hướng dẫn đọc vè phân biệt 四 (sì) và 十 (shí)'),
     tones: [
       { tone: 1, mark: 'sì (Thanh 4 · Đầu lưỡi thẳng)', hanzi: '四', meaningVi: 'Số 4 (đầu lưỡi chạm nhẹ mặt sau răng cửa)' },
       { tone: 2, mark: 'shí (Thanh 2 · Cuốn lưỡi)', hanzi: '十', meaningVi: 'Số 10 (cong đầu lưỡi lên vòm họng)' },

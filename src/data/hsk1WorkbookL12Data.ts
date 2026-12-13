@@ -1,3 +1,4 @@
+import { picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 /* ============================================================================
@@ -5,7 +6,6 @@ import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
  * ============================================================================ */
 export const HSK1_WB_L12_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 12,
-  imageFolder: 'hsk1-wb-lesson12',
   titleZh: '昨天下雪了',
   titlePinyin: 'Zuótiān xià xuě le',
   titleEn: 'It snowed yesterday',
@@ -242,36 +242,15 @@ export const HSK1_WB_L12_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 87,
-              x: 18.0,
-              y: 57.1,
-              w: 21.5,
-              h: 8.8,
-              alt: 'Bãi biển trời xanh mây trắng nắng đẹp (好天气)',
-            },
+            crop: picture(87, 'words11', 16, 'Bãi biển trời xanh mây trắng nắng đẹp (好天气)'),
           },
           {
             key: 'B',
-            crop: {
-              page: 87,
-              x: 42.7,
-              y: 57.1,
-              w: 21.5,
-              h: 8.8,
-              alt: 'Thành phố mây đen âm u sắp mưa',
-            },
+            crop: picture(87, 'words11', 17, 'Thành phố mây đen âm u sắp mưa'),
           },
           {
             key: 'C',
-            crop: {
-              page: 87,
-              x: 67.5,
-              y: 57.1,
-              w: 21.5,
-              h: 8.8,
-              alt: 'Phòng khách có điều hòa và ghế sofa',
-            },
+            crop: picture(87, 'words11', 18, 'Phòng khách có điều hòa và ghế sofa'),
           },
         ],
         correctKey: 'A',
@@ -284,36 +263,15 @@ export const HSK1_WB_L12_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 87,
-              x: 18.0,
-              y: 70.1,
-              w: 21.5,
-              h: 8.8,
-              alt: 'Ngọn núi xanh phủ sương mù',
-            },
+            crop: picture(87, 'words11', 19, 'Ngọn núi xanh phủ sương mù'),
           },
           {
             key: 'B',
-            crop: {
-              page: 87,
-              x: 42.7,
-              y: 70.1,
-              w: 21.5,
-              h: 8.8,
-              alt: 'Cánh đồng hoa vàng rực dưới trời nắng',
-            },
+            crop: picture(87, 'words11', 20, 'Cánh đồng hoa vàng rực dưới trời nắng'),
           },
           {
             key: 'C',
-            crop: {
-              page: 87,
-              x: 67.5,
-              y: 70.1,
-              w: 21.5,
-              h: 8.8,
-              alt: 'Tuyết rơi dày phủ trắng cây cối (下大雪)',
-            },
+            crop: picture(87, 'words12', 1, 'Tuyết rơi dày phủ trắng cây cối (下大雪)'),
           },
         ],
         correctKey: 'C',
@@ -326,36 +284,15 @@ export const HSK1_WB_L12_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 87,
-              x: 18.0,
-              y: 83.1,
-              w: 21.5,
-              h: 8.8,
-              alt: 'Cô gái lau mồ hôi cầm chai nước giữa trời nóng',
-            },
+            crop: picture(87, 'words12', 2, 'Cô gái lau mồ hôi cầm chai nước giữa trời nóng'),
           },
           {
             key: 'B',
-            crop: {
-              page: 87,
-              x: 42.7,
-              y: 83.1,
-              w: 21.5,
-              h: 8.8,
-              alt: 'Cô gái đội mũ len quàng khăn rét run giữa trời tuyết (太冷了)',
-            },
+            crop: picture(87, 'words12', 3, 'Cô gái đội mũ len quàng khăn rét run giữa trời tuyết (太冷了)'),
           },
           {
             key: 'C',
-            crop: {
-              page: 87,
-              x: 67.5,
-              y: 83.1,
-              w: 21.5,
-              h: 8.8,
-              alt: 'Người nằm thư giãn trên võng ngoài vườn',
-            },
+            crop: picture(87, 'words12', 4, 'Người nằm thư giãn trên võng ngoài vườn'),
           },
         ],
         correctKey: 'B',
@@ -392,50 +329,22 @@ export const HSK1_WB_L12_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 88,
-          x: 24.5,
-          y: 63.0,
-          w: 18.5,
-          h: 9.5,
-          alt: 'Hai người bắt tay chào hỏi nhau (Ví dụ)',
-        },
+        crop: picture(88, 'vocabulary', 13, 'Hai người bắt tay chào hỏi nhau (Ví dụ)'),
         captionVi: 'Bắt tay chào nhau (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 88,
-          x: 66.5,
-          y: 63.0,
-          w: 15.0,
-          h: 9.5,
-          alt: 'Người đàn ông ôm vai rét run vì lạnh',
-        },
+        crop: picture(88, 'words12', 5, 'Người đàn ông ôm vai rét run vì lạnh'),
         captionVi: 'Người đàn ông cảm thấy rất lạnh',
       },
       {
         key: 'C',
-        crop: {
-          page: 88,
-          x: 22.8,
-          y: 75.4,
-          w: 21.6,
-          h: 8.9,
-          alt: 'Trời mưa to ngoài công viên cây xanh',
-        },
+        crop: picture(88, 'words12', 6, 'Trời mưa to ngoài công viên cây xanh'),
         captionVi: 'Trời đang mưa rất to',
       },
       {
         key: 'D',
-        crop: {
-          page: 88,
-          x: 63.8,
-          y: 75.4,
-          w: 21.6,
-          h: 8.9,
-          alt: 'Nữ bác sĩ mặc áo blouse trắng khám bệnh cho bệnh nhân',
-        },
+        crop: picture(88, 'words12', 7, 'Nữ bác sĩ mặc áo blouse trắng khám bệnh cho bệnh nhân'),
         captionVi: 'Bác sĩ khám bệnh cho bệnh nhân',
       },
     ],
@@ -535,50 +444,22 @@ export const HSK1_WB_L12_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 90,
-          x: 28.5,
-          y: 23.0,
-          w: 14.5,
-          h: 9.4,
-          alt: 'Cô gái đang cầm sách đọc (Ví dụ)',
-        },
+        crop: picture(90, 'words04', 7, 'Cô gái đang cầm sách đọc (Ví dụ)'),
         captionVi: 'Cô gái đang đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 90,
-          x: 64.7,
-          y: 23.2,
-          w: 21.3,
-          h: 8.8,
-          alt: 'Con đường và hàng cây phủ đầy tuyết rơi',
-        },
+        crop: picture(90, 'words12', 8, 'Con đường và hàng cây phủ đầy tuyết rơi'),
         captionVi: 'Trời có tuyết rơi phủ trắng đường phố',
       },
       {
         key: 'C',
-        crop: {
-          page: 90,
-          x: 24.5,
-          y: 35.2,
-          w: 21.3,
-          h: 8.8,
-          alt: 'Ba người ngồi trên ghế sofa xem tivi buổi tối',
-        },
+        crop: picture(90, 'words12', 9, 'Ba người ngồi trên ghế sofa xem tivi buổi tối'),
         captionVi: 'Mọi người đang ngồi xem tivi',
       },
       {
         key: 'D',
-        crop: {
-          page: 90,
-          x: 70.0,
-          y: 35.2,
-          w: 16.5,
-          h: 8.8,
-          alt: 'Cô bé bị ốm ngồi trên giường dùng khăn giấy lau mũi',
-        },
+        crop: picture(90, 'words12', 10, 'Cô bé bị ốm ngồi trên giường dùng khăn giấy lau mũi'),
         captionVi: 'Cô bé bị ốm trên giường',
       },
     ],

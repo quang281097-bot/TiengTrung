@@ -1,5 +1,6 @@
+import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 
 export type Hsk1L2SpeakerId = 'wang_yifei' | 'chen_tianzhong' | 'bai_jiayue' | 'li_wen';
@@ -14,14 +15,7 @@ export const HSK1_L2_META = {
   titleVi: 'Tôi tên là Lý Văn',
 };
 
-export const HSK1_L2_XIAOYU_TIP_AVATAR_CROP: CropRect = {
-  page: 6,
-  x: 13.0,
-  y: 29.5,
-  w: 7.5,
-  h: 4.8,
-  alt: 'AI Tiểu Ngữ (小语助力)',
-};
+export const HSK1_L2_XIAOYU_TIP_AVATAR_CROP: Hsk1Picture = picture(6, 'cast', 16, 'AI Tiểu Ngữ (小语助力)');
 
 export const HSK1_L2_SPEAKERS = {
   wang_yifei: {
@@ -31,14 +25,7 @@ export const HSK1_L2_SPEAKERS = {
     nameVi: 'Vương Nhất Phi',
     roleVi: 'Giáo viên tiếng Trung',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 6,
-      x: 12.2,
-      y: 10.6,
-      w: 9.6,
-      h: 6.5,
-      alt: 'Cô Vương Nhất Phi (王一飞)',
-    } as CropRect,
+    avatarCrop: picture(6, 'cast', 15, 'Cô Vương Nhất Phi (王一飞)'),
   },
   chen_tianzhong: {
     id: 'chen_tianzhong',
@@ -47,14 +34,7 @@ export const HSK1_L2_SPEAKERS = {
     nameVi: 'Trần Thiên Trung',
     roleVi: 'Lưu học sinh người Thái Lan',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 6,
-      x: 12.2,
-      y: 20.1,
-      w: 9.6,
-      h: 6.5,
-      alt: 'Trần Thiên Trung (陈天中)',
-    } as CropRect,
+    avatarCrop: picture(6, 'cast', 1, 'Trần Thiên Trung (陈天中)'),
   },
   bai_jiayue: {
     id: 'bai_jiayue',
@@ -63,14 +43,7 @@ export const HSK1_L2_SPEAKERS = {
     nameVi: 'Bạch Gia Nguyệt',
     roleVi: 'Lưu học sinh người Pháp',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 7,
-      x: 11.8,
-      y: 32.8,
-      w: 9.4,
-      h: 6.5,
-      alt: 'Bạch Gia Nguyệt (白家月)',
-    } as CropRect,
+    avatarCrop: picture(7, 'cast', 2, 'Bạch Gia Nguyệt (白家月)'),
   },
   li_wen: {
     id: 'li_wen',
@@ -79,14 +52,7 @@ export const HSK1_L2_SPEAKERS = {
     nameVi: 'Lý Văn',
     roleVi: 'Sinh viên Trung Quốc',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 8,
-      x: 11.8,
-      y: 57.3,
-      w: 9.4,
-      h: 6.5,
-      alt: 'Lý Văn (李文)',
-    } as CropRect,
+    avatarCrop: picture(8, 'cast', 3, 'Lý Văn (李文)'),
   },
 };
 
@@ -1189,14 +1155,7 @@ export const HSK1_L2_TEXT_SLIDES = [
       meaningEn: "It's a polite expression used to request someone to answer a question.",
       targetChar: '请问',
     },
-    sceneImage: {
-      page: 5,
-      x: 11.2,
-      y: 63.3,
-      w: 78.6,
-      h: 30.2,
-      alt: 'Cô Vương Nhất Phi hỏi tên học sinh Trần Thiên Trung trong lớp học',
-    } as CropRect,
+    sceneImage: picture(5, 'campus', 1, 'Cô Vương Nhất Phi hỏi tên học sinh Trần Thiên Trung trong lớp học'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1257,14 +1216,7 @@ export const HSK1_L2_TEXT_SLIDES = [
       meaningEn: 'In colloquial speech, people also say “没事” or “没事没事”.',
       targetChar: '没事',
     },
-    sceneImage: {
-      page: 7,
-      x: 51.3,
-      y: 24.0,
-      w: 48.0,
-      h: 24.0,
-      alt: 'Trần Thiên Trung nhận nhầm Bạch Gia Nguyệt là Annie trong khuôn viên trường',
-    } as CropRect,
+    sceneImage: picture(7, 'campus', 2, 'Trần Thiên Trung nhận nhầm Bạch Gia Nguyệt là Annie trong khuôn viên trường'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1358,14 +1310,7 @@ export const HSK1_L2_TEXT_SLIDES = [
       meaningEn: 'Chinese names: surname + given name',
       targetChar: '姓名',
     },
-    sceneImage: {
-      page: 8,
-      x: 49.3,
-      y: 56.8,
-      w: 41.5,
-      h: 20.4,
-      alt: 'Lý Văn và Bạch Gia Nguyệt làm quen trong khuôn viên trường',
-    } as CropRect,
+    sceneImage: picture(8, 'campus', 3, 'Lý Văn và Bạch Gia Nguyệt làm quen trong khuôn viên trường'),
     layoutStyle: 'side-by-side' as const,
     turns: [
       {
@@ -1486,14 +1431,7 @@ export const HSK1_L2_TONGUE_TWISTER = {
     titleZh: '世界各国的中文名称',
     titleEn: 'The Chinese Names of Countries Around the World',
     titleVi: 'Tên tiếng Trung của các quốc gia & Âm mặt lưỡi j, q, x',
-    easelCrop: {
-      page: 9,
-      x: 10.2,
-      y: 62.3,
-      w: 56.0,
-      h: 22.2,
-      alt: '小语的彩蛋: 世界各国的中文名称 - Tên các quốc gia bằng tiếng Trung',
-    } as CropRect,
+    easelCrop: diagram(9, { kind: 'bonus', lesson: 2 }, '小语的彩蛋: 世界各国的中文名称 - Tên các quốc gia bằng tiếng Trung'),
     tones: [
       { tone: 1, mark: 'qī (Thanh mẫu q)', hanzi: '七', meaningVi: 'Số 7 (âm mặt lưỡi bật hơi qī)' },
       { tone: 2, mark: 'jiā (Thanh mẫu j)', hanzi: '加', meaningVi: 'Cộng thêm (âm mặt lưỡi không bật hơi jiā)' },

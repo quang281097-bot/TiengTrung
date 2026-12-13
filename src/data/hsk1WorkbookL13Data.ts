@@ -1,3 +1,4 @@
+import { picture } from './hsk1Art';
 import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
 
 /* ============================================================================
@@ -5,7 +6,6 @@ import type { Hsk1WorkbookFullLessonData } from './hsk1WorkbookFullTypes';
  * ============================================================================ */
 export const HSK1_WB_L13_DATA: Hsk1WorkbookFullLessonData = {
   lessonNumber: 13,
-  imageFolder: 'hsk1-wb-lesson13',
   titleZh: '请给我一杯茶',
   titlePinyin: 'Qǐng gěi wǒ yì bēi chá',
   titleEn: "I'll have a cup of tea, please",
@@ -236,36 +236,15 @@ export const HSK1_WB_L13_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 96,
-              x: 17.8,
-              y: 56.8,
-              w: 21.6,
-              h: 8.9,
-              alt: 'Một bát mì đầy thịt và trứng',
-            },
+            crop: picture(96, 'words12', 19, 'Một bát mì đầy thịt và trứng'),
           },
           {
             key: 'B',
-            crop: {
-              page: 96,
-              x: 42.7,
-              y: 56.8,
-              w: 21.6,
-              h: 8.9,
-              alt: 'Một bát cơm trắng',
-            },
+            crop: picture(96, 'vocabulary', 10, 'Một bát cơm trắng'),
           },
           {
             key: 'C',
-            crop: {
-              page: 96,
-              x: 67.6,
-              y: 56.8,
-              w: 21.6,
-              h: 8.9,
-              alt: 'Một đĩa sủi cảo nóng hổi (一些饺子)',
-            },
+            crop: picture(96, 'health', 5, 'Một đĩa sủi cảo nóng hổi (一些饺子)'),
           },
         ],
         correctKey: 'C',
@@ -278,36 +257,15 @@ export const HSK1_WB_L13_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 96,
-              x: 17.8,
-              y: 69.8,
-              w: 21.6,
-              h: 8.9,
-              alt: 'Người đàn ông đưa quyển sách cho cậu bé (给你书)',
-            },
+            crop: picture(96, 'words12', 20, 'Người đàn ông đưa quyển sách cho cậu bé (给你书)'),
           },
           {
             key: 'B',
-            crop: {
-              page: 96,
-              x: 42.7,
-              y: 69.8,
-              w: 21.6,
-              h: 8.9,
-              alt: 'Rót trà từ ấm thủy tinh vào chén',
-            },
+            crop: picture(96, 'words13', 1, 'Rót trà từ ấm thủy tinh vào chén'),
           },
           {
             key: 'C',
-            crop: {
-              page: 96,
-              x: 67.6,
-              y: 69.8,
-              w: 21.6,
-              h: 8.9,
-              alt: 'Các nhân viên công sở bắt tay chào nhau',
-            },
+            crop: picture(96, 'words13', 2, 'Các nhân viên công sở bắt tay chào nhau'),
           },
         ],
         correctKey: 'A',
@@ -320,36 +278,15 @@ export const HSK1_WB_L13_DATA: Hsk1WorkbookFullLessonData = {
         options: [
           {
             key: 'A',
-            crop: {
-              page: 96,
-              x: 17.8,
-              y: 82.9,
-              w: 21.6,
-              h: 8.9,
-              alt: 'Cô gái cầm chậu cây xanh ngắm nhìn',
-            },
+            crop: picture(96, 'words13', 3, 'Cô gái cầm chậu cây xanh ngắm nhìn'),
           },
           {
             key: 'B',
-            crop: {
-              page: 96,
-              x: 42.7,
-              y: 82.9,
-              w: 21.6,
-              h: 8.9,
-              alt: 'Hai cô gái vừa đi bộ vừa trò chuyện',
-            },
+            crop: picture(96, 'words13', 4, 'Hai cô gái vừa đi bộ vừa trò chuyện'),
           },
           {
             key: 'C',
-            crop: {
-              page: 96,
-              x: 67.6,
-              y: 82.9,
-              w: 21.6,
-              h: 8.9,
-              alt: 'Người đàn ông mặc vest đang nghe gọi điện thoại (打电话)',
-            },
+            crop: picture(96, 'words02', 13, 'Người đàn ông mặc vest đang nghe gọi điện thoại (打电话)'),
           },
         ],
         correctKey: 'C',
@@ -386,50 +323,22 @@ export const HSK1_WB_L13_DATA: Hsk1WorkbookFullLessonData = {
     part3Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 97,
-          x: 25.0,
-          y: 62.8,
-          w: 18.0,
-          h: 9.2,
-          alt: 'Hai người bắt tay chào hỏi nhau (Ví dụ)',
-        },
+        crop: picture(97, 'vocabulary', 13, 'Hai người bắt tay chào hỏi nhau (Ví dụ)'),
         captionVi: 'Bắt tay chào nhau (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 97,
-          x: 64.0,
-          y: 62.8,
-          w: 21.6,
-          h: 8.9,
-          alt: 'Đĩa sủi cảo trên bàn ăn cùng đôi đũa',
-        },
+        crop: picture(97, 'words13', 5, 'Đĩa sủi cảo trên bàn ăn cùng đôi đũa'),
         captionVi: 'Ăn sủi cảo tại nhà hàng',
       },
       {
         key: 'C',
-        crop: {
-          page: 97,
-          x: 23.2,
-          y: 74.8,
-          w: 21.6,
-          h: 8.9,
-          alt: 'Hai bàn tay bẻ đôi ổ bánh mì',
-        },
+        crop: picture(97, 'words13', 6, 'Hai bàn tay bẻ đôi ổ bánh mì'),
         captionVi: 'Chia đôi ổ bánh mì',
       },
       {
         key: 'D',
-        crop: {
-          page: 97,
-          x: 64.0,
-          y: 74.8,
-          w: 21.6,
-          h: 8.9,
-          alt: 'Nữ nhân viên phục vụ ghi đồ uống cho khách tại quán',
-        },
+        crop: picture(97, 'words13', 7, 'Nữ nhân viên phục vụ ghi đồ uống cho khách tại quán'),
         captionVi: 'Khách gọi đồ uống với nhân viên phục vụ',
       },
     ],
@@ -529,50 +438,22 @@ export const HSK1_WB_L13_DATA: Hsk1WorkbookFullLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: {
-          page: 99,
-          x: 26.0,
-          y: 22.4,
-          w: 14.5,
-          h: 9.3,
-          alt: 'Cô gái đang cầm sách đọc (Ví dụ)',
-        },
+        crop: picture(99, 'words04', 7, 'Cô gái đang cầm sách đọc (Ví dụ)'),
         captionVi: 'Cô gái đang đọc sách (Ví dụ)',
       },
       {
         key: 'B',
-        crop: {
-          page: 99,
-          x: 63.0,
-          y: 22.4,
-          w: 20.0,
-          h: 9.0,
-          alt: 'Quả táo đỏ và nửa quả táo cắt đôi',
-        },
+        crop: picture(99, 'words13', 8, 'Quả táo đỏ và nửa quả táo cắt đôi'),
         captionVi: 'Nửa quả táo đỏ',
       },
       {
         key: 'C',
-        crop: {
-          page: 99,
-          x: 21.5,
-          y: 34.4,
-          w: 21.6,
-          h: 9.0,
-          alt: 'Bàn tay đang nhấc ống nghe bấm số điện thoại bàn',
-        },
+        crop: picture(99, 'words13', 9, 'Bàn tay đang nhấc ống nghe bấm số điện thoại bàn'),
         captionVi: 'Đang bấm số gọi điện thoại',
       },
       {
         key: 'D',
-        crop: {
-          page: 99,
-          x: 62.2,
-          y: 34.4,
-          w: 21.6,
-          h: 8.9,
-          alt: 'Đang rót sữa tươi vào cốc thủy tinh',
-        },
+        crop: picture(99, 'words05', 8, 'Đang rót sữa tươi vào cốc thủy tinh'),
         captionVi: 'Một cốc sữa bò',
       },
     ],

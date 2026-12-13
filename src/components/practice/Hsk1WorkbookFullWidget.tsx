@@ -2,46 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import type { CropRect } from '../../data/hsk1Lesson1Data';
-import {
-  HSK1_WB_FULL_PAGE_HEIGHT,
-  HSK1_WB_FULL_PAGE_WIDTH,
-  type Hsk1WorkbookFullLessonData,
-} from '../../data/hsk1WorkbookFullTypes';
+import type { Hsk1WorkbookFullLessonData } from '../../data/hsk1WorkbookFullTypes';
 import type { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import Hsk1ImageCrop from './Hsk1ImageCrop';
 import SpeakButton from './SpeakButton';
-
-function Hsk1WbFullCrop({
-  folder,
-  crop,
-  className = '',
-}: {
-  folder: string;
-  crop: CropRect;
-  className?: string;
-}) {
-  const aspect = (crop.w * HSK1_WB_FULL_PAGE_WIDTH) / (crop.h * HSK1_WB_FULL_PAGE_HEIGHT);
-  const src = `/lessons/${folder}/page-${String(crop.page).padStart(3, '0')}.webp`;
-  return (
-    <div
-      className={`tb-crop tb-ex-crop${className ? ` ${className}` : ''}`}
-      style={{ aspectRatio: `${aspect}` }}
-    >
-      <img
-        src={src}
-        alt={crop.alt}
-        loading="lazy"
-        style={{
-          width: `${(100 / crop.w) * 100}%`,
-          height: `${(100 / crop.h) * 100}%`,
-          left: `${(-crop.x / crop.w) * 100}%`,
-          top: `${(-crop.y / crop.h) * 100}%`,
-        }}
-      />
-    </div>
-  );
-}
 
 function Hsk1WbAudioBar({
   src,
@@ -284,7 +249,7 @@ export default function Hsk1WorkbookFullWidget({
                     }
                   >
                     <div className="tb-wb-pic-thumb">
-                      <Hsk1WbFullCrop folder={data.imageFolder} crop={card.crop} />
+                      <Hsk1ImageCrop className="tb-ex-crop" crop={card.crop} />
                     </div>
                     <div className="tb-wb-pic-caption">
                       {showPinyin && <span className="tb-ex-py">{card.pinyin}</span>}
@@ -441,7 +406,7 @@ export default function Hsk1WorkbookFullWidget({
                         onClick={() => setListenPicks((prev) => ({ ...prev, [q.num]: opt.key }))}
                       >
                         <div className="tb-wb-pic-thumb">
-                          <Hsk1WbFullCrop folder={data.imageFolder} crop={opt.crop} />
+                          <Hsk1ImageCrop className="tb-ex-crop" crop={opt.crop} />
                         </div>
                         <span className="tb-wb-pic-choice-letter">{opt.key}</span>
                       </button>
@@ -547,7 +512,7 @@ export default function Hsk1WorkbookFullWidget({
               <div key={pic.key} className="tb-wb-shared-pic-card">
                 <span className="tb-wb-shared-pic-badge">{pic.key}</span>
                 <div className="tb-wb-pic-thumb">
-                  <Hsk1WbFullCrop folder={data.imageFolder} crop={pic.crop} />
+                  <Hsk1ImageCrop className="tb-ex-crop" crop={pic.crop} />
                 </div>
               </div>
             ))}
@@ -742,7 +707,7 @@ export default function Hsk1WorkbookFullWidget({
               <div key={pic.key} className="tb-wb-shared-pic-card">
                 <span className="tb-wb-shared-pic-badge">{pic.key}</span>
                 <div className="tb-wb-pic-thumb">
-                  <Hsk1WbFullCrop folder={data.imageFolder} crop={pic.crop} />
+                  <Hsk1ImageCrop className="tb-ex-crop" crop={pic.crop} />
                 </div>
               </div>
             ))}

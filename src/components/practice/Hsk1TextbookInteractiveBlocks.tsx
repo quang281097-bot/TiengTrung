@@ -2,7 +2,6 @@
 
 import { Fragment, useEffect, useState } from 'react';
 
-import type { CropRect } from '../../data/hsk1Lesson1Data';
 import type {
   Hsk1ClassroomActivity,
   Hsk1ComprehensiveExercises,
@@ -13,10 +12,8 @@ import type {
 } from '../../data/hsk1ExtrasTypes';
 import type { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import Hsk1ImageCrop from './Hsk1ImageCrop';
 import SpeakButton from './SpeakButton';
-
-const PAGE_WIDTH = 595.276;
-const PAGE_HEIGHT = 841.89;
 
 const PAIR_COLORS = [
   { bg: '#dbeafe', border: '#2563eb', text: '#1e40af' },
@@ -26,47 +23,6 @@ const PAIR_COLORS = [
   { bg: '#ede9fe', border: '#7c3aed', text: '#5b21b6' },
   { bg: '#ffedd5', border: '#ea580c', text: '#9a3412' },
 ];
-
-function getHsk1PageSrc(page: number): string {
-  let folder = 'hsk1-lesson1';
-  if (page >= 5 && page <= 9) folder = 'hsk1-lesson2';
-  else if (page >= 10 && page <= 17) folder = 'hsk1-lesson3';
-  else if (page >= 18 && page <= 26) folder = 'hsk1-lesson4';
-  else if (page >= 27 && page <= 34) folder = 'hsk1-lesson5';
-  else if (page >= 35 && page <= 44) folder = 'hsk1-lesson6';
-  else if (page >= 45 && page <= 53) folder = 'hsk1-lesson7';
-  else if (page >= 54 && page <= 60) folder = 'hsk1-lesson8';
-  else if (page >= 61 && page <= 69) folder = 'hsk1-lesson9';
-  else if (page >= 70 && page <= 77) folder = 'hsk1-lesson10';
-  else if (page >= 78 && page <= 85) folder = 'hsk1-lesson11';
-  else if (page >= 86 && page <= 94) folder = 'hsk1-lesson12';
-  else if (page >= 95 && page <= 102) folder = 'hsk1-lesson13';
-  else if (page >= 103 && page <= 111) folder = 'hsk1-lesson14';
-  else if (page >= 112 && page <= 121) folder = 'hsk1-lesson15';
-  return `/lessons/${folder}/page-${String(page).padStart(3, '0')}.webp`;
-}
-
-function ExtraCrop({ crop, className = '' }: { crop: CropRect; className?: string }) {
-  const aspect = (crop.w * PAGE_WIDTH) / (crop.h * PAGE_HEIGHT);
-  return (
-    <div
-      className={`tb-crop tb-ex-crop${className ? ` ${className}` : ''}`}
-      style={{ aspectRatio: `${aspect}` }}
-    >
-      <img
-        src={getHsk1PageSrc(crop.page)}
-        alt={crop.alt}
-        loading="lazy"
-        style={{
-          width: `${(100 / crop.w) * 100}%`,
-          height: `${(100 / crop.h) * 100}%`,
-          left: `${(-crop.x / crop.w) * 100}%`,
-          top: `${(-crop.y / crop.h) * 100}%`,
-        }}
-      />
-    </div>
-  );
-}
 
 function normalizeAnswer(raw: string): string {
   return raw
@@ -229,7 +185,7 @@ export function WarmUpMatchWidget({
                   }
                 >
                   <div className="tb-warmup-img-thumb">
-                    <ExtraCrop crop={img.crop} />
+                    <Hsk1ImageCrop className="tb-ex-crop" crop={img.crop} />
                   </div>
                   <div className="tb-warmup-img-meta">
                     <span className="tb-warmup-img-label">Ảnh {idx + 1}</span>
@@ -625,7 +581,7 @@ export function GrammarPracticeWidget({
             <div key={item.id} className="tb-gp-item-card">
               {item.crop && (
                 <div className="tb-gp-item-img">
-                  <ExtraCrop crop={item.crop} />
+                  <Hsk1ImageCrop className="tb-ex-crop" crop={item.crop} />
                 </div>
               )}
               <div className="tb-gp-item-body">
@@ -948,7 +904,7 @@ export function ComprehensiveExerciseWidget({
               return (
                 <article key={item.id} className="tb-pic-ex-card">
                   <div className="tb-pic-ex-photo">
-                    <ExtraCrop crop={item.crop} />
+                    <Hsk1ImageCrop className="tb-ex-crop" crop={item.crop} />
                   </div>
 
                   <div className="tb-pic-ex-body">
@@ -1098,7 +1054,7 @@ export function ComprehensiveExerciseWidget({
                 <div key={item.id} className="tb-listening-q-card">
                   {item.crop && (
                     <div className="tb-gp-item-img" style={{ marginBottom: 8 }}>
-                      <ExtraCrop crop={item.crop} />
+                      <Hsk1ImageCrop className="tb-ex-crop" crop={item.crop} />
                     </div>
                   )}
                   <div className="tb-listening-q-prompt">
@@ -1205,7 +1161,7 @@ export function ClassroomActivityWidget({
 
         {activity.imageCrop && (
           <div className="tb-ca-photo">
-            <ExtraCrop crop={activity.imageCrop} />
+            <Hsk1ImageCrop className="tb-ex-crop" crop={activity.imageCrop} />
           </div>
         )}
 
