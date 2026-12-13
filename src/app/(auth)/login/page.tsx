@@ -2,9 +2,18 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 
 import './login.css';
+
+const googleAuthMessages: Record<string, string> = {
+  google_not_configured: 'Google OAuth chưa có GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET và GOOGLE_REDIRECT_URI trong cấu hình máy chủ.',
+  google_cancelled: 'Bạn đã hủy đăng nhập Google.',
+  google_unverified_email: 'Tài khoản Google cần có email đã xác minh.',
+  google_email_in_use: 'Email này đã có tài khoản. Hãy đăng nhập bằng mật khẩu để tiếp tục.',
+  google_database_unavailable: 'Dịch vụ tài khoản đang tạm thời không khả dụng.',
+  google_failed: 'Không thể xác thực tài khoản Google. Vui lòng thử lại.',
+};
 
 export default function LoginPage() {
   const router = useRouter();
@@ -15,6 +24,16 @@ export default function LoginPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const authError = url.searchParams.get('authError');
+    if (!authError) return;
+
+    setError(googleAuthMessages[authError] ?? googleAuthMessages.google_failed);
+    url.searchParams.delete('authError');
+    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,7 +58,7 @@ export default function LoginPage() {
         return;
       }
 
-      router.replace(result.role === 'admin' ? '/practice' : '/dashboard');
+      router.replace(result.role === 'admin' ? '/practice' : '/');
       router.refresh();
     } catch {
       setError('Không thể kết nối máy chủ. Vui lòng thử lại.');
@@ -56,13 +75,12 @@ export default function LoginPage() {
             <img src="/logo.png" alt="" width={48} height={48} />
             <span>DoDo<span>.</span></span>
           </div>
-          <div className="auth-story-art" aria-hidden="true">
-            <span className="auth-story-hanzi">学</span>
-            <span className="auth-story-seal">中文</span>
-          </div>
           <div className="auth-story-copy">
             <p>HỌC MỖI NGÀY, TIẾN XA HƠN</p>
-            <h2>Mở lối hành trình<br />tiếng Trung của bạn.</h2>
+            <h2>
+              <span>Học thêm một ngôn ngữ</span>
+              <span>Sống thêm một cuộc đời</span>
+            </h2>
             <span>Từng bài học nhỏ, từng bước tiến lớn.</span>
           </div>
           <div className="auth-story-footer">
@@ -141,6 +159,11 @@ export default function LoginPage() {
               <span aria-hidden="true">→</span>
             </button>
           </form>
+          <div className="auth-divider"><span>hoặc tiếp tục với</span></div>
+          <a className="auth-google-button" href="/api/auth/google">
+            <span className="auth-google-mark" aria-hidden="true">G</span>
+            {mode === 'login' ? 'Đăng nhập bằng Google' : 'Đăng ký bằng Google'}
+          </a>
           <p className="auth-privacy">Thông tin của bạn được bảo mật an toàn.</p>
           <div className="auth-mode-switch" aria-label="Chọn thao tác tài khoản">
             <button type="button" className={mode === 'login' ? 'is-active' : ''} onClick={() => { setMode('login'); setError(''); }}>

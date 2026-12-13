@@ -191,6 +191,11 @@
   line-height: 1;
 }
 
+.dodo-home .home-lesson-seal[lang|='zh'] {
+  font-family: var(--font-hanzi);
+  font-weight: 400;
+}
+
 .home-section {
   display: grid;
   min-width: 0;
@@ -286,6 +291,11 @@
   font-size: 29px;
   line-height: 1;
   transition: transform 240ms ease;
+}
+
+.dodo-home .home-skill-character[lang|='zh'] {
+  font-family: var(--font-hanzi);
+  font-weight: 400;
 }
 
 .home-skill-info { display: grid; gap: 4px; }

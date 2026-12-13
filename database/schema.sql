@@ -38,6 +38,7 @@ CREATE TABLE nguoi_dung (
   id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   email            text NOT NULL,
   password_hash    text,                      -- NULL nếu chỉ đăng nhập bằng Google/Facebook
+  google_sub       text,                      -- ID tài khoản Google đã liên kết
   display_name     text NOT NULL,
   avatar_url       text,
   role             text NOT NULL DEFAULT 'learner' CHECK (role IN ('learner', 'admin')),
@@ -51,6 +52,7 @@ CREATE TABLE nguoi_dung (
   updated_at       timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX users_email_key ON nguoi_dung (lower(email));
+CREATE UNIQUE INDEX users_google_sub_key ON nguoi_dung (google_sub) WHERE google_sub IS NOT NULL;
 
 CREATE TABLE cai_dat_nguoi_dung (
   user_id                  uuid PRIMARY KEY REFERENCES nguoi_dung (id) ON DELETE CASCADE,

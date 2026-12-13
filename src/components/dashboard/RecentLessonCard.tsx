@@ -57,7 +57,7 @@ export default function RecentLessonCard({
           </Link>
         </div>
         <div className="home-lesson-footer">
-          <span className="home-lesson-seal">学</span>
+          <span className="home-lesson-seal" lang="zh">学</span>
           <span>
             <strong>Hành trình hôm nay</strong>
             <small>Tiếp tục từng bài học</small>

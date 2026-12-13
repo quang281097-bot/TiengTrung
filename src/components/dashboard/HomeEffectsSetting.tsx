@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 export default function HomeEffectsSetting() {
@@ -16,8 +15,7 @@ export default function HomeEffectsSetting() {
 
     fetch('/api/profile/settings', { cache: 'no-store' })
       .then(async (response) => {
-        const result = await response.json();
-        if (response.status === 401) {
+        if (response.status === 401 || response.status >= 500) {
           const storedValue = window.localStorage.getItem('dodo-home-effects-enabled');
           if (active) {
             setIsLocalOnly(true);
@@ -27,6 +25,7 @@ export default function HomeEffectsSetting() {
           }
           return;
         }
+        const result = await response.json();
         if (!response.ok) throw new Error(result.error ?? 'Không thể tải cài đặt.');
         if (typeof result.homeEffectsEnabled !== 'boolean') {
           throw new Error('Dữ liệu hiệu ứng trang chủ không hợp lệ.');
@@ -67,6 +66,14 @@ export default function HomeEffectsSetting() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ homeEffectsEnabled: nextValue }),
       });
+      if (response.status === 401 || response.status >= 500) {
+        window.localStorage.setItem('dodo-home-effects-enabled', String(nextValue));
+        setIsLocalOnly(true);
+        setEffectsEnabled(nextValue);
+        setStatus('Đã lưu trên trình duyệt này; chưa đồng bộ với tài khoản.');
+        window.dispatchEvent(new CustomEvent('dodo-home-effects-updated', { detail: nextValue }));
+        return;
+      }
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? 'Không thể lưu cài đặt.');
       if (typeof result.homeEffectsEnabled !== 'boolean') {
@@ -75,6 +82,9 @@ export default function HomeEffectsSetting() {
 
       setEffectsEnabled(result.homeEffectsEnabled);
       setStatus('Cài đặt đã được lưu.');
+      window.dispatchEvent(
+        new CustomEvent('dodo-home-effects-updated', { detail: result.homeEffectsEnabled }),
+      );
     } catch (saveError: unknown) {
       setError(saveError instanceof Error ? saveError.message : 'Không thể lưu cài đặt.');
     } finally {
@@ -124,7 +134,7 @@ export default function HomeEffectsSetting() {
         )}
         {!isLoading && isLocalOnly && (
           <p>
-            Đang lưu trên trình duyệt này. <Link href="/login">Đăng nhập</Link> để đồng bộ theo tài khoản.
+            Tùy chọn đang lưu trên trình duyệt này; chưa đồng bộ với tài khoản.
           </p>
         )}
       </div>

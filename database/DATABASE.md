@@ -12,6 +12,7 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 | [2026-11-29-normalize-hsk1-learning-data.sql](migrations/2026-11-29-normalize-hsk1-learning-data.sql) | Chuyển tiến độ và bài tập HSK 1 sang mô hình bài học/kiểm tra dùng chung, đồng thời lưu trạng thái xuất bản và người tạo câu hỏi. |
 | [2026-11-29-lock-unbuilt-hsk-courses.sql](migrations/2026-11-29-lock-unbuilt-hsk-courses.sql) | Khóa HSK 2–6 và bản nháp bài học/bài đọc bằng `is_published`; chỉ xuất bản nội dung khi khóa học sẵn sàng. |
 | [2026-12-11-publish-hsk2-lessons.sql](migrations/2026-12-11-publish-hsk2-lessons.sql) | Chạy sau migration khóa các cấp HSK để mở 15 bài HSK 2 và lưu tiến độ học viên. |
+| [2026-12-13-add-google-oauth.sql](migrations/2026-12-13-add-google-oauth.sql) | Thêm Google account ID để tạo/liên kết tài khoản Google. |
 
 **Hệ quản trị:** PostgreSQL 14 trở lên, cần extension `pg_trgm` (Supabase, Neon, Vercel Postgres đều có sẵn).
 
@@ -421,6 +422,8 @@ $env:PGCLIENTENCODING = 'UTF8'
 **Database mới:** sau `schema.sql` và `seed.sql`, chạy `migrations/2026-11-24-add-reading-samples.sql`, `migrations/2026-11-24-add-reading-vocabulary.sql`, `migrations/2026-11-24-add-reading-image.sql`, `migrations/2026-11-24-add-reading-progress.sql` và cuối cùng `migrations/2026-11-24-normalize-vocabulary.sql` để nạp nội dung và liên kết từ bài đọc với từ điển.
 
 **Tính năng bài giảng HSK 1:** chạy `migrations/2026-11-29-add-hsk1-lesson-progress-and-exercises.sql` một lần trên database hiện tại để bật lưu trạng thái hoàn thành và chức năng admin đăng bài tập.
+
+**Đăng ký/đăng nhập Google:** chạy `migrations/2026-12-13-add-google-oauth.sql` trên database hiện tại. Cấu hình `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` và `GOOGLE_REDIRECT_URI` trong `.env.local`/môi trường triển khai; thêm đúng callback URI (`/api/auth/google/callback`) vào Google Cloud OAuth client.
 
 **Chuẩn hóa database đang có:** sau các migration Luyện đọc ở trên, chạy `migrations/2026-11-24-normalize-vocabulary.sql` một lần. Migration chuyển nghĩa và từ loại hiện tại sang `tu_vung_nghia`, nhập từ trong `important_vocabulary` vào `tu_vung`, tạo liên kết `bai_doc_tu_vung`, gán cấp HSK thấp nhất mà từ xuất hiện trong bài đọc và bỏ các cột nghĩa cũ khỏi `tu_vung`. Từ điển mẫu giữ nguyên cấp HSK đã có; cấp được suy ra từ bài đọc nên cần rà soát trước khi coi là cấp HSK chính thức. Cột JSONB `bai_doc.important_vocabulary` được giữ làm dữ liệu tương thích và được API đồng bộ; sau migration, màn hình đọc lấy từ chuẩn qua `bai_doc_tu_vung`.
 
