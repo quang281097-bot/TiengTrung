@@ -8,6 +8,7 @@ import {
 } from '../../../../lib/googleOAuth';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
@@ -35,6 +36,7 @@ export async function GET(request: Request) {
   }).toString();
 
   const response = NextResponse.redirect(authorizationUrl);
+  response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
   response.cookies.set(GOOGLE_OAUTH_STATE_COOKIE, state, googleOAuthCookieOptions());
   response.cookies.set(GOOGLE_OAUTH_VERIFIER_COOKIE, verifier, googleOAuthCookieOptions());
   return response;

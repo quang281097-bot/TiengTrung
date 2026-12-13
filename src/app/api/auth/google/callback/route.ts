@@ -14,6 +14,7 @@ import {
 } from '../../../../../lib/googleOAuth';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 type GoogleTokenResponse = {
   access_token?: unknown;
@@ -66,6 +67,12 @@ export async function GET(request: NextRequest) {
     new URL('/api/auth/google/callback', request.url).toString();
 
   if (!hasMatchingState(expectedState, receivedState) || !code || !verifier) {
+    console.error('[auth/google] Missing or mismatched OAuth state/verifier/code', {
+      hasExpectedState: Boolean(expectedState),
+      hasReceivedState: Boolean(receivedState),
+      hasCode: Boolean(code),
+      hasVerifier: Boolean(verifier),
+    });
     return redirectToLogin(request, 'google_failed');
   }
   if (!clientId || !clientSecret) {
@@ -186,7 +193,7 @@ export async function GET(request: NextRequest) {
       transactionStarted = false;
 
       const response = NextResponse.redirect(
-        new URL(user.role === 'admin' ? '/practice' : '/dashboard', request.url),
+        new URL(user.role === 'admin' ? '/practice' : '/', request.url),
       );
       response.cookies.set(GOOGLE_OAUTH_STATE_COOKIE, '', googleOAuthCookieOptions(0));
       response.cookies.set(GOOGLE_OAUTH_VERIFIER_COOKIE, '', googleOAuthCookieOptions(0));
