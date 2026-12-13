@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { pinyin as toPinyin } from 'pinyin-pro';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { toRuby } from '../../lib/chineseText';
 import { describeComparison, getToneTargets } from '../../lib/pronunciation';
 import { usePronunciationRecording } from '../../lib/usePronunciationRecording';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
@@ -13,8 +14,10 @@ import type {
   ReviewWordItem,
 } from '../../lib/reviewRepo';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
-import Icon from '../ui/Icon';
+import Icon, { type IconName } from '../ui/Icon';
+import ReviewDeckPicker from './ReviewDeckPicker';
 import { ToneExercise, toneExerciseHint } from './ToneExercise';
+import VoiceNotice from './VoiceNotice';
 
 type ReviewMode = 'list' | 'quiz' | 'pronunciation' | 'writing' | 'flashcard';
 type WordFilter = 'all' | 'unlearned' | 'learning' | 'memorized';
@@ -32,6 +35,14 @@ type DictionaryLookupWord = {
   hskLevel: number | null;
   meanings: { meaningVi: string; partOfSpeech: string }[];
 };
+
+const REVIEW_MODES: { id: ReviewMode; label: string; icon: IconName }[] = [
+  { id: 'list', label: 'Sổ tay', icon: 'book' },
+  { id: 'quiz', label: 'Trắc nghiệm', icon: 'target' },
+  { id: 'pronunciation', label: 'Phát âm', icon: 'mic' },
+  { id: 'writing', label: 'Luyện viết', icon: 'pen' },
+  { id: 'flashcard', label: 'Thẻ lật', icon: 'layers' },
+];
 
 const strokeCache = new Map<string, string[] | null>();
 const BATCH_SIZE = 30;
@@ -187,158 +198,188 @@ function ReviewHanziCell({
   );
 }
 
-/** Dropdown Multi-Select chọn 1 chặng, nhiều chặng hoặc tất cả các chặng gọn gàng */
-function BatchMultiSelectDropdown({
-  totalBatches,
+type ReviewSelection = number[] | 'all' | 'extra';
+
+type ReviewGroup = {
+  label: string;
+  description: string;
+  words: ReviewWordItem[];
+};
+
+function ReviewGroupPicker({
+  groups,
+  isTextbook,
+  selection,
+  onSelect,
+  supplementalCount,
   totalWords,
   selectedWordCount,
-  useAllBatches,
-  selectedBatchIndices,
-  onSelectAll,
-  onToggleBatch,
-  onResetFirstBatch,
 }: {
-  totalBatches: number;
+  groups: ReviewGroup[];
+  isTextbook: boolean;
+  selection: ReviewSelection;
+  onSelect: (selection: ReviewSelection) => void;
+  supplementalCount: number;
   totalWords: number;
   selectedWordCount: number;
-  useAllBatches: boolean;
-  selectedBatchIndices: number[];
-  onSelectAll: () => void;
-  onToggleBatch: (batchIdx: number) => void;
-  onResetFirstBatch: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [filterText, setFilterText] = useState('');
-  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const [multi, setMulti] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const unit = isTextbook ? 'bài' : 'chặng';
+  const selected = selection === 'extra' ? [] : selection === 'all' ? groups.map((_, i) => i) : selection;
+  const all = selection === 'all';
+  const single = selection !== 'extra' && !all && selected.length === 1;
+  const query = filterText.trim().toLowerCase();
+
+  function summary() {
+    if (selection === 'extra') return 'Từ bổ sung';
+    if (all || groups.length === 1) return isTextbook ? 'Tất cả các bài' : `Tất cả ${totalWords} từ`;
+    if (single) return `${groups[selected[0]]?.label ?? groups[0].label} / ${groups.length}`;
+    return `${selected.length} ${unit} · ${selectedWordCount} từ`;
+  }
+
+  function close() {
+    setOpen(false);
+    triggerRef.current?.focus({ preventScroll: true });
+  }
 
   useEffect(() => {
     if (!open) return;
-    const handleOutside = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('mousedown', handleOutside);
-    window.addEventListener('keydown', handleEsc);
+    menuRef.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    function handleOutside(event: PointerEvent | FocusEvent) {
+      if (!wrapRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener('pointerdown', handleOutside);
+    document.addEventListener('focusin', handleOutside);
     return () => {
-      document.removeEventListener('mousedown', handleOutside);
-      window.removeEventListener('keydown', handleEsc);
+      document.removeEventListener('pointerdown', handleOutside);
+      document.removeEventListener('focusin', handleOutside);
     };
   }, [open]);
 
-  const summaryLabel = useMemo(() => {
-    if (useAllBatches || totalBatches <= 1) {
-      return `Tất cả ${totalBatches} chặng (${totalWords} từ)`;
+  function choose(index: number) {
+    if (isTextbook && !multi) {
+      onSelect([index]);
+      close();
+      return;
     }
-    if (selectedBatchIndices.length === 1) {
-      const b = selectedBatchIndices[0];
-      const from = b * BATCH_SIZE + 1;
-      const to = Math.min(totalWords, (b + 1) * BATCH_SIZE);
-      return `Chặng ${b + 1}/${totalBatches} (Từ ${from} – ${to})`;
-    }
-    const previewNums = selectedBatchIndices.slice(0, 4).map((b) => b + 1).join(', ');
-    const more = selectedBatchIndices.length > 4 ? ` +${selectedBatchIndices.length - 4}` : '';
-    return `Đã chọn ${selectedBatchIndices.length} chặng: ${previewNums}${more} (${selectedWordCount} từ)`;
-  }, [useAllBatches, totalBatches, totalWords, selectedBatchIndices, selectedWordCount]);
+    const next = selected.includes(index)
+      ? selected.filter((i) => i !== index)
+      : [...selected, index].sort((a, b) => a - b);
+    if (next.length) onSelect(next.length === groups.length ? 'all' : next);
+  }
 
-  const visibleBatchList = useMemo(() => {
-    const q = filterText.trim().toLowerCase();
-    const all = Array.from({ length: totalBatches }, (_, bIdx) => {
-      const from = bIdx * BATCH_SIZE + 1;
-      const to = Math.min(totalWords, (bIdx + 1) * BATCH_SIZE);
-      return {
-        bIdx,
-        label: `Chặng ${bIdx + 1}`,
-        rangeLabel: `Từ ${from} – ${to}`,
-      };
-    });
-    if (!q) return all;
-    return all.filter(
-      (item) =>
-        item.label.toLowerCase().includes(q) ||
-        String(item.bIdx + 1).includes(q) ||
-        item.rangeLabel.toLowerCase().includes(q),
-    );
-  }, [totalBatches, totalWords, filterText]);
+  const visible = groups.map((group, index) => ({ ...group, index })).filter((group) =>
+    group.label.toLowerCase().includes(query) || group.description.toLowerCase().includes(query),
+  );
 
   return (
-    <div className="rv-ms-wrap" ref={wrapRef}>
+    <div
+      className="rv-ms-wrap"
+      ref={wrapRef}
+      onKeyDown={(e) => { if (e.key === 'Escape' && open) close(); }}
+    >
       <button
+        ref={triggerRef}
         type="button"
         className={`rv-ms-trigger${open ? ' is-open' : ''}`}
-        onClick={() => setOpen((v) => !v)}
-        aria-haspopup="listbox"
+        onClick={() => {
+          setFilterText('');
+          setMulti(false);
+          setOpen(!open);
+        }}
+        aria-label={`Chọn ${unit} ôn tập, ${summary()}`}
         aria-expanded={open}
       >
-        <span className="rv-ms-trigger-text">{summaryLabel}</span>
+        <span className="rv-ms-trigger-text">{summary()}</span>
         <Icon name="chevron-down" size={15} className="rv-ms-chevron" />
       </button>
-
       {open && (
-        <div className="rv-ms-popover" role="listbox" aria-multiselectable="true">
+        <div ref={menuRef} className="rv-ms-popover" role="group" aria-label={`Các ${unit} ôn tập`}>
           <div className="rv-ms-head">
-            {totalBatches > 6 && (
+            {groups.length > 6 && (
               <input
                 type="search"
                 value={filterText}
                 onChange={(e) => setFilterText(e.target.value)}
-                placeholder="Tìm nhanh chặng (VD: 5)..."
+                placeholder={isTextbook ? 'Tìm theo số hoặc tên bài…' : 'Tìm nhanh chặng…'}
+                aria-label={`Tìm ${unit}`}
                 className="rv-ms-search"
               />
             )}
             <div className="rv-ms-quick-actions">
-              <button type="button" className="rv-ms-quick-btn" onClick={onSelectAll}>
-                {useAllBatches ? '✓ Đang chọn tất cả' : 'Chọn tất cả'}
-              </button>
-              <button type="button" className="rv-ms-quick-btn" onClick={onResetFirstBatch}>
-                Chỉ Chặng 1
-              </button>
-              <button
-                type="button"
-                className="rv-ms-done-btn"
-                onClick={() => setOpen(false)}
-              >
-                Xong
-              </button>
+              {isTextbook ? (
+                <label className="rv-ms-multi">
+                  <input type="checkbox" checked={multi} onChange={(e) => setMulti(e.target.checked)} />
+                  Chọn nhiều bài
+                </label>
+              ) : (
+                <button type="button" className="rv-ms-quick-btn" onClick={() => onSelect([0])}>
+                  Chỉ chặng 1
+                </button>
+              )}
+              <button type="button" className="rv-ms-done-btn" onClick={close}>Xong</button>
             </div>
           </div>
-
           <div className="rv-ms-list">
-            <label className={`rv-ms-option is-all${useAllBatches ? ' is-checked' : ''}`}>
-              <input
-                type="checkbox"
-                checked={useAllBatches}
-                onChange={onSelectAll}
-              />
-              <span className="rv-ms-opt-title">Tất cả các chặng</span>
-              <span className="rv-ms-opt-sub">{totalWords} từ</span>
-            </label>
-
-            {visibleBatchList.map((item) => {
-              const checked = useAllBatches || selectedBatchIndices.includes(item.bIdx);
+            {!query && (
+              <button
+                type="button"
+                className={`rv-ms-option is-all${all ? ' is-checked' : ''}`}
+                aria-pressed={all}
+                onClick={() => {
+                  onSelect(all && (!isTextbook || multi) ? [0] : 'all');
+                  if (isTextbook && !multi) close();
+                }}
+              >
+                <span className="rv-ms-opt-title">Tất cả các {unit}</span>
+                <span className="rv-ms-opt-sub">{totalWords} từ</span>
+                {all && <Icon name="check" size={16} />}
+              </button>
+            )}
+            {visible.map(({ index, label, description, words }) => {
+              const checked = selected.includes(index);
               return (
-                <label
-                  key={item.bIdx}
-                  className={`rv-ms-option${checked ? ' is-checked' : ''}`}
+                <button
+                  type="button"
+                  key={index}
+                  className={`rv-ms-option${checked && (!all || multi || !isTextbook) ? ' is-checked' : ''}`}
+                  aria-pressed={checked}
+                  onClick={() => choose(index)}
                 >
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() => onToggleBatch(item.bIdx)}
-                  />
-                  <span className="rv-ms-opt-title">{item.label}</span>
-                  <span className="rv-ms-opt-sub">{item.rangeLabel}</span>
-                </label>
+                  {(!isTextbook || multi) && (
+                    <span className="rv-ms-check" aria-hidden="true">{checked && <Icon name="check" size={13} />}</span>
+                  )}
+                  <span className="rv-ms-opt-title">
+                    {label}
+                    {isTextbook && <small>{description}</small>}
+                  </span>
+                  <span className="rv-ms-opt-sub">{isTextbook ? `${words.length} từ` : description}</span>
+                  {isTextbook && !multi && checked && !all && <Icon name="check" size={16} />}
+                </button>
               );
             })}
-
-            {visibleBatchList.length === 0 && (
-              <p className="rv-ms-empty">Không tìm thấy chặng phù hợp.</p>
-            )}
+            {visible.length === 0 && <p className="rv-ms-empty">Không tìm thấy {unit} phù hợp.</p>}
           </div>
+          {supplementalCount > 0 && (
+            <button
+              type="button"
+              className="rv-ms-option rv-ms-extra"
+              aria-pressed={selection === 'extra'}
+              onClick={() => {
+                onSelect('extra');
+                close();
+              }}
+            >
+              <span className="rv-ms-opt-title">Từ bổ sung</span>
+              <span className="rv-ms-opt-sub">{supplementalCount} từ</span>
+              {selection === 'extra' && <Icon name="check" size={16} />}
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -368,10 +409,12 @@ export default function ReviewNotebookHub({
   });
 
   const [activeMode, setActiveMode] = useState<ReviewMode>(initialMode ?? 'list');
+  const workspaceRef = useRef<HTMLDivElement>(null);
 
   // Bộ lọc ở màn Danh sách sổ tay (Notebook Detail)
   const [wordFilter, setWordFilter] = useState<WordFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [expandedWordId, setExpandedWordId] = useState<ReviewWordItem['id'] | null>(null);
   const [showPinyinList, setShowPinyinList] = useState<boolean>(true);
   const [showMeaningList, setShowMeaningList] = useState<boolean>(true);
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
@@ -416,96 +459,126 @@ export default function ReviewNotebookHub({
 
   const fullDeckWords = useMemo(() => currentDeck?.words ?? [], [currentDeck]);
 
-  // Chia sổ tay lớn (500 -> 5600+ từ) thành các Chặng 30 từ (Batch) — cho phép chọn 1 chặng, nhiều chặng hoặc tất cả chặng
-  const [batchIndex, setBatchIndex] = useState<number>(0);
-  const [fcUseAllBatches, setFcUseAllBatches] = useState(Boolean(initialMode === 'flashcard' && initialDeckSlug?.startsWith('custom-')));
-  const [fcSelectedBatchIndices, setFcSelectedBatchIndices] = useState<number[]>([0]);
-  const totalBatches = Math.max(1, Math.ceil(fullDeckWords.length / BATCH_SIZE));
+  const isTextbook = Boolean(currentDeck?.lessons);
+  const groups = useMemo<ReviewGroup[]>(() => {
+    if (currentDeck?.lessons) {
+      return currentDeck.lessons.map(({ number, title }) => ({
+        label: `Bài ${number}`,
+        description: title,
+        words: fullDeckWords.filter((word) => word.lessonNumber === number),
+      }));
+    }
+    const count = Math.max(1, Math.ceil(fullDeckWords.length / BATCH_SIZE));
+    return Array.from({ length: count }, (_, index) => {
+      const start = index * BATCH_SIZE;
+      const words = fullDeckWords.slice(start, start + BATCH_SIZE);
+      return {
+        label: `Chặng ${index + 1}`,
+        description: `Từ ${start + 1} – ${start + words.length}`,
+        words,
+      };
+    });
+  }, [currentDeck, fullDeckWords]);
+
+  const [selection, setSelection] = useState<ReviewSelection>(() =>
+    currentDeck?.kind === 'custom' ? 'all' : [0],
+  );
+  const [pageIndex, setPageIndex] = useState(0);
+  const singleLesson = isTextbook && Array.isArray(selection) && selection.length === 1
+    ? groups[selection[0]]
+    : undefined;
 
   useEffect(() => {
-    setBatchIndex(0);
-    setFcSelectedBatchIndices([0]);
-    setFcUseAllBatches(selectedDeckId.startsWith('custom-'));
+    setSelection(selectedDeckId.startsWith('custom-') ? 'all' : [0]);
+    setPageIndex(0);
+    setSearchQuery('');
+    setWordFilter('all');
+    setFcStatusFilter('all');
+    setFcOnlyUnlearned(false);
+    setExpandedWordId(null);
   }, [selectedDeckId]);
 
-  // Các từ thuộc các Chặng đang chọn (áp dụng đồng bộ cho Ôn tập Trắc nghiệm, Phát âm, Luyện viết và Flashcard)
-  const rawBatchWords = useMemo(() => {
-    if (fcUseAllBatches) return fullDeckWords;
-    const activeIndices = fcSelectedBatchIndices.length > 0 ? fcSelectedBatchIndices : [batchIndex];
-    return activeIndices.flatMap((bIdx) =>
-      fullDeckWords.slice(bIdx * BATCH_SIZE, (bIdx + 1) * BATCH_SIZE),
-    );
-  }, [fullDeckWords, fcUseAllBatches, fcSelectedBatchIndices, batchIndex]);
+  const selectedWords = useMemo(() => {
+    if (selection === 'extra') return currentDeck?.supplementalWords ?? [];
+    if (selection === 'all') return fullDeckWords;
+    return selection.flatMap((index) => groups[index]?.words ?? []);
+  }, [currentDeck, selection, groups, fullDeckWords]);
 
   const deckWords = useMemo(() => {
-    if (wordFilter !== 'all') {
-      const filtered = rawBatchWords.filter((w) => w.status === wordFilter);
-      return filtered.length > 0 ? filtered : fullDeckWords.filter((w) => w.status === wordFilter);
-    }
-    return rawBatchWords;
-  }, [rawBatchWords, fullDeckWords, wordFilter]);
+    if (wordFilter === 'all') return selectedWords;
+    const filtered = selectedWords.filter((w) => w.status === wordFilter);
+    if (isTextbook || filtered.length) return filtered;
+    return fullDeckWords.filter((w) => w.status === wordFilter);
+  }, [selectedWords, fullDeckWords, isTextbook, wordFilter]);
 
-  // Thống kê của toàn bộ sổ tay đang chọn
   const deckStats = useMemo(() => {
-    const total = fullDeckWords.length;
     const memorized = fullDeckWords.filter((w) => w.status === 'memorized').length;
-    const learning = fullDeckWords.filter((w) => w.status === 'learning').length;
-    const unlearned = total - memorized - learning;
-    const pct = total > 0 ? Math.round((memorized / total) * 100) : 0;
-    return { total, memorized, learning, unlearned, pct };
+    const pct = fullDeckWords.length ? Math.round((memorized / fullDeckWords.length) * 100) : 0;
+    return { memorized, pct };
   }, [fullDeckWords]);
 
-  // Danh sách từ sau khi lọc trên màn Notebook Detail (Tìm trên toàn bộ sổ tay, hiển thị theo trang Chặng)
+  const listWords = isTextbook ? selectedWords : fullDeckWords;
+  const listStats = useMemo(() => {
+    const total = listWords.length;
+    const memorized = listWords.filter((w) => w.status === 'memorized').length;
+    const learning = listWords.filter((w) => w.status === 'learning').length;
+    return { total, memorized, learning, unlearned: total - memorized - learning };
+  }, [listWords]);
+
   const allFilteredWords = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return fullDeckWords.filter((w) => {
+    return listWords.filter((w) => {
       if (wordFilter !== 'all' && w.status !== wordFilter) return false;
-      if (!q) return true;
-      return (
-        w.hanzi.toLowerCase().includes(q) ||
-        w.pinyin.toLowerCase().includes(q) ||
-        w.meaningVi.toLowerCase().includes(q)
-      );
+      return !q || w.hanzi.toLowerCase().includes(q) ||
+        w.pinyin.toLowerCase().includes(q) || w.meaningVi.toLowerCase().includes(q);
     });
-  }, [fullDeckWords, wordFilter, searchQuery]);
+  }, [listWords, wordFilter, searchQuery]);
 
-  const totalFilteredPages = Math.max(1, Math.ceil(allFilteredWords.length / BATCH_SIZE));
-  const safePageIndex = Math.min(batchIndex, totalFilteredPages - 1);
-
+  const showLessons = isTextbook && selection !== 'extra';
+  const totalFilteredPages = showLessons ? 1 : Math.max(1, Math.ceil(allFilteredWords.length / BATCH_SIZE));
+  const safePageIndex = Math.min(pageIndex, totalFilteredPages - 1);
   const filteredWords = useMemo(() => {
+    if (showLessons) return allFilteredWords;
     const start = safePageIndex * BATCH_SIZE;
     return allFilteredWords.slice(start, start + BATCH_SIZE);
-  }, [allFilteredWords, safePageIndex]);
+  }, [allFilteredWords, safePageIndex, showLessons]);
 
-  // Đồng bộ đánh giá từ vựng với API & cập nhật state tức thì
+  const [ratingError, setRatingError] = useState('');
+
   const updateWordRating = useCallback(
-    async (wordId: number, rating: 'again' | 'hard' | 'good' | 'easy') => {
-      const nextStatus: 'unlearned' | 'learning' | 'memorized' =
-        rating === 'easy' || rating === 'good'
-          ? 'memorized'
-          : rating === 'hard'
-            ? 'learning'
-            : 'unlearned';
-
-      setNotebooks((prev) =>
-        prev.map((deck) => ({
-          ...deck,
-          words: deck.words.map((w) =>
-            w.id === wordId
-              ? { ...w, status: nextStatus, reps: rating === 'again' ? 0 : w.reps + 1 }
-              : w,
-          ),
-        })),
-      );
-
+    async (word: ReviewWordItem, rating: 'again' | 'hard' | 'good' | 'easy') => {
+      setRatingError('');
+      const key = word.dictionaryId ?? word.id;
       try {
-        await fetch('/api/review/progress', {
+        const response = await fetch('/api/review/progress', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'rate_word', wordId, rating }),
+          body: JSON.stringify({
+            action: 'rate_word',
+            ...(typeof key === 'number' ? { wordId: key } : { lessonEntryId: key }),
+            rating,
+          }),
         });
-      } catch {
-        // Giữ optimistic state trên UI
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Không thể lưu tiến độ.');
+        const update = (item: ReviewWordItem) => {
+          const sameWord = (item.dictionaryId ?? item.id) === result.wordId ||
+            item.id === word.id || (item.hanzi === word.hanzi && item.pinyin === word.pinyin);
+          if (!sameWord) return item;
+          return {
+            ...item,
+            dictionaryId: result.wordId,
+            status: result.status,
+            reps: rating === 'again' ? 0 : item.reps + 1,
+          };
+        };
+        setNotebooks((prev) => prev.map((deck) => ({
+          ...deck,
+          words: deck.words.map(update),
+          supplementalWords: deck.supplementalWords?.map(update),
+        })));
+      } catch (error) {
+        setRatingError(error instanceof Error ? error.message : 'Không thể lưu tiến độ.');
       }
     },
     [],
@@ -521,12 +594,12 @@ export default function ReviewNotebookHub({
   const [fcReverseFace, setFcReverseFace] = useState(false);
   const [fcAutoSpeak, setFcAutoSpeak] = useState(false);
   const [fcAutoPlay, setFcAutoPlay] = useState(false);
-  const [fcShuffledIds, setFcShuffledIds] = useState<number[] | null>(null);
+  const [fcShuffledIds, setFcShuffledIds] = useState<ReviewWordItem['id'][] | null>(null);
   const [fcShowHint, setFcShowHint] = useState(false);
 
   const flashcardList = useMemo(() => {
-    const source = rawBatchWords;
-    let base =
+    const source = selectedWords;
+    const base =
       fcStatusFilter !== 'all'
         ? source.filter((w) => w.status === fcStatusFilter)
         : fcOnlyUnlearned
@@ -538,7 +611,7 @@ export default function ReviewNotebookHub({
     }
     return base;
   }, [
-    rawBatchWords,
+    selectedWords,
     fcStatusFilter,
     fcOnlyUnlearned,
     fcShuffledIds,
@@ -550,7 +623,7 @@ export default function ReviewNotebookHub({
     setFcIndex(0);
     setFcFlipped(false);
     setFcShuffledIds(null);
-  }, [selectedDeckId, fcOnlyUnlearned]);
+  }, [selectedDeckId]);
 
   useEffect(() => {
     setFcShowHint(false);
@@ -574,7 +647,7 @@ export default function ReviewNotebookHub({
 
   const handleFlashcardRate = (rating: 'again' | 'hard' | 'good' | 'easy') => {
     if (!currentFlashcard) return;
-    updateWordRating(currentFlashcard.id, rating);
+    updateWordRating(currentFlashcard, rating);
     setFcFlipped(false);
     if (fcIndex < flashcardList.length - 1) {
       setFcIndex((i) => i + 1);
@@ -617,8 +690,8 @@ export default function ReviewNotebookHub({
   );
 
   const quizQuestions = useMemo(() => {
-    if (deckWords.length === 0) return [];
-    const poolWords = allAppWords.length >= 4 ? allAppWords : deckWords;
+    if (activeMode !== 'quiz' || deckWords.length === 0) return [];
+    const poolWords = isTextbook && selectedWords.length >= 4 ? selectedWords : allAppWords;
 
     return deckWords.map((word, idx) => {
       const effectiveType: Exclude<QuizQuestionType, 'mixed'> =
@@ -628,12 +701,15 @@ export default function ReviewNotebookHub({
               (idx + quizSeed) % 4
             ];
 
-      const distractors = poolWords
-        .filter((w) => w.id !== word.id && w.meaningVi !== word.meaningVi)
-        .sort((a, b) => ((a.id * 17 + idx * 13 + quizSeed * 7) % 31) - ((b.id * 17 + idx * 13 + quizSeed * 7) % 31))
-        .slice(0, 3);
-
-      const correctPos = (word.id + idx + quizSeed) % 4;
+      const distractors: ReviewWordItem[] = [];
+      const offset = (idx * 13 + quizSeed * 7) % poolWords.length;
+      for (let i = 0; i < poolWords.length && distractors.length < 3; i++) {
+        const candidate = poolWords[(offset + i) % poolWords.length];
+        if (candidate.hanzi === word.hanzi || candidate.meaningVi === word.meaningVi) continue;
+        if (distractors.some((item) => item.hanzi === candidate.hanzi || item.meaningVi === candidate.meaningVi)) continue;
+        distractors.push(candidate);
+      }
+      const correctPos = (idx * 3 + quizSeed) % (distractors.length + 1);
       const options = [...distractors];
       options.splice(correctPos, 0, word);
 
@@ -650,7 +726,7 @@ export default function ReviewNotebookHub({
         blankedSentence,
       };
     });
-  }, [deckWords, allAppWords, quizType, quizSeed]);
+  }, [activeMode, deckWords, selectedWords, isTextbook, allAppWords, quizType, quizSeed]);
 
   const currentQuestion = quizQuestions[quizIdx] ?? null;
   const isQuizFinished = quizQuestions.length > 0 && quizIdx >= quizQuestions.length;
@@ -694,7 +770,7 @@ export default function ReviewNotebookHub({
     speech.speak(currentQuestion.word.hanzi, {
       key: `quiz-ans-${currentQuestion.word.id}`,
     });
-    updateWordRating(currentQuestion.word.id, isCorrect ? 'good' : 'again');
+    updateWordRating(currentQuestion.word, isCorrect ? 'good' : 'again');
   };
 
   const handleCheckFillQuiz = () => {
@@ -710,7 +786,7 @@ export default function ReviewNotebookHub({
     speech.speak(currentQuestion.word.hanzi, {
       key: `quiz-fill-${currentQuestion.word.id}`,
     });
-    updateWordRating(currentQuestion.word.id, isCorrect ? 'easy' : 'again');
+    updateWordRating(currentQuestion.word, isCorrect ? 'easy' : 'again');
   };
 
   const handleNextQuizQuestion = () => {
@@ -771,20 +847,33 @@ export default function ReviewNotebookHub({
     : '';
 
   const pronKey = JSON.stringify([activeMode, selectedDeckId, currentPronWord?.id, pronTargetMode, pronTargetText]);
+  const pronTokens = useMemo(
+    () => toRuby(pronTargetText, pronTargetPinyin),
+    [pronTargetText, pronTargetPinyin],
+  );
   const pronToneTargets = useMemo(
     () => getToneTargets(pronTargetText, pronTargetPinyin),
     [pronTargetText, pronTargetPinyin],
   );
-  const defaultToneIndex = /^\p{Script=Han}$/u.test(pronTargetText) && pronToneTargets.length ? 0 : null;
-  const pronToneIndex = pronToneSelection?.key === pronKey ? pronToneSelection.index : defaultToneIndex;
+  const pronToneIndex = pronToneSelection?.key === pronKey ? pronToneSelection.index : null;
   const pronToneTarget = pronToneIndex === null ? undefined : pronToneTargets[pronToneIndex];
   const pronModelText = pronToneTarget?.hanzi ?? pronTargetText;
   const pronModelPinyin = pronToneTarget?.pinyin ?? pronTargetPinyin;
+  const pronModelKey = `pron-model:${pronKey}:${pronToneIndex}`;
   const mic = usePronunciationRecording(`${pronKey}:${pronToneIndex}`);
   const { phase: pronPhase, support: pronSupport, message: pronMessage } = mic;
   const { comparison: pronComparison, audioUrl: recordedAudioUrl } = mic;
   const isRecordingPron = pronPhase === 'recording';
   const pronBusy = isRecordingPron || pronPhase === 'opening' || pronPhase === 'processing';
+  const pronMicLabel = isRecordingPron
+    ? 'Đang thu âm. Bấm để dừng'
+    : pronPhase === 'opening'
+      ? 'Đang mở micro…'
+      : pronPhase === 'processing'
+        ? 'Đang xử lý bản thu…'
+        : pronPhase === 'idle'
+          ? 'Bấm để nói'
+          : 'Bấm để thu lại';
 
   useEffect(() => { setPronIndex(0); }, [selectedDeckId]);
 
@@ -792,7 +881,7 @@ export default function ReviewNotebookHub({
     if (!currentPronWord) return;
     if (isRecordingPron) return mic.finish();
     speech.stop();
-    void mic.start(pronModelText, pronToneTarget?.tone);
+    void mic.start(pronModelText, pronToneTarget?.tone, !pronToneTarget, pronModelPinyin);
   }
 
   // ============================================================================
@@ -940,7 +1029,7 @@ export default function ReviewNotebookHub({
     if (writeCharIdx < currentWordChars.length - 1) {
       setWriteCharIdx((i) => i + 1);
     } else if (currentWriteWord) {
-      updateWordRating(currentWriteWord.id, 'good');
+      updateWordRating(currentWriteWord, 'good');
       if (writeWordIdx < deckWords.length - 1) {
         setWriteWordIdx((i) => i + 1);
         setWriteCharIdx(0);
@@ -992,13 +1081,21 @@ export default function ReviewNotebookHub({
             meaningVi: newWordForm.exVi || json.word.meaningVi,
           },
         };
-        setNotebooks((prev) =>
-          prev.map((d) =>
-            d.id === currentDeck.id && !d.words.some((w) => w.id === added.id)
-              ? { ...d, words: [added, ...d.words] }
-              : d,
-          ),
-        );
+        setNotebooks((prev) => prev.map((deck) => {
+          if (deck.id !== currentDeck.id) return deck;
+          if (deck.words.some((w) => (w.dictionaryId ?? w.id) === added.id)) return deck;
+          if (!deck.lessons) return { ...deck, words: [added, ...deck.words] };
+          const extras = deck.supplementalWords ?? [];
+          if (extras.some((w) => w.id === added.id)) return deck;
+          return { ...deck, supplementalWords: [added, ...extras] };
+        }));
+        if (currentDeck.lessons) {
+          const existing = currentDeck.words.find((w) => w.dictionaryId === added.id);
+          const lessonIndex = currentDeck.lessons.findIndex((lesson) => lesson.number === existing?.lessonNumber);
+          changeSelection(lessonIndex >= 0 ? [lessonIndex] : 'extra');
+          setWordFilter('all');
+          setFcStatusFilter('all');
+        }
         setNewWordForm({
           hanzi: '',
           pinyin: '',
@@ -1166,298 +1263,146 @@ export default function ReviewNotebookHub({
     }
   };
 
-  // Nhảy thẳng tới Luyện phát âm hoặc Luyện viết của 1 từ cụ thể từ danh sách
-  const jumpToWordMode = (wordId: number, targetMode: 'pronunciation' | 'writing' | 'flashcard') => {
-    const fullIdx = fullDeckWords.findIndex((w) => w.id === wordId);
-    if (fullIdx >= 0) {
-      const targetBatch = Math.floor(fullIdx / BATCH_SIZE);
-      const localIdx = fullIdx % BATCH_SIZE;
-      setBatchIndex(targetBatch);
-      if (targetMode === 'pronunciation') setPronIndex(localIdx);
-      if (targetMode === 'writing') {
-        setWriteWordIdx(localIdx);
-        setWriteCharIdx(0);
+  function changeSelection(next: ReviewSelection) {
+    setSelection(next);
+    setPageIndex(!isTextbook && Array.isArray(next) ? next[0] : 0);
+    setExpandedWordId(null);
+    setSearchQuery('');
+    setFcIndex(0);
+    setFcFlipped(false);
+    setFcShuffledIds(null);
+    setPronIndex(0);
+    setWriteWordIdx(0);
+    setWriteCharIdx(0);
+    resetQuiz();
+  }
+
+  function goToLesson(index: number) {
+    changeSelection([index]);
+    workspaceRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  function jumpToWordMode(word: ReviewWordItem, targetMode: 'pronunciation' | 'writing' | 'flashcard') {
+    let source = deckWords;
+    if (!source.some((item) => item.id === word.id)) {
+      if (!isTextbook) {
+        const index = groups.findIndex((group) => group.words.some((item) => item.id === word.id));
+        if (index < 0) return;
+        changeSelection([index]);
+        source = groups[index].words;
+      } else {
+        source = selectedWords;
       }
-      if (targetMode === 'flashcard') {
-        setFcOnlyUnlearned(false);
-        setFcIndex(localIdx);
-        setFcFlipped(false);
-      }
+      setWordFilter('all');
+      setFcStatusFilter('all');
+    }
+    const index = source.findIndex((item) => item.id === word.id);
+    if (index < 0) return;
+    if (targetMode === 'pronunciation') setPronIndex(index);
+    if (targetMode === 'writing') {
+      setWriteWordIdx(index);
+      setWriteCharIdx(0);
+    }
+    if (targetMode === 'flashcard') {
+      setFcStatusFilter(source === deckWords ? wordFilter : 'all');
+      setFcOnlyUnlearned(false);
+      setFcShuffledIds(null);
+      setFcIndex(index);
+      setFcFlipped(false);
     }
     setActiveMode(targetMode);
-  };
+  }
 
   return (
     <div className="rv-hub">
-      {/* THANH CHỌN SỔ TAY HSK 1 -> HSK 7-9 (Giống Hanzii Notebook Tabs) */}
-      <section className="rv-notebook-shelf" aria-label="Danh sách sổ tay từ vựng">
-        <div className="rv-shelf-header">
-          <div className="rv-shelf-title-group">
-            <span className="rv-shelf-eyebrow">Sổ tay từ vựng Hanzii &amp; HSK 3.0</span>
-            <h1 className="rv-shelf-title">Sổ tay &amp; Trung tâm Ôn tập toàn diện</h1>
-          </div>
-          <div className="rv-shelf-global-stats">
-            <span className="rv-global-stat">
-              Tổng kho: <strong>{initialData.totalWords}</strong> từ
-            </span>
-            <span className="rv-global-stat is-emerald">
-              Đã thuộc: <strong>{ notebooks.flatMap((n) => n.words).filter((w) => w.status === 'memorized').length }</strong> từ
-            </span>
-            <button
-              type="button"
-              className="rv-btn-add-word"
-              onClick={() => {
-                setCreateDeckError('');
-                setIsCreateDeckModalOpen(true);
-              }}
-            >
-              + Tạo sổ tay
-            </button>
-          </div>
+      {ratingError && <p className="rv-form-error" role="alert">{ratingError}</p>}
+      <header className="rv-page-header">
+        <div>
+          <h1>Ôn tập từ vựng</h1>
+          <p>{notebooks.length} sổ tay <span aria-hidden="true">·</span> {allAppWords.length.toLocaleString('vi-VN')} từ vựng</p>
         </div>
+        <button
+          type="button"
+          className="rv-action"
+          onClick={() => {
+            setCreateDeckError('');
+            setIsCreateDeckModalOpen(true);
+          }}
+        >
+          <span aria-hidden="true">+</span> Tạo sổ tay
+        </button>
+      </header>
 
-        {deleteDeckError && (
-          <p className="rv-form-error" role="alert">
-            {deleteDeckError}
-          </p>
-        )}
-        <div className="rv-deck-tabs" role="tablist">
-          {notebooks.map((deck) => {
-            const memCount = deck.words.filter((w) => w.status === 'memorized').length;
-            const isSelected = deck.id === currentDeck?.id;
-            return (
-              <div
-                className={`rv-deck-tab-wrap${deck.kind === 'custom' ? ' is-custom' : ''}`}
-                key={deck.id}
-                role="presentation"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  className={`rv-deck-tab${isSelected ? ' is-active' : ''}`}
-                  onClick={() => setSelectedDeckId(deck.id)}
-                >
-                  <div className="rv-deck-tab-top">
-                    <span className="rv-deck-badge">{deck.badge}</span>
-                    <span className="rv-deck-count">{deck.words.length} từ</span>
-                  </div>
-                  <span className="rv-deck-name">{deck.title}</span>
-                  <div className="rv-deck-mini-bar">
-                    <span
-                      style={{
-                        width: `${deck.words.length ? Math.round((memCount / deck.words.length) * 100) : 0}%`,
-                      }}
-                    />
-                  </div>
-                </button>
-                {deck.kind === 'custom' && (
-                  <button
-                    type="button"
-                    className="rv-deck-delete"
-                    aria-label={`Xóa sổ tay ${deck.title}`}
-                    title="Xóa sổ tay cá nhân"
-                    disabled={deletingDeckId !== null}
-                    onClick={() => void handleDeleteDeck(deck)}
-                  >
-                    {deletingDeckId === deck.id ? (
-                      <span className="rv-deck-delete-loading" aria-hidden="true" />
-                    ) : (
-                      <Icon name="x" size={14} />
-                    )}
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      {deleteDeckError && <p className="rv-form-error" role="alert">{deleteDeckError}</p>}
 
-      {/* BANNER SỔ TAY ĐANG CHỌN & 4 CHỨC NĂNG ÔN TẬP CHÍNH (ÔN TẬP, PHÁT ÂM, LUYỆN VIẾT, FLASHCARD) */}
-      {currentDeck && (
-        <section className="rv-hero-card">
-          <div className="rv-hero-top">
-            <div className="rv-hero-info">
-              <div className="rv-hero-badges">
-                <span className="rv-badge-hsk">{currentDeck.badge}</span>
-                <span className="rv-badge-count">{deckStats.total} mục từ</span>
-                <span className="rv-badge-progress">
-                  Đã thuộc {deckStats.memorized}/{deckStats.total} ({deckStats.pct}%)
-                </span>
-              </div>
-              <h2 className="rv-hero-title">{currentDeck.title}</h2>
-              <p className="rv-hero-subtitle">{currentDeck.subtitle}</p>
-              <div className="rv-batch-selector-row">
-                <span className="rv-batch-label">Chọn chặng ôn tập ({BATCH_SIZE} từ/chặng):</span>
-                <BatchMultiSelectDropdown
-                  totalBatches={totalBatches}
-                  totalWords={fullDeckWords.length}
-                  selectedWordCount={rawBatchWords.length}
-                  useAllBatches={fcUseAllBatches}
-                  selectedBatchIndices={fcSelectedBatchIndices}
-                  onSelectAll={() => {
-                    const next = !fcUseAllBatches;
-                    setFcUseAllBatches(next);
-                    setFcSelectedBatchIndices(
-                      next
-                        ? Array.from({ length: totalBatches }, (_, batchIdx) => batchIdx)
-                        : fcSelectedBatchIndices.length > 0
-                          ? [fcSelectedBatchIndices[0]]
-                          : [batchIndex],
-                    );
-                    setFcIndex(0);
-                    setFcFlipped(false);
-                    setPronIndex(0);
-                    setWriteWordIdx(0);
-                    setWriteCharIdx(0);
-                    resetQuiz();
-                  }}
-                  onToggleBatch={(bIdx) => {
-                    if (fcUseAllBatches) {
-                      const next = Array.from({ length: totalBatches }, (_, index) => index).filter(
-                        (index) => index !== bIdx,
-                      );
-                      setFcUseAllBatches(false);
-                      setBatchIndex(bIdx === 0 ? 1 : 0);
-                      setFcSelectedBatchIndices(next.length > 0 ? next : [0]);
-                      setFcIndex(0);
-                      setFcFlipped(false);
-                      setPronIndex(0);
-                      setWriteWordIdx(0);
-                      setWriteCharIdx(0);
-                      resetQuiz();
-                      return;
-                    }
-                    setFcUseAllBatches(false);
-                    setBatchIndex(bIdx);
-                    setFcSelectedBatchIndices((prev) => {
-                      if (prev.includes(bIdx)) {
-                        return prev.length > 1 ? prev.filter((x) => x !== bIdx) : prev;
-                      }
-                      return [...prev, bIdx].sort((a, b) => a - b);
-                    });
-                    setFcIndex(0);
-                    setFcFlipped(false);
-                    setPronIndex(0);
-                    setWriteWordIdx(0);
-                    setWriteCharIdx(0);
-                    resetQuiz();
-                  }}
-                  onResetFirstBatch={() => {
-                    setFcUseAllBatches(false);
-                    setBatchIndex(0);
-                    setFcSelectedBatchIndices([0]);
-                    setFcIndex(0);
-                    setFcFlipped(false);
-                    setPronIndex(0);
-                    setWriteWordIdx(0);
-                    setWriteCharIdx(0);
-                    resetQuiz();
-                  }}
-                />
-              </div>
-            </div>
-
-            <div className="rv-hero-progress-box">
-              <div className="rv-stat-pills">
-                <div className="rv-stat-pill is-memorized">
-                  <span>Đã thuộc</span>
-                  <strong>{deckStats.memorized}</strong>
-                </div>
-                <div className="rv-stat-pill is-learning">
-                  <span>Đang ôn</span>
-                  <strong>{deckStats.learning}</strong>
-                </div>
-                <div className="rv-stat-pill is-unlearned">
-                  <span>Chưa thuộc</span>
-                  <strong>{deckStats.unlearned}</strong>
-                </div>
-              </div>
-            </div>
+      {currentDeck ? (
+        <section className="rv-deck-overview" aria-label="Sổ tay đang ôn">
+          <ReviewDeckPicker
+            notebooks={notebooks}
+            currentDeck={currentDeck}
+            groupCount={groups.length}
+            onSelect={(id) => {
+              setSelectedDeckId(id);
+              setExpandedWordId(null);
+            }}
+          />
+          <div className="rv-deck-progress">
+            <div><span>Đã thuộc {deckStats.memorized.toLocaleString('vi-VN')} từ</span><strong>{deckStats.pct}%</strong></div>
+            <progress value={deckStats.memorized} max={fullDeckWords.length || 1} aria-label="Tiến độ thuộc từ của sổ tay" />
           </div>
-
-          {/* THANH 5 CHẾ ĐỘ: DANH SÁCH SỔ TAY + 4 CHỨC NĂNG BẮT BUỘC (ÔN TẬP, PHÁT ÂM, LUYỆN VIẾT, FLASHCARD) */}
-          <div className="rv-mode-Grid" role="navigation" aria-label="Chế độ ôn tập sổ tay">
+          {currentDeck.kind === 'custom' && (
             <button
               type="button"
-              className={`rv-mode-card${activeMode === 'list' ? ' is-active' : ''}`}
-              onClick={() => setActiveMode('list')}
+              className="rv-delete-link"
+              disabled={deletingDeckId !== null}
+              onClick={() => void handleDeleteDeck(currentDeck)}
             >
-              <span className="rv-mode-icon is-slate">
-                <Icon name="book" size={20} />
-              </span>
-              <div className="rv-mode-text">
-                <strong>Sổ tay từ vựng</strong>
-                <span>Xem &amp; quản lý {deckStats.total} từ</span>
-              </div>
+              {deletingDeckId ? 'Đang xóa…' : 'Xóa sổ tay này'}
             </button>
-
-            <button
-              type="button"
-              className={`rv-mode-card${activeMode === 'quiz' ? ' is-active' : ''}`}
-              onClick={() => setActiveMode('quiz')}
-            >
-              <span className="rv-mode-icon is-amber">
-                <Icon name="target" size={20} />
-              </span>
-              <div className="rv-mode-text">
-                <strong>Ôn tập</strong>
-                <span>Trắc nghiệm &amp; Điền từ</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              className={`rv-mode-card${activeMode === 'pronunciation' ? ' is-active' : ''}`}
-              onClick={() => setActiveMode('pronunciation')}
-            >
-              <span className="rv-mode-icon is-rose">
-                <Icon name="mic" size={20} />
-              </span>
-              <div className="rv-mode-text">
-                <strong>Phát âm</strong>
-                <span>Thu âm &amp; luyện nói</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              className={`rv-mode-card${activeMode === 'writing' ? ' is-active' : ''}`}
-              onClick={() => setActiveMode('writing')}
-            >
-              <span className="rv-mode-icon is-emerald">
-                <Icon name="pen" size={20} />
-              </span>
-              <div className="rv-mode-text">
-                <strong>Luyện viết</strong>
-                <span>Thứ tự nét &amp; Viết tay</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              className={`rv-mode-card${activeMode === 'flashcard' ? ' is-active' : ''}`}
-              onClick={() => {
-                if (wordFilter !== 'all') {
-                  setFcStatusFilter(wordFilter);
-                  setFcUseAllBatches(true);
-                  setFcIndex(0);
-                  setFcFlipped(false);
-                }
-                setActiveMode('flashcard');
-              }}
-            >
-              <span className="rv-mode-icon is-indigo">
-                <Icon name="layers" size={20} />
-              </span>
-              <div className="rv-mode-text">
-                <strong>Flashcard</strong>
-                <span>Lật thẻ 2 mặt &amp; Auto-play</span>
-              </div>
-            </button>
-          </div>
+          )}
         </section>
+      ) : (
+        <p className="rv-empty-state">Tạo sổ tay đầu tiên để thêm từ và bắt đầu ôn tập.</p>
       )}
+
+      {currentDeck && (
+        <div className="rv-workspace" ref={workspaceRef}>
+          <nav className="rv-mode-nav" aria-label="Chế độ ôn tập">
+            {REVIEW_MODES.map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                aria-current={activeMode === mode.id ? 'page' : undefined}
+                onClick={() => {
+                  if (mode.id === 'flashcard' && wordFilter !== 'all') {
+                    setFcStatusFilter(wordFilter);
+                    if (!isTextbook) setSelection('all');
+                    setFcIndex(0);
+                    setFcFlipped(false);
+                  }
+                  setActiveMode(mode.id);
+                }}
+              >
+                <Icon name={mode.icon} size={17} /> {mode.label}
+              </button>
+            ))}
+          </nav>
+          <div className="rv-workspace-tools">
+            <div className="rv-workspace-heading">
+              <h2>{activeMode === 'list' ? 'Danh sách từ' : REVIEW_MODES.find((mode) => mode.id === activeMode)?.label}</h2>
+              {singleLesson && <p>{singleLesson.description}</p>}
+            </div>
+            <ReviewGroupPicker
+              key={currentDeck.id}
+              groups={groups}
+              isTextbook={isTextbook}
+              selection={selection}
+              onSelect={changeSelection}
+              supplementalCount={currentDeck.supplementalWords?.length ?? 0}
+              totalWords={fullDeckWords.length}
+              selectedWordCount={selectedWords.length}
+            />
+          </div>
 
       {/* ========================================================================
           MÀN 0: CHI TIẾT SỔ TAY TỪ VỰNG
@@ -1465,55 +1410,26 @@ export default function ReviewNotebookHub({
       {activeMode === 'list' && currentDeck && (
         <section className="rv-panel">
           <div className="rv-list-toolbar">
-            <div className="rv-filter-tabs">
-              <button
-                type="button"
-                className={`rv-filter-tab${wordFilter === 'all' ? ' is-active' : ''}`}
-                onClick={() => {
-                  setWordFilter('all');
-                  setFcStatusFilter('all');
+            <label className="rv-search-wrap">
+              <Icon name="search" size={16} />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(event) => {
+                  setSearchQuery(event.target.value);
+                  setPageIndex(0);
                 }}
-              >
-                Tất cả ({deckStats.total})
-              </button>
-              <button
-                type="button"
-                className={`rv-filter-tab${wordFilter === 'unlearned' ? ' is-active' : ''}`}
-                onClick={() => {
-                  setWordFilter('unlearned');
-                  setFcStatusFilter('unlearned');
-                }}
-              >
-                Chưa thuộc ({deckStats.unlearned})
-              </button>
-              <button
-                type="button"
-                className={`rv-filter-tab${wordFilter === 'learning' ? ' is-active' : ''}`}
-                onClick={() => {
-                  setWordFilter('learning');
-                  setFcStatusFilter('learning');
-                }}
-              >
-                Đang ôn ({deckStats.learning})
-              </button>
-              <button
-                type="button"
-                className={`rv-filter-tab${wordFilter === 'memorized' ? ' is-active' : ''}`}
-                onClick={() => {
-                  setWordFilter('memorized');
-                  setFcStatusFilter('memorized');
-                }}
-              >
-                Đã thuộc ({deckStats.memorized})
-              </button>
-
+                placeholder="Tìm chữ Hán, pinyin, nghĩa…"
+                aria-label="Tìm từ trong sổ tay"
+              />
+            </label>
+            <div className="rv-toolbar-actions">
               {allFilteredWords.length > 0 && (
                 <button
                   type="button"
-                  className="rv-btn-add-word"
-                  style={{ marginLeft: 4 }}
+                  className="rv-action rv-action-primary"
                   onClick={() => {
-                    setFcUseAllBatches(true);
+                    if (!isTextbook) setSelection('all');
                     setFcStatusFilter(wordFilter);
                     setFcOnlyUnlearned(false);
                     setFcIndex(0);
@@ -1522,41 +1438,12 @@ export default function ReviewNotebookHub({
                   }}
                 >
                   <Icon name="layers" size={14} />
-                  {' '}Ôn Flashcard {wordFilter === 'unlearned' ? 'từ chưa thuộc' : wordFilter === 'learning' ? 'từ đang ôn' : wordFilter === 'memorized' ? 'từ đã thuộc' : 'danh sách này'} ({allFilteredWords.length})
+                  Ôn với thẻ lật
                 </button>
               )}
-            </div>
-
-            <div className="rv-list-controls">
-              <div className="rv-search-wrap">
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Tìm chữ Hán, Pinyin, nghĩa..."
-                  className="rv-search-input"
-                />
-              </div>
-
               <button
                 type="button"
-                className={`rv-toggle-chip${showPinyinList ? ' is-on' : ''}`}
-                onClick={() => setShowPinyinList((v) => !v)}
-              >
-                {showPinyinList ? '✓ ' : ''}Pinyin
-              </button>
-
-              <button
-                type="button"
-                className={`rv-toggle-chip${showMeaningList ? ' is-on' : ''}`}
-                onClick={() => setShowMeaningList((v) => !v)}
-              >
-                {showMeaningList ? '✓ ' : ''}Nghĩa
-              </button>
-
-              <button
-                type="button"
-                className="rv-btn-add-word"
+                className="rv-action"
                 onClick={() => {
                   setAddWordError('');
                   setDictionaryQuery('');
@@ -1565,172 +1452,207 @@ export default function ReviewNotebookHub({
                   setIsAddModalOpen(true);
                 }}
               >
-                + Thêm từ vào sổ tay
+                + Thêm từ
               </button>
+            </div>
+          </div>
+
+          <div className="rv-list-options">
+            <select
+              className="rv-filter-select"
+              aria-label="Lọc theo trạng thái"
+              value={wordFilter}
+              onChange={(event) => {
+                const status = event.target.value as WordFilter;
+                setPageIndex(0);
+                setWordFilter(status);
+                setFcStatusFilter(status);
+              }}
+            >
+              <option value="all">Tất cả ({listStats.total})</option>
+              <option value="unlearned">Chưa thuộc ({listStats.unlearned})</option>
+              <option value="learning">Đang ôn ({listStats.learning})</option>
+              <option value="memorized">Đã thuộc ({listStats.memorized})</option>
+            </select>
+            <div className="rv-visibility">
+              <label><input type="checkbox" checked={showPinyinList} onChange={(e) => setShowPinyinList(e.target.checked)} /> Pinyin</label>
+              <label><input type="checkbox" checked={showMeaningList} onChange={(e) => setShowMeaningList(e.target.checked)} /> Nghĩa Việt</label>
             </div>
           </div>
 
           <div className="rv-word-cards">
             {filteredWords.map((word, index) => {
-              const ex = getWordExample(word);
-              const absIndex = safePageIndex * BATCH_SIZE + index + 1;
+              const expanded = expandedWordId === word.id;
+              const ex = expanded ? getWordExample(word) : null;
               return (
-              <article
-                key={word.id}
-                className={`rv-word-card is-${word.status}`}
-              >
-                <div className="rv-word-card-main">
-                  <span className="rv-word-index">{absIndex}</span>
-
-                  <div className="rv-word-head">
-                    <div className="rv-word-hanzi-row">
+                <article key={word.id} className="rv-word-row">
+                  {showLessons && !singleLesson && filteredWords[index - 1]?.lessonNumber !== word.lessonNumber && (
+                    <h3 className="rv-lesson-divider">Bài {word.lessonNumber} · {currentDeck.lessons?.find((lesson) => lesson.number === word.lessonNumber)?.title}</h3>
+                  )}
+                  <div className="rv-word-line">
+                    <div className="rv-word-reading">
                       <button
                         type="button"
                         className="rv-word-hanzi"
-                        onClick={() => jumpToWordMode(word.id, 'writing')}
-                        title="Nhấn để luyện viết từ này"
+                        onClick={() => jumpToWordMode(word, 'writing')}
+                        title="Luyện viết từ này"
                       >
                         {word.hanzi}
                       </button>
-
-                      {showPinyinList ? (
-                        <span className="rv-word-pinyin">[{word.pinyin}]</span>
-                      ) : (
-                        <span className="rv-word-hidden-mask">••••</span>
-                      )}
-
-                      <span className="rv-word-pos">{word.partOfSpeech}</span>
-
                       <button
                         type="button"
                         className="rv-icon-btn"
                         onClick={() =>
                           speech.speak(word.hanzi, { key: `list-w-${word.id}` })
                         }
+                        aria-label="Nghe phát âm"
                         title="Nghe phát âm"
                       >
                         <Icon name="volume" size={16} />
                       </button>
+                      {showPinyinList && <span className="rv-word-pinyin">{word.pinyin}</span>}
                     </div>
-
-                    {showMeaningList ? (
-                      <p className="rv-word-meaning">{word.meaningVi}</p>
-                    ) : (
-                      <p className="rv-word-meaning is-masked">
-                        (Đã ẩn nghĩa tiếng Việt — tự nhẩm nghĩa)
-                      </p>
-                    )}
-
-                    <div className="rv-word-example">
-                      <div className="rv-example-zh">
-                        <span>Ví dụ: {ex.hanzi}</span>
+                    <div className="rv-word-definition">
+                      {showMeaningList && <p>{word.meaningVi}</p>}
+                      {word.partOfSpeech && word.partOfSpeech !== 'Từ vựng' && <small>{word.partOfSpeech}</small>}
+                    </div>
+                    <div className="rv-row-actions">
+                      <button
+                        type="button"
+                        className="rv-memory-toggle"
+                        aria-pressed={word.status === 'memorized'}
+                        aria-label={`Đánh dấu đã thuộc từ ${word.hanzi}`}
+                        title={word.status === 'memorized' ? 'Bỏ đánh dấu đã thuộc' : 'Đánh dấu đã thuộc'}
+                        onClick={() => updateWordRating(word, word.status === 'memorized' ? 'again' : 'good')}
+                      >
+                        <span className={`rv-memory-mark is-${word.status}`} aria-hidden="true">
+                          {word.status === 'memorized' && <Icon name="check" size={12} />}
+                        </span>
+                        <span className="rv-memory-label">{word.status === 'memorized' ? 'Đã thuộc' : word.status === 'learning' ? 'Đang ôn' : 'Chưa thuộc'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="rv-expand-word"
+                        aria-expanded={expanded}
+                        aria-label={`Chi tiết từ ${word.hanzi}`}
+                        title="Ví dụ và luyện tập"
+                        onClick={() => setExpandedWordId(expanded ? null : word.id)}
+                      >
+                        <Icon name="chevron-down" size={17} />
+                      </button>
+                    </div>
+                  </div>
+                  {ex && (
+                    <div className="rv-word-detail">
+                      <div className="rv-word-example">
+                        <div className="rv-example-zh">
+                          <span lang="zh">{ex.hanzi}</span>
+                          <button
+                            type="button"
+                            className="rv-example-audio"
+                            onClick={() => speech.speak(ex.hanzi, { key: `list-ex-${word.id}` })}
+                            aria-label="Nghe câu ví dụ"
+                            title="Nghe câu ví dụ"
+                          >
+                            <Icon name="volume" size={15} />
+                          </button>
+                        </div>
+                        {showPinyinList && <div className="rv-example-py">{ex.pinyin}</div>}
+                        {showMeaningList && <div className="rv-example-vi">{ex.meaningVi}</div>}
+                      </div>
+                      <div className="rv-quick-practice-btns">
                         <button
                           type="button"
-                          className="rv-example-audio"
+                          className="rv-mini-practice-btn"
+                          onClick={() => jumpToWordMode(word, 'pronunciation')}
+                          title="Luyện phát âm từ này"
+                        >
+                          <Icon name="mic" size={14} />
+                          Phát âm
+                        </button>
+                        <button
+                          type="button"
+                          className="rv-mini-practice-btn"
+                          onClick={() => jumpToWordMode(word, 'writing')}
+                          title="Luyện viết chữ Hán này"
+                        >
+                          <Icon name="pen" size={14} />
+                          Luyện viết
+                        </button>
+                        <button
+                          type="button"
+                          className="rv-mini-practice-btn"
+                          onClick={() => jumpToWordMode(word, 'flashcard')}
+                          title="Mở thẻ Flashcard"
+                        >
+                          <Icon name="layers" size={14} />
+                          Thẻ lật
+                        </button>
+                        <button
+                          type="button"
+                          className="rv-mini-practice-btn"
                           onClick={() =>
-                            speech.speak(ex.hanzi, {
-                              key: `list-ex-${word.id}`,
+                            openQuickDictionaryLookup(word.hanzi, {
+                              hanzi: word.hanzi,
+                              pinyin: word.pinyin,
+                              meaningVi: word.meaningVi,
+                              partOfSpeech: word.partOfSpeech,
+                              hskLevel: word.hskLevel,
                             })
                           }
-                          title="Nghe câu ví dụ"
+                          title="Tra chi tiết từ này"
                         >
-                          <Icon name="volume" size={14} />
+                          <Icon name="book" size={14} />
+                          Tra từ
                         </button>
                       </div>
-                      {showPinyinList && (
-                        <div className="rv-example-py">{ex.pinyin}</div>
-                      )}
-                      {showMeaningList && (
-                        <div className="rv-example-vi">{ex.meaningVi}</div>
-                      )}
                     </div>
-                  </div>
-                </div>
-
-                <div className="rv-word-card-actions">
-                  <div className="rv-status-group">
-                    <button
-                      type="button"
-                      className={`rv-status-btn${word.status === 'memorized' ? ' is-memorized' : ''}`}
-                      onClick={() =>
-                        updateWordRating(
-                          word.id,
-                          word.status === 'memorized' ? 'again' : 'good',
-                        )
-                      }
-                    >
-                      <Icon name="check" size={14} />
-                      {word.status === 'memorized' ? 'Đã thuộc' : 'Đánh dấu thuộc'}
-                    </button>
-                  </div>
-
-                  <div className="rv-quick-practice-btns">
-                    <button
-                      type="button"
-                      className="rv-mini-practice-btn"
-                      onClick={() => jumpToWordMode(word.id, 'pronunciation')}
-                      title="Luyện phát âm từ này"
-                    >
-                      <Icon name="mic" size={14} />
-                      Phát âm
-                    </button>
-                    <button
-                      type="button"
-                      className="rv-mini-practice-btn"
-                      onClick={() => jumpToWordMode(word.id, 'writing')}
-                      title="Luyện viết chữ Hán này"
-                    >
-                      <Icon name="pen" size={14} />
-                      Luyện viết
-                    </button>
-                    <button
-                      type="button"
-                      className="rv-mini-practice-btn"
-                      onClick={() => jumpToWordMode(word.id, 'flashcard')}
-                      title="Mở thẻ Flashcard"
-                    >
-                      <Icon name="layers" size={14} />
-                      Thẻ lật
-                    </button>
-                    <button
-                      type="button"
-                      className="rv-mini-practice-btn"
-                      onClick={() =>
-                        openQuickDictionaryLookup(word.hanzi, {
-                          hanzi: word.hanzi,
-                          pinyin: word.pinyin,
-                          meaningVi: word.meaningVi,
-                          partOfSpeech: word.partOfSpeech,
-                          hskLevel: word.hskLevel,
-                        })
-                      }
-                      title="Tra chi tiết từ này"
-                    >
-                      <Icon name="book" size={14} />
-                      Tra từ
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
+                  )}
+                </article>
+              );
             })}
 
             {filteredWords.length === 0 && (
               <div className="rv-empty-state">
-                <p>Không có từ vựng nào khớp với bộ lọc hiện tại.</p>
-                <button
-                  type="button"
-                  className="rv-btn-secondary"
-                  onClick={() => {
-                    setWordFilter('all');
-                    setSearchQuery('');
-                  }}
-                >
-                  Xem toàn bộ từ trong sổ tay
-                </button>
+                <p>{listStats.total ? 'Không tìm thấy từ phù hợp.' : 'Sổ tay còn trống. Chọn “Thêm từ” để bắt đầu.'}</p>
+                {listStats.total > 0 && (
+                  <button
+                    type="button"
+                    className="rv-btn-secondary"
+                    onClick={() => {
+                      setWordFilter('all');
+                      setFcStatusFilter('all');
+                      setSearchQuery('');
+                    }}
+                  >
+                    Xóa bộ lọc
+                  </button>
+                )}
               </div>
             )}
           </div>
+
+          {singleLesson && Array.isArray(selection) && (
+            <div className="rv-pagination-bar">
+              <button
+                type="button"
+                className="rv-btn-secondary"
+                disabled={selection[0] === 0}
+                onClick={() => goToLesson(selection[0] - 1)}
+              >
+                ← Bài trước
+              </button>
+              <span className="rv-pagination-info">{singleLesson.label} / {groups.length}</span>
+              <button
+                type="button"
+                className="rv-btn-secondary"
+                disabled={selection[0] === groups.length - 1}
+                onClick={() => goToLesson(selection[0] + 1)}
+              >
+                Bài sau →
+              </button>
+            </div>
+          )}
 
           {totalFilteredPages > 1 && (
             <div className="rv-pagination-bar">
@@ -1738,23 +1660,20 @@ export default function ReviewNotebookHub({
                 type="button"
                 className="rv-btn-secondary"
                 disabled={safePageIndex <= 0}
-                onClick={() => setBatchIndex(Math.max(0, safePageIndex - 1))}
+                onClick={() => setPageIndex(safePageIndex - 1)}
               >
-                ← Chặng trước
+                ← {isTextbook ? 'Trang trước' : 'Chặng trước'}
               </button>
               <span className="rv-pagination-info">
-                Chặng <strong>{safePageIndex + 1}</strong> / {totalFilteredPages} (Hiển thị{' '}
-                {safePageIndex * BATCH_SIZE + 1} –{' '}
-                {Math.min(allFilteredWords.length, (safePageIndex + 1) * BATCH_SIZE)} trong tổng số{' '}
-                <strong>{allFilteredWords.length}</strong> từ)
+                {isTextbook ? 'Trang' : 'Chặng'} {safePageIndex + 1} / {totalFilteredPages} · {allFilteredWords.length} từ
               </span>
               <button
                 type="button"
                 className="rv-btn-secondary"
                 disabled={safePageIndex >= totalFilteredPages - 1}
-                onClick={() => setBatchIndex(Math.min(totalFilteredPages - 1, safePageIndex + 1))}
+                onClick={() => setPageIndex(safePageIndex + 1)}
               >
-                Chặng tiếp theo →
+                {isTextbook ? 'Trang sau' : 'Chặng tiếp theo'} →
               </button>
             </div>
           )}
@@ -1767,36 +1686,27 @@ export default function ReviewNotebookHub({
       {activeMode === 'quiz' && (
         <section className="rv-panel">
           <div className="rv-submode-bar">
-            <div className="rv-submode-pills">
-              {(
-                [
-                  { id: 'mixed', label: '🎯 Tổng hợp 4 kỹ năng' },
-                  { id: 'hanzi_to_vi', label: 'Nhìn Chữ → Chọn Nghĩa' },
-                  { id: 'vi_to_hanzi', label: 'Nhìn Nghĩa → Chọn Chữ' },
-                  { id: 'audio_to_hanzi', label: '🔊 Nghe Âm → Chọn Từ' },
-                  { id: 'fill_example', label: '✍️ Điền từ vào câu' },
-                ] as { id: QuizQuestionType; label: string }[]
-              ).map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className={`rv-submode-pill${quizType === t.id ? ' is-active' : ''}`}
-                  onClick={() => resetQuiz(t.id)}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-
+            <label className="rv-quiz-kind">
+              Dạng câu hỏi
+              <select className="rv-filter-select" value={quizType} onChange={(event) => resetQuiz(event.target.value as QuizQuestionType)}>
+                <option value="mixed">Tổng hợp</option>
+                <option value="hanzi_to_vi">Nhìn chữ, chọn nghĩa</option>
+                <option value="vi_to_hanzi">Nhìn nghĩa, chọn chữ</option>
+                <option value="audio_to_hanzi">Nghe âm, chọn từ</option>
+                <option value="fill_example">Điền từ vào câu</option>
+              </select>
+            </label>
             <div className="rv-quiz-score-badges">
-              <span className="rv-combo-badge">🔥 Chuỗi đúng: {quizCombo}</span>
+              <span className="rv-combo-badge">Chuỗi đúng · {quizCombo}</span>
               <span className="rv-score-badge">
-                Đúng: {quizHistory.filter((h) => h.isCorrect).length}/{quizQuestions.length}
+                Đúng {quizHistory.filter((h) => h.isCorrect).length}/{quizQuestions.length}
               </span>
             </div>
           </div>
 
-          {!isQuizFinished && currentQuestion ? (
+          {quizQuestions.length === 0 ? (
+            <p className="rv-empty-state">Chưa có từ để tạo câu hỏi trong lựa chọn này.</p>
+          ) : !isQuizFinished && currentQuestion ? (
             <div className="rv-quiz-stage">
               <div className="rv-quiz-progress-head">
                 <span>
@@ -2055,14 +1965,14 @@ export default function ReviewNotebookHub({
                     className={`rv-submode-pill${pronTargetMode === 'word' ? ' is-active' : ''}`}
                     onClick={() => setPronTargetMode('word')}
                   >
-                    Luyện phát âm Từ vựng
+                    Từ vựng
                   </button>
                   <button
                     type="button"
                     className={`rv-submode-pill${pronTargetMode === 'sentence' ? ' is-active' : ''}`}
                     onClick={() => setPronTargetMode('sentence')}
                   >
-                    Luyện đọc cả Câu ví dụ
+                    Câu ví dụ
                   </button>
                 </div>
 
@@ -2073,77 +1983,99 @@ export default function ReviewNotebookHub({
 
               <div className="rv-pron-card">
                 <span className="rv-pron-badge">{currentDeck?.badge} · Chuẩn Phổ thông</span>
-                <h3
-                  className={`rv-pron-hanzi${pronTargetMode === 'sentence' ? ' is-sentence' : ''}`}
-                >
-                  {pronTargetText}
-                </h3>
-                <p className="rv-pron-pinyin">[{pronTargetPinyin}]</p>
+                <p className="lx-ruby" lang="zh-CN">
+                  <span className="lx-sr-only">{pronTargetText}</span>
+                  {pronTokens.map((token, i) =>
+                    token.index < 0 ? (
+                      <span key={i} className="lx-ruby-punct" aria-hidden="true">
+                        {token.char}
+                      </span>
+                    ) : (
+                      <ruby
+                        key={i}
+                        aria-hidden="true"
+                        className={
+                          pronComparison && !pronComparison.uncertain && !pronComparison.hits[token.index]
+                            ? 'is-miss'
+                            : undefined
+                        }
+                      >
+                        {token.char}
+                        <rt>{token.pinyin}</rt>
+                      </ruby>
+                    ),
+                  )}
+                </p>
                 <p className="rv-pron-meaning">{pronTargetMeaning}</p>
-                <ToneExercise targets={pronToneTargets} selected={pronToneIndex} onSelect={(index) => {
-                  speech.stop();
-                  setPronToneSelection({ key: pronKey, index });
-                }} />
+                <ToneExercise
+                  targets={pronToneTargets}
+                  selected={pronToneIndex}
+                  onSelect={(index) => {
+                    speech.stop();
+                    setPronToneSelection({ key: pronKey, index });
+                  }}
+                />
 
                 {/* Bộ nút nghe giọng mẫu bản xứ */}
                 <div className="rv-listen-row">
                   <button
                     type="button"
                     className="rv-btn-listen"
-                    disabled={pronBusy}
+                    disabled={!speech.supported || pronBusy}
                     onClick={() =>
-                      speech.speak(pronModelText, {
-                        key: `pron-norm-${currentPronWord.id}`,
-                        pinyin: pronModelPinyin,
-                        rate: 0.95,
-                      })
+                      speech.activeKey === pronModelKey
+                        ? speech.stop()
+                        : speech.speak(pronModelText, {
+                            key: pronModelKey,
+                            pinyin: pronModelPinyin,
+                            rate: 0.9,
+                          })
                     }
                   >
-                    <Icon name="volume" size={18} />
-                    {pronToneTarget ? 'Nghe âm tiết' : 'Nghe giọng chuẩn (1.0x)'}
+                    <Icon name={speech.activeKey === pronModelKey ? 'stop' : 'volume'} size={18} />
+                    {pronToneTarget ? 'Nghe âm tiết' : 'Nghe mẫu'}
                   </button>
                   <button
                     type="button"
                     className="rv-btn-listen is-slow"
-                    disabled={pronBusy}
+                    disabled={!speech.supported || pronBusy}
                     onClick={() =>
-                      speech.speak(pronModelText, {
-                        key: `pron-slow-${currentPronWord.id}`,
-                        pinyin: pronModelPinyin,
-                        rate: 0.65,
-                      })
+                      speech.activeKey === `${pronModelKey}:slow`
+                        ? speech.stop()
+                        : speech.speak(pronModelText, {
+                            key: `${pronModelKey}:slow`,
+                            pinyin: pronModelPinyin,
+                            rate: 0.6,
+                          })
                     }
                   >
-                    <Icon name="headphones" size={18} />
-                    Nghe chậm từng âm (0.65x)
+                    <Icon name={speech.activeKey === `${pronModelKey}:slow` ? 'stop' : 'headphones'} size={18} />
+                    Đọc chậm (0.6x)
                   </button>
                 </div>
 
-                {/* Khu vực bấm Micro thu âm */}
+                <VoiceNotice speech={speech} />
+
+                {/* Khu vực bấm Micro thu âm (đồng bộ cơ chế chấm phát âm trên thiết bị như /speaking) */}
                 <div className="rv-mic-zone">
                   <button
                     type="button"
                     className={`rv-mic-button${isRecordingPron ? ' is-recording' : ''}`}
                     onClick={handlePronMic}
                     disabled={!pronSupport?.record || (pronBusy && !isRecordingPron)}
-                    aria-label={isRecordingPron ? 'Dừng thu âm' : 'Thu âm phát âm'}
+                    aria-label={pronMicLabel}
                   >
                     <Icon name={isRecordingPron ? 'stop' : 'mic'} size={28} />
                   </button>
                   <span className="rv-mic-caption" aria-live="polite">
-                    {isRecordingPron ? 'Đang thu âm. Bấm để dừng'
-                      : pronPhase === 'opening' ? 'Đang mở micro…'
-                      : pronPhase === 'processing' ? 'Đang xử lý bản thu…'
-                      : 'Bấm micro rồi đọc tiếng Trung'}
+                    {pronMicLabel}
                   </span>
-                  <p className="rv-feedback-line">
+                  <p className="rv-feedback-line" role="note">
                     {pronSupport?.record === false
                       ? 'Micro cần quyền truy cập và trang HTTPS hoặc localhost.'
                       : pronToneTarget
                         ? toneExerciseHint(pronToneTarget)
-                        : pronSupport?.recognize
-                          ? 'Trình duyệt đối chiếu chữ nghe được. Chọn một âm tiết để kiểm tra thanh điệu.'
-                          : 'Bạn có thể ghi âm và nghe lại để đối chiếu với giọng mẫu.'}
+                        : 'Mô hình chấm phát âm trên thiết bị. Lần đầu cần tải dữ liệu khoảng 76 MB.'}
                   </p>
                 </div>
 
@@ -2473,103 +2405,66 @@ export default function ReviewNotebookHub({
       {activeMode === 'flashcard' && (
         <section className="rv-panel">
           <div className="rv-fc-toolbar">
-            <div className="rv-fc-toggles">
-              <p className="rv-fc-filter-label">Lọc thẻ theo chặng và trạng thái</p>
-              <BatchMultiSelectDropdown
-                totalBatches={totalBatches}
-                totalWords={fullDeckWords.length}
-                selectedWordCount={rawBatchWords.length}
-                useAllBatches={fcUseAllBatches}
-                selectedBatchIndices={fcSelectedBatchIndices}
-                onSelectAll={() => {
-                  const next = !fcUseAllBatches;
-                  setFcUseAllBatches(next);
-                  setFcSelectedBatchIndices(
-                    next
-                      ? Array.from({ length: totalBatches }, (_, batchIdx) => batchIdx)
-                      : fcSelectedBatchIndices.length > 0
-                        ? [fcSelectedBatchIndices[0]]
-                        : [0],
-                  );
-                  setFcIndex(0);
-                }}
-                onToggleBatch={(batchIdx) => {
-                  if (fcUseAllBatches) {
-                    const next = Array.from({ length: totalBatches }, (_, index) => index).filter(
-                      (index) => index !== batchIdx,
-                    );
-                    setFcUseAllBatches(false);
-                    setFcSelectedBatchIndices(next.length > 0 ? next : [0]);
-                    setFcIndex(0);
-                    return;
-                  }
-                  setFcUseAllBatches(false);
-                  setFcSelectedBatchIndices((current) => {
-                    if (current.includes(batchIdx)) {
-                      return current.length > 1 ? current.filter((selected) => selected !== batchIdx) : current;
-                    }
-                    return [...current, batchIdx].sort((a, b) => a - b);
-                  });
-                  setFcIndex(0);
-                }}
-                onResetFirstBatch={() => {
-                  setFcUseAllBatches(false);
-                  setBatchIndex(0);
-                  setFcSelectedBatchIndices([0]);
-                  setFcIndex(0);
-                }}
-              />
-              {(['unlearned', 'learning', 'memorized'] as const).map((status) => (
+            <details className="rv-fc-settings">
+              <summary><Icon name="settings" size={16} /> Tùy chọn thẻ <Icon name="chevron-down" size={14} /></summary>
+              <div className="rv-fc-toggles">
+                {(['unlearned', 'learning', 'memorized'] as const).map((status) => (
+                  <button
+                    key={status}
+                    type="button"
+                    className={`rv-toggle-chip${fcStatusFilter === status ? ' is-on' : ''}`}
+                    onClick={() => {
+                      setFcStatusFilter((v) => (v === status ? 'all' : status));
+                      setFcOnlyUnlearned(false);
+                      setFcIndex(0);
+                    }}
+                  >
+                    {fcStatusFilter === status ? '✓ ' : ''}
+                    {status === 'unlearned' ? 'Chưa thuộc' : status === 'learning' ? 'Đang ôn' : 'Đã thuộc'}
+                  </button>
+                ))}
                 <button
-                  key={status}
                   type="button"
-                  className={`rv-toggle-chip${fcStatusFilter === status ? ' is-on' : ''}`}
+                  className={`rv-toggle-chip${fcOnlyUnlearned ? ' is-on' : ''}`}
                   onClick={() => {
-                    setFcStatusFilter((v) => (v === status ? 'all' : status));
-                    setFcOnlyUnlearned(false);
+                    setFcOnlyUnlearned((v) => !v);
                     setFcIndex(0);
+                    setFcFlipped(false);
+                    setFcShuffledIds(null);
                   }}
                 >
-                  {fcStatusFilter === status ? '✓ ' : ''}
-                  {status === 'unlearned' ? 'Chưa thuộc' : status === 'learning' ? 'Đang ôn' : 'Đã thuộc'}
+                  {fcOnlyUnlearned ? '✓ ' : ''}Chỉ từ chưa thuộc
                 </button>
-              ))}
-              <button
-                type="button"
-                className={`rv-toggle-chip${fcOnlyUnlearned ? ' is-on' : ''}`}
-                onClick={() => setFcOnlyUnlearned((v) => !v)}
-              >
-                {fcOnlyUnlearned ? '✓ ' : ''}Chỉ từ chưa thuộc
-              </button>
-              <button
-                type="button"
-                className={`rv-toggle-chip${fcReverseFace ? ' is-on' : ''}`}
-                onClick={() => setFcReverseFace((v) => !v)}
-              >
-                {fcReverseFace ? '✓ ' : ''}Đảo mặt (Việt → Trung)
-              </button>
-              <button
-                type="button"
-                className={`rv-toggle-chip${fcAutoSpeak ? ' is-on' : ''}`}
-                onClick={() => setFcAutoSpeak((v) => !v)}
-              >
-                {fcAutoSpeak ? '✓ ' : ''}Tự động phát âm
-              </button>
-              <button
-                type="button"
-                className={`rv-toggle-chip${fcAutoPlay ? ' is-on' : ''}`}
-                onClick={() => setFcAutoPlay((v) => !v)}
-              >
-                {fcAutoPlay ? '⏸ Dừng Auto-play' : '▶ Tự động lật (Auto-play)'}
-              </button>
-              <button
-                type="button"
-                className="rv-toggle-chip"
-                onClick={handleShuffleFlashcards}
-              >
-                🔀 Xáo trộn thẻ
-              </button>
-            </div>
+                <button
+                  type="button"
+                  className={`rv-toggle-chip${fcReverseFace ? ' is-on' : ''}`}
+                  onClick={() => setFcReverseFace((v) => !v)}
+                >
+                  {fcReverseFace ? '✓ ' : ''}Đảo mặt (Việt → Trung)
+                </button>
+                <button
+                  type="button"
+                  className={`rv-toggle-chip${fcAutoSpeak ? ' is-on' : ''}`}
+                  onClick={() => setFcAutoSpeak((v) => !v)}
+                >
+                  {fcAutoSpeak ? '✓ ' : ''}Tự động phát âm
+                </button>
+                <button
+                  type="button"
+                  className={`rv-toggle-chip${fcAutoPlay ? ' is-on' : ''}`}
+                  onClick={() => setFcAutoPlay((v) => !v)}
+                >
+                  {fcAutoPlay ? 'Dừng tự động lật' : 'Tự động lật thẻ'}
+                </button>
+                <button
+                  type="button"
+                  className="rv-toggle-chip"
+                  onClick={handleShuffleFlashcards}
+                >
+                  Xáo trộn thẻ
+                </button>
+              </div>
+            </details>
 
             <span className="rv-step-counter">
               Thẻ <strong>{flashcardList.length > 0 ? fcIndex + 1 : 0}</strong> / {flashcardList.length}
@@ -2669,13 +2564,13 @@ export default function ReviewNotebookHub({
                 /* MẶT SAU THẺ FLASHCARD */
                 <div className="rv-fc-face is-back">
                   <div className="rv-fc-card-top">
-                    <span className="rv-fc-deck-tag">Đáp án chi tiết &amp; Ngữ cảnh</span>
+                    <span className="rv-fc-deck-tag">Nghĩa và ví dụ</span>
                     <button
                       type="button"
                       className="rv-mini-action-btn"
                       onClick={(e) => {
                         e.stopPropagation();
-                        jumpToWordMode(currentFlashcard.id, 'writing');
+                        jumpToWordMode(currentFlashcard, 'writing');
                       }}
                     >
                       <Icon name="pen" size={13} />
@@ -2806,6 +2701,12 @@ export default function ReviewNotebookHub({
             )}
           </div>
         </section>
+      )}
+
+          {((activeMode === 'pronunciation' && !currentPronWord) || (activeMode === 'writing' && !currentWriteWord)) && (
+            <p className="rv-empty-state">Chưa có từ để luyện trong lựa chọn này.</p>
+          )}
+        </div>
       )}
 
       {/* MODAL THÊM TỪ MỚI VÀO SỔ TAY */}

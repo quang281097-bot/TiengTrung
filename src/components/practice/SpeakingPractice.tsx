@@ -51,7 +51,7 @@ export default function SpeakingPractice({
   function handleMic() {
     if (recording) return mic.finish();
     stop();
-    void mic.start(modelText, toneTarget?.tone, !toneTarget);
+    void mic.start(modelText, toneTarget?.tone, !toneTarget, modelPinyin);
   }
 
   return (

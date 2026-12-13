@@ -1,7 +1,5 @@
 import { DEMO_USER_ID, getPool } from './db';
-import { loadHsk2Lesson } from '../data/hsk2Catalog';
-import { SUPPORTED_HSK2_LESSONS } from '../data/hsk2Types';
-import type { Hsk1VocabEntry } from '../data/hsk1Lesson1Data';
+import { getReviewLessons } from './reviewTextbook';
 
 export type ReviewWordExample = {
   hanzi: string;
@@ -10,7 +8,10 @@ export type ReviewWordExample = {
 };
 
 export type ReviewWordItem = {
-  id: number;
+  // Mỗi mục trong bài có nghĩa và ví dụ riêng, nhưng dùng chung tiến độ theo từ điển.
+  id: number | string;
+  dictionaryId?: number;
+  lessonNumber?: number;
   hanzi: string;
   pinyin: string;
   meaningVi: string;
@@ -30,6 +31,8 @@ export type ReviewNotebookDeck = {
   hskLevel: number;
   kind: 'hsk' | 'topic' | 'custom';
   words: ReviewWordItem[];
+  lessons?: { number: number; title: string }[];
+  supplementalWords?: ReviewWordItem[];
 };
 
 export type ReviewPageData = {
@@ -41,8 +44,8 @@ export type ReviewPageData = {
 };
 
 const HSK_NOTEBOOK_META: Record<number, { title: string; subtitle: string; badge: string }> = {
-  1: { title: 'Sổ tay HSK 1', subtitle: '500+ từ vựng giao tiếp sơ cấp nền tảng', badge: 'HSK 1' },
-  2: { title: 'Sổ tay HSK 2', subtitle: '750+ từ vựng sinh hoạt & hội thoại hàng ngày', badge: 'HSK 2' },
+  1: { title: 'Sổ tay HSK 1', subtitle: 'Từ vựng theo giáo trình HSK 1', badge: 'HSK 1' },
+  2: { title: 'Sổ tay HSK 2', subtitle: 'Từ vựng theo giáo trình HSK 2', badge: 'HSK 2' },
   3: { title: 'Sổ tay HSK 3', subtitle: '950+ từ vựng trung cấp & giao tiếp công việc', badge: 'HSK 3' },
   4: { title: 'Sổ tay HSK 4', subtitle: '980+ từ vựng thảo luận chuyên đề & xã hội', badge: 'HSK 4' },
   5: { title: 'Sổ tay HSK 5', subtitle: '1.440+ từ vựng báo chí, văn hóa & học thuật', badge: 'HSK 5' },
@@ -50,48 +53,20 @@ const HSK_NOTEBOOK_META: Record<number, { title: string; subtitle: string; badge
   7: { title: 'Sổ tay HSK 7-9', subtitle: '5.610+ từ vựng & thành ngữ HSK 3.0 Cao cấp', badge: 'HSK 7-9' },
 };
 
-let curatedPartOfSpeechMapPromise: Promise<Map<string, string>> | null = null;
-
 function vocabularyKey(hanzi: string, pinyin: string): string {
-  return `${hanzi.trim()}|${pinyin.trim().toLowerCase().replace(/\s+/g, '')}`;
+  const reading = pinyin.normalize().toLowerCase().replace(/[\s'’]/g, '');
+  return hanzi.trim() + '|' + reading;
 }
 
-async function getCuratedPartOfSpeechMap(): Promise<Map<string, string>> {
-  if (!curatedPartOfSpeechMapPromise) {
-    curatedPartOfSpeechMapPromise = (async () => {
-      const hsk1Vocabularies = await Promise.all([
-        import('../data/hsk1Lesson1Data').then((module) => module.HSK1_L1_VOCABULARY),
-        import('../data/hsk1Lesson2Data').then((module) => module.HSK1_L2_VOCABULARY),
-        import('../data/hsk1Lesson3Data').then((module) => module.HSK1_L3_VOCABULARY),
-        import('../data/hsk1Lesson4Data').then((module) => module.HSK1_L4_VOCABULARY),
-        import('../data/hsk1Lesson5Data').then((module) => module.HSK1_L5_VOCABULARY),
-        import('../data/hsk1Lesson6Data').then((module) => module.HSK1_L6_VOCABULARY),
-        import('../data/hsk1Lesson7Data').then((module) => module.HSK1_L7_VOCABULARY),
-        import('../data/hsk1Lesson8Data').then((module) => module.HSK1_L8_VOCABULARY),
-        import('../data/hsk1Lesson9Data').then((module) => module.HSK1_L9_VOCABULARY),
-        import('../data/hsk1Lesson10Data').then((module) => module.HSK1_L10_VOCABULARY),
-        import('../data/hsk1Lesson11Data').then((module) => module.HSK1_L11_VOCABULARY),
-        import('../data/hsk1Lesson12Data').then((module) => module.HSK1_L12_VOCABULARY),
-        import('../data/hsk1Lesson13Data').then((module) => module.HSK1_L13_VOCABULARY),
-        import('../data/hsk1Lesson14Data').then((module) => module.HSK1_L14_VOCABULARY),
-        import('../data/hsk1Lesson15Data').then((module) => module.HSK1_L15_VOCABULARY),
-      ]);
-      const hsk2Bundles = await Promise.all(SUPPORTED_HSK2_LESSONS.map(loadHsk2Lesson));
-      const map = new Map<string, string>();
-      const addVocabulary = (vocabulary: Hsk1VocabEntry[]) => {
-        for (const entry of vocabulary) {
-          if (entry.partOfSpeechVi.trim()) {
-            map.set(vocabularyKey(entry.hanzi, entry.pinyin), entry.partOfSpeechVi);
-          }
-        }
-      };
-
-      hsk1Vocabularies.forEach(addVocabulary);
-      hsk2Bundles.forEach((bundle) => addVocabulary(bundle.vocabulary));
-      return map;
-    })();
+function textbookKeys(hanzi: string, pinyin: string) {
+  const keys = [vocabularyKey(hanzi, pinyin)];
+  if (pinyin.includes('/')) {
+    for (const reading of pinyin.split('/')) keys.push(vocabularyKey(hanzi, reading));
   }
-  return curatedPartOfSpeechMapPromise;
+  // Giáo trình có thể ghi thanh biến điệu trong khi từ điển ghi thanh gốc.
+  if (hanzi.startsWith('一')) keys.push(vocabularyKey(hanzi, pinyin.replace(/^y[ìí]/, 'yī')));
+  if (hanzi.startsWith('不')) keys.push(vocabularyKey(hanzi, pinyin.replace(/^bú/, 'bù')));
+  return keys;
 }
 
 function getPartOfSpeech(value: string | null | undefined, curatedValue?: string): string {
@@ -103,6 +78,10 @@ function getPartOfSpeech(value: string | null | undefined, curatedValue?: string
 export async function getReviewPageData(userId?: string): Promise<ReviewPageData> {
   const pool = getPool();
   const effectiveUserId = userId ?? DEMO_USER_ID;
+  const lessons = await getReviewLessons();
+  const textbookWords = lessons.flatMap((lesson) => lesson.words);
+  const partsOfSpeech = new Map(textbookWords.map((w) => [vocabularyKey(w.hanzi, w.pinyin), w.partOfSpeech]));
+  const dictionary = new Map<string, ReviewWordItem>();
 
   const notebooksByLevel = new Map<number, ReviewNotebookDeck>();
   const customNotebooks: ReviewNotebookDeck[] = [];
@@ -148,10 +127,11 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
                              s.position, s.id
                     LIMIT 1
                   ), 'Chưa phân loại') AS "partOfSpeech",
-                  COALESCE(w.hsk_level, 1) AS "hskLevel"
+                  w.hsk_level AS "hskLevel"
            FROM tu_vung w
-           WHERE w.hsk_level IS NOT NULL
-           ORDER BY COALESCE(w.hsk_level, 1) ASC, w.id ASC`,
+           WHERE w.hsk_level IS NOT NULL OR w.hanzi = ANY($1::text[])
+           ORDER BY w.hsk_level ASC, w.id ASC`,
+          [textbookWords.map((w) => w.hanzi)],
         ),
         pool.query(
           `SELECT v.word_id AS "wordId", s.hanzi, s.pinyin, s.meaning_vi AS "meaningVi"
@@ -208,7 +188,6 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
           [effectiveUserId],
         ),
       ]);
-      const curatedPartOfSpeechMap = await getCuratedPartOfSpeechMap();
 
       if (userRes.rows[0]?.streak) {
         streakDays = Number(userRes.rows[0].streak) || 0;
@@ -235,7 +214,7 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
         const status: 'unlearned' | 'learning' | 'memorized' =
           rawState === 'review' && reps >= 2
             ? 'memorized'
-            : reps >= 1 || rawState === 'learning' || rawState === 'relearning'
+            : reps >= 1 || rawState === 'learning'
               ? 'learning'
               : 'unlearned';
         stateMap.set(row.wordId, { status, reps });
@@ -257,14 +236,18 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
           hskLevel: lv,
           partOfSpeech: getPartOfSpeech(
             row.partOfSpeech,
-            curatedPartOfSpeechMap.get(vocabularyKey(row.hanzi, row.pinyin)),
+            partsOfSpeech.get(vocabularyKey(row.hanzi, row.pinyin)),
           ),
           status: st?.status ?? 'unlearned',
           reps: st?.reps ?? 0,
         };
         if (ex) item.example = ex;
 
-        deck.words.push(item);
+        const key = vocabularyKey(row.hanzi, row.pinyin);
+        // Ưu tiên từ đã học khi có các bản ghi chỉ khác cách viết pinyin.
+        const existing = dictionary.get(key);
+        if (!existing || item.reps > existing.reps) dictionary.set(key, item);
+        if (row.hskLevel !== null) deck.words.push(item);
       }
 
       const customDecks = new Map<number, ReviewNotebookDeck>();
@@ -307,6 +290,28 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
     } catch (error) {
       console.error('[reviewRepo] Lỗi tải dữ liệu ôn tập từ PostgreSQL:', error);
     }
+  }
+
+  for (const level of [1, 2]) {
+    const deck = notebooksByLevel.get(level)!;
+    const book = lessons.filter((lesson) => lesson.level === level);
+    const coveredKeys = new Set<string>();
+    deck.lessons = book.map(({ number, title }) => ({ number, title }));
+    const originalWords = deck.words;
+    deck.words = book.flatMap((lesson) => lesson.words.map((entry) => {
+      const keys = textbookKeys(entry.hanzi, entry.pinyin);
+      keys.forEach((key) => coveredKeys.add(key));
+      const match = keys.map((key) => dictionary.get(key)).find(Boolean);
+      return {
+        ...entry,
+        dictionaryId: match ? Number(match.id) : undefined,
+        status: match?.status ?? 'unlearned',
+        reps: match?.reps ?? 0,
+      };
+    }));
+    deck.supplementalWords = originalWords.filter((word) =>
+      !coveredKeys.has(vocabularyKey(word.hanzi, word.pinyin)),
+    );
   }
 
   const notebooks = [...notebooksByLevel.values(), ...customNotebooks].filter(

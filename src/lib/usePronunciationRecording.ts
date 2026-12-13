@@ -68,7 +68,7 @@ type PronunciationResult = {
   }>;
 };
 
-async function assessRecording(audio: Blob, text: string, signal: AbortSignal): Promise<string> {
+async function assessRecording(audio: Blob, text: string, pinyin: string | undefined, signal: AbortSignal): Promise<string> {
   const context = new AudioContext();
   const decoded = await context.decodeAudioData(await audio.arrayBuffer()).finally(() => context.close());
   const offline = new OfflineAudioContext(1, Math.ceil(decoded.duration * 16000), 16000);
@@ -94,7 +94,7 @@ async function assessRecording(audio: Blob, text: string, signal: AbortSignal): 
       else resolve(data.result);
     };
     worker.onerror = () => { stop(); reject(new Error('Không tải được bộ chấm phát âm.')); };
-    worker.postMessage({ text, samples }, [samples.buffer]);
+    worker.postMessage({ text, pinyin, samples }, [samples.buffer]);
   });
   if (!Number.isFinite(result.prob) || !Array.isArray(result.words)) throw new Error('Chưa đọc được kết quả chấm.');
   const weak = result.words.filter((word) => word.omitted || word.prob < 0.6);
@@ -149,7 +149,7 @@ export function usePronunciationRecording(sessionKey: string) {
     return clear;
   }, [sessionKey, clear]);
 
-  const start = async (target: string, tone?: Tone, assess = false) => {
+  const start = async (target: string, tone?: Tone, assess = false, pinyin?: string) => {
     if (!support?.record || controllerRef.current) return;
     clear();
     setAudioUrl(null);
@@ -244,7 +244,7 @@ export function usePronunciationRecording(sessionKey: string) {
           const feedback = await describeRecordedTone(original, tone);
           if (!signal.aborted) setMessage(feedback);
         } else if (assess) {
-          const feedback = await assessRecording(original, target, signal);
+          const feedback = await assessRecording(original, target, pinyin, signal);
           if (!signal.aborted) setMessage(feedback);
         } else if (Recognition) {
           const { transcript, confidence, error } = await recognized;

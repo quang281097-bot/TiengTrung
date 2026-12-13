@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 
 import { getSessionUser } from '../../../../lib/auth';
 import { DEMO_USER_ID, getPool } from '../../../../lib/db';
+import { getReviewLessons } from '../../../../lib/reviewTextbook';
 
 export async function POST(request: Request) {
   const pool = getPool();
@@ -352,12 +353,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    // Default: rate_word / toggle_status
-    const wordId = Number(body.wordId);
-    const rating: 'again' | 'hard' | 'good' | 'easy' = body.rating || 'good';
+    let wordId = Number(body.wordId);
+    const rating = body.rating || 'good';
+    if (!['again', 'hard', 'good', 'easy'].includes(rating)) {
+      return NextResponse.json({ ok: false, error: 'Mức ghi nhớ không hợp lệ.' }, { status: 400 });
+    }
 
-    if (!wordId) {
-      return NextResponse.json({ ok: false, error: 'Thiếu wordId' }, { status: 400 });
+    const lessonEntryId = action === 'rate_word' ? body.lessonEntryId : undefined;
+    const entry = typeof lessonEntryId === 'string'
+      ? (await getReviewLessons()).flatMap((lesson) => lesson.words).find((word) => word.id === lessonEntryId)
+      : undefined;
+    if (!entry && (!Number.isInteger(wordId) || wordId < 1)) {
+      return NextResponse.json({ ok: false, error: 'Không tìm thấy từ cần ôn.' }, { status: 400 });
     }
 
     const state =
@@ -368,28 +375,55 @@ export async function POST(request: Request) {
           : 'relearning';
     const intervalDays =
       rating === 'easy' ? 4 : rating === 'good' ? 2 : rating === 'hard' ? 0.5 : 0.05;
-    const repsIncrement = rating === 'again' ? 0 : 1;
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      if (entry) {
+        // Chỉ bổ sung mục còn thiếu khi học viên lưu tiến độ lần đầu.
+        const result = await client.query<{ id: number }>(
+          `WITH word AS (
+             INSERT INTO tu_vung (hanzi, pinyin, hsk_level)
+             VALUES ($1, $2, $3)
+             ON CONFLICT (hanzi, pinyin) DO UPDATE SET hanzi = EXCLUDED.hanzi
+             RETURNING id
+           ), sense AS (
+             INSERT INTO tu_vung_nghia (word_id, meaning_vi, part_of_speech)
+             SELECT id, $4, $5 FROM word
+             ON CONFLICT (word_id, meaning_vi) DO NOTHING
+           )
+           SELECT id FROM word`,
+          [entry.hanzi, entry.pinyin, entry.hskLevel, entry.meaningVi, entry.partOfSpeech],
+        );
+        wordId = result.rows[0].id;
+      }
 
-    await pool.query(
-      `INSERT INTO the_on_tap (user_id, word_id, state, due_at, interval_days, ease, reps, lapses, last_reviewed_at)
-       VALUES ($1, $2, $3, now() + ($4 || ' days')::interval, $4, 2.5, $5, CASE WHEN $6 = 'again' THEN 1 ELSE 0 END, now())
-       ON CONFLICT (user_id, word_id) DO UPDATE
-         SET state = $3,
-             due_at = now() + ($4 || ' days')::interval,
-             interval_days = $4,
-             reps = CASE WHEN $6 = 'again' THEN 0 ELSE GREATEST(the_on_tap.reps + 1, 2) END,
-             lapses = CASE WHEN $6 = 'again' THEN the_on_tap.lapses + 1 ELSE the_on_tap.lapses END,
-             last_reviewed_at = now()`,
-      [userId, wordId, state, intervalDays, rating === 'again' ? 0 : 2, rating],
-    );
+      await client.query(
+        `INSERT INTO the_on_tap (user_id, word_id, state, due_at, interval_days, ease, reps, lapses, last_reviewed_at)
+         VALUES ($1, $2, $3, now() + $4::real * interval '1 day', $4::real, 2.5, $5, CASE WHEN $6 = 'again' THEN 1 ELSE 0 END, now())
+         ON CONFLICT (user_id, word_id) DO UPDATE
+           SET state = $3,
+               due_at = EXCLUDED.due_at,
+               interval_days = EXCLUDED.interval_days,
+               reps = CASE WHEN $6 = 'again' THEN 0 ELSE GREATEST(the_on_tap.reps + 1, 2) END,
+               lapses = CASE WHEN $6 = 'again' THEN the_on_tap.lapses + 1 ELSE the_on_tap.lapses END,
+               last_reviewed_at = now()`,
+        [userId, wordId, state, intervalDays, rating === 'again' ? 0 : 2, rating],
+      );
 
-    await pool.query(
-      `INSERT INTO lich_su_on_tap (user_id, word_id, rating, state_before, interval_before, interval_after, duration_ms, reviewed_at)
-       VALUES ($1, $2, $3, 'new', 0, $4, 3000, now())`,
-      [userId, wordId, rating, intervalDays],
-    );
+      await client.query(
+        `INSERT INTO lich_su_on_tap (user_id, word_id, rating, state_before, interval_before, interval_after, duration_ms, reviewed_at)
+         VALUES ($1, $2, $3, 'new', 0, $4, 3000, now())`,
+        [userId, wordId, rating, intervalDays],
+      );
 
-    await pool.query(`SELECT record_activity($1, 'review', 20, 1)`, [userId]);
+      await client.query(`SELECT record_activity($1, 'review', 20, 1)`, [userId]);
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
 
     revalidatePath('/review');
     revalidatePath('/');
@@ -398,6 +432,7 @@ export async function POST(request: Request) {
     revalidatePath('/achievements');
     return NextResponse.json({
       ok: true,
+      wordId,
       status: rating === 'easy' || rating === 'good' ? 'memorized' : rating === 'hard' ? 'learning' : 'unlearned',
     });
   } catch (error) {
