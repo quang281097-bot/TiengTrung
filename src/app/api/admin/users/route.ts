@@ -1,20 +1,9 @@
 import { NextResponse } from 'next/server';
-import { getSessionUser } from '../../../../lib/auth';
+import { checkJsonMutation, privateJson as json, requireAdmin } from '../../../../lib/adminAccess';
 import { getPool } from '../../../../lib/db';
 import { listUsers, setUserLock } from '../../../../lib/adminUsers';
 
 export const dynamic = 'force-dynamic';
-
-function json(data: unknown, status = 200) {
-  return NextResponse.json(data, { status, headers: { 'Cache-Control': 'private, no-store' } });
-}
-
-async function requireAdmin() {
-  const user = await getSessionUser();
-  if (!user) return json({ error: 'Vui lòng đăng nhập lại.' }, 401);
-  if (user.role !== 'admin') return json({ error: 'Bạn không có quyền quản lý người dùng.' }, 403);
-  return user;
-}
 
 export async function GET(request: Request) {
   const admin = await requireAdmin();
@@ -31,14 +20,8 @@ export async function GET(request: Request) {
 export async function PATCH(request: Request) {
   const admin = await requireAdmin();
   if (admin instanceof NextResponse) return admin;
-  const origin = request.headers.get('origin');
-  const protocol = request.headers.get('x-forwarded-proto') ?? new URL(request.url).protocol.slice(0, -1);
-  if (origin && origin !== `${protocol}://${request.headers.get('host')}`) {
-    return json({ error: 'Nguồn yêu cầu không hợp lệ.' }, 403);
-  }
-  if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') {
-    return json({ error: 'Định dạng dữ liệu không hợp lệ.' }, 415);
-  }
+  const invalid = checkJsonMutation(request);
+  if (invalid) return invalid;
   const body = await request.json().catch(() => null);
   if (typeof body?.id !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(body.id)
     || typeof body.locked !== 'boolean') {

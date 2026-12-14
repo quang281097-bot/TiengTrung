@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 
-import { courseLevels, examNav, primaryNav, skillNav } from '../../data/homeData';
+import { adminNav, courseLevels, examNav, primaryNav, skillNav } from '../../data/homeData';
 import type { NavLink } from '../../data/homeData';
 import Icon from '../ui/Icon';
 import { useSidebar } from './SidebarContext';
@@ -43,7 +43,8 @@ function SidebarInner() {
   const lessonNumber = pathname === '/learn' ? searchParams.get('lesson') : null;
   const [openLessonLevel, setOpenLessonLevel] = useState<string | null>(null);
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(() => new Set());
-  const { user, isCollapsed, closeSidebar, beginNavigation } = useSidebar();
+  const { user, lockedSlugs, isCollapsed, closeSidebar, beginNavigation } = useSidebar();
+  const isAdmin = user?.role === 'admin';
   const coursesActive = pathname === '/lessons' || pathname === '/learn';
   const activeLesson = pathname === '/learn' ? lessonNumber ?? '1' : null;
 
@@ -51,10 +52,11 @@ function SidebarInner() {
     if (!lessonLevel || !lessonNumber || !['1', '2', '3', '4'].includes(lessonLevel)) return;
     const parsedLessonNumber = Number(lessonNumber);
     if (!Number.isInteger(parsedLessonNumber) || parsedLessonNumber < 1 || parsedLessonNumber > (courseLevels.find((c) => c.id === `hsk${lessonLevel}`)?.lessons?.length ?? 0)) return;
+    if (!isAdmin && (!lockedSlugs || lockedSlugs.includes(`hsk-${lessonLevel}`))) return;
 
     const secure = window.location.protocol === 'https:' ? '; Secure' : '';
     document.cookie = `dodo_recent_lesson=${lessonLevel}-${parsedLessonNumber}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
-  }, [lessonLevel, lessonNumber]);
+  }, [lessonLevel, lessonNumber, lockedSlugs, isAdmin]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -134,10 +136,7 @@ function SidebarInner() {
           {primaryNav.map((item) => (
             <NavItem key={item.id} item={item} pathname={pathname} />
           ))}
-          {user?.role === 'admin' && (
-            <NavItem pathname={pathname}
-              item={{ id: 'admin-users', label: 'Quản lý người dùng', href: '/admin/users', icon: 'users' }} />
-          )}
+          {isAdmin && adminNav.map(item => <NavItem key={item.id} pathname={pathname} item={item} />)}
 
           <button
             type="button"
@@ -153,29 +152,34 @@ function SidebarInner() {
 
           {coursesOpen && (
             <ul id="lx-course-levels" className="lx-subnav">
-              {courseLevels.map((level) => {
+              {courseLevels.map((level, index) => {
+                const temporarilyLocked = lockedSlugs?.includes(`hsk-${index + 1}`);
+                const disabled = level.locked || (temporarilyLocked && !isAdmin);
                 const isCurrent =
                   level.id === `hsk${activeLevel}` || (pathname === '/lessons' && activeLevel === null && level.current);
                 return (
                   <li key={level.id}>
-                    <div className={level.lessons ? 'lx-course-level-row' : undefined}>
+                    <div className={level.lessons && !disabled ? 'lx-course-level-row' : undefined}>
                       <Link
                         href={level.href}
-                        className={`lx-subnav-item${isCurrent ? ' is-current' : ''}${level.locked ? ' is-locked' : ''}`}
+                        prefetch={false}
+                        className={`lx-subnav-item${isCurrent ? ' is-current' : ''}${disabled ? ' is-locked' : ''}`}
                         aria-current={isCurrent ? 'page' : undefined}
-                        aria-disabled={level.locked || undefined}
-                        tabIndex={level.locked ? -1 : undefined}
-                        onClick={level.locked ? (event) => event.preventDefault() : () => beginNavigation(level.href)}
-                        title={level.locked ? 'Khóa học đang được biên soạn' : undefined}
+                        aria-disabled={disabled || undefined}
+                        tabIndex={disabled ? -1 : undefined}
+                        onClick={disabled ? (event) => event.preventDefault() : () => beginNavigation(level.href)}
+                        title={level.locked ? 'Khóa học đang được biên soạn' : temporarilyLocked ? 'Đang tạm khóa với học viên và khách' : undefined}
                       >
                         <span>{level.label}</span>
                         {level.locked ? (
                           <small className="lx-course-locked"><Icon name="lock" size={12} /> Sắp ra mắt</small>
+                        ) : temporarilyLocked ? (
+                          <small className="lx-course-locked"><Icon name="lock" size={12} /> Tạm khóa</small>
                         ) : isCurrent ? (
                           <small>Đang học</small>
                         ) : null}
                       </Link>
-                      {level.lessons && (
+                      {level.lessons && !disabled && (
                         <button
                           type="button"
                           className={`lx-course-expand${openLessonLevel === level.id ? ' is-open' : ''}`}
@@ -190,7 +194,7 @@ function SidebarInner() {
                         </button>
                       )}
                     </div>
-                    {level.lessons && (
+                    {level.lessons && !disabled && (
                       <ul
                         id={`lx-${level.id}-lessons`}
                         className="lx-subnav-children"
@@ -207,6 +211,7 @@ function SidebarInner() {
                             <li key={lessonItem.id}>
                               <Link
                                 href={lessonItem.href}
+                                prefetch={false}
                                 className={`lx-subnav-item lx-subnav-lesson${isLessonCurrent ? ' is-current' : ''}`}
                                 aria-current={isLessonCurrent ? 'page' : undefined}
                                 onClick={() => beginNavigation(lessonItem.href)}

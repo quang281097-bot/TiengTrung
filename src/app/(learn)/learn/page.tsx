@@ -8,6 +8,7 @@ import Hsk3LessonSlides from '../../../components/practice/Hsk3LessonSlides';
 import Hsk4LessonSlides from '../../../components/practice/Hsk4LessonSlides';
 import { loadHsk4Lesson } from '../../../data/hsk4Catalog';
 import PracticeHeader from '../../../components/practice/PracticeHeader';
+import CourseAccessGate from '../../../components/practice/CourseAccessGate';
 import LessonPlayer from '../../../components/practice/LessonPlayer';
 import Icon from '../../../components/ui/Icon';
 import { HSK1_L1_META, HSK1_L1_VOCABULARY } from '../../../data/hsk1Lesson1Data';
@@ -29,10 +30,13 @@ import { HSK2_CATALOG, loadHsk2Lesson } from '../../../data/hsk2Catalog';
 import type { SupportedHsk2LessonNumber } from '../../../data/hsk2Types';
 import { HSK3_CATALOG, loadHsk3Lesson } from '../../../data/hsk3Catalog';
 import type { SupportedHsk3LessonNumber } from '../../../data/hsk3Types';
-import { courseLevels } from '../../../data/homeData';
+import { activeCourseLevels, courseLevels } from '../../../data/homeData';
 import { hsk1Lesson } from '../../../data/practiceData';
 
 import { pageMetadata } from '../../../lib/seo';
+import { getCourseAccess } from '../../../lib/courseAccess';
+
+export const dynamic = 'force-dynamic';
 
 const HSK1_LESSONS_MAP = {
   1: { meta: HSK1_L1_META, vocabCount: HSK1_L1_VOCABULARY.length },
@@ -67,6 +71,10 @@ export async function generateMetadata({ searchParams }: LearnProps) {
   if (!lesson || course?.locked || !Number.isInteger(number)) {
     return { title: 'Học tiếng Trung theo giáo trình HSK', robots: { index: false } };
   }
+  const access = await getCourseAccess();
+  if (access.status(`hsk-${level}`) !== 'open') {
+    return { title: `Khóa học HSK ${level}`, robots: { index: false } };
+  }
 
   const meta = level === 4 ? await loadHsk4Lesson(number)
     : level === 3 ? HSK3_CATALOG[number as SupportedHsk3LessonNumber]
@@ -86,8 +94,11 @@ export default async function LearnPage({ searchParams }: LearnProps) {
     const parsedLevel = match ? Number(match[1]) : 1;
     const maxRecentLesson = lessonCount(parsedLevel);
     const parsedLesson = match ? Number(match[2]) : 1;
-    const isValidRecent = Boolean(match && parsedLesson >= 1 && parsedLesson <= maxRecentLesson);
-    const level = isValidRecent ? parsedLevel : 1;
+    const access = await getCourseAccess();
+    const canOpen = (slug: string) => access.isAdmin || access.status(slug) === 'open';
+    const isValidRecent = Boolean(match && parsedLesson >= 1 && parsedLesson <= maxRecentLesson
+      && canOpen(`hsk-${parsedLevel}`));
+    const level = isValidRecent ? parsedLevel : activeCourseLevels.find(course => canOpen(course.slug))?.level ?? 1;
     const lesson = isValidRecent ? parsedLesson : 1;
     redirect(`/learn?level=${level}&lesson=${lesson}`);
   }
@@ -143,6 +154,17 @@ export default async function LearnPage({ searchParams }: LearnProps) {
     );
   }
 
+  const access = await getCourseAccess();
+  const slug = `hsk-${requestedLevel}`;
+  const status = access.isAdmin ? 'open' : access.status(slug);
+  return (
+    <CourseAccessGate slug={slug} label={`HSK ${requestedLevel}`} status={status} adminPreview={access.isAdmin}>
+      {status === 'open' && <LessonContent requestedLevel={requestedLevel} lessonNumber={lessonNumber} />}
+    </CourseAccessGate>
+  );
+}
+
+async function LessonContent({ requestedLevel, lessonNumber }: { requestedLevel: number; lessonNumber: number }) {
   if (requestedLevel === 4) {
     const lesson = await loadHsk4Lesson(lessonNumber);
     return <Hsk4LessonSlides key={lessonNumber} lesson={lesson} />;

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-import { pageTitles } from '../../data/homeData';
+import { adminNav, pageTitles } from '../../data/homeData';
 import Icon from '../ui/Icon';
 import { useSidebar } from './SidebarContext';
 
@@ -148,19 +148,20 @@ export default function TopHeader() {
             </button>
             {userMenuOpen && (
               <div className="lx-user-popover" role="menu" aria-label="Menu tài khoản">
-                {user.role === 'admin' && (
+                {user.role === 'admin' && adminNav.map(item => (
                   <Link
-                    href="/admin/users"
+                    key={item.id}
+                    href={item.href}
                     role="menuitem"
                     onClick={() => {
                       setUserMenuOpen(false);
-                      if (pathname !== '/admin/users') beginNavigation('/admin/users');
+                      if (pathname !== item.href) beginNavigation(item.href);
                     }}
                   >
-                    <Icon name="users" size={16} />
-                    <span>Quản lý người dùng</span>
+                    <Icon name={item.icon} size={16} />
+                    <span>{item.label}</span>
                   </Link>
-                )}
+                ))}
                 <Link
                   href="/profile"
                   role="menuitem"

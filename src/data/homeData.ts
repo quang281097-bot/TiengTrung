@@ -102,9 +102,23 @@ export const courseLevels: CourseLevel[] = [
   { id: 'hsk6', label: 'HSK 6', href: '/learn?level=6', locked: true },
 ];
 
+export const activeCourseLevels = courseLevels.flatMap((course, index) =>
+  !course.locked && course.lessons?.length
+    ? [{ ...course, slug: `hsk-${index + 1}`, level: index + 1, lessonCount: course.lessons.length }]
+    : [],
+);
+
+export const courseAccessChanged = 'dodo:course-access-changed';
+
+export const adminNav: NavLink[] = [
+  { id: 'admin-users', label: 'Quản lý người dùng', href: '/admin/users', icon: 'users' },
+  { id: 'admin-courses', label: 'Quản lý khóa học', href: '/admin/courses', icon: 'book' },
+];
+
 /** Tên trang hiển thị trên breadcrumb của thanh trên cùng. */
 export const pageTitles: Record<string, string> = {
   '/admin/users': 'Quản lý người dùng',
+  '/admin/courses': 'Quản lý khóa học',
   '/': 'Trang chủ',
   '/dashboard': 'Trang chủ',
   '/profile': 'Tài khoản',

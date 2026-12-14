@@ -123,7 +123,8 @@ CREATE TABLE khoa_hoc (
   subtitle      text,                         -- 'Sơ cấp'
   hsk_level     smallint CHECK (hsk_level BETWEEN 1 AND 9),
   position      smallint NOT NULL,
-  is_published  boolean NOT NULL DEFAULT false
+  is_published  boolean NOT NULL DEFAULT false,
+  access_locked_at timestamptz               -- tạm khóa quyền truy cập bài học
 );
 
 CREATE TABLE chu_de (

@@ -24,6 +24,8 @@ export const publicPages = {
   '/hsk': ['Thi thử HSK 5 online', 'Luyện nghe, đọc và viết với đề thi thử HSK 5, đồng hồ đếm ngược và kết quả sau khi nộp bài.'],
 } as const;
 
+export const DEFAULT_OG_IMAGE = '/lessons/hsk1-lesson1/office-greeting.webp';
+
 export function pageMetadata(path: string, title: string, description: string): Metadata {
   const url = new URL(path, SITE_URL).href;
   const fullTitle = path === '/' ? title : `${title} | ${SITE_NAME}`;
@@ -39,7 +41,13 @@ export function pageMetadata(path: string, title: string, description: string): 
       url,
       title: fullTitle,
       description,
-      images: [{ url: '/logo.png', alt: SITE_NAME }],
+      images: [{ url: DEFAULT_OG_IMAGE, width: 1536, height: 1024, alt: SITE_NAME }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullTitle,
+      description,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

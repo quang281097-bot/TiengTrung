@@ -3,12 +3,14 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import { usePathname } from 'next/navigation';
+import { courseAccessChanged } from '../../data/homeData';
 import type { SessionUser } from '../../lib/auth';
 
 type HeaderUser = Pick<SessionUser, 'displayName' | 'role' | 'avatarUrl'>;
 
 type SidebarContextType = {
   user: HeaderUser | null;
+  lockedSlugs: string[] | null;
   setUser: Dispatch<SetStateAction<HeaderUser | null>>;
   isCollapsed: boolean;
   openSidebar: () => void;
@@ -19,6 +21,7 @@ type SidebarContextType = {
 
 const SidebarContext = createContext<SidebarContextType>({
   user: null,
+  lockedSlugs: null,
   setUser: () => {},
   isCollapsed: true,
   openSidebar: () => {},
@@ -30,6 +33,7 @@ const SidebarContext = createContext<SidebarContextType>({
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? '/';
   const [user, setUser] = useState<HeaderUser | null>(null);
+  const [lockedSlugs, setLockedSlugs] = useState<string[] | null>(null);
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const pendingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -60,6 +64,37 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    let controller: AbortController | undefined;
+    async function refreshCourses() {
+      controller?.abort();
+      controller = new AbortController();
+      const { signal } = controller;
+      try {
+        const response = await fetch('/api/courses/access', { cache: 'no-store', signal });
+        if (!response.ok) return;
+        const data: { lockedSlugs: string[] } = await response.json();
+        if (!signal.aborted) setLockedSlugs(data.lockedSlugs);
+      } catch {
+        // Giữ trạng thái khóa đã xác nhận nếu mất kết nối.
+      }
+    }
+    void refreshCourses();
+    window.addEventListener('focus', refreshCourses);
+    window.addEventListener('pageshow', refreshCourses);
+    window.addEventListener(courseAccessChanged, refreshCourses);
+    const timer = pathname === '/learn' || pathname === '/lessons'
+      ? window.setInterval(() => { if (!document.hidden) void refreshCourses(); }, 30_000)
+      : undefined;
+    return () => {
+      controller?.abort();
+      if (timer !== undefined) window.clearInterval(timer);
+      window.removeEventListener('focus', refreshCourses);
+      window.removeEventListener('pageshow', refreshCourses);
+      window.removeEventListener(courseAccessChanged, refreshCourses);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
     return () => {
       if (pendingTimer.current) clearTimeout(pendingTimer.current);
     };
@@ -88,7 +123,7 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
 
   return (
     <SidebarContext.Provider
-      value={{ user, setUser, isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation }}
+      value={{ user, setUser, lockedSlugs, isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation }}
     >
       {children}
     </SidebarContext.Provider>
