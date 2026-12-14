@@ -1,8 +1,9 @@
 import PracticeHeader from '../../../components/practice/PracticeHeader';
 import SpeakingPractice from '../../../components/practice/SpeakingPractice';
 import { speakingSentences, speakingTopic, tones } from '../../../data/practiceData';
+import { publicMetadata } from '../../../lib/seo';
 
-export const metadata = { title: 'Luyện nói' };
+export const metadata = publicMetadata('/speaking');
 
 export default function SpeakingPage() {
   return (

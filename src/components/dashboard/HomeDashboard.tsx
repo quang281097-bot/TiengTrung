@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { getSessionUser } from '../../lib/auth';
 import { getHomeData } from '../../lib/homeRepo';
+import { SITE_NAME } from '../../lib/seo';
 import Icon from '../ui/Icon';
 import HomeEffectsPreferenceSync from './HomeEffectsPreferenceSync';
 import RecentLessonCard from './RecentLessonCard';
@@ -64,6 +65,17 @@ export default async function HomeDashboard() {
   return (
     <div className={`dodo-home${homeEffectsEnabled ? '' : ' is-effects-disabled'}`}>
       <HomeEffectsPreferenceSync isSignedIn={Boolean(sessionUser)} />
+      {!sessionUser && (
+        <header className="home-intro">
+          <div>
+            <h1>{SITE_NAME}</h1>
+            <p className="home-intro-description">Học tiếng Trung online từ HSK 1 đến HSK 4. Luyện nghe, nói, đọc, viết theo từng bài.</p>
+          </div>
+          <Link href="/lessons" className="home-catalog">
+            Xem lộ trình học <Icon name="arrow-right" size={16} />
+          </Link>
+        </header>
+      )}
       <section className="home-learning" aria-label="Bài học gần nhất của bạn">
         <RecentLessonCard lesson={recentLesson} streak={streak} />
       </section>

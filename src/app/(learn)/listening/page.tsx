@@ -1,9 +1,10 @@
 import PracticeHeader from '../../../components/practice/PracticeHeader';
 import YoutubeListeningStudio from '../../../components/practice/YoutubeListeningStudio';
 import { listeningTips, listeningTracks } from '../../../data/practiceData';
+import { publicMetadata } from '../../../lib/seo';
 import '../../../styles/listening.css';
 
-export const metadata = { title: 'Luyện nghe qua YouTube' };
+export const metadata = publicMetadata('/listening');
 
 export default function ListeningPage({
   searchParams,

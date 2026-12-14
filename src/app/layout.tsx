@@ -1,4 +1,6 @@
+import type { Metadata } from 'next';
 import { Be_Vietnam_Pro, Noto_Sans } from 'next/font/google';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../lib/seo';
 
 import './globals.css';
 
@@ -16,9 +18,12 @@ const notoSansPinyin = Noto_Sans({
   variable: '--font-pinyin',
 });
 
-export const metadata = {
-  title: { default: 'DoDo.', template: '%s · DoDo.' },
-  description: 'Nền tảng học tiếng Trung cho người Việt.',
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  // Account, admin and other non-public routes stay out of search results.
+  robots: { index: false, follow: true },
   icons: {
     icon: '/logo.png',
     shortcut: '/logo.png',

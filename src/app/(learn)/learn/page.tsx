@@ -25,14 +25,14 @@ import { HSK1_L12_META, HSK1_L12_VOCABULARY } from '../../../data/hsk1Lesson12Da
 import { HSK1_L13_META, HSK1_L13_VOCABULARY } from '../../../data/hsk1Lesson13Data';
 import { HSK1_L14_META, HSK1_L14_VOCABULARY } from '../../../data/hsk1Lesson14Data';
 import { HSK1_L15_META, HSK1_L15_VOCABULARY } from '../../../data/hsk1Lesson15Data';
-import { loadHsk2Lesson } from '../../../data/hsk2Catalog';
+import { HSK2_CATALOG, loadHsk2Lesson } from '../../../data/hsk2Catalog';
 import type { SupportedHsk2LessonNumber } from '../../../data/hsk2Types';
-import { loadHsk3Lesson } from '../../../data/hsk3Catalog';
+import { HSK3_CATALOG, loadHsk3Lesson } from '../../../data/hsk3Catalog';
 import type { SupportedHsk3LessonNumber } from '../../../data/hsk3Types';
 import { courseLevels } from '../../../data/homeData';
 import { hsk1Lesson } from '../../../data/practiceData';
 
-export const metadata = { title: 'Học ngay · Giáo trình HSK 1 – HSK 4 (3.0) 《新HSK教程》' };
+import { pageMetadata } from '../../../lib/seo';
 
 const HSK1_LESSONS_MAP = {
   1: { meta: HSK1_L1_META, vocabCount: HSK1_L1_VOCABULARY.length },
@@ -57,7 +57,29 @@ const READY_HSK1_LESSONS: ReadyHsk1LessonNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 
 const lessonCount = (level: number) => courseLevels.find((course) => course.id === `hsk${level}`)?.lessons?.length ?? 0;
 const formatLessonNumber = (num: number) => String(num).padStart(2, '0');
 
-export default async function LearnPage({ searchParams }: { searchParams: { level?: string; lesson?: string } }) {
+type LearnProps = { searchParams: { level?: string; lesson?: string } };
+
+export async function generateMetadata({ searchParams }: LearnProps) {
+  const level = Number(searchParams.level ?? '1');
+  const number = Number(searchParams.lesson ?? '1');
+  const course = courseLevels.find((item) => item.id === `hsk${level}`);
+  const lesson = course?.lessons?.[number - 1];
+  if (!lesson || course?.locked || !Number.isInteger(number)) {
+    return { title: 'Học tiếng Trung theo giáo trình HSK', robots: { index: false } };
+  }
+
+  const meta = level === 4 ? await loadHsk4Lesson(number)
+    : level === 3 ? HSK3_CATALOG[number as SupportedHsk3LessonNumber]
+    : level === 2 ? HSK2_CATALOG[number as SupportedHsk2LessonNumber]
+    : HSK1_LESSONS_MAP[number as ReadyHsk1LessonNumber].meta;
+  return pageMetadata(
+    lesson.href,
+    `HSK ${level} bài ${number} – ${meta.titleVi}`,
+    `Học bài ${number} trong giáo trình HSK ${level} “${meta.titleZh}” (${meta.titleVi}). Ôn từ vựng, nghe bài khóa và luyện tập cùng DoDo Tiếng Trung.`,
+  );
+}
+
+export default async function LearnPage({ searchParams }: LearnProps) {
   if (!searchParams.level && !searchParams.lesson) {
     const recentLesson = cookies().get('dodo_recent_lesson')?.value;
     const match = recentLesson?.match(/^([1234])-(\d{1,2})$/);

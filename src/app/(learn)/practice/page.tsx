@@ -5,11 +5,9 @@ import ReadingPracticeView from '../../../components/practice/ReadingPracticeVie
 import Icon from '../../../components/ui/Icon';
 import { getSessionUser } from '../../../lib/auth';
 import { getPublishedReadings } from '../../../lib/readingRepository';
+import { publicMetadata } from '../../../lib/seo';
 
-export const metadata = {
-  title: 'Luyện đọc tiếng Trung theo cấp độ HSK | DoDo.',
-  description: 'Luyện đọc đoạn văn và hội thoại tiếng Trung từ cấp độ HSK 1 đến HSK 6 kèm phiên âm Pinyin, bản dịch và phát âm chuẩn.',
-};
+export const metadata = publicMetadata('/practice');
 
 export const dynamic = 'force-dynamic';
 

@@ -5,6 +5,15 @@ import FeaturePageLayout from '../../../components/dashboard/FeaturePageLayout';
 import Icon from '../../../components/ui/Icon';
 import { lessonPageData } from '../../../data/featureMenuData';
 import { courseLevels } from '../../../data/homeData';
+import { publicMetadata } from '../../../lib/seo';
+
+export function generateMetadata({ searchParams }: { searchParams: { level?: string } }) {
+  const level = Number(searchParams.level);
+  if (courseLevels.some((course) => course.id === `hsk${level}` && course.locked)) {
+    return { title: 'Khóa học đang được biên soạn', robots: { index: false } };
+  }
+  return publicMetadata(level === 4 ? '/lessons?level=4' : '/lessons');
+}
 
 export default function LessonsPage({ searchParams }: { searchParams: { level?: string } }) {
   const level = Number(searchParams.level);

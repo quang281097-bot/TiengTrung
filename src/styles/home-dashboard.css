@@ -36,6 +36,13 @@
   flex-wrap: wrap;
 }
 
+.dodo-home .home-intro-description {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--home-muted);
+}
+
 .home-date {
   color: var(--home-muted);
   font-size: 12px;

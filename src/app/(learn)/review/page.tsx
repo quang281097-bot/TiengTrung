@@ -1,12 +1,9 @@
 import ReviewNotebookHub from '../../../components/practice/ReviewNotebookHub';
 import { getSessionUser } from '../../../lib/auth';
 import { getReviewPageData } from '../../../lib/reviewRepo';
+import { publicMetadata } from '../../../lib/seo';
 
-export const metadata = {
-  title: 'Sổ tay & Ôn tập từ vựng HSK 1 - HSK 7-9 | DoDo.',
-  description:
-    'Sổ tay từ vựng với 4 chế độ: Ôn tập trắc nghiệm, Luyện phát âm, Luyện viết chữ Hán theo nét và Flashcard.',
-};
+export const metadata = publicMetadata('/review');
 
 export const dynamic = 'force-dynamic';
 
