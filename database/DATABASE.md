@@ -13,6 +13,7 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 | [2026-11-29-lock-unbuilt-hsk-courses.sql](migrations/2026-11-29-lock-unbuilt-hsk-courses.sql) | Khóa HSK 2–6 và bản nháp bài học/bài đọc bằng `is_published`; chỉ xuất bản nội dung khi khóa học sẵn sàng. |
 | [2026-12-11-publish-hsk2-lessons.sql](migrations/2026-12-11-publish-hsk2-lessons.sql) | Chạy sau migration khóa các cấp HSK để mở 15 bài HSK 2 và lưu tiến độ học viên. |
 | [2026-12-13-add-google-oauth.sql](migrations/2026-12-13-add-google-oauth.sql) | Thêm Google account ID để tạo/liên kết tài khoản Google. |
+| [2026-12-14-support.sql](migrations/2026-12-14-support.sql) | Thêm nhóm góp ý và lưu chat giữa học viên với quản trị viên. |
 
 **Hệ quản trị:** PostgreSQL 14 trở lên, cần extension `pg_trgm` (Supabase, Neon, Vercel Postgres đều có sẵn).
 
@@ -198,7 +199,8 @@ Quy ước: **PK** khoá chính, **FK** khoá ngoại, **UQ** duy nhất. Không
 #### `phien_dang_nhap`, `thong_bao`, `phan_hoi`
 - **`phien_dang_nhap`**: phiên đăng nhập. Chỉ lưu `token_hash` (UQ), không lưu token gốc. Có `expires_at`. Nếu dùng Auth.js thì thay bằng các bảng của adapter.
 - **`thong_bao`**: `kind`, `title`, `body`, `link`, `read_at` (NULL = chưa đọc).
-- **`phan_hoi`**: `rating` 1–5, `message`, `page`. `user_id` để `ON DELETE SET NULL` nên góp ý vẫn còn khi người dùng xoá tài khoản.
+- **`phan_hoi`** lưu nhóm góp ý, đánh giá tùy chọn từ 1 đến 5, nội dung và trang liên quan. `user_id` dùng `ON DELETE SET NULL` để giữ góp ý khi tài khoản bị xoá.
+- **`tin_nhan_ho_tro`** lưu chat theo tài khoản học viên với vai trò người gửi. Lịch sử bị xoá cùng tài khoản. Mỗi bảng dùng `request_id` để một lần gửi lại không tạo thêm bản ghi.
 
 ### 3.2 Nội dung học
 

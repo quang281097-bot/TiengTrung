@@ -2,7 +2,8 @@
 --  Chinese Learning — PostgreSQL schema (PostgreSQL 14+)
 --
 --  Nhóm bảng
---    1. Tài khoản        nguoi_dung, cai_dat_nguoi_dung, phien_dang_nhap, thong_bao, phan_hoi
+--    1. Tài khoản        nguoi_dung, cai_dat_nguoi_dung, phien_dang_nhap, thong_bao,
+--                        phan_hoi, tin_nhan_ho_tro
 --    2. Nội dung học     khoa_hoc, chu_de, bai_hoc, tu_vung, tu_vung_nghia, bai_doc_tu_vung,
 --                        cau_tieng_trung, vi_du_tu_vung,
 --                        mau_ngu_phap, nguoi_noi, hoi_thoai, loi_thoai_hoi_thoai,
@@ -98,10 +99,25 @@ CREATE TABLE phan_hoi (
   id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   user_id     uuid REFERENCES nguoi_dung (id) ON DELETE SET NULL,
   rating      smallint CHECK (rating BETWEEN 1 AND 5),
+  category    text NOT NULL DEFAULT 'other' CHECK (category IN ('content', 'bug', 'suggestion', 'other')),
+  request_id  uuid,
   message     text NOT NULL,
   page        text,                          -- trang người học đang ở khi gửi
   created_at  timestamptz NOT NULL DEFAULT now()
 );
+CREATE UNIQUE INDEX phan_hoi_request_key ON phan_hoi (user_id, request_id);
+CREATE INDEX phan_hoi_category_id_idx ON phan_hoi (category, id DESC);
+
+CREATE TABLE tin_nhan_ho_tro (
+  id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id      uuid NOT NULL REFERENCES nguoi_dung (id) ON DELETE CASCADE,
+  sender_role  text NOT NULL CHECK (sender_role IN ('learner', 'admin')),
+  request_id   uuid NOT NULL,
+  message      text NOT NULL CHECK (char_length(btrim(message)) BETWEEN 1 AND 2000),
+  created_at   timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (user_id, request_id)
+);
+CREATE INDEX tin_nhan_ho_tro_user_id_idx ON tin_nhan_ho_tro (user_id, id DESC);
 
 
 -- =====================================================================

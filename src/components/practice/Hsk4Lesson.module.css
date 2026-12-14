@@ -207,7 +207,6 @@
   .vocabulary .actions select { flex-grow: 1; }
 }
 @container vocab (max-width: 380px) {
-  .vocabulary :global(.tb-official-title) { display: none; }
   .wordTools { gap: 2px; }
   .vocabulary .actions > :global(.lx-button) { width: 100%; font-size: 14px; padding-inline: 6px; }
   .vocabulary .actions input, .vocabulary .actions select { width: 100%; font-size: 15px; }

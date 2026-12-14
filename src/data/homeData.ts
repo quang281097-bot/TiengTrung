@@ -113,12 +113,15 @@ export const courseAccessChanged = 'dodo:course-access-changed';
 export const adminNav: NavLink[] = [
   { id: 'admin-users', label: 'Quản lý người dùng', href: '/admin/users', icon: 'users' },
   { id: 'admin-courses', label: 'Quản lý khóa học', href: '/admin/courses', icon: 'book' },
+  { id: 'admin-support', label: 'Quản lý hỗ trợ', href: '/admin/support', icon: 'chat' },
 ];
 
 /** Tên trang hiển thị trên breadcrumb của thanh trên cùng. */
 export const pageTitles: Record<string, string> = {
   '/admin/users': 'Quản lý người dùng',
   '/admin/courses': 'Quản lý khóa học',
+  '/admin/support': 'Quản lý hỗ trợ',
+  '/support': 'Chat và góp ý',
   '/': 'Trang chủ',
   '/dashboard': 'Trang chủ',
   '/profile': 'Tài khoản',

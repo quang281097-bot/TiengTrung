@@ -811,7 +811,8 @@ body:has(.lx-shell) {
   position: relative;
 }
 
-.lx-topbar-bell {
+.lx-topbar-bell,
+.lx-topbar-support {
   position: relative;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
@@ -820,7 +821,9 @@ body:has(.lx-shell) {
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.lx-topbar-bell:hover {
+.lx-topbar-bell:hover,
+.lx-topbar-support:hover,
+.lx-topbar-support[aria-current='page'] {
   border-color: rgba(255, 255, 255, 0.28);
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;

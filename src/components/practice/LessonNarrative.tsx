@@ -41,9 +41,5 @@ export default function LessonNarrative({
         />
       ))}
     </section>
-    {showMeaning && turns.some(turn => turn.meaningEn) && <details className="tb-prose-english">
-      <summary>Bản dịch tiếng Anh</summary>
-      {turns.map(turn => <p lang="en" key={turn.id}>{turn.meaningEn}</p>)}
-    </details>}
   </div>;
 }

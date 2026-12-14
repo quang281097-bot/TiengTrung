@@ -279,12 +279,12 @@ function SidebarInner() {
           <p className="lx-motto-text">Mỗi bài học nhỏ, một bước tiến lớn.</p>
         </div>
         <Link
-          href="/settings"
+          href="/support"
           className="lx-help-link"
-          onClick={() => beginNavigation('/settings')}
+          onClick={() => beginNavigation('/support')}
         >
-          Trung tâm trợ giúp
-          <Icon name="external" size={13} />
+          Chat và góp ý
+          <Icon name="chat" size={15} />
         </Link>
         {isAdmin && <AdminMenu pathname={pathname} />}
       </div>

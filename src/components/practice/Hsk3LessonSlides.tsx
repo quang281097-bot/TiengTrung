@@ -29,6 +29,7 @@ import Toggle from './Toggle';
 import VoiceNotice from './VoiceNotice';
 
 const MAX_HSK3_LESSON = 18;
+const speechRate = 0.88;
 const formatLessonNum = (num: number): string => String(num).padStart(2, '0');
 
 type HanziStrokeJson = {
@@ -325,7 +326,6 @@ export default function Hsk3LessonSlides({
   const [isSavingFlashcards, setIsSavingFlashcards] = useState(false);
   const [showPinyin, setShowPinyin] = useState(true);
   const [showMeaning, setShowMeaning] = useState(true);
-  const [speechRate, setSpeechRate] = useState(0.88);
   const [vocabFilters, setVocabFilters] = useState(initialFilters);
   const [selectedWord, setSelectedWord] = useState<Hsk1VocabEntry | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
@@ -362,7 +362,6 @@ export default function Hsk3LessonSlides({
         officialAudioRef.current.pause();
         setIsTrackPlaying(false);
       } else {
-        officialAudioRef.current.playbackRate = speechRate < 0.75 ? 0.78 : 1.0;
         officialAudioRef.current.play().catch(() => setIsTrackPlaying(false));
         setIsTrackPlaying(true);
       }
@@ -377,7 +376,6 @@ export default function Hsk3LessonSlides({
     let triedFallback = false;
     const audio = new Audio(metaTrack.localSrc);
     officialAudioRef.current = audio;
-    audio.playbackRate = speechRate < 0.75 ? 0.78 : 1.0;
     setActiveTrackId(trackId);
     setTrackTime(0);
     setTrackDuration(0);
@@ -413,12 +411,6 @@ export default function Hsk3LessonSlides({
       setTrackTime(seconds);
     }
   };
-
-  useEffect(() => {
-    if (officialAudioRef.current) {
-      officialAudioRef.current.playbackRate = speechRate < 0.75 ? 0.78 : 1.0;
-    }
-  }, [speechRate]);
 
   useEffect(() => {
     stop();
@@ -512,7 +504,7 @@ export default function Hsk3LessonSlides({
         <div className="tb-official-info">
           <div className="tb-official-title-row">
             <span className="tb-official-file-badge">🎧 {trackMeta.fileName}</span>
-            <strong className="tb-official-title">{trackMeta.titleVi}</strong>
+            {!compact && <strong className="tb-official-title">{trackMeta.titleVi}</strong>}
             <span className="tb-official-time">
               {formatClock(currentSec)}
               {totalSec > 0 ? ` / ${formatClock(totalSec)}` : ''}
@@ -605,32 +597,6 @@ export default function Hsk3LessonSlides({
     }
   };
 
-  const playDialogueSlide = (textSlide: Hsk3TextSlide) => {
-    const key = `hsk3-l${lessonNumber}-text-${textSlide.textNumber}`;
-    if (speech.activeKey === key) {
-      stop();
-      return;
-    }
-    const items = textSlide.turns.map((turn) => ({
-      text: turn.hanzi,
-      pinyin: turn.pinyin,
-      voice: speakers[turn.speakerId]?.voiceIndex ?? 0,
-    }));
-    speak(items, { key, rate: speechRate });
-  };
-
-  const playVocabList = (words: Hsk1VocabEntry[], key: string) => {
-    stopOfficialAudio();
-    if (speech.activeKey === key) {
-      stop();
-      return;
-    }
-    speak(
-      words.map((w, i) => ({ text: w.hanzi, pinyin: w.pinyin, voice: i % 2 })),
-      { key, rate: speechRate },
-    );
-  };
-
   const markLessonComplete = async () => {
     if (isLessonCompleted || isSavingCompletion) return;
     setIsSavingCompletion(true);
@@ -660,7 +626,7 @@ export default function Hsk3LessonSlides({
           <span className="tb-ribbon-zh" lang="zh-CN">
             小语讲堂
           </span>
-          <span className="tb-ribbon-en">Xiaoyu&apos;s Classroom · Ngữ pháp trọng tâm</span>
+          <span className="tb-ribbon-en">Ngữ pháp trọng tâm</span>
         </div>
       </div>
 
@@ -671,7 +637,7 @@ export default function Hsk3LessonSlides({
               <span className="tb-grammar-num">{gp.numberLabel}</span>
               <div>
                 <h4 className="tb-grammar-title">
-                  <strong lang="zh-CN">{gp.titleZh}</strong> <span>{gp.titleEn}</span>
+                  <strong lang="zh-CN">{gp.titleZh}</strong>
                 </h4>
                 {showMeaning && <p className="tb-grammar-title-vi">{gp.titleVi}</p>}
               </div>
@@ -681,18 +647,14 @@ export default function Hsk3LessonSlides({
               <p className="tb-grammar-exp-zh" lang="zh-CN">
                 {gp.explanationZh}
               </p>
-              {showMeaning ? (
-                <p className="tb-grammar-exp-vi">{gp.explanationVi}</p>
-              ) : (
-                <p className="tb-grammar-exp-en">{gp.explanationEn}</p>
-              )}
+              {showMeaning && <p className="tb-grammar-exp-vi">{gp.explanationVi}</p>}
             </div>
 
             <div className="tb-grammar-examples">
               <div className="tb-grammar-read-label">
                 <span className="tb-red-square" aria-hidden="true" />
                 <strong lang="zh-CN">例句朗读。</strong>
-                <span>{showMeaning ? 'Đọc to các câu mẫu:' : 'Read the examples aloud.'}</span>
+                <span>Đọc to các câu mẫu:</span>
               </div>
               <ol className="tb-grammar-ex-list">
                 {gp.examples.map((ex, idx) => (
@@ -734,47 +696,19 @@ export default function Hsk3LessonSlides({
     open: openWordDetailSlide, stopTrack: stopOfficialAudio,
   };
 
-  const renderNewWordsBox = (textSlide: Hsk3TextSlide, words: Hsk1VocabEntry[]) => {
-    const key = 'hsk3-vocab-' + meta.lessonNumber + '-' + textSlide.textNumber;
-    return <PassageWords access={wordAccess} words={words}
-      track={renderOfficialTrackPlayer(textSlide.newWordsAudioLabel, true)}
-      playing={speech.activeKey === key} play={() => playVocabList(words, key)} />;
-  };
-
-  const renderTranslationBox = (textSlide: Hsk3TextSlide) => (
-    <section className="tb-translation-box" aria-label={`Bản dịch Bài khóa ${textSlide.textNumber}`}>
-      <div className="tb-translation-head">
-        <strong>Bản dịch Tiếng Việt &amp; Tiếng Anh</strong>
-      </div>
-      <div className="tb-translation-list">
-        {textSlide.turns.map((turn) => {
-          const sp = speakers[turn.speakerId];
-          return (
-            <div key={turn.id} className="tb-translation-row">
-              <p className="tb-trans-vi">
-                {!textSlide.isNarrative && sp ? <strong>{sp.nameVi}: </strong> : null}
-                {turn.meaningVi}
-              </p>
-              <p className="tb-trans-en">
-                {!textSlide.isNarrative && sp ? `${sp.namePinyin}: ` : ''}
-                {turn.meaningEn}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-    </section>
+  const renderNewWordsBox = (textSlide: Hsk3TextSlide, words: Hsk1VocabEntry[]) => (
+    <PassageWords access={wordAccess} words={words}
+      track={renderOfficialTrackPlayer(textSlide.newWordsAudioLabel, true)} />
   );
 
   const renderTextSlide = (textSlide: Hsk3TextSlide) => {
     const slideKey = `hsk3-l${lessonNumber}-text-${textSlide.textNumber}`;
-    const isPlayingAll = speech.activeKey === slideKey;
-    const activeTurnIndex = isPlayingAll
-      ? speech.activeIndex
-      : speech.activeKey?.startsWith(`${slideKey}:`)
-        ? Number(speech.activeKey.slice(slideKey.length + 1))
-        : -1;
+    const activeTurnIndex = speech.activeKey?.startsWith(`${slideKey}:`)
+      ? Number(speech.activeKey.slice(slideKey.length + 1))
+      : -1;
 
+    const wordsInSideColumn = textSlide.isNarrative || textSlide.layoutStyle === 'top-banner'
+      || textSlide.textNumber === 2 || textSlide.textNumber === 3;
     const slideWords = textSlide.vocabIds
       .map((id) => vocabById.get(id))
       .filter((v): v is Hsk1VocabEntry => Boolean(v));
@@ -785,7 +719,7 @@ export default function Hsk3LessonSlides({
           <>
             <div className="tb-lesson-banner">
               <div className="tb-lesson-number-box">
-                <span className="tb-lesson-pill">HSK 3 · Lesson</span>
+                <span className="tb-lesson-pill">HSK 3 · Bài</span>
                 <strong className="tb-lesson-num">{meta.lessonNumber}</strong>
               </div>
               <div className="tb-lesson-title-box">
@@ -793,9 +727,7 @@ export default function Hsk3LessonSlides({
                 <h2 className="tb-lesson-title-zh" lang="zh-CN">
                   {meta.titleZh}
                 </h2>
-                <p className="tb-lesson-title-sub">
-                  {meta.titleEn} {showMeaning && <span>· {meta.titleVi}</span>}
-                </p>
+                {showMeaning && <p className="tb-lesson-title-sub">{meta.titleVi}</p>}
               </div>
               <button
                 type="button"
@@ -812,7 +744,7 @@ export default function Hsk3LessonSlides({
               <div className="tb-objectives-head">
                 <span className="tb-target-icon" aria-hidden="true">🎯</span>
                 <strong lang="zh-CN">目标</strong>
-                <span>Objectives · Mục tiêu bài học</span>
+                <span>Mục tiêu bài học</span>
               </div>
               <ul className="tb-objectives-list">
                 {objectives.map((obj) => (
@@ -839,8 +771,8 @@ export default function Hsk3LessonSlides({
               课文 {textSlide.textNumber}
             </span>
             <span className="tb-ribbon-en">
-              Text {textSlide.textNumber}
-              {textSlide.isNarrative ? ' · 叙述体 (Đoạn văn tự sự)' : ''}
+              Bài khóa {textSlide.textNumber}
+              {textSlide.isNarrative ? ' · Tự sự' : ''}
             </span>
           </div>
         </div>
@@ -852,11 +784,7 @@ export default function Hsk3LessonSlides({
               {textSlide.contextZh}
             </p>
             {showPinyin && <p className="tb-context-pinyin">{textSlide.contextPinyin}</p>}
-            {showMeaning ? (
-              <p className="tb-context-vi">{textSlide.contextVi}</p>
-            ) : (
-              <p className="tb-context-en">{textSlide.contextEn}</p>
-            )}
+            {showMeaning && <p className="tb-context-vi">{textSlide.contextVi}</p>}
           </div>
           <SpeakButton
             speech={speech}
@@ -871,41 +799,7 @@ export default function Hsk3LessonSlides({
           <div className="tb-instruction-left">
             <span className="tb-red-square" aria-hidden="true" />
             <strong lang="zh-CN">{textSlide.isNarrative ? '朗读课文。' : '朗读对话。'}</strong>
-            <span>
-              {showMeaning
-                ? textSlide.isNarrative
-                  ? 'Đọc to đoạn văn tự sự.'
-                  : 'Đọc to đoạn hội thoại.'
-                : textSlide.isNarrative
-                  ? 'Read the text aloud.'
-                  : 'Read the dialogue aloud.'}
-            </span>
-            <button
-              type="button"
-              className={`tb-audio-track-pill${activeTrackId === textSlide.audioTrackLabel && isTrackPlaying ? ' is-playing' : ''}`}
-              onClick={() => toggleOfficialTrack(textSlide.audioTrackLabel)}
-            >
-              <Icon
-                name={activeTrackId === textSlide.audioTrackLabel && isTrackPlaying ? 'stop' : 'volume'}
-                size={14}
-              />
-              <span>
-                {activeTrackId === textSlide.audioTrackLabel && isTrackPlaying
-                  ? `Đang phát Audio gốc (${textSlide.audioTrackLabel}.mp3)`
-                  : `🎧 Nghe Audio gốc (${textSlide.audioTrackLabel}.mp3)`}
-              </span>
-            </button>
-            <button
-              type="button"
-              className={`tb-audio-track-pill is-compact${isPlayingAll ? ' is-playing' : ''}`}
-              onClick={() => {
-                stopOfficialAudio();
-                playDialogueSlide(textSlide);
-              }}
-            >
-              <Icon name={isPlayingAll ? 'stop' : 'play'} size={13} />
-              <span>{isPlayingAll ? 'Dừng đọc từng câu' : 'Đọc từng câu (Highlight)'}</span>
-            </button>
+            <span>{textSlide.isNarrative ? 'Đọc to đoạn văn tự sự.' : 'Đọc to đoạn hội thoại.'}</span>
           </div>
 
           <div className="tb-dialogue-toggles" role="group" aria-label="Bật tắt Pinyin và Nghĩa tiếng Việt">
@@ -927,18 +821,14 @@ export default function Hsk3LessonSlides({
               <span className="tb-xiaoyu-tip-tag" lang="zh-CN">
                 小语助力
               </span>
-              <small>Xiaoyu&apos;s Tip</small>
+              <small>Mẹo của Tiểu Ngữ</small>
             </div>
             <div className="tb-xiaoyu-tip-content">
               <p className="tb-xiaoyu-tip-zh" lang="zh-CN">
                 {textSlide.xiaoyuTip.hanzi}
               </p>
               {showPinyin && <p className="tb-xiaoyu-tip-pinyin">{textSlide.xiaoyuTip.pinyin}</p>}
-              {showMeaning ? (
-                <p className="tb-xiaoyu-tip-vi">{textSlide.xiaoyuTip.meaningVi}</p>
-              ) : (
-                <p className="tb-xiaoyu-tip-en">{textSlide.xiaoyuTip.meaningEn}</p>
-              )}
+              {showMeaning && <p className="tb-xiaoyu-tip-vi">{textSlide.xiaoyuTip.meaningVi}</p>}
             </div>
             <SpeakButton
               speech={speech}
@@ -1045,10 +935,7 @@ export default function Hsk3LessonSlides({
             </ul>
             )}
 
-            {!textSlide.isNarrative && (textSlide.textNumber === 1 || textSlide.textNumber === 4) &&
-              renderNewWordsBox(textSlide, slideWords)}
-
-            {!textSlide.isNarrative && textSlide.textNumber === 2 && showMeaning && renderTranslationBox(textSlide)}
+            {!wordsInSideColumn && renderNewWordsBox(textSlide, slideWords)}
           </div>
 
           <div className="tb-side-col">
@@ -1058,14 +945,7 @@ export default function Hsk3LessonSlides({
               </div>
             )}
 
-            {!textSlide.isNarrative && (textSlide.textNumber === 1 || textSlide.textNumber === 4) &&
-              showMeaning &&
-              renderTranslationBox(textSlide)}
-
-            {(textSlide.isNarrative || textSlide.textNumber === 2 || textSlide.textNumber === 3) &&
-              renderNewWordsBox(textSlide, slideWords)}
-
-            {!textSlide.isNarrative && textSlide.textNumber === 3 && showMeaning && renderTranslationBox(textSlide)}
+            {wordsInSideColumn && renderNewWordsBox(textSlide, slideWords)}
           </div>
         </div>
 
@@ -1076,7 +956,7 @@ export default function Hsk3LessonSlides({
                 <span className="tb-red-square" aria-hidden="true" />
                 <div>
                   <strong lang="zh-CN">{act.zh}</strong>{' '}
-                  {showMeaning ? <span>{act.vi}</span> : <span>{act.en}</span>}
+                  {showMeaning && <span>{act.vi}</span>}
                 </div>
               </div>
             ))}
@@ -1136,12 +1016,10 @@ export default function Hsk3LessonSlides({
                 {showPinyin && <p className="tb-vocab-hero-pinyin">{word.pinyin}</p>}
                 <div className="tb-vocab-hero-badges">
                   <span className="tb-pos-badge">{word.partOfSpeechVi}</span>
-                  <span className="tb-pos-abbr">({word.posAbbr})</span>
                 </div>
                 {showMeaning && (
                   <p className="tb-vocab-hero-meaning">
-                    <strong>Nghĩa tiếng Việt:</strong> {word.meaningVi}{' '}
-                    <span className="tb-vocab-hero-en">({word.meaningEn})</span>
+                    <strong>Nghĩa tiếng Việt:</strong> {word.meaningVi}
                   </p>
                 )}
               </div>
@@ -1242,13 +1120,11 @@ export default function Hsk3LessonSlides({
     );
   };
 
-  const renderVocabTableSlide = () => {
-    const key = 'hsk3-vocab-' + meta.lessonNumber;
-    return <LessonVocabulary access={wordAccess} words={vocabulary} number={meta.lessonNumber}
+  const renderVocabTableSlide = () => (
+    <LessonVocabulary access={wordAccess} words={vocabulary} number={meta.lessonNumber}
       sections={textSlides} track={renderOfficialTrackPlayer} filters={vocabFilters} onChange={setVocabFilters}
-      playing={speech.activeKey === key} play={() => playVocabList(vocabulary, key)}
-      save={handleAddAllToFlashcard} saving={isSavingFlashcards} />;
-  };
+      save={handleAddAllToFlashcard} saving={isSavingFlashcards} />
+  );
 
   const renderCultureBonusSlide = () => {
     const fullText = cultureBonus.lines.map((l) => l.hanzi).join(' ');
@@ -1642,23 +1518,6 @@ export default function Hsk3LessonSlides({
               <Toggle pressed={showMeaning} onChange={setShowMeaning}>
                 Nghĩa tiếng Việt
               </Toggle>
-            </div>
-
-            <div className="tb-rate-switch" role="group" aria-label="Tốc độ giọng đọc">
-              <button
-                type="button"
-                className={`tb-rate-btn${speechRate < 0.75 ? ' is-active' : ''}`}
-                onClick={() => setSpeechRate(0.68)}
-              >
-                Chậm
-              </button>
-              <button
-                type="button"
-                className={`tb-rate-btn${speechRate >= 0.75 ? ' is-active' : ''}`}
-                onClick={() => setSpeechRate(0.88)}
-              >
-                Chuẩn
-              </button>
             </div>
           </div>
         </header>

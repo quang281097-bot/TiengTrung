@@ -82,6 +82,16 @@ export default function TopHeader() {
       </div>
 
       <div className="lx-topbar-right">
+        <Link
+          href={pathname === '/support' ? '/support' : `/support?from=${encodeURIComponent(pathname)}`}
+          className="lx-icon-button lx-topbar-support"
+          aria-label="Chat và góp ý"
+          title="Chat và góp ý"
+          aria-current={pathname === '/support' ? 'page' : undefined}
+          prefetch={false}
+        >
+          <Icon name="chat" size={18} />
+        </Link>
         <div className="lx-bell-wrap">
           <button
             type="button"

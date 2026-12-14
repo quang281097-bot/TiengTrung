@@ -2352,27 +2352,6 @@ button.lx-button {
   gap: 10px;
 }
 
-.tb-rate-switch {
-  display: inline-flex;
-  padding: 2px;
-  border: 1px solid var(--lx-line);
-  border-radius: 999px;
-  background: var(--lx-surface);
-}
-
-.tb-rate-btn {
-  padding: 4px 11px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--lx-ink-soft);
-}
-
-.tb-rate-btn.is-active {
-  background: #c8241b;
-  color: #fff;
-}
-
 /* ---------- Tờ giấy trang sách giáo trình ---------- */
 .tb-page-sheet {
   display: flex;
@@ -2544,7 +2523,7 @@ button.lx-button {
   color: var(--lx-ink-soft);
 }
 
-/* ---------- Dải băng đỏ 课文 1 / Text 1 ---------- */
+/* ---------- Dải băng đỏ 课文 1 / Bài khóa 1 ---------- */
 .tb-section-ribbon-row {
   display: flex;
   flex-wrap: wrap;
@@ -2630,8 +2609,7 @@ button.lx-button {
   color: #9e2a22;
 }
 
-.tb-context-vi,
-.tb-context-en {
+.tb-context-vi {
   margin-top: 2px !important;
   font-size: 13px;
   color: var(--lx-ink-soft);
@@ -2690,11 +2668,6 @@ button.lx-button {
   font-size: 12.5px;
   font-weight: 700;
   transition: background 0.15s ease, color 0.15s ease;
-}
-
-.tb-audio-track-pill.is-compact {
-  padding: 3px 10px;
-  font-size: 11.5px;
 }
 
 .tb-audio-track-pill:hover,
@@ -2772,7 +2745,7 @@ button.lx-button {
   color: #4a3525;
 }
 
-/* ---------- Lưới Bố cục Bài khóa: Hội thoại + Ảnh minh họa + Từ mới + Bản dịch ---------- */
+/* ---------- Lưới bố cục bài khóa: hội thoại, ảnh minh họa và từ mới ---------- */
 .tb-scene-top-banner {
   width: 100%;
   max-width: 540px;
@@ -2812,21 +2785,6 @@ button.lx-button {
   font-size: 14px;
   line-height: 1.6;
 }
-
-.tb-prose-english {
-  padding: 9px 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: #4d463f;
-}
-
-.tb-prose-english summary {
-  color: #17665d;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.tb-prose-english p { margin: 8px 0 0; }
 
 .tb-dialogue-col,
 .tb-side-col {
@@ -3136,35 +3094,6 @@ button.lx-button {
   color: #6e472b;
 }
 
-/* ---------- Hộp bản dịch hội thoại (#f5dec6) ---------- */
-.tb-translation-box {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: #f5dec6;
-  border: 1px solid #e4be97;
-}
-
-.tb-translation-label {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #8c3b1c;
-}
-
-.tb-translation-line {
-  padding-bottom: 6px;
-  border-bottom: 1px dashed rgba(140, 59, 28, 0.2);
-}
-
-.tb-translation-line:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
 .tb-trans-vi {
   font-size: 13.5px;
   color: #291d14;
@@ -3394,18 +3323,9 @@ button.lx-button {
   color: #b91c1c;
 }
 
-.tb-pos-abbr {
-  font-size: 12px;
-  color: var(--lx-muted);
-}
-
 .tb-vocab-hero-meaning {
   font-size: 15px;
   color: var(--lx-ink);
-}
-
-.tb-vocab-hero-en {
-  color: var(--lx-muted);
 }
 
 .tb-vocab-hero-audio {
@@ -4358,8 +4278,7 @@ button.lx-button {
   color: var(--lx-ink);
 }
 
-.tb-grammar-exp-vi,
-.tb-grammar-exp-en {
+.tb-grammar-exp-vi {
   margin-top: 4px !important;
   font-size: 13px;
   line-height: 1.55;
@@ -4617,23 +4536,6 @@ button.lx-button {
 .tb-official-slider:disabled {
   opacity: 0.45;
   cursor: default;
-}
-
-.tb-official-download {
-  padding: 5px 10px;
-  border: 1px solid var(--lx-line);
-  border-radius: 8px;
-  background: #fff;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--lx-ink-soft);
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.tb-official-download:hover {
-  border-color: #c8241b;
-  color: #c8241b;
 }
 
 .tb-vocab-official-tracks {

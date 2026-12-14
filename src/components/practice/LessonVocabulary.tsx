@@ -70,7 +70,7 @@ function WordList({ words, access }: { words: Hsk1VocabEntry[]; access: Access }
           <strong lang="zh-CN">{word.hanzi}</strong>
           {pinyin && <span className={styles.pinyin}>{word.pinyin}</span>}
           <small>{word.partOfSpeechVi}</small>
-          {meaning && <span>{word.meaningVi}{word.meaningEn && <small> · {word.meaningEn}</small>}</span>}
+          {meaning && <span>{word.meaningVi}</span>}
         </button>
         <div className={styles.wordTools} onClickCapture={stopTrack}>
           <button type="button" aria-label={`Tra từ ${word.hanzi}`} title="Tra từ"
@@ -86,24 +86,15 @@ function WordList({ words, access }: { words: Hsk1VocabEntry[]; access: Access }
   </ul>;
 }
 
-type AudioProps = {
+type VocabularyProps = {
   access: Access;
   words: Hsk1VocabEntry[];
-  playing: boolean;
-  play: () => void;
 };
 
-function ListenAll({ playing, play }: Pick<AudioProps, 'playing' | 'play'>) {
-  return <button type="button" className="lx-button lx-button-ghost" onClick={play}>
-    <Icon name={playing ? 'stop' : 'volume'} size={16} />{playing ? 'Dừng phát' : 'Nghe tất cả'}
-  </button>;
-}
-
-export function PassageWords({ access, words, track, playing, play }: AudioProps & { track: ReactNode }) {
+export function PassageWords({ access, words, track }: VocabularyProps & { track: ReactNode }) {
   return <section className={`${styles.vocabulary} ${styles.card}`} aria-label="Từ mới">
     <div className={styles.wordHeading}>
       <h2>Từ mới <small>· {words.length}</small></h2>
-      <ListenAll playing={playing} play={play} />
     </div>
     <p className={styles.hint}>Chọn từ để xem cấu tạo và cách viết từng nét.</p>
     {track}
@@ -111,8 +102,8 @@ export function PassageWords({ access, words, track, playing, play }: AudioProps
   </section>;
 }
 
-export default function LessonVocabulary({ access, words, number, sections, track, filters, onChange, playing, play, save, saving }:
-  AudioProps & {
+export default function LessonVocabulary({ access, words, number, sections, track, filters, onChange, save, saving }:
+  VocabularyProps & {
     number: number;
     sections: { textNumber: number; newWordsAudioLabel: string }[];
     track: (label: string, compact: boolean) => ReactNode;
@@ -130,7 +121,6 @@ export default function LessonVocabulary({ access, words, number, sections, trac
   return <article className={`${styles.vocabulary} ${styles.card}`}>
     <div className={styles.wordHeading}>
       <h2>Từ vựng bài {number} <small>· {words.length} mục</small></h2>
-      <ListenAll playing={playing} play={play} />
     </div>
     <p className={styles.hint}>Chọn từ để xem cấu tạo và cách viết từng nét.</p>
     <VocabularyGroups groups={groups} filters={filters} onChange={onChange}

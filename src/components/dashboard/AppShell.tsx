@@ -85,7 +85,7 @@ function ShellLayout({ children }: { children: ReactNode }) {
       </div>
 
       <MobileBottomNav items={mobileNav} />
-      {!pathname?.startsWith('/admin/') && <FloatingDictionaryChat />}
+      {pathname !== '/support' && !pathname?.startsWith('/admin/') && <FloatingDictionaryChat />}
     </div>
   );
 }
