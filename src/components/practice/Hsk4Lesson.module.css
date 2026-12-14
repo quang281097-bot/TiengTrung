@@ -45,11 +45,8 @@
 .track audio { display: block; width: 100%; min-width: 0; height: 40px; margin-top: 5px; }
 .track audio::-webkit-media-controls-panel { background: #fbf5eb; }
 .picture { width: 100%; overflow: hidden; border-radius: 14px; margin-bottom: 8px; }
-.line, .words li { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.line > div { min-width: 0; }
+.words li { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .chinese, .question > p:first-of-type { font-size: 21px; line-height: 1.8; }
-.term { display: inline; color: var(--teal); font: inherit; background: none; border: 0; padding: 0; text-decoration: underline dotted; text-underline-offset: 5px; }
-.term:hover { background: #eaf6f1; }
 .pinyin { font: 500 16px/1.65 var(--font-pinyin, sans-serif); color: var(--teal); overflow-wrap: anywhere; }
 .words { list-style: none; padding: 0; margin: 0; }
 .words li { align-items: center; padding: 10px 0; }
@@ -95,7 +92,6 @@
 .root [hidden] { display: none; }
 .card .hint { font-size: 15px; line-height: 1.55; color: var(--quiet); margin: -6px 0 14px; }
 .card .translation { display: block; line-height: 1.65; margin-top: 6px; color: #53493f; }
-.line > div { flex: 1; }
 .card mark { background: #ffdf99; color: #6c250d; border-radius: 2px; }
 .inlineNote { border-left: 3px solid #d58a2f; padding: 12px 14px; margin-top: 14px; background: #fff2d7; border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.65; }
 .inlineNote strong { color: #823913; }
@@ -169,7 +165,6 @@
   .photos img { height: auto; aspect-ratio: 1.3; margin-bottom: 6px; }
   .photos .blank { margin: 0; gap: 4px; }
   .blank select { font-size: 16px; padding: 8px 3px; min-width: 0; }
-  .line { gap: 4px; }
   .fill { padding-left: 22px; font-size: 18px; }
   .guide { gap: 8px; }
   .steps { grid-template-columns: 1fr; }
@@ -223,7 +218,6 @@
 .turn [data-first=true] :global(.tb-speech-bubble)::before { border-color: #b63d31; }
 .turn :global(.tb-bubble-hanzi) { font-size: clamp(21px, 1.8vw, 26px); line-height: 1.55; }
 .turn :global(.tb-bubble-pinyin), .turn :global(.tb-bubble-meaning-vi) { font-size: 15px; line-height: 1.55; }
-.turn :global(.tb-bubble-hanzi) .term { font-family: inherit; font-size: inherit; font-weight: inherit; }
 .portraits { display: flex; align-items: center; }
 .portraits > div:not(:only-child) { width: 40px; height: 40px; }
 .portraits > div + div { margin-left: -8px; }

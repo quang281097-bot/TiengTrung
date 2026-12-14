@@ -20,6 +20,7 @@ import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
 import Hsk2ImageCrop from './Hsk2ImageCrop';
 import Hsk2WorkbookWidget from './Hsk2WorkbookWidget';
+import LessonNarrative from './LessonNarrative';
 import QuizQuestion from './QuizQuestion';
 import SpeakButton from './SpeakButton';
 import LessonVocabulary, { initialFilters, PassageWords } from './LessonVocabulary';
@@ -956,15 +957,21 @@ export default function Hsk2LessonSlides({
           </div>
         )}
 
-        <div className={`tb-main-grid is-text-${textSlide.textNumber}`}>
+        <div className={`tb-main-grid is-text-${textSlide.textNumber}${textSlide.isNarrative ? ' tb-prose-grid' : ''}`}>
           <div className="tb-dialogue-col">
+            {textSlide.isNarrative ? (
+              <LessonNarrative level={2} number={textSlide.textNumber}
+                turns={textSlide.turns} words={slideWords} speech={speech} speechRate={speechRate} slideKey={slideKey}
+                activeTurnIndex={activeTurnIndex} showPinyin={showPinyin} showMeaning={showMeaning}
+                stopOfficialAudio={stopOfficialAudio} voiceFor={id => speakers[id]?.voiceIndex ?? 0} />
+            ) : (
             <ul className="tb-speech-list" aria-label={`Nội dung Bài khóa ${textSlide.textNumber}`}>
               {textSlide.turns.map((turn, idx) => {
                 const speaker = speakers[turn.speakerId];
                 const isTurnPlaying = activeTurnIndex === idx;
                 return (
                   <li key={turn.id} className={`tb-speech-item${isTurnPlaying ? ' is-playing' : ''}`}>
-                    {!textSlide.isNarrative && speaker && (
+                    {speaker && (
                       <div className="tb-speaker-badge">
                         {speaker.avatarCrop ? (
                           <div className="tb-speaker-avatar-wrap">
@@ -996,7 +1003,7 @@ export default function Hsk2LessonSlides({
                       </div>
                     )}
 
-                    <div className="tb-speech-bubble-wrap" style={textSlide.isNarrative ? { width: '100%' } : undefined}>
+                    <div className="tb-speech-bubble-wrap">
                       <button
                         type="button"
                         className="tb-speech-bubble"
@@ -1037,11 +1044,12 @@ export default function Hsk2LessonSlides({
                 );
               })}
             </ul>
+            )}
 
-            {(textSlide.textNumber === 1 || textSlide.textNumber === 4) &&
+            {!textSlide.isNarrative && (textSlide.textNumber === 1 || textSlide.textNumber === 4) &&
               renderNewWordsBox(textSlide, slideWords)}
 
-            {textSlide.textNumber === 2 && showMeaning && renderTranslationBox(textSlide)}
+            {!textSlide.isNarrative && textSlide.textNumber === 2 && showMeaning && renderTranslationBox(textSlide)}
           </div>
 
           <div className="tb-side-col">
@@ -1051,14 +1059,14 @@ export default function Hsk2LessonSlides({
               </div>
             )}
 
-            {(textSlide.textNumber === 1 || textSlide.textNumber === 4) &&
+            {!textSlide.isNarrative && (textSlide.textNumber === 1 || textSlide.textNumber === 4) &&
               showMeaning &&
               renderTranslationBox(textSlide)}
 
-            {(textSlide.textNumber === 2 || textSlide.textNumber === 3) &&
+            {(textSlide.isNarrative || textSlide.textNumber === 2 || textSlide.textNumber === 3) &&
               renderNewWordsBox(textSlide, slideWords)}
 
-            {textSlide.textNumber === 3 && showMeaning && renderTranslationBox(textSlide)}
+            {!textSlide.isNarrative && textSlide.textNumber === 3 && showMeaning && renderTranslationBox(textSlide)}
           </div>
         </div>
 

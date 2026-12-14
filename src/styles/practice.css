@@ -2791,6 +2791,43 @@ button.lx-button {
   align-items: start;
 }
 
+.tb-prose-grid {
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+}
+
+.tb-prose-content {
+  background: #fff;
+  border: 1px solid #eadfce;
+  border-radius: 18px;
+  padding: 4px clamp(14px, 1.8vw, 24px) 12px;
+}
+
+.tb-prose-content .tb-prose-note {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+  border-left: 2px solid #ddaf65;
+  background: #fff7e8;
+  color: #754920;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tb-prose-english {
+  padding: 9px 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4d463f;
+}
+
+.tb-prose-english summary {
+  color: #17665d;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tb-prose-english p { margin: 8px 0 0; }
+
 .tb-dialogue-col,
 .tb-side-col {
   display: flex;

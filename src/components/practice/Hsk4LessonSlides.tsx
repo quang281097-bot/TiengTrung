@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Hsk4Lesson, Hsk4Section, Hsk4Word } from '../../data/hsk4Catalog';
-import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
 import { Comprehensive, Warmup } from './Hsk4Exercises';
@@ -13,38 +12,13 @@ import Hsk4WordGuide from './Hsk4WordGuide';
 import Hsk4Scene from './Hsk4Scene';
 import Hsk4Speaker from './Hsk4Speaker';
 import Hsk4GrammarPractice, { type GrammarAttempt } from './Hsk4GrammarPractice';
+import { PassageParagraph, PassageText } from './LessonPassage';
 import { initialFilters, VocabularyGroups } from './LessonVocabulary';
 import SpeakButton from './SpeakButton';
 import Toggle from './Toggle';
 import styles from './Hsk4Lesson.module.css';
 
 const tabs = ['Khởi động', 'Hội thoại 1', 'Hội thoại 2', 'Bài đọc 1', 'Bài đọc 2', 'Từ vựng', 'Luyện tập tổng hợp', 'Tự luyện'];
-
-function showWord(word: Hsk4Word) {
-  openQuickDictionaryLookup(word.hanzi, { ...word, hskLevel: 4 });
-}
-
-// Chỉ đánh dấu những từ có trong bài. Ưu tiên cụm dài khi có chung tiền tố.
-function Passage({ text, words, markers = [] }: { text: string; words: Hsk4Word[]; markers?: string[] }) {
-  const entries = new Map(words.map((w) => [w.hanzi, w]));
-  const tokens = Array.from(entries.keys()).sort((a, b) => b.length - a.length);
-  const pattern = tokens.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-  const ranges = markers.map((m) => {
-    const start = text.indexOf(m);
-    return { start, end: start + m.length };
-  });
-  let offset = 0;
-  return <span lang="zh-CN">{text.split(new RegExp(`(${pattern})`, 'g')).map((part, i) => {
-    const word = entries.get(part);
-    const start = offset;
-    offset += part.length;
-    const content = ranges.length ? part.split('').map((c, k) =>
-      ranges.some((r) => start + k >= r.start && start + k < r.end) ? <mark key={k}>{c}</mark> : c) : part;
-    return word
-      ? <button type="button" key={i} className={styles.term} onClick={() => showWord(word)}>{content}</button>
-      : content;
-  })}</span>;
-}
 
 function Track({ number, track, onPlay }: { number: number; track: number; onPlay: (audio: HTMLAudioElement) => void }) {
   const id = `${number}-${track}`;
@@ -281,41 +255,39 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
           {section.lines.map(({ speaker, hanzi, pinyin: reading, meaningVi, sourceNote }, i) => {
             const marked = section.grammar.lineIndex === i;
             const key = `hsk4-${number}-${tab}-${i}`;
-            const chinese = <Passage text={hanzi} words={section.words}
+            const chinese = <PassageText text={hanzi} words={section.words} level={4}
               markers={marked ? section.grammar.markers : undefined} />;
             const listen = <SpeakButton speech={speech} text={hanzi} pinyin={reading}
-              speakKey={key} label={`Nghe câu ${i + 1}`} small />;
-            return <div key={key} className={styles.turn} id={marked ? 'hsk4-example' : undefined}
-              tabIndex={marked ? -1 : undefined}>
-              {speaker ? (
-                <div className={`tb-speech-item${speech.activeKey === key ? ' is-playing' : ''}`}
-                  data-first={speaker === section.lines[0].speaker}>
-                  <Hsk4Speaker speaker={speaker} lesson={number} section={tab} pinyin={pinyin} meaning={meaning} />
-                  <div className="tb-speech-bubble-wrap">
-                    <div className="tb-speech-bubble">
-                      {pinyin && <span className="tb-bubble-pinyin">{reading}</span>}
-                      <div className="tb-bubble-hanzi">{chinese}</div>
-                      {meaning && <span className="tb-bubble-meaning-vi">{meaningVi}</span>}
-                    </div>
-                    {listen}
-                  </div>
-                </div>
-              ) : (
-                <div className={styles.line}>
-                  <div>
-                    <div className={styles.chinese}>{chinese}</div>
-                    {pinyin && <p className={styles.pinyin}>{reading}</p>}
-                    {meaning && <p className={styles.translation}>{meaningVi}</p>}
-                  </div>
-                  {listen}
-                </div>
-              )}
+              speakKey={key} label={`Nghe ${speaker ? 'câu' : 'đoạn'} ${i + 1}`} small />;
+            const note = <>
               {sourceNote && <aside className={styles.inlineNote}>{sourceNote}</aside>}
               {marked && <aside className={styles.inlineNote}>
                 <strong>Ngữ pháp · <span lang="zh-CN">{section.grammar.form}</span></strong>
                 <p>{section.grammar.usage}</p>
                 <button type="button" className={styles.returnLink} onClick={() => jumpTo('hsk4-grammar')}>Xem cấu trúc và luyện tập ↓</button>
               </aside>}
+            </>;
+            const exampleId = marked ? 'hsk4-example' : undefined;
+            const playing = speech.activeKey === key;
+
+            if (!speaker) return <PassageParagraph key={key} id={exampleId} hanzi={chinese} note={note}
+              pinyin={pinyin ? reading : undefined} meaning={meaning ? meaningVi : undefined}
+              listen={listen} playing={playing} />;
+
+            return <div key={key} className={styles.turn} id={exampleId} tabIndex={marked ? -1 : undefined}>
+              <div className={`tb-speech-item${playing ? ' is-playing' : ''}`}
+                data-first={speaker === section.lines[0].speaker}>
+                <Hsk4Speaker speaker={speaker} lesson={number} section={tab} pinyin={pinyin} meaning={meaning} />
+                <div className="tb-speech-bubble-wrap">
+                  <div className="tb-speech-bubble">
+                    {pinyin && <span className="tb-bubble-pinyin">{reading}</span>}
+                    <div className="tb-bubble-hanzi">{chinese}</div>
+                    {meaning && <span className="tb-bubble-meaning-vi">{meaningVi}</span>}
+                  </div>
+                  {listen}
+                </div>
+              </div>
+              {note}
             </div>;
           })}
           {meaning && <div className={styles.summary}><strong>Ý chính</strong><p>{section.summaryVi}</p></div>}
@@ -337,7 +309,7 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
             <p>{section.grammar.explanation}</p>
             <div className={styles.structure}>{section.grammar.structure}</div>
             <div className={styles.chinese}>
-              <Passage text={example.hanzi} words={section.words} markers={section.grammar.markers} />{' '}
+              <PassageText text={example.hanzi} words={section.words} level={4} markers={section.grammar.markers} />{' '}
               <SpeakButton speech={speech} text={example.hanzi} pinyin={example.pinyin} small label="Nghe ví dụ" />
             </div>
             {pinyin && <p className={styles.pinyin}>{example.pinyin}</p>}

@@ -1,0 +1,64 @@
+.paragraph {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 16px 0 18px;
+  scroll-margin-top: 92px;
+}
+
+.paragraph + .paragraph {
+  border-top: 1px solid #e5ddd2;
+}
+
+.paragraph:focus { outline: none; }
+.paragraph:focus-visible { outline: 2px solid #81b4a4; outline-offset: 4px; }
+
+.reading > p { margin: 0; overflow-wrap: anywhere; }
+
+.reading .hanzi {
+  font-family: var(--font-hanzi, sans-serif);
+  font-size: clamp(21px, 1.7vw, 24px);
+  line-height: 1.85;
+  font-weight: 400;
+  color: #302820;
+}
+
+.paragraph[data-playing] .hanzi { color: #964638; }
+
+.reading .pinyin {
+  margin-top: 2px;
+  font: 500 17px/1.7 var(--font-pinyin, sans-serif);
+  color: #1d655a;
+}
+
+.reading .meaning {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.66;
+  color: #4d463f;
+}
+
+.listen { padding-top: 3px; }
+.listen :global(.lx-speak.is-small) { width: 32px; height: 32px; }
+
+.term {
+  display: inline;
+  padding: 0;
+  color: #17665d;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: .28em;
+}
+
+.term:hover, .term:focus-visible { background: #eaf6f1; }
+
+.reading mark { border-radius: 2px; background: #ffdf99; color: #702b18; }
+
+@media (max-width: 580px) {
+  .paragraph { gap: 8px; padding-block: 13px 15px; }
+  .reading .pinyin, .reading .meaning { font-size: 15.5px; }
+}
