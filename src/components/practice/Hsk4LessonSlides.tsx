@@ -229,16 +229,25 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
         back={closeWord} speech={speech} meaning={meaning} pinyin={pinyin} />}
       <div hidden={Boolean(selectedWord)}>
       <header className={styles.header}>
-        <div>
-          <span className={styles.kicker}>HSK {lesson.volume} · Bài {String(number).padStart(2, '0')} / 20 · Trang {lesson.pageRange}</span>
-          <h1 lang="zh-CN">{lesson.titleZh} <SpeakButton speech={speech} text={lesson.titleZh} pinyin={lesson.titlePinyin} label="Nghe tên bài" /></h1>
-          {pinyin && <div className={styles.pinyin}>{lesson.titlePinyin}</div>}
-          {meaning && <p>{lesson.titleVi}</p>}
+        <div className={styles.lessonBanner}>
+          <div className={styles.lessonBadge}>
+            <span>Bài</span>
+            <strong>{number}</strong>
+          </div>
+          <div className={styles.lessonTitle}>
+            <h1 lang="zh-CN">{lesson.titleZh}</h1>
+            {meaning && <p>{lesson.titleVi}</p>}
+          </div>
+          <SpeakButton speech={speech} text={lesson.titleZh} pinyin={lesson.titlePinyin}
+            label="Nghe tiêu đề" className={styles.titleAudio} showLabel />
         </div>
-        <div className={styles.actions}>
-          <Link className={styles.indexLink} href="/lessons?level=4"><Icon name="book" size={16} /> Mục lục</Link>
-          <Toggle pressed={pinyin} onChange={setPinyin}>Pinyin</Toggle>
-          <Toggle pressed={meaning} onChange={setMeaning}>Tiếng Việt</Toggle>
+        <div className={styles.lessonToolbar}>
+          <span className={styles.kicker}>HSK {lesson.volume} · Trang {lesson.pageRange}</span>
+          <div className={styles.actions}>
+            <Link className={styles.indexLink} href="/lessons?level=4"><Icon name="book" size={16} /> Mục lục</Link>
+            <Toggle pressed={pinyin} onChange={setPinyin}>Pinyin</Toggle>
+            <Toggle pressed={meaning} onChange={setMeaning}>Tiếng Việt</Toggle>
+          </div>
         </div>
       </header>
       <nav className={styles.tabs} aria-label="Nội dung bài học">

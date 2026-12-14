@@ -19,12 +19,53 @@
 .root * { box-sizing: border-box; }
 .root button { cursor: pointer; }
 .root button:disabled { cursor: default; }
-.header, .actions, .footer, .track strong { display: flex; align-items: center; gap: 10px; }
-.header, .footer { justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-.header { padding: 5px 0 20px; }
-.header h1, .card h2, .card p, .header p { margin: 0; }
-.header h1 { font-size: clamp(25px, 3.4vw, 39px); line-height: 1.4; margin: 7px 0 2px; }
-.header p { color: var(--quiet); margin-top: 4px; }
+.lessonToolbar, .actions, .footer, .track strong { display: flex; align-items: center; gap: 10px; }
+.lessonToolbar, .footer { justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.header { display: grid; gap: 16px; padding: 5px 0 20px; }
+.lessonBanner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 24px);
+  padding: clamp(16px, 3vw, 30px);
+  border-radius: 18px;
+  background: linear-gradient(115deg, #124e47, var(--teal));
+  box-shadow: 0 10px 26px rgba(23, 102, 93, 0.19);
+  color: #fff;
+}
+.lessonBadge {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  width: clamp(54px, 7vw, 80px);
+  aspect-ratio: 0.92;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.12);
+}
+.lessonBadge span { font-size: 12px; font-weight: 650; text-transform: uppercase; }
+.lessonBadge strong { font-size: clamp(25px, 3.4vw, 38px); line-height: 1; }
+.lessonTitle { min-width: 0; overflow-wrap: anywhere; }
+.lessonTitle h1 { margin: 0; color: inherit; font: 700 clamp(26px, 4vw, 46px)/1.22 var(--font-hanzi); }
+.lessonTitle p { margin: 5px 0 0; color: #edf8f5; font-size: clamp(14px, 1.6vw, 17px); line-height: 1.5; }
+.lessonBanner .titleAudio {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  min-height: 42px;
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: 650 14px/1.4 var(--dodo-font);
+}
+.lessonBanner .titleAudio:hover, .lessonBanner .titleAudio:global(.is-active) { background: #fff; color: #124e47; }
+.titleAudio:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.card h2, .card p { margin: 0; }
 .kicker, .track strong { color: var(--accent); font-size: 14px; font-weight: 650; }
 .kicker { letter-spacing: .025em; }
 .actions { flex-wrap: wrap; }
@@ -68,7 +109,11 @@
   .columns, .groups { grid-template-columns: minmax(0, 1fr); }
   .tabs { gap: 0 14px; font-size: 14px; }
   .tabs button { padding: 9px 0; }
-  .header { gap: 12px; }
+  .lessonToolbar { gap: 12px; }
+}
+@container lesson (max-width: 590px) {
+  .lessonBanner { grid-template-columns: auto minmax(0, 1fr); }
+  .lessonBanner .titleAudio { grid-column: 2; justify-self: start; }
 }
 
 .indexLink { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--accent); text-decoration: none; }
