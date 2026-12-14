@@ -1,0 +1,450 @@
+{
+  "lessonNumber": 19,
+  "volume": "4B",
+  "pageRange": "099–110",
+  "titleZh": "他们都很棒",
+  "titleVi": "Họ đều rất tuyệt vời",
+  "sections": [
+    {
+      "title": "Chuẩn bị biểu diễn",
+      "page": 100,
+      "grammar": {
+        "form": "不是…就是…",
+        "explanation": "Nêu hai khả năng và khẳng định một trong hai sẽ xảy ra."
+      },
+      "summaryVi": "Tiểu Tuyết lo quên lời và động tác khi đóng vai mẹ của một ca sĩ trẻ. Mẹ động viên em tự tin và hứa cả bố mẹ sẽ đến cổ vũ.",
+      "lines": [
+        {
+          "speaker": "王一雪",
+          "hanzi": "小雪，你们的话剧排好了吗？",
+          "pinyin": "Xiáo xuě， nǐ men de huà jù pái hǎo le ma？"
+        },
+        {
+          "speaker": "刘小雪",
+          "hanzi": "差不多了，妈妈。艺术节周五下午开始，我内心还是有些紧张，有时候不是忘词，就是忘记做动作。",
+          "pinyin": "Chà bù duō le， mā ma。 Yì shù jié zhōu wǔ xià wǔ kāi shǐ， wǒ nèi xīn hái shi yǒu xiē jǐn zhāng， yǒu shí hou bú shì wàng cí， jiù shì wàng jì zuò dòng zuò。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "没事，妈妈相信你一定可以。放松些，再自信些！",
+          "pinyin": "Méi shì， mā ma xiāng xìn nǐ yí dìng ké yǐ。 Fàng sōng xiē， zài zì xìn xiē！"
+        },
+        {
+          "speaker": "刘小雪",
+          "hanzi": "好的，我同学演少年歌手，他的歌声美极了。我演他的妈妈，不知道像不像呢。",
+          "pinyin": "Hǎo de， wǒ tóng xué yǎn shào nián gē shǒu， tā de gē shēng měi jí le。 Wó yǎn tā de mā ma， bù zhī dào xiàng bu xiàng ne。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "没问题的，努力做最好的自己就好。演出时，我和你爸都去给你加油。",
+          "pinyin": "Méi wèn tí de， nǔ lì zuò zuì hǎo de zì jǐ jiù hǎo。 Yǎn chū shí， wǒ hé nǐ bà dōu qù géi nǐ jiā yóu。"
+        },
+        {
+          "speaker": "刘小雪",
+          "hanzi": "好的，谢谢妈妈！",
+          "pinyin": "Hǎo de， xiè xie mā ma！"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "话剧",
+          "meaningVi": "kịch nói",
+          "pinyin": "huà jù"
+        },
+        {
+          "hanzi": "排",
+          "meaningVi": "tập dượt",
+          "pinyin": "pái"
+        },
+        {
+          "hanzi": "艺术",
+          "meaningVi": "nghệ thuật",
+          "pinyin": "yì shù"
+        },
+        {
+          "hanzi": "内心",
+          "meaningVi": "nội tâm",
+          "pinyin": "nèi xīn"
+        },
+        {
+          "hanzi": "自信",
+          "meaningVi": "tự tin",
+          "pinyin": "zì xìn"
+        },
+        {
+          "hanzi": "少年",
+          "meaningVi": "thiếu niên",
+          "pinyin": "shào nián"
+        },
+        {
+          "hanzi": "歌手",
+          "meaningVi": "ca sĩ",
+          "pinyin": "gē shǒu"
+        },
+        {
+          "hanzi": "歌声",
+          "meaningVi": "tiếng hát",
+          "pinyin": "gē shēng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "小雪在话剧中演谁？",
+        "options": [
+          "一名老师",
+          "一位医生",
+          "少年歌手的妈妈",
+          "少年歌手"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Cuộc gọi video",
+      "page": 102,
+      "grammar": {
+        "form": "动词 + 一 X 是一 X",
+        "explanation": "Nhấn mạnh làm được đến đâu thì tính đến đó."
+      },
+      "summaryVi": "Lý Văn mời các bạn xem Kinh kịch ở Nhà hát Lớn Quốc gia. Cả nhóm định tìm hiểu trước câu chuyện để xem dễ hiểu hơn.",
+      "lines": [
+        {
+          "speaker": "李文",
+          "hanzi": "下周六晚上，我请大家去国家大剧院看京剧，怎么样？",
+          "pinyin": "Xià zhōu liù wǎn shang， wó qǐng dà jiā qù guó jiā dà jù yuàn kàn jīng jù， zěn me yàng？"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "好啊。我小时候在加拿大度假时，在宾馆的电视上看过一次，是梅兰芳等演员演的，演员们都非常棒，他们演唱得好听极了，给我留下的印象特别深。",
+          "pinyin": "Hǎo a。 Wó xiǎo shí hou zài jiā ná dà dù jià shí， zài bīn guǎn de diàn shì shàng kàn guò yí cì， shì Méi Lán fāng déng yǎn yuán yǎn de， yǎn yuán men dōu fēi cháng bàng， tā men yǎn chàng dé hǎo tīng jí le， géi wǒ liú xià de yìn xiàng tè bié shēn。"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "梅兰芳先生是中国著名京剧艺术家。咱们要看的这个京剧是青年演员们演的，要去看的观众也特别多。",
+          "pinyin": "Méi Lán fāng xiān shēng shì zhōng guó zhù míng jīng jù yì shù jiā。 Zán men yào kàn de zhè ge jīng jù shì qīng nián yǎn yuán men yǎn de， yào qù kàn de guān zhòng yě tè bié duō。"
+        },
+        {
+          "speaker": "陈天中",
+          "hanzi": "不知道我们能不能看懂。",
+          "pinyin": "Bù zhī dào wǒ men néng bu néng kàn dǒng。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "咱们先做做功课，提前了解下，能懂一点儿是一点儿。",
+          "pinyin": "Zán men xiān zuò zuò gōng kè， tí qián liáo jiě xià， néng dǒng yì diǎnr shì yì diǎnr。"
+        },
+        {
+          "speaker": "陈天中",
+          "hanzi": "对，我先去网上查资料，查完后也转发给你们。",
+          "pinyin": "Duì， wǒ xiān qù wǎng shàng chá zī liào， chá wán hòu yé zhuǎn fā géi nǐ men。"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "谢谢天中！",
+          "pinyin": "Xiè xie Tiān zhōng！"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "那我就在网上订票了，到时候咱们在大剧院入口见。",
+          "pinyin": "Nà wǒ jiù zài wǎng shàng dìng piào le， dào shí hou zán men zài dà jù yuàn rù kǒu jiàn。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "度假",
+          "meaningVi": "đi nghỉ",
+          "pinyin": "dù jià"
+        },
+        {
+          "hanzi": "演员",
+          "meaningVi": "diễn viên",
+          "pinyin": "yǎn yuán"
+        },
+        {
+          "hanzi": "演唱",
+          "meaningVi": "biểu diễn ca hát",
+          "pinyin": "yǎn chàng"
+        },
+        {
+          "hanzi": "留下",
+          "meaningVi": "để lại",
+          "pinyin": "liú xià"
+        },
+        {
+          "hanzi": "青年",
+          "meaningVi": "thanh niên",
+          "pinyin": "qīng nián"
+        },
+        {
+          "hanzi": "观众",
+          "meaningVi": "khán giả",
+          "pinyin": "guān zhòng"
+        },
+        {
+          "hanzi": "功课",
+          "meaningVi": "bài vở, việc chuẩn bị",
+          "pinyin": "gōng kè"
+        },
+        {
+          "hanzi": "转发",
+          "meaningVi": "chia sẻ, chuyển tiếp",
+          "pinyin": "zhuǎn fā"
+        },
+        {
+          "hanzi": "入口",
+          "meaningVi": "lối vào",
+          "pinyin": "rù kǒu"
+        },
+        {
+          "hanzi": "国家大剧院",
+          "meaningVi": "Nhà hát Lớn Quốc gia",
+          "proper": true,
+          "pinyin": "guó jiā dà jù yuàn"
+        },
+        {
+          "hanzi": "京剧",
+          "meaningVi": "Kinh kịch",
+          "proper": true,
+          "pinyin": "jīng jù"
+        },
+        {
+          "hanzi": "梅兰芳",
+          "meaningVi": "Mai Lan Phương",
+          "proper": true,
+          "pinyin": "Méi Lán fāng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "李文请大家下周六晚上去看什么？",
+        "options": [
+          "足球比赛",
+          "话剧",
+          "京剧",
+          "电影"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Xem Kinh kịch",
+      "page": 104,
+      "grammar": {
+        "form": "把 + 宾语 + 动词 + 动量补语",
+        "explanation": "Đặt số lần thực hiện hành động sau động từ."
+      },
+      "summaryVi": "Nhờ chuẩn bị từ trước, các bạn hiểu phần lớn vở diễn. Họ rất ấn tượng với kỹ thuật của các diễn viên và muốn quay lại.",
+      "lines": [
+        {
+          "hanzi": "周六晚上，李文等四人来到国家大剧院观看京剧演出。",
+          "pinyin": "Zhōu liù wǎn shang， Lǐ Wén děng sì rén lái dào guó jiā dà jù yuàn guān kàn jīng jù yǎn chū。"
+        },
+        {
+          "hanzi": "入座后，李文指着节目表说：“这些演员很专业，功夫很深，在京剧比赛中获过很多奖，有的还是国家、国际大奖。",
+          "pinyin": "Rù zuò hòu， Lǐ Wén zhǐ zhe jié mù biǎo shuō：“zhè xiē yǎn yuán hěn zhuān yè， gōng fu hěn shēn， zài jīng jù bǐ sài zhōng huò guò hěn duō jiǎng， yǒu de hái shi guó jiā、 guó jì dà jiǎng。"
+        },
+        {
+          "hanzi": "我特别期待这场演出。”",
+          "pinyin": "Wǒ tè bié qī dài zhè cháng yǎn chū。”"
+        },
+        {
+          "hanzi": "演出开始后，他们看到演员们做的动作很难，但是做得都特别好，观众们不断鼓掌。",
+          "pinyin": "Yǎn chū kāi shǐ hòu， tā men kàn dào yǎn yuán men zuò de dòng zuò hěn nán， dàn shì zuò dé dōu tè bié hǎo， guān zhòng men bú duàn gú zhǎng。"
+        },
+        {
+          "hanzi": "因为李文他们提前把故事了解了一遍，所以差不多都看懂了。",
+          "pinyin": "Yīn wèi Lǐ Wén tā men tí qián bǎ gù shì liáo jiě le yí biàn， suó yǐ chà bù duō dōu kàn dǒng le。"
+        },
+        {
+          "hanzi": "演出结束后，演员们邀请观众和他们一起庆祝演出成功。",
+          "pinyin": "Yǎn chū jié shù hòu， yǎn yuán men yāo qǐng guān zhòng hé tā men yì qǐ qìng zhù yǎn chū chéng gōng。"
+        },
+        {
+          "hanzi": "回来的路上，大家特别激动，觉得京剧很有意思，演员演得很精彩。",
+          "pinyin": "Huí lái de lù shàng， dà jiā tè bié jī dòng， jué de jīng jù hén yǒu yì sī， yǎn yuán yǎn dé hěn jīng cǎi。"
+        },
+        {
+          "hanzi": "李文点头说：“是啊，以后咱们还来看。”",
+          "pinyin": "Lǐ Wén diǎn tóu shuō：“shì a， yǐ hòu zán men hái lái kàn。”"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "入",
+          "meaningVi": "vào",
+          "pinyin": "rù"
+        },
+        {
+          "hanzi": "指",
+          "meaningVi": "chỉ, chỉ ra",
+          "pinyin": "zhǐ"
+        },
+        {
+          "hanzi": "功夫",
+          "meaningVi": "công phu",
+          "pinyin": "gōng fu"
+        },
+        {
+          "hanzi": "获奖",
+          "meaningVi": "đoạt giải",
+          "pinyin": "huò jiǎng"
+        },
+        {
+          "hanzi": "奖",
+          "meaningVi": "giải thưởng",
+          "pinyin": "jiǎng"
+        },
+        {
+          "hanzi": "期待",
+          "meaningVi": "mong đợi",
+          "pinyin": "qī dài"
+        },
+        {
+          "hanzi": "鼓掌",
+          "meaningVi": "vỗ tay",
+          "pinyin": "gú zhǎng"
+        },
+        {
+          "hanzi": "邀请",
+          "meaningVi": "mời",
+          "pinyin": "yāo qǐng"
+        },
+        {
+          "hanzi": "庆祝",
+          "meaningVi": "chúc mừng",
+          "pinyin": "qìng zhù"
+        },
+        {
+          "hanzi": "点头",
+          "meaningVi": "gật đầu",
+          "pinyin": "diǎn tóu"
+        }
+      ],
+      "comprehension": {
+        "prompt": "为什么李文他们差不多都看懂了？",
+        "options": [
+          "有人一直翻译",
+          "以前看过很多次",
+          "提前了解了故事",
+          "演员只说英语"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Marco Polo",
+      "page": 106,
+      "grammar": {
+        "form": "把 + 宾语 + 动词 + 时量补语",
+        "explanation": "Đặt khoảng thời gian diễn ra hành động sau động từ."
+      },
+      "summaryVi": "Sau khi đọc du ký của Marco Polo, Gia Nguyệt muốn tập hợp nhật ký, bài viết và ảnh của mình để giới thiệu Trung Quốc ngày nay.",
+      "lines": [
+        {
+          "hanzi": "马可·波罗是意大利旅行家，在1275年和家人来到中国，在中国大约生活了17年，最后完成了一部作品——《马可·波罗游记》。",
+          "pinyin": "Má kě · bō luó shì yì dà lì lǚ háng jia， zài 1275 nián hé jiā rén lái dào zhōng guó， zài zhōng guó dà yuē shēng huó le 17 nián， zuì hòu wán chéng le yí bù zuò pǐn ——《má kě · bō luó yóu jì》。"
+        },
+        {
+          "hanzi": "在这部影响很大的作品中，作者向世界介绍了13世纪时的中国。",
+          "pinyin": "Zài zhè bù yíng xiáng hěn dà de zuò pǐn zhōng， zuò zhě xiàng shì jiè jiè shào le 13 shì jì shí de zhōng guó。"
+        },
+        {
+          "hanzi": "作为读者，读完这部作品后，我也很想成为作家，更想来中国看看。",
+          "pinyin": "Zuò wéi dú zhě， dú wán zhè bù zuò pǐn hòu， wó yé hén xiǎng chéng wéi zuò jiā， gèng xiǎng lái zhōng guó kàn kàn。"
+        },
+        {
+          "hanzi": "来到中国后，我发我现在的中国和书里的中国已有很大不同。",
+          "pinyin": "Lái dào zhōng guó hòu， wǒ fā wǒ xiàn zài de zhōng guó hé shū lǐ de zhōng guó yí yóu hěn dà bù tóng。"
+        },
+        {
+          "hanzi": "前两天，我去书店看到了中文版的《马可·波罗游记》，马上买了一本，到家后又把这本书看了两天。",
+          "pinyin": "Qián liǎng tiān， wǒ qù shū diàn kàn dào le zhōng wén bǎn de 《má kě · bō luó yóu jì》， mǎ shàng mǎi le yì běn， dào jiā hòu yòu bǎ zhè běn shū kàn le liǎng tiān。"
+        },
+        {
+          "hanzi": "看完后，我决定把自己来中国后写的文章、日记等全部整理出来，完成一部文字加图片的作品——《东方旅行日记》，再次把中国介绍给世界。",
+          "pinyin": "Kàn wán hòu， wǒ jué dìng bǎ zì jǐ lái zhōng guó hòu xiě de wén zhāng、 rì jì děng quán bù zhéng lǐ chū lái， wán chéng yí bù wén zì jiā tú piàn de zuò pǐn ——《dōng fāng lǚ xíng rì jì》， zài cì bǎ zhōng guó jiè shào gěi shì jiè。"
+        },
+        {
+          "hanzi": "同时我也想继续学习中文和中国文化，报考中国语言文学专业的研究生。",
+          "pinyin": "Tóng shí wó yé xiǎng jì xù xué xí zhōng wén hé zhōng guó wén huà， bào kǎo zhōng guó yǔ yán wén xué zhuān yè de yán jiū shēng。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "作品",
+          "meaningVi": "tác phẩm",
+          "pinyin": "zuò pǐn"
+        },
+        {
+          "hanzi": "作者",
+          "meaningVi": "tác giả",
+          "pinyin": "zuò zhě"
+        },
+        {
+          "hanzi": "世纪",
+          "meaningVi": "thế kỷ",
+          "pinyin": "shì jì"
+        },
+        {
+          "hanzi": "读者",
+          "meaningVi": "độc giả",
+          "pinyin": "dú zhě"
+        },
+        {
+          "hanzi": "作家",
+          "meaningVi": "nhà văn",
+          "pinyin": "zuò jiā"
+        },
+        {
+          "hanzi": "版",
+          "meaningVi": "bản in, phiên bản",
+          "pinyin": "bǎn"
+        },
+        {
+          "hanzi": "文章",
+          "meaningVi": "bài viết",
+          "pinyin": "wén zhāng"
+        },
+        {
+          "hanzi": "全部",
+          "meaningVi": "toàn bộ",
+          "pinyin": "quán bù"
+        },
+        {
+          "hanzi": "整理",
+          "meaningVi": "sắp xếp, chỉnh lý",
+          "pinyin": "zhéng lǐ"
+        },
+        {
+          "hanzi": "文字",
+          "meaningVi": "chữ viết",
+          "pinyin": "wén zì"
+        },
+        {
+          "hanzi": "图片",
+          "meaningVi": "hình ảnh",
+          "pinyin": "tú piàn"
+        },
+        {
+          "hanzi": "报考",
+          "meaningVi": "đăng ký thi",
+          "pinyin": "bào kǎo"
+        },
+        {
+          "hanzi": "文学",
+          "meaningVi": "văn học",
+          "pinyin": "wén xué"
+        }
+      ],
+      "comprehension": {
+        "prompt": "马可·波罗在中国生活了大约多少年？",
+        "options": [
+          "27年",
+          "37年",
+          "7年",
+          "17年"
+        ],
+        "answer": 3
+      }
+    }
+  ],
+  "titlePinyin": "Tā men dōu hěn bàng"
+}

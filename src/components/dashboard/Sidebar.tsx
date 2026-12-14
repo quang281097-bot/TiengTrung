@@ -48,9 +48,9 @@ function SidebarInner() {
   const activeLesson = pathname === '/learn' ? lessonNumber ?? '1' : null;
 
   useEffect(() => {
-    if (!lessonLevel || !lessonNumber || !['1', '2'].includes(lessonLevel)) return;
+    if (!lessonLevel || !lessonNumber || !['1', '2', '3', '4'].includes(lessonLevel)) return;
     const parsedLessonNumber = Number(lessonNumber);
-    if (!Number.isInteger(parsedLessonNumber) || parsedLessonNumber < 1 || parsedLessonNumber > 15) return;
+    if (!Number.isInteger(parsedLessonNumber) || parsedLessonNumber < 1 || parsedLessonNumber > (courseLevels.find((c) => c.id === `hsk${lessonLevel}`)?.lessons?.length ?? 0)) return;
 
     const secure = window.location.protocol === 'https:' ? '; Secure' : '';
     document.cookie = `dodo_recent_lesson=${lessonLevel}-${parsedLessonNumber}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;

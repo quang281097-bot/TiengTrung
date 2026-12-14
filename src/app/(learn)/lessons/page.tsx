@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import Hsk4Course from '../../../components/practice/Hsk4Course';
 import FeaturePageLayout from '../../../components/dashboard/FeaturePageLayout';
 import Icon from '../../../components/ui/Icon';
 import { lessonPageData } from '../../../data/featureMenuData';
@@ -7,6 +8,7 @@ import { courseLevels } from '../../../data/homeData';
 
 export default function LessonsPage({ searchParams }: { searchParams: { level?: string } }) {
   const level = Number(searchParams.level);
+  if (level === 4) return <Hsk4Course />;
   const selectedCourse = courseLevels.find((course) => course.id === `hsk${level}`);
   if (selectedCourse?.locked) {
     return (

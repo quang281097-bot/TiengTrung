@@ -47,7 +47,7 @@ const HSK_NOTEBOOK_META: Record<number, { title: string; subtitle: string; badge
   1: { title: 'Sổ tay HSK 1', subtitle: 'Từ vựng theo giáo trình HSK 1', badge: 'HSK 1' },
   2: { title: 'Sổ tay HSK 2', subtitle: 'Từ vựng theo giáo trình HSK 2', badge: 'HSK 2' },
   3: { title: 'Sổ tay HSK 3', subtitle: '950+ từ vựng trung cấp & giao tiếp công việc', badge: 'HSK 3' },
-  4: { title: 'Sổ tay HSK 4', subtitle: '980+ từ vựng thảo luận chuyên đề & xã hội', badge: 'HSK 4' },
+  4: { title: 'Sổ tay HSK 4', subtitle: '20 bài theo Giáo trình HSK mới 4A và 4B', badge: 'HSK 4' },
   5: { title: 'Sổ tay HSK 5', subtitle: '1.440+ từ vựng báo chí, văn hóa & học thuật', badge: 'HSK 5' },
   6: { title: 'Sổ tay HSK 6', subtitle: '1.210+ từ vựng cao cấp & diễn đạt tinh tế', badge: 'HSK 6' },
   7: { title: 'Sổ tay HSK 7-9', subtitle: '5.610+ từ vựng & thành ngữ HSK 3.0 Cao cấp', badge: 'HSK 7-9' },
@@ -292,7 +292,7 @@ export async function getReviewPageData(userId?: string): Promise<ReviewPageData
     }
   }
 
-  for (const level of [1, 2]) {
+  for (const level of [1, 2, 4]) {
     const deck = notebooksByLevel.get(level)!;
     const book = lessons.filter((lesson) => lesson.level === level);
     const coveredKeys = new Set<string>();

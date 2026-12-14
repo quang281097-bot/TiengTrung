@@ -1,3 +1,4 @@
+import { loadHsk4Lesson, hsk4LessonNumbers } from '../data/hsk4Catalog';
 import type { Hsk1VocabEntry } from '../data/hsk1Lesson1Data';
 import { loadHsk2Lesson } from '../data/hsk2Catalog';
 import { SUPPORTED_HSK2_LESSONS } from '../data/hsk2Types';
@@ -5,9 +6,10 @@ import { loadHsk3Lesson } from '../data/hsk3Catalog';
 import { SUPPORTED_HSK3_LESSONS } from '../data/hsk3Types';
 
 function lesson(
-  level: 1 | 2 | 3,
+  level: 1 | 2 | 3 | 4,
   meta: { lessonNumber: number; titleVi: string },
-  vocabulary: Hsk1VocabEntry[],
+  vocabulary: Pick<Hsk1VocabEntry, 'id' | 'hanzi' | 'pinyin' | 'meaningVi' | 'partOfSpeechVi' |
+    'exampleHanzi' | 'examplePinyin' | 'exampleMeaningVi'>[],
 ) {
   const number = meta.lessonNumber;
   return {
@@ -55,6 +57,23 @@ async function loadReviewLessons() {
     ...SUPPORTED_HSK3_LESSONS.map(async (number) => {
       const { meta, vocabulary } = await loadHsk3Lesson(number);
       return lesson(3, meta, vocabulary);
+    }),
+    ...hsk4LessonNumbers.map(async (number) => {
+      const book = await loadHsk4Lesson(number);
+      const vocabulary = book.sections.flatMap((section, index) =>
+        section.words.map((word, position) => {
+          const line = section.lines.find((line) => line.hanzi.includes(word.hanzi));
+          return {
+            ...word,
+            id: `${index + 1}-${position + 1}`,
+            partOfSpeechVi: word.proper ? 'Danh từ riêng' : '',
+            exampleHanzi: line?.hanzi ?? '',
+            examplePinyin: line?.pinyin ?? '',
+            exampleMeaningVi: '',
+          };
+        }),
+      );
+      return lesson(4, book, vocabulary);
     }),
   ]);
 }

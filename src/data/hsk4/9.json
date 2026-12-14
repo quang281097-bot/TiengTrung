@@ -1,0 +1,406 @@
+{
+  "lessonNumber": 9,
+  "volume": "4A",
+  "pageRange": "095–106",
+  "titleZh": "遇见你，刚刚好",
+  "titleVi": "Gặp được bạn, đúng lúc và thật hoàn hảo",
+  "sections": [
+    {
+      "title": "Sinh nhật Gia Nguyệt",
+      "page": 96,
+      "grammar": {
+        "form": "不…也…",
+        "explanation": "Diễn tả dù thiếu điều kiện phía trước thì kết quả vẫn xảy ra."
+      },
+      "summaryVi": "Lý Văn nhớ loại sô cô la Gia Nguyệt từng để ý ở siêu thị. Món quà sinh nhật khiến cô cảm động và hai người nhắc lại chuyện quen nhau.",
+      "lines": [
+        {
+          "speaker": "李文",
+          "hanzi": "家月，给你的，祝你生日快乐！",
+          "pinyin": "Jiā yuè， géi nǐ de， zhù nǐ shēng rì kuài lè！"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "啊，好漂亮的花！还有巧克力！你怎么知道我喜欢这个巧克力？",
+          "pinyin": "A， hǎo piào liang de huā！ Hái yóu qiǎo kè lì！ Ní zěn me zhī dào wó xǐ huan zhè ge qiǎo kè lì？"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "上次咱们去超市，看你拿起来看了看又放下了，我就记住了。",
+          "pinyin": "Shàng cì zán men qù chāo shì， kàn nǐ ná qǐ lái kàn le kàn yòu fàng xià le， wǒ jiù jì zhù le。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "好感动！我不说你也懂我在想什么，你真是细心又浪漫。其实刚认识不久，你的幽默与耐心就很吸引我，不过我当时也只把你当普通朋友。如果你没有一直找我聊天儿，我们可能就错过了。",
+          "pinyin": "Háo gǎn dòng！ Wǒ bù shuō ní yé dóng wǒ zài xiǎng shén me， nǐ zhēn shì xì xīn yòu làng màn。 Qí shí gāng rèn shi bù jiǔ， nǐ de yōu mò yǔ nài xīn jiù hěn xī yín wǒ， bú guò wǒ dāng shí yě zhī bá nǐ dāng pǔ tōng péng you。 Rú guó nǐ méi yǒu yì zhí zháo wǒ liáo tiān ér， wǒ men kě néng jiù cuò guò le。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "我终于遇见了对的人，哪能错过呢？",
+          "pinyin": "Wǒ zhōng yú yù jiàn le duì de rén， nǎ néng cuò guò ne？"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "遇见你，我也觉得很幸运。",
+          "pinyin": "Yù jiàn nǐ， wó yě jué de hěn xìng yùn。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "祝",
+          "meaningVi": "chúc",
+          "pinyin": "zhù"
+        },
+        {
+          "hanzi": "巧克力",
+          "meaningVi": "sô cô la",
+          "pinyin": "qiǎo kè lì"
+        },
+        {
+          "hanzi": "感动",
+          "meaningVi": "cảm động",
+          "pinyin": "gǎn dòng"
+        },
+        {
+          "hanzi": "浪漫",
+          "meaningVi": "lãng mạn",
+          "pinyin": "làng màn"
+        },
+        {
+          "hanzi": "幽默",
+          "meaningVi": "hài hước",
+          "pinyin": "yōu mò"
+        },
+        {
+          "hanzi": "耐心",
+          "meaningVi": "kiên nhẫn",
+          "pinyin": "nài xīn"
+        },
+        {
+          "hanzi": "吸引",
+          "meaningVi": "thu hút",
+          "pinyin": "xī yǐn"
+        },
+        {
+          "hanzi": "当时",
+          "meaningVi": "lúc đó",
+          "pinyin": "dāng shí"
+        },
+        {
+          "hanzi": "错过",
+          "meaningVi": "bỏ lỡ",
+          "pinyin": "cuò guò"
+        },
+        {
+          "hanzi": "幸运",
+          "meaningVi": "may mắn",
+          "pinyin": "xìng yùn"
+        }
+      ],
+      "comprehension": {
+        "prompt": "李文怎么知道白家月喜欢这种巧克力？",
+        "options": [
+          "她发了短信",
+          "售货员告诉他的",
+          "在超市看到她拿起来看过",
+          "安妮告诉他的"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Chuyện hôn nhân",
+      "page": 98,
+      "grammar": {
+        "form": "尽管…但是／可是…",
+        "explanation": "Thừa nhận một sự thật rồi nêu kết quả trái dự đoán."
+      },
+      "summaryVi": "Nhất Tuyết và Lưu Minh vui vì Nhất Phi và Đồng Lạc hạnh phúc sau khi kết hôn. Họ mong hai người luôn thấu hiểu và ủng hộ nhau.",
+      "lines": [
+        {
+          "speaker": "王一雪",
+          "hanzi": "看到一飞和同乐结婚后这么幸福，我这个介绍人也特别开心。",
+          "pinyin": "Kàn dào Yī fēi hé Tóng lè jié hūn hòu zhè me xìng fú， wǒ zhè ge jiè shào rén yě tè bié kāi xīn。"
+        },
+        {
+          "speaker": "刘明",
+          "hanzi": "是啊，同乐是你的好朋友，一飞是你妹妹，你都很了解。",
+          "pinyin": "Shì a， Tóng lè shì nǐ de hǎo péng you， Yī fēi shì nǐ mèi mei， nǐ dōu hén liáo jiě。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "嗯，他们尽管性格不同，但是有很多共同爱好。特别是同乐人好，性格也好，很有责任感。",
+          "pinyin": "ǹg， tā men jín guǎn xìng gé bù tóng， dàn shì yóu hěn duō gòng tóng ài hào。 Tè bié shì Tóng lè rén hǎo， xìng gé yé hǎo， hén yǒu zé rèn gǎn。"
+        },
+        {
+          "speaker": "刘明",
+          "hanzi": "是的，一飞也算在对的时间遇到了对的人。后边的路还很长，希望他们能一直相互理解、相互支持。",
+          "pinyin": "Shì de， Yī fēi yě suàn zài duì de shí jiān yù dào le duì de rén。 Hòu biān de lù hái hěn cháng， xī wàng tā men néng yì zhí xiāng hù lí jiě、 xiāng hù zhī chí。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "我了解同乐，更了解一飞，相信他们会一直走下去的。",
+          "pinyin": "Wó liáo jiě Tóng lè， gèng liáo jiě Yī fēi， xiāng xìn tā men huì yì zhí zǒu xià qù de。"
+        },
+        {
+          "speaker": "刘明",
+          "hanzi": "祝他们越来越幸福。",
+          "pinyin": "Zhù tā men yuè lái yuè xìng fú。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "幸福",
+          "meaningVi": "hạnh phúc",
+          "pinyin": "xìng fú"
+        },
+        {
+          "hanzi": "尽管",
+          "meaningVi": "mặc dù",
+          "pinyin": "jín guǎn"
+        },
+        {
+          "hanzi": "性格",
+          "meaningVi": "tính cách",
+          "pinyin": "xìng gé"
+        },
+        {
+          "hanzi": "共同",
+          "meaningVi": "chung, cùng nhau",
+          "pinyin": "gòng tóng"
+        },
+        {
+          "hanzi": "责任",
+          "meaningVi": "trách nhiệm",
+          "pinyin": "zé rèn"
+        },
+        {
+          "hanzi": "相互",
+          "meaningVi": "lẫn nhau",
+          "pinyin": "xiāng hù"
+        },
+        {
+          "hanzi": "理解",
+          "meaningVi": "thấu hiểu",
+          "pinyin": "lí jiě"
+        },
+        {
+          "hanzi": "支持",
+          "meaningVi": "ủng hộ",
+          "pinyin": "zhī chí"
+        }
+      ],
+      "comprehension": {
+        "prompt": "刘明希望一飞和同乐以后怎么样？",
+        "options": [
+          "多买礼物",
+          "一起出国",
+          "一起换工作",
+          "相互理解和支持"
+        ],
+        "answer": 3
+      }
+    },
+    {
+      "title": "Từ đồng nghiệp đến bạn bè",
+      "page": 100,
+      "grammar": {
+        "form": "此",
+        "explanation": "Chỉ người, việc hoặc thời điểm vừa nhắc, hay gặp trong văn viết."
+      },
+      "summaryVi": "Nhất Tuyết quen Đồng Lạc ở công ty rồi giới thiệu anh với em gái mình. Tình bạn giữa hai đồng nghiệp đã dẫn đến một mối tình đẹp.",
+      "lines": [
+        {
+          "hanzi": "王一雪比杨同乐更早进入公司。",
+          "pinyin": "Wáng Yī xué bǐ Yáng Tóng lè gèng zǎo jìn rù gōng sī。"
+        },
+        {
+          "hanzi": "杨同乐刚来不久，王一雪对他印象就非常好：人很实在，性格阳光，工作负责，表现积极……后来他们一起出了次差，此次出差，让两人熟悉了起来，从此成了好朋友。",
+          "pinyin": "Yáng Tóng lè gāng lái bù jiǔ， Wáng Yī xuě duì tā yìn xiàng jiù fēi cháng hǎo： rén hěn shí zài， xìng gé yáng guāng， gōng zuò fù zé， biǎo xiàn jī jí …… hòu lái tā men yì qǐ chū le cì chà， cǐ cì chū chāi， ràng liǎng rén shú xī le qǐ lái， cóng cǐ chéng le hǎo péng you。"
+        },
+        {
+          "hanzi": "一次聊天儿时，王一雪了解到杨同乐还没女朋友，正好自己的妹妹王一飞也没有男朋友，于是王一雪就把王一飞介绍给了他。",
+          "pinyin": "Yí cì liáo tiān ér shí， Wáng Yī xué liáo jiě dào Yáng Tóng lè hái méi nǚ péng you， zhèng hǎo zì jǐ de mèi mei Wáng Yī fēi yě méi yǒu nán péng you， yú shì Wáng Yī xuě jiù bǎ Wáng Yī fēi jiè shào gěi le tā。"
+        },
+        {
+          "hanzi": "杨同乐和王一飞认识后，很聊得来，两人之间慢慢产生了爱情，最后成了夫妻。",
+          "pinyin": "Yáng Tóng lè hé Wáng Yī fēi rèn shi hòu， hěn liáo dé lái， liǎng rén zhī jiān màn màn chǎn shēng le ài qíng， zuì hòu chéng le fū qī。"
+        },
+        {
+          "hanzi": "杨同乐说自己很幸运，和王一雪这份同事间的友情，给他带来了美好的爱情。",
+          "pinyin": "Yáng Tóng lè shuō zì jí hěn xìng yùn， hé Wáng Yī xuě zhè fèn tóng shì jiān de yǒu qíng， gěi tā dài lái le méi hǎo de ài qíng。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "印象",
+          "meaningVi": "ấn tượng",
+          "pinyin": "yìn xiàng"
+        },
+        {
+          "hanzi": "实在",
+          "meaningVi": "thật thà, thực sự",
+          "pinyin": "shí zài"
+        },
+        {
+          "hanzi": "阳光",
+          "meaningVi": "tích cực, tươi sáng",
+          "pinyin": "yáng guāng"
+        },
+        {
+          "hanzi": "负责",
+          "meaningVi": "có trách nhiệm",
+          "pinyin": "fù zé"
+        },
+        {
+          "hanzi": "积极",
+          "meaningVi": "tích cực",
+          "pinyin": "jī jí"
+        },
+        {
+          "hanzi": "此",
+          "meaningVi": "này, đây",
+          "pinyin": "cǐ"
+        },
+        {
+          "hanzi": "从此",
+          "meaningVi": "từ đó",
+          "pinyin": "cóng cǐ"
+        },
+        {
+          "hanzi": "产生",
+          "meaningVi": "nảy sinh",
+          "pinyin": "chǎn shēng"
+        },
+        {
+          "hanzi": "爱情",
+          "meaningVi": "tình yêu",
+          "pinyin": "ài qíng"
+        },
+        {
+          "hanzi": "间",
+          "meaningVi": "khoảng, giữa",
+          "pinyin": "jiān"
+        },
+        {
+          "hanzi": "友情",
+          "meaningVi": "tình bạn",
+          "pinyin": "yǒu qíng"
+        },
+        {
+          "hanzi": "美好",
+          "meaningVi": "tốt đẹp",
+          "pinyin": "méi hǎo"
+        }
+      ],
+      "comprehension": {
+        "prompt": "谁把王一飞介绍给了杨同乐？",
+        "options": [
+          "王一雪",
+          "李文",
+          "刘明",
+          "白家月"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "title": "Tình yêu",
+      "page": 102,
+      "grammar": {
+        "form": "从来",
+        "explanation": "Chỉ tình trạng từ trước tới nay, thường dùng với phủ định."
+      },
+      "summaryVi": "Gặp đúng người là sự khởi đầu. Tình cảm lâu dài cần sự vun đắp, tôn trọng, thấu hiểu và quan tâm tới cảm xúc của nhau.",
+      "lines": [
+        {
+          "hanzi": "李文在校园里遇见白家月，从此，他们的人生变得更加精彩；王一飞和杨同乐通过王一雪介绍认识后，感情越来越深，最后两人幸福地走到了一起。",
+          "pinyin": "Lǐ Wén zài xiào yuán lǐ yù jiàn Bái Jiā yuè， cóng cǐ， tā men de rén shēng biàn de gèng jiā jīng cǎi； Wáng Yī fēi hé Yáng Tóng lè tōng guò Wáng Yī xuě jiè shào rèn shi hòu， gǎn qíng yuè lái yuè shēn， zuì hòu liǎng rén xìng fú dì zǒu dào le yì qǐ。"
+        },
+        {
+          "hanzi": "在我看来，遇见爱情的方式并不重要，重要的是在合适的时间遇到了合适的人。",
+          "pinyin": "Zài wǒ kàn lái， yù jiàn ài qíng de fāng shì bìng bú zhòng yào， zhòng yào de shì zài hé shì de shí jiān yù dào le hé shì de rén。"
+        },
+        {
+          "hanzi": "遇见你，刚刚好。",
+          "pinyin": "Yù jiàn nǐ， gāng gāng hǎo。"
+        },
+        {
+          "hanzi": "不过美好的遇见只是爱的开始，爱更需要经营。",
+          "pinyin": "Bú guò méi hǎo de yù jiàn zhǐ shì ài de kāi shǐ， ài gèng xū yào jīng yíng。"
+        },
+        {
+          "hanzi": "在一段感情中，两个人要多关注对方的感受，尤其是结婚后，更要共同经营家庭，日子才能越过越好。",
+          "pinyin": "Zài yí duàn gǎn qíng zhōng， liǎng gè rén yào duō guān zhù duì fāng de gǎn shòu， yóu qí shì jié hūn hòu， gèng yào gòng tóng jīng yíng jiā tíng， rì zi cái néng yuè guò yuè hǎo。"
+        },
+        {
+          "hanzi": "爱，从来都是相互尊重、理解与支持，不是吗？",
+          "pinyin": "Ài， cóng lái dōu shì xiāng hù zūn zhòng、 lí jié yǔ zhī chí， bú shì ma？"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "人生",
+          "meaningVi": "cuộc đời",
+          "pinyin": "rén shēng"
+        },
+        {
+          "hanzi": "精彩",
+          "meaningVi": "đặc sắc",
+          "pinyin": "jīng cǎi"
+        },
+        {
+          "hanzi": "感情",
+          "meaningVi": "tình cảm",
+          "pinyin": "gǎn qíng"
+        },
+        {
+          "hanzi": "深",
+          "meaningVi": "sâu sắc",
+          "pinyin": "shēn"
+        },
+        {
+          "hanzi": "经营",
+          "meaningVi": "vun đắp, kinh doanh",
+          "pinyin": "jīng yíng"
+        },
+        {
+          "hanzi": "对方",
+          "meaningVi": "đối phương",
+          "pinyin": "duì fāng"
+        },
+        {
+          "hanzi": "感受",
+          "meaningVi": "cảm nhận",
+          "pinyin": "gǎn shòu"
+        },
+        {
+          "hanzi": "尤其",
+          "meaningVi": "đặc biệt là",
+          "pinyin": "yóu qí"
+        },
+        {
+          "hanzi": "日子",
+          "meaningVi": "ngày tháng, cuộc sống",
+          "pinyin": "rì zi"
+        },
+        {
+          "hanzi": "从来",
+          "meaningVi": "từ trước đến nay",
+          "pinyin": "cóng lái"
+        }
+      ],
+      "comprehension": {
+        "prompt": "作者认为美好的遇见是什么？",
+        "options": [
+          "结婚的全部条件",
+          "爱的开始",
+          "爱的结束",
+          "一次普通的旅行"
+        ],
+        "answer": 1
+      }
+    }
+  ],
+  "titlePinyin": "Yù jiàn nǐ， gāng gāng hǎo"
+}

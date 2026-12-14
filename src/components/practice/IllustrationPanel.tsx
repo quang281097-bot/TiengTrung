@@ -1,8 +1,10 @@
 import { hsk2Sheets } from '../../data/hsk2Sheets';
 import { hsk3Sheets } from '../../data/hsk3Sheets';
+import { hsk4Sheets } from '../../data/hsk4Sheets';
 
 type PanelProps = (
   | { level: 2; tile: readonly [keyof typeof hsk2Sheets, number] }
+  | { level: 4; tile: readonly [keyof typeof hsk4Sheets, number] }
   | { level: 3; tile: readonly [keyof typeof hsk3Sheets, number] }
 ) & {
   alt?: string;
@@ -39,7 +41,7 @@ function getFrame({ width, rows }: { width: number; rows: number[][] }, cell: nu
 
 export default function IllustrationPanel(props: PanelProps) {
   const { level, tile: [sheet, cell], rounded = false, alt = '', className = '' } = props;
-  const layout = props.level === 2 ? hsk2Sheets[props.tile[0]] : hsk3Sheets[props.tile[0]];
+  const layout = props.level === 2 ? hsk2Sheets[props.tile[0]] : props.level === 3 ? hsk3Sheets[props.tile[0]] : hsk4Sheets[props.tile[0]];
   const frame = getFrame(layout, cell, rounded, sheet === 'cast' ? 3 : 6);
   const src = sheet === 'cast' ? '/lessons/hsk1-art/cast.webp' : `/lessons/hsk${level}-art/${sheet}.webp`;
   return (

@@ -88,7 +88,16 @@ export const courseLevels: CourseLevel[] = [
       };
     }),
   },
-  { id: 'hsk4', label: 'HSK 4', href: '/learn?level=4', locked: true },
+  {
+    id: 'hsk4',
+    label: 'HSK 4',
+    href: '/lessons?level=4',
+    lessons: Array.from({ length: 20 }, (_, index) => ({
+      id: `hsk4-lesson-${index + 1}`,
+      label: `Bài ${index + 1}`,
+      href: `/learn?level=4&lesson=${index + 1}`,
+    })),
+  },
   { id: 'hsk5', label: 'HSK 5', href: '/learn?level=5', locked: true },
   { id: 'hsk6', label: 'HSK 6', href: '/learn?level=6', locked: true },
 ];
@@ -171,7 +180,7 @@ export const currentCourse = {
   title: 'HSK 1 · Nhập môn',
   lessonsDone: 0,
   lessonsTotal: 15,
-  previous: 'HSK 2 (15 bài) & HSK 3 (18 bài) đã mở · HSK 4–6 đang biên soạn',
+  previous: 'HSK 2 (15 bài), HSK 3 (18 bài) và HSK 4 (20 bài) đã mở · HSK 5–6 đang biên soạn',
   roadmapLabel: 'Tiếp tục HSK 1',
   href: '/learn?level=1&lesson=1',
 };

@@ -1,0 +1,429 @@
+{
+  "lessonNumber": 8,
+  "volume": "4A",
+  "pageRange": "083–094",
+  "titleZh": "该放松时就放松",
+  "titleVi": "Hãy thư giãn khi đến lúc cần thư giãn",
+  "sections": [
+    {
+      "title": "Cuộc hẹn cuối tuần",
+      "page": 84,
+      "grammar": {
+        "form": "不管…都／也…",
+        "explanation": "Kết quả vẫn giữ nguyên dù điều kiện thay đổi."
+      },
+      "summaryVi": "An Ni và Gia Nguyệt quyết định đi leo Vạn Lý Trường Thành vào hôm sau. An Ni nhắc bạn mang mũ vì trời sẽ nắng.",
+      "lines": [
+        {
+          "speaker": "安妮",
+          "hanzi": "家月，最近学习太紧张了，咱们明天出去放松放松吧。",
+          "pinyin": "Jiā yuè， zuì jìn xué xí tài jǐn zhāng le， zán men míng tiān chū qù fàng sōng fàng sōng ba。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "呀，正好我也想出去呢。咱们去哪儿好呢？",
+          "pinyin": "Yā， zhèng háo wó yé xiǎng chū qù ne。 Zán men qù nǎ ér hǎo ne？"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "不管去哪儿，能放松的地方都行。",
+          "pinyin": "Bù guǎn qù nǎ ér， néng fàng sōng de dì fang dōu xíng。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "郊区怎么样？",
+          "pinyin": "Jiāo qū zěn me yàng？"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "天中说，下周王老师要带咱们去郊区游玩呢。",
+          "pinyin": "Tiān zhōng shuō， xià zhōu wáng lǎo shī yào dài zán men qù jiāo qū yóu wán ne。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "是吗？那咱们明天去爬长城吧，不是说“不到长城非好汉”吗？",
+          "pinyin": "Shì ma？ Nà zán men míng tiān qù pá Cháng chéng ba， bú shì shuō “bú dào Cháng chéng fēi hǎo hàn” ma？"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "好主意！不过明天是个大晴天，外出记得戴帽子。",
+          "pinyin": "Háo zhǔ yi！ Bú guò míng tiān shì gè dà qíng tiān， wài chū jì de dài mào zi。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "紧张",
+          "meaningVi": "căng thẳng",
+          "pinyin": "jǐn zhāng"
+        },
+        {
+          "hanzi": "放松",
+          "meaningVi": "thư giãn",
+          "pinyin": "fàng sōng"
+        },
+        {
+          "hanzi": "呀",
+          "meaningVi": "ôi, ồ",
+          "pinyin": "yā"
+        },
+        {
+          "hanzi": "不管",
+          "meaningVi": "bất kể",
+          "pinyin": "bù guǎn"
+        },
+        {
+          "hanzi": "郊区",
+          "meaningVi": "ngoại ô",
+          "pinyin": "jiāo qū"
+        },
+        {
+          "hanzi": "游玩",
+          "meaningVi": "đi chơi",
+          "pinyin": "yóu wán"
+        },
+        {
+          "hanzi": "主意",
+          "meaningVi": "ý kiến, ý tưởng",
+          "pinyin": "zhǔ yi"
+        },
+        {
+          "hanzi": "外出",
+          "meaningVi": "ra ngoài",
+          "pinyin": "wài chū"
+        },
+        {
+          "hanzi": "戴",
+          "meaningVi": "đội, đeo",
+          "pinyin": "dài"
+        },
+        {
+          "hanzi": "帽子",
+          "meaningVi": "mũ",
+          "pinyin": "mào zi"
+        },
+        {
+          "hanzi": "长城",
+          "meaningVi": "Vạn Lý Trường Thành",
+          "proper": true,
+          "pinyin": "Cháng chéng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "白家月和安妮明天打算去哪儿？",
+        "options": [
+          "电影院",
+          "故宫",
+          "长城",
+          "上海"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Đi chơi ngoại ô",
+      "page": 86,
+      "grammar": {
+        "form": "…，否则…",
+        "explanation": "Nêu kết quả có thể xảy ra nếu không thực hiện điều vừa nói."
+      },
+      "summaryVi": "Đồng Lạc từng làm quá nhiều dự án và thường xuyên thức khuya. Khi biết nghỉ ngơi, anh làm việc nhanh và tốt hơn.",
+      "lines": [
+        {
+          "speaker": "李文",
+          "hanzi": "同乐哥，你们平时工作忙吗？",
+          "pinyin": "Tóng lè gē， nǐ men píng shí gōng zuò máng ma？"
+        },
+        {
+          "speaker": "杨同乐",
+          "hanzi": "挺忙的。以前我总觉得年轻时要多学多干，所以参加了公司里的很多项目，经常加班、熬夜，身体也亮起了红灯。",
+          "pinyin": "Tǐng máng de。 Yǐ qián wó zǒng jué de nián qīng shí yào duō xué duō gān， suó yǐ cān jiā le gōng sī lǐ de hěn duō xiàng mù， jīng cháng jiā bān、 áo yè， shēn tí yě liàng qǐ le hóng dēng。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "还是别给自己太大压力，否则，失去健康就不值得了。",
+          "pinyin": "Hái shi bié gěi zì jǐ tài dà yā lì， fǒu zé， shī qù jiàn kāng jiù bù zhí dé le。"
+        },
+        {
+          "speaker": "杨同乐",
+          "hanzi": "是啊，后来我就不接那么多项目了。我发现暂停下来、好好休息之后，我能把工作做得更快更好。",
+          "pinyin": "Shì a， hòu lái wǒ jiù bù jiē nà me duō xiàng mù le。 Wǒ fā xiàn zàn tíng xià lái、 háo hǎo xiū xi zhī hòu， wǒ néng bǎ gōng zuò zuò dé gèng kuài gèng hǎo。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "对，该工作时就工作，该放松时就要放松。",
+          "pinyin": "Duì， gāi gōng zuò shí jiù gōng zuò， gāi fàng sōng shí jiù yào fàng sōng。"
+        },
+        {
+          "speaker": "杨同乐",
+          "hanzi": "是的，现在我周末常来郊区，在好山好水好风景中放松自己。",
+          "pinyin": "Shì de， xiàn zài wǒ zhōu mò cháng lái jiāo qū， zài hǎo shān háo shuí hǎo fēng jǐng zhōng fàng sōng zì jǐ。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "项目",
+          "meaningVi": "dự án",
+          "pinyin": "xiàng mù"
+        },
+        {
+          "hanzi": "加班",
+          "meaningVi": "làm thêm giờ",
+          "pinyin": "jiā bān"
+        },
+        {
+          "hanzi": "熬夜",
+          "meaningVi": "thức khuya",
+          "pinyin": "áo yè"
+        },
+        {
+          "hanzi": "否则",
+          "meaningVi": "nếu không thì",
+          "pinyin": "fǒu zé"
+        },
+        {
+          "hanzi": "失去",
+          "meaningVi": "mất đi",
+          "pinyin": "shī qù"
+        },
+        {
+          "hanzi": "值得",
+          "meaningVi": "đáng",
+          "pinyin": "zhí dé"
+        },
+        {
+          "hanzi": "暂停",
+          "meaningVi": "tạm dừng",
+          "pinyin": "zàn tíng"
+        },
+        {
+          "hanzi": "之后",
+          "meaningVi": "sau đó",
+          "pinyin": "zhī hòu"
+        },
+        {
+          "hanzi": "风景",
+          "meaningVi": "phong cảnh",
+          "pinyin": "fēng jǐng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "杨同乐以前为什么身体亮起了红灯？",
+        "options": [
+          "经常加班、熬夜",
+          "不喜欢读书",
+          "每天旅游",
+          "运动太多"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "title": "Dành thời gian nghỉ ngơi",
+      "page": 88,
+      "grammar": {
+        "form": "跟…相比",
+        "explanation": "Đưa ra đối tượng làm mốc so sánh."
+      },
+      "summaryVi": "Nghỉ ngơi đầy đủ giúp cải thiện sức khỏe và hiệu suất. Đồng Lạc dành cuối tuần đi ngoại ô với bạn hoặc đọc sách ở nhà.",
+      "lines": [
+        {
+          "hanzi": "以前杨同乐总觉得自己年轻，就应该多学多干、积累经验。",
+          "pinyin": "Yǐ qián Yáng Tóng lè zǒng jué de zì jǐ nián qīng， jiù yīng gāi duō xué duō gān、 jī lěi jīng yàn。"
+        },
+        {
+          "hanzi": "很多年轻人和他想法一样。",
+          "pinyin": "Hěn duō nián qīng rén hé tā xiáng fǎ yí yàng。"
+        },
+        {
+          "hanzi": "但是，由于工作紧张，他们经常加班、熬夜，休息不够，结果工作效率下降，健康也受到了影响。",
+          "pinyin": "Dàn shì， yóu yú gōng zuò jǐn zhāng， tā men jīng cháng jiā bān、 áo yè， xiū xi bú gòu， jié guǒ gōng zuò xiào lǜ xià jiàng， jiàn kāng yě shòu dào le yíng xiǎng。"
+        },
+        {
+          "hanzi": "现在越来越多的人认识到，跟一直加班相比，休息好了再工作，效率更高。",
+          "pinyin": "Xiàn zài yuè lái yuè duō de rén rèn shi dào， gēn yì zhí jiā bān xiāng bǐ， xiū xi hǎo le zài gōng zuò， xiào lǜ gèng gāo。"
+        },
+        {
+          "hanzi": "因此，很多人开始做出改变，提醒自己减轻压力、多多放松。",
+          "pinyin": "Yīn cǐ， hěn duō rén kāi shǐ zuò chū gǎi biàn， tí xǐng zì jí jiǎn qīng yā lì、 duō duō fàng sōng。"
+        },
+        {
+          "hanzi": "比如，杨同乐周末时或者与朋友们去郊区游玩，在大自然美丽的景色中好好放松自己；或者放在家里空余的时间看看书。",
+          "pinyin": "Bǐ rú， Yáng Tóng lè zhōu mò shí huò zhé yǔ péng you men qù jiāo qū yóu wán， zài dà zì rán měi lì de jǐng sè zhōng háo hǎo fàng sōng zì jǐ； huò zhě fàng zài jiā lǐ kòng yú de shí jiān kàn kàn shū。"
+        },
+        {
+          "hanzi": "休息好了，再回去上班时，心情愉快，工作效率也更高。",
+          "pinyin": "Xiū xi hǎo le， zài huí qù shàng bān shí， xīn qíng yú kuài， gōng zuò xiào lǜ yě gèng gāo。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "效率",
+          "meaningVi": "hiệu suất",
+          "pinyin": "xiào lǜ"
+        },
+        {
+          "hanzi": "下降",
+          "meaningVi": "giảm xuống",
+          "pinyin": "xià jiàng"
+        },
+        {
+          "hanzi": "相比",
+          "meaningVi": "so với",
+          "pinyin": "xiāng bǐ"
+        },
+        {
+          "hanzi": "因此",
+          "meaningVi": "do đó",
+          "pinyin": "yīn cǐ"
+        },
+        {
+          "hanzi": "提醒",
+          "meaningVi": "nhắc nhở",
+          "pinyin": "tí xǐng"
+        },
+        {
+          "hanzi": "与",
+          "meaningVi": "với, cùng",
+          "pinyin": "yǔ"
+        },
+        {
+          "hanzi": "大自然",
+          "meaningVi": "thiên nhiên",
+          "pinyin": "dà zì rán"
+        },
+        {
+          "hanzi": "美丽",
+          "meaningVi": "xinh đẹp",
+          "pinyin": "měi lì"
+        },
+        {
+          "hanzi": "景色",
+          "meaningVi": "cảnh sắc",
+          "pinyin": "jǐng sè"
+        }
+      ],
+      "comprehension": {
+        "prompt": "休息好了再工作，效率会怎么样？",
+        "options": [
+          "更低",
+          "越来越低",
+          "完全不变",
+          "更高"
+        ],
+        "answer": 3
+      }
+    },
+    {
+      "title": "Du lịch nông thôn",
+      "page": 90,
+      "grammar": {
+        "form": "有 A 有 B",
+        "explanation": "Nhấn mạnh cùng có cả hai yếu tố."
+      },
+      "summaryVi": "Ở Bắc Kinh, cuối tuần có thể đi công viên, tham quan di tích hay đến vùng ngoại ô. Điều quan trọng là tìm được nơi giúp mình thư giãn.",
+      "lines": [
+        {
+          "hanzi": "一到周末，很多人都喜欢外出游玩。",
+          "pinyin": "Yí dào zhōu mò， hěn duō rén dōu xǐ huan wài chū yóu wán。"
+        },
+        {
+          "hanzi": "你一般去哪里呢？",
+          "pinyin": "Nǐ yì bān qù ná lǐ ne？"
+        },
+        {
+          "hanzi": "我生活在中国的首都——北京。",
+          "pinyin": "Wǒ shēng huó zài zhōng guó de shǒu dū —— běi jīng。"
+        },
+        {
+          "hanzi": "在北京，周末的时候，有人会在市区公园走走，看看眼前的美景；有人喜欢去参观长城、故宫等有名的景点，放松心情的同时，也能了解历史文化。",
+          "pinyin": "Zài běi jīng， zhōu mò de shí hou， yǒu rén huì zài shì qū gōng yuán zóu zǒu， kàn kàn yǎn qián de méi jǐng； yǒu rén xǐ huan qù cān guān Cháng chéng、 gù gōng déng yǒu míng de jíng diǎn， fàng sōng xīn qíng de tóng shí， yě néng liáo jiě lì shǐ wén huà。"
+        },
+        {
+          "hanzi": "北京交通很方便，所以我和家人更爱乘坐公交车去郊区，偶尔也会自己开车。",
+          "pinyin": "Běi jīng jiāo tōng hěn fāng biàn， suó yí wǒ hé jiā rén gèng ài chéng zuò gōng jiāo chē qù jiāo qū， óu ér yě huì zì jǐ kāi chē。"
+        },
+        {
+          "hanzi": "郊区有山有水，还有很多农家乐，吃、玩、住，都十分方便。",
+          "pinyin": "Jiāo qū yǒu shān yóu shuǐ， hái yóu hěn duō nóng jiā lè， chī、 wán、 zhù， dōu shí fēn fāng biàn。"
+        },
+        {
+          "hanzi": "在我看来，不管去哪里玩，实际上都是为了放松。",
+          "pinyin": "Zài wǒ kàn lái， bù guǎn qù ná lǐ wán， shí jì shang dōu shì wèi le fàng sōng。"
+        },
+        {
+          "hanzi": "也可以说，只要能放松，去哪儿都合适。",
+          "pinyin": "Yé ké yǐ shuō， zhǐ yào néng fàng sōng， qù nǎ ér dōu hé shì。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "首都",
+          "meaningVi": "thủ đô",
+          "pinyin": "shǒu dū"
+        },
+        {
+          "hanzi": "市区",
+          "meaningVi": "nội thành",
+          "pinyin": "shì qū"
+        },
+        {
+          "hanzi": "眼前",
+          "meaningVi": "trước mắt",
+          "pinyin": "yǎn qián"
+        },
+        {
+          "hanzi": "美景",
+          "meaningVi": "cảnh đẹp",
+          "pinyin": "méi jǐng"
+        },
+        {
+          "hanzi": "参观",
+          "meaningVi": "tham quan",
+          "pinyin": "cān guān"
+        },
+        {
+          "hanzi": "景点",
+          "meaningVi": "điểm tham quan",
+          "pinyin": "jíng diǎn"
+        },
+        {
+          "hanzi": "交通",
+          "meaningVi": "giao thông",
+          "pinyin": "jiāo tōng"
+        },
+        {
+          "hanzi": "乘坐",
+          "meaningVi": "đi bằng phương tiện",
+          "pinyin": "chéng zuò"
+        },
+        {
+          "hanzi": "十分",
+          "meaningVi": "rất, hết sức",
+          "pinyin": "shí fēn"
+        },
+        {
+          "hanzi": "实际上",
+          "meaningVi": "thực ra",
+          "pinyin": "shí jì shang"
+        },
+        {
+          "hanzi": "故宫",
+          "meaningVi": "Cố Cung",
+          "proper": true,
+          "pinyin": "Gù gōng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "作者和家人更爱怎么去郊区？",
+        "options": [
+          "坐飞机",
+          "坐船",
+          "乘坐公交车",
+          "骑马"
+        ],
+        "answer": 2
+      }
+    }
+  ],
+  "titlePinyin": "Gāi fàng sōng shí jiù fàng sōng"
+}

@@ -1,0 +1,397 @@
+{
+  "lessonNumber": 4,
+  "volume": "4A",
+  "pageRange": "035–046",
+  "titleZh": "很高兴能帮助你",
+  "titleVi": "Tôi rất vui vì có thể giúp bạn",
+  "sections": [
+    {
+      "title": "Ở ga tàu điện ngầm",
+      "page": 36,
+      "grammar": {
+        "form": "动词 + 得／不 + 了",
+        "explanation": "Cho biết có thể hay không thể hoàn thành hành động. Đọc 了 là liǎo."
+      },
+      "summaryVi": "Điện thoại Thiên Trung bị ngừng dịch vụ vì chưa đóng cước. Anh không có tiền mặt nên một người đi đường mua giúp vé tàu.",
+      "lines": [
+        {
+          "speaker": "陈天中",
+          "hanzi": "啊，我的手机停机了！怎么办啊？",
+          "pinyin": "A， wǒ de shǒu jī tíng jī le！ Zěn me bàn a？"
+        },
+        {
+          "speaker": "路人",
+          "hanzi": "你好，你看上去很着急，需要帮忙吗？",
+          "pinyin": "Ní hǎo， nǐ kàn shàng qù hěn zháo jí， xū yào bāng máng ma？"
+        },
+        {
+          "speaker": "陈天中",
+          "hanzi": "我忘了交电话费，手机停机了。我没带现金，手机没有信号，上不了网，买不了地铁票了。",
+          "pinyin": "Wǒ wàng le jiāo diàn huà fèi， shǒu jī tíng jī le。 Wǒ méi dài xiàn jīn， shǒu jī méi yǒu xìn hào， shàng bù liáo wǎng， mǎi bu liǎo dì tiě piào le。"
+        },
+        {
+          "speaker": "路人",
+          "hanzi": "你要去哪儿？我帮你买张票。",
+          "pinyin": "Nǐ yào qù nǎ ér？ Wǒ bāng ní mǎi zhāng piào。"
+        },
+        {
+          "speaker": "陈天中",
+          "hanzi": "太感谢你了，我要去北京大学站。对了，能不能告诉我你的联系方式？我想把钱还给你。",
+          "pinyin": "Tài gǎn xiè nǐ le， wǒ yào qù běi jīng dà xué zhàn。 Duì le， néng bu néng gào sù wó nǐ de lián xì fāng shì？ Wó xiáng bǎ qián huán géi nǐ。"
+        },
+        {
+          "speaker": "路人",
+          "hanzi": "别客气，很高兴能帮助你。",
+          "pinyin": "Bié kè qi， hěn gāo xìng néng bāng zhù nǐ。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "啊",
+          "meaningVi": "a, à",
+          "pinyin": "ā"
+        },
+        {
+          "hanzi": "停",
+          "meaningVi": "ngừng, dừng",
+          "pinyin": "tíng"
+        },
+        {
+          "hanzi": "交",
+          "meaningVi": "nộp, đóng",
+          "pinyin": "jiāo"
+        },
+        {
+          "hanzi": "费",
+          "meaningVi": "phí",
+          "pinyin": "fèi"
+        },
+        {
+          "hanzi": "信号",
+          "meaningVi": "tín hiệu",
+          "pinyin": "xìn hào"
+        },
+        {
+          "hanzi": "感谢",
+          "meaningVi": "cảm ơn",
+          "pinyin": "gǎn xiè"
+        },
+        {
+          "hanzi": "联系",
+          "meaningVi": "liên hệ",
+          "pinyin": "lián xì"
+        },
+        {
+          "hanzi": "方式",
+          "meaningVi": "phương thức",
+          "pinyin": "fāng shì"
+        },
+        {
+          "hanzi": "客气",
+          "meaningVi": "khách sáo",
+          "pinyin": "kè qi"
+        }
+      ],
+      "comprehension": {
+        "prompt": "陈天中的手机为什么停机了？",
+        "options": [
+          "手机没电了",
+          "手机进水了",
+          "忘了交电话费",
+          "手机掉了"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Giúp hàng xóm",
+      "page": 38,
+      "grammar": {
+        "form": "再说",
+        "explanation": "Bổ sung một lý do cho ý kiến vừa nêu."
+      },
+      "summaryVi": "Gia Nguyệt chủ động xách giúp những túi đồ nặng của người hàng xóm. Cô coi đó là cách vừa vận động vừa giúp đỡ nhau.",
+      "lines": [
+        {
+          "speaker": "白家月",
+          "hanzi": "阿姨，您怎么站在这儿不上楼？",
+          "pinyin": "Ā yí， nín zěn me zhàn zài zhè ér bú shàng lóu？"
+        },
+        {
+          "speaker": "邻居",
+          "hanzi": "我开车去超市买了不少东西，刚拿过来了一些。我先休息一会儿，再去车里拿剩下的。",
+          "pinyin": "Wǒ kāi chē qù chāo shì mǎi le bù shǎo dōng xī， gāng ná guò lái le yì xiē。 Wǒ xiān xiū xi yí huìr， zài qù chē lǐ ná shèng xià de。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "我正好要上楼，我帮您提上去吧。",
+          "pinyin": "Wǒ zhèng hǎo yào shàng lóu， wǒ bāng nín tí shàng qù ba。"
+        },
+        {
+          "speaker": "邻居",
+          "hanzi": "不用不用，这几个袋子太重了，我自己拿吧。",
+          "pinyin": "Bú yòng bu yòng， zhè jǐ gè dài zi tài zhòng le， wǒ zì jǐ ná ba。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "没事，我提着这些东西就算锻炼身体了，再说邻居之间就是要互相帮助啊。",
+          "pinyin": "Méi shì， wǒ tí zhe zhè xiē dōng xī jiù suàn duàn liàn shēn tǐ le， zài shuō lín jū zhī jiān jiù shì yào hù xiāng bāng zhù a。"
+        },
+        {
+          "speaker": "邻居",
+          "hanzi": "谢谢家月！那就辛苦你了。",
+          "pinyin": "Xiè xie Jiā yuè！ Nà jiù xīn kú nǐ le。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "剩",
+          "meaningVi": "còn lại",
+          "pinyin": "shèng"
+        },
+        {
+          "hanzi": "提",
+          "meaningVi": "xách",
+          "pinyin": "tí"
+        },
+        {
+          "hanzi": "袋子",
+          "meaningVi": "túi",
+          "pinyin": "dài zi"
+        },
+        {
+          "hanzi": "重",
+          "meaningVi": "nặng",
+          "pinyin": "zhòng"
+        },
+        {
+          "hanzi": "算",
+          "meaningVi": "tính, coi như",
+          "pinyin": "suàn"
+        },
+        {
+          "hanzi": "再说",
+          "meaningVi": "hơn nữa, vả lại",
+          "pinyin": "zài shuō"
+        },
+        {
+          "hanzi": "之间",
+          "meaningVi": "giữa",
+          "pinyin": "zhī jiān"
+        },
+        {
+          "hanzi": "互相",
+          "meaningVi": "lẫn nhau",
+          "pinyin": "hù xiāng"
+        },
+        {
+          "hanzi": "辛苦",
+          "meaningVi": "vất vả",
+          "pinyin": "xīn kǔ"
+        }
+      ],
+      "comprehension": {
+        "prompt": "白家月想帮邻居做什么？",
+        "options": [
+          "把袋子提上楼",
+          "开车去超市",
+          "买东西",
+          "找车位"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "title": "Xe đạp và xe điện",
+      "page": 40,
+      "grammar": {
+        "form": "既…又／也…",
+        "explanation": "Diễn tả hai đặc điểm cùng tồn tại."
+      },
+      "summaryVi": "Gia Nguyệt thích đi xe đạp vì tiện, tốt cho sức khỏe và môi trường. Thiên Trung tính mua xe điện để đỡ tốn sức.",
+      "lines": [
+        {
+          "hanzi": "在城市里，人们出行的方式越来越多。",
+          "pinyin": "Zài chéng shì lǐ， rén men chū xíng de fāng shì yuè lái yuè duō。"
+        },
+        {
+          "hanzi": "短距离出行时，骑自行车往往是人们常见的选择。",
+          "pinyin": "Duǎn jù lí chū xíng shí， qí zì xíng chē wáng wǎng shì rén men cháng jiàn de xuǎn zé。"
+        },
+        {
+          "hanzi": "白家月就很喜欢骑车去学校，她觉得这样既方便，又能锻炼身体，还能保护环境。",
+          "pinyin": "Bái Jiā yuè jiù hén xǐ huan qí chē qù xué xiào， tā jué de zhè yàng jì fāng biàn， yòu néng duàn liàn shēn tǐ， hái néng bǎo hù huán jìng。"
+        },
+        {
+          "hanzi": "除了骑自行车，人们还会选择骑电动车。",
+          "pinyin": "Chú le qí zì xíng chē， rén men hái huì xuǎn zé qí diàn dòng chē。"
+        },
+        {
+          "hanzi": "电动车速度快，价格不高，充电也很方便，所以越来越流行。",
+          "pinyin": "Diàn dòng chē sù dù kuài， jià gé bù gāo， chōng diàn yé hěn fāng biàn， suó yǐ yuè lái yuè liú xíng。"
+        },
+        {
+          "hanzi": "陈天中平时也骑自行车，不过为了省力气，他最近打算买一辆电动车。",
+          "pinyin": "Chén Tiān zhōng píng shí yě qí zì xíng chē， bú guò wèi le shěng lì qi， tā zuì jìn dǎ suàn mǎi yí liàng diàn dòng chē。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "出行",
+          "meaningVi": "đi lại",
+          "pinyin": "chū xíng"
+        },
+        {
+          "hanzi": "距离",
+          "meaningVi": "khoảng cách",
+          "pinyin": "jù lí"
+        },
+        {
+          "hanzi": "往往",
+          "meaningVi": "thường, thường hay",
+          "pinyin": "wáng wǎng"
+        },
+        {
+          "hanzi": "既",
+          "meaningVi": "đã, vừa",
+          "pinyin": "jì"
+        },
+        {
+          "hanzi": "电动车",
+          "meaningVi": "xe điện",
+          "pinyin": "diàn dòng chē"
+        },
+        {
+          "hanzi": "速度",
+          "meaningVi": "tốc độ",
+          "pinyin": "sù dù"
+        },
+        {
+          "hanzi": "充电",
+          "meaningVi": "sạc điện",
+          "pinyin": "chōng diàn"
+        },
+        {
+          "hanzi": "流行",
+          "meaningVi": "thịnh hành",
+          "pinyin": "liú xíng"
+        },
+        {
+          "hanzi": "省",
+          "meaningVi": "tiết kiệm",
+          "pinyin": "shěng"
+        },
+        {
+          "hanzi": "力气",
+          "meaningVi": "sức lực",
+          "pinyin": "lì qi"
+        }
+      ],
+      "comprehension": {
+        "prompt": "陈天中为什么想买电动车？",
+        "options": [
+          "为了送快递",
+          "为了省力气",
+          "为了送给朋友",
+          "为了参加比赛"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "title": "Đi tàu điện ngầm",
+      "page": 42,
+      "grammar": {
+        "form": "来得及／来不及",
+        "explanation": "Diễn tả còn kịp hay không kịp thời gian."
+      },
+      "summaryVi": "Ngoài việc đi lại, hành khách có thể mua đồ ăn, mượn ô hoặc mua hoa ở một số ga tàu điện ngầm.",
+      "lines": [
+        {
+          "hanzi": "在中国，乘客可以在不少地铁站里直接扫码购买食物和饮料，有的地铁站还提供免费借雨伞、发雨衣等服务。",
+          "pinyin": "Zài zhōng guó， chéng kè ké yǐ zài bù shǎo dì tiě zhàn lǐ zhí jiē sáo mǎ gòu mǎi shí wù hé yǐn liào， yǒu de dì tiě zhàn hái tí gōng miǎn fèi jiè yú sǎn、 fā yǔ yī děng fú wù。"
+        },
+        {
+          "hanzi": "有些地铁站附近公司比较多，工作日站里还有早餐车，没来得及吃早饭的人在这里就能买到热包子和牛奶等，省了不少时间。",
+          "pinyin": "Yǒu xiē dì tiě zhàn fù jìn gōng sī bǐ jiào duō， gōng zuò rì zhàn lǐ hái yóu zǎo cān chē， méi lái de jí chī zǎo fàn de rén zài zhè lǐ jiù néng mǎi dào rè bāo zǐ hé niú nái děng， shěng le bù shǎo shí jiān。"
+        },
+        {
+          "hanzi": "有的地铁站里甚至还有鲜花店，乘客下班时可以顺便买花送给家人。",
+          "pinyin": "Yǒu de dì tiě zhàn lǐ shèn zhì hái yǒu xiān huā diàn， chéng kè xià bān shí ké yǐ shùn biàn mǎi huā sòng gěi jiā rén。"
+        },
+        {
+          "hanzi": "这些小小的服务，不仅方便了人们的出行，也让大家的心情变得更加愉快。",
+          "pinyin": "Zhè xiē xiáo xiǎo de fú wù， bù jǐn fāng biàn le rén men de chū xíng， yě ràng dà jiā de xīn qíng biàn de gèng jiā yú kuài。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "乘客",
+          "meaningVi": "hành khách",
+          "pinyin": "chéng kè"
+        },
+        {
+          "hanzi": "购买",
+          "meaningVi": "mua",
+          "pinyin": "gòu mǎi"
+        },
+        {
+          "hanzi": "食物",
+          "meaningVi": "thức ăn",
+          "pinyin": "shí wù"
+        },
+        {
+          "hanzi": "免费",
+          "meaningVi": "miễn phí",
+          "pinyin": "miǎn fèi"
+        },
+        {
+          "hanzi": "早餐",
+          "meaningVi": "bữa sáng",
+          "pinyin": "zǎo cān"
+        },
+        {
+          "hanzi": "来得及",
+          "meaningVi": "kịp",
+          "pinyin": "lái de jí"
+        },
+        {
+          "hanzi": "鲜花",
+          "meaningVi": "hoa tươi",
+          "pinyin": "xiān huā"
+        },
+        {
+          "hanzi": "顺便",
+          "meaningVi": "nhân tiện",
+          "pinyin": "shùn biàn"
+        },
+        {
+          "hanzi": "心情",
+          "meaningVi": "tâm trạng",
+          "pinyin": "xīn qíng"
+        },
+        {
+          "hanzi": "更加",
+          "meaningVi": "càng thêm",
+          "pinyin": "gèng jiā"
+        },
+        {
+          "hanzi": "愉快",
+          "meaningVi": "vui vẻ",
+          "pinyin": "yú kuài"
+        }
+      ],
+      "comprehension": {
+        "prompt": "没来得及吃早饭的人可以在哪儿买到热包子？",
+        "options": [
+          "体育馆",
+          "地铁站里的早餐车",
+          "图书馆",
+          "医院大厅"
+        ],
+        "answer": 1
+      }
+    }
+  ],
+  "titlePinyin": "Hěn gāo xìng néng bāng zhù nǐ"
+}

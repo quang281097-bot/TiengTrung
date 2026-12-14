@@ -1,0 +1,401 @@
+{
+  "lessonNumber": 1,
+  "volume": "4A",
+  "pageRange": "001–011",
+  "titleZh": "我们来中国学习了",
+  "titleVi": "Chúng tôi đến Trung Quốc để học tập",
+  "sections": [
+    {
+      "title": "Nhập học",
+      "page": 2,
+      "grammar": {
+        "form": "任何",
+        "explanation": "Bất kỳ ai hay điều gì, thường đi với 都 hoặc 也."
+      },
+      "summaryVi": "Gia Nguyệt và Thiên Trung nộp hộ chiếu, thị thực và giấy báo nhập học. Cô giáo trao thẻ sinh viên, hẹn thứ Hai tuần sau bắt đầu học và dặn học thử hai tuần rồi mới chọn môn trên mạng.",
+      "lines": [
+        {
+          "speaker": "老师",
+          "hanzi": "你们好，欢迎来到中国留学！请把护照、签证和入学通知书给我。",
+          "pinyin": "Nǐ men hǎo， huān yíng lái dào zhōng guó liú xué！ Qíng bǎ hù zhào、 qiān zhèng hé rù xué tōng zhī shū géi wǒ。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "好的。这是我们的证件和材料。",
+          "pinyin": "Hǎo de。 Zhè shì wǒ men de zhèng jiàn hé cái liào。"
+        },
+        {
+          "hanzi": "（几分钟后。）",
+          "pinyin": "（jǐ fēn zhōng hòu。）"
+        },
+        {
+          "speaker": "老师",
+          "hanzi": "办好了，这是你们的学生证，下周一开始上课。先试听两周，然后在网上选课。",
+          "pinyin": "Bàn hǎo le， zhè shì nǐ men de xué sheng zhèng， xià zhōu yī kāi shǐ shàng kè。 Xiān shì tīng liǎng zhōu， rán hòu zài wǎng shàng xuǎn kè。"
+        },
+        {
+          "speaker": "白家月、陈天中",
+          "hanzi": "谢谢老师。",
+          "pinyin": "Xiè xie lǎo shī。"
+        },
+        {
+          "speaker": "老师",
+          "hanzi": "不客气，你们以后有任何问题都可以来找我。",
+          "pinyin": "Bú kè qi， nǐ men yǐ hòu yǒu rèn hé wèn tí dōu ké yǐ lái zháo wǒ。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "签证",
+          "meaningVi": "thị thực",
+          "pinyin": "qiān zhèng"
+        },
+        {
+          "hanzi": "入学",
+          "meaningVi": "nhập học",
+          "pinyin": "rù xué"
+        },
+        {
+          "hanzi": "通知",
+          "meaningVi": "thông báo",
+          "pinyin": "tōng zhī"
+        },
+        {
+          "hanzi": "证件",
+          "meaningVi": "giấy tờ chứng nhận",
+          "pinyin": "zhèng jiàn"
+        },
+        {
+          "hanzi": "材料",
+          "meaningVi": "tài liệu, hồ sơ",
+          "pinyin": "cái liào"
+        },
+        {
+          "hanzi": "证",
+          "meaningVi": "giấy chứng nhận",
+          "pinyin": "zhèng"
+        },
+        {
+          "hanzi": "任何",
+          "meaningVi": "bất kỳ, bất cứ",
+          "pinyin": "rèn hé"
+        }
+      ],
+      "comprehension": {
+        "prompt": "老师给白家月什么了？",
+        "options": [
+          "护照",
+          "签证",
+          "学生证",
+          "入学通知书"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Xin học bổng",
+      "page": 4,
+      "grammar": {
+        "form": "要是…就…",
+        "explanation": "Nêu giả thiết ở vế đầu và kết quả ở vế sau."
+      },
+      "summaryVi": "Hai bạn tham quan khuôn viên trường. Sinh viên có kết quả học tập tốt và thể hiện tốt có cơ hội nhận học bổng để giảm áp lực tài chính.",
+      "lines": [
+        {
+          "speaker": "陈天中",
+          "hanzi": "你看，咱们的校园真大！有图书馆、体育馆、超市，还有好几个食堂。",
+          "pinyin": "Nǐ kàn， zán men de xiào yuán zhēn dà！ Yǒu tú shū guǎn、 tǐ yù guǎn、 chāo shì， hái yóu háo jǐ gè shí táng。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "是啊，我觉得学校就像一座小城市，什么都有，方便极了。",
+          "pinyin": "Shì a， wǒ jué de xué xiào jiù xiàng yí zuò xiǎo chéng shì， shén me dōu yǒu， fāng biàn jí le。"
+        },
+        {
+          "speaker": "陈天中",
+          "hanzi": "刚才老师说，咱们可以申请奖学金，你了解过吗？",
+          "pinyin": "Gāng cái lǎo shī shuō， zán men ké yǐ shēn qíng jiǎng xué jīn， ní liáo jiě guò ma？"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "我听说过一点儿，好像成绩好、表现好的学生都有机会获得奖学金。",
+          "pinyin": "Wǒ tīng shuō guò yì diǎnr， hǎo xiàng chéng jì hǎo、 biǎo xiàn hǎo de xué sheng dōu yǒu jī huì huò dé jiǎng xué jīn。"
+        },
+        {
+          "speaker": "陈天中",
+          "hanzi": "那太好了，要是申请到奖学金，就能减轻不少经济压力。",
+          "pinyin": "Nà tài hǎo le， yào shi shēn qǐng dào jiǎng xué jīn， jiù néng jiǎn qīng bù shǎo jīng jì yā lì。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "没错，我们一起加油吧！",
+          "pinyin": "Méi cuò， wǒ men yì qǐ jiā yóu ba！"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "食堂",
+          "meaningVi": "nhà ăn",
+          "pinyin": "shí táng"
+        },
+        {
+          "hanzi": "座",
+          "meaningVi": "lượng từ cho tòa nhà, thành phố",
+          "pinyin": "zuò"
+        },
+        {
+          "hanzi": "申请",
+          "meaningVi": "xin, đăng ký",
+          "pinyin": "shēn qǐng"
+        },
+        {
+          "hanzi": "奖学金",
+          "meaningVi": "học bổng",
+          "pinyin": "jiǎng xué jīn"
+        },
+        {
+          "hanzi": "表现",
+          "meaningVi": "biểu hiện, thể hiện",
+          "pinyin": "biǎo xiàn"
+        },
+        {
+          "hanzi": "获得",
+          "meaningVi": "đạt được",
+          "pinyin": "huò dé"
+        },
+        {
+          "hanzi": "要是",
+          "meaningVi": "nếu, giả sử",
+          "pinyin": "yào shi"
+        },
+        {
+          "hanzi": "减轻",
+          "meaningVi": "giảm bớt",
+          "pinyin": "jiǎn qīng"
+        },
+        {
+          "hanzi": "经济",
+          "meaningVi": "kinh tế",
+          "pinyin": "jīng jì"
+        },
+        {
+          "hanzi": "压力",
+          "meaningVi": "áp lực",
+          "pinyin": "yā lì"
+        },
+        {
+          "hanzi": "加油",
+          "meaningVi": "cố lên",
+          "pinyin": "jiā yóu"
+        }
+      ],
+      "comprehension": {
+        "prompt": "陈天中为什么想申请奖学金？",
+        "options": [
+          "为了换学校",
+          "为了换专业",
+          "为了减轻经济压力",
+          "为了认识老师"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Du học ở Trung Quốc",
+      "page": 6,
+      "grammar": {
+        "form": "随着",
+        "explanation": "Đặt trước một sự thay đổi để nói điều gì thay đổi theo."
+      },
+      "summaryVi": "Du học sinh có thể học tiếng Trung trước khi chọn chuyên ngành. Việc học tập, nghiên cứu và tham gia hoạt động cùng sinh viên Trung Quốc giúp họ thích nghi nhanh hơn.",
+      "lines": [
+        {
+          "hanzi": "随着中国的发展，越来越多的外国学生来到中国的大学学习。",
+          "pinyin": "Suí zhe zhōng guó de fā zhǎn， yuè lái yuè duō de wài guó xué sheng lái dào zhōng guó de dà xué xué xí。"
+        },
+        {
+          "hanzi": "他们可以先上一年的中文课程，然后根据自己的兴趣和需要选择专业。",
+          "pinyin": "Tā men ké yǐ xiān shàng yì nián de zhōng wén kè chéng， rán hòu gēn jù zì jǐ de xìng qù hé xū yào xuǎn zé zhuān yè。"
+        },
+        {
+          "hanzi": "除了读本科课程，他们还可以申请读硕士研究生或者博士研究生。",
+          "pinyin": "Chú le dú běn kē kè chéng， tā men hái ké yǐ shēn qǐng dú shuò shì yán jiū shēng huò zhě bó shì yán jiū shēng。"
+        },
+        {
+          "hanzi": "在大学里，外国学生可以和中国学生一起学习、做研究、参加校园活动。",
+          "pinyin": "Zài dà xué lǐ， wài guó xué sheng ké yǐ hé zhōng guó xué sheng yì qǐ xué xí、 zuò yán jiū、 cān jiā xiào yuán huó dòng。"
+        },
+        {
+          "hanzi": "通过这些交流，外国学生能更快地适应中国的大学生活。",
+          "pinyin": "Tōng guò zhè xiē jiāo liú， wài guó xué sheng néng gèng kuài dì shì yìng zhōng guó de dà xué sheng huó。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "随着",
+          "meaningVi": "cùng với, theo",
+          "pinyin": "suí zhe"
+        },
+        {
+          "hanzi": "课程",
+          "meaningVi": "khóa học, môn học",
+          "pinyin": "kè chéng"
+        },
+        {
+          "hanzi": "专业",
+          "meaningVi": "chuyên ngành",
+          "pinyin": "zhuān yè"
+        },
+        {
+          "hanzi": "本科",
+          "meaningVi": "bậc đại học",
+          "pinyin": "běn kē"
+        },
+        {
+          "hanzi": "硕士",
+          "meaningVi": "thạc sĩ",
+          "pinyin": "shuò shì"
+        },
+        {
+          "hanzi": "研究生",
+          "meaningVi": "học viên sau đại học",
+          "pinyin": "yán jiū shēng"
+        },
+        {
+          "hanzi": "博士",
+          "meaningVi": "tiến sĩ",
+          "pinyin": "bó shì"
+        },
+        {
+          "hanzi": "研究",
+          "meaningVi": "nghiên cứu",
+          "pinyin": "yán jiū"
+        },
+        {
+          "hanzi": "活动",
+          "meaningVi": "hoạt động",
+          "pinyin": "huó dòng"
+        },
+        {
+          "hanzi": "通过",
+          "meaningVi": "thông qua",
+          "pinyin": "tōng guò"
+        },
+        {
+          "hanzi": "交流",
+          "meaningVi": "giao lưu, trao đổi",
+          "pinyin": "jiāo liú"
+        },
+        {
+          "hanzi": "适应",
+          "meaningVi": "thích nghi",
+          "pinyin": "shì yìng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "外国学生怎么能更快地适应中国的大学生活？",
+        "options": [
+          "多跟中国学生交流",
+          "少参加活动",
+          "多去图书馆",
+          "只上网课"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "title": "Chọn chuyên ngành",
+      "page": 8,
+      "grammar": {
+        "form": "一方面…另一方面…",
+        "explanation": "Trình bày hai mặt của cùng một vấn đề."
+      },
+      "summaryVi": "Thiên Trung quan tâm đến kinh tế và thương mại quốc tế. An Ni muốn học giáo dục Hán ngữ quốc tế để trở thành giáo viên.",
+      "lines": [
+        {
+          "hanzi": "很多外国学生来中国学习以前，就已经想好了自己的发展方向。",
+          "pinyin": "Hěn duō wài guó xué sheng lái zhōng guó xué xí yǐ qián， jiù yǐ jīng xiáng hǎo le zì jǐ de fā zhǎn fāng xiàng。"
+        },
+        {
+          "hanzi": "有人对经济感兴趣，希望将来在国际公司工作；有人喜欢学医，打算回国后当一名医生；还有人对教育有热情，想要成为一名教师。",
+          "pinyin": "Yǒu rén duì jīng jì gǎn xìng qù， xī wàng jiāng lái zài guó jì gōng sī gōng zuò； yǒu rén xǐ huan xué yī， dǎ suàn huí guó hòu dāng yì míng yī shēng； hái yǒu rén duì jiào yù yǒu rè qíng， xiǎng yào chéng wéi yì míng jiào shī。"
+        },
+        {
+          "hanzi": "陈天中想选择跟经济有关的专业，希望通过学习，了解更多国际贸易方面的知识。",
+          "pinyin": "Chén Tiān zhōng xiáng xuǎn zé gēn jīng jì yǒu guān de zhuān yè， xī wàng tōng guò xué xí， liáo jiě gèng duō guó jì mào yì fāng miàn de zhī shi。"
+        },
+        {
+          "hanzi": "安妮以后想做一名中文老师，所以要选择国际中文教育专业。",
+          "pinyin": "Ān nī yǐ hòu xiǎng zuò yì míng zhōng wén lǎo shī， suó yǐ yào xuǎn zé guó jì zhōng wén jiào yù zhuān yè。"
+        },
+        {
+          "hanzi": "对他们来说，来到中国留学，一方面是为了学习语言和知识，另一方面也是为将来的工作和生活做准备。",
+          "pinyin": "Duì tā men lái shuō， lái dào zhōng guó liú xué， yì fāng miàn shì wèi le xué xí yǔ yán hé zhī shi， lìng yì fāng miàn yě shì wèi jiāng lái de gōng zuò hé shēng huó zuò zhǔn bèi。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "将来",
+          "meaningVi": "tương lai",
+          "pinyin": "jiāng lái"
+        },
+        {
+          "hanzi": "国际",
+          "meaningVi": "quốc tế",
+          "pinyin": "guó jì"
+        },
+        {
+          "hanzi": "当",
+          "meaningVi": "làm, đảm nhiệm",
+          "pinyin": "dāng"
+        },
+        {
+          "hanzi": "教育",
+          "meaningVi": "giáo dục",
+          "pinyin": "jiào yù"
+        },
+        {
+          "hanzi": "成为",
+          "meaningVi": "trở thành",
+          "pinyin": "chéng wéi"
+        },
+        {
+          "hanzi": "教师",
+          "meaningVi": "giáo viên",
+          "pinyin": "jiào shī"
+        },
+        {
+          "hanzi": "贸易",
+          "meaningVi": "thương mại",
+          "pinyin": "mào yì"
+        },
+        {
+          "hanzi": "方面",
+          "meaningVi": "phương diện",
+          "pinyin": "fāng miàn"
+        },
+        {
+          "hanzi": "知识",
+          "meaningVi": "kiến thức",
+          "pinyin": "zhī shi"
+        },
+        {
+          "hanzi": "另",
+          "meaningVi": "khác, riêng",
+          "pinyin": "lìng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "安妮以后想做什么？",
+        "options": [
+          "记者",
+          "医生",
+          "律师",
+          "中文老师"
+        ],
+        "answer": 3
+      }
+    }
+  ],
+  "titlePinyin": "Wǒ men lái zhōng guó xué xí le"
+}

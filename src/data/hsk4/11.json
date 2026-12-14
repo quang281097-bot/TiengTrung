@@ -1,0 +1,444 @@
+{
+  "lessonNumber": 11,
+  "volume": "4B",
+  "pageRange": "001–012",
+  "titleZh": "活到老学到老",
+  "titleVi": "Học không bao giờ là muộn",
+  "sections": [
+    {
+      "title": "Đi dạo trong công viên",
+      "page": 2,
+      "grammar": {
+        "form": "即使…也…",
+        "explanation": "Nêu giả thiết mang tính nhượng bộ mà kết quả vẫn không đổi."
+      },
+      "summaryVi": "Khi dạo công viên, hai bạn thấy nhiều người lớn tuổi tập thể dục. Ông của Lý Văn vẫn đến lớp học máy tính mỗi tuần.",
+      "lines": [
+        {
+          "speaker": "白家月",
+          "hanzi": "这里的老年人真不少。",
+          "pinyin": "Zhè lǐ de lǎo nián rén zhēn bù shǎo。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "嗯，住在附近的老年人都会来这儿，有的散步，有的唱歌、跳舞，还有的打太极拳。",
+          "pinyin": "ǹg， zhù zài fù jìn de lǎo nián rén dōu huì lái zhè ér， yǒu de sàn bù， yǒu de chàng gē、 tiào wǔ， hái yǒu de dǎ tài jí quán。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "他们的生活真丰富，让人羡慕。",
+          "pinyin": "Tā men de shēng huó zhēn fēng fù， ràng rén xiàn mù。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "是的。有些人即使年龄大了，也坚持去老年班学习。",
+          "pinyin": "Shì de。 Yǒu xiē rén jí shǐ nián líng dà le， yě jiān chí qù lǎo nián bān xué xí。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "真是活到老学到老啊。",
+          "pinyin": "Zhēn shì huó dào lǎo xué dào lǎo a。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "对，我爷爷就每周都去老年班学电脑。他总说，老年人也要继续学习，“你看，我都七八十岁了，还上网和网友们聊天儿呢，生活一点儿都不无聊。”",
+          "pinyin": "Duì， wǒ yé ye jiù měi zhōu dōu qù lǎo nián bān xué diàn nǎo。 Tā zǒng shuō， lǎo nián rén yě yào jì xù xué xí，“nǐ kàn， wǒ dōu qī bā shí suì le， hái shàng wǎng hé wáng yǒu men liáo tiān ér ne， shēng huó yì diǎnr dōu bù wú liáo。”"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "老年",
+          "meaningVi": "tuổi già",
+          "pinyin": "lǎo nián"
+        },
+        {
+          "hanzi": "散步",
+          "meaningVi": "đi dạo",
+          "pinyin": "sàn bù"
+        },
+        {
+          "hanzi": "丰富",
+          "meaningVi": "phong phú",
+          "pinyin": "fēng fù"
+        },
+        {
+          "hanzi": "羡慕",
+          "meaningVi": "ngưỡng mộ",
+          "pinyin": "xiàn mù"
+        },
+        {
+          "hanzi": "即使",
+          "meaningVi": "cho dù",
+          "pinyin": "jí shǐ"
+        },
+        {
+          "hanzi": "活",
+          "meaningVi": "sống",
+          "pinyin": "huó"
+        },
+        {
+          "hanzi": "继续",
+          "meaningVi": "tiếp tục",
+          "pinyin": "jì xù"
+        },
+        {
+          "hanzi": "网友",
+          "meaningVi": "bạn trên mạng",
+          "pinyin": "wáng yǒu"
+        },
+        {
+          "hanzi": "无聊",
+          "meaningVi": "buồn chán",
+          "pinyin": "wú liáo"
+        },
+        {
+          "hanzi": "太极拳",
+          "meaningVi": "Thái cực quyền",
+          "proper": true,
+          "pinyin": "tài jí quán"
+        }
+      ],
+      "comprehension": {
+        "prompt": "李文的爷爷每周去老年班学什么？",
+        "options": [
+          "写字",
+          "唱歌",
+          "电脑",
+          "太极拳"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Lớp học số",
+      "page": 4,
+      "grammar": {
+        "form": "就是…也…",
+        "explanation": "Nhấn mạnh ngay cả trong tình huống ấy kết quả vẫn vậy."
+      },
+      "summaryVi": "Các bạn trao đổi về điểm danh trực tuyến, video ghi lại bài giảng và việc tự học với nguồn tài liệu trên mạng.",
+      "lines": [
+        {
+          "speaker": "安妮",
+          "hanzi": "家月，我们今天的课是在数字教室上的，感觉挺不一样的。",
+          "pinyin": "Jiā yuè， wǒ men jīn tiān de kè shì zài shù zì jiào shì shàng de， gǎn jué tǐng bù yí yàng de。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "是的，数字教室可以拍照点名，教授在线上点名，不用像线下那样一个个叫名字，特别节约时间。",
+          "pinyin": "Shì de， shù zì jiào shì ké yǐ pāi zhào diǎn míng， jiào shòu zài xiàn shàng diǎn míng， bú yòng xiàng xiàn xià nà yàng yí gè gè jiào míng zi， tè bié jié yuē shí jiān。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "最方便的是，课上没听明白时，课后还能在学校网站上找到视频记录看。",
+          "pinyin": "Zuì fāng biàn de shì， kè shàng méi tīng míng bái shí， kè hòu hái néng zài xué xiào wǎng zhàn shàng zhǎo dào shì pín jì lù kàn。"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "对，上课我都不用着急记笔记了。",
+          "pinyin": "Duì， shàng kè wǒ dōu bù yòng zháo jí jì bǐ jì le。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "不仅数字教室很方便，现在网上到处是学习资料，想查什么都能查到，自学也更方便了。",
+          "pinyin": "Bù jǐn shù zì jiào shì hěn fāng biàn， xiàn zài wǎng shàng dào chù shì xué xí zī liào， xiǎng chá shén me dōu néng chá dào， zì xué yě gèng fāng biàn le。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "是的，只要有手机或电脑，我就是不在教室，也可以学习中文，和同学一起练口语。",
+          "pinyin": "Shì de， zhǐ yào yóu shǒu jī huò diàn nǎo， wǒ jiù shì bú zài jiào shì， yé ké yǐ xué xí zhōng wén， hé tóng xué yì qǐ liàn kóu yǔ。"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "科技真是让获取知识变得简单多了。",
+          "pinyin": "Kē jì zhēn shì ràng huò qǔ zhī shi biàn de jiǎn dān duō le。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "数字",
+          "meaningVi": "kỹ thuật số",
+          "pinyin": "shù zì"
+        },
+        {
+          "hanzi": "点名",
+          "meaningVi": "điểm danh",
+          "pinyin": "diǎn míng"
+        },
+        {
+          "hanzi": "教授",
+          "meaningVi": "giáo sư",
+          "pinyin": "jiào shòu"
+        },
+        {
+          "hanzi": "线上",
+          "meaningVi": "trực tuyến",
+          "pinyin": "xiàn shàng"
+        },
+        {
+          "hanzi": "线下",
+          "meaningVi": "trực tiếp",
+          "pinyin": "xiàn xià"
+        },
+        {
+          "hanzi": "视频",
+          "meaningVi": "video",
+          "pinyin": "shì pín"
+        },
+        {
+          "hanzi": "记录",
+          "meaningVi": "ghi chép",
+          "pinyin": "jì lù"
+        },
+        {
+          "hanzi": "资料",
+          "meaningVi": "tư liệu",
+          "pinyin": "zī liào"
+        },
+        {
+          "hanzi": "自学",
+          "meaningVi": "tự học",
+          "pinyin": "zì xué"
+        },
+        {
+          "hanzi": "口语",
+          "meaningVi": "khẩu ngữ",
+          "pinyin": "kóu yǔ"
+        },
+        {
+          "hanzi": "科技",
+          "meaningVi": "khoa học công nghệ",
+          "pinyin": "kē jì"
+        },
+        {
+          "hanzi": "获取",
+          "meaningVi": "thu nhận",
+          "pinyin": "huò qǔ"
+        }
+      ],
+      "comprehension": {
+        "prompt": "白家月认为线上点名怎么样？",
+        "options": [
+          "很难操作",
+          "比较随意",
+          "节约时间",
+          "不太方便"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Thói quen của trẻ",
+      "page": 6,
+      "grammar": {
+        "form": "不是…而是…",
+        "explanation": "Bác bỏ nhận định đầu và đưa ra nhận định đúng."
+      },
+      "summaryVi": "Nhất Tuyết và Lưu Minh từng chỉ chú ý đến điểm số của con. Sau đó họ dành thời gian cho con vận động và đọc sách theo sở thích.",
+      "lines": [
+        {
+          "hanzi": "今天星期六，我们去了一雪姐姐家。",
+          "pinyin": "Jīn tiān xīng qī liù， wǒ men qù le Yī xué jiě jie jiā。"
+        },
+        {
+          "hanzi": "姐姐家的两个孩子很有礼貌，我们一进门，就马上和我们打招呼。",
+          "pinyin": "Jiě jie jiā de liǎng gè hái zi hén yóu lǐ mào， wǒ men yí jìn mén， jiù mǎ shàng hé wǒ men dǎ zhāo hu。"
+        },
+        {
+          "hanzi": "在姐姐家，我们也聊到了孩子的教育。",
+          "pinyin": "Zài jiě jie jiā， wǒ men yě liáo dào le hái zi de jiào yù。"
+        },
+        {
+          "hanzi": "姐姐说，以前他们和很多家长一样，觉得孩子上个好大学，人生才是成功的。",
+          "pinyin": "Jiě jie shuō， yǐ qián tā men hé hěn duō jiā zhǎng yí yàng， jué de hái zi shàng gè hǎo dà xué， rén shēng cái shì chéng gōng de。"
+        },
+        {
+          "hanzi": "所以，他们只关心孩子的分数，结果孩子压力特别大，每天都很不开心。",
+          "pinyin": "Suó yǐ， tā men zhī guān xīn hái zi de fēn shù， jié guǒ hái zi yā lì tè bié dà， měi tiān dōu hěn bù kāi xīn。"
+        },
+        {
+          "hanzi": "后来，他们认识到，教育的目的不是让孩子考高分，而是帮助孩子养成好习惯。",
+          "pinyin": "Hòu lái， tā men rèn shi dào， jiào yù de mù dì bú shì ràng hái zi kǎo gāo fēn， ér shì bāng zhù hái zi yǎng chéng hǎo xí guàn。"
+        },
+        {
+          "hanzi": "于是，他们做出改变，每天都给孩子留出时间外出锻炼身体，或者看些自己感兴趣的书。",
+          "pinyin": "Yú shì， tā men zuò chū gǎi biàn， měi tiān dōu gěi hái zi liú chū shí jiān wài chū duàn liàn shēn tǐ， huò zhě kàn xiē zì jí gǎn xìng qù de shū。"
+        },
+        {
+          "hanzi": "我觉得他们的做法真棒。",
+          "pinyin": "Wǒ jué de tā men de zuò fǎ zhēn bàng。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "礼貌",
+          "meaningVi": "lễ phép",
+          "pinyin": "lǐ mào"
+        },
+        {
+          "hanzi": "打招呼",
+          "meaningVi": "chào hỏi",
+          "pinyin": "dǎ zhāo hu"
+        },
+        {
+          "hanzi": "家长",
+          "meaningVi": "phụ huynh",
+          "pinyin": "jiā zhǎng"
+        },
+        {
+          "hanzi": "成功",
+          "meaningVi": "thành công",
+          "pinyin": "chéng gōng"
+        },
+        {
+          "hanzi": "分数",
+          "meaningVi": "điểm số",
+          "pinyin": "fēn shù"
+        },
+        {
+          "hanzi": "目的",
+          "meaningVi": "mục đích",
+          "pinyin": "mù dì"
+        },
+        {
+          "hanzi": "养成",
+          "meaningVi": "hình thành thói quen",
+          "pinyin": "yǎng chéng"
+        },
+        {
+          "hanzi": "留",
+          "meaningVi": "để lại",
+          "pinyin": "liú"
+        },
+        {
+          "hanzi": "做法",
+          "meaningVi": "cách làm",
+          "pinyin": "zuò fǎ"
+        },
+        {
+          "hanzi": "棒",
+          "meaningVi": "tuyệt vời",
+          "pinyin": "bàng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "王一雪和刘明认为教育的目的是什么？",
+        "options": [
+          "只让孩子考高分",
+          "不让孩子外出",
+          "帮助孩子养成好习惯",
+          "每天多考试"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Học suốt đời",
+      "page": 8,
+      "grammar": {
+        "form": "就是说",
+        "explanation": "Giải thích lại ý vừa nêu cho rõ hơn."
+      },
+      "summaryVi": "Từ lời Khổng Tử về tinh thần ham học, bài đọc kể chuyện một luật sư và người ông ngoài bảy mươi vẫn tiếp tục học điều mới.",
+      "lines": [
+        {
+          "hanzi": "“学而不厌”是两千多年前中国教育家孔子说过的话，意思是人要一直坚持学习，就是说，学习是人一生的事情，要活到老学到老。",
+          "pinyin": "“xué ér bú yàn” shì liǎng qiān duō nián qián zhōng guó jiào yù jiā kóng zǐ shuō guò de huà， yì sī shì rén yào yì zhí jiān chí xué xí， jiù shì shuō， xué xí shì rén yì shēng de shì qíng， yào huó dào lǎo xué dào lǎo。"
+        },
+        {
+          "hanzi": "在世界快速变化的今天，“学而不厌”变得更加重要。",
+          "pinyin": "Zài shì jiè kuài sù biàn huà de jīn tiān，“xué ér bú yàn” biàn de gèng jiā zhòng yào。"
+        },
+        {
+          "hanzi": "我有一位很优秀的律师朋友，他一直在学习新的法律知识。",
+          "pinyin": "Wó yǒu yí wèi hěn yōu xiù de lǜ shī péng you， tā yì zhí zài xué xí xīn de fǎ lǜ zhī shi。"
+        },
+        {
+          "hanzi": "他说，这不仅是律师的要求和责任，也是提高自己能力的重要方法。",
+          "pinyin": "Tā shuō， zhè bù jǐn shì lǜ shī de yāo qiú hé zé rèn， yě shì tí gāo zì jǐ néng lì de zhòng yào fāng fǎ。"
+        },
+        {
+          "hanzi": "同时我也认为，人就是不再工作了，坚持学习仍很重要。",
+          "pinyin": "Tóng shí wó yě rèn wéi， rén jiù shì bú zài gōng zuò le， jiān chí xué xí réng hěn zhòng yào。"
+        },
+        {
+          "hanzi": "就像我爷爷，虽然七十多岁了，每天还准时去老年大学上课，学习做网页、弹钢琴。",
+          "pinyin": "Jiù xiàng wǒ yé ye， suī rán qī shí duō suì le， měi tiān hái zhǔn shí qù lǎo nián dà xué shàng kè， xué xí zuò wǎng yè、 tán gāng qín。"
+        },
+        {
+          "hanzi": "他说，重新当一回学生，生活更有意思了，也感觉自己变年轻了。",
+          "pinyin": "Tā shuō， zhòng xīn dāng yì huí xué sheng， shēng huó gèng yǒu yì sī le， yé gǎn jué zì jǐ biàn nián qīng le。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "一生",
+          "meaningVi": "cả đời",
+          "pinyin": "yì shēng"
+        },
+        {
+          "hanzi": "快速",
+          "meaningVi": "nhanh chóng",
+          "pinyin": "kuài sù"
+        },
+        {
+          "hanzi": "优秀",
+          "meaningVi": "xuất sắc",
+          "pinyin": "yōu xiù"
+        },
+        {
+          "hanzi": "律师",
+          "meaningVi": "luật sư",
+          "pinyin": "lǜ shī"
+        },
+        {
+          "hanzi": "仍",
+          "meaningVi": "vẫn",
+          "pinyin": "réng"
+        },
+        {
+          "hanzi": "准时",
+          "meaningVi": "đúng giờ",
+          "pinyin": "zhǔn shí"
+        },
+        {
+          "hanzi": "网页",
+          "meaningVi": "trang web",
+          "pinyin": "wǎng yè"
+        },
+        {
+          "hanzi": "弹",
+          "meaningVi": "chơi nhạc cụ",
+          "pinyin": "tán"
+        },
+        {
+          "hanzi": "钢琴",
+          "meaningVi": "đàn piano",
+          "pinyin": "gāng qín"
+        },
+        {
+          "hanzi": "重新",
+          "meaningVi": "lại từ đầu",
+          "pinyin": "chóng xīn"
+        },
+        {
+          "hanzi": "孔子",
+          "meaningVi": "Khổng Tử",
+          "proper": true,
+          "pinyin": "kóng zǐ"
+        }
+      ],
+      "comprehension": {
+        "prompt": "“学而不厌”是谁说过的话？",
+        "options": [
+          "律师朋友",
+          "爷爷",
+          "孔子",
+          "李文"
+        ],
+        "answer": 2
+      }
+    }
+  ],
+  "titlePinyin": "Huó dào lǎo xué dào lǎo"
+}

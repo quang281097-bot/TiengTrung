@@ -127,6 +127,13 @@ Tra `art` trong dữ liệu bài để xác định bảng và ô. Với HSK 2 v
 
 ---
 
+### 1.3. Giáo trình HSK 4
+
+- Hai tập 4A và 4B có 10 bài mỗi tập. Bài 11 bắt đầu lại từ trang 001 của 4B. Mỗi tệp trong `src/data/hsk4/` gồm hai hội thoại, hai bài đọc và từ mới theo thứ tự từng bài khóa. Kiểm tra chữ Hán với trang sách và MP3, đặc biệt các trang có lời dịch tiếng Việt thay cho tiếng Trung.
+- Mỗi bài có 8 MP3 ở `public/audio/hsk4/`. Bài khóa thứ k dùng bản nghe 2k−1 cho nội dung và 2k cho từ mới. Giữ nguyên cả danh từ riêng. Phần `summaryVi` là tóm tắt nội dung. Các câu hỏi nghe hiểu, điền từ và chọn nghĩa phục vụ tự luyện.
+- Dùng bảng nhân vật ở mục 1.1. Xem [prompt và tranh HSK 4](docs/hsk4-illustrations.md), `Hsk4Scene.tsx` và `hsk4Sheets.ts` để xác định đúng ô tranh. Nội dung hội thoại do giáo trình quyết định. Khi sai vai nhân vật, sửa tranh.
+- Mục lục ở `/lessons?level=4`. Sau khi cập nhật, chạy `node scripts/check-hsk4.mjs`, kiểm tra lượt nghe và ôn tập theo bài. Trên cơ sở dữ liệu đã tồn tại, tệp `database/migrations/2026-12-14-hsk4.sql` đăng ký 20 bài để lưu tiến độ.
+
 ## 2. Quy trình từng bước để thêm 1 Bài học HSK mới
 
 Giả sử cần thêm **HSK 1 – Bài `N`** (ví dụ Bài 6):

@@ -1,0 +1,425 @@
+{
+  "lessonNumber": 17,
+  "volume": "4B",
+  "pageRange": "074–085",
+  "titleZh": "运动让我更健康",
+  "titleVi": "Vận động giúp tôi khỏe mạnh hơn",
+  "sections": [
+    {
+      "title": "Sau giờ làm",
+      "page": 75,
+      "grammar": {
+        "form": "你 X 你的吧",
+        "explanation": "Để người đối thoại tiếp tục làm việc của mình."
+      },
+      "summaryVi": "Đồng Lạc từ chối lời đề nghị đi nhờ xe vì còn ghé phòng tập gần cơ quan. Anh đã đăng ký hội viên để vận động thường xuyên.",
+      "lines": [
+        {
+          "speaker": "王一雪",
+          "hanzi": "下班了！同乐，我今天正好要路过你们家那边，用不用我开车送你？",
+          "pinyin": "Xià bān le！ Tóng lè， wǒ jīn tiān zhèng hǎo yào lù guò nǐ men jiā nà biān， yòng bu yòng wǒ kāi chē sòng nǐ？"
+        },
+        {
+          "speaker": "杨同乐",
+          "hanzi": "谢谢一雪姐，不过您走您的吧，我一会儿还要去一趟健身房。",
+          "pinyin": "Xiè xie Yī xué jiě， bú guò nín zǒu nín de ba， wǒ yí huìr hái yào qù yí tàng jiàn shēn fáng。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "去健身房？你什么时候开始健身的？",
+          "pinyin": "Qù jiàn shēn fáng？ Nǐ shén me shí hou kāi shǐ jiàn shēn de？"
+        },
+        {
+          "speaker": "杨同乐",
+          "hanzi": "我上个星期发现单位旁边新开了一家健身房。我最近体重增加了不少，正好想运动一下，就进去看了看。",
+          "pinyin": "Wǒ shàng gè xīng qī fā xiàn dān wèi páng biān xīn kāi le yì jiā jiàn shēn fáng。 Wǒ zuì jìn tǐ zhòng zēng jiā le bù shǎo， zhèng háo xiǎng yùn dòng yí xià， jiù jìn qù kàn le kàn。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "感觉怎么样？",
+          "pinyin": "Gǎn jué zěn me yàng？"
+        },
+        {
+          "speaker": "杨同乐",
+          "hanzi": "挺不错的。当时正好有打折活动，我就办了一张会员卡。",
+          "pinyin": "Tǐng bú cuò de。 Dāng shí zhèng háo yóu dǎ zhé huó dòng， wǒ jiù bàn le yì zhāng huì yuán kǎ。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "路过",
+          "meaningVi": "đi ngang qua",
+          "pinyin": "lù guò"
+        },
+        {
+          "hanzi": "趟",
+          "meaningVi": "chuyến, lượt",
+          "pinyin": "tàng"
+        },
+        {
+          "hanzi": "健身房",
+          "meaningVi": "phòng tập thể hình",
+          "pinyin": "jiàn shēn fáng"
+        },
+        {
+          "hanzi": "健身",
+          "meaningVi": "rèn luyện sức khỏe",
+          "pinyin": "jiàn shēn"
+        },
+        {
+          "hanzi": "体重",
+          "meaningVi": "cân nặng",
+          "pinyin": "tǐ zhòng"
+        },
+        {
+          "hanzi": "会员",
+          "meaningVi": "hội viên",
+          "pinyin": "huì yuán"
+        }
+      ],
+      "comprehension": {
+        "prompt": "杨同乐下班后还要去哪儿？",
+        "options": [
+          "电影院",
+          "健身房",
+          "超市",
+          "医院"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "title": "Gặp ở thang máy",
+      "page": 77,
+      "grammar": {
+        "form": "一 A 一 B",
+        "explanation": "Ghép hai hoạt động hoặc trạng thái đi đôi với nhau."
+      },
+      "summaryVi": "Đồng Lạc mang đồ ăn nhẹ để đi tập ngay sau giờ làm. Nghe anh kể về huấn luyện viên, Nhất Tuyết cũng muốn thử tập đúng kỹ thuật.",
+      "lines": [
+        {
+          "speaker": "王一雪",
+          "hanzi": "同乐，你晚上不吃饭就去健身，不会饿吗？",
+          "pinyin": "Tóng lè， ní wǎn shang bù chī fàn jiù qù jiàn shēn， bú huì è ma？"
+        },
+        {
+          "speaker": "杨同乐",
+          "hanzi": "我带了饼干、酸奶和果汁，一会儿吃完了再去。",
+          "pinyin": "Wǒ dài le bǐng gān、 suān nǎi hé guǒ zhī， yí huìr chī wán le zài qù。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "那你为什么不在家附近找健身房？吃完晚饭，休息一下再去，不是更好吗？",
+          "pinyin": "Nà nǐ wèi shén me bú zài jiā fù jìn zhǎo jiàn shēn fáng？ Chī wán wǎn fàn， xiū xi yí xià zài qù， bú shì gèng hǎo ma？"
+        },
+        {
+          "speaker": "杨同乐",
+          "hanzi": "离我家最近的健身房也要坐两站公交车，一来一回得半个小时，太浪费时间了。",
+          "pinyin": "Lí wǒ jiā zuì jìn de jiàn shēn fáng yě yào zuò liǎng zhàn gōng jiāo chē， yì lái yì huí děi bàn ge xiǎo shí， tài làng fèi shí jiān le。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "确实。那这家健身房的教练怎么样？",
+          "pinyin": "Què shí。 Nà zhè jiā jiàn shēn fáng de jiào liàn zěn me yàng？"
+        },
+        {
+          "speaker": "杨同乐",
+          "hanzi": "教练很热情，也非常专业，动作讲得很清楚。",
+          "pinyin": "Jiào liàn hěn rè qíng， yě fēi cháng zhuān yè， dòng zuò jiǎng dé hěn qīng chǔ。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "听你这么一说，我也想试试了。我现在都是在家看着视频练，动作不一定标准。",
+          "pinyin": "Tīng nǐ zhè me yì shuō， wó yé xiǎng shì shì le。 Wǒ xiàn zài dōu shì zài jiā kàn zhe shì pín liàn， dòng zuò bù yí dìng biāo zhǔn。"
+        },
+        {
+          "speaker": "杨同乐",
+          "hanzi": "好啊，那您也来吧。锻炼要科学，否则容易受伤。",
+          "pinyin": "Hǎo a， nà nín yě lái ba。 Duàn liàn yào kē xué， fǒu zé róng yì shòu shāng。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "饼干",
+          "meaningVi": "bánh quy",
+          "pinyin": "bǐng gān"
+        },
+        {
+          "hanzi": "酸奶",
+          "meaningVi": "sữa chua",
+          "pinyin": "suān nǎi"
+        },
+        {
+          "hanzi": "果汁",
+          "meaningVi": "nước ép trái cây",
+          "pinyin": "guǒ zhī"
+        },
+        {
+          "hanzi": "教练",
+          "meaningVi": "huấn luyện viên",
+          "pinyin": "jiào liàn"
+        },
+        {
+          "hanzi": "动作",
+          "meaningVi": "động tác",
+          "pinyin": "dòng zuò"
+        },
+        {
+          "hanzi": "科学",
+          "meaningVi": "khoa học",
+          "pinyin": "kē xué"
+        },
+        {
+          "hanzi": "受伤",
+          "meaningVi": "bị thương",
+          "pinyin": "shòu shāng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "杨同乐为什么不去家附近的健身房？",
+        "options": [
+          "会员费太高",
+          "来回太浪费时间",
+          "设备不好",
+          "没有教练"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "title": "Phòng tập",
+      "page": 79,
+      "grammar": {
+        "form": "表扬／批评 + 宾语 + 动词 + 宾语",
+        "explanation": "Đối tượng được khen hay bị phê bình cũng là chủ thể của hành động sau."
+      },
+      "summaryVi": "Phòng tập có trang thiết bị và người hướng dẫn. Sau khoảng một tháng, Đồng Lạc thấy khỏe hơn và được huấn luyện viên khen tiến bộ.",
+      "lines": [
+        {
+          "hanzi": "有人爱在操场跑步，有人喜欢通过打球锻炼身体，还有一部分人愿意去健身房健身，杨同乐就是其中之一。",
+          "pinyin": "Yǒu rén ài zài cāo cháng pǎo bù， yǒu rén xǐ huan tōng guò dǎ qiú duàn liàn shēn tǐ， hái yǒu yí bù fen rén yuàn yì qù jiàn shēn fáng jiàn shēn， Yáng Tóng lè jiù shì qí zhōng zhī yī。"
+        },
+        {
+          "hanzi": "杨同乐认为健身房火起来是因为它有很多好处——环境好、设备全，可以锻炼全身。",
+          "pinyin": "Yáng Tóng lè rèn wéi jiàn shēn fáng huó qǐ lái shì yīn wèi tā yóu hěn duō hǎo chu —— huán jìng hǎo、 shè bèi quán， ké yǐ duàn liàn quán shēn。"
+        },
+        {
+          "hanzi": "另外，健身房里一般还有专业教练，能帮助大家把动作做准确，练习的效果也更好。",
+          "pinyin": "Lìng wài， jiàn shēn fáng lǐ yì bān hái yǒu zhuān yè jiào liàn， néng bāng zhù dà jiā bǎ dòng zuò zuò zhǔn què， liàn xí de xiào guó yě gèng hǎo。"
+        },
+        {
+          "hanzi": "仅仅经过一个月左右的锻炼，杨同乐就感觉自己的身体比以前更健康了。",
+          "pinyin": "Jín jǐn jīng guò yí gè yuè zuǒ yòu de duàn liàn， Yáng Tóng lè jiù gǎn jué zì jǐ de shēn tí bí yǐ qián gèng jiàn kāng le。"
+        },
+        {
+          "hanzi": "教练也表扬他取得了很大的进步，并鼓励他坚持下去，还说随着身体越来越好，人看起来也会更帅。",
+          "pinyin": "Jiào liàn yé biǎo yáng tā qǔ dé le hěn dà de jìn bù， bìng gǔ lì tā jiān chí xià qù， hái shuō suí zhe shēn tǐ yuè lái yuè hǎo， rén kàn qǐ lái yě huì gèng shuài。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "操场",
+          "meaningVi": "sân thể thao",
+          "pinyin": "cāo chǎng"
+        },
+        {
+          "hanzi": "其中",
+          "meaningVi": "trong đó",
+          "pinyin": "qí zhōng"
+        },
+        {
+          "hanzi": "之",
+          "meaningVi": "của, trợ từ nối",
+          "pinyin": "zhī"
+        },
+        {
+          "hanzi": "火",
+          "meaningVi": "nổi tiếng, được ưa chuộng",
+          "pinyin": "huǒ"
+        },
+        {
+          "hanzi": "好处",
+          "meaningVi": "lợi ích",
+          "pinyin": "hǎo chu"
+        },
+        {
+          "hanzi": "设备",
+          "meaningVi": "thiết bị",
+          "pinyin": "shè bèi"
+        },
+        {
+          "hanzi": "全身",
+          "meaningVi": "toàn thân",
+          "pinyin": "quán shēn"
+        },
+        {
+          "hanzi": "准确",
+          "meaningVi": "chính xác",
+          "pinyin": "zhǔn què"
+        },
+        {
+          "hanzi": "仅仅",
+          "meaningVi": "chỉ",
+          "pinyin": "jín jǐn"
+        },
+        {
+          "hanzi": "表扬",
+          "meaningVi": "khen ngợi",
+          "pinyin": "biǎo yáng"
+        },
+        {
+          "hanzi": "进步",
+          "meaningVi": "tiến bộ",
+          "pinyin": "jìn bù"
+        },
+        {
+          "hanzi": "鼓励",
+          "meaningVi": "khích lệ",
+          "pinyin": "gǔ lì"
+        },
+        {
+          "hanzi": "帅",
+          "meaningVi": "đẹp trai",
+          "pinyin": "shuài"
+        }
+      ],
+      "comprehension": {
+        "prompt": "锻炼一个月后，杨同乐感觉怎么样？",
+        "options": [
+          "没有变化",
+          "比以前更累",
+          "比以前更健康",
+          "不想再运动了"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Bóng bàn",
+      "page": 81,
+      "grammar": {
+        "form": "连…也／都…，…更…",
+        "explanation": "Nêu trường hợp nổi bật để suy ra trường hợp khác càng như vậy."
+      },
+      "summaryVi": "Đội bóng bàn Trung Quốc tập luyện nghiêm ngặt để đạt thành tích cao. Bóng bàn cũng là môn thể thao phổ biến với nhiều lứa tuổi.",
+      "lines": [
+        {
+          "hanzi": "中国乒乓球队非常有名，常在各项比赛中赢得第一名，被叫作“梦之队”。",
+          "pinyin": "Zhōng guó pīng pāng qiú duì fēi cháng yǒu míng， cháng zài gè xiàng bǐ sài zhōng yíng dé dì yī míng， bèi jiào zuò “mèng zhī duì”。"
+        },
+        {
+          "hanzi": "为了不断提高自己的水平，队员们每天都要进行严格的训练。",
+          "pinyin": "Wèi le bú duàn tí gāo zì jǐ de shuǐ píng， duì yuán men měi tiān dōu yào jìn xíng yán gé de xùn liàn。"
+        },
+        {
+          "hanzi": "正因为这样，球队才能在比赛中取得更好的成绩，获得更多球迷的喜爱。",
+          "pinyin": "Zhèng yīn wèi zhè yàng， qiú duì cái néng zài bǐ sài zhōng qǔ dé gèng hǎo de chéng jì， huò dé gèng duō qiú mí de xǐ ài。"
+        },
+        {
+          "hanzi": "许多年轻的乒乓球运动员都有一个梦想，那就是进入国家队，参加世界大赛，为球队赢下比赛。",
+          "pinyin": "Xǔ duō nián qīng de pīng pāng qiú yùn dòng yuán dōu yǒu yí gè mèng xiǎng， nà jiù shì jìn rù guó jiā duì， cān jiā shì jiè dà sài， wèi qiú duì yíng xià bǐ sài。"
+        },
+        {
+          "hanzi": "在中国，除了专业运动员，喜欢打乒乓球的普通人也特别多。",
+          "pinyin": "Zài zhōng guó， chú le zhuān yè yùn dòng yuán， xǐ huan dǎ pīng pāng qiú de pǔ tōng rén yě tè bié duō。"
+        },
+        {
+          "hanzi": "连一些年龄比较大的老人都坚持打球，年轻人更是把它作为一种日常锻炼的方式。",
+          "pinyin": "Lián yì xiē nián líng bǐ jiào dà de lǎo rén dōu jiān chí dǎ qiú， nián qīng rén gèng shì bǎ tā zuò wéi yì zhǒng rì cháng duàn liàn de fāng shì。"
+        },
+        {
+          "hanzi": "可以说，乒乓球是中国人生活中最常见的运动之一。",
+          "pinyin": "Ké yǐ shuō， pīng pāng qiú shì zhōng guó rén shēng huó zhōng zuì cháng jiàn de yùn dòng zhī yī。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "乒乓球",
+          "meaningVi": "bóng bàn",
+          "pinyin": "pīng pāng qiú"
+        },
+        {
+          "hanzi": "队",
+          "meaningVi": "đội",
+          "pinyin": "duì"
+        },
+        {
+          "hanzi": "项",
+          "meaningVi": "hạng mục",
+          "pinyin": "xiàng"
+        },
+        {
+          "hanzi": "赢得",
+          "meaningVi": "giành được",
+          "pinyin": "yíng dé"
+        },
+        {
+          "hanzi": "叫作",
+          "meaningVi": "gọi là",
+          "pinyin": "jiào zuò"
+        },
+        {
+          "hanzi": "梦",
+          "meaningVi": "giấc mơ",
+          "pinyin": "mèng"
+        },
+        {
+          "hanzi": "不断",
+          "meaningVi": "liên tục",
+          "pinyin": "bú duàn"
+        },
+        {
+          "hanzi": "队员",
+          "meaningVi": "thành viên đội",
+          "pinyin": "duì yuán"
+        },
+        {
+          "hanzi": "训练",
+          "meaningVi": "huấn luyện",
+          "pinyin": "xùn liàn"
+        },
+        {
+          "hanzi": "球队",
+          "meaningVi": "đội bóng",
+          "pinyin": "qiú duì"
+        },
+        {
+          "hanzi": "球迷",
+          "meaningVi": "người hâm mộ",
+          "pinyin": "qiú mí"
+        },
+        {
+          "hanzi": "梦想",
+          "meaningVi": "ước mơ",
+          "pinyin": "mèng xiǎng"
+        },
+        {
+          "hanzi": "大赛",
+          "meaningVi": "giải đấu lớn",
+          "pinyin": "dà sài"
+        },
+        {
+          "hanzi": "赢",
+          "meaningVi": "chiến thắng",
+          "pinyin": "yíng"
+        },
+        {
+          "hanzi": "连",
+          "meaningVi": "ngay cả",
+          "pinyin": "lián"
+        }
+      ],
+      "comprehension": {
+        "prompt": "中国乒乓球队被叫作什么？",
+        "options": [
+          "明星队",
+          "梦之队",
+          "青年队",
+          "快乐队"
+        ],
+        "answer": 1
+      }
+    }
+  ],
+  "titlePinyin": "Yùn dòng ràng wǒ gèng jiàn kāng"
+}

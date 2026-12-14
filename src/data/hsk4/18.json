@@ -1,0 +1,415 @@
+{
+  "lessonNumber": 18,
+  "volume": "4B",
+  "pageRange": "086–098",
+  "titleZh": "科技改变生活",
+  "titleVi": "Khoa học công nghệ thay đổi cuộc sống",
+  "sections": [
+    {
+      "title": "Xe đạp dùng chung",
+      "page": 87,
+      "grammar": {
+        "form": "数词 + 形容词 + 量词",
+        "explanation": "Đặt tính từ giữa số từ và lượng từ để nhấn mạnh quy mô."
+      },
+      "summaryVi": "An Ni kết hợp xe buýt với xe đạp dùng chung. Thiên Trung giải thích cách quét mã và đăng ký sử dụng xe.",
+      "lines": [
+        {
+          "speaker": "白家月",
+          "hanzi": "安妮，我们在这儿呢。",
+          "pinyin": "Ān nī， wǒ men zài zhè ér ne。"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "天中、家月，你们猜我是怎么过来的？",
+          "pinyin": "Tiān zhōng、 Jiā yuè， nǐ men cāi wǒ shì zěn me guò lái de？"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "坐公交车吗？",
+          "pinyin": "Zuò gōng jiāo chē ma？"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "我先坐的公交车，然后骑共享单车，快到那边那个出口时又推了一小段。",
+          "pinyin": "Wǒ xiān zuò de gōng jiāo chē， rán hòu qí gòng xiǎng dān chē， kuài dào nà biān nà ge chū kǒu shí yòu tuī le yì xiǎo duàn。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "我看很多人都骑共享单车，我还没骑过呢。",
+          "pinyin": "Wǒ kàn hěn duō rén dōu qí gòng xiǎng dān chē， wǒ hái méi qí guò ne。"
+        },
+        {
+          "speaker": "陈天中",
+          "hanzi": "我骑过，很方便的。第一次骑的时候，你打开微信，对着共享单车上的二维码扫一下，在App上完成注册就可以了，怎么使用、费用标准什么的App上都有说明。",
+          "pinyin": "Wǒ qí guò， hěn fāng biàn de。 Dì yī cì qí de shí hou， ní dǎ kāi wēi xìn， duì zhe gòng xiǎng dān chē shàng de èr wéi má sǎo yí xià， zài App shàng wán chéng zhù cè jiù ké yǐ le， zěn me shǐ yòng、 fèi yòng biāo zhǔn shén me de App shàng dōu yǒu shuō míng。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "好啊！哪天我出去办事时也试试。",
+          "pinyin": "Hǎo a！ Nǎ tiān wǒ chū qù bàn shì shí yě shì shì。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "猜",
+          "meaningVi": "đoán",
+          "pinyin": "cāi"
+        },
+        {
+          "hanzi": "共享单车",
+          "meaningVi": "xe đạp dùng chung",
+          "pinyin": "gòng xiǎng dān chē"
+        },
+        {
+          "hanzi": "出口",
+          "meaningVi": "lối ra",
+          "pinyin": "chū kǒu"
+        },
+        {
+          "hanzi": "推",
+          "meaningVi": "đẩy, dắt",
+          "pinyin": "tuī"
+        },
+        {
+          "hanzi": "对",
+          "meaningVi": "hướng về",
+          "pinyin": "duì"
+        },
+        {
+          "hanzi": "二维码",
+          "meaningVi": "mã QR",
+          "pinyin": "èr wéi mǎ"
+        },
+        {
+          "hanzi": "注册",
+          "meaningVi": "đăng ký",
+          "pinyin": "zhù cè"
+        },
+        {
+          "hanzi": "费用",
+          "meaningVi": "chi phí",
+          "pinyin": "fèi yòng"
+        },
+        {
+          "hanzi": "说明",
+          "meaningVi": "hướng dẫn, giải thích",
+          "pinyin": "shuō míng"
+        },
+        {
+          "hanzi": "办事",
+          "meaningVi": "giải quyết công việc",
+          "pinyin": "bàn shì"
+        }
+      ],
+      "comprehension": {
+        "prompt": "安妮下公交车后又骑了什么？",
+        "options": [
+          "电动车",
+          "自己的自行车",
+          "摩托车",
+          "共享单车"
+        ],
+        "answer": 3
+      }
+    },
+    {
+      "title": "Trong quán cà phê",
+      "page": 89,
+      "grammar": {
+        "form": "主语 + 让／叫 + 宾语 + 动词 + 其他成分",
+        "explanation": "Nêu người hoặc vật chịu tác động rồi chỉ ra tác nhân."
+      },
+      "summaryVi": "Nhóm An Ni làm video giới thiệu món ăn Trung Quốc với Tiểu Ngữ đóng vai đầu bếp. Video được nhiều lượt thích nên nhóm muốn làm tiếp.",
+      "lines": [
+        {
+          "speaker": "安妮",
+          "hanzi": "差点儿忘了，我给你们看个短视频。",
+          "pinyin": "Chà diǎnr wàng le， wó géi nǐ men kàn gè duǎn shì pín。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "啊？你们拍的？真不错！",
+          "pinyin": "A？ Nǐ men pāi de？ Zhēn bú cuò！"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "对！前段时间老师留了个作业，叫各个小组拍个短视频，介绍中国美食。我们小组讨论后决定，由AI小语演厨师，做出中国各地的著名小吃。拍完后，老师说很不错。",
+          "pinyin": "Duì！ Qián duàn shí jiān lǎo shī liú le gè zuò yè， jiào gè gè xiáo zǔ pāi gè duǎn shì pín， jiè shào zhōng guó měi shí。 Wǒ men xiáo zú tǎo lùn hòu jué dìng， yóu AI xiáo yú yǎn chú shī， zuò chū zhōng guó gè dì de zhù míng xiǎo chī。 Pāi wán hòu， lǎo shī shuō hěn bú cuò。"
+        },
+        {
+          "speaker": "陈天中",
+          "hanzi": "嗯，语言也很幽默！",
+          "pinyin": "ǹg， yǔ yán yé hěn yōu mò！"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "后来这个视频让我同学放到了互联网上，很多人都来点赞。",
+          "pinyin": "Hòu lái zhè ge shì pín ràng wǒ tóng xué fàng dào le hù lián wǎng shàng， hěn duō rén dōu lái diǎn zàn。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "看来大家都喜欢这个视频。",
+          "pinyin": "Kàn lái dà jiā dōu xǐ huan zhè ge shì pín。"
+        },
+        {
+          "speaker": "安妮",
+          "hanzi": "后边我们打算拍第二个、第三个，让小语带大家到中国各地走一走、看一看。",
+          "pinyin": "Hòu biān wǒ men dǎ suàn pāi dì èr gè、 dì sān gè， ràng xiáo yǔ dài dà jiā dào zhōng guó gè dì zǒu yi zǒu、 kàn yi kàn。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "差点儿",
+          "meaningVi": "suýt nữa",
+          "pinyin": "chà diǎnr"
+        },
+        {
+          "hanzi": "拍",
+          "meaningVi": "quay, chụp",
+          "pinyin": "pāi"
+        },
+        {
+          "hanzi": "各个",
+          "meaningVi": "từng, mỗi",
+          "pinyin": "gè gè"
+        },
+        {
+          "hanzi": "小组",
+          "meaningVi": "nhóm nhỏ",
+          "pinyin": "xiáo zǔ"
+        },
+        {
+          "hanzi": "讨论",
+          "meaningVi": "thảo luận",
+          "pinyin": "tǎo lùn"
+        },
+        {
+          "hanzi": "演",
+          "meaningVi": "diễn, đóng vai",
+          "pinyin": "yǎn"
+        },
+        {
+          "hanzi": "厨师",
+          "meaningVi": "đầu bếp",
+          "pinyin": "chú shī"
+        },
+        {
+          "hanzi": "各地",
+          "meaningVi": "các nơi",
+          "pinyin": "gè dì"
+        },
+        {
+          "hanzi": "著名",
+          "meaningVi": "nổi tiếng",
+          "pinyin": "zhù míng"
+        },
+        {
+          "hanzi": "小吃",
+          "meaningVi": "món ăn vặt",
+          "pinyin": "xiǎo chī"
+        },
+        {
+          "hanzi": "互联网",
+          "meaningVi": "Internet",
+          "pinyin": "hù lián wǎng"
+        },
+        {
+          "hanzi": "点赞",
+          "meaningVi": "bấm thích",
+          "pinyin": "diǎn zàn"
+        }
+      ],
+      "comprehension": {
+        "prompt": "短视频里谁演厨师？",
+        "options": [
+          "李文",
+          "AI小语",
+          "白家月",
+          "陈天中"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "title": "Công nghệ và đời sống",
+      "page": 91,
+      "grammar": {
+        "form": "到底",
+        "explanation": "Nhấn mạnh điều người nói muốn biết chính xác."
+      },
+      "summaryVi": "Ba bạn bàn về ảnh hưởng của công nghệ tới đời sống, từ xe đạp dùng chung đến kính AI, máy in 3D và cách làm video bằng điện thoại.",
+      "lines": [
+        {
+          "hanzi": "安妮骑共享单车到了白家月、陈天中的学校，三人从共享单车聊到AI眼镜和3D打印机，从绿色经济聊到上门经济。",
+          "pinyin": "Ān nī qí gòng xiǎng dān chē dào le Bái Jiā yuè、 Chén Tiān zhōng de xué xiào， sān rén cóng gòng xiǎng dān chē liáo dào AI yǎn jìng hé 3D dǎ yìn jī， cóng lǜ sè jīng jì liáo dào shàng mén jīng jì。"
+        },
+        {
+          "hanzi": "科技到底对世界产生了怎样的影响？",
+          "pinyin": "Kē jì dào dǐ duì shì jiè chǎn shēng le zěn yàng de yíng xiǎng？"
+        },
+        {
+          "hanzi": "他们都认为，科技确实改变了人们的生活。",
+          "pinyin": "Tā men dōu rèn wéi， kē jì què shí gǎi biàn le rén men de shēng huó。"
+        },
+        {
+          "hanzi": "接着，安妮给大家看了她和同学们拍的短视频。",
+          "pinyin": "Jiē zhe， Ān nī gěi dà jiā kàn le tā hé tóng xué men pāi de duǎn shì pín。"
+        },
+        {
+          "hanzi": "安妮说，短视频是用手机拍的，他们装了一些免费的App，仅用几天就拍完了。",
+          "pinyin": "Ān nī shuō， duǎn shì pín shì yòng shǒu jī pāi de， tā men zhuāng le yì xiē miǎn fèi de App， jǐn yòng jǐ tiān jiù pāi wán le。"
+        },
+        {
+          "hanzi": "视频里，小语做的小吃丰富多样，看起来好吃极了。",
+          "pinyin": "Shì pín lǐ， xiáo yǔ zuò de xiǎo chī fēng fù duō yàng， kàn qǐ lái hǎo chī jí le。"
+        },
+        {
+          "hanzi": "短视频推出后，大家认为非常精彩，白家月和陈天中看后也特别喜欢，并且表示支持他们拍更多的视频。",
+          "pinyin": "Duǎn shì pín tuī chū hòu， dà jiā rèn wéi fēi cháng jīng cǎi， Bái Jiā yuè hé Chén Tiān zhōng kàn hòu yě tè bié xǐ huan， bìng qié biǎo shì zhī chí tā men pāi gèng duō de shì pín。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "AI眼镜",
+          "meaningVi": "kính AI",
+          "pinyin": "AI yǎn jìng"
+        },
+        {
+          "hanzi": "3D打印机",
+          "meaningVi": "máy in 3D",
+          "pinyin": "3D dǎ yìn jī"
+        },
+        {
+          "hanzi": "上门",
+          "meaningVi": "đến tận nhà",
+          "pinyin": "shàng mén"
+        },
+        {
+          "hanzi": "到底",
+          "meaningVi": "rốt cuộc",
+          "pinyin": "dào dǐ"
+        },
+        {
+          "hanzi": "仅",
+          "meaningVi": "chỉ, riêng",
+          "pinyin": "jǐn"
+        },
+        {
+          "hanzi": "多样",
+          "meaningVi": "đa dạng",
+          "pinyin": "duō yàng"
+        },
+        {
+          "hanzi": "推出",
+          "meaningVi": "ra mắt",
+          "pinyin": "tuī chū"
+        }
+      ],
+      "comprehension": {
+        "prompt": "安妮和同学们用什么拍短视频？",
+        "options": [
+          "AI眼镜",
+          "打印机",
+          "手机",
+          "专业摄影机"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Dịch vụ tận nhà",
+      "page": 93,
+      "grammar": {
+        "form": "…，然而…",
+        "explanation": "Nối hai ý tương phản, thường dùng trong văn viết."
+      },
+      "summaryVi": "Dịch vụ đặt trước qua mạng giúp cô Triệu có người đến chăm mèo khi đi công tác. Bài đọc cũng đề cập yêu cầu nâng cao chất lượng dịch vụ.",
+      "lines": [
+        {
+          "hanzi": "随着互联网技术的发展，现在又出现了一种新的服务方式——上门经济，就是预约者通过网上预约，让服务人员在合适的时间到家里或者约好的地点服务，服务内容有上门做饭、照顾小动物、取东西等。",
+          "pinyin": "Suí zhe hù lián wǎng jì shù de fā zhǎn， xiàn zài yòu chū xiàn le yì zhǒng xīn de fú wù fāng shì —— shàng mén jīng jì， jiù shì yù yuē zhě tōng guò wǎng shàng yù yuē， ràng fú wù rén yuán zài hé shì de shí jiān dào jiā lǐ huò zhě yuē hǎo de dì diǎn fú wù， fú wù nèi róng yǒu shàng mén zuò fàn、 zhào gù xiǎo dòng wù、 qǔ dōng xī děng。"
+        },
+        {
+          "hanzi": "赵女士养了一只猫，由于工作等原因，她需要经常出差，然而又很担心猫的安全。",
+          "pinyin": "Zhào nǚ shì yǎng le yì zhī māo， yóu yú gōng zuò děng yuán yīn， tā xū yào jīng cháng chū chāi， rán ér yòu hěn dān xīn māo de ān quán。"
+        },
+        {
+          "hanzi": "有了上门服务后，她觉得方便多了，不必再找亲戚帮忙。",
+          "pinyin": "Yǒu le shàng mén fú wù hòu， tā jué de fāng biàn duō le， bú bì zài zhǎo qīn qi bāng máng。"
+        },
+        {
+          "hanzi": "每次出差，在网上预约并支付费用后，服务人员就会按她提出的要求上门照顾小猫，大大减轻了她的压力，赵女士也特别满意。",
+          "pinyin": "Měi cì chū chāi， zài wǎng shàng yù yuē bìng zhī fù fèi yòng hòu， fú wù rén yuán jiù huì àn tā tí chū de yāo qiú shàng mén zhào gù xiǎo māo， dà dà jiǎn qīng le tā de yā lì， zhào nǚ shì yě tè bié mǎn yì。"
+        },
+        {
+          "hanzi": "当然，上门经济也有一些问题，特别是现有服务人员有些还不够专业，需要重新学习，提高服务质量。",
+          "pinyin": "Dāng rán， shàng mén jīng jì yé yǒu yì xiē wèn tí， tè bié shì xiàn yǒu fú wù rén yuán yǒu xiē hái bú gòu zhuān yè， xū yào chóng xīn xué xí， tí gāo fú wù zhì liàng。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "预约",
+          "meaningVi": "đặt trước",
+          "pinyin": "yù yuē"
+        },
+        {
+          "hanzi": "取",
+          "meaningVi": "lấy",
+          "pinyin": "qǔ"
+        },
+        {
+          "hanzi": "原因",
+          "meaningVi": "nguyên nhân",
+          "pinyin": "yuán yīn"
+        },
+        {
+          "hanzi": "然而",
+          "meaningVi": "tuy nhiên",
+          "pinyin": "rán ér"
+        },
+        {
+          "hanzi": "不必",
+          "meaningVi": "không cần",
+          "pinyin": "bú bì"
+        },
+        {
+          "hanzi": "亲戚",
+          "meaningVi": "họ hàng",
+          "pinyin": "qīn qi"
+        },
+        {
+          "hanzi": "按",
+          "meaningVi": "theo, dựa vào",
+          "pinyin": "àn"
+        },
+        {
+          "hanzi": "提出",
+          "meaningVi": "đưa ra, đề xuất",
+          "pinyin": "tí chū"
+        },
+        {
+          "hanzi": "大大",
+          "meaningVi": "rất nhiều",
+          "pinyin": "dà dà"
+        },
+        {
+          "hanzi": "现有",
+          "meaningVi": "hiện có",
+          "pinyin": "xiàn yǒu"
+        }
+      ],
+      "comprehension": {
+        "prompt": "赵女士出差时，服务人员上门做什么？",
+        "options": [
+          "修电脑",
+          "打扫教室",
+          "做晚饭",
+          "照顾小猫"
+        ],
+        "answer": 3
+      }
+    }
+  ],
+  "titlePinyin": "Kē jì gǎi biàn shēng huó"
+}

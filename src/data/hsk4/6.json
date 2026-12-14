@@ -1,0 +1,423 @@
+{
+  "lessonNumber": 6,
+  "volume": "4A",
+  "pageRange": "059–070",
+  "titleZh": "我陪你去看病",
+  "titleVi": "Tôi sẽ đi cùng bạn đi khám bệnh",
+  "sections": [
+    {
+      "title": "Gọi điện khi bị ốm",
+      "page": 60,
+      "grammar": {
+        "form": "厉害",
+        "explanation": "Diễn tả mức độ mạnh, nghiêm trọng hoặc năng lực nổi bật."
+      },
+      "summaryVi": "Gia Nguyệt bị sốt và ho nhiều. Vì cô chưa từng đi khám ở Trung Quốc, Lý Văn đề nghị đến đón, đi cùng và giúp phiên dịch.",
+      "lines": [
+        {
+          "speaker": "白家月",
+          "hanzi": "喂，李文，我身体不舒服。",
+          "pinyin": "Wèi， Lǐ Wén， wǒ shēn tǐ bù shū fú。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "你怎么了？听你的声音，好像感冒了。",
+          "pinyin": "Ní zěn me le？ Tīng nǐ de shēng yīn， hǎo xiàng gǎn mào le。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "对，我还发烧，一直咳嗽，咳得很厉害。",
+          "pinyin": "Duì， wǒ hái fā shāo， yì zhí ké sou， hāi dé hěn lì hài。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "那挺严重的，最好赶快去医院检查一下。",
+          "pinyin": "Nà tǐng yán zhòng de， zuì háo gǎn kuài qù yī yuàn jiǎn chá yí xià。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "我也这么想，不过我来中国后还没有去过医院，不知道怎么在中国的医院看病。",
+          "pinyin": "Wó yě zhè me xiǎng， bú guò wǒ lái zhōng guó hòu hái méi yǒu qù guò yī yuàn， bù zhī dào zěn me zài zhōng guó de yī yuàn kàn bìng。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "没关系，我陪你一起去，还能帮你翻译。你在家等一下，我现在就去接你。",
+          "pinyin": "Méi guān xi， wǒ péi nǐ yì qǐ qù， hái néng bāng nǐ fān yì。 Nǐ zài jiā děng yí xià， wǒ xiàn zài jiù qù jiē nǐ。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "太好了！有你陪着，我就放心多了。",
+          "pinyin": "Tài hǎo le！ Yóu nǐ péi zhe， wǒ jiù fàng xīn duō le。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "咳嗽",
+          "meaningVi": "ho",
+          "pinyin": "ké sou"
+        },
+        {
+          "hanzi": "咳",
+          "meaningVi": "ho, húng hắng",
+          "pinyin": "ké"
+        },
+        {
+          "hanzi": "严重",
+          "meaningVi": "nghiêm trọng",
+          "pinyin": "yán zhòng"
+        },
+        {
+          "hanzi": "厉害",
+          "meaningVi": "dữ dội",
+          "pinyin": "lì hài"
+        },
+        {
+          "hanzi": "赶快",
+          "meaningVi": "nhanh lên",
+          "pinyin": "gǎn kuài"
+        },
+        {
+          "hanzi": "陪",
+          "meaningVi": "đi cùng",
+          "pinyin": "péi"
+        },
+        {
+          "hanzi": "翻译",
+          "meaningVi": "phiên dịch, dịch",
+          "pinyin": "fān yì"
+        }
+      ],
+      "comprehension": {
+        "prompt": "谁要陪白家月去医院？",
+        "options": [
+          "李文",
+          "刘明",
+          "安妮",
+          "陈天中"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "title": "Ở bệnh viện",
+      "page": 62,
+      "grammar": {
+        "form": "（没）有什么（好）X 的",
+        "explanation": "Nhấn mạnh có hoặc không có lý do để làm gì."
+      },
+      "summaryVi": "Y tá hướng dẫn Lý Văn điền thông tin của Gia Nguyệt và mang hộ chiếu đi đăng ký khám. Cô ngồi đợi ở sảnh.",
+      "lines": [
+        {
+          "speaker": "李文",
+          "hanzi": "护士，您好，我的这位外国朋友生病了，第一次来这里看病，需要怎么做？",
+          "pinyin": "Hù shì， nín hǎo， wǒ de zhè wèi wài guó péng you shēng bìng le， dì yī cì lái zhè lǐ kàn bìng， xū yào zěn me zuò？"
+        },
+        {
+          "speaker": "护士",
+          "hanzi": "请在这张表上写上病人的姓名、性别、国籍、年龄、电话号码和家庭地址。",
+          "pinyin": "Qǐng zài zhè zhāng biǎo shàng xiě shàng bìng rén de xìng míng、 xìng bié、 guó jí、 nián líng、 diàn huà hào mǎ hé jiā tíng dì zhǐ。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "我写好了，您看看，这样可以吗？",
+          "pinyin": "Wó xié hǎo le， nín kàn kàn， zhè yàng ké yǐ ma？"
+        },
+        {
+          "speaker": "护士",
+          "hanzi": "没问题，您拿着病人的护照去挂号吧。",
+          "pinyin": "Méi wèn tí， nín ná zhe bìng rén de hù zhào qù guà hào ba。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "家月，我去排队挂号，你先在大厅休息，别着急。",
+          "pinyin": "Jiā yuè， wǒ qù pái duì guà hào， nǐ xiān zài dà tīng xiū xi， bié zháo jí。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "好的，真是太谢谢你了！",
+          "pinyin": "Hǎo de， zhēn shì tài xiè xie nǐ le！"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "你跟我有什么好客气的。",
+          "pinyin": "Nǐ gēn wó yǒu shén me hào kè qi de。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "护士",
+          "meaningVi": "y tá",
+          "pinyin": "hù shì"
+        },
+        {
+          "hanzi": "表",
+          "meaningVi": "bảng, mẫu đơn",
+          "pinyin": "biǎo"
+        },
+        {
+          "hanzi": "性别",
+          "meaningVi": "giới tính",
+          "pinyin": "xìng bié"
+        },
+        {
+          "hanzi": "国籍",
+          "meaningVi": "quốc tịch",
+          "pinyin": "guó jí"
+        },
+        {
+          "hanzi": "家庭",
+          "meaningVi": "gia đình",
+          "pinyin": "jiā tíng"
+        },
+        {
+          "hanzi": "地址",
+          "meaningVi": "địa chỉ",
+          "pinyin": "dì zhǐ"
+        },
+        {
+          "hanzi": "挂号",
+          "meaningVi": "đăng ký khám bệnh",
+          "pinyin": "guà hào"
+        },
+        {
+          "hanzi": "排队",
+          "meaningVi": "xếp hàng",
+          "pinyin": "pái duì"
+        },
+        {
+          "hanzi": "大厅",
+          "meaningVi": "đại sảnh",
+          "pinyin": "dà tīng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "护士让李文拿什么去挂号？",
+        "options": [
+          "病人的机票",
+          "病人的护照",
+          "自己的名片",
+          "自己的学生证"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "title": "Lời dặn của bác sĩ",
+      "page": 64,
+      "grammar": {
+        "form": "偶尔",
+        "explanation": "Chỉ việc thỉnh thoảng mới xảy ra."
+      },
+      "summaryVi": "Sau khi khám, Gia Nguyệt được xác định mắc cúm. Cô làm theo lời dặn của bác sĩ và thấy đỡ hơn vào sáng hôm sau.",
+      "lines": [
+        {
+          "hanzi": "下午白家月去看病了，她告诉医生，自己平时身体不错，偶尔才会生一次病。",
+          "pinyin": "Xià wǔ Bái Jiā yuè qù kàn bìng le， tā gào sù yī shēng， zì jǐ píng shí shēn tǐ bú cuò， óu ěr cái huì shēng yí cì bìng。"
+        },
+        {
+          "hanzi": "这次她病得很厉害，头也一直疼，身上一点儿力气都没有。",
+          "pinyin": "Zhè cì tā bìng dé hěn lì hài， tóu yě yì zhí téng， shēn shàng yì diǎnr lì qi dōu méi yǒu。"
+        },
+        {
+          "hanzi": "医生给她做了检查，检查结果出来后，发现她得了比较严重的流行性感冒。",
+          "pinyin": "Yī shēng gěi tā zuò le jiǎn chá， jiǎn chá jié guǒ chū lái hòu， fā xiàn tā dé le bǐ jiào yán zhòng de liú xíng xìng gǎn mào。"
+        },
+        {
+          "hanzi": "医生告诉她，现在需要把体温降下来，光吃药恐怕不够，打针会更有效。",
+          "pinyin": "Yī shēng gào sù tā， xiàn zài xū yào bá tǐ wēn jiàng xià lái， guāng chī yào kǒng pà bú gòu， dǎ zhēn huì gèng yǒu xiào。"
+        },
+        {
+          "hanzi": "医生还让她回家以后按时吃药，多喝水，多休息。",
+          "pinyin": "Yī shēng huán ràng tā huí jiā yǐ hòu àn shí chī yào， duō hē shuǐ， duō xiū xi。"
+        },
+        {
+          "hanzi": "晚上，白家月睡觉时出了一身汗。",
+          "pinyin": "Wǎn shang， Bái Jiā yuè shuì jiào shí chū le yì shēn hàn。"
+        },
+        {
+          "hanzi": "第二天醒来时，她感觉头不那么疼了，体温也低了一些，身体不那么难受了。",
+          "pinyin": "Dì èr tiān xǐng lái shí， tā gǎn jué tóu bú nà me téng le， tǐ wēn yě dī le yì xiē， shēn tǐ bú nà me nán shòu le。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "偶尔",
+          "meaningVi": "thỉnh thoảng",
+          "pinyin": "ǒu ěr"
+        },
+        {
+          "hanzi": "身",
+          "meaningVi": "thân, người",
+          "pinyin": "shēn"
+        },
+        {
+          "hanzi": "结果",
+          "meaningVi": "kết quả",
+          "pinyin": "jié guǒ"
+        },
+        {
+          "hanzi": "性",
+          "meaningVi": "tính chất, thuộc tính",
+          "pinyin": "xìng"
+        },
+        {
+          "hanzi": "体温",
+          "meaningVi": "thân nhiệt",
+          "pinyin": "tǐ wēn"
+        },
+        {
+          "hanzi": "降",
+          "meaningVi": "hạ xuống",
+          "pinyin": "jiàng"
+        },
+        {
+          "hanzi": "光",
+          "meaningVi": "chỉ, chỉ riêng",
+          "pinyin": "guāng"
+        },
+        {
+          "hanzi": "打针",
+          "meaningVi": "tiêm",
+          "pinyin": "dǎ zhēn"
+        },
+        {
+          "hanzi": "有效",
+          "meaningVi": "có hiệu quả",
+          "pinyin": "yǒu xiào"
+        },
+        {
+          "hanzi": "按时",
+          "meaningVi": "đúng giờ",
+          "pinyin": "àn shí"
+        },
+        {
+          "hanzi": "汗",
+          "meaningVi": "mồ hôi",
+          "pinyin": "hàn"
+        },
+        {
+          "hanzi": "醒",
+          "meaningVi": "tỉnh giấc",
+          "pinyin": "xǐng"
+        },
+        {
+          "hanzi": "感觉",
+          "meaningVi": "cảm thấy",
+          "pinyin": "gǎn jué"
+        },
+        {
+          "hanzi": "低",
+          "meaningVi": "thấp",
+          "pinyin": "dī"
+        },
+        {
+          "hanzi": "难受",
+          "meaningVi": "khó chịu",
+          "pinyin": "nán shòu"
+        }
+      ],
+      "comprehension": {
+        "prompt": "医生检查后发现白家月得了什么病？",
+        "options": [
+          "流行性感冒",
+          "眼病",
+          "牙病",
+          "胃病"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "title": "Quy trình khám bệnh",
+      "page": 66,
+      "grammar": {
+        "form": "…，好…",
+        "explanation": "Vế sau nêu mục đích mà hành động trước tạo điều kiện đạt tới."
+      },
+      "summaryVi": "Bài đọc so sánh khoa quốc tế và khoa thường, rồi giới thiệu các bước đăng ký, gặp bác sĩ và kiểm tra khi đi khám tại Trung Quốc.",
+      "lines": [
+        {
+          "hanzi": "外国人第一次在中国看病，可能会担心语言不通，或者觉得看病的过程和自己的国家不同。",
+          "pinyin": "Wài guó rén dì yī cì zài zhōng guó kàn bìng， kě néng huì dān xīn yǔ yán bù tōng， huò zhě jué de kàn bìng de guò chéng hé zì jǐ de guó jiā bù tóng。"
+        },
+        {
+          "hanzi": "其实，这些问题都有办法解决。",
+          "pinyin": "Qí shí， zhè xiē wèn tí dōu yǒu bàn fá jiě jué。"
+        },
+        {
+          "hanzi": "有的医院有国际部，那里的医生一般会说英文，交流比较方便，但是国际部的收费比较高。",
+          "pinyin": "Yǒu de yī yuàn yǒu guó jì bù， nà lǐ de yī shēng yì bān huì shuō yīng wén， jiāo liú bǐ jiào fāng biàn， dàn shì guó jì bù de shōu fèi bǐ jiào gāo。"
+        },
+        {
+          "hanzi": "如果没有特别需要，可以选择普通部，用简单的中文和医生交流。",
+          "pinyin": "Rú guǒ méi yǒu tè bié xū yào， ké yí xuǎn zé pǔ tōng bù， yòng jiǎn dān de zhōng wén hé yī shēng jiāo liú。"
+        },
+        {
+          "hanzi": "在中国看病要先挂号，然后再去找医生。",
+          "pinyin": "Zài zhōng guó kàn bìng yào xiān guà hào， rán hòu zài qù zhǎo yī shēng。"
+        },
+        {
+          "hanzi": "医生会问病人的情况，有时还会做一些检查，好给出合适的治疗方法。",
+          "pinyin": "Yī shēng huì wèn bìng rén de qíng kuàng， yǒu shí hái huì zuò yì xiē jiǎn chá， háo gěi chū hé shì de zhì liáo fāng fǎ。"
+        },
+        {
+          "hanzi": "只要按照医生说的一步一步来，一般都可以顺利得到治疗。",
+          "pinyin": "Zhī yào àn zhào yī shēng shuō de yí bù yi bù lái， yì bān dōu ké yǐ shùn lì dé dào zhì liáo。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "通",
+          "meaningVi": "thông, hiểu được",
+          "pinyin": "tōng"
+        },
+        {
+          "hanzi": "过程",
+          "meaningVi": "quá trình",
+          "pinyin": "guò chéng"
+        },
+        {
+          "hanzi": "部",
+          "meaningVi": "bộ phận, khoa",
+          "pinyin": "bù"
+        },
+        {
+          "hanzi": "收费",
+          "meaningVi": "thu phí",
+          "pinyin": "shōu fèi"
+        },
+        {
+          "hanzi": "情况",
+          "meaningVi": "tình hình",
+          "pinyin": "qíng kuàng"
+        },
+        {
+          "hanzi": "好",
+          "meaningVi": "để, nhằm",
+          "pinyin": "hǎo"
+        },
+        {
+          "hanzi": "治疗",
+          "meaningVi": "điều trị",
+          "pinyin": "zhì liáo"
+        },
+        {
+          "hanzi": "步",
+          "meaningVi": "bước",
+          "pinyin": "bù"
+        }
+      ],
+      "comprehension": {
+        "prompt": "国际部的收费怎么样？",
+        "options": [
+          "完全免费",
+          "比普通部低",
+          "比较高",
+          "和普通部一样"
+        ],
+        "answer": 2
+      }
+    }
+  ],
+  "titlePinyin": "Wǒ péi nǐ qù kàn bìng"
+}

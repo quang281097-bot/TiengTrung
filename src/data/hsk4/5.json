@@ -1,0 +1,433 @@
+{
+  "lessonNumber": 5,
+  "volume": "4A",
+  "pageRange": "047–058",
+  "titleZh": "“不怕辣”和“怕不辣”",
+  "titleVi": "“Không sợ cay” và “Sợ không cay”",
+  "sections": [
+    {
+      "title": "Bữa cơm ở nhà",
+      "page": 48,
+      "grammar": {
+        "form": "至少",
+        "explanation": "Chỉ mức tối thiểu về số lượng hoặc phạm vi."
+      },
+      "summaryVi": "Nhất Tuyết mời Gia Nguyệt ăn cá luộc Tứ Xuyên và giải thích vì sao bên trên có một lớp dầu ớt.",
+      "lines": [
+        {
+          "speaker": "刘明",
+          "hanzi": "家月，你来中国至少两个月了，习惯吃中餐了吗？",
+          "pinyin": "Jiā yuè， nǐ lái zhōng guó zhì sháo liǎng gè yuè le， xí guàn chī zhōng cān le ma？"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "习惯了，而且我很喜欢吃中国菜。",
+          "pinyin": "Xí guàn le， ér qié wó hén xǐ huan chī zhōng guó cài。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "你还没吃过水煮鱼吧？这是我专门为你做的。",
+          "pinyin": "Nǐ hái méi chī guò shuí zhǔ yú ba？ Zhè shì wǒ zhuān mén wèi nǐ zuò de。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "看起来不像水煮鱼，更像“油煮鱼”。",
+          "pinyin": "Kàn qǐ lái bú xiàng shuí zhǔ yú， gèng xiàng “yóu zhǔ yú”。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "这道菜是先用水把鱼煮熟，最后再倒上辣椒油，其实只有最上面那一层是油。你尝尝，对你来说辣不辣？",
+          "pinyin": "Zhè dào cài shì xiān yòng shuí bǎ yú zhǔ shú， zuì hòu zài dǎo shàng là jiāo yóu， qí shí zhí yǒu zuì shàng miàn nà yì céng shì yóu。 Nǐ cháng cháng， duì nǐ lái shuō là bu là？"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "辣是辣，但是非常好吃！",
+          "pinyin": "Là shì là， dàn shì fēi cháng hǎo chī！"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "那你多吃点儿，不要客气。",
+          "pinyin": "Nà nǐ duō chī diǎn ér， bú yào kè qi。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "至少",
+          "meaningVi": "ít nhất",
+          "pinyin": "zhì shǎo"
+        },
+        {
+          "hanzi": "中餐",
+          "meaningVi": "món ăn Trung Quốc",
+          "pinyin": "zhōng cān"
+        },
+        {
+          "hanzi": "专门",
+          "meaningVi": "chuyên, riêng",
+          "pinyin": "zhuān mén"
+        },
+        {
+          "hanzi": "煮",
+          "meaningVi": "nấu, luộc",
+          "pinyin": "zhǔ"
+        },
+        {
+          "hanzi": "油",
+          "meaningVi": "dầu ăn",
+          "pinyin": "yóu"
+        },
+        {
+          "hanzi": "道",
+          "meaningVi": "lượng từ cho món ăn",
+          "pinyin": "dào"
+        },
+        {
+          "hanzi": "熟",
+          "meaningVi": "chín, quen thuộc",
+          "pinyin": "shú"
+        },
+        {
+          "hanzi": "倒",
+          "meaningVi": "rót, đổ",
+          "pinyin": "dào"
+        },
+        {
+          "hanzi": "辣椒",
+          "meaningVi": "ớt",
+          "pinyin": "là jiāo"
+        },
+        {
+          "hanzi": "辣",
+          "meaningVi": "cay",
+          "pinyin": "là"
+        },
+        {
+          "hanzi": "水煮鱼",
+          "meaningVi": "cá luộc Tứ Xuyên",
+          "proper": true,
+          "pinyin": "shuí zhǔ yú"
+        }
+      ],
+      "comprehension": {
+        "prompt": "王一雪专门为白家月做了什么？",
+        "options": [
+          "红烧羊肉",
+          "辣子鸡",
+          "水煮鱼",
+          "酸汤米线"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "title": "Khẩu vị cay",
+      "page": 50,
+      "grammar": {
+        "form": "够",
+        "explanation": "Đứng trước tính từ hoặc sau động từ để biểu thị mức độ đủ."
+      },
+      "summaryVi": "Nhóm bạn phân biệt “không sợ cay” với “sợ không cay”. Gia Nguyệt chỉ thích ăn cay chứ chưa đến mức sợ món ăn không đủ cay.",
+      "lines": [
+        {
+          "speaker": "王一雪",
+          "hanzi": "我听李文说，你现在也爱吃辣了？",
+          "pinyin": "Wǒ tīng Lǐ Wén shuō， nǐ xiàn zài yě ài chī là le？"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "是的，来中国以后，我越来越喜欢吃辣了。",
+          "pinyin": "Shì de， lái zhōng guó yǐ hòu， wǒ yuè lái yuè xǐ huan chī là le。"
+        },
+        {
+          "speaker": "王一雪",
+          "hanzi": "我们以前不太敢吃辣，吃完可能会肚子不舒服，不过现在也慢慢适应了。",
+          "pinyin": "Wǒ men yǐ qián bú tài gǎn chī là， chī wán kě néng huì dù zǐ bù shū fú， bú guò xiàn zài yě màn màn shì yìng le。"
+        },
+        {
+          "speaker": "刘明",
+          "hanzi": "对，我们现在都不怕辣了。家月，你是“不怕辣”还是“怕不辣”？",
+          "pinyin": "Duì， wǒ men xiàn zài dōu bù pà là le。 Jiā yuè， nǐ shì “bú pà là” hái shi “pà bú là”？"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "中文真有意思，相同的字，顺序一换，意思就变了。",
+          "pinyin": "Zhōng wén zhēn yǒu yì sī， xiāng tóng de zì， shùn xù yí huàn， yì sī jiù biàn le。"
+        },
+        {
+          "speaker": "李文",
+          "hanzi": "你的中文水平够高的，这都听懂了！你说得对，“不怕辣”是说不怕吃辣的菜，“怕不辣”是担心菜还不够辣呢。",
+          "pinyin": "Nǐ de zhōng wén shuǐ píng gòu gāo de， zhè dōu tīng dǒng le！ Nǐ shuō dé duì，“bú pà là” shì shuō bú pà chī là de cài，“pà bú là” shì dān xīn cài hái bú gòu là ne。"
+        },
+        {
+          "speaker": "白家月",
+          "hanzi": "我还达不到“怕不辣”的水平，甚至也不能算“不怕辣”，只是喜欢吃辣。",
+          "pinyin": "Wǒ hái dá bú dào “pà bú là” de shuǐ píng， shèn zhì yě bù néng suàn “bú pà là”， zhǐ shì xǐ huan chī là。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "敢",
+          "meaningVi": "dám",
+          "pinyin": "gǎn"
+        },
+        {
+          "hanzi": "肚子",
+          "meaningVi": "bụng",
+          "pinyin": "dù zi"
+        },
+        {
+          "hanzi": "相同",
+          "meaningVi": "giống nhau",
+          "pinyin": "xiāng tóng"
+        },
+        {
+          "hanzi": "顺序",
+          "meaningVi": "thứ tự",
+          "pinyin": "shùn xù"
+        },
+        {
+          "hanzi": "够",
+          "meaningVi": "đủ",
+          "pinyin": "gòu"
+        },
+        {
+          "hanzi": "不够",
+          "meaningVi": "không đủ",
+          "pinyin": "bú gòu"
+        },
+        {
+          "hanzi": "达到",
+          "meaningVi": "đạt tới",
+          "pinyin": "dá dào"
+        }
+      ],
+      "comprehension": {
+        "prompt": "“怕不辣”是什么意思？",
+        "options": [
+          "不敢吃辣",
+          "怕菜太辣",
+          "不喜欢吃辣",
+          "担心菜不够辣"
+        ],
+        "answer": 3
+      }
+    },
+    {
+      "title": "Ăn trưa cùng bạn",
+      "page": 52,
+      "grammar": {
+        "form": "各 X 各的",
+        "explanation": "Mỗi người thực hiện hành động theo cách riêng."
+      },
+      "summaryVi": "Bốn người bạn chọn món theo khẩu vị riêng. Lý Văn trả tiền trước, mọi người chuyển lại phần của mình cho anh.",
+      "lines": [
+        {
+          "hanzi": "周末，白家月、陈天中、李文和安妮聚在一起吃午餐。",
+          "pinyin": "Zhōu mò， Bái Jiā yuè、 Chén Tiān zhōng、 Lǐ Wén hé Ān nī jù zài yì qǐ chī wǔ cān。"
+        },
+        {
+          "hanzi": "白家月想吃辣的，要了辣子鸡；陈天中爱吃甜的，想尝尝松鼠鳜鱼；李文更喜欢吃咸的，选了红烧羊肉和一道凉菜；安妮听说贵州酸汤很有名，点了酸汤米线。",
+          "pinyin": "Bái Jiā yuè xiǎng chī là de， yào le là zi jī； Chén Tiān zhōng ài chī tián de， xiǎng cháng cháng sōng shǔ guì yú； Lǐ Wén gèng xǐ huan chī xián de， xuǎn le hóng shāo yáng ròu hé yí dào liáng cài； Ān nī tīng shuō guì zhōu suān tāng hén yǒu míng， diǎn le suān tāng mǐ xiàn。"
+        },
+        {
+          "hanzi": "他们边吃边聊，非常愉快。",
+          "pinyin": "Tā men biān chī biān liáo， fēi cháng yú kuài。"
+        },
+        {
+          "hanzi": "结账时，李文想请客，但大家觉得还是各付各的更合适。",
+          "pinyin": "Jié zhàng shí， Lǐ Wén xiáng qǐng kè， dàn dà jiā jué de hái shi gè fù gè de gèng hé shì。"
+        },
+        {
+          "hanzi": "于是，李文付完钱后，大家把钱转给了他，还笑着说下次再一起聚餐。",
+          "pinyin": "Yú shì， Lǐ Wén fù wán qián hòu， dà jiā bǎ qián zhuán gěi le tā， hái xiào zhe shuō xià cì zài yì qǐ jù cān。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "午餐",
+          "meaningVi": "bữa trưa",
+          "pinyin": "wǔ cān"
+        },
+        {
+          "hanzi": "咸",
+          "meaningVi": "mặn",
+          "pinyin": "xián"
+        },
+        {
+          "hanzi": "凉",
+          "meaningVi": "mát, nguội",
+          "pinyin": "liáng"
+        },
+        {
+          "hanzi": "酸",
+          "meaningVi": "chua",
+          "pinyin": "suān"
+        },
+        {
+          "hanzi": "汤",
+          "meaningVi": "canh",
+          "pinyin": "tāng"
+        },
+        {
+          "hanzi": "各",
+          "meaningVi": "mỗi, từng",
+          "pinyin": "gè"
+        },
+        {
+          "hanzi": "付",
+          "meaningVi": "trả tiền",
+          "pinyin": "fù"
+        },
+        {
+          "hanzi": "聚餐",
+          "meaningVi": "cùng nhau ăn uống",
+          "pinyin": "jù cān"
+        },
+        {
+          "hanzi": "辣子鸡",
+          "meaningVi": "gà cay Tứ Xuyên",
+          "proper": true,
+          "pinyin": "là zi jī"
+        },
+        {
+          "hanzi": "松鼠鳜鱼",
+          "meaningVi": "cá quế sốt chua ngọt hình sóc",
+          "proper": true,
+          "pinyin": "sōng shǔ guì yú"
+        },
+        {
+          "hanzi": "红烧羊肉",
+          "meaningVi": "thịt cừu kho",
+          "proper": true,
+          "pinyin": "hóng shāo yáng ròu"
+        },
+        {
+          "hanzi": "贵州",
+          "meaningVi": "Quý Châu",
+          "proper": true,
+          "pinyin": "guì zhōu"
+        },
+        {
+          "hanzi": "酸汤米线",
+          "meaningVi": "bún nước dùng chua",
+          "proper": true,
+          "pinyin": "suān tāng mǐ xiàn"
+        }
+      ],
+      "comprehension": {
+        "prompt": "谁想尝尝松鼠鳜鱼？",
+        "options": [
+          "安妮",
+          "陈天中",
+          "李文",
+          "白家月"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "title": "Trên bàn ăn",
+      "page": 54,
+      "grammar": {
+        "form": "等",
+        "explanation": "Đặt sau danh sách ví dụ để cho biết vẫn còn những trường hợp khác."
+      },
+      "summaryVi": "Trong bữa tiệc trang trọng, chủ nhà mời khách ngồi trước và người trẻ chờ người lớn tuổi ngồi xuống để bày tỏ sự kính trọng.",
+      "lines": [
+        {
+          "hanzi": "今天吃饭的时候，大家坐得比较随意。",
+          "pinyin": "Jīn tiān chī fàn de shí hou， dà jiā zuò dé bǐ jiào suí yì。"
+        },
+        {
+          "hanzi": "李文告诉白家月，在中国，正式聚餐和普通聚餐不同，正式聚餐时人们比较重视座位的安排，比如可以按照年龄大小来安排，年龄比较大的客人往往会坐在中间或者面对门口的座位。",
+          "pinyin": "Lǐ Wén gào sù Bái Jiā yuè， zài zhōng guó， zhèng shì jù cān hé pǔ tōng jù cān bù tóng， zhèng shì jù cān shí rén men bǐ jiào zhòng shì zuò wèi de ān pái， bǐ rú ké yǐ àn zhào nián líng dà xiǎo lái ān pái， nián líng bǐ jiào dà de kè rén wáng wǎng huì zuò zài zhōng jiàn huò zhě miàn duì mén kǒu de zuò wèi。"
+        },
+        {
+          "hanzi": "大家坐下时，主人会请客人先坐。",
+          "pinyin": "Dà jiā zuò xià shí， zhǔ rén huì qǐng kè rén xiān zuò。"
+        },
+        {
+          "hanzi": "如果聚餐时有老人，年轻人要等老人坐下后再坐。",
+          "pinyin": "Rú guǒ jù cān shí yóu lǎo rén， nián qīng rén yào déng lǎo rén zuò xià hòu zài zuò。"
+        },
+        {
+          "hanzi": "白家月听后觉得很有意思，她认为这么做是照顾客人、尊重老人的表现。",
+          "pinyin": "Bái Jiā yuè tīng hòu jué de hén yǒu yì sī， tā rèn wéi zhè me zuò shì zhào gù kè rén、 zūn zhòng lǎo rén de biǎo xiàn。"
+        }
+      ],
+      "words": [
+        {
+          "hanzi": "随意",
+          "meaningVi": "tùy ý",
+          "pinyin": "suí yì"
+        },
+        {
+          "hanzi": "正式",
+          "meaningVi": "chính thức",
+          "pinyin": "zhèng shì"
+        },
+        {
+          "hanzi": "普通",
+          "meaningVi": "thông thường",
+          "pinyin": "pǔ tōng"
+        },
+        {
+          "hanzi": "重视",
+          "meaningVi": "coi trọng",
+          "pinyin": "zhòng shì"
+        },
+        {
+          "hanzi": "座位",
+          "meaningVi": "chỗ ngồi",
+          "pinyin": "zuò wèi"
+        },
+        {
+          "hanzi": "安排",
+          "meaningVi": "sắp xếp",
+          "pinyin": "ān pái"
+        },
+        {
+          "hanzi": "按照",
+          "meaningVi": "theo, căn cứ vào",
+          "pinyin": "àn zhào"
+        },
+        {
+          "hanzi": "年龄",
+          "meaningVi": "tuổi tác",
+          "pinyin": "nián líng"
+        },
+        {
+          "hanzi": "面对",
+          "meaningVi": "đối diện",
+          "pinyin": "miàn duì"
+        },
+        {
+          "hanzi": "主人",
+          "meaningVi": "chủ nhà",
+          "pinyin": "zhǔ rén"
+        },
+        {
+          "hanzi": "等",
+          "meaningVi": "đợi, chờ",
+          "pinyin": "děng"
+        },
+        {
+          "hanzi": "尊重",
+          "meaningVi": "tôn trọng",
+          "pinyin": "zūn zhòng"
+        }
+      ],
+      "comprehension": {
+        "prompt": "正式聚餐时，如果有老人，年轻人应该怎么做？",
+        "options": [
+          "等老人坐下后再坐",
+          "先离开",
+          "先坐在中间",
+          "先吃饭"
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "titlePinyin": "“bú pà là” hé “pà bú là”"
+}
