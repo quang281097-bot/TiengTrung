@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L17_META: Hsk3LessonMeta = {
   titleVi: 'Mình phải học hỏi nhiều hơn từ những người chăm chỉ, cẩn thận',
 };
 
-export const HSK3_L17_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L17_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
   tongxue: {
     id: 'tongxue',
@@ -32,14 +32,7 @@ export const HSK3_L17_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Bạn học',
     roleVi: 'Bạn cùng lớp của Lưu Tiểu Tuyết',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 155,
-      x: 15.6,
-      y: 37.0,
-      w: 3.8,
-      h: 2.7,
-      alt: 'Bạn học của Lưu Tiểu Tuyết (同学)',
-    },
+    avatarCrop: { page: 155, art: ['portraits', 4], alt: 'Bạn học của Lưu Tiểu Tuyết (同学)' },
   },
 };
 
@@ -1548,7 +1541,7 @@ export const HSK3_L17_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L17_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '155',
@@ -1559,14 +1552,7 @@ export const HSK3_L17_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiàoxuélóu lǐ, Liú Xiǎoxuě hé tóngxué biān zǒu biān liáo.',
     contextVi: 'Trong tòa nhà giảng dạy, Lưu Tiểu Tuyết và bạn học vừa đi vừa trò chuyện.',
     contextEn: 'In the teaching building, Liu Xiaoxue and her classmate were chatting while walking.',
-    sceneImage: {
-      page: 155,
-      x: 55.0,
-      y: 41.4,
-      w: 44.5,
-      h: 13.4,
-      alt: 'Lưu Tiểu Tuyết và bạn học trò chuyện ngoài hành lang tòa nhà giảng dạy',
-    },
+    sceneImage: { page: 155, art: ['campus', 2], alt: 'Lưu Tiểu Tuyết và bạn học trò chuyện ngoài hành lang tòa nhà giảng dạy' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1705,14 +1691,7 @@ export const HSK3_L17_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài yuèlǎnshì ménkǒu, Bái Jiāyuè pèngdàole Chén Tiānzhōng.',
     contextVi: 'Ở cửa phòng đọc sách, Bạch Gia Nguyệt tình cờ gặp Trần Thiên Trung.',
     contextEn: 'At the entrance of the reading room, Bai Jiayue ran into Chen Tianzhong.',
-    sceneImage: {
-      page: 156,
-      x: 19.8,
-      y: 68.8,
-      w: 55.2,
-      h: 21.3,
-      alt: 'Trần Thiên Trung đang đọc sách trong thư viện',
-    },
+    sceneImage: { page: 156, art: ['campus', 3], alt: 'Trần Thiên Trung đang đọc sách trong thư viện' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1832,14 +1811,7 @@ export const HSK3_L17_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài xiàoyuán lǐ, Lǐ Wén hé Chén Tiānzhōng zài liáotiānr.',
     contextVi: 'Trong khuôn viên trường, Lý Văn và Trần Thiên Trung đang trò chuyện.',
     contextEn: 'On campus, Li Wen and Chen Tianzhong were chatting.',
-    sceneImage: {
-      page: 158,
-      x: 57.0,
-      y: 52.8,
-      w: 27.0,
-      h: 17.0,
-      alt: 'Lý Văn và Trần Thiên Trung trò chuyện trong khuôn viên trường đại học',
-    },
+    sceneImage: { page: 158, art: ['campus', 4], alt: 'Lý Văn và Trần Thiên Trung trò chuyện trong khuôn viên trường đại học' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1968,14 +1940,7 @@ export const HSK3_L17_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiāli, Chén Tiānzhōng zài xiě rìjì.',
     contextVi: 'Ở nhà, Trần Thiên Trung đang viết nhật ký.',
     contextEn: 'At home, Chen Tianzhong was writing in his diary.',
-    sceneImage: {
-      page: 160,
-      x: 58.3,
-      y: 18.8,
-      w: 23.4,
-      h: 11.2,
-      alt: 'Trần Thiên Trung trầm tư suy nghĩ về tương lai sau khi tốt nghiệp đại học',
-    },
+    sceneImage: { page: 160, art: ['campus', 5], alt: 'Trần Thiên Trung trầm tư suy nghĩ về tương lai sau khi tốt nghiệp đại học' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -2063,7 +2028,7 @@ export const HSK3_L17_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L17_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L17_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '162',
   previewStartPage: 162,
   audioTrackLabel: '17-1',
@@ -2146,14 +2111,7 @@ export const HSK3_L17_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '情绪表达与“太阳从西边出来了”',
     titleEn: 'Expressing Emotions & Idiomatic Humor',
     titleVi: 'Diễn đạt cảm xúc & thành ngữ khẩu ngữ thú vị',
-    easelCrop: {
-      page: 162,
-      x: 19.8,
-      y: 59.5,
-      w: 54.0,
-      h: 11.6,
-      alt: 'Bộ 7 biểu cảm cảm xúc khác nhau trong hoạt động đôi trang 162',
-    },
+    easelCrop: { page: 162, art: 'emotions', alt: 'Bộ 7 biểu cảm cảm xúc khác nhau trong hoạt động đôi trang 162' },
     tones: [
       {
         tone: 1,

@@ -15,7 +15,7 @@ Tài liệu này là **hướng dẫn chuẩn bắt buộc** dành cho AI Agent 
   - **Nguồn Audio phòng thu gốc HSK 1 (MP3):** `https://audiotiengtrung.com/audio-giao-trinh-chuan-hsk-1-ban-3-0/` — mục *Audio Giáo trình chuẩn HSK 1 New (HSK 3.0)* (lưu vào `public/audio/hsk1/<N>-<track>.mp3` và đăng ký tại `src/data/hsk1OfficialAudio.ts`).
   - **Nguồn chính thức khóa học HSK 2 (《新HSK教程 2》 — Baulchino New HSK 2026):**
     - Trang tổng hợp sách New HSK 2026: `https://www.baulchino.com/new-hsk-books-2026`
-    - Giáo trình gốc (Textbook PDF, 15 bài, trang `001–140`, `printedPage = pdfPage - 16`): `https://cdn.baulchino.com/new-hsk-books/hsk-course-2.pdf` (trích xuất từng trang `.jpg` vào `public/lessons/hsk2-lesson<N>/page-XXX.jpg`).
+    - Giáo trình gốc (Textbook PDF, 15 bài, trang `001–140`, `printedPage = pdfPage - 16`): `https://cdn.baulchino.com/new-hsk-books/hsk-course-2.pdf` (đối chiếu nội dung và số trang, dùng tranh ở mục 1.2 để hiển thị).
     - Sách bài tập (Workbook PDF): `https://cdn.baulchino.com/new-hsk-books/hsk-course-2-workbook.pdf`
     - Sách tập viết chữ Hán (Writing PDF): `https://cdn.baulchino.com/new-hsk-books/hsk-course-2-writing.pdf`
     - Nguồn Audio phòng thu gốc HSK 2 (120 track MP3 `1-1.mp3` .. `15-8.mp3`, 8 track/bài): `https://www.baulchino.com/new-hsk-audios-2026#hsk-2` (gói ZIP `https://cdn.baulchino.com/new-hsk-books-audios/HSK-2-textbook-audio-files.zip`, lưu vào `public/audio/hsk2/<N>-<track>.mp3` và đăng ký tại `src/data/hsk2OfficialAudio.ts`).
@@ -100,6 +100,30 @@ No heavy outlines, photorealism, glossy 3D, captions, logos or watermarks.
 1. So mặt và phụ kiện với đúng ô trong bảng. Kiểm tra số người, hành động, đồ vật và đáp án theo từng cảnh. Nếu sai, sửa tranh và giữ nguyên dữ liệu học.
 2. Giữ tỉ lệ của vị trí hiển thị. Tranh đơn như slide 1 dùng khung ngang 3:2. Các bảng cảnh như [campus.webp](public/lessons/hsk1-art/campus.webp) có 2 cột × 3 hàng. Thẻ từ có 4 cột × 5 hàng, mỗi hình nằm gọn trên nền trắng. Tra đúng tên bảng và số ô trong dữ liệu, tránh suy ra từ số bài.
 3. Xem từng vùng cắt trên slide thực tế, kể cả slide 1, ảnh đại diện và bài tập. Không để lẹm mặt, mất đồ vật hay lẫn hình ô bên cạnh. Giữ nguyên thứ tự 16 ô của `cast.webp`. Khi cần nhân vật mới, lưu mẫu riêng và bổ sung ID, ảnh tham chiếu cùng mô tả vào mục này.
+
+---
+
+### 1.2. Minh họa tiếp nối cho HSK 2 và HSK 3
+
+Giữ phong cách và khuôn mặt ở mục 1.1. Đối chiếu tuổi, trang phục, vai trò và quan hệ theo từng bài. Ví dụ trong HSK 3, Tiểu Tuyết 14 tuổi và Tiểu Minh 7 tuổi. Xem [cảnh ở trường](public/lessons/hsk3-art/study.webp) và [cảnh ở sân bay](public/lessons/hsk3-art/arrival.webp). Lý Văn đeo kính, mặc áo đen khi đến sân bay theo đúng hội thoại Bài 1.
+
+- HSK 2 dùng [bảng nhân vật chung](public/lessons/hsk1-art/cast.webp) và hai chân dung cuối trong [bảng luyện tập B](public/lessons/hsk2-art/practice-b.webp). Ô 11 là ông nội Lưu (`liu-yeye`), ô 12 là nữ lễ tân khách sạn (`fuwuyuan`).
+- HSK 3 dùng bảng chung và [bảng chân dung bổ sung](public/lessons/hsk3-art/portraits.webp) gồm 4 cột × 4 hàng. Đếm ô như mục 1.1. ID của nhân vật phụ cần tra theo đúng cấp học.
+
+| Ô | ID trong HSK 3 | Đặc điểm nhận diện |
+|---|---|---|
+| 1 | `waiter` | Nữ phục vụ nhà hàng, búi tóc cao, sơ mi trắng và tạp dề đen. |
+| 2 | `xiao-li` | Tài xế Tiểu Lý, nam trẻ, tóc đen rẽ lệch, sơ mi trắng. |
+| 3 | `dianyuan` | Nam bán trái cây, tóc ngắn, áo thun trắng và tạp dề xanh. |
+| 4 | `classmate`, `tongxue` | Bạn cùng lớp Tiểu Tuyết ở Bài 10 và 17, nam sinh tóc cắt ngắn, kính đen chữ nhật, áo đồng phục trắng. |
+| 5 | `li-laoshi` | Cô Lý, tóc ngắn ngang cằm, áo xám. |
+| 6 | `colleague` | Nữ đồng nghiệp, tóc đen dài thẳng, sơ mi xanh nhạt. |
+| 7 | `fuwuyuan` | Nữ nhân viên cửa hàng thú cưng, tóc buộc thấp, tạp dề kem. |
+| 8 | `li-shushu` | Bố Lý Văn, tóc thưa ở trán, áo khoác len đỏ rượu. |
+| 9 | `zhang-ayi` | Mẹ Lý Văn, tóc ngắn, đeo kính, áo len đỏ. |
+| 10–16 | Nhóm `emotions` | Cùng một cô gái tóc nâu áo tím với bảy biểu cảm của Bài 17. |
+
+Tra `art` trong dữ liệu bài để xác định bảng và ô. Với HSK 2 và HSK 3, lưu ảnh trong `public/lessons/hsk<N>-art/` và khai báo kích thước, đường chia trong `src/data/hsk<N>Sheets.ts`. Các bảng bài tập có thể dùng chung giữa hai bài. Khi thay một ô, kiểm tra tất cả vị trí tham chiếu tới ô đó. Giữ chữ và số cần chính xác trong bảng bằng HTML như thời khóa biểu và bảng luyện câu ở [Hsk3ImageCrop.tsx](src/components/practice/Hsk3ImageCrop.tsx).
 
 ---
 

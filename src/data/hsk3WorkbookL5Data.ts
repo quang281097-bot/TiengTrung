@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L5_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 5,
-  imageFolder: 'hsk3-wb-lesson5',
   titleZh: '这样的照片才好看',
   titlePinyin: 'Zhèyàng de zhàopiàn cái hǎokàn',
   titleEn: 'Photos like these are the best',
@@ -88,22 +87,22 @@ export const HSK3_WB_L5_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 40, x: 144, y: 292, w: 129, h: 72, alt: 'Hình A: Cửa hàng bán giày' },
+        crop: { page: 40, art: ['workbook05-06', 1], alt: 'Hình A: Cửa hàng bán giày' },
         captionVi: 'Quầy giày trong cửa hàng',
       },
       {
         key: 'B',
-        crop: { page: 40, x: 389, y: 292, w: 129, h: 72, alt: 'Hình B: Bầu trời xanh nắng đẹp' },
+        crop: { page: 40, art: ['workbook05-06', 2], alt: 'Hình B: Bầu trời xanh nắng đẹp' },
         captionVi: 'Trời nắng đẹp có mặt trời',
       },
       {
         key: 'C',
-        crop: { page: 40, x: 144, y: 389, w: 129, h: 72, alt: 'Hình C: Chiếc máy ảnh trên ba lô' },
+        crop: { page: 40, art: ['workbook05-06', 3], alt: 'Hình C: Chiếc máy ảnh trên ba lô' },
         captionVi: 'Chiếc máy ảnh',
       },
       {
         key: 'D',
-        crop: { page: 40, x: 416, y: 389, w: 80, h: 72, alt: 'Hình D: Nghe điện thoại (Ví dụ)' },
+        crop: { page: 40, art: ['festival', 4], alt: 'Hình D: Nghe điện thoại (Ví dụ)' },
         captionVi: 'Nghe điện thoại (Ví dụ)',
       },
     ],
@@ -596,7 +595,7 @@ export const HSK3_WB_L5_DATA: Hsk3WorkbookLessonData = {
         givenWord: '锻炼',
         givenWordPinyin: 'duànliàn',
         givenWordVi: 'rèn luyện, tập thể dục',
-        crop: { page: 46, x: 116, y: 359, w: 110, h: 89, alt: 'Câu 28: Hai người chạy bộ rèn luyện sức khỏe trong công viên mùa thu' },
+        crop: { page: 46, art: ['workbook05-06', 4], alt: 'Câu 28: Hai người chạy bộ rèn luyện sức khỏe trong công viên mùa thu' },
         sampleSentenceZh: '他们每天早上都去公园锻炼身体。',
         sampleSentencePinyin: 'Tāmen měitiān zǎoshang dōu qù gōngyuán duànliàn shēntǐ.',
         sampleSentenceVi: 'Sáng nào họ cũng ra công viên tập thể dục.',
@@ -606,7 +605,7 @@ export const HSK3_WB_L5_DATA: Hsk3WorkbookLessonData = {
         givenWord: '结束',
         givenWordPinyin: 'jiéshù',
         givenWordVi: 'kết thúc',
-        crop: { page: 46, x: 116, y: 490, w: 110, h: 89, alt: 'Câu 29: Khán giả đứng dậy vỗ tay khi buổi diễn kết thúc' },
+        crop: { page: 46, art: ['workbook05-06', 5], alt: 'Câu 29: Khán giả đứng dậy vỗ tay khi buổi diễn kết thúc' },
         sampleSentenceZh: '音乐会结束了，大家都很高兴。',
         sampleSentencePinyin: 'Yīnyuèhuì jiéshù le, dàjiā dōu hěn gāoxìng.',
         sampleSentenceVi: 'Buổi hòa nhạc kết thúc rồi, mọi người đều rất vui.',
@@ -616,7 +615,7 @@ export const HSK3_WB_L5_DATA: Hsk3WorkbookLessonData = {
         givenWord: '拍照',
         givenWordPinyin: 'pāizhào',
         givenWordVi: 'chụp ảnh',
-        crop: { page: 46, x: 116, y: 622, w: 110, h: 89, alt: 'Câu 30: Cô gái dùng điện thoại chụp ảnh tháp Eiffel' },
+        crop: { page: 46, art: ['workbook05-06', 6], alt: 'Câu 30: Cô gái dùng điện thoại chụp ảnh tháp Eiffel' },
         sampleSentenceZh: '她正在用手机拍照。',
         sampleSentencePinyin: 'Tā zhèngzài yòng shǒujī pāizhào.',
         sampleSentenceVi: 'Cô ấy đang dùng điện thoại chụp ảnh.',

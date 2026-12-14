@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L14_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 14,
-  imageFolder: 'hsk3-wb-lesson14',
   titleZh: '这本书被别人借走了',
   titlePinyin: 'Zhè běn shū bèi biérén jiè zǒu le',
   titleEn: 'This book is checked out',
@@ -102,22 +101,22 @@ export const HSK3_WB_L14_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 123, x: 21.7, y: 34.5, w: 21.2, h: 8.6, alt: 'Một cuốn từ điển dày đang mở ra trên bàn' },
+        crop: { page: 123, art: ['workbook13-14', 7], alt: 'Một cuốn từ điển dày đang mở ra trên bàn' },
         captionVi: 'Cuốn từ điển dày đang mở trên bàn',
       },
       {
         key: 'B',
-        crop: { page: 123, x: 61.8, y: 34.5, w: 21.2, h: 8.6, alt: 'Cô gái cầm micro hát trên sân khấu' },
+        crop: { page: 123, art: ['workbook13-14', 8], alt: 'Cô gái cầm micro hát trên sân khấu' },
         captionVi: 'Cô gái cầm micro hát ca khúc',
       },
       {
         key: 'C',
-        crop: { page: 123, x: 21.7, y: 46.0, w: 21.2, h: 8.6, alt: 'Nhóm học sinh đang biểu diễn tiết mục trên sân khấu' },
+        crop: { page: 123, art: ['workbook13-14', 9], alt: 'Nhóm học sinh đang biểu diễn tiết mục trên sân khấu' },
         captionVi: 'Các bạn học sinh biểu diễn tiết mục trên sân khấu',
       },
       {
         key: 'D',
-        crop: { page: 123, x: 61.8, y: 46.0, w: 21.2, h: 8.6, alt: 'Nữ nhân viên văn phòng đang nghe điện thoại' },
+        crop: { page: 123, art: ['festival', 4], alt: 'Nữ nhân viên văn phòng đang nghe điện thoại' },
         captionVi: 'Nhân viên đang nghe điện thoại (Ví dụ)',
       },
     ],
@@ -546,7 +545,7 @@ export const HSK3_WB_L14_DATA: Hsk3WorkbookLessonData = {
         givenWord: '一块儿',
         givenWordPinyin: 'yíkuàir',
         givenWordVi: 'cùng nhau',
-        crop: { page: 129, x: 14.1, y: 42.3, w: 19.2, h: 10.7, alt: 'Nhóm sinh viên ngồi quây quần quanh bàn trong thư viện cùng nhau học bài' },
+        crop: { page: 129, art: ['workbook13-14', 10], alt: 'Nhóm sinh viên ngồi quây quần quanh bàn trong thư viện cùng nhau học bài' },
         sampleSentenceZh: '同学们一块儿在图书馆里讨论学习问题。',
         sampleSentencePinyin: 'Tóngxuémen yíkuàir zài túshūguǎn li tǎolùn xuéxí wèntí.',
         sampleSentenceVi: 'Các bạn học sinh cùng nhau thảo luận bài học trong thư viện.',
@@ -556,7 +555,7 @@ export const HSK3_WB_L14_DATA: Hsk3WorkbookLessonData = {
         givenWord: '最后',
         givenWordPinyin: 'zuìhòu',
         givenWordVi: 'cuối cùng',
-        crop: { page: 129, x: 14.1, y: 57.9, w: 19.2, h: 10.7, alt: 'Các diễn viên mặc trang phục biểu diễn đứng trên sân khấu chào khán giả' },
+        crop: { page: 129, art: ['workbook13-14', 11], alt: 'Các diễn viên mặc trang phục biểu diễn đứng trên sân khấu chào khán giả' },
         sampleSentenceZh: '晚会最后，大家一起在台上照了一张相。',
         sampleSentencePinyin: 'Wǎnhuì zuìhòu, dàjiā yìqǐ zài táishang zhào le yì zhāng xiàng.',
         sampleSentenceVi: 'Cuối buổi tiệc, mọi người cùng nhau chụp một bức ảnh trên sân khấu.',
@@ -566,7 +565,7 @@ export const HSK3_WB_L14_DATA: Hsk3WorkbookLessonData = {
         givenWord: '忘记',
         givenWordPinyin: 'wàngjì',
         givenWordVi: 'quên',
-        crop: { page: 129, x: 14.1, y: 73.5, w: 19.2, h: 10.7, alt: 'Hai cô gái đang cúi xuống lục tìm đồ trong chiếc cặp sách' },
+        crop: { page: 129, art: ['workbook13-14', 12], alt: 'Hai cô gái đang cúi xuống lục tìm đồ trong chiếc cặp sách' },
         sampleSentenceZh: '她忘记把作业本放进书包里了。',
         sampleSentencePinyin: 'Tā wàngjì bǎ zuòyèběn fàngjìn shūbāo li le.',
         sampleSentenceVi: 'Cô ấy quên bỏ vở bài tập vào trong cặp sách rồi.',

@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L12_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 12,
-  imageFolder: 'hsk3-wb-lesson12',
   titleZh: '这个季节天气变化很快',
   titlePinyin: 'Zhège jìjié tiānqì biànhuà hěn kuài',
   titleEn: 'The weather changes rapidly in this season',
@@ -96,22 +95,22 @@ export const HSK3_WB_L12_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 105, x: 21.3, y: 35.6, w: 21.2, h: 8.6, alt: 'Mặt trời nắng gắt và nhiệt kế chỉ nhiệt độ cao' },
+        crop: { page: 105, art: ['workbook11-12', 7], alt: 'Mặt trời nắng gắt và nhiệt kế chỉ nhiệt độ cao' },
         captionVi: 'Trời nắng gắt và nhiệt kế báo nhiệt độ cao',
       },
       {
         key: 'B',
-        crop: { page: 105, x: 61.3, y: 35.6, w: 21.2, h: 8.6, alt: 'Cảnh mùa xuân hoa nở trên sườn đồi' },
+        crop: { page: 105, art: ['workbook11-12', 8], alt: 'Cảnh mùa xuân hoa nở trên sườn đồi' },
         captionVi: 'Cảnh mùa xuân hoa nở rực rỡ trên đồi',
       },
       {
         key: 'C',
-        crop: { page: 105, x: 21.3, y: 47.4, w: 21.2, h: 8.6, alt: 'Đôi nam nữ đang chọn mua ô trong cửa hàng' },
+        crop: { page: 105, art: ['workbook11-12', 9], alt: 'Đôi nam nữ đang chọn mua ô trong cửa hàng' },
         captionVi: 'Đôi nam nữ đang chọn mua ô trong cửa hàng',
       },
       {
         key: 'D',
-        crop: { page: 105, x: 61.3, y: 47.4, w: 21.2, h: 8.6, alt: 'Nhân viên nữ đang nghe điện thoại' },
+        crop: { page: 105, art: ['festival', 4], alt: 'Nhân viên nữ đang nghe điện thoại' },
         captionVi: 'Cô gái đang nghe điện thoại (Ví dụ)',
       },
     ],
@@ -623,7 +622,7 @@ export const HSK3_WB_L12_DATA: Hsk3WorkbookLessonData = {
         givenWord: '刚才',
         givenWordPinyin: 'gāngcái',
         givenWordVi: 'vừa nãy, lúc nãy',
-        crop: { page: 111, x: 16.0, y: 42.3, w: 18.8, h: 10.6, alt: 'Cô bé cầm chiếc ô trong suốt đi dưới trời mưa' },
+        crop: { page: 111, art: ['workbook11-12', 10], alt: 'Cô bé cầm chiếc ô trong suốt đi dưới trời mưa' },
         sampleSentenceZh: '刚才突然下起雨来了。',
         sampleSentencePinyin: 'Gāngcái tūrán xiàqǐ yǔ lái le.',
         sampleSentenceVi: 'Vừa nãy trời bỗng nhiên đổ mưa.',
@@ -633,7 +632,7 @@ export const HSK3_WB_L12_DATA: Hsk3WorkbookLessonData = {
         givenWord: '常常',
         givenWordPinyin: 'chángcháng',
         givenWordVi: 'thường xuyên',
-        crop: { page: 111, x: 16.0, y: 58.0, w: 18.8, h: 10.6, alt: 'Ông cụ ngồi trên ghế băng công viên đọc sách' },
+        crop: { page: 111, art: ['workbook11-12', 11], alt: 'Ông cụ ngồi trên ghế băng công viên đọc sách' },
         sampleSentenceZh: '爷爷常常坐在公园里看书。',
         sampleSentencePinyin: 'Yéye chángcháng zuò zài gōngyuán lǐ kànshū.',
         sampleSentenceVi: 'Ông nội thường xuyên ngồi đọc sách trong công viên.',
@@ -643,7 +642,7 @@ export const HSK3_WB_L12_DATA: Hsk3WorkbookLessonData = {
         givenWord: '关注',
         givenWordPinyin: 'guānzhù',
         givenWordVi: 'quan tâm, chú ý',
-        crop: { page: 111, x: 16.0, y: 73.7, w: 18.8, h: 10.6, alt: 'Cô gái kéo rèm cửa sổ nhìn ra bầu trời thành phố' },
+        crop: { page: 111, art: ['workbook11-12', 12], alt: 'Cô gái kéo rèm cửa sổ nhìn ra bầu trời thành phố' },
         sampleSentenceZh: '她每天早上都很关注天气变化。',
         sampleSentencePinyin: 'Tā měitiān zǎoshang dōu hěn guānzhù tiānqì biànhuà.',
         sampleSentenceVi: 'Mỗi sáng cô ấy đều rất quan tâm đến sự thay đổi của thời tiết.',

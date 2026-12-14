@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L3_META: Hsk3LessonMeta = {
   titleVi: 'Khu dân cư này khá là tốt',
 };
 
-export const HSK3_L3_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L3_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
 };
 
@@ -1469,7 +1469,7 @@ export const HSK3_L3_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L3_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '020',
@@ -1480,14 +1480,7 @@ export const HSK3_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Liú Míng hé Wáng Yīxuě zài liáotiānr.',
     contextVi: 'Ở nhà, Lưu Minh và Vương Nhất Tuyết đang trò chuyện.',
     contextEn: 'At home, Liu Ming and Wang Yixue were chatting.',
-    sceneImage: {
-      page: 20,
-      x: 54.6,
-      y: 33.4,
-      w: 29.5,
-      h: 16.4,
-      alt: 'Lưu Minh và Vương Nhất Tuyết xem thông tin nhà mới trên máy tính bảng',
-    },
+    sceneImage: { page: 20, art: ['dining', 5], alt: 'Lưu Minh và Vương Nhất Tuyết xem thông tin nhà mới trên máy tính bảng' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1610,14 +1603,7 @@ export const HSK3_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài xīnjiā, Wáng Yīxuě zài shōushi fángjiān, Liú Míng jìnlái le.',
     contextVi: 'Ở nhà mới, Vương Nhất Tuyết đang thu dọn phòng thì Lưu Minh bước vào.',
     contextEn: 'In their new home, Wang Yixue was tidying up the room when Liu Ming came in.',
-    sceneImage: {
-      page: 22,
-      x: 45.8,
-      y: 9.7,
-      w: 38.8,
-      h: 17.5,
-      alt: 'Vương Nhất Tuyết và Lưu Minh thu dọn phòng bếp ở nhà mới',
-    },
+    sceneImage: { page: 22, art: ['dining', 6], alt: 'Vương Nhất Tuyết và Lưu Minh thu dọn phòng bếp ở nhà mới' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1743,14 +1729,7 @@ export const HSK3_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Liú Míng hé Wáng Yīxuě zài kètīng liáotiānr.',
     contextVi: 'Ở nhà, Lưu Minh và Vương Nhất Tuyết đang trò chuyện trong phòng khách.',
     contextEn: 'At home, Liu Ming and Wang Yixue were chatting in the living room.',
-    sceneImage: {
-      page: 23,
-      x: 54.9,
-      y: 47.4,
-      w: 36.6,
-      h: 14.3,
-      alt: 'Thẻ tín dụng ngân hàng (信用卡)',
-    },
+    sceneImage: { page: 23, art: ['moving', 1], alt: 'Thẻ tín dụng ngân hàng (信用卡)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1884,14 +1863,7 @@ export const HSK3_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Liú Míng hé Wáng Yīxuě tǎolùn bānjiā jìhuà.',
     contextVi: 'Ở nhà, Lưu Minh và Vương Nhất Tuyết đang thảo luận kế hoạch chuyển nhà.',
     contextEn: 'At home, Liu Ming and Wang Yixue were discussing their moving plans.',
-    sceneImage: {
-      page: 25,
-      x: 61.0,
-      y: 9.2,
-      w: 28.9,
-      h: 12.9,
-      alt: 'Các thùng giấy các-tông (纸箱) đóng gói đồ đạc chuẩn bị chuyển nhà',
-    },
+    sceneImage: { page: 25, art: ['moving', 2], alt: 'Các thùng giấy các-tông (纸箱) đóng gói đồ đạc chuẩn bị chuyển nhà' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1933,7 +1905,7 @@ export const HSK3_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L3_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L3_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '027',
   previewStartPage: 27,
   audioTrackLabel: '3-7',
@@ -2036,14 +2008,7 @@ export const HSK3_L3_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '在中国租房',
     titleEn: 'Renting an Apartment in China',
     titleVi: 'Kinh nghiệm thuê nhà tại Trung Quốc (在中国租房)',
-    easelCrop: {
-      page: 27,
-      x: 15.8,
-      y: 41.0,
-      w: 51.3,
-      h: 23.0,
-      alt: 'Tiểu Ngữ bật mí 3-1: Thuê căn hộ tại Trung Quốc (在中国租房)',
-    },
+    easelCrop: { page: 27, art: ['moving', 3], alt: 'Tiểu Ngữ bật mí 3-1: Thuê căn hộ tại Trung Quốc (在中国租房)' },
     tones: [
       {
         tone: 1,

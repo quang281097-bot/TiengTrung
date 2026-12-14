@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L9_META: Hsk3LessonMeta = {
   titleVi: 'Đánh không giỏi cũng không sao',
 };
 
-export const HSK3_L9_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L9_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
 };
 
@@ -583,7 +583,7 @@ export const HSK3_L9_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L9_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '077',
@@ -594,14 +594,7 @@ export const HSK3_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài túshūguǎn ménkǒu, Lǐ Wén xiàng Bái Jiāyuè pǎo guòqù.',
     contextVi: 'Ở cổng thư viện, Lý Văn chạy về phía Bạch Gia Nguyệt.',
     contextEn: 'At the library entrance, Li Wen ran toward Bai Jiayue.',
-    sceneImage: {
-      page: 77,
-      x: 52.3,
-      y: 32.8,
-      w: 39.8,
-      h: 13.7,
-      alt: 'Lý Văn chạy tới gặp Bạch Gia Nguyệt ở cổng thư viện trong khuôn viên trường',
-    },
+    sceneImage: { page: 77, art: ['care', 5], alt: 'Lý Văn chạy tới gặp Bạch Gia Nguyệt ở cổng thư viện trong khuôn viên trường' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -718,14 +711,7 @@ export const HSK3_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'The original meaning of “接” is to hold up or receive. Here, “接球” means to return the shuttlecock or hit it back.',
       targetChar: '接球',
     },
-    sceneImage: {
-      page: 79,
-      x: 55.1,
-      y: 9.5,
-      w: 35.1,
-      h: 7.7,
-      alt: 'Các bạn trẻ chơi cầu lông trong nhà thi đấu',
-    },
+    sceneImage: { page: 79, art: ['care', 6], alt: 'Các bạn trẻ chơi cầu lông trong nhà thi đấu' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -834,14 +820,7 @@ export const HSK3_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Lǐ Wén jiā, Lǐ Wén, Bái Jiāyuè hé Chén Tiānzhōng yìqǐ kàn diànshì.',
     contextVi: 'Ở nhà Lý Văn, Lý Văn, Bạch Gia Nguyệt và Trần Thiên Trung cùng nhau xem bóng đá trên TV.',
     contextEn: "At Li Wen's home, Li Wen, Bai Jiayue, and Chen Tianzhong were watching TV together.",
-    sceneImage: {
-      page: 80,
-      x: 55.9,
-      y: 59.8,
-      w: 28.2,
-      h: 15.0,
-      alt: 'Trần Thiên Trung, Lý Văn và Bạch Gia Nguyệt ngồi ghế sofa xem trận bóng đá trên TV',
-    },
+    sceneImage: { page: 80, art: ['study', 1], alt: 'Trần Thiên Trung, Lý Văn và Bạch Gia Nguyệt ngồi ghế sofa xem trận bóng đá trên TV' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -943,14 +922,7 @@ export const HSK3_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Lǐ Wén zhǔnbèi yǎnjiǎnggǎo.',
     contextVi: 'Ở nhà, Lý Văn chuẩn bị bài thuyết trình về Thế vận hội Olympic và vận động viên Lưu Trường Xuân.',
     contextEn: 'At home, Li Wen prepared his speech.',
-    sceneImage: {
-      page: 83,
-      x: 19.6,
-      y: 44.0,
-      w: 17.4,
-      h: 14.9,
-      alt: 'Các sinh viên luyện tập thi đấu thể thao trong nhà thi đấu',
-    },
+    sceneImage: { page: 83, art: ['study', 2], alt: 'Các sinh viên luyện tập thi đấu thể thao trong nhà thi đấu' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -999,7 +971,7 @@ export const HSK3_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L9_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L9_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '084',
   previewStartPage: 84,
   audioTrackLabel: '9-7',
@@ -1084,14 +1056,7 @@ export const HSK3_L9_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '中国与奥运会 · 7~9课核心语法复盘',
     titleEn: 'China & the Olympics · Lessons 7–9 Grammar Review',
     titleVi: 'Thể thao Olympic & Ôn tập tổng kết Bài 7–9',
-    easelCrop: {
-      page: 76,
-      x: 16.0,
-      y: 53.8,
-      w: 65.5,
-      h: 20.8,
-      alt: 'Các môn thể thao phổ biến trong Bài 9: quần vợt, cầu lông, bóng rổ, bóng đá',
-    },
+    easelCrop: { page: 76, art: 'sports', alt: 'Các môn thể thao phổ biến trong Bài 9: quần vợt, cầu lông, bóng rổ, bóng đá' },
     tones: [
       { tone: 1, mark: '1932 Liú Chángchūn', hanzi: '刘长春与奥运', meaningVi: 'VĐV Trung Quốc đầu tiên dự Thế vận hội Olympic 1932 (chạy 100m & 200m), mở đầu hành trình Olympic của Trung Quốc' },
       { tone: 2, mark: 'wèile……', hanzi: '目的复句', meaningVi: '“为了……，……” nêu rõ mục đích hành động (Bài 9)' },

@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L15_META: Hsk3LessonMeta = {
   titleVi: 'Tôi coi như là nửa người Nam Kinh rồi',
 };
 
-export const HSK3_L15_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L15_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
 };
 
@@ -555,7 +555,7 @@ export const HSK3_L15_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L15_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L15_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '134',
@@ -566,14 +566,7 @@ export const HSK3_L15_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài bàngōngshì lǐ, Wáng Yīxuě hé Yáng Tónglè zài liáotiānr.',
     contextVi: 'Trong văn phòng, Vương Nhất Tuyết và Dương Đồng Lạc đang trò chuyện.',
     contextEn: 'In the office, Wang Yixue and Yang Tongle were chatting.',
-    sceneImage: {
-      page: 134,
-      x: 47.0,
-      y: 35.2,
-      w: 37.2,
-      h: 17.6,
-      alt: 'Khu dân cư Lam Thiên rợp bóng cây xanh và nắng sớm',
-    },
+    sceneImage: { page: 134, art: ['gala', 4], alt: 'Khu dân cư Lam Thiên rợp bóng cây xanh và nắng sớm' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -704,14 +697,7 @@ export const HSK3_L15_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài bàngōngshì lǐ, Wáng Yīxuě hé Yáng Tónglè zài liáotiānr.',
     contextVi: 'Trong văn phòng, Vương Nhất Tuyết và Dương Đồng Lạc đang trò chuyện.',
     contextEn: 'In the office, Wang Yixue and Yang Tongle were chatting.',
-    sceneImage: {
-      page: 136,
-      x: 47.6,
-      y: 9.7,
-      w: 36.4,
-      h: 19.6,
-      alt: 'Toàn cảnh thành phố Nam Kinh kết hợp kiến trúc cổ kính và cao ốc hiện đại',
-    },
+    sceneImage: { page: 136, art: ['gala', 5], alt: 'Toàn cảnh thành phố Nam Kinh kết hợp kiến trúc cổ kính và cao ốc hiện đại' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -844,14 +830,7 @@ export const HSK3_L15_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Wáng Yīxuě hé Liú Xiǎomíng zài liáotiānr.',
     contextVi: 'Ở nhà, Vương Nhất Tuyết và Lưu Tiểu Minh đang trò chuyện.',
     contextEn: 'At home, Wang Yixue and Liu Xiaoming were chatting.',
-    sceneImage: {
-      page: 137,
-      x: 20.8,
-      y: 74.5,
-      w: 63.6,
-      h: 15.2,
-      alt: 'Thác Hồ Khẩu hùng vĩ trên dòng sông Hoàng Hà (黄河)',
-    },
+    sceneImage: { page: 137, art: ['gala', 6], alt: 'Thác Hồ Khẩu hùng vĩ trên dòng sông Hoàng Hà (黄河)' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -973,14 +952,7 @@ export const HSK3_L15_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Wáng Yīxuě zài xiě rìjì.',
     contextVi: 'Ở nhà, Vương Nhất Tuyết đang viết nhật ký.',
     contextEn: 'At home, Wang Yixue was writing in her diary.',
-    sceneImage: {
-      page: 139,
-      x: 60.5,
-      y: 54.0,
-      w: 26.5,
-      h: 11.8,
-      alt: 'Con sông yên bình với hàng cây xanh ở phía Tây Bắc Bắc Kinh',
-    },
+    sceneImage: { page: 139, art: ['rivers', 1], alt: 'Con sông yên bình với hàng cây xanh ở phía Tây Bắc Bắc Kinh' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1069,7 +1041,7 @@ export const HSK3_L15_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L15_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L15_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '142',
   previewStartPage: 142,
   audioTrackLabel: '15-7',
@@ -1146,14 +1118,7 @@ export const HSK3_L15_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '长江与黄河',
     titleEn: 'The Yangtze River and the Yellow River',
     titleVi: 'Hai dòng sông biểu tượng: Trường Giang & Hoàng Hà',
-    easelCrop: {
-      page: 142,
-      x: 9.8,
-      y: 44.2,
-      w: 51.4,
-      h: 22.8,
-      alt: 'Tiểu Ngữ bật mí 15-1: Trường Giang và Hoàng Hà (长江与黄河)',
-    },
+    easelCrop: { page: 142, art: ['rivers', 2], alt: 'Tiểu Ngữ bật mí 15-1: Trường Giang và Hoàng Hà (长江与黄河)' },
     tones: [
       {
         tone: 1,

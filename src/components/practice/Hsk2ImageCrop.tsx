@@ -1,27 +1,6 @@
-import { getHsk2Frame, pictureGroups, type Hsk2Picture } from '../../data/hsk2Art';
+import { pictureGroups, type Hsk2Picture } from '../../data/hsk2Art';
+import IllustrationPanel from './IllustrationPanel';
 import '../../styles/hsk2Art.css';
-
-function Panel({
-  tile,
-  alt = '',
-  rounded = false,
-  className = '',
-}: {
-  tile: Parameters<typeof getHsk2Frame>[0];
-  alt?: string;
-  rounded?: boolean;
-  className?: string;
-}) {
-  const frame = getHsk2Frame(tile, rounded);
-  return (
-    <div
-      className={`tb-crop${rounded ? ' is-rounded' : ''} ${className}`}
-      style={{ aspectRatio: frame.aspect }}
-    >
-      <img src={frame.src} alt={alt} loading="lazy" style={frame.style} />
-    </div>
-  );
-}
 
 function Forecast() {
   return (
@@ -42,13 +21,13 @@ export default function Hsk2ImageCrop({
   className?: string;
 }) {
   if (typeof art !== 'string') {
-    return <Panel tile={art} alt={alt} rounded={rounded} className={className} />;
+    return <IllustrationPanel level={2} tile={art} alt={alt} rounded={rounded} className={className} />;
   }
   if (art === 'classmates') {
     return (
       <div className="hsk2-classmates" role="img" aria-label={alt}>
-        <Panel tile={['cast', 2]} rounded />
-        <Panel tile={['cast', 4]} rounded />
+        <IllustrationPanel level={2} tile={['cast', 2]} rounded />
+        <IllustrationPanel level={2} tile={['cast', 4]} rounded />
       </div>
     );
   }
@@ -56,7 +35,7 @@ export default function Hsk2ImageCrop({
     <div className="hsk2-picture-group" role="group" aria-label={alt} lang="zh-CN">
       {pictureGroups[art].map((panel, index) => (
         <figure key={index}>
-          {panel.tile === 'forecast' ? <Forecast /> : <Panel tile={panel.tile} />}
+          {panel.tile === 'forecast' ? <Forecast /> : <IllustrationPanel level={2} tile={panel.tile} />}
           {'caption' in panel && <figcaption>{panel.caption}</figcaption>}
         </figure>
       ))}

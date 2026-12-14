@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L10_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 10,
-  imageFolder: 'hsk3-wb-lesson10',
   titleZh: '你明天再把书还给我',
   titlePinyin: 'Nǐ míngtiān zài bǎ shū huán gěi wǒ',
   titleEn: 'You can return the book to me tomorrow',
@@ -106,22 +105,22 @@ export const HSK3_WB_L10_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 87, x: 22.8, y: 34.8, w: 20.8, h: 9.6, alt: 'Thời khóa biểu các môn học' },
+        crop: { page: 87, art: 'timetable', alt: 'Thời khóa biểu các môn học' },
         captionVi: 'Thời khóa biểu các môn học (Toán, Lịch sử, Ngoại ngữ...)',
       },
       {
         key: 'B',
-        crop: { page: 87, x: 62.0, y: 34.8, w: 20.8, h: 8.8, alt: 'Nữ sinh đang làm bài thi trong lớp' },
+        crop: { page: 87, art: ['workbook09-10', 8], alt: 'Nữ sinh đang làm bài thi trong lớp' },
         captionVi: 'Nữ sinh đang làm bài thi trong lớp',
       },
       {
         key: 'C',
-        crop: { page: 87, x: 22.8, y: 46.5, w: 20.8, h: 8.8, alt: 'Học sinh đứng ở cửa lớp nói chuyện với cô giáo' },
+        crop: { page: 87, art: ['workbook09-10', 9], alt: 'Học sinh đứng ở cửa lớp nói chuyện với cô giáo' },
         captionVi: 'Học sinh đứng trước cửa lớp chờ thầy/cô giáo',
       },
       {
         key: 'D',
-        crop: { page: 87, x: 62.0, y: 46.5, w: 20.8, h: 8.8, alt: 'Nhân viên nữ đang nghe điện thoại' },
+        crop: { page: 87, art: ['festival', 4], alt: 'Nhân viên nữ đang nghe điện thoại' },
         captionVi: 'Cô gái đang nghe điện thoại (Ví dụ)',
       },
     ],
@@ -632,7 +631,7 @@ export const HSK3_WB_L10_DATA: Hsk3WorkbookLessonData = {
         givenWord: '努力',
         givenWordPinyin: 'nǔlì',
         givenWordVi: 'nỗ lực, cố gắng',
-        crop: { page: 93, x: 16.2, y: 42.6, w: 18.8, h: 10.8, alt: 'Các học sinh giơ tay phát biểu trong lớp' },
+        crop: { page: 93, art: ['workbook09-10', 10], alt: 'Các học sinh giơ tay phát biểu trong lớp' },
         sampleSentenceZh: '同学们上课学习都很努力。',
         sampleSentencePinyin: 'Tóngxuémen shàngkè xuéxí dōu hěn nǔlì.',
         sampleSentenceVi: 'Các bạn học sinh học tập trên lớp đều rất nỗ lực.',
@@ -642,7 +641,7 @@ export const HSK3_WB_L10_DATA: Hsk3WorkbookLessonData = {
         givenWord: '后年',
         givenWordPinyin: 'hòunián',
         givenWordVi: 'năm kia (hai năm nữa)',
-        crop: { page: 93, x: 16.2, y: 58.3, w: 18.8, h: 10.9, alt: 'Các sinh viên đeo ba lô đi trong khuôn viên trường' },
+        crop: { page: 93, art: ['workbook09-10', 11], alt: 'Các sinh viên đeo ba lô đi trong khuôn viên trường' },
         sampleSentenceZh: '他们后年就要大学毕业了。',
         sampleSentencePinyin: 'Tāmen hòunián jiù yào dàxué bìyè le.',
         sampleSentenceVi: 'Năm kia họ sẽ tốt nghiệp đại học rồi.',
@@ -652,7 +651,7 @@ export const HSK3_WB_L10_DATA: Hsk3WorkbookLessonData = {
         givenWord: '对话',
         givenWordPinyin: 'duìhuà',
         givenWordVi: 'hội thoại, đối thoại',
-        crop: { page: 93, x: 16.2, y: 74.2, w: 18.8, h: 10.9, alt: 'Hai cô gái ngồi trên ghế sofa trò chuyện vui vẻ' },
+        crop: { page: 93, art: ['workbook09-10', 12], alt: 'Hai cô gái ngồi trên ghế sofa trò chuyện vui vẻ' },
         sampleSentenceZh: '她们坐在沙发上练习对话。',
         sampleSentencePinyin: 'Tāmen zuò zài shāfā shàng liànxí duìhuà.',
         sampleSentenceVi: 'Họ ngồi trên ghế sofa luyện tập hội thoại.',

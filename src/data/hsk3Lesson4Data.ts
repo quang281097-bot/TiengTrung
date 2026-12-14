@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L4_META: Hsk3LessonMeta = {
   titleVi: 'Khách sạn này khác hẳn với những khách sạn khác',
 };
 
-export const HSK3_L4_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L4_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
   'xiao-li': {
     id: 'xiao-li',
@@ -32,14 +32,7 @@ export const HSK3_L4_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Tiểu Lý',
     roleVi: 'Tài xế kiêm hướng dẫn viên du lịch tại thảo nguyên',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 33,
-      x: 15.8,
-      y: 53.3,
-      w: 3.6,
-      h: 2.6,
-      alt: 'Tài xế Tiểu Lý (小李)',
-    },
+    avatarCrop: { page: 33, art: ['portraits', 2], alt: 'Tài xế Tiểu Lý (小李)' },
   },
 };
 
@@ -580,7 +573,7 @@ export const HSK3_L4_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L4_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '030',
@@ -591,14 +584,7 @@ export const HSK3_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Wáng Yīfēi jiā kètīng, Yáng Tónglè hé Wáng Yīfēi zài liáotiānr.',
     contextVi: 'Tại phòng khách nhà Vương Nhất Phi, Dương Đồng Lạc và Vương Nhất Phi đang trò chuyện.',
     contextEn: "In Wang Yifei's living room, Yang Tongle and Wang Yifei were chatting.",
-    sceneImage: {
-      page: 30,
-      x: 49.5,
-      y: 35.6,
-      w: 34.4,
-      h: 12.2,
-      alt: 'Phong cảnh thảo nguyên xanh mướt với dòng sông uốn lượn (trang 030)',
-    },
+    sceneImage: { page: 30, art: ['moving', 4], alt: 'Phong cảnh thảo nguyên xanh mướt với dòng sông uốn lượn (trang 030)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -747,14 +733,7 @@ export const HSK3_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Wáng Yīfēi jiā kètīng, Yáng Tónglè hé Wáng Yīfēi zài liáotiānr.',
     contextVi: 'Tại phòng khách nhà Vương Nhất Phi, Dương Đồng Lạc và Vương Nhất Phi đang bàn chuyện chuẩn bị hành lý.',
     contextEn: "In Wang Yifei's living room, Yang Tongle and Wang Yifei were chatting.",
-    sceneImage: {
-      page: 32,
-      x: 52.1,
-      y: 9.8,
-      w: 33.0,
-      h: 12.6,
-      alt: 'Chuẩn bị hành lý xếp vào vali cho chuyến đi thảo nguyên (trang 032)',
-    },
+    sceneImage: { page: 32, art: ['moving', 5], alt: 'Chuẩn bị hành lý xếp vào vali cho chuyến đi thảo nguyên (trang 032)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -887,14 +866,7 @@ export const HSK3_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jīchǎng, Yáng Tónglè hé Wáng Yīfēi zǒu chūlái, gēn tāmen yùyuē de sījī jiān dǎoyóu jiànmiàn.',
     contextVi: 'Tại sân bay, Dương Đồng Lạc và Vương Nhất Phi bước ra gặp tài xế kiêm hướng dẫn viên họ đã đặt trước.',
     contextEn: 'At the airport, Yang Tongle and Wang Yifei came out and met the driver-guide they had booked.',
-    sceneImage: {
-      page: 37,
-      x: 19.4,
-      y: 11.6,
-      w: 21.6,
-      h: 15.0,
-      alt: 'Hành khách kéo vali bước ra ngoài sảnh sân bay (trang 037)',
-    },
+    sceneImage: { page: 37, art: ['moving', 6], alt: 'Hành khách kéo vali bước ra ngoài sảnh sân bay (trang 037)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1032,14 +1004,7 @@ export const HSK3_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài bīnguǎn fángjiān, Wáng Yīfēi zài xiě rìjì.',
     contextVi: 'Trong phòng khách sạn, Vương Nhất Phi đang viết nhật ký chuyến đi.',
     contextEn: 'In the hotel room, Wang Yifei was writing in her diary.',
-    sceneImage: {
-      page: 35,
-      x: 57.8,
-      y: 36.6,
-      w: 28.0,
-      h: 20.8,
-      alt: 'Tài xế Tiểu Lý nhiệt tình lái xe đón khách từ sân bay (trang 035)',
-    },
+    sceneImage: { page: 35, art: ['holiday', 1], alt: 'Tài xế Tiểu Lý nhiệt tình lái xe đón khách từ sân bay (trang 035)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1097,7 +1062,7 @@ export const HSK3_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L4_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L4_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '037',
   previewStartPage: 37,
   audioTrackLabel: '4-1',
@@ -1182,14 +1147,7 @@ export const HSK3_L4_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '假期旅游计划四大要素',
     titleEn: 'Four Key Elements of a Vacation Plan',
     titleVi: '4 yếu tố thiết kế kế hoạch du lịch kỳ nghỉ',
-    easelCrop: {
-      page: 37,
-      x: 19.4,
-      y: 29.0,
-      w: 21.6,
-      h: 17.8,
-      alt: 'Phòng khách sạn hướng biển rộng rãi và sáng sủa (trang 037)',
-    },
+    easelCrop: { page: 37, art: ['holiday', 2], alt: 'Phòng khách sạn hướng biển rộng rãi và sáng sủa (trang 037)' },
     tones: [
       { tone: 1, mark: 'lǚyóu dìdiǎn', hanzi: '旅游地点', meaningVi: 'Địa điểm du lịch: 海边 (biển), 草原 (thảo nguyên)…' },
       { tone: 2, mark: 'jiāotōng fāngshì', hanzi: '交通方式', meaningVi: 'Phương tiện di chuyển: 坐飞机 (máy bay), 打车 / 预约司机…' },

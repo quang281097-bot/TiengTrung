@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L13_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 13,
-  imageFolder: 'hsk3-wb-lesson13',
   titleZh: '我的新邻居来自英国',
   titlePinyin: 'Wǒ de xīn línjū láizì Yīngguó',
   titleEn: 'My new neighbors come from the UK',
@@ -102,22 +101,22 @@ export const HSK3_WB_L13_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 114, x: 24.4, y: 33.8, w: 21.8, h: 8.5, alt: 'Nhóm bạn đội mũ sinh nhật cùng chiếc bánh kem có nến' },
+        crop: { page: 114, art: ['workbook13-14', 1], alt: 'Nhóm bạn đội mũ sinh nhật cùng chiếc bánh kem có nến' },
         captionVi: 'Tiệc sinh nhật với bánh kem cùng bạn bè',
       },
       {
         key: 'B',
-        crop: { page: 114, x: 65.3, y: 33.8, w: 21.8, h: 8.5, alt: 'Gia đình bốn người ngồi trên sofa xem TV và trò chuyện' },
+        crop: { page: 114, art: ['workbook13-14', 2], alt: 'Gia đình bốn người ngồi trên sofa xem TV và trò chuyện' },
         captionVi: 'Gia đình ngồi trên sofa xem TV, trò chuyện',
       },
       {
         key: 'C',
-        crop: { page: 114, x: 24.4, y: 45.3, w: 21.8, h: 8.5, alt: 'Người chồng lớn tuổi tặng hộp quà cho vợ mỉm cười' },
+        crop: { page: 114, art: ['workbook13-14', 3], alt: 'Người chồng lớn tuổi tặng hộp quà cho vợ mỉm cười' },
         captionVi: 'Vợ chồng lớn tuổi tặng hộp quà cho nhau',
       },
       {
         key: 'D',
-        crop: { page: 114, x: 65.3, y: 45.3, w: 21.8, h: 8.5, alt: 'Nữ nhân viên văn phòng đang nghe điện thoại' },
+        crop: { page: 114, art: ['festival', 4], alt: 'Nữ nhân viên văn phòng đang nghe điện thoại' },
         captionVi: 'Nhân viên đang nghe điện thoại (Ví dụ)',
       },
     ],
@@ -546,7 +545,7 @@ export const HSK3_WB_L13_DATA: Hsk3WorkbookLessonData = {
         givenWord: '做客',
         givenWordPinyin: 'zuòkè',
         givenWordVi: 'làm khách, đến chơi nhà',
-        crop: { page: 120, x: 18.6, y: 42.8, w: 19.3, h: 10.8, alt: 'Hai gia đình vui vẻ chào hỏi và tặng quà trước cửa nhà' },
+        crop: { page: 120, art: ['workbook13-14', 4], alt: 'Hai gia đình vui vẻ chào hỏi và tặng quà trước cửa nhà' },
         sampleSentenceZh: '周末我们一家人去朋友家做客，还带了礼物。',
         sampleSentencePinyin: 'Zhōumò wǒmen yìjiārén qù péngyou jiā zuòkè, hái dài le lǐwù.',
         sampleSentenceVi: 'Cuối tuần cả nhà chúng tôi đến nhà bạn làm khách, còn mang theo quà nữa.',
@@ -556,7 +555,7 @@ export const HSK3_WB_L13_DATA: Hsk3WorkbookLessonData = {
         givenWord: '盘子',
         givenWordPinyin: 'pánzi',
         givenWordVi: 'cái đĩa',
-        crop: { page: 120, x: 18.6, y: 58.8, w: 19.3, h: 10.8, alt: 'Người phụ nữ đang rửa đĩa ở bồn rửa bát' },
+        crop: { page: 120, art: ['workbook13-14', 5], alt: 'Người phụ nữ đang rửa đĩa ở bồn rửa bát' },
         sampleSentenceZh: '吃完饭以后，妈妈正在厨房洗盘子。',
         sampleSentencePinyin: 'Chīwán fàn yǐhòu, māma zhèngzài chúfáng xǐ pánzi.',
         sampleSentenceVi: 'Sau khi ăn cơm xong, mẹ đang rửa đĩa trong bếp.',
@@ -566,7 +565,7 @@ export const HSK3_WB_L13_DATA: Hsk3WorkbookLessonData = {
         givenWord: '聊天儿',
         givenWordPinyin: 'liáotiānr',
         givenWordVi: 'trò chuyện, tán gẫu',
-        crop: { page: 120, x: 18.6, y: 74.8, w: 19.3, h: 10.8, alt: 'Ba cô gái đang ngồi trong quán cà phê cười nói vui vẻ' },
+        crop: { page: 120, art: ['workbook13-14', 6], alt: 'Ba cô gái đang ngồi trong quán cà phê cười nói vui vẻ' },
         sampleSentenceZh: '她们三个人在咖啡店里一边喝咖啡，一边聊天儿。',
         sampleSentencePinyin: 'Tāmen sān gè rén zài kāfēidiàn li yìbiān hē kāfēi, yìbiān liáotiānr.',
         sampleSentenceVi: 'Ba người họ đang ở quán cà phê vừa uống cà phê vừa trò chuyện.',

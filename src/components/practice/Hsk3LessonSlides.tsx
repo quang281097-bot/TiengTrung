@@ -9,84 +9,25 @@ import { HSK3_OFFICIAL_AUDIO_TRACKS, getOfficialHsk3LessonTracks } from '../../d
 import { getHsk3WorkbookLesson } from '../../data/hsk3WorkbookCatalog';
 import '../../styles/hsk1TextbookExtras.css';
 import {
-  type CropRect,
   type Hsk1CharacterBreakdown,
   type Hsk1GrammarPoint,
   type Hsk1VocabEntry,
   type Hsk3LessonBundle,
-  type Hsk2TextSlide,
+  type Hsk3TextSlide,
   type SupportedHsk3LessonNumber,
 } from '../../data/hsk3Types';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import Hsk3ImageCrop from './Hsk3ImageCrop';
 import Hsk3WorkbookWidget from './Hsk3WorkbookWidget';
 import QuizQuestion from './QuizQuestion';
 import SpeakButton from './SpeakButton';
 import Toggle from './Toggle';
 import VoiceNotice from './VoiceNotice';
 
-const PAGE_WIDTH = 595;
-const PAGE_HEIGHT = 842;
 const MAX_HSK3_LESSON = 18;
 const formatLessonNum = (num: number): string => String(num).padStart(2, '0');
-const formatPageNum = (page: number): string => String(page).padStart(3, '0');
-
-function getHsk3PageImageSrc(page: number): string {
-  if (page === -1) return '/lessons/hsk3-common/page-vi.jpg';
-  if (page === -2) return '/lessons/hsk3-common/page-vii.jpg';
-  let folder = 'hsk3-lesson1';
-  if (page >= 10 && page <= 18) folder = 'hsk3-lesson2';
-  else if (page >= 19 && page <= 28) folder = 'hsk3-lesson3';
-  else if (page >= 29 && page <= 37) folder = 'hsk3-lesson4';
-  else if (page >= 38 && page <= 46) folder = 'hsk3-lesson5';
-  else if (page >= 47 && page <= 56) folder = 'hsk3-lesson6';
-  else if (page >= 57 && page <= 66) folder = 'hsk3-lesson7';
-  else if (page >= 67 && page <= 75) folder = 'hsk3-lesson8';
-  else if (page >= 76 && page <= 85) folder = 'hsk3-lesson9';
-  else if (page >= 86 && page <= 94) folder = 'hsk3-lesson10';
-  else if (page >= 95 && page <= 103) folder = 'hsk3-lesson11';
-  else if (page >= 104 && page <= 114) folder = 'hsk3-lesson12';
-  else if (page >= 115 && page <= 123) folder = 'hsk3-lesson13';
-  else if (page >= 124 && page <= 132) folder = 'hsk3-lesson14';
-  else if (page >= 133 && page <= 143) folder = 'hsk3-lesson15';
-  else if (page >= 144 && page <= 153) folder = 'hsk3-lesson16';
-  else if (page >= 154 && page <= 162) folder = 'hsk3-lesson17';
-  else if (page >= 163 && page <= 173) folder = 'hsk3-lesson18';
-  return `/lessons/${folder}/page-${formatPageNum(page)}.jpg`;
-}
-
-function Hsk2TextbookCrop({
-  crop,
-  className = '',
-  rounded = false,
-}: {
-  crop: CropRect;
-  className?: string;
-  rounded?: boolean;
-}) {
-  const aspect = (crop.w * PAGE_WIDTH) / (crop.h * PAGE_HEIGHT);
-  const src = getHsk3PageImageSrc(crop.page);
-
-  return (
-    <div
-      className={`tb-crop${rounded ? ' is-rounded' : ''}${className ? ` ${className}` : ''}`}
-      style={{ aspectRatio: `${aspect}` }}
-    >
-      <img
-        src={src}
-        alt={crop.alt}
-        loading="lazy"
-        style={{
-          width: `${(100 / crop.w) * 100}%`,
-          height: `${(100 / crop.h) * 100}%`,
-          left: `${(-crop.x / crop.w) * 100}%`,
-          top: `${(-crop.y / crop.h) * 100}%`,
-        }}
-      />
-    </div>
-  );
-}
 
 type HanziStrokeJson = {
   strokes: string[];
@@ -660,7 +601,7 @@ export default function Hsk3LessonSlides({
     }
   };
 
-  const playDialogueSlide = (textSlide: Hsk2TextSlide) => {
+  const playDialogueSlide = (textSlide: Hsk3TextSlide) => {
     const key = `hsk3-l${lessonNumber}-text-${textSlide.textNumber}`;
     if (speech.activeKey === key) {
       stop();
@@ -784,7 +725,7 @@ export default function Hsk3LessonSlides({
   );
 
   const renderNewWordsBox = (
-    textSlide: Hsk2TextSlide,
+    textSlide: Hsk3TextSlide,
     regularWords: Hsk1VocabEntry[],
     properNouns: Hsk1VocabEntry[],
   ) => {
@@ -892,7 +833,7 @@ export default function Hsk3LessonSlides({
     );
   };
 
-  const renderTranslationBox = (textSlide: Hsk2TextSlide) => (
+  const renderTranslationBox = (textSlide: Hsk3TextSlide) => (
     <section className="tb-translation-box" aria-label={`Bản dịch Bài khóa ${textSlide.textNumber}`}>
       <div className="tb-translation-head">
         <strong>Bản dịch Tiếng Việt &amp; Tiếng Anh</strong>
@@ -917,7 +858,7 @@ export default function Hsk3LessonSlides({
     </section>
   );
 
-  const renderTextSlide = (textSlide: Hsk2TextSlide) => {
+  const renderTextSlide = (textSlide: Hsk3TextSlide) => {
     const slideKey = `hsk3-l${lessonNumber}-text-${textSlide.textNumber}`;
     const isPlayingAll = speech.activeKey === slideKey;
     const activeTurnIndex = isPlayingAll
@@ -1076,7 +1017,7 @@ export default function Hsk3LessonSlides({
         {textSlide.xiaoyuTip && (
           <aside className="tb-xiaoyu-tip-box" aria-label="Mẹo của Tiểu Ngữ">
             <div className="tb-xiaoyu-tip-avatar">
-              <Hsk2TextbookCrop crop={tipAvatarCrop} rounded />
+              <Hsk3ImageCrop crop={tipAvatarCrop} rounded />
               <span className="tb-xiaoyu-tip-tag" lang="zh-CN">
                 小语助力
               </span>
@@ -1105,7 +1046,7 @@ export default function Hsk3LessonSlides({
 
         {textSlide.layoutStyle === 'top-banner' && (
           <div className="tb-scene-top-banner">
-            <Hsk2TextbookCrop crop={textSlide.sceneImage} className="tb-scene-photo" />
+            <Hsk3ImageCrop crop={textSlide.sceneImage} className="tb-scene-photo" />
           </div>
         )}
 
@@ -1121,7 +1062,7 @@ export default function Hsk3LessonSlides({
                       <div className="tb-speaker-badge">
                         {speaker.avatarCrop ? (
                           <div className="tb-speaker-avatar-wrap">
-                            <Hsk2TextbookCrop crop={speaker.avatarCrop} rounded />
+                            <Hsk3ImageCrop crop={speaker.avatarCrop} rounded />
                           </div>
                         ) : (
                           <div
@@ -1200,7 +1141,7 @@ export default function Hsk3LessonSlides({
           <div className="tb-side-col">
             {textSlide.layoutStyle === 'side-by-side' && (
               <div className="tb-scene-card">
-                <Hsk2TextbookCrop crop={textSlide.sceneImage} className="tb-scene-photo" />
+                <Hsk3ImageCrop crop={textSlide.sceneImage} className="tb-scene-photo" />
               </div>
             )}
 
@@ -1633,7 +1574,7 @@ export default function Hsk3LessonSlides({
 
         <aside className="tb-xiaoyu-tip-box">
           <div className="tb-xiaoyu-tip-avatar">
-            <Hsk2TextbookCrop crop={tipAvatarCrop} rounded />
+            <Hsk3ImageCrop crop={tipAvatarCrop} rounded />
             <span className="tb-xiaoyu-tip-tag" lang="zh-CN">
               小语的例子
             </span>
@@ -1670,7 +1611,7 @@ export default function Hsk3LessonSlides({
 
         <div className="tb-bonus-grid">
           <div className="tb-bonus-card-preview">
-            <Hsk2TextbookCrop crop={bonus.easelCrop} className="tb-scene-photo" />
+            <Hsk3ImageCrop crop={bonus.easelCrop} className="tb-scene-photo" />
           </div>
 
           <div className="tb-bonus-interactive">

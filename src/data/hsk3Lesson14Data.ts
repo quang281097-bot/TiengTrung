@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L14_META: Hsk3LessonMeta = {
   titleVi: 'Cuốn sách này bị người khác mượn mất rồi',
 };
 
-export const HSK3_L14_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L14_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
 };
 
@@ -569,7 +569,7 @@ export const HSK3_L14_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '125',
@@ -580,14 +580,7 @@ export const HSK3_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài xiàoyuán cāntīng, Lǐ Wén hé Bái Jiāyuè zài liáotiānr.',
     contextVi: 'Trong nhà ăn trường học, Lý Văn và Bạch Gia Nguyệt đang trò chuyện.',
     contextEn: 'In the campus cafeteria, Li Wen and Bai Jiayue were chatting.',
-    sceneImage: {
-      page: 125,
-      x: 51.8,
-      y: 34.8,
-      w: 38.6,
-      h: 13.4,
-      alt: 'Lý Văn và Bạch Gia Nguyệt trò chuyện về việc trả từ điển và mượn sách tại nhà ăn trường',
-    },
+    sceneImage: { page: 125, art: ['visitors', 6], alt: 'Lý Văn và Bạch Gia Nguyệt trò chuyện về việc trả từ điển và mượn sách tại nhà ăn trường' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -710,14 +703,7 @@ export const HSK3_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài xiàoyuán lǐ, Bái Jiāyuè hé Ānnī zài liáotiānr.',
     contextVi: 'Trong khuôn viên trường, Bạch Gia Nguyệt và An Ni đang trò chuyện.',
     contextEn: 'On campus, Bai Jiayue and Annie were chatting.',
-    sceneImage: {
-      page: 127,
-      x: 54.8,
-      y: 9.5,
-      w: 34.8,
-      h: 17.0,
-      alt: 'An Ni và Bạch Gia Nguyệt nói chuyện trong sân trường khi Gia Nguyệt tìm thẻ sinh viên',
-    },
+    sceneImage: { page: 127, art: ['gala', 1], alt: 'An Ni và Bạch Gia Nguyệt nói chuyện trong sân trường khi Gia Nguyệt tìm thẻ sinh viên' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -850,14 +836,7 @@ export const HSK3_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài xiàoyuán cāntīng, Lǐ Wén hé Bái Jiāyuè biān chī biān liáo.',
     contextVi: 'Trong nhà ăn trường học, Lý Văn và Bạch Gia Nguyệt vừa ăn vừa trò chuyện.',
     contextEn: 'In the campus cafeteria, Li Wen and Bai Jiayue were chatting while eating.',
-    sceneImage: {
-      page: 128,
-      x: 57.5,
-      y: 55.2,
-      w: 26.8,
-      h: 21.4,
-      alt: 'Lý Văn ôm đàn tập hát chuẩn bị cho buổi dạ hội của trường',
-    },
+    sceneImage: { page: 128, art: ['gala', 2], alt: 'Lý Văn ôm đàn tập hát chuẩn bị cho buổi dạ hội của trường' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -982,14 +961,7 @@ export const HSK3_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Bái Jiāyuè zài xiě rìjì.',
     contextVi: 'Ở nhà, Bạch Gia Nguyệt đang viết nhật ký.',
     contextEn: 'At home, Bai Jiayue was writing in her diary.',
-    sceneImage: {
-      page: 130,
-      x: 55.7,
-      y: 36.6,
-      w: 25.8,
-      h: 12.0,
-      alt: 'Các bạn du học sinh vui vẻ nhảy múa trên sân khấu dạ hội chào năm mới',
-    },
+    sceneImage: { page: 130, art: ['gala', 3], alt: 'Các bạn du học sinh vui vẻ nhảy múa trên sân khấu dạ hội chào năm mới' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1062,7 +1034,7 @@ export const HSK3_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L14_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L14_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '132',
   previewStartPage: 132,
   audioTrackLabel: '14-7',
@@ -1136,14 +1108,7 @@ export const HSK3_L14_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '校园生活表达 & 倒霉的事清单',
     titleEn: 'Campus Life & Passive Voice Challenge',
     titleVi: 'Mẫu câu cuộc sống đại học & Thử thách câu bị động “被”',
-    easelCrop: {
-      page: 132,
-      x: 13.0,
-      y: 57.2,
-      w: 71.2,
-      h: 25.4,
-      alt: 'Bảng hoạt động lớp học trang 132: Những chuyện xui xẻo dùng câu bị động',
-    },
+    easelCrop: { page: 132, art: 'badLuck', alt: 'Bảng hoạt động lớp học trang 132: Những chuyện xui xẻo dùng câu bị động' },
     tones: [
       {
         tone: 1,

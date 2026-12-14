@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L13_META: Hsk3LessonMeta = {
   titleVi: 'Hàng xóm mới của tôi đến từ nước Anh',
 };
 
-export const HSK3_L13_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L13_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
   colleague: {
     id: 'colleague',
@@ -32,14 +32,7 @@ export const HSK3_L13_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Đồng nghiệp',
     roleVi: 'Đồng nghiệp cùng công ty với Dương Đồng Lạc và Vương Nhất Tuyết',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 116,
-      x: 9.8,
-      y: 56.2,
-      w: 4.5,
-      h: 3.6,
-      alt: 'Đồng nghiệp (同事)',
-    },
+    avatarCrop: { page: 116, art: ['portraits', 6], alt: 'Đồng nghiệp (同事)' },
   },
 };
 
@@ -597,7 +590,7 @@ export const HSK3_L13_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L13_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '116',
@@ -608,14 +601,7 @@ export const HSK3_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fànguǎn, Yáng Tónglè qǐng tóngshì chīfàn.',
     contextVi: 'Ở nhà hàng, Dương Đồng Lạc mời đồng nghiệp ăn cơm.',
     contextEn: 'At the restaurant, Yang Tongle treated his colleagues to dinner.',
-    sceneImage: {
-      page: 116,
-      x: 51.3,
-      y: 33.0,
-      w: 33.0,
-      h: 20.8,
-      alt: 'Dương Đồng Lạc cùng Vương Nhất Tuyết và đồng nghiệp xem thực đơn gọi món tại nhà hàng',
-    },
+    sceneImage: { page: 116, art: ['visitors', 1], alt: 'Dương Đồng Lạc cùng Vương Nhất Tuyết và đồng nghiệp xem thực đơn gọi món tại nhà hàng' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -755,14 +741,7 @@ export const HSK3_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Wáng Yīxuě hé Liú Míng wèi shēngrìhuì zuò zhǔnbèi.',
     contextVi: 'Ở nhà, Vương Nhất Tuyết và Lưu Minh đang chuẩn bị cho buổi tiệc sinh nhật.',
     contextEn: 'At home, Wang Yixue and Liu Ming were getting ready for the birthday party.',
-    sceneImage: {
-      page: 118,
-      x: 52.8,
-      y: 18.8,
-      w: 31.6,
-      h: 17.5,
-      alt: 'Vương Nhất Tuyết và Lưu Minh chuẩn bị đồ uống bên tủ lạnh trước khi khách đến',
-    },
+    sceneImage: { page: 118, art: ['visitors', 2], alt: 'Vương Nhất Tuyết và Lưu Minh chuẩn bị đồ uống bên tủ lạnh trước khi khách đến' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -898,14 +877,7 @@ export const HSK3_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
         'Prefixes and Suffixes: Prefix “老” for older/experienced people; suffix “员” for roles/occupations; suffix “家” for experts.',
       targetChar: '家',
     },
-    sceneImage: {
-      page: 119,
-      x: 62.8,
-      y: 59.0,
-      w: 37.0,
-      h: 17.0,
-      alt: 'Bánh kem sinh nhật nhiều tầng cùng nến và mũ tiệc sinh nhật của Lưu Tiểu Minh',
-    },
+    sceneImage: { page: 119, art: ['visitors', 3], alt: 'Bánh kem sinh nhật nhiều tầng cùng nến và mũ tiệc sinh nhật của Lưu Tiểu Minh' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1028,14 +1000,7 @@ export const HSK3_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Wáng Yīxuě zài xiě rìjì.',
     contextVi: 'Ở nhà, Vương Nhất Tuyết đang viết nhật ký.',
     contextEn: 'At home, Wang Yixue was writing in her diary.',
-    sceneImage: {
-      page: 115,
-      x: 44.5,
-      y: 53.5,
-      w: 16.5,
-      h: 8.8,
-      alt: 'Hàng xóm mới thân thiện (ảnh khởi động trang 115)',
-    },
+    sceneImage: { page: 115, art: ['visitors', 4], alt: 'Hàng xóm mới thân thiện (ảnh khởi động trang 115)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1117,7 +1082,7 @@ export const HSK3_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L13_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L13_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '123',
   previewStartPage: 123,
   audioTrackLabel: '13-7',
@@ -1197,14 +1162,7 @@ export const HSK3_L13_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '请客与做客文化 · 前缀与后缀',
     titleEn: 'Hosting Customs & Word Affixes (老 / 员 / 家)',
     titleVi: 'Văn hóa mời khách – làm khách & Quy tắc tiền tố, hậu tố tiếng Trung',
-    easelCrop: {
-      page: 123,
-      x: 19.6,
-      y: 20.5,
-      w: 16.8,
-      h: 10.2,
-      alt: 'Đến nhà bạn bè làm khách mang theo quà tặng (trang 123)',
-    },
+    easelCrop: { page: 123, art: ['visitors', 5], alt: 'Đến nhà bạn bè làm khách mang theo quà tặng (trang 123)' },
     tones: [
       {
         tone: 1,

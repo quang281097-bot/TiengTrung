@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L9_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 9,
-  imageFolder: 'hsk3-wb-lesson9',
   titleZh: '打不好没关系',
   titlePinyin: 'Dǎ bu hǎo méi guānxi',
   titleEn: "It doesn't matter if you don't play well",
@@ -139,22 +138,22 @@ export const HSK3_WB_L9_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 78, x: 147, y: 290, w: 126, h: 72, alt: 'Các bạn nam đang đá bóng trên sân' },
+        crop: { page: 78, art: ['workbook09-10', 1], alt: 'Các bạn nam đang đá bóng trên sân' },
         captionVi: 'Đá bóng trên sân',
       },
       {
         key: 'B',
-        crop: { page: 78, x: 386, y: 290, w: 129, h: 72, alt: 'Vận động viên đang chạy trên đường đua sân vận động' },
+        crop: { page: 78, art: ['workbook09-10', 2], alt: 'Vận động viên đang chạy trên đường đua sân vận động' },
         captionVi: 'Vận động viên chạy thi',
       },
       {
         key: 'C',
-        crop: { page: 78, x: 147, y: 388, w: 126, h: 72, alt: 'Nam sinh vui mừng xem bài thi trong lớp học' },
+        crop: { page: 78, art: ['workbook09-10', 3], alt: 'Nam sinh vui mừng xem bài thi trong lớp học' },
         captionVi: 'Hài lòng với kết quả thi',
       },
       {
         key: 'D',
-        crop: { page: 78, x: 420, y: 390, w: 72, h: 72, alt: 'Người phụ nữ nghe điện thoại (Ví dụ)' },
+        crop: { page: 78, art: ['festival', 4], alt: 'Người phụ nữ nghe điện thoại (Ví dụ)' },
         captionVi: 'Nghe điện thoại (Ví dụ)',
       },
     ],
@@ -649,7 +648,7 @@ export const HSK3_WB_L9_DATA: Hsk3WorkbookLessonData = {
         givenWord: '校园',
         givenWordPinyin: 'xiàoyuán',
         givenWordVi: 'khuôn viên trường',
-        crop: { page: 84, x: 105, y: 356, w: 116, h: 90, alt: 'Nhóm bạn trẻ cổ vũ hò reo khi xem trận đấu' },
+        crop: { page: 84, art: ['workbook09-10', 4], alt: 'Nhóm bạn trẻ cổ vũ hò reo khi xem trận đấu' },
         sampleSentenceZh: '他们在校园里看比赛，非常开心。',
         sampleSentencePinyin: 'Tāmen zài xiàoyuán li kàn bǐsài, fēicháng kāixīn.',
         sampleSentenceVi: 'Họ xem thi đấu trong khuôn viên trường, vô cùng vui vẻ.',
@@ -659,7 +658,7 @@ export const HSK3_WB_L9_DATA: Hsk3WorkbookLessonData = {
         givenWord: '练习',
         givenWordPinyin: 'liànxí',
         givenWordVi: 'luyện tập',
-        crop: { page: 84, x: 105, y: 490, w: 116, h: 92, alt: 'Cô gái đang luyện tập đánh quần vợt trên sân' },
+        crop: { page: 84, art: ['workbook09-10', 5], alt: 'Cô gái đang luyện tập đánh quần vợt trên sân' },
         sampleSentenceZh: '她每天都在球场练习打网球。',
         sampleSentencePinyin: 'Tā měitiān dōu zài qiúchǎng liànxí dǎ wǎngqiú.',
         sampleSentenceVi: 'Cô ấy ngày nào cũng luyện tập đánh quần vợt trên sân.',
@@ -669,7 +668,7 @@ export const HSK3_WB_L9_DATA: Hsk3WorkbookLessonData = {
         givenWord: '运动会',
         givenWordPinyin: 'yùndònghuì',
         givenWordVi: 'đại hội thể thao',
-        crop: { page: 84, x: 105, y: 624, w: 116, h: 92, alt: 'Các vận động viên đang chạy đua trên đường chạy đỏ' },
+        crop: { page: 84, art: ['workbook09-10', 6], alt: 'Các vận động viên đang chạy đua trên đường chạy đỏ' },
         sampleSentenceZh: '学校正在开运动会，运动员们跑得很快。',
         sampleSentencePinyin: 'Xuéxiào zhèngzài kāi yùndònghuì, yùndòngyuánmen pǎo de hěn kuài.',
         sampleSentenceVi: 'Trường đang tổ chức đại hội thể thao, các vận động viên chạy rất nhanh.',

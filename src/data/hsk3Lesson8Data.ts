@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L8_META: Hsk3LessonMeta = {
   titleVi: 'Hôm nay tôi xuất viện rồi',
 };
 
-export const HSK3_L8_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L8_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
 };
 
@@ -579,7 +579,7 @@ export const HSK3_L8_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '068',
@@ -597,14 +597,7 @@ export const HSK3_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: '“不怎么样” is a colloquial expression meaning “not very good” or “just average”. It carries a tone of modesty or low evaluation.',
       targetChar: '不怎么样',
     },
-    sceneImage: {
-      page: 68,
-      x: 47.4,
-      y: 33.4,
-      w: 36.6,
-      h: 19.3,
-      alt: 'Lý Văn gặp Trần Thiên Trung đang chạy bộ tại phòng tập thể dục',
-    },
+    sceneImage: { page: 68, art: ['shopping', 6], alt: 'Lý Văn gặp Trần Thiên Trung đang chạy bộ tại phòng tập thể dục' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -711,14 +704,7 @@ export const HSK3_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiàoshì, Ānnī wènhòu Chén Tiānzhōng.',
     contextVi: 'Trong lớp học, An Ni hỏi thăm sức khỏe Trần Thiên Trung.',
     contextEn: 'In the classroom, Annie expressed concern for Chen Tianzhong.',
-    sceneImage: {
-      page: 70,
-      x: 48.0,
-      y: 10.0,
-      w: 36.2,
-      h: 16.0,
-      alt: 'Trần Thiên Trung ôm tai đau, An Ni ngồi cạnh hỏi thăm trong lớp học',
-    },
+    sceneImage: { page: 70, art: ['care', 1], alt: 'Trần Thiên Trung ôm tai đau, An Ni ngồi cạnh hỏi thăm trong lớp học' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -833,14 +819,7 @@ export const HSK3_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài yīyuàn bìngfáng, Ānnī tànwàng Chén Tiānzhōng.',
     contextVi: 'Trong phòng bệnh ở bệnh viện, An Ni đến thăm Trần Thiên Trung.',
     contextEn: 'In the hospital ward, Annie visited Chen Tianzhong.',
-    sceneImage: {
-      page: 75,
-      x: 19.6,
-      y: 10.1,
-      w: 17.4,
-      h: 10.5,
-      alt: 'Bệnh nhân bị đau chân nghỉ ngơi tại bệnh viện',
-    },
+    sceneImage: { page: 75, art: ['care', 2], alt: 'Bệnh nhân bị đau chân nghỉ ngơi tại bệnh viện' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -959,14 +938,7 @@ export const HSK3_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Chén Tiānzhōng chīyào, xiūxi.',
     contextVi: 'Ở nhà, Trần Thiên Trung uống thuốc theo lời bác sĩ và nghỉ ngơi.',
     contextEn: 'At home, Chen Tianzhong took medicine and rested.',
-    sceneImage: {
-      page: 73,
-      x: 68.0,
-      y: 12.8,
-      w: 18.7,
-      h: 10.0,
-      alt: 'Phòng bệnh sạch sẽ với bó hoa tươi mừng ngày xuất viện',
-    },
+    sceneImage: { page: 73, art: ['care', 3], alt: 'Phòng bệnh sạch sẽ với bó hoa tươi mừng ngày xuất viện' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1033,7 +1005,7 @@ export const HSK3_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L8_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L8_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '075',
   previewStartPage: 75,
   audioTrackLabel: '8-7',
@@ -1119,14 +1091,7 @@ export const HSK3_L8_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '在中国看病',
     titleEn: 'Medical Care in China',
     titleVi: 'Khám chữa bệnh tại Trung Quốc',
-    easelCrop: {
-      page: 75,
-      x: 15.6,
-      y: 67.8,
-      w: 51.4,
-      h: 22.7,
-      alt: 'Tiểu Ngữ bật mí 8-1: Khám chữa bệnh tại Trung Quốc (在中国看病)',
-    },
+    easelCrop: { page: 75, art: ['care', 4], alt: 'Tiểu Ngữ bật mí 8-1: Khám chữa bệnh tại Trung Quốc (在中国看病)' },
     tones: [
       { tone: 1, mark: 'guàhào', hanzi: '挂号预约', meaningVi: 'Đăng ký lấy số khám bệnh (đặt lịch qua ứng dụng WeChat / Alipay rất tiện lợi)' },
       { tone: 2, mark: 'zuò jiǎnchá', hanzi: '看诊检查', meaningVi: 'Bác sĩ thăm khám và chỉ định xét nghiệm, chụp chiếu (做检查)' },

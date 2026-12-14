@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L7_META: Hsk3LessonMeta = {
   titleVi: 'Chiếc váy đó đẹp hơn quần đùi',
 };
 
-export const HSK3_L7_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L7_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
   dianyuan: {
     id: 'dianyuan',
@@ -32,7 +32,7 @@ export const HSK3_L7_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Nhân viên bán hàng',
     roleVi: 'Nhân viên bán hoa quả tại cửa hàng',
     voiceIndex: 1,
-    avatarCrop: { page: 62, x: 9.5, y: 20.2, w: 3.6, h: 2.7, alt: 'Nhân viên bán hàng (店员)' },
+    avatarCrop: { page: 62, art: ['portraits', 3], alt: 'Nhân viên bán hàng (店员)' },
   },
 };
 
@@ -575,7 +575,7 @@ export const HSK3_L7_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '058',
@@ -586,14 +586,7 @@ export const HSK3_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Wáng Yīxuě hé Liú Míng shāngliang qù mǎi dōngxi.',
     contextVi: 'Ở nhà, Vương Nhất Tuyết và Lưu Minh bàn nhau đi mua đồ.',
     contextEn: 'At home, Wang Yixue and Liu Ming were talking about going shopping.',
-    sceneImage: {
-      page: 58,
-      x: 52.0,
-      y: 35.5,
-      w: 32.3,
-      h: 14.0,
-      alt: 'Cô bé đi chiếc xe đạp màu hồng nhỏ',
-    },
+    sceneImage: { page: 58, art: ['shopping', 1], alt: 'Cô bé đi chiếc xe đạp màu hồng nhỏ' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -699,14 +692,7 @@ export const HSK3_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'In comparative sentences, “还” or “更” can precede the adjective to indicate a deeper degree. “买二送一” means “Buy Two, Get One Free”.',
       targetChar: '更 / 买二送一',
     },
-    sceneImage: {
-      page: 60,
-      x: 52.2,
-      y: 20.5,
-      w: 32.0,
-      h: 14.4,
-      alt: 'Quầy quần áo trong trung tâm thương mại',
-    },
+    sceneImage: { page: 60, art: ['shopping', 2], alt: 'Quầy quần áo trong trung tâm thương mại' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -822,14 +808,7 @@ export const HSK3_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: '“Free if it isn’t sweet” is a phrase commonly used in advertising slogans, with its subject omitted.',
       targetChar: '不甜不要钱',
     },
-    sceneImage: {
-      page: 62,
-      x: 41.7,
-      y: 20.4,
-      w: 42.1,
-      h: 17.8,
-      alt: 'Nhân viên cửa hàng chọn dưa hấu cho Vương Nhất Tuyết',
-    },
+    sceneImage: { page: 62, art: ['shopping', 3], alt: 'Nhân viên cửa hàng chọn dưa hấu cho Vương Nhất Tuyết' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -940,14 +919,7 @@ export const HSK3_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Liú Míng zài kàn diànshì.',
     contextVi: 'Ở nhà, Lưu Minh đang xem TV và suy nghĩ về việc đổi TV mới.',
     contextEn: 'At home, Liu Ming was watching TV.',
-    sceneImage: {
-      page: 63,
-      x: 70.4,
-      y: 56.2,
-      w: 16.2,
-      h: 10.6,
-      alt: 'Cầm điều khiển xem TV thông minh ở phòng khách',
-    },
+    sceneImage: { page: 63, art: ['shopping', 4], alt: 'Cầm điều khiển xem TV thông minh ở phòng khách' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1022,7 +994,7 @@ export const HSK3_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L7_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L7_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '066',
   previewStartPage: 66,
   audioTrackLabel: '7-7',
@@ -1108,14 +1080,7 @@ export const HSK3_L7_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '中国人购物方式的转变',
     titleEn: 'The Transformation of Chinese Shopping Habits',
     titleVi: 'Sự chuyển biến trong cách thức mua sắm của người Trung Quốc',
-    easelCrop: {
-      page: 66,
-      x: 9.8,
-      y: 61.5,
-      w: 51.3,
-      h: 22.6,
-      alt: 'Tiểu Ngữ bật mí 7-1: Sự chuyển biến trong cách thức mua sắm của người Trung Quốc',
-    },
+    easelCrop: { page: 66, art: ['shopping', 5], alt: 'Tiểu Ngữ bật mí 7-1: Sự chuyển biến trong cách thức mua sắm của người Trung Quốc' },
     tones: [
       { tone: 1, mark: 'shāngchǎng', hanzi: '商场实体店', meaningVi: 'Mua sắm trực tiếp tại trung tâm thương mại, thử đồ và trải nghiệm tại chỗ' },
       { tone: 2, mark: 'wǎnggòu', hanzi: '网上购物', meaningVi: 'Mua sắm trực tuyến trên các sàn TMĐT — vừa rẻ vừa tiện giao tận nhà' },

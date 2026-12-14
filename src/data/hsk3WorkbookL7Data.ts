@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L7_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 7,
-  imageFolder: 'hsk3-wb-lesson7',
   titleZh: '那条裙子比短裤更好看',
   titlePinyin: 'Nà tiáo qúnzi bǐ duǎnkù gèng hǎokàn',
   titleEn: 'That skirt looks better than the shorts',
@@ -112,22 +111,22 @@ export const HSK3_WB_L7_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 59, x: 134, y: 294, w: 124, h: 72, alt: 'Cô gái đứng trước gương thử váy trong cửa hàng quần áo' },
+        crop: { page: 59, art: ['workbook07-08', 1], alt: 'Cô gái đứng trước gương thử váy trong cửa hàng quần áo' },
         captionVi: 'Thử váy trước gương',
       },
       {
         key: 'B',
-        crop: { page: 59, x: 369, y: 294, w: 124, h: 72, alt: 'Cô gái đang chọn xe đạp trong cửa hàng xe đạp' },
+        crop: { page: 59, art: ['workbook07-08', 2], alt: 'Cô gái đang chọn xe đạp trong cửa hàng xe đạp' },
         captionVi: 'Chọn xe đạp',
       },
       {
         key: 'C',
-        crop: { page: 59, x: 134, y: 392, w: 124, h: 72, alt: 'Chiếc bàn học và ghế trong phòng' },
+        crop: { page: 59, art: ['workbook07-08', 3], alt: 'Chiếc bàn học và ghế trong phòng' },
         captionVi: 'Bàn học và ghế',
       },
       {
         key: 'D',
-        crop: { page: 59, x: 395, y: 394, w: 72, h: 72, alt: 'Người phụ nữ nghe điện thoại (Ví dụ)' },
+        crop: { page: 59, art: ['festival', 4], alt: 'Người phụ nữ nghe điện thoại (Ví dụ)' },
         captionVi: 'Nghe điện thoại (Ví dụ)',
       },
     ],
@@ -622,7 +621,7 @@ export const HSK3_WB_L7_DATA: Hsk3WorkbookLessonData = {
         givenWord: '更',
         givenWordPinyin: 'gèng',
         givenWordVi: 'càng, hơn',
-        crop: { page: 65, x: 102, y: 363, w: 108, h: 87, alt: 'Hai chị em đứng đo chiều cao bên thước đo' },
+        crop: { page: 65, art: ['workbook07-08', 4], alt: 'Hai chị em đứng đo chiều cao bên thước đo' },
         sampleSentenceZh: '姐姐比弟弟更高。',
         sampleSentencePinyin: 'Jiějie bǐ dìdi gèng gāo.',
         sampleSentenceVi: 'Chị gái cao hơn em trai.',
@@ -632,7 +631,7 @@ export const HSK3_WB_L7_DATA: Hsk3WorkbookLessonData = {
         givenWord: '结婚',
         givenWordPinyin: 'jiéhūn',
         givenWordVi: 'kết hôn',
-        crop: { page: 65, x: 102, y: 493, w: 108, h: 87, alt: 'Cô dâu và chú rể vui vẻ trong lễ cưới ngoài trời' },
+        crop: { page: 65, art: ['workbook07-08', 5], alt: 'Cô dâu và chú rể vui vẻ trong lễ cưới ngoài trời' },
         sampleSentenceZh: '他们今天结婚了，看起来很开心。',
         sampleSentencePinyin: 'Tāmen jīntiān jiéhūn le, kàn qǐlái hěn kāixīn.',
         sampleSentenceVi: 'Hôm nay họ kết hôn rồi, trông rất vui vẻ.',
@@ -642,7 +641,7 @@ export const HSK3_WB_L7_DATA: Hsk3WorkbookLessonData = {
         givenWord: '合适',
         givenWordPinyin: 'héshì',
         givenWordVi: 'phù hợp, vừa vặn',
-        crop: { page: 65, x: 102, y: 624, w: 108, h: 87, alt: 'Người đàn ông ướm thử chiếc áo sơ mi màu vàng nhạt' },
+        crop: { page: 65, art: ['workbook07-08', 6], alt: 'Người đàn ông ướm thử chiếc áo sơ mi màu vàng nhạt' },
         sampleSentenceZh: '这件黄色的衬衫大小很合适。',
         sampleSentencePinyin: 'Zhè jiàn huángsè de chènshān dàxiǎo hěn héshì.',
         sampleSentenceVi: 'Chiếc áo sơ mi màu vàng này kích cỡ rất vừa vặn.',

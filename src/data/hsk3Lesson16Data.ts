@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L16_META: Hsk3LessonMeta = {
   titleVi: 'Em nghe nói có những chú gấu trúc đã ra nước ngoài rồi',
 };
 
-export const HSK3_L16_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L16_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
   fuwuyuan: {
     id: 'fuwuyuan',
@@ -32,14 +32,7 @@ export const HSK3_L16_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Nhân viên',
     roleVi: 'Nhân viên tại cửa hàng nhận nuôi thú cưng',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 145,
-      x: 15.6,
-      y: 54.4,
-      w: 4.0,
-      h: 2.9,
-      alt: 'Nhân viên cửa hàng nhận nuôi thú cưng (服务员)',
-    },
+    avatarCrop: { page: 145, art: ['portraits', 7], alt: 'Nhân viên cửa hàng nhận nuôi thú cưng (服务员)' },
   },
 };
 
@@ -1473,7 +1466,7 @@ export const HSK3_L16_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L16_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '145',
@@ -1484,14 +1477,7 @@ export const HSK3_L16_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài yì jiā chǒngwù lǐngyǎngdiàn, Wáng Yīxuě hé háizimen zài kàn dòngwù.',
     contextVi: 'Tại một cửa hàng nhận nuôi thú cưng, Vương Nhất Tuyết và các con đang ngắm động vật.',
     contextEn: 'At a pet adoption center, Wang Yixue and the children were looking at the animals.',
-    sceneImage: {
-      page: 145,
-      x: 58.0,
-      y: 50.5,
-      w: 32.0,
-      h: 14.2,
-      alt: 'Chú mèo con đáng yêu đang được vuốt ve tại cửa hàng nhận nuôi thú cưng',
-    },
+    sceneImage: { page: 145, art: ['rivers', 3], alt: 'Chú mèo con đáng yêu đang được vuốt ve tại cửa hàng nhận nuôi thú cưng' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1640,14 +1626,7 @@ export const HSK3_L16_TEXT_SLIDES: Hsk2TextSlide[] = [
         'The term “One Hundred Thousand Whys” originates from a best-selling Chinese children’s popular science book series and is often used to describe curious children.',
       targetChar: '十万个为什么',
     },
-    sceneImage: {
-      page: 144,
-      x: 14.8,
-      y: 56.8,
-      w: 64.8,
-      h: 27.8,
-      alt: 'Hai chú gấu trúc lớn dễ thương đang chơi đùa trên bãi cỏ',
-    },
+    sceneImage: { page: 144, art: ['rivers', 4], alt: 'Hai chú gấu trúc lớn dễ thương đang chơi đùa trên bãi cỏ' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1792,14 +1771,7 @@ export const HSK3_L16_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Xióngmāoguǎn, Wáng Yīxuě hé háizimen zài kàn dàxióngmāo.',
     contextVi: 'Trong nhà Gấu trúc, Vương Nhất Tuyết và các con đang ngắm gấu trúc lớn.',
     contextEn: 'At the Panda House, Wang Yixue and the children were watching the giant pandas.',
-    sceneImage: {
-      page: 149,
-      x: 56.0,
-      y: 18.3,
-      w: 33.8,
-      h: 11.4,
-      alt: 'Hai chú gấu trúc lớn đang nghỉ ngơi và chơi đùa trong nhà Gấu trúc',
-    },
+    sceneImage: { page: 149, art: ['rivers', 5], alt: 'Hai chú gấu trúc lớn đang nghỉ ngơi và chơi đùa trong nhà Gấu trúc' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1927,14 +1899,7 @@ export const HSK3_L16_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiāli, Wáng Yīxuě zài xiě rìjì.',
     contextVi: 'Ở nhà, Vương Nhất Tuyết đang viết nhật ký.',
     contextEn: 'At home, Wang Yixue was writing in her diary.',
-    sceneImage: {
-      page: 150,
-      x: 56.2,
-      y: 56.7,
-      w: 25.3,
-      h: 12.2,
-      alt: 'Kiến trúc nhà Gấu trúc (熊猫馆) tại Vườn thú Bắc Kinh',
-    },
+    sceneImage: { page: 150, art: ['rivers', 6], alt: 'Kiến trúc nhà Gấu trúc (熊猫馆) tại Vườn thú Bắc Kinh' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -2024,7 +1989,7 @@ export const HSK3_L16_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L16_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L16_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '153',
   previewStartPage: 153,
   audioTrackLabel: '16-1',
@@ -2104,14 +2069,7 @@ export const HSK3_L16_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '大熊猫的“明星”生活',
     titleEn: 'The “Celebrity” Life of the Giant Panda',
     titleVi: 'Cuộc sống “ngôi sao” của gấu trúc lớn',
-    easelCrop: {
-      page: 153,
-      x: 15.2,
-      y: 62.0,
-      w: 51.6,
-      h: 22.8,
-      alt: 'Tiểu Ngữ bật mí 16-1: Cuộc sống “ngôi sao” của gấu trúc lớn (大熊猫的“明星”生活)',
-    },
+    easelCrop: { page: 153, art: ['campus', 1], alt: 'Tiểu Ngữ bật mí 16-1: Cuộc sống “ngôi sao” của gấu trúc lớn (大熊猫的“明星”生活)' },
     tones: [
       {
         tone: 1,

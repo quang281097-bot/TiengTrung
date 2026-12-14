@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L11_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 11,
-  imageFolder: 'hsk3-wb-lesson11',
   titleZh: '看来我没办法解决这个问题',
   titlePinyin: 'Kànlái wǒ méi bànfǎ jiějué zhège wèntí',
   titleEn: "It seems I can't solve this problem",
@@ -113,22 +112,22 @@ export const HSK3_WB_L11_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 96, x: 24.4, y: 34.7, w: 21.6, h: 8.6, alt: 'Mọi người đang họp trong phòng họp' },
+        crop: { page: 96, art: ['workbook11-12', 1], alt: 'Mọi người đang họp trong phòng họp' },
         captionVi: 'Mọi người đang họp trong phòng họp',
       },
       {
         key: 'B',
-        crop: { page: 96, x: 65.2, y: 34.7, w: 21.8, h: 8.6, alt: 'Chiếc máy tính xách tay đặt trên bàn' },
+        crop: { page: 96, art: ['workbook11-12', 2], alt: 'Chiếc máy tính xách tay đặt trên bàn' },
         captionVi: 'Chiếc máy tính xách tay đặt trên bàn',
       },
       {
         key: 'C',
-        crop: { page: 96, x: 24.4, y: 46.5, w: 21.6, h: 8.6, alt: 'Cô gái kéo vali vẫy tay chào tạm biệt' },
+        crop: { page: 96, art: ['workbook11-12', 3], alt: 'Cô gái kéo vali vẫy tay chào tạm biệt' },
         captionVi: 'Cô gái kéo vali vẫy tay chào tạm biệt',
       },
       {
         key: 'D',
-        crop: { page: 96, x: 65.2, y: 46.5, w: 21.8, h: 8.6, alt: 'Nhân viên nữ đang nghe điện thoại' },
+        crop: { page: 96, art: ['festival', 4], alt: 'Nhân viên nữ đang nghe điện thoại' },
         captionVi: 'Cô gái đang nghe điện thoại (Ví dụ)',
       },
     ],
@@ -639,7 +638,7 @@ export const HSK3_WB_L11_DATA: Hsk3WorkbookLessonData = {
         givenWord: '城市',
         givenWordPinyin: 'chéngshì',
         givenWordVi: 'thành phố',
-        crop: { page: 102, x: 18.0, y: 42.1, w: 18.9, h: 10.6, alt: 'Toàn cảnh thành phố hiện đại ven sông lúc hoàng hôn' },
+        crop: { page: 102, art: ['workbook11-12', 4], alt: 'Toàn cảnh thành phố hiện đại ven sông lúc hoàng hôn' },
         sampleSentenceZh: '这个城市的晚上真漂亮。',
         sampleSentencePinyin: 'Zhège chéngshì de wǎnshang zhēn piàoliang.',
         sampleSentenceVi: 'Buổi tối ở thành phố này thật đẹp.',
@@ -649,7 +648,7 @@ export const HSK3_WB_L11_DATA: Hsk3WorkbookLessonData = {
         givenWord: '声音',
         givenWordPinyin: 'shēngyīn',
         givenWordVi: 'âm thanh, giọng nói',
-        crop: { page: 102, x: 18.0, y: 57.7, w: 18.9, h: 10.6, alt: 'Đôi nam nữ cùng nghe nhạc trên điện thoại qua tai nghe' },
+        crop: { page: 102, art: ['workbook11-12', 5], alt: 'Đôi nam nữ cùng nghe nhạc trên điện thoại qua tai nghe' },
         sampleSentenceZh: '手机的声音太小了，我听不清楚。',
         sampleSentencePinyin: 'Shǒujī de shēngyīn tài xiǎo le, wǒ tīng bu qīngchu.',
         sampleSentenceVi: 'Âm thanh điện thoại nhỏ quá, tôi nghe không rõ.',
@@ -659,7 +658,7 @@ export const HSK3_WB_L11_DATA: Hsk3WorkbookLessonData = {
         givenWord: '笔记本（电脑）',
         givenWordPinyin: 'bǐjìběn (diànnǎo)',
         givenWordVi: 'máy tính xách tay (laptop)',
-        crop: { page: 102, x: 18.0, y: 73.2, w: 18.9, h: 10.6, alt: 'Chiếc máy tính xách tay đặt trên bàn phòng họp' },
+        crop: { page: 102, art: ['workbook11-12', 6], alt: 'Chiếc máy tính xách tay đặt trên bàn phòng họp' },
         sampleSentenceZh: '会议室的桌子上放着一台笔记本电脑。',
         sampleSentencePinyin: 'Huìyìshì de zhuōzi shàng fàngzhe yì tái bǐjìběn diànnǎo.',
         sampleSentenceVi: 'Trên bàn phòng họp có đặt một chiếc máy tính xách tay.',

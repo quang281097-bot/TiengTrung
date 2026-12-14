@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L5_META: Hsk3LessonMeta = {
   titleVi: 'Những bức ảnh như thế này mới đẹp',
 };
 
-export const HSK3_L5_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L5_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
 };
 
@@ -563,7 +563,7 @@ export const HSK3_L5_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L5_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L5_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '039',
@@ -574,14 +574,7 @@ export const HSK3_L5_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiēshang, Bái Jiāyuè hé Lǐ Wén biān sànbù biān liáotiānr.',
     contextVi: 'Trên phố, Bạch Gia Nguyệt và Lý Văn vừa đi dạo vừa trò chuyện.',
     contextEn: 'On the street, Bai Jiayue and Li Wen were chatting while walking.',
-    sceneImage: {
-      page: 39,
-      x: 52.8,
-      y: 36.1,
-      w: 37.3,
-      h: 15.8,
-      alt: 'Bạch Gia Nguyệt và Lý Văn vừa đi dạo ngoài phố vừa trò chuyện (trang 039)',
-    },
+    sceneImage: { page: 39, art: ['holiday', 3], alt: 'Bạch Gia Nguyệt và Lý Văn vừa đi dạo ngoài phố vừa trò chuyện (trang 039)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -692,14 +685,7 @@ export const HSK3_L5_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài chūzūchē shàng, Wáng Yīxuě hé Bái Jiāyuè zài liáotiānr.',
     contextVi: 'Trên xe taxi, Vương Nhất Tuyết và Bạch Gia Nguyệt đang cùng xem ảnh và trò chuyện.',
     contextEn: 'In the taxi, Wang Yixue and Bai Jiayue were chatting.',
-    sceneImage: {
-      page: 40,
-      x: 15.5,
-      y: 78.8,
-      w: 69.0,
-      h: 11.4,
-      alt: 'Ba bức ảnh tự nhiên rất đẹp của Vương Nhất Tuyết do cô Nhất Phi chụp (trang 040)',
-    },
+    sceneImage: { page: 40, art: ['holiday', 4], alt: 'Ba bức ảnh tự nhiên rất đẹp của Vương Nhất Tuyết do cô Nhất Phi chụp (trang 040)' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -808,14 +794,7 @@ export const HSK3_L5_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài shānshang, Wáng Yīxuě hé Bái Jiāyuè biān zǒu biān liáo.',
     contextVi: 'Trên núi, Vương Nhất Tuyết và Bạch Gia Nguyệt vừa đi vừa trò chuyện và chọn góc chụp ảnh.',
     contextEn: 'On the hill, Wang Yixue and Bai Jiayue were chatting while walking.',
-    sceneImage: {
-      page: 42,
-      x: 59.6,
-      y: 49.4,
-      w: 26.0,
-      h: 15.8,
-      alt: 'Đôi tay cầm điện thoại chụp ảnh phong cảnh trên núi (trang 042)',
-    },
+    sceneImage: { page: 42, art: ['holiday', 5], alt: 'Đôi tay cầm điện thoại chụp ảnh phong cảnh trên núi (trang 042)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -945,14 +924,7 @@ export const HSK3_L5_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'In this sentence (“明天又是星期天”), “又” indicates that the situation repeats regularly.',
       targetChar: '又',
     },
-    sceneImage: {
-      page: 43,
-      x: 62.6,
-      y: 70.9,
-      w: 24.3,
-      h: 12.8,
-      alt: 'Vương Nhất Tuyết ngồi trong quán cà phê nhắn tin cho Bạch Gia Nguyệt (trang 043)',
-    },
+    sceneImage: { page: 43, art: ['holiday', 6], alt: 'Vương Nhất Tuyết ngồi trong quán cà phê nhắn tin cho Bạch Gia Nguyệt (trang 043)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1044,7 +1016,7 @@ export const HSK3_L5_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L5_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L5_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '046',
   previewStartPage: 46,
   audioTrackLabel: '5-1',
@@ -1128,14 +1100,7 @@ export const HSK3_L5_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '大银幕上的中国故事',
     titleEn: 'Chinese Stories on the Big Screen',
     titleVi: 'Những câu chuyện Trung Quốc trên màn ảnh rộng',
-    easelCrop: {
-      page: 46,
-      x: 9.7,
-      y: 75.5,
-      w: 51.3,
-      h: 17.8,
-      alt: 'Tiểu Ngữ bật mí 5-1: Những câu chuyện Trung Quốc trên màn ảnh rộng (大银幕上的中国故事)',
-    },
+    easelCrop: { page: 46, art: ['rail', 1], alt: 'Tiểu Ngữ bật mí 5-1: Những câu chuyện Trung Quốc trên màn ảnh rộng (大银幕上的中国故事)' },
     tones: [
       { tone: 1, mark: 'dà yínmù', hanzi: '大银幕', meaningVi: 'Màn ảnh rộng — điện ảnh Trung Quốc hiện đại phát triển rực rỡ' },
       { tone: 2, mark: 'gǔzhuāng wǔxiá', hanzi: '古装武侠', meaningVi: 'Phim cổ trang, võ hiệp giới thiệu thẩm mỹ và triết lý phương Đông' },

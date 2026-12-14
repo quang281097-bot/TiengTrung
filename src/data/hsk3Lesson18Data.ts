@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L18_META: Hsk3LessonMeta = {
   titleVi: 'Em đã học được cách gói bánh sủi cảo',
 };
 
-export const HSK3_L18_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L18_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
   'li-shushu': {
     id: 'li-shushu',
@@ -32,14 +32,7 @@ export const HSK3_L18_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Chú Lý',
     roleVi: 'Bố của Lý Văn',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 166,
-      x: 10.6,
-      y: 18.6,
-      w: 3.8,
-      h: 2.7,
-      alt: 'Chú Lý — bố của Lý Văn (李叔叔)',
-    },
+    avatarCrop: { page: 166, art: ['portraits', 8], alt: 'Chú Lý — bố của Lý Văn (李叔叔)' },
   },
   'zhang-ayi': {
     id: 'zhang-ayi',
@@ -48,14 +41,7 @@ export const HSK3_L18_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Cô Trương',
     roleVi: 'Mẹ của Lý Văn',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 166,
-      x: 10.6,
-      y: 22.8,
-      w: 3.8,
-      h: 2.7,
-      alt: 'Cô Trương — mẹ của Lý Văn (张阿姨)',
-    },
+    avatarCrop: { page: 166, art: ['portraits', 9], alt: 'Cô Trương — mẹ của Lý Văn (张阿姨)' },
   },
 };
 
@@ -1492,7 +1478,7 @@ export const HSK3_L18_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L18_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L18_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '164',
@@ -1503,14 +1489,7 @@ export const HSK3_L18_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fēijī shàng, Bái Jiāyuè hé Lǐ Wén zài liáotiānr.',
     contextVi: 'Trên máy bay, Bạch Gia Nguyệt và Lý Văn đang trò chuyện.',
     contextEn: 'On the plane, Bai Jiayue and Li Wen were chatting.',
-    sceneImage: {
-      page: 164,
-      x: 47.4,
-      y: 32.7,
-      w: 36.8,
-      h: 14.4,
-      alt: 'Mâm bánh sủi cảo nóng hổi trong không khí ấm cúng ngày Tết Nguyên đán',
-    },
+    sceneImage: { page: 164, art: ['campus', 6], alt: 'Mâm bánh sủi cảo nóng hổi trong không khí ấm cúng ngày Tết Nguyên đán' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1646,14 +1625,7 @@ export const HSK3_L18_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Lǐ Wén jiā, Bái Jiāyuè gěi Lǐ Wén de fùmǔ bàinián.',
     contextVi: 'Tại nhà Lý Văn, Bạch Gia Nguyệt chúc Tết bố mẹ của Lý Văn.',
     contextEn: "At Li Wen's home, Bai Jiayue wished Li Wen's parents a Happy New Year.",
-    sceneImage: {
-      page: 166,
-      x: 49.5,
-      y: 9.8,
-      w: 35.0,
-      h: 12.4,
-      alt: 'Bạch Gia Nguyệt chúc Tết và biếu quà cho bố mẹ Lý Văn tại nhà',
-    },
+    sceneImage: { page: 166, art: ['festival', 1], alt: 'Bạch Gia Nguyệt chúc Tết và biếu quà cho bố mẹ Lý Văn tại nhà' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1784,14 +1756,7 @@ export const HSK3_L18_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Lǐ Wén jiā, Lǐ Wén māma hé Bái Jiāyuè zài liáotiānr.',
     contextVi: 'Tại nhà Lý Văn, mẹ Lý Văn và Bạch Gia Nguyệt đang trò chuyện.',
     contextEn: "At Li Wen's home, Li Wen's mother and Bai Jiayue were chatting.",
-    sceneImage: {
-      page: 167,
-      x: 29.0,
-      y: 71.8,
-      w: 46.8,
-      h: 18.0,
-      alt: 'Mẹ Lý Văn và Bạch Gia Nguyệt cùng xem album ảnh gia đình trên ghế sofa',
-    },
+    sceneImage: { page: 167, art: ['festival', 2], alt: 'Mẹ Lý Văn và Bạch Gia Nguyệt cùng xem album ảnh gia đình trên ghế sofa' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1922,14 +1887,7 @@ export const HSK3_L18_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiāli, Bái Jiāyuè zài xiě rìjì.',
     contextVi: 'Ở nhà, Bạch Gia Nguyệt đang viết nhật ký.',
     contextEn: 'At home, Bai Jiayue was writing in her diary.',
-    sceneImage: {
-      page: 169,
-      x: 60.8,
-      y: 69.2,
-      w: 26.3,
-      h: 12.3,
-      alt: 'Bạch Gia Nguyệt chụp ảnh kỷ niệm ấm áp cùng Lý Văn và bố mẹ Lý Văn',
-    },
+    sceneImage: { page: 169, art: ['festival', 3], alt: 'Bạch Gia Nguyệt chụp ảnh kỷ niệm ấm áp cùng Lý Văn và bố mẹ Lý Văn' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -2017,7 +1975,7 @@ export const HSK3_L18_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L18_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L18_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '172',
   previewStartPage: 172,
   audioTrackLabel: '18-1',
@@ -2114,14 +2072,7 @@ export const HSK3_L18_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '中国传统春节习俗',
     titleEn: 'Traditional Chinese Spring Festival Customs',
     titleVi: 'Phong tục đón Tết Nguyên đán truyền thống Trung Quốc',
-    easelCrop: {
-      page: 163,
-      x: 26.0,
-      y: 55.6,
-      w: 53.8,
-      h: 17.5,
-      alt: '6 phong tục đón Tết Nguyên đán truyền thống Trung Quốc (trang 163)',
-    },
+    easelCrop: { page: 163, art: 'customs', alt: '6 phong tục đón Tết Nguyên đán truyền thống Trung Quốc (trang 163)' },
     tones: [
       {
         tone: 1,

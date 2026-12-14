@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L6_META: Hsk3LessonMeta = {
   titleVi: 'Trên tàu cao tốc còn có thể gọi đồ ăn ngoài',
 };
 
-export const HSK3_L6_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L6_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
 };
 
@@ -587,7 +587,7 @@ export const HSK3_L6_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L6_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '048',
@@ -605,14 +605,7 @@ export const HSK3_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: '“上” in this context does not indicate direction, but signifies the realization of a certain goal or desire.',
       targetChar: '上',
     },
-    sceneImage: {
-      page: 48,
-      x: 50.0,
-      y: 33.1,
-      w: 35.6,
-      h: 12.0,
-      alt: 'Đoàn tàu cao tốc Trung Quốc lướt nhanh trên cầu cạn lúc hoàng hôn (trang 048)',
-    },
+    sceneImage: { page: 48, art: ['rail', 2], alt: 'Đoàn tàu cao tốc Trung Quốc lướt nhanh trên cầu cạn lúc hoàng hôn (trang 048)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -724,14 +717,7 @@ export const HSK3_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài chēshang, Liú Míng kāichē sòng Bái Jiāyuè hé Lǐ Wén qù gāotiězhàn.',
     contextVi: 'Trên xe, Lưu Minh lái xe đưa Bạch Gia Nguyệt và Lý Văn ra ga tàu cao tốc.',
     contextEn: 'In the car, Liu Ming was driving Bai Jiayue and Li Wen to the high-speed train station.',
-    sceneImage: {
-      page: 49,
-      x: 24.0,
-      y: 69.2,
-      w: 58.6,
-      h: 20.6,
-      alt: 'Toàn cảnh Ga Nam Bắc Kinh (北京南站) rực sáng về đêm (trang 049)',
-    },
+    sceneImage: { page: 49, art: ['rail', 3], alt: 'Toàn cảnh Ga Nam Bắc Kinh (北京南站) rực sáng về đêm (trang 049)' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -852,14 +838,7 @@ export const HSK3_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài gāotiězhàn, Lǐ Wén hé Bái Jiāyuè páiduì ānjiǎn, jiǎnpiào.',
     contextVi: 'Tại ga tàu cao tốc, Lý Văn và Bạch Gia Nguyệt đang xếp hàng kiểm tra an ninh và soát vé.',
     contextEn: 'At the high-speed train station, Li Wen and Bai Jiayue were waiting in line for security check and ticket inspection.',
-    sceneImage: {
-      page: 47,
-      x: 44.3,
-      y: 57.5,
-      w: 17.2,
-      h: 9.4,
-      alt: 'Cổng soát vé tự động hiện đại tại ga tàu cao tốc (trang 047)',
-    },
+    sceneImage: { page: 47, art: ['rail', 4], alt: 'Cổng soát vé tự động hiện đại tại ga tàu cao tốc (trang 047)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -990,14 +969,7 @@ export const HSK3_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Bái Jiāyuè gěi Ānnī dǎ diànhuà jièshào zìjǐ de lǚxíng.',
     contextVi: 'Ở nhà, Bạch Gia Nguyệt gọi điện kể cho An Ni nghe về trải nghiệm đi tàu cao tốc trong chuyến du lịch.',
     contextEn: 'At home, Bai Jiayue was calling Annie to tell her about her trip.',
-    sceneImage: {
-      page: 53,
-      x: 58.0,
-      y: 13.5,
-      w: 28.4,
-      h: 14.3,
-      alt: 'Không gian khoang tàu cao tốc sạch sẽ, yên tĩnh và êm ái như ghế sofa (trang 053)',
-    },
+    sceneImage: { page: 53, art: ['rail', 5], alt: 'Không gian khoang tàu cao tốc sạch sẽ, yên tĩnh và êm ái như ghế sofa (trang 053)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1060,7 +1032,7 @@ export const HSK3_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L6_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L6_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '055',
   previewStartPage: 55,
   audioTrackLabel: '6-1',
@@ -1145,14 +1117,7 @@ export const HSK3_L6_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '12306是什么？',
     titleEn: 'What Is 12306?',
     titleVi: '12306 là gì? — Hệ thống đặt vé tàu cao tốc chính thức của Trung Quốc',
-    easelCrop: {
-      page: 55,
-      x: 15.8,
-      y: 41.7,
-      w: 51.4,
-      h: 22.8,
-      alt: 'Tiểu Ngữ bật mí 6-1: 12306 là gì? (12306是什么？)',
-    },
+    easelCrop: { page: 55, art: ['rail', 6], alt: 'Tiểu Ngữ bật mí 6-1: 12306 là gì? (12306是什么？)' },
     tones: [
       { tone: 1, mark: 'shǒujī gòupiào', hanzi: '手机购票', meaningVi: 'App chính thức Railway 12306 cho phép tra giờ tàu, chọn ghế và thanh toán trực tuyến' },
       { tone: 2, mark: 'shuā hùzhào', hanzi: '刷护照进站', meaningVi: 'Vé điện tử liên kết hộ chiếu/CCCD — quẹt thẳng tại cổng 检票口 không cần in vé giấy' },

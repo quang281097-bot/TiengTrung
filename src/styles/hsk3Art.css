@@ -1,0 +1,101 @@
+.hsk3-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: #fff9ef;
+}
+
+.hsk3-panels .tb-crop {
+  border-radius: 6px;
+}
+
+.hsk3-seasons {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hsk3-emotions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hsk3-emotions .tb-crop {
+  flex: 0 0 calc(25% - 3px);
+}
+
+.hsk3-chart {
+  width: 100%;
+  container-type: inline-size;
+  color: #472f24;
+  background: #fffaf2;
+}
+
+.hsk3-chart table {
+  width: 100%;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.hsk3-timetable {
+  border-spacing: 2px;
+  table-layout: fixed;
+  font-size: clamp(11px, 5cqw, 15px);
+}
+
+@media (max-width: 1024px) {
+  .tb-wb-pic-grid-4:has(.hsk3-timetable) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .tb-wb-pic-grid-4:has(.hsk3-timetable) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hsk3-timetable caption {
+  padding: 4px 0;
+  font-weight: 700;
+  font-size: 1.25em;
+  color: #842e20;
+}
+
+.hsk3-timetable :is(td, th) {
+  padding: 1px 0;
+  white-space: nowrap;
+}
+
+.hsk3-timetable td {
+  background: #ffdfd0;
+  border-radius: 5px;
+}
+
+.hsk3-timetable tr:nth-child(2) td { background: #d8e8db; }
+.hsk3-timetable tr:nth-child(3) td { background: #f8dbe0; }
+.hsk3-timetable tr:nth-child(n+5) td { background: #f6e2ad; }
+
+.hsk3-bad-luck {
+  border-collapse: collapse;
+  font-size: clamp(14px, 4.5cqw, 18px);
+}
+
+.hsk3-bad-luck :is(th, td) {
+  border: 1px solid #efdbc3;
+  padding: 6px;
+}
+
+.hsk3-bad-luck thead {
+  background: #a34425;
+  color: white;
+}
+
+.hsk3-bad-luck tbody th {
+  width: 12%;
+  background: #ffead8;
+}
+
+.hsk3-bad-luck td {
+  text-align: left;
+}

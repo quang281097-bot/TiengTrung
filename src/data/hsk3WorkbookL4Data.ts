@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L4_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 4,
-  imageFolder: 'hsk3-wb-lesson4',
   titleZh: '这家宾馆跟别的都不一样',
   titlePinyin: 'Zhè jiā bīnguǎn gēn biéde dōu bù yíyàng',
   titleEn: 'This hotel is unlike any other',
@@ -98,22 +97,22 @@ export const HSK3_WB_L4_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 31, x: 133, y: 288, w: 127, h: 72, alt: 'Hình A: Cưỡi ngựa trên thảo nguyên' },
+        crop: { page: 31, art: ['workbook03-04', 7], alt: 'Hình A: Cưỡi ngựa trên thảo nguyên' },
         captionVi: 'Cưỡi ngựa trên thảo nguyên',
       },
       {
         key: 'B',
-        crop: { page: 31, x: 371, y: 288, w: 125, h: 72, alt: 'Hình B: Phòng khách sạn hướng biển' },
+        crop: { page: 31, art: ['workbook03-04', 8], alt: 'Hình B: Phòng khách sạn hướng biển' },
         captionVi: 'Phòng khách sạn nhìn ra biển',
       },
       {
         key: 'C',
-        crop: { page: 31, x: 133, y: 386, w: 127, h: 72, alt: 'Hình C: Xem bảng thông tin chuyến bay ở sân bay' },
+        crop: { page: 31, art: ['workbook03-04', 9], alt: 'Hình C: Xem bảng thông tin chuyến bay ở sân bay' },
         captionVi: 'Xem bảng giờ bay tại sân bay',
       },
       {
         key: 'D',
-        crop: { page: 31, x: 390, y: 386, w: 90, h: 72, alt: 'Hình D: Nghe điện thoại (Ví dụ)' },
+        crop: { page: 31, art: ['festival', 4], alt: 'Hình D: Nghe điện thoại (Ví dụ)' },
         captionVi: 'Nghe điện thoại (Ví dụ)',
       },
     ],
@@ -606,7 +605,7 @@ export const HSK3_WB_L4_DATA: Hsk3WorkbookLessonData = {
         givenWord: '特别',
         givenWordPinyin: 'tèbié',
         givenWordVi: 'đặc biệt, vô cùng',
-        crop: { page: 37, x: 98, y: 356, w: 112, h: 90, alt: 'Câu 28: Cả nhà thả diều trên bãi cỏ' },
+        crop: { page: 37, art: ['workbook03-04', 10], alt: 'Câu 28: Cả nhà thả diều trên bãi cỏ' },
         sampleSentenceZh: '他们一家人玩得特别开心。',
         sampleSentencePinyin: 'Tāmen yìjiārén wán de tèbié kāixīn.',
         sampleSentenceVi: 'Cả gia đình họ chơi vô cùng vui vẻ.',
@@ -616,7 +615,7 @@ export const HSK3_WB_L4_DATA: Hsk3WorkbookLessonData = {
         givenWord: '一直',
         givenWordPinyin: 'yìzhí',
         givenWordVi: 'luôn luôn, suốt',
-        crop: { page: 37, x: 98, y: 488, w: 112, h: 89, alt: 'Câu 29: Hành khách ngủ bên cửa sổ máy bay' },
+        crop: { page: 37, art: ['workbook03-04', 11], alt: 'Câu 29: Hành khách ngủ bên cửa sổ máy bay' },
         sampleSentenceZh: '他在飞机上一直睡觉。',
         sampleSentencePinyin: 'Tā zài fēijī shang yìzhí shuìjiào.',
         sampleSentenceVi: 'Anh ấy ngủ suốt trên máy bay.',
@@ -626,7 +625,7 @@ export const HSK3_WB_L4_DATA: Hsk3WorkbookLessonData = {
         givenWord: '先',
         givenWordPinyin: 'xiān',
         givenWordVi: 'trước tiên',
-        crop: { page: 37, x: 98, y: 620, w: 112, h: 89, alt: 'Câu 30: Hai cô gái xem bản đồ trên phố' },
+        crop: { page: 37, art: ['workbook03-04', 12], alt: 'Câu 30: Hai cô gái xem bản đồ trên phố' },
         sampleSentenceZh: '她们先看地图，然后去旅游。',
         sampleSentencePinyin: 'Tāmen xiān kàn dìtú, ránhòu qù lǚyóu.',
         sampleSentenceVi: 'Họ xem bản đồ trước, rồi mới đi du lịch.',

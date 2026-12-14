@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L11_META: Hsk3LessonMeta = {
   titleVi: 'Xem ra tôi không có cách nào giải quyết vấn đề này rồi',
 };
 
-export const HSK3_L11_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L11_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
 };
 
@@ -1474,7 +1474,7 @@ export const HSK3_L11_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '096',
@@ -1492,14 +1492,7 @@ export const HSK3_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'Here, “接” means “to set up / connect”.',
       targetChar: '接',
     },
-    sceneImage: {
-      page: 96,
-      x: 43.8,
-      y: 38.3,
-      w: 40.3,
-      h: 12.6,
-      alt: 'Vương Nhất Tuyết và Dương Đồng Lạc trao đổi lịch họp tại văn phòng',
-    },
+    sceneImage: { page: 96, art: ['office', 2], alt: 'Vương Nhất Tuyết và Dương Đồng Lạc trao đổi lịch họp tại văn phòng' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1637,14 +1630,7 @@ export const HSK3_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài huìyìshì, Wáng Yīxuě gēn Yáng Tónglè zài zuò huìqián zhǔnbèi.',
     contextVi: 'Trong phòng họp, Vương Nhất Tuyết và Dương Đồng Lạc đang chuẩn bị trước giờ họp.',
     contextEn: 'In the meeting room, Wang Yixue and Yang Tongle were preparing for the meeting.',
-    sceneImage: {
-      page: 98,
-      x: 48.0,
-      y: 9.7,
-      w: 36.2,
-      h: 18.5,
-      alt: 'Dương Đồng Lạc kiểm tra kết nối laptop cùng Vương Nhất Tuyết trong phòng họp',
-    },
+    sceneImage: { page: 98, art: ['office', 3], alt: 'Dương Đồng Lạc kiểm tra kết nối laptop cùng Vương Nhất Tuyết trong phòng họp' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1783,14 +1769,7 @@ export const HSK3_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài bàngōngshì lǐ, Wáng Yīxuě gēn Yáng Tónglè zài liáotiānr.',
     contextVi: 'Trong văn phòng, Vương Nhất Tuyết và Dương Đồng Lạc đang trò chuyện.',
     contextEn: 'In the office, Wang Yixue and Yang Tongle were chatting.',
-    sceneImage: {
-      page: 99,
-      x: 56.1,
-      y: 45.8,
-      w: 33.7,
-      h: 13.6,
-      alt: 'Vương Nhất Tuyết và Dương Đồng Lạc nói chuyện bên bàn làm việc',
-    },
+    sceneImage: { page: 99, art: ['office', 4], alt: 'Vương Nhất Tuyết và Dương Đồng Lạc nói chuyện bên bàn làm việc' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1922,14 +1901,7 @@ export const HSK3_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Wáng Yīxuě zài xiě rìjì.',
     contextVi: 'Ở nhà, Vương Nhất Tuyết đang viết nhật ký suy ngẫm về cơ hội làm việc tại Thượng Hải.',
     contextEn: 'At home, Wang Yixue was writing in her diary.',
-    sceneImage: {
-      page: 101,
-      x: 67.9,
-      y: 13.2,
-      w: 18.8,
-      h: 8.5,
-      alt: 'Hai khối gỗ mang tên Bắc Kinh và Thượng Hải biểu tượng cho sự lựa chọn nghề nghiệp',
-    },
+    sceneImage: { page: 101, art: ['office', 5], alt: 'Hai khối gỗ mang tên Bắc Kinh và Thượng Hải biểu tượng cho sự lựa chọn nghề nghiệp' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -2019,7 +1991,7 @@ export const HSK3_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L11_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L11_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '103',
   previewStartPage: 103,
   audioTrackLabel: '11-7',
@@ -2117,14 +2089,7 @@ export const HSK3_L11_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '职场沟通与职业选择',
     titleEn: 'Workplace Communication & Career Choices',
     titleVi: 'Văn hóa công sở Trung Quốc: Xưng hô & Lựa chọn giữa cơ hội và gia đình',
-    easelCrop: {
-      page: 95,
-      x: 20.1,
-      y: 51.6,
-      w: 65.5,
-      h: 20.6,
-      alt: 'Hình ảnh công sở Trung Quốc: phòng họp, làm việc nhóm, gửi email và nghỉ phép',
-    },
+    easelCrop: { page: 95, art: 'workplace', alt: 'Hình ảnh công sở Trung Quốc: phòng họp, làm việc nhóm, gửi email và nghỉ phép' },
     tones: [
       {
         tone: 1,

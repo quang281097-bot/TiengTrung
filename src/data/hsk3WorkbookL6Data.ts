@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L6_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 6,
-  imageFolder: 'hsk3-wb-lesson6',
   titleZh: '高铁上还可以点外卖',
   titlePinyin: 'Gāotiě shang hái kěyǐ diǎn wàimài',
   titleEn: 'You can even order takeout on a high-speed train',
@@ -140,22 +139,22 @@ export const HSK3_WB_L6_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 50, x: 150, y: 294, w: 125, h: 71, alt: 'Hình A: Nhóm người đứng đợi thang máy' },
+        crop: { page: 50, art: ['workbook05-06', 7], alt: 'Hình A: Nhóm người đứng đợi thang máy' },
         captionVi: 'Đứng đợi thang máy',
       },
       {
         key: 'B',
-        crop: { page: 50, x: 386, y: 294, w: 125, h: 71, alt: 'Hình B: Chiếc tai nghe chụp tai màu đen' },
+        crop: { page: 50, art: ['workbook05-06', 8], alt: 'Hình B: Chiếc tai nghe chụp tai màu đen' },
         captionVi: 'Tai nghe chụp tai',
       },
       {
         key: 'C',
-        crop: { page: 50, x: 150, y: 391, w: 125, h: 71, alt: 'Hình C: Xem phim trên tivi ở nhà' },
+        crop: { page: 50, art: ['workbook05-06', 9], alt: 'Hình C: Xem phim trên tivi ở nhà' },
         captionVi: 'Xem phim ở nhà',
       },
       {
         key: 'D',
-        crop: { page: 50, x: 416, y: 391, w: 72, h: 71, alt: 'Hình D: Nghe điện thoại (Ví dụ)' },
+        crop: { page: 50, art: ['festival', 4], alt: 'Hình D: Nghe điện thoại (Ví dụ)' },
         captionVi: 'Nghe điện thoại (Ví dụ)',
       },
     ],
@@ -648,7 +647,7 @@ export const HSK3_WB_L6_DATA: Hsk3WorkbookLessonData = {
         givenWord: '电梯',
         givenWordPinyin: 'diàntī',
         givenWordVi: 'thang máy',
-        crop: { page: 56, x: 114, y: 356, w: 112, h: 89, alt: 'Câu 28: Rất đông người đang đứng trong thang máy' },
+        crop: { page: 56, art: ['workbook05-06', 10], alt: 'Câu 28: Rất đông người đang đứng trong thang máy' },
         sampleSentenceZh: '电梯里人太多了。',
         sampleSentencePinyin: 'Diàntī lǐ rén tài duō le.',
         sampleSentenceVi: 'Trong thang máy đông người quá.',
@@ -658,7 +657,7 @@ export const HSK3_WB_L6_DATA: Hsk3WorkbookLessonData = {
         givenWord: '安静',
         givenWordPinyin: 'ānjìng',
         givenWordVi: 'yên tĩnh',
-        crop: { page: 56, x: 114, y: 488, w: 112, h: 89, alt: 'Câu 29: Người đàn ông ngồi uống cà phê làm việc trong quán yên tĩnh' },
+        crop: { page: 56, art: ['workbook05-06', 11], alt: 'Câu 29: Người đàn ông ngồi uống cà phê làm việc trong quán yên tĩnh' },
         sampleSentenceZh: '这家咖啡馆很安静。',
         sampleSentencePinyin: 'Zhè jiā kāfēiguǎn hěn ānjìng.',
         sampleSentenceVi: 'Quán cà phê này rất yên tĩnh.',
@@ -668,7 +667,7 @@ export const HSK3_WB_L6_DATA: Hsk3WorkbookLessonData = {
         givenWord: '检查',
         givenWordPinyin: 'jiǎnchá',
         givenWordVi: 'kiểm tra, khám',
-        crop: { page: 56, x: 114, y: 620, w: 112, h: 89, alt: 'Câu 30: Bác sĩ đang kiểm tra mắt cho cô gái' },
+        crop: { page: 56, art: ['workbook05-06', 12], alt: 'Câu 30: Bác sĩ đang kiểm tra mắt cho cô gái' },
         sampleSentenceZh: '医生正在给她检查眼睛。',
         sampleSentencePinyin: 'Yīshēng zhèngzài gěi tā jiǎnchá yǎnjing.',
         sampleSentenceVi: 'Bác sĩ đang kiểm tra mắt cho cô ấy.',

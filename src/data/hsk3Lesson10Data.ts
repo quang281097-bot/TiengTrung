@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L10_META: Hsk3LessonMeta = {
   titleVi: 'Ngày mai em hãy trả sách cho cô',
 };
 
-export const HSK3_L10_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L10_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
   classmate: {
     id: 'classmate',
@@ -32,14 +32,7 @@ export const HSK3_L10_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Bạn cùng lớp',
     roleVi: 'Bạn cùng lớp cấp hai của Lưu Tiểu Tuyết',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 87,
-      x: 15.8,
-      y: 34.4,
-      w: 3.8,
-      h: 2.7,
-      alt: 'Bạn cùng lớp của Lưu Tiểu Tuyết (同学)',
-    },
+    avatarCrop: { page: 87, art: ['portraits', 4], alt: 'Bạn cùng lớp của Lưu Tiểu Tuyết (同学)' },
   },
   'li-laoshi': {
     id: 'li-laoshi',
@@ -48,14 +41,7 @@ export const HSK3_L10_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Cô Lý',
     roleVi: 'Giáo viên ngoại ngữ của Lưu Tiểu Tuyết',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 91,
-      x: 15.8,
-      y: 16.0,
-      w: 3.8,
-      h: 2.7,
-      alt: 'Cô Lý (李老师)',
-    },
+    avatarCrop: { page: 91, art: ['portraits', 5], alt: 'Cô Lý (李老师)' },
   },
 };
 
@@ -1499,7 +1485,7 @@ export const HSK3_L10_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L10_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '087',
@@ -1510,14 +1496,7 @@ export const HSK3_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiàoshì lǐ, Liú Xiǎoxuě gēn tóngxué liáo xuéxí fāngfǎ.',
     contextVi: 'Trong lớp học, Lưu Tiểu Tuyết trò chuyện với bạn cùng lớp về phương pháp học tập.',
     contextEn: 'In the classroom, Liu Xiaoxue was talking with her classmate about study methods.',
-    sceneImage: {
-      page: 87,
-      x: 52.5,
-      y: 34.5,
-      w: 37.3,
-      h: 13.7,
-      alt: 'Trong lớp học, Lưu Tiểu Tuyết và bạn cùng lớp đang xem vở ghi chép',
-    },
+    sceneImage: { page: 87, art: ['study', 3], alt: 'Trong lớp học, Lưu Tiểu Tuyết và bạn cùng lớp đang xem vở ghi chép' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1651,14 +1630,7 @@ export const HSK3_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiàoshì lǐ, Liú Xiǎoxuě gēn tóngxué liáo zuótiān de kǎoshì.',
     contextVi: 'Trong lớp học, Lưu Tiểu Tuyết trò chuyện với bạn cùng lớp về kỳ thi hôm qua.',
     contextEn: "In the classroom, Liu Xiaoxue was talking with her classmate about yesterday's exam.",
-    sceneImage: {
-      page: 89,
-      x: 55.3,
-      y: 9.4,
-      w: 34.7,
-      h: 18.2,
-      alt: 'Lưu Tiểu Tuyết và bạn cùng lớp thảo luận về bài thi và bài tập ngoại ngữ',
-    },
+    sceneImage: { page: 89, art: ['study', 4], alt: 'Lưu Tiểu Tuyết và bạn cùng lớp thảo luận về bài thi và bài tập ngoại ngữ' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1792,14 +1764,7 @@ export const HSK3_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Lǐ lǎoshī bàngōngshì, Liú Xiǎoxuě gēn tóngxué wèn wèntí.',
     contextVi: 'Tại văn phòng cô Lý, Lưu Tiểu Tuyết và bạn cùng lớp đến hỏi bài.',
     contextEn: "In Ms. Li's office, Liu Xiaoxue and her classmate were asking questions.",
-    sceneImage: {
-      page: 91,
-      x: 57.5,
-      y: 9.4,
-      w: 42.3,
-      h: 16.5,
-      alt: 'Cô Lý đang giảng bài cho Lưu Tiểu Tuyết và bạn cùng lớp tại văn phòng',
-    },
+    sceneImage: { page: 91, art: ['study', 5], alt: 'Cô Lý đang giảng bài cho Lưu Tiểu Tuyết và bạn cùng lớp tại văn phòng' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1931,14 +1896,7 @@ export const HSK3_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Liú Xiǎoxuě zài xiě yóujiàn.',
     contextVi: 'Ở nhà, Lưu Tiểu Tuyết đang viết email gửi cho chị Bạch Gia Nguyệt.',
     contextEn: 'At home, Liu Xiaoxue was writing an email.',
-    sceneImage: {
-      page: 92,
-      x: 62.0,
-      y: 53.6,
-      w: 18.7,
-      h: 9.7,
-      alt: 'Lưu Tiểu Tuyết cầm máy ảnh chụp hình ngoài trời',
-    },
+    sceneImage: { page: 92, art: ['study', 6], alt: 'Lưu Tiểu Tuyết cầm máy ảnh chụp hình ngoài trời' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1994,7 +1952,7 @@ export const HSK3_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L10_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L10_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '094',
   previewStartPage: 94,
   audioTrackLabel: '10-7',
@@ -2092,14 +2050,7 @@ export const HSK3_L10_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '中国的义务教育',
     titleEn: 'Compulsory Education in China',
     titleVi: 'Giáo dục bắt buộc 9 năm tại Trung Quốc',
-    easelCrop: {
-      page: 94,
-      x: 9.7,
-      y: 65.4,
-      w: 51.3,
-      h: 22.7,
-      alt: 'Tiểu Ngữ bật mí 10-1: Giáo dục bắt buộc ở Trung Quốc (中国的义务教育)',
-    },
+    easelCrop: { page: 94, art: ['office', 1], alt: 'Tiểu Ngữ bật mí 10-1: Giáo dục bắt buộc ở Trung Quốc (中国的义务教育)' },
     tones: [
       {
         tone: 1,

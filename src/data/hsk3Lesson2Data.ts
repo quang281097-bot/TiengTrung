@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L2_META: Hsk3LessonMeta = {
   titleVi: 'Các bạn muốn ăn gì thì gọi món đó',
 };
 
-export const HSK3_L2_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L2_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
   waiter: {
     id: 'waiter',
@@ -32,14 +32,7 @@ export const HSK3_L2_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Nhân viên phục vụ',
     roleVi: 'Nhân viên phục vụ nhà hàng Trung Hoa',
     voiceIndex: 1,
-    avatarCrop: {
-      page: 13,
-      x: 16.0,
-      y: 17.8,
-      w: 3.8,
-      h: 3.1,
-      alt: 'Nhân viên phục vụ (服务员)',
-    },
+    avatarCrop: { page: 13, art: ['portraits', 1], alt: 'Nhân viên phục vụ (服务员)' },
   },
 };
 
@@ -1403,7 +1396,7 @@ export const HSK3_L2_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L2_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '011',
@@ -1414,14 +1407,7 @@ export const HSK3_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fànguǎn, Wáng Yīxuě, Liú Míng, Bái Jiāyuè hé Lǐ Wén zài diǎncài.',
     contextVi: 'Tại nhà hàng, Vương Nhất Tuyết, Lưu Minh, Bạch Gia Nguyệt và Lý Văn đang gọi món.',
     contextEn: 'At the restaurant, Wang Yixue, Liu Ming, Bai Jiayue, and Li Wen were deciding what to order.',
-    sceneImage: {
-      page: 11,
-      x: 53.9,
-      y: 50.4,
-      w: 36.2,
-      h: 16.8,
-      alt: 'Vương Nhất Tuyết, Lưu Minh, Bạch Gia Nguyệt và Lý Văn ngồi quanh bàn gọi món',
-    },
+    sceneImage: { page: 11, art: ['arrival', 6], alt: 'Vương Nhất Tuyết, Lưu Minh, Bạch Gia Nguyệt và Lý Văn ngồi quanh bàn gọi món' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1541,14 +1527,7 @@ export const HSK3_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fànguǎn, Wáng Yīxuě, Liú Míng, Bái Jiāyuè hé Lǐ Wén yīqǐ chīfàn.',
     contextVi: 'Tại nhà hàng, Vương Nhất Tuyết, Lưu Minh, Bạch Gia Nguyệt và Lý Văn cùng nhau dùng bữa.',
     contextEn: 'At the restaurant, Wang Yixue, Liu Ming, Bai Jiayue, and Li Wen were having a meal together.',
-    sceneImage: {
-      page: 13,
-      x: 55.6,
-      y: 9.2,
-      w: 34.7,
-      h: 11.4,
-      alt: 'Nhân viên phục vụ mang món ăn và trái cây cho nhóm bạn tại nhà hàng',
-    },
+    sceneImage: { page: 13, art: ['dining', 1], alt: 'Nhân viên phục vụ mang món ăn và trái cây cho nhóm bạn tại nhà hàng' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1679,14 +1658,7 @@ export const HSK3_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'The structure “上/下+measure word” indicates time sequence, with “上” referring to past time periods and “下” referring to future time periods.',
       targetChar: '下次',
     },
-    sceneImage: {
-      page: 18,
-      x: 37.3,
-      y: 50.0,
-      w: 22.6,
-      h: 10.6,
-      alt: 'Đặt đồ ăn giao tận nơi (外卖) trên điện thoại di động',
-    },
+    sceneImage: { page: 18, art: ['dining', 2], alt: 'Đặt đồ ăn giao tận nơi (外卖) trên điện thoại di động' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1806,14 +1778,7 @@ export const HSK3_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Lǐ Wén jiā, Lǐ Wén zài xiě rìjì.',
     contextVi: 'Ở nhà Lý Văn, Lý Văn đang viết nhật ký.',
     contextEn: 'At home, Li Wen was writing in his diary.',
-    sceneImage: {
-      page: 16,
-      x: 58.8,
-      y: 39.4,
-      w: 22.5,
-      h: 12.6,
-      alt: 'Mâm cơm gia đình Trung Quốc do mẹ nấu',
-    },
+    sceneImage: { page: 16, art: ['dining', 3], alt: 'Mâm cơm gia đình Trung Quốc do mẹ nấu' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1877,7 +1842,7 @@ export const HSK3_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L2_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L2_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '018',
   previewStartPage: 18,
   audioTrackLabel: '2-7',
@@ -1959,14 +1924,7 @@ export const HSK3_L2_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '筷子',
     titleEn: 'Chopsticks',
     titleVi: 'Văn hóa đôi đũa Trung Hoa (筷子)',
-    easelCrop: {
-      page: 18,
-      x: 15.5,
-      y: 69.0,
-      w: 51.0,
-      h: 22.3,
-      alt: 'Tiểu Ngữ bật mí 2-1: Đôi đũa Trung Hoa (筷子)',
-    },
+    easelCrop: { page: 18, art: ['dining', 4], alt: 'Tiểu Ngữ bật mí 2-1: Đôi đũa Trung Hoa (筷子)' },
     tones: [
       {
         tone: 1,

@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L8_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 8,
-  imageFolder: 'hsk3-wb-lesson8',
   titleZh: '今天我出院了',
   titlePinyin: 'Jīntiān wǒ chūyuàn le',
   titleEn: 'Today I was discharged from the hospital',
@@ -116,22 +115,22 @@ export const HSK3_WB_L8_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 68, x: 145, y: 294, w: 126, h: 72, alt: 'Người đàn ông đang chơi bóng rổ trong nhà thi đấu' },
+        crop: { page: 68, art: ['workbook07-08', 7], alt: 'Người đàn ông đang chơi bóng rổ trong nhà thi đấu' },
         captionVi: 'Chơi bóng rổ trong nhà thi đấu',
       },
       {
         key: 'B',
-        crop: { page: 68, x: 383, y: 294, w: 126, h: 72, alt: 'Bàn tay cầm thuốc bên cốc nước và các vỉ thuốc' },
+        crop: { page: 68, art: ['workbook07-08', 8], alt: 'Bàn tay cầm thuốc bên cốc nước và các vỉ thuốc' },
         captionVi: 'Uống thuốc',
       },
       {
         key: 'C',
-        crop: { page: 68, x: 145, y: 392, w: 126, h: 72, alt: 'Bác sĩ đang kiểm tra chân cho bệnh nhân nam' },
+        crop: { page: 68, art: ['workbook07-08', 9], alt: 'Bác sĩ đang kiểm tra chân cho bệnh nhân nam' },
         captionVi: 'Bác sĩ kiểm tra chân',
       },
       {
         key: 'D',
-        crop: { page: 68, x: 408, y: 394, w: 72, h: 72, alt: 'Người phụ nữ nghe điện thoại (Ví dụ)' },
+        crop: { page: 68, art: ['festival', 4], alt: 'Người phụ nữ nghe điện thoại (Ví dụ)' },
         captionVi: 'Nghe điện thoại (Ví dụ)',
       },
     ],
@@ -626,7 +625,7 @@ export const HSK3_WB_L8_DATA: Hsk3WorkbookLessonData = {
         givenWord: '差不多',
         givenWordPinyin: 'chàbuduō',
         givenWordVi: 'xấp xỉ, gần như nhau',
-        crop: { page: 74, x: 117, y: 361, w: 110, h: 88, alt: 'Hai bạn nhỏ đứng so chiều cao với nhau trong phòng' },
+        crop: { page: 74, art: ['workbook07-08', 10], alt: 'Hai bạn nhỏ đứng so chiều cao với nhau trong phòng' },
         sampleSentenceZh: '他们两个差不多高。',
         sampleSentencePinyin: 'Tāmen liǎng gè chàbuduō gāo.',
         sampleSentenceVi: 'Hai bạn ấy cao xấp xỉ nhau.',
@@ -636,7 +635,7 @@ export const HSK3_WB_L8_DATA: Hsk3WorkbookLessonData = {
         givenWord: '发烧',
         givenWordPinyin: 'fāshāo',
         givenWordVi: 'bị sốt',
-        crop: { page: 74, x: 117, y: 492, w: 110, h: 88, alt: 'Đo nhiệt kế trán hiển thị 38,5 độ C' },
+        crop: { page: 74, art: ['workbook07-08', 11], alt: 'Đo nhiệt kế trán hiển thị 38,5 độ C' },
         sampleSentenceZh: '她发烧了，体温三十八度五。',
         sampleSentencePinyin: 'Tā fāshāo le, tǐwēn sānshíbā dù wǔ.',
         sampleSentenceVi: 'Cô ấy bị sốt rồi, nhiệt độ cơ thể là 38,5 độ.',
@@ -646,7 +645,7 @@ export const HSK3_WB_L8_DATA: Hsk3WorkbookLessonData = {
         givenWord: '健康',
         givenWordPinyin: 'jiànkāng',
         givenWordVi: 'khỏe mạnh, sức khỏe',
-        crop: { page: 74, x: 117, y: 623, w: 110, h: 88, alt: 'Gia đình ba người vui vẻ chạy bộ trong công viên' },
+        crop: { page: 74, art: ['workbook07-08', 12], alt: 'Gia đình ba người vui vẻ chạy bộ trong công viên' },
         sampleSentenceZh: '每天一起跑步，身体会越来越健康。',
         sampleSentencePinyin: 'Měitiān yìqǐ pǎobù, shēntǐ huì yuèláiyuè jiànkāng.',
         sampleSentenceVi: 'Mỗi ngày cùng nhau chạy bộ, cơ thể sẽ ngày càng khỏe mạnh.',

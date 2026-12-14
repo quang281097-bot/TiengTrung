@@ -1,7 +1,4 @@
-import type { CropRect } from './hsk3Types';
-
-export const HSK3_WB_PAGE_WIDTH = 595;
-export const HSK3_WB_PAGE_HEIGHT = 842;
+import type { Hsk3Picture } from './hsk3Art';
 
 export type Hsk3WbSimilarPair = {
   charA: string;
@@ -48,7 +45,7 @@ export type Hsk3WbWordDetail = {
 
 export type Hsk3WbSharedPic = {
   key: 'A' | 'B' | 'C' | 'D';
-  crop: CropRect;
+  crop: Hsk3Picture;
   captionVi: string;
 };
 
@@ -123,7 +120,7 @@ export type Hsk3WbWriteSentenceItem = {
   givenWord: string;
   givenWordPinyin: string;
   givenWordVi: string;
-  crop: CropRect;
+  crop: Hsk3Picture;
   sampleSentenceZh: string;
   sampleSentencePinyin: string;
   sampleSentenceVi: string;
@@ -131,7 +128,6 @@ export type Hsk3WbWriteSentenceItem = {
 
 export type Hsk3WorkbookLessonData = {
   lessonNumber: number;
-  imageFolder: string;
   titleZh: string;
   titlePinyin: string;
   titleEn: string;

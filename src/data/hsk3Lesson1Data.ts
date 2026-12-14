@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L1_META: Hsk3LessonMeta = {
   titleVi: 'Chúng tôi ra sân bay đón các bạn',
 };
 
-export const HSK3_L1_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L1_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
 };
 
@@ -1463,7 +1463,7 @@ export const HSK3_L1_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L1_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '002',
@@ -1474,14 +1474,7 @@ export const HSK3_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Liú Míng hé Wáng Yīxuě zài shāfā shàng liáotiānr.',
     contextVi: 'Ở nhà, Lưu Minh và Vương Nhất Tuyết đang ngồi trên ghế sofa trò chuyện.',
     contextEn: 'At home, Liu Ming and Wang Yixue were chatting on the sofa.',
-    sceneImage: {
-      page: 2,
-      x: 51.0,
-      y: 35.3,
-      w: 32.8,
-      h: 13.0,
-      alt: 'Lưu Minh và Vương Nhất Tuyết ngồi trên ghế sofa xem ảnh trên điện thoại',
-    },
+    sceneImage: { page: 2, art: ['arrival', 1], alt: 'Lưu Minh và Vương Nhất Tuyết ngồi trên ghế sofa xem ảnh trên điện thoại' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1610,14 +1603,7 @@ export const HSK3_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jīchǎng, Lǐ Wén hé Bái Jiāyuè zài xíngli lǐngqǔchù.',
     contextVi: 'Ở sân bay, Lý Văn và Bạch Gia Nguyệt đang ở khu vực nhận hành lý.',
     contextEn: 'At the airport, Li Wen and Bai Jiayue were at baggage claim.',
-    sceneImage: {
-      page: 3,
-      x: 31.0,
-      y: 74.6,
-      w: 43.8,
-      h: 15.1,
-      alt: 'Băng chuyền nhận hành lý tại sân bay với va li màu xanh lá',
-    },
+    sceneImage: { page: 3, art: ['arrival', 2], alt: 'Băng chuyền nhận hành lý tại sân bay với va li màu xanh lá' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1740,14 +1726,7 @@ export const HSK3_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jīchǎng dàtīng, Liú Míng hé Wáng Yīxuě jiējī.',
     contextVi: 'Tại sảnh đến sân bay, Lưu Minh và Vương Nhất Tuyết đang chờ đón bạn.',
     contextEn: 'In the airport arrival hall, Liu Ming and Wang Yixue were waiting to meet their friends.',
-    sceneImage: {
-      page: 5,
-      x: 15.6,
-      y: 59.8,
-      w: 74.6,
-      h: 30.2,
-      alt: 'Bạch Gia Nguyệt và Lý Văn vẫy tay chào tại sảnh đến sân bay',
-    },
+    sceneImage: { page: 5, art: ['arrival', 3], alt: 'Bạch Gia Nguyệt và Lý Văn vẫy tay chào tại sảnh đến sân bay' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1867,14 +1846,7 @@ export const HSK3_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài bīnguǎn fángjiān, Lǐ Wén zài xiě rìjì.',
     contextVi: 'Trong phòng khách sạn, Lý Văn đang viết nhật ký.',
     contextEn: 'In the hotel room, Li Wen was writing in his diary.',
-    sceneImage: {
-      page: 7,
-      x: 60.5,
-      y: 58.6,
-      w: 26.8,
-      h: 23.6,
-      alt: 'Nhà ga sân bay quốc tế Bắc Kinh về đêm',
-    },
+    sceneImage: { page: 7, art: ['arrival', 4], alt: 'Nhà ga sân bay quốc tế Bắc Kinh về đêm' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1930,7 +1902,7 @@ export const HSK3_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L1_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L1_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '009',
   previewStartPage: 9,
   audioTrackLabel: '1-7',
@@ -2029,14 +2001,7 @@ export const HSK3_L1_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '机场接人与失物招领',
     titleEn: 'Airport Pick-Up & Lost-and-Found Guide',
     titleVi: 'Kỹ năng đón người & xử lý thất lạc hành lý tại sân bay',
-    easelCrop: {
-      page: 9,
-      x: 19.3,
-      y: 28.6,
-      w: 15.6,
-      h: 9.6,
-      alt: 'Tình huống xử lý thất lạc hành lý tại quầy dịch vụ sân bay (trang 009)',
-    },
+    easelCrop: { page: 9, art: ['arrival', 5], alt: 'Tình huống xử lý thất lạc hành lý tại quầy dịch vụ sân bay (trang 009)' },
     tones: [
       {
         tone: 1,

@@ -2,7 +2,6 @@ import type { Hsk3WorkbookLessonData } from './hsk3WorkbookTypes';
 
 export const HSK3_WB_L15_DATA: Hsk3WorkbookLessonData = {
   lessonNumber: 15,
-  imageFolder: 'hsk3-wb-lesson15',
   titleZh: '我是半个南京人',
   titlePinyin: 'Wǒ shì bàn gè Nánjīngrén',
   titleEn: 'I am basically half a Nanjing local',
@@ -112,22 +111,22 @@ export const HSK3_WB_L15_DATA: Hsk3WorkbookLessonData = {
     part1Pictures: [
       {
         key: 'A',
-        crop: { page: 132, x: 24.2, y: 33.8, w: 21.3, h: 8.6, alt: 'Các em nhỏ đang chơi trò chơi cạnh chiếc lều trong phòng' },
+        crop: { page: 132, art: ['workbook15-16', 1], alt: 'Các em nhỏ đang chơi trò chơi cạnh chiếc lều trong phòng' },
         captionVi: 'Các em nhỏ đang chơi trò chơi trong phòng',
       },
       {
         key: 'B',
-        crop: { page: 132, x: 64.2, y: 33.8, w: 21.3, h: 8.6, alt: 'Hai du khách đang giơ điện thoại chụp ảnh kiến trúc cổ ở điểm du lịch' },
+        crop: { page: 132, art: ['workbook15-16', 2], alt: 'Hai du khách đang giơ điện thoại chụp ảnh kiến trúc cổ ở điểm du lịch' },
         captionVi: 'Du khách đang chụp ảnh tại điểm tham quan',
       },
       {
         key: 'C',
-        crop: { page: 132, x: 24.2, y: 45.4, w: 21.3, h: 8.6, alt: 'Người bố ngồi trên bãi cỏ công viên dạy các con vẽ tranh' },
+        crop: { page: 132, art: ['workbook15-16', 3], alt: 'Người bố ngồi trên bãi cỏ công viên dạy các con vẽ tranh' },
         captionVi: 'Bố dạy các con vẽ tranh trên bãi cỏ',
       },
       {
         key: 'D',
-        crop: { page: 132, x: 64.2, y: 45.4, w: 21.3, h: 8.6, alt: 'Nữ nhân viên văn phòng đang nghe điện thoại' },
+        crop: { page: 132, art: ['festival', 4], alt: 'Nữ nhân viên văn phòng đang nghe điện thoại' },
         captionVi: 'Nhân viên đang nghe điện thoại (Ví dụ)',
       },
     ],
@@ -556,7 +555,7 @@ export const HSK3_WB_L15_DATA: Hsk3WorkbookLessonData = {
         givenWord: '聊',
         givenWordPinyin: 'liáo',
         givenWordVi: 'trò chuyện, nói chuyện phiếm',
-        crop: { page: 138, x: 18.8, y: 42.1, w: 18.6, h: 10.6, alt: 'Hai người bạn nam ngồi ngoài trời vừa ăn nhẹ vừa trò chuyện vui vẻ' },
+        crop: { page: 138, art: ['workbook15-16', 4], alt: 'Hai người bạn nam ngồi ngoài trời vừa ăn nhẹ vừa trò chuyện vui vẻ' },
         sampleSentenceZh: '这两个朋友一边吃东西，一边高兴地聊着天。',
         sampleSentencePinyin: 'Zhè liǎng gè péngyou yìbiān chī dōngxi, yìbiān gāoxìng de liáozhe tiān.',
         sampleSentenceVi: 'Hai người bạn này vừa ăn đồ ăn vừa trò chuyện vui vẻ.',
@@ -566,7 +565,7 @@ export const HSK3_WB_L15_DATA: Hsk3WorkbookLessonData = {
         givenWord: '经过',
         givenWordPinyin: 'jīngguò',
         givenWordVi: 'đi ngang qua',
-        crop: { page: 138, x: 18.8, y: 57.5, w: 18.6, h: 10.6, alt: 'Ba cô gái xách nhiều túi mua sắm đi ngang qua cửa hàng' },
+        crop: { page: 138, art: ['workbook15-16', 5], alt: 'Ba cô gái xách nhiều túi mua sắm đi ngang qua cửa hàng' },
         sampleSentenceZh: '她们买完东西，经过一家漂亮的服装店。',
         sampleSentencePinyin: 'Tāmen mǎiwán dōngxi, jīngguò yì jiā piàoliang de fúzhuāngdiàn.',
         sampleSentenceVi: 'Họ mua sắm xong rồi đi ngang qua một cửa hàng quần áo đẹp.',
@@ -576,7 +575,7 @@ export const HSK3_WB_L15_DATA: Hsk3WorkbookLessonData = {
         givenWord: '放学',
         givenWordPinyin: 'fàngxué',
         givenWordVi: 'tan học',
-        crop: { page: 138, x: 18.8, y: 73.0, w: 18.6, h: 10.6, alt: 'Bố và mẹ nắm tay đón con nhỏ đeo ba lô đi bộ về nhà sau giờ tan học' },
+        crop: { page: 138, art: ['workbook15-16', 6], alt: 'Bố và mẹ nắm tay đón con nhỏ đeo ba lô đi bộ về nhà sau giờ tan học' },
         sampleSentenceZh: '放学后，爸爸妈妈一起接孩子回家。',
         sampleSentencePinyin: 'Fàngxué hòu, bàba māma yìqǐ jiē háizi huíjiā.',
         sampleSentenceVi: 'Sau giờ tan học, bố mẹ cùng nhau đón con về nhà.',

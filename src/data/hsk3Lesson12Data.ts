@@ -3,11 +3,11 @@ import {
   HSK3_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
+  type Hsk3CultureBonus,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
+  type Hsk3Speaker,
+  type Hsk3TextSlide,
   type Hsk3LessonBundle,
   type Hsk3LessonMeta,
   type QuizItem,
@@ -23,7 +23,7 @@ export const HSK3_L12_META: Hsk3LessonMeta = {
   titleVi: 'Mùa này thời tiết thay đổi rất nhanh',
 };
 
-export const HSK3_L12_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK3_L12_SPEAKERS: Record<string, Hsk3Speaker> = {
   ...HSK3_SHARED_SPEAKERS,
 };
 
@@ -1227,7 +1227,7 @@ export const HSK3_L12_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK3_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK3_L12_TEXT_SLIDES: Hsk3TextSlide[] = [
   {
     textNumber: 1,
     pageNumber: '105',
@@ -1238,14 +1238,7 @@ export const HSK3_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiē shàng, Wáng Yīfēi hé Bái Jiāyuè biān zǒu biān liáo.',
     contextVi: 'Trên phố, cô Vương Nhất Phi và Bạch Gia Nguyệt vừa đi vừa trò chuyện.',
     contextEn: 'On the street, Wang Yifei and Bai Jiayue were chatting while walking.',
-    sceneImage: {
-      page: 105,
-      x: 55.2,
-      y: 34.4,
-      w: 34.9,
-      h: 20.5,
-      alt: 'Hàng cây hoa anh đào nở rộ rực rỡ trong công viên mùa xuân',
-    },
+    sceneImage: { page: 105, art: ['office', 6], alt: 'Hàng cây hoa anh đào nở rộ rực rỡ trong công viên mùa xuân' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1383,14 +1376,7 @@ export const HSK3_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiē shàng, Wáng Yīfēi hé Bái Jiāyuè yìqǐ sànbù.',
     contextVi: 'Trên phố, cô Vương Nhất Phi và Bạch Gia Nguyệt đang đi dạo cùng nhau thì trời đổ mưa.',
     contextEn: 'On the street, Wang Yifei and Bai Jiayue were taking a walk together.',
-    sceneImage: {
-      page: 107,
-      x: 48.0,
-      y: 9.2,
-      w: 42.0,
-      h: 14.3,
-      alt: 'Cơn mưa bất chợt đổ xuống giữa tán cây xanh',
-    },
+    sceneImage: { page: 107, art: ['seasons', 1], alt: 'Cơn mưa bất chợt đổ xuống giữa tán cây xanh' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1530,14 +1516,7 @@ export const HSK3_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiàoshì lǐ, Wáng Yīfēi hé Bái Jiāyuè duǒyǔ.',
     contextVi: 'Trong lớp học, cô Vương Nhất Phi và Bạch Gia Nguyệt trú mưa và trò chuyện về mùa đông.',
     contextEn: 'In the classroom, Wang Yifei and Bai Jiayue were taking shelter from the rain.',
-    sceneImage: {
-      page: 108,
-      x: 51.0,
-      y: 51.5,
-      w: 33.0,
-      h: 15.6,
-      alt: 'Cô Vương Nhất Phi và Bạch Gia Nguyệt trò chuyện trong lớp học lúc trú mưa',
-    },
+    sceneImage: { page: 108, art: ['seasons', 2], alt: 'Cô Vương Nhất Phi và Bạch Gia Nguyệt trò chuyện trong lớp học lúc trú mưa' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1671,14 +1650,7 @@ export const HSK3_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
         '“不A不B” indicates a moderate degree between A and B (neither A nor B), e.g., 不大不小, 不多不少, 不胖不瘦, 不冷不热.',
       targetChar: '不冷不热',
     },
-    sceneImage: {
-      page: 113,
-      x: 15.6,
-      y: 22.7,
-      w: 51.4,
-      h: 19.3,
-      alt: 'Phong cảnh bốn mùa xuân – hạ – thu – đông tại các thành phố Trung Quốc',
-    },
+    sceneImage: { page: 113, art: 'seasons', alt: 'Phong cảnh bốn mùa xuân – hạ – thu – đông tại các thành phố Trung Quốc' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1779,7 +1751,7 @@ export const HSK3_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK3_L12_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK3_L12_CULTURE_BONUS: Hsk3CultureBonus = {
   pageNumber: '113',
   previewStartPage: 113,
   audioTrackLabel: '12-7',
@@ -1865,14 +1837,7 @@ export const HSK3_L12_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '中国四季的代表城市',
     titleEn: "Representative Cities of China's Four Seasons",
     titleVi: 'Những thành phố tiêu biểu cho bốn mùa Trung Quốc',
-    easelCrop: {
-      page: 113,
-      x: 15.6,
-      y: 22.7,
-      w: 51.4,
-      h: 22.7,
-      alt: 'Tiểu Ngữ bật mí 12-1: Những thành phố đại diện bốn mùa Trung Quốc (中国四季的代表城市)',
-    },
+    easelCrop: { page: 113, art: 'seasons', alt: 'Tiểu Ngữ bật mí 12-1: Những thành phố đại diện bốn mùa Trung Quốc (中国四季的代表城市)' },
     tones: [
       {
         tone: 1,

@@ -54,33 +54,3 @@ export type Hsk2Picture = {
   alt: string;
   art: Tile | 'classmates' | keyof typeof pictureGroups;
 };
-
-// Các đường chia trong tranh vẽ tay có thể lệch vài pixel giữa các hàng.
-// Hàng lưu mép dưới và các mốc chia cột. Ô được đếm từ 1, trái sang phải.
-export function getHsk2Frame([sheet, cell]: Tile, square = false) {
-  const { width, rows } = hsk2Sheets[sheet];
-  const columns = rows[0].length;
-  const row = Math.floor((cell - 1) / columns);
-  const column = (cell - 1) % columns;
-  const height = rows[rows.length - 1][0];
-  const [bottom, ...dividers] = rows[row];
-  const edges = [0, ...dividers, width];
-  const top = row === 0 ? 0 : rows[row - 1][0];
-  const inset = sheet === 'cast' ? 3 : 6;
-  const w = edges[column + 1] - edges[column] - inset * 2;
-  const h = bottom - top - inset * 2;
-  const frameWidth = square ? Math.min(w, h) : w;
-  const frameHeight = square ? frameWidth : h;
-  const x = edges[column] + inset + (w - frameWidth) / 2;
-  const y = top + inset + (h - frameHeight) / 2;
-  return {
-    src: sheet === 'cast' ? '/lessons/hsk1-art/cast.webp' : `/lessons/hsk2-art/${sheet}.webp`,
-    aspect: frameWidth / frameHeight,
-    style: {
-      width: `${100 * width / frameWidth}%`,
-      height: `${100 * height / frameHeight}%`,
-      left: `${-100 * x / frameWidth}%`,
-      top: `${-100 * y / frameHeight}%`,
-    },
-  };
-}

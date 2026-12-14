@@ -32,7 +32,7 @@ export const HSK2_OFFICIAL_RESOURCES = {
   audioHubUrl: 'https://www.baulchino.com/new-hsk-audios-2026#hsk-2',
 } as const;
 
-// HSK 3 cũng dùng các kiểu này với tọa độ trên trang sách. HSK 2 truyền Hsk2Picture.
+// Các cấp dùng chung cấu trúc bài học, mỗi cấp truyền kiểu tranh riêng.
 export type Hsk2Speaker<Picture = CropRect> = {
   id: string;
   nameZh: string;

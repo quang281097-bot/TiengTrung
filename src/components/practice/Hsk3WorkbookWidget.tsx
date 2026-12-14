@@ -2,52 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import type { CropRect } from '../../data/hsk3Types';
-import {
-  HSK3_WB_PAGE_HEIGHT,
-  HSK3_WB_PAGE_WIDTH,
-  type Hsk3WorkbookLessonData,
-} from '../../data/hsk3WorkbookTypes';
+import type { Hsk3WorkbookLessonData } from '../../data/hsk3WorkbookTypes';
 import type { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import Hsk3ImageCrop from './Hsk3ImageCrop';
 import SpeakButton from './SpeakButton';
-
-function Hsk3WbCrop({
-  folder,
-  crop,
-  className = '',
-}: {
-  folder: string;
-  crop: CropRect;
-  className?: string;
-}) {
-  const isPixelCoords = crop.x + crop.w > 102 || crop.y + crop.h > 102;
-  const x = isPixelCoords ? (crop.x / HSK3_WB_PAGE_WIDTH) * 100 : crop.x;
-  const y = isPixelCoords ? (crop.y / HSK3_WB_PAGE_HEIGHT) * 100 : crop.y;
-  const w = isPixelCoords ? (crop.w / HSK3_WB_PAGE_WIDTH) * 100 : crop.w;
-  const h = isPixelCoords ? (crop.h / HSK3_WB_PAGE_HEIGHT) * 100 : crop.h;
-
-  const aspect = (w * HSK3_WB_PAGE_WIDTH) / (h * HSK3_WB_PAGE_HEIGHT);
-  const src = `/lessons/${folder}/page-${String(crop.page).padStart(3, '0')}.jpg`;
-  return (
-    <div
-      className={`tb-crop tb-ex-crop${className ? ` ${className}` : ''}`}
-      style={{ aspectRatio: `${aspect}` }}
-    >
-      <img
-        src={src}
-        alt={crop.alt}
-        loading="lazy"
-        style={{
-          width: `${(100 / w) * 100}%`,
-          height: `${(100 / h) * 100}%`,
-          left: `${(-x / w) * 100}%`,
-          top: `${(-y / h) * 100}%`,
-        }}
-      />
-    </div>
-  );
-}
 
 function Hsk3WbAudioBar({
   src,
@@ -372,7 +331,7 @@ export default function Hsk3WorkbookWidget({
               <div key={pic.key} className="tb-wb-shared-pic-card">
                 <span className="tb-wb-shared-pic-badge">{pic.key}</span>
                 <div className="tb-wb-pic-thumb">
-                  <Hsk3WbCrop folder={data.imageFolder} crop={pic.crop} />
+                  <Hsk3ImageCrop className="tb-ex-crop" crop={pic.crop} />
                 </div>
               </div>
             ))}
@@ -858,7 +817,7 @@ export default function Hsk3WorkbookWidget({
             {writing.part2.map((q) => (
               <div key={q.num} className="tb-pic-ex-card">
                 <div className="tb-pic-ex-photo">
-                  <Hsk3WbCrop folder={data.imageFolder} crop={q.crop} />
+                  <Hsk3ImageCrop className="tb-ex-crop" crop={q.crop} />
                 </div>
                 <div className="tb-pic-ex-body">
                   <div className="tb-wb-dict-top">
