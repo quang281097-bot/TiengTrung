@@ -7,7 +7,11 @@ export const SITE_DESCRIPTION =
 
 // Only public destinations belong in the sitemap. Each entry also owns its canonical URL.
 export const publicPages = {
-  '/': [`${SITE_NAME} – Học tiếng Trung online theo giáo trình HSK`, SITE_DESCRIPTION],
+  '/': [`Học tiếng Trung online từ HSK 1 đến HSK 4 | ${SITE_NAME}`, SITE_DESCRIPTION],
+  '/hoc-tieng-trung': [
+    'Học tiếng Trung cho người mới bắt đầu',
+    'Tự học tiếng Trung tại nhà với lộ trình 7 ngày. Nghe hội thoại HSK 1, đọc Pinyin, tập chào hỏi và giới thiệu tên bằng tiếng Trung ngay trên trang.',
+  ],
   '/lessons': ['Lộ trình học tiếng Trung theo chủ đề', 'Khám phá các chủ đề tiếng Trung từ câu chào hỏi đầu tiên đến hội thoại trong đời sống.'],
   '/lessons?level=4': ['Khóa học HSK 4', 'Học 20 bài trong hai tập giáo trình HSK 4 với từ vựng, bài nghe, ngữ pháp và câu hỏi đọc hiểu.'],
   '/vocabulary': ['Từ điển Trung Việt', 'Tra chữ Hán, phiên âm Pinyin, nghĩa tiếng Việt và cách phát âm từ vựng tiếng Trung.'],

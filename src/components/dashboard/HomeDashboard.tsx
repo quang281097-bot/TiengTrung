@@ -68,11 +68,13 @@ export default async function HomeDashboard() {
       {!sessionUser && (
         <header className="home-intro">
           <div>
-            <h1>{SITE_NAME}</h1>
-            <p className="home-intro-description">Học tiếng Trung online từ HSK 1 đến HSK 4. Luyện nghe, nói, đọc, viết theo từng bài.</p>
+            <h1>Học tiếng Trung online</h1>
+            <p className="home-intro-description">
+              Cùng {SITE_NAME} luyện nghe, nói, đọc, viết theo <Link href="/lessons">giáo trình HSK 1 đến HSK 4</Link>.
+            </p>
           </div>
-          <Link href="/lessons" className="home-catalog">
-            Xem lộ trình học <Icon name="arrow-right" size={16} />
+          <Link href="/hoc-tieng-trung" className="home-catalog">
+            Lộ trình 7 ngày cho người mới <Icon name="arrow-right" size={16} />
           </Link>
         </header>
       )}

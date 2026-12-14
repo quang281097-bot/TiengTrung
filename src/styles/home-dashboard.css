@@ -43,6 +43,12 @@
   color: var(--home-muted);
 }
 
+.home-intro-description a {
+  color: var(--home-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .home-date {
   color: var(--home-muted);
   font-size: 12px;

@@ -36,7 +36,7 @@ export type FeaturePageConfig = {
 export const lessonPageData: FeaturePageConfig = {
   eyebrow: 'Bài học',
   title: 'Lộ trình học tiếng Trung theo từng chủ đề',
-  description: 'Học từ câu cơ bản đến hội thoại thực tế với bố cục rõ ràng và lộ trình dễ đi tiếp.',
+  description: 'Học từ câu chào đầu tiên đến hội thoại thực tế. Nếu chưa biết bắt đầu từ đâu, hãy thử lộ trình 7 ngày.',
   primaryAction: { label: 'Tiếp tục học', href: '/learn' },
   secondaryAction: { label: 'Ôn tập từ vựng', href: '/review' },
   stats: [
@@ -54,11 +54,11 @@ export const lessonPageData: FeaturePageConfig = {
       ],
     },
     {
-      title: 'Lịch học gợi ý',
+      title: 'Gợi ý tự học tại nhà',
       cards: [
-        { id: 'schedule-1', title: 'Ngày 1', subtitle: 'Từ vựng nền', meta: '20 từ · 15 phút', cta: 'Bắt đầu', href: '/review', tone: 'neutral' },
-        { id: 'schedule-2', title: 'Ngày 2', subtitle: 'Luyện nghe', meta: '10 phút nghe', cta: 'Luyện nghe', href: '/listening', tone: 'primary' },
-        { id: 'schedule-3', title: 'Ngày 3', subtitle: 'Luyện nói', meta: '5 câu mẫu', cta: 'Luyện nói', href: '/speaking', tone: 'success' },
+        { id: 'schedule-1', title: 'Học tiếng Trung từ đầu', subtitle: 'Lộ trình 7 ngày', meta: '15 phút mỗi ngày', cta: 'Học thử', href: '/hoc-tieng-trung', tone: 'neutral' },
+        { id: 'schedule-2', title: 'Luyện nghe', subtitle: 'Video có phụ đề', meta: '10 phút nghe', cta: 'Luyện nghe', href: '/listening', tone: 'primary' },
+        { id: 'schedule-3', title: 'Luyện nói', subtitle: 'Thu âm và nghe lại', meta: '5 câu mẫu', cta: 'Luyện nói', href: '/speaking', tone: 'success' },
       ],
     },
   ],
