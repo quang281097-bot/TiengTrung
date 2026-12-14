@@ -10,39 +10,56 @@
       "page": 112,
       "grammar": {
         "form": "难道",
-        "explanation": "Đặt câu hỏi tu từ để nhấn mạnh quan điểm."
+        "explanation": "Đặt câu hỏi tu từ để nhấn mạnh quan điểm.",
+        "structure": "难道 + điều khó tin + 吗？",
+        "usage": "难道 đặt trước điều người nói thấy bất ngờ. Gia Nguyệt thấy bạn cứ đứng mãi nên hỏi “chẳng lẽ cậu mua vé đứng ư?”.",
+        "markers": [
+          "难道"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "＿＿你不想去看看长城吗？",
+          "answer": "难道",
+          "meaningVi": "Chẳng lẽ bạn không muốn đi xem Vạn Lý Trường Thành sao?"
+        }
       },
       "summaryVi": "Các bạn lên tàu đi Hàng Châu, định ngắm Tây Hồ vào buổi tối rồi đến Tô Châu thăm các khu vườn nổi tiếng.",
       "lines": [
         {
           "speaker": "安妮",
           "hanzi": "终于上车了，刚刚路上堵车，差点儿晚了。",
-          "pinyin": "Zhōng yú shàng chē le， gāng gāng lù shang dǔ chē， chà diǎnr wǎn le。"
+          "pinyin": "Zhōng yú shàng chē le， gāng gāng lù shang dǔ chē， chà diǎnr wǎn le。",
+          "meaningVi": "Cuối cùng cũng lên tàu rồi! Vừa rồi đường tắc, suýt nữa thì muộn."
         },
         {
           "speaker": "白家月",
           "hanzi": "没关系，晚了就改乘下一趟。天中，你坐哪儿？看你一直不坐下，我还在想，难道你买的是无座票吗？",
-          "pinyin": "Méi guān xi， wǎn le jiù gǎi chéng xià yí tàng。 Tiān zhōng， nǐ zuò nǎ ér？ Kàn nǐ yì zhí bú zuò xià， wǒ hái zài xiǎng， nán dào ní mǎi de shì wú zuò piào ma？"
+          "pinyin": "Méi guān xi， wǎn le jiù gǎi chéng xià yí tàng。 Tiān zhōng， nǐ zuò nǎ ér？ Kàn nǐ yì zhí bú zuò xià， wǒ hái zài xiǎng， nán dào ní mǎi de shì wú zuò piào ma？",
+          "meaningVi": "Không sao, muộn thì đổi sang chuyến sau. Thiên Trung, chỗ cậu ở đâu? Thấy cậu mãi chẳng ngồi, mình còn nghĩ chẳng lẽ cậu mua vé đứng à?"
         },
         {
           "speaker": "陈天中",
           "hanzi": "我的座位就在前边，我想先站这儿跟你们说说话。",
-          "pinyin": "Wǒ de zuò wèi jiù zài qián biān， wó xiǎng xiān zhàn zhè ér gēn nǐ men shuō shuō huà。"
+          "pinyin": "Wǒ de zuò wèi jiù zài qián biān， wó xiǎng xiān zhàn zhè ér gēn nǐ men shuō shuō huà。",
+          "meaningVi": "Chỗ mình ngay phía trước. Mình muốn đứng đây trò chuyện với các cậu một lát đã."
         },
         {
           "speaker": "安妮",
           "hanzi": "动车车速也挺快啊！对了，这列车晚上七点多到杭州，咱们在车上吃晚餐，到站后就先去西湖吧，夜里的西湖更美。",
-          "pinyin": "Dòng chē chē sù yé tǐng kuài a！ Duì le， zhè liè chē wǎn shang qī diǎn duō dào háng zhōu， zán men zài chē shàng chī wǎn cān， dào zhàn hòu jiù xiān qù xī hú ba， yè lǐ de xī hú gèng měi。"
+          "pinyin": "Dòng chē chē sù yé tǐng kuài a！ Duì le， zhè liè chē wǎn shang qī diǎn duō dào háng zhōu， zán men zài chē shàng chī wǎn cān， dào zhàn hòu jiù xiān qù xī hú ba， yè lǐ de xī hú gèng měi。",
+          "meaningVi": "Tàu này chạy cũng nhanh thật! À, hơn bảy giờ tối tàu đến Hàng Châu. Mình ăn tối trên tàu rồi đến ga thì ra Tây Hồ trước nhé. Tây Hồ về đêm còn đẹp hơn."
         },
         {
           "speaker": "陈天中",
           "hanzi": "好！后天我们坐大巴去苏州，看苏州园林。",
-          "pinyin": "Hǎo！ Hòu tiān wǒ men zuò dà bā qù sū zhōu， kàn sū zhōu yuán lín。"
+          "pinyin": "Hǎo！ Hòu tiān wǒ men zuò dà bā qù sū zhōu， kàn sū zhōu yuán lín。",
+          "meaningVi": "Được! Ngày kia chúng ta đi xe khách đến Tô Châu xem các khu vườn cổ."
         },
         {
           "speaker": "白家月",
           "hanzi": "嗯。中国太大了！真是看也看不完啊。",
-          "pinyin": "ǹg。 Zhōng guó tài dà le！ Zhēn shì kàn yě kàn bu wán a。"
+          "pinyin": "ǹg。 Zhōng guó tài dà le！ Zhēn shì kàn yě kàn bu wán a。",
+          "meaningVi": "Ừ. Trung Quốc rộng quá! Đúng là xem mãi cũng không hết."
         }
       ],
       "words": [
@@ -137,54 +154,74 @@
       "page": 115,
       "grammar": {
         "form": "疑问代词反问",
-        "explanation": "Dùng đại từ nghi vấn để hỏi ngược và khẳng định ý của người nói."
+        "explanation": "Dùng đại từ nghi vấn để hỏi ngược và khẳng định ý của người nói.",
+        "structure": "đại từ nghi vấn + vị ngữ + 呢？",
+        "usage": "谁 trong 谁说不是呢 không yêu cầu nêu tên ai. Câu hỏi tu từ phủ nhận khả năng có người phản đối, qua đó bày tỏ sự đồng tình rất mạnh.",
+        "markers": [
+          "谁说不是呢"
+        ],
+        "lineIndex": 4,
+        "drill": {
+          "prompt": "这么美的风景，＿＿不喜欢呢？",
+          "answer": "谁",
+          "meaningVi": "Cảnh đẹp thế này, ai mà không thích?"
+        }
       },
       "summaryVi": "Trong lúc đợi lên máy bay, cả nhóm trò chuyện về sách, lịch sử và thơ Đường. Họ sẽ chuyển chuyến ở Tây An để đi dự Tết té nước.",
       "lines": [
         {
           "speaker": "李文",
           "hanzi": "安检完就等着登机了。你们在看什么？",
-          "pinyin": "Ān jiǎn wán jiù děng zhe dēng jī le。 Nǐ men zài kàn shén me？"
+          "pinyin": "Ān jiǎn wán jiù děng zhe dēng jī le。 Nǐ men zài kàn shén me？",
+          "meaningVi": "Kiểm tra an ninh xong là chỉ còn chờ lên máy bay. Các cậu đang xem gì thế?"
         },
         {
           "speaker": "白家月",
           "hanzi": "我在读老舍的小说。",
-          "pinyin": "Wǒ zài dú Láo Shě de xiǎo shuō。"
+          "pinyin": "Wǒ zài dú Láo Shě de xiǎo shuō。",
+          "meaningVi": "Mình đang đọc tiểu thuyết của Lão Xá."
         },
         {
           "speaker": "陈天中",
           "hanzi": "我读的是一本中国历史书。",
-          "pinyin": "Wǒ dú de shì yì běn zhōng guó lì shǐ shū。"
+          "pinyin": "Wǒ dú de shì yì běn zhōng guó lì shǐ shū。",
+          "meaningVi": "Mình đang đọc một cuốn sách lịch sử Trung Quốc."
         },
         {
           "speaker": "安妮",
           "hanzi": "我读唐诗呢。几千年的中国文化，真是读也读不完。",
-          "pinyin": "Wǒ dú táng shī ne。 Jǐ qiān nián de zhōng guó wén huà， zhēn shì dú yě dú bu wán。"
+          "pinyin": "Wǒ dú táng shī ne。 Jǐ qiān nián de zhōng guó wén huà， zhēn shì dú yě dú bu wán。",
+          "meaningVi": "Mình đọc thơ Đường. Văn hóa Trung Quốc mấy nghìn năm, đúng là đọc mãi cũng không hết."
         },
         {
           "speaker": "李文",
           "hanzi": "谁说不是呢？不过，现在咱们得去排队，航班的值机员在叫大家登机呢——",
-          "pinyin": "Shuí shuō bú shì ne？ Bú guò， xiàn zài zán men děi qù pái duì， háng bān de zhí jī yuán zài jiào dà jiā dēng jī ne ——"
+          "pinyin": "Shuí shuō bú shì ne？ Bú guò， xiàn zài zán men děi qù pái duì， háng bān de zhí jī yuán zài jiào dà jiā dēng jī ne ——",
+          "meaningVi": "Đúng thế còn gì! Nhưng giờ mình phải đi xếp hàng rồi, nhân viên làm thủ tục chuyến bay đang gọi mọi người lên máy bay kìa…"
         },
         {
           "speaker": "值机员",
           "hanzi": "去西安的旅客开始登机，请拿好登机牌按顺序排队。",
-          "pinyin": "Qù Xī ān de lǚ kè kāi shǐ dēng jī， qǐng ná hǎo dēng jī pái àn shùn xù pái duì。"
+          "pinyin": "Qù Xī ān de lǚ kè kāi shǐ dēng jī， qǐng ná hǎo dēng jī pái àn shùn xù pái duì。",
+          "meaningVi": "Hành khách đi Tây An bắt đầu lên máy bay. Xin cầm sẵn thẻ lên máy bay và xếp hàng theo thứ tự."
         },
         {
           "speaker": "白家月",
           "hanzi": "终于上来了，我的座位靠窗户。",
-          "pinyin": "Zhōng yú shàng lái le， wǒ de zuò wèi kào chuāng hu。"
+          "pinyin": "Zhōng yú shàng lái le， wǒ de zuò wèi kào chuāng hu。",
+          "meaningVi": "Cuối cùng cũng lên được rồi, chỗ mình sát cửa sổ."
         },
         {
           "speaker": "安妮",
           "hanzi": "我在最外边。这么多人，是不是跟咱们一样，都是去感受泼水节的啊？",
-          "pinyin": "Wǒ zài zuì wài bian。 Zhè me duō rén， shì bu shì gēn zán men yí yàng， dōu shì qù gǎn shòu pō shuǐ jié de a？"
+          "pinyin": "Wǒ zài zuì wài bian。 Zhè me duō rén， shì bu shì gēn zán men yí yàng， dōu shì qù gǎn shòu pō shuǐ jié de a？",
+          "meaningVi": "Mình ngồi ngoài cùng. Đông người thế này, có phải họ cũng như chúng ta, đều đi trải nghiệm lễ hội té nước không?"
         },
         {
           "speaker": "李文",
           "hanzi": "应该不是。很多人的目的地是西安，你别忘了，咱们是在西安转机，然后再飞西双版纳。",
-          "pinyin": "Yīng gāi bú shì。 Hěn duō rén de mù dì dì shì Xī ān， nǐ bié wàng le， zán men shì zài Xī ān zhuǎn jī， rán hòu zài fēi xī shuāng bǎn nà。"
+          "pinyin": "Yīng gāi bú shì。 Hěn duō rén de mù dì dì shì Xī ān， nǐ bié wàng le， zán men shì zài Xī ān zhuǎn jī， rán hòu zài fēi xī shuāng bǎn nà。",
+          "meaningVi": "Chắc là không đâu. Điểm đến của nhiều người là Tây An. Đừng quên mình chỉ nối chuyến ở Tây An rồi mới bay tiếp đến Tây Song Bản Nạp."
         }
       ],
       "words": [
@@ -279,41 +316,60 @@
       "page": 117,
       "grammar": {
         "form": "X 就 X（点儿）吧",
-        "explanation": "Biểu thị chấp nhận một điều dù chưa thật vừa ý."
+        "explanation": "Biểu thị chấp nhận một điều dù chưa thật vừa ý.",
+        "structure": "X + 就 + X（点儿）+ 吧",
+        "usage": "Lặp tính từ 累 hai lần để chấp nhận một điều bất tiện. 点儿 và 吧 làm giọng nhẹ đi vì người nói thấy đổi lại như vậy vẫn đáng.",
+        "markers": [
+          "累就累点儿吧"
+        ],
+        "lineIndex": 7,
+        "drill": {
+          "prompt": "远＿＿远点儿吧，我们可以坐火车。",
+          "answer": "就",
+          "meaningVi": "Xa một chút cũng đành, chúng ta có thể đi tàu."
+        }
       },
       "summaryVi": "Ba bạn chia sẻ kinh nghiệm chuẩn bị lịch trình, đặt vé sớm và tiết kiệm hơn 40% tiền vé máy bay nhờ chuyển chuyến ở Tây An.",
       "lines": [
         {
           "hanzi": "来中国留学后，白家月、安妮和陈天中常外出旅行，从中了解中国。",
-          "pinyin": "Lái zhōng guó liú xué hòu， Bái Jiā yuè、 Ān nī hé Chén Tiān zhōng cháng wài chū lǚ xíng， cóng zhōng liáo jiě zhōng guó。"
+          "pinyin": "Lái zhōng guó liú xué hòu， Bái Jiā yuè、 Ān nī hé Chén Tiān zhōng cháng wài chū lǚ xíng， cóng zhōng liáo jiě zhōng guó。",
+          "meaningVi": "Sau khi đến Trung Quốc du học, Bạch Gia Nguyệt, An Ni và Trần Thiên Trung thường đi du lịch để tìm hiểu Trung Quốc."
         },
         {
           "hanzi": "他们还总结出几点旅行经验：第一，好计划是成功的一半。",
-          "pinyin": "Tā men hái zǒng jié chū jí dián lǚ xíng jīng yàn： dì yī， hǎo jì huà shì chéng gōng de yí bàn。"
+          "pinyin": "Tā men hái zǒng jié chū jí dián lǚ xíng jīng yàn： dì yī， hǎo jì huà shì chéng gōng de yí bàn。",
+          "meaningVi": "Họ còn đúc kết một số kinh nghiệm đi du lịch. Thứ nhất, kế hoạch tốt là đã thành công một nửa."
         },
         {
           "hanzi": "旅行前，要了解目的地天气、道路交通特点等，安排好每天的活动，保证所有人对计划都没意见。",
-          "pinyin": "Lǚ xíng qián， yào liáo jiě mù dì dì tiān qì、 dào lù jiāo tōng tè dián děng， ān pái háo měi tiān de huó dòng， bǎo zhèng suó yǒu rén duì jì huà dōu méi yì jiàn。"
+          "pinyin": "Lǚ xíng qián， yào liáo jiě mù dì dì tiān qì、 dào lù jiāo tōng tè dián děng， ān pái háo měi tiān de huó dòng， bǎo zhèng suó yǒu rén duì jì huà dōu méi yì jiàn。",
+          "meaningVi": "Trước khi đi, cần tìm hiểu thời tiết, đặc điểm giao thông ở nơi đến, sắp xếp hoạt động từng ngày và bảo đảm mọi người đều đồng ý với kế hoạch."
         },
         {
           "hanzi": "准备越细，烦恼越少。",
-          "pinyin": "Zhǔn bèi yuè xì， fán nǎo yuè shǎo。"
+          "pinyin": "Zhǔn bèi yuè xì， fán nǎo yuè shǎo。",
+          "meaningVi": "Chuẩn bị càng kỹ, phiền toái càng ít."
         },
         {
           "hanzi": "第二，节假日早点儿订机票、酒店和各种门票，否则很难订到。",
-          "pinyin": "Dì èr， jié jiǎ rì záo diǎn ér dìng jī piào、 jiǔ diàn hé gè zhǒng mén piào， fǒu zé hěn nán dìng dào。"
+          "pinyin": "Dì èr， jié jiǎ rì záo diǎn ér dìng jī piào、 jiǔ diàn hé gè zhǒng mén piào， fǒu zé hěn nán dìng dào。",
+          "meaningVi": "Thứ hai, vào dịp lễ, hãy đặt sớm vé máy bay, khách sạn và các loại vé tham quan, nếu không sẽ rất khó đặt."
         },
         {
           "hanzi": "第三，转机会比直飞更便宜。",
-          "pinyin": "Dì sān， zhuǎn jī huì bǐ zhí fēi gèng pián yi。"
+          "pinyin": "Dì sān， zhuǎn jī huì bǐ zhí fēi gèng pián yi。",
+          "meaningVi": "Thứ ba, bay nối chuyến rẻ hơn bay thẳng."
         },
         {
           "hanzi": "此次去西双版纳，在西安转机，机票价格比直飞便宜了百分之四十多。",
-          "pinyin": "Cǐ cì qù xī shuāng bǎn nà， zài Xī ān zhuǎn jī， jī piào jià gé bǐ zhí fēi pián yi le bǎi fēn zhī sì shí duō。"
+          "pinyin": "Cǐ cì qù xī shuāng bǎn nà， zài Xī ān zhuǎn jī， jī piào jià gé bǐ zhí fēi pián yi le bǎi fēn zhī sì shí duō。",
+          "meaningVi": "Lần này đi Tây Song Bản Nạp, nhờ nối chuyến ở Tây An, giá vé rẻ hơn bay thẳng hơn 40%."
         },
         {
           "hanzi": "虽然有些累，但累就累点儿吧，花更少的钱去看更多的地方，很值得，节省下来的钱就当是给自己的大“红包”了。",
-          "pinyin": "Suī rán yǒu xiē lèi， dàn lèi jiù lèi diǎn ér ba， huā gèng shǎo de qián qù kàn gèng duō de dì fang， hěn zhí dé， jié shěng xià lái de qián jiù dāng shì gěi zì jǐ de dà “hóng bāo” liǎo。"
+          "pinyin": "Suī rán yǒu xiē lèi， dàn lèi jiù lèi diǎn ér ba， huā gèng shǎo de qián qù kàn gèng duō de dì fang， hěn zhí dé， jié shěng xià lái de qián jiù dāng shì gěi zì jǐ de dà “hóng bāo” liǎo。",
+          "meaningVi": "Tuy hơi mệt, nhưng mệt một chút cũng đành. Tốn ít tiền hơn mà được thăm nhiều nơi hơn thì rất đáng, số tiền tiết kiệm được cứ xem như một “bao lì xì” lớn cho chính mình."
         }
       ],
       "words": [
@@ -394,45 +450,67 @@
       "page": 119,
       "grammar": {
         "form": "要是…（就）…，否则…",
-        "explanation": "Đặt điều kiện, nêu kết quả và thêm khả năng nếu điều kiện không được đáp ứng."
+        "explanation": "Đặt điều kiện, nêu kết quả và thêm khả năng nếu điều kiện không được đáp ứng.",
+        "structure": "要是 + điều kiện，就 + việc cần làm，否则 + hậu quả",
+        "usage": "要是 mở đầu mong muốn hiểu thêm về Trung Quốc. 就 nêu điều cần làm, còn 否则 cho biết kết quả nếu bỏ qua lời khuyên đi trải nghiệm thực tế.",
+        "markers": [
+          "要是",
+          "就不能",
+          "否则"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "要是想赶上飞机，就得早点儿出门，＿＿会迟到。",
+          "answer": "否则",
+          "meaningVi": "Nếu muốn kịp máy bay thì phải đi sớm, nếu không sẽ muộn."
+        }
       },
       "summaryVi": "Nhất Phi khuyến khích học trò kết hợp đọc sách và đi xa. Các bạn trải nghiệm Tết té nước ở Tây Song Bản Nạp và đối thơ Đường ở Tây An.",
       "lines": [
         {
           "hanzi": "王一飞常对她的学生说：“读万卷书，行万里路。",
-          "pinyin": "Wáng Yī fēi cháng duì tā de xué sheng shuō：“dú wàn juàn shū， xíng wàn lǐ lù。"
+          "pinyin": "Wáng Yī fēi cháng duì tā de xué sheng shuō：“dú wàn juàn shū， xíng wàn lǐ lù。",
+          "meaningVi": "Vương Nhất Phi thường nói với học trò “Đọc vạn cuốn sách, đi vạn dặm đường."
         },
         {
           "hanzi": "你们要是想多了解中国，就不能只通过读书，还要多出门旅行，否则只能认识课本里的中国。”",
-          "pinyin": "Nǐ men yào shi xiǎng duō liáo jiě zhōng guó， jiù bù néng zhī tōng guò dú shū， hái yào duō chū mén lǚ xíng， fǒu zé zhǐ néng rèn shi kè bén lǐ de zhōng guó。”"
+          "pinyin": "Nǐ men yào shi xiǎng duō liáo jiě zhōng guó， jiù bù néng zhī tōng guò dú shū， hái yào duō chū mén lǚ xíng， fǒu zé zhǐ néng rèn shi kè bén lǐ de zhōng guó。”",
+          "meaningVi": "Nếu các em muốn hiểu thêm về Trung Quốc thì không thể chỉ đọc sách mà còn phải đi du lịch nhiều, nếu không các em sẽ chỉ biết Trung Quốc trong sách giáo khoa.”"
         },
         {
           "hanzi": "旅行，不仅能看到自然美景，还能近距离感受不同的历史文化。",
-          "pinyin": "Lǚ xíng， bù jǐn néng kàn dào zì rán méi jǐng， hái néng jìn jù lí gǎn shòu bù tóng de lì shǐ wén huà。"
+          "pinyin": "Lǚ xíng， bù jǐn néng kàn dào zì rán méi jǐng， hái néng jìn jù lí gǎn shòu bù tóng de lì shǐ wén huà。",
+          "meaningVi": "Đi du lịch không chỉ được ngắm cảnh thiên nhiên tươi đẹp mà còn có thể trực tiếp cảm nhận những nét lịch sử và văn hóa khác nhau."
         },
         {
           "hanzi": "比如，白家月等人想了解少数民族泼水节，就去了西双版纳。",
-          "pinyin": "Bǐ rú， Bái Jiā yuè děng rén xiáng liáo jié shǎo shù mín zú pō shuǐ jié， jiù qù le xī shuāng bǎn nà。"
+          "pinyin": "Bǐ rú， Bái Jiā yuè děng rén xiáng liáo jié shǎo shù mín zú pō shuǐ jié， jiù qù le xī shuāng bǎn nà。",
+          "meaningVi": "Chẳng hạn, nhóm Bạch Gia Nguyệt muốn tìm hiểu lễ hội té nước của dân tộc thiểu số nên đã đến Tây Song Bản Nạp."
         },
         {
           "hanzi": "泼水节上，导游向他们解释说，被泼的水越多，新的一年就会越健康、幸福。",
-          "pinyin": "Pō shuǐ jié shàng， dǎo yóu xiàng tā men jiě shì shuō， bèi pō de shuǐ yuè duō， xīn de yì nián jiù huì yuè jiàn kāng、 xìng fú。"
+          "pinyin": "Pō shuǐ jié shàng， dǎo yóu xiàng tā men jiě shì shuō， bèi pō de shuǐ yuè duō， xīn de yì nián jiù huì yuè jiàn kāng、 xìng fú。",
+          "meaningVi": "Tại lễ hội, hướng dẫn viên giải thích rằng càng được té nhiều nước, năm mới sẽ càng khỏe mạnh và hạnh phúc."
         },
         {
           "hanzi": "安妮喜欢唐诗，就来到了西安，在那里遇到身穿唐装的“对诗人”，对诗人说上句，游客就能流利地说出下句。",
-          "pinyin": "Ān nī xǐ huan táng shī， jiù lái dào le Xī ān， zài nà lǐ yù dào shēn chuān táng zhuāng de “duì shī rén”， duì shī rén shuō shàng jù， yóu kè jiù néng liú lì dì shuō chū xià jù。"
+          "pinyin": "Ān nī xǐ huan táng shī， jiù lái dào le Xī ān， zài nà lǐ yù dào shēn chuān táng zhuāng de “duì shī rén”， duì shī rén shuō shàng jù， yóu kè jiù néng liú lì dì shuō chū xià jù。",
+          "meaningVi": "An Ni thích thơ Đường nên đến Tây An. Ở đó cô gặp những người đối thơ mặc trang phục thời Đường. Họ đọc câu trên, du khách liền đọc trôi chảy câu dưới."
         },
         {
           "hanzi": "安妮觉得在西安，唐诗活了。",
-          "pinyin": "Ān nī jué de zài Xī ān， táng shī huó le。"
+          "pinyin": "Ān nī jué de zài Xī ān， táng shī huó le。",
+          "meaningVi": "An Ni cảm thấy ở Tây An, thơ Đường như sống dậy."
         },
         {
           "hanzi": "虽然已经去了很多地方，但是白家月他们觉得还不够。",
-          "pinyin": "Suī rán yǐ jīng qù le hěn duō dì fang， dàn shì Bái Jiā yuè tā men jué de hái bú gòu。"
+          "pinyin": "Suī rán yǐ jīng qù le hěn duō dì fang， dàn shì Bái Jiā yuè tā men jué de hái bú gòu。",
+          "meaningVi": "Dù đã đi nhiều nơi, nhóm Bạch Gia Nguyệt vẫn thấy chưa đủ."
         },
         {
           "hanzi": "他们也认为，美丽中国，不只是在书中，更是在脚下。",
-          "pinyin": "Tā men yě rèn wéi， měi lì zhōng guó， bù zhǐ shì zài shū zhōng， gèng shì zài jiǎo xià。"
+          "pinyin": "Tā men yě rèn wéi， měi lì zhōng guó， bù zhǐ shì zài shū zhōng， gèng shì zài jiǎo xià。",
+          "meaningVi": "Họ cũng cho rằng vẻ đẹp Trung Quốc không chỉ nằm trong sách mà còn hiện hữu trên từng bước chân."
         }
       ],
       "words": [
@@ -500,5 +578,123 @@
       }
     }
   ],
-  "titlePinyin": "Kàn bu wán yě dú bu wán"
+  "titlePinyin": "Kàn bu wán yě dú bu wán",
+  "goals": [
+    "Trao đổi về việc đọc sách và đi du lịch.",
+    "Giới thiệu những nét đặc trưng của một điểm tham quan.",
+    "Tìm hiểu cách du lịch và trải nghiệm văn hóa ở Trung Quốc."
+  ],
+  "warmup": {
+    "choices": [
+      "道路",
+      "堵车",
+      "导游",
+      "安检",
+      "航班",
+      "窗户"
+    ],
+    "answers": [
+      3,
+      1,
+      2,
+      4,
+      5,
+      0
+    ],
+    "prompts": [
+      {
+        "hanzi": "你喜欢旅行吗？如果喜欢，你喜欢去看自然景色还是去历史文化景点？",
+        "meaningVi": "Bạn có thích du lịch không? Nếu có, bạn thích ngắm thiên nhiên hay tham quan di tích lịch sử và văn hóa?"
+      },
+      {
+        "hanzi": "旅行时，你一般会坐火车还是坐飞机？为什么？",
+        "meaningVi": "Bạn thường đi tàu hỏa hay máy bay khi du lịch? Vì sao?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      121,
+      122
+    ],
+    "banks": [
+      {
+        "choices": [
+          "总结",
+          "百分之",
+          "登机",
+          "烦恼",
+          "特点",
+          "列"
+        ],
+        "questions": [
+          "我们还没有看清楚，一~火车就快速开了过去。",
+          "四点开始~，我们准备下午两点到机场。",
+          "经过努力，我们完成了一个大项目，得好好~下经验。",
+          "我心情不好的时候，就会干点儿自己喜欢的事情，比如听音乐，这样能让我暂时忘记~。",
+          "由于有~八十五的人支持，这项建议终于通过了。",
+          "这个手机的~是拍照好看，很适合年轻人。"
+        ],
+        "answers": [
+          5,
+          2,
+          0,
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "choices": [
+          "旅客",
+          "流利",
+          "意见",
+          "难道",
+          "转机",
+          "解释"
+        ],
+        "questions": [
+          "A：您好，您对我们的服务有什么~吗？\nB：没有，挺好的，服务员很热情。",
+          "A：这次出国旅行，你们也要~吗？\nB：不，这次旅行时间紧张，我们要直接飞过去。",
+          "A：这位~，请问您有什么需要？\nB：我想要一杯水。",
+          "A：这个问题你都~清楚了，我们完全理解，会支持你们的。\nB：感谢你们的理解与支持！",
+          "A：这么冷的天，你只穿了一件衬衫，~不怕感冒吗？\nB：我刚锻炼完，现在不觉得冷。",
+          "A：你中文说得真~！学了多久了？\nB：谢谢，我已经学了四年了。"
+        ],
+        "answers": [
+          2,
+          4,
+          0,
+          5,
+          3,
+          1
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "我就出去旅行",
+        "为了更好地了解自己国家的历史",
+        "当时给我留下了很深的印象",
+        "让我看见了更大的世界"
+      ],
+      "text": "我小时候就喜欢看历史方面的书。有一天上课时，老师说中华文明有五千多年的历史，~。直到后来，学校开了历史课，老师从古代讲到现在的中国，我才真正感受到中国历史之长。~，我希望自己也能够“读万卷书，行万里路”。于是，放假时，~，参观万里长城、故宫等历史文化景点。读书和旅行，~。将来我也想去其他国家看看，了解更多国家的历史文化。",
+      "answers": [
+        2,
+        1,
+        0,
+        3
+      ]
+    },
+    "pictures": [
+      "旅客",
+      "红包",
+      "大巴"
+    ],
+    "examples": [
+      "旅客正在机场等飞机。",
+      "过年的时候，孩子们收到了红包。",
+      "我们坐大巴去苏州。"
+    ]
+  }
 }

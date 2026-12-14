@@ -10,29 +10,44 @@
       "page": 13,
       "grammar": {
         "form": "…就是了",
-        "explanation": "Đặt cuối câu để trấn an hoặc đề nghị cách xử lý đơn giản."
+        "explanation": "Đặt cuối câu để trấn an hoặc đề nghị cách xử lý đơn giản.",
+        "structure": "Động từ + tân ngữ + 就是了",
+        "usage": "Đặt 就是了 cuối lời đề nghị để diễn đạt “cứ làm thế là được”. Chủ nhà muốn người thuê thấy thủ tục rất đơn giản.",
+        "markers": [
+          "就是了"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "不知道怎么走，问问他＿＿。",
+          "answer": "就是了",
+          "meaningVi": "Không biết đường thì cứ hỏi anh ấy là được."
+        }
       },
       "summaryVi": "Chủ nhà cho thuê căn phòng lớn với giá 5.500 tệ mỗi tháng. Phòng đã dọn xong, sáng sủa, gần trường và gần ga tàu điện ngầm.",
       "lines": [
         {
           "speaker": "房东",
           "hanzi": "请进！我给你们介绍一下，这个房子有两个房间，那个大房间出租，房租每月5500元。现在已经收拾好了，想租的话，今天就可以搬进来。",
-          "pinyin": "Qǐng jìn！ Wó géi nǐ men jiè shào yí xià， zhè ge fáng zí yóu liǎng gè fáng jiān， nà ge dà fáng jiān chū zū， fáng zū měi yuè 5500 yuán。 Xiàn zài yǐ jīng shōu shi hǎo le， xiǎng zū de huà， jīn tiān jiù ké yǐ bān jìn lái。"
+          "pinyin": "Qǐng jìn！ Wó géi nǐ men jiè shào yí xià， zhè ge fáng zí yóu liǎng gè fáng jiān， nà ge dà fáng jiān chū zū， fáng zū měi yuè 5500 yuán。 Xiàn zài yǐ jīng shōu shi hǎo le， xiǎng zū de huà， jīn tiān jiù ké yǐ bān jìn lái。",
+          "meaningVi": "Mời vào! Để tôi giới thiệu một chút. Nhà này có hai phòng, phòng lớn kia cho thuê với giá 5.500 tệ một tháng. Phòng đã dọn xong, nếu muốn thuê thì hôm nay có thể chuyển vào luôn."
         },
         {
           "speaker": "白家月",
           "hanzi": "嗯，这个房间真不小，还挺亮。小区离我们学校也不远。",
-          "pinyin": "ǹg， zhè ge fáng jiān zhēn bù xiǎo， hái tǐng liàng。 Xiǎo qū lí wǒ men xué xiào yě bù yuǎn。"
+          "pinyin": "ǹg， zhè ge fáng jiān zhēn bù xiǎo， hái tǐng liàng。 Xiǎo qū lí wǒ men xué xiào yě bù yuǎn。",
+          "meaningVi": "Ồ, phòng này rộng thật, lại khá sáng. Khu này cũng không xa trường chúng cháu."
         },
         {
           "speaker": "房东",
           "hanzi": "是的，我们小区离地铁站也很近，生活上很方便。如果决定租了，告诉我就是了。",
-          "pinyin": "Shì de， wǒ men xiǎo qū lí dì tiě zhàn yé hěn jìn， shēng huó shàng hěn fāng biàn。 Rú guǒ jué dìng zū le， gào sù wǒ jiù shì le。"
+          "pinyin": "Shì de， wǒ men xiǎo qū lí dì tiě zhàn yé hěn jìn， shēng huó shàng hěn fāng biàn。 Rú guǒ jué dìng zū le， gào sù wǒ jiù shì le。",
+          "meaningVi": "Đúng vậy, khu này còn rất gần ga tàu điện ngầm, sinh hoạt rất tiện. Nếu quyết định thuê, các cháu cứ báo tôi một tiếng là được."
         },
         {
           "speaker": "白家月",
           "hanzi": "好的，我们再去看看外边的环境。",
-          "pinyin": "Hǎo de， wǒ men zài qù kàn kàn wài bian de huán jìng。"
+          "pinyin": "Hǎo de， wǒ men zài qù kàn kàn wài bian de huán jìng。",
+          "meaningVi": "Vâng, chúng cháu đi xem thêm xung quanh một chút ạ."
         }
       ],
       "words": [
@@ -93,39 +108,56 @@
       "page": 15,
       "grammar": {
         "form": "…，不过…",
-        "explanation": "Chuyển sang ý hạn chế hoặc trái với điều vừa nói."
+        "explanation": "Chuyển sang ý hạn chế hoặc trái với điều vừa nói.",
+        "structure": "Nhận xét A，不过 + điều cần cân nhắc B",
+        "usage": "不过 chuyển nhẹ từ lời khen sang điều đáng lo. Ở đây Lý Văn vẫn công nhận khu nhà đẹp dù lo cuối tuần sẽ ồn.",
+        "markers": [
+          "不过"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "房间很大，＿＿离学校有点儿远。",
+          "answer": "不过",
+          "meaningVi": "Phòng rất rộng, nhưng hơi xa trường."
+        }
       },
       "summaryVi": "Lý Văn lo cuối tuần khu nhà có thể ồn. Gia Nguyệt lại muốn làm quen với bạn mới. Cô quyết định thuê và chuyển vào hôm sau.",
       "lines": [
         {
           "speaker": "李文",
           "hanzi": "家月，你看，那边还有个小花园。",
-          "pinyin": "Jiā yuè， nǐ kàn， nà biān hái yǒu gè xiǎo huā yuán。"
+          "pinyin": "Jiā yuè， nǐ kàn， nà biān hái yǒu gè xiǎo huā yuán。",
+          "meaningVi": "Gia Nguyệt, nhìn kìa, bên kia còn có một vườn hoa nhỏ."
         },
         {
           "speaker": "白家月",
           "hanzi": "嗯，这个小区到处是花，还种了不少树，周围也很安静。",
-          "pinyin": "ǹg， zhè ge xiǎo qū dào chù shì huā， hái zhòng le bù shǎo shù， zhōu wéi yé hěn ān jìng。"
+          "pinyin": "ǹg， zhè ge xiǎo qū dào chù shì huā， hái zhòng le bù shǎo shù， zhōu wéi yé hěn ān jìng。",
+          "meaningVi": "Ừ, trong khu này đâu đâu cũng có hoa, còn trồng khá nhiều cây, xung quanh cũng rất yên tĩnh."
         },
         {
           "speaker": "李文",
           "hanzi": "是啊！这个小区的环境真不错，不过我听说，附近有十几家公司，很多刚毕业的学生都租住在这里。周末他们可能会玩到很晚，恐怕会影响你休息。",
-          "pinyin": "Shì a！ Zhè ge xiǎo qū de huán jìng zhēn bú cuò， bú guò wǒ tīng shuō， fù jìn yǒu shí jǐ jiā gōng sī， hěn duō gāng bì yè de xué sheng dōu zū zhù zài zhè lǐ。 Zhōu mò tā men kě néng huì wán dào hén wǎn， kǒng pà huì yíng xiáng nǐ xiū xi。"
+          "pinyin": "Shì a！ Zhè ge xiǎo qū de huán jìng zhēn bú cuò， bú guò wǒ tīng shuō， fù jìn yǒu shí jǐ jiā gōng sī， hěn duō gāng bì yè de xué sheng dōu zū zhù zài zhè lǐ。 Zhōu mò tā men kě néng huì wán dào hén wǎn， kǒng pà huì yíng xiáng nǐ xiū xi。",
+          "meaningVi": "Đúng rồi! Môi trường ở đây tốt thật. Nhưng tớ nghe nói gần đây có hơn chục công ty, nhiều sinh viên mới tốt nghiệp thuê nhà ở đây. Cuối tuần họ có thể chơi đến khuya, tớ sợ sẽ ảnh hưởng đến việc nghỉ ngơi của cậu."
         },
         {
           "speaker": "白家月",
           "hanzi": "没关系，我还想多认识一些朋友，和他们一起玩呢。",
-          "pinyin": "Méi guān xi， wǒ hái xiǎng duō rèn shi yì xiē péng you， hé tā men yì qǐ wán ne。"
+          "pinyin": "Méi guān xi， wǒ hái xiǎng duō rèn shi yì xiē péng you， hé tā men yì qǐ wán ne。",
+          "meaningVi": "Không sao, tớ còn muốn làm quen thêm bạn và đi chơi với họ nữa cơ."
         },
         {
           "speaker": "李文",
           "hanzi": "是呢，大家可以一起热闹热闹。",
-          "pinyin": "Shì ne， dà jiā ké yǐ yì qǐ rè nao rè nao。"
+          "pinyin": "Shì ne， dà jiā ké yǐ yì qǐ rè nao rè nao。",
+          "meaningVi": "Ừ nhỉ, mọi người có thể tụ tập cho vui."
         },
         {
           "speaker": "白家月",
           "hanzi": "这里房租合适，环境很好，而且房东也热情，所以我决定租这个房子了，明天就入住新家。",
-          "pinyin": "Zhè lǐ fáng zū hé shì， huán jìng hén hǎo， ér qiě fáng dōng yě rè qíng， suó yí wǒ jué dìng zū zhè ge fáng zi le， míng tiān jiù rù zhù xīn jiā。"
+          "pinyin": "Zhè lǐ fáng zū hé shì， huán jìng hén hǎo， ér qiě fáng dōng yě rè qíng， suó yí wǒ jué dìng zū zhè ge fáng zi le， míng tiān jiù rù zhù xīn jiā。",
+          "meaningVi": "Giá thuê ở đây hợp lý, môi trường tốt, chủ nhà lại nhiệt tình nên tớ quyết định thuê căn nhà này. Mai tớ chuyển vào nhà mới luôn."
         }
       ],
       "words": [
@@ -181,33 +213,50 @@
       "page": 17,
       "grammar": {
         "form": "并",
-        "explanation": "Nối hai hành động liên tiếp, hoặc nhấn mạnh ý phủ định trước 不 và 没."
+        "explanation": "Nối hai hành động liên tiếp, hoặc nhấn mạnh ý phủ định trước 不 và 没.",
+        "structure": "Chủ ngữ + hành động 1，并 + hành động 2",
+        "usage": "并 nối hai việc cùng do chủ nhà làm. Phân biệt với 并不容易 ở bài khóa sau, nơi 并 đứng trước từ phủ định để nhấn mạnh.",
+        "markers": [
+          "并告诉"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "请填写表格，＿＿留下电话号码。",
+          "answer": "并",
+          "meaningVi": "Xin điền mẫu đơn và để lại số điện thoại."
+        }
       },
       "summaryVi": "Trong nhật ký ngày 25 tháng 8, Gia Nguyệt kể chuyện Lý Văn giúp chuyển nhà, những đồ dùng có sẵn và mấy chiếc khăn cô còn cần mua.",
       "lines": [
         {
           "hanzi": "8月25日，晴。",
-          "pinyin": "8 yuè 25 rì， qíng。"
+          "pinyin": "8 yuè 25 rì， qíng。",
+          "meaningVi": "Ngày 25 tháng 8, trời nắng."
         },
         {
           "hanzi": "昨天我顺利租到了合适的房子，今天李文帮我搬家。",
-          "pinyin": "Zuó tiān wǒ shùn lì zū dào le hé shì de fáng zi， jīn tiān Lǐ Wén bāng wǒ bān jiā。"
+          "pinyin": "Zuó tiān wǒ shùn lì zū dào le hé shì de fáng zi， jīn tiān Lǐ Wén bāng wǒ bān jiā。",
+          "meaningVi": "Hôm qua mình đã thuê được căn nhà ưng ý một cách suôn sẻ. Hôm nay Lý Văn giúp mình chuyển nhà."
         },
         {
           "hanzi": "搬进去的时候，房东又向我介绍了一下房子里的东西，并告诉我这些东西怎么用。",
-          "pinyin": "Bān jìn qù de shí hou， fáng dōng yòu xiàng wǒ jiè shào le yí xià fáng zi lǐ de dōng xī， bìng gào sù wǒ zhè xiē dōng xī zěn me yòng。"
+          "pinyin": "Bān jìn qù de shí hou， fáng dōng yòu xiàng wǒ jiè shào le yí xià fáng zi lǐ de dōng xī， bìng gào sù wǒ zhè xiē dōng xī zěn me yòng。",
+          "meaningVi": "Khi mình chuyển đến, chủ nhà lại giới thiệu các đồ dùng trong nhà và chỉ cho mình cách sử dụng."
         },
         {
           "hanzi": "我看了一下，客厅里有椅子、沙发，还有一台大电视；厨房里有冰箱和一些做饭用的东西，不过，我平常主要在学校食堂吃，基本上不做饭。",
-          "pinyin": "Wǒ kàn le yí xià， kè tīng lí yóu yǐ zi、 shā fā， hái yǒu yì tái dà diàn shì； chú fáng lí yǒu bīng xiāng hé yì xiē zuò fàn yòng de dōng xī， bú guò， wǒ píng cháng zhǔ yào zài xué xiào shí táng chī， jī běn shàng bú zuò fàn。"
+          "pinyin": "Wǒ kàn le yí xià， kè tīng lí yóu yǐ zi、 shā fā， hái yǒu yì tái dà diàn shì； chú fáng lí yǒu bīng xiāng hé yì xiē zuò fàn yòng de dōng xī， bú guò， wǒ píng cháng zhǔ yào zài xué xiào shí táng chī， jī běn shàng bú zuò fàn。",
+          "meaningVi": "Mình xem qua thấy phòng khách có ghế, sô pha và một chiếc tivi lớn. Bếp có tủ lạnh và vài dụng cụ nấu ăn. Nhưng mình thường ăn ở nhà ăn của trường nên hầu như chẳng nấu nướng gì."
         },
         {
           "hanzi": "我租的房间里，除了一张床以外，还有一台空调、一张书桌和一把椅子。",
-          "pinyin": "Wǒ zū de fáng jiān lǐ， chú le yì zhāng chuáng yǐ wài， hái yǒu yì tái kōng tiáo、 yì zhāng shū zhuō hé yì bá yǐ zi。"
+          "pinyin": "Wǒ zū de fáng jiān lǐ， chú le yì zhāng chuáng yǐ wài， hái yǒu yì tái kōng tiáo、 yì zhāng shū zhuō hé yì bá yǐ zi。",
+          "meaningVi": "Trong phòng mình thuê, ngoài giường còn có máy điều hòa, bàn học và một chiếc ghế."
         },
         {
           "hanzi": "看完整个房子后，我准备再去买几条毛巾，其他东西还不需要。",
-          "pinyin": "Kàn wán zhěng gè fáng zi hòu， wó zhǔn bèi zài qù mái jǐ tiáo máo jīn， qí tā dōng xī hái bù xū yào。"
+          "pinyin": "Kàn wán zhěng gè fáng zi hòu， wó zhǔn bèi zài qù mái jǐ tiáo máo jīn， qí tā dōng xī hái bù xū yào。",
+          "meaningVi": "Xem hết căn nhà, mình định đi mua thêm mấy chiếc khăn mặt, những thứ khác thì chưa cần."
         }
       ],
       "words": [
@@ -278,33 +327,51 @@
       "page": 19,
       "grammar": {
         "form": "由于",
-        "explanation": "Nêu nguyên nhân, thường đi cùng 所以 ở vế kết quả."
+        "explanation": "Nêu nguyên nhân, thường đi cùng 所以 ở vế kết quả.",
+        "structure": "由于 + nguyên nhân，(所以) + kết quả",
+        "usage": "由于 dẫn nguyên nhân khách quan, thường dùng khi giải thích một hiện tượng. Có thể lược 所以 khi quan hệ nhân quả đã rõ.",
+        "markers": [
+          "由于",
+          "所以"
+        ],
+        "lineIndex": 4,
+        "drill": {
+          "prompt": "＿＿房租太高，我们决定搬家。",
+          "answer": "由于",
+          "meaningVi": "Do tiền thuê quá cao nên chúng tôi quyết định chuyển nhà."
+        }
       },
       "summaryVi": "Gia Nguyệt tra thông tin trên mạng rồi đi xem phòng, cân nhắc vị trí, môi trường và giá. Lý Văn giải thích vì sao nhiều người trẻ thuê nhà khi mới đi làm.",
       "lines": [
         {
           "hanzi": "在李文的帮助下，白家月租到了合适的房子。",
-          "pinyin": "Zài Lǐ Wén de bāng zhù xià， Bái Jiā yuè zū dào le hé shì de fáng zi。"
+          "pinyin": "Zài Lǐ Wén de bāng zhù xià， Bái Jiā yuè zū dào le hé shì de fáng zi。",
+          "meaningVi": "Nhờ Lý Văn giúp đỡ, Bạch Gia Nguyệt đã thuê được căn nhà phù hợp."
         },
         {
           "hanzi": "对白家月来说，这次租房并不容易。",
-          "pinyin": "Duì Bái Jiā yuè lái shuō， zhè cì zū fáng bìng bù róng yì。"
+          "pinyin": "Duì Bái Jiā yuè lái shuō， zhè cì zū fáng bìng bù róng yì。",
+          "meaningVi": "Với Bạch Gia Nguyệt, lần thuê nhà này quả thật không dễ dàng."
         },
         {
           "hanzi": "根据李文的建议，她先在租房网站和App上查看有关信息，查找合适的房子，接着又去看了看房子，同时了解房子周围的环境。",
-          "pinyin": "Gēn jù Lǐ Wén de jiàn yì， tā xiān zài zū fáng wǎng zhàn hé App shàng chá kàn yǒu guān xin xī， chá zhǎo hé shì de fáng zi， jiē zhe yòu qù kàn le kàn fáng zi， tóng shí liáo jiě fáng zi zhōu wéi de huán jìng。"
+          "pinyin": "Gēn jù Lǐ Wén de jiàn yì， tā xiān zài zū fáng wǎng zhàn hé App shàng chá kàn yǒu guān xin xī， chá zhǎo hé shì de fáng zi， jiē zhe yòu qù kàn le kàn fáng zi， tóng shí liáo jiě fáng zi zhōu wéi de huán jìng。",
+          "meaningVi": "Theo gợi ý của Lý Văn, cô tìm thông tin và chọn nhà phù hợp trên các trang web, ứng dụng cho thuê nhà. Sau đó cô đi xem nhà và tìm hiểu môi trường xung quanh."
         },
         {
           "hanzi": "她看了好几个房子，才找到一个位置、环境和价格都合适的，最后顺利租到了理想的房子。",
-          "pinyin": "Tā kàn le háo jǐ gè fáng zi， cái zhǎo dào yí gè wèi zhì、 huán jìng hé jià gé dōu hé shì de， zuì hòu shùn lì zū dào le lí xiǎng de fáng zi。"
+          "pinyin": "Tā kàn le háo jǐ gè fáng zi， cái zhǎo dào yí gè wèi zhì、 huán jìng hé jià gé dōu hé shì de， zuì hòu shùn lì zū dào le lí xiǎng de fáng zi。",
+          "meaningVi": "Xem đến mấy căn cô mới tìm được một nơi vừa ý cả về vị trí, môi trường lẫn giá cả. Cuối cùng cô đã thuê được căn nhà như mong muốn."
         },
         {
           "hanzi": "租房的时候，李文告诉白家月，在中国，由于很多刚工作的年轻人工资还不太高，所以他们一开始也不买房，都选择租房。",
-          "pinyin": "Zū fáng de shí hou， Lǐ Wén gào sù Bái Jiā yuè， zài zhōng guó， yóu yú hěn duō gāng gōng zuò de nián qīng rén gōng zī hái bú tài gāo， suó yǐ tā men yì kāi shí yě bù mǎi fáng， dōu xuǎn zé zū fáng。"
+          "pinyin": "Zū fáng de shí hou， Lǐ Wén gào sù Bái Jiā yuè， zài zhōng guó， yóu yú hěn duō gāng gōng zuò de nián qīng rén gōng zī hái bú tài gāo， suó yǐ tā men yì kāi shí yě bù mǎi fáng， dōu xuǎn zé zū fáng。",
+          "meaningVi": "Khi đi thuê nhà, Lý Văn nói với Gia Nguyệt rằng ở Trung Quốc, do lương của nhiều bạn trẻ mới đi làm chưa cao nên ban đầu họ cũng chưa mua nhà mà đều chọn đi thuê."
         },
         {
           "hanzi": "工作几年后，不少人就会买房，因为大家一直觉得，有房才有家，有自己的房子会更有安全感。",
-          "pinyin": "Gōng zuò jǐ nián hòu， bù shǎo rén jiù huì mǎi fáng， yīn wèi dà jiā yì zhí jué de， yǒu fáng cái yǒu jiā， yǒu zì jǐ de fáng zi huì gèng yǒu ān quán gǎn。"
+          "pinyin": "Gōng zuò jǐ nián hòu， bù shǎo rén jiù huì mǎi fáng， yīn wèi dà jiā yì zhí jué de， yǒu fáng cái yǒu jiā， yǒu zì jǐ de fáng zi huì gèng yǒu ān quán gǎn。",
+          "meaningVi": "Sau vài năm đi làm, khá nhiều người sẽ mua nhà vì mọi người vẫn nghĩ có nhà mới có tổ ấm, sở hữu nhà riêng sẽ thấy an tâm hơn."
         }
       ],
       "words": [
@@ -381,5 +448,117 @@
       }
     }
   ],
-  "titlePinyin": "Zū dào le hé shì de fáng zi"
+  "titlePinyin": "Zū dào le hé shì de fáng zi",
+  "goals": [
+    "Nghe hiểu và trao đổi thông tin thuê nhà.",
+    "Trình bày mong muốn và yêu cầu của mình khi thuê nhà.",
+    "Tìm hiểu quan niệm của người Trung Quốc về nhà ở."
+  ],
+  "warmup": {
+    "choices": [
+      "客厅",
+      "种",
+      "毕业",
+      "厨房",
+      "收拾",
+      "价格"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "prompts": [
+      {
+        "hanzi": "你觉得租房子好，还是买房子好？为什么？",
+        "meaningVi": "Theo bạn, thuê nhà hay mua nhà tốt hơn? Vì sao?"
+      },
+      {
+        "hanzi": "如果租房子，你喜欢租什么样的房子？",
+        "meaningVi": "Nếu thuê nhà, bạn thích thuê nhà như thế nào?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      20,
+      21
+    ],
+    "banks": [
+      {
+        "choices": [
+          "收拾",
+          "房租",
+          "入住",
+          "租",
+          "查看"
+        ],
+        "questions": [
+          "这个小区环境好，~也不高，一个月才5000元。",
+          "要~一个好房子也不容易，需要多多比较。",
+          "我女儿每天都把房间~得干干净净的。",
+          "这次比赛的通知已经发到大家的邮箱了，请注意~。",
+          "~后我发现，宾馆房间的灯是坏的。"
+        ],
+        "answers": [
+          1,
+          3,
+          0,
+          4,
+          2
+        ]
+      },
+      {
+        "choices": [
+          "周围",
+          "建议",
+          "查找",
+          "客厅",
+          "接着"
+        ],
+        "questions": [
+          "A：我最近打算在公司附近租个房子。\nB：那你上网~租房信息时，一定要小心，不要只看价格。",
+          "A：你假期打算做什么？\nB：我要先回家住几天，~跟朋友去上海玩。",
+          "A：听说小区~有很多公司，很多年轻人都租住在附近。\nB：是的，所以周末时特别热闹。",
+          "A：这个房子怎么样？\nB：很大，~也大，里边除了沙发以外，还有一台大电视。",
+          "A：关于租什么样的房子合适，你还有什么好~？\nB：除了离公司近以外，我觉得生活上方便也很重要。"
+        ],
+        "answers": [
+          2,
+          4,
+          0,
+          3,
+          1
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "就给房东打了电话",
+        "觉得房子很不错",
+        "她决定在公司附近租个房子",
+        "但是很干净"
+      ],
+      "text": "小张最近换了一个比较理想的工作。由于新公司离她现在住的地方比较远，~。她在网上查找到一条出租信息，~。房东说，小张要租的房子不太大，~，房租不高，位置也比较好。接着，房东又建议小张过去看看。小张看了以后，~，就租了下来。",
+      "answers": [
+        2,
+        0,
+        3,
+        1
+      ]
+    },
+    "pictures": [
+      "房东",
+      "毛巾",
+      "理想"
+    ],
+    "examples": [
+      "房东正在给我们介绍厨房。",
+      "架子上有各种颜色的毛巾。",
+      "这所大学是我理想中的学校。"
+    ]
+  }
 }

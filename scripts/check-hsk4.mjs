@@ -4,6 +4,16 @@ import { join } from 'node:path';
 
 const counts = { sections: 0, words: 0, names: 0, audio: 0 };
 const validText = (value, field) => assert.ok(typeof value === 'string' && value.trim(), field);
+const writing = 'public/lessons/hsk4-writing';
+const shapes = JSON.parse(readFileSync(join(writing, 'components.json'), 'utf8'));
+const covered = new Set();
+const extra = { lines: 0, prompts: 0, photos: 0, blanks: 0, writing: 0 };
+function checkOptions({ choices, answers }, length) {
+  assert.equal(choices.length, length);
+  assert.equal(new Set(choices).size, length);
+  choices.forEach(value => validText(value, 'Lựa chọn'));
+  assert.deepEqual([...answers].sort(), choices.map((_, i) => i));
+}
 
 for (let lesson = 1; lesson <= 20; lesson++) {
   const book = JSON.parse(readFileSync(join('src/data/hsk4', lesson + '.json'), 'utf8'));
@@ -12,6 +22,45 @@ for (let lesson = 1; lesson <= 20; lesson++) {
   const [start, end] = book.pageRange.split('–').map(Number);
   assert.ok(start > 0 && start < end);
   assert.equal(book.sections.length, 4);
+  const ink = JSON.parse(readFileSync(join(writing, lesson + '.json'), 'utf8'));
+  const { goals, warmup, comprehensive: task } = book;
+  assert.equal(goals.length, 3);
+  goals.forEach(value => validText(value, 'Mục tiêu'));
+  checkOptions(warmup, lesson === 5 ? 4 : 6);
+  if (lesson === 5) checkOptions(warmup.flavors, 4);
+  assert.equal(warmup.prompts.length, 2);
+  for (const question of warmup.prompts) {
+    validText(question.hanzi, 'Câu hỏi khởi động');
+    validText(question.meaningVi, 'Bản dịch câu hỏi');
+    extra.prompts++;
+  }
+  assert.ok(task.pages[0] >= start && task.pages[1] <= end && task.pages[1] > task.pages[0]);
+  assert.equal(task.banks.length, 2);
+  for (const bank of task.banks) {
+    checkOptions(bank, lesson <= 10 ? 5 : 6);
+    assert.equal(bank.questions.length, bank.choices.length);
+    for (const sentence of bank.questions) {
+      assert.equal(sentence.split('~').length, 2, sentence);
+      extra.blanks++;
+    }
+  }
+  checkOptions(task.paragraph, 4);
+  assert.equal(task.paragraph.text.split('~').length, 5);
+  extra.blanks += 4;
+  assert.equal(task.pictures.length, 3);
+  assert.equal(task.examples.length, 3);
+  for (const [i, word] of task.pictures.entries()) {
+    validText(word, 'Từ gợi ý');
+    assert.ok(task.examples[i].includes(word), task.examples[i]);
+    extra.writing++;
+  }
+  for (const [kind, list] of [['warm', warmup.answers], ['sentence', task.pictures]]) {
+    for (const i of list.keys()) {
+      const asset = join('public/lessons/hsk4-practice', `${lesson}-${kind}-${i+1}.webp`);
+      assert.ok(statSync(asset).size > 500, asset);
+      extra.photos++;
+    }
+  }
   for (const key of ['titleZh', 'titleVi', 'titlePinyin']) validText(book[key], key);
   for (const [i, part] of book.sections.entries()) {
     const label = `Bài ${lesson}, bài khóa ${i + 1}`;
@@ -21,6 +70,17 @@ for (let lesson = 1; lesson <= 20; lesson++) {
       validText(value, label);
     }
     assert.ok(part.lines.length && part.words.length >= 5, label);
+    const { lineIndex, markers, structure, usage } = part.grammar;
+    validText(structure, label);
+    validText(usage, label);
+    assert.match(part.grammar.drill.prompt, /＿＿/, label);
+    validText(part.grammar.drill.answer, label);
+    validText(part.grammar.drill.meaningVi, label);
+    assert.ok(markers.length && markers.every(m => m && part.lines[lineIndex]?.hanzi.includes(m)), label);
+    for (const line of part.lines) {
+      validText(line.meaningVi, label);
+      extra.lines++;
+    }
     if (i < 2) assert.ok(part.lines.some((line) => line.speaker), label);
     for (const item of [...part.lines, ...part.words]) {
       assert.match(item.hanzi, /\p{Script=Han}/u, label);
@@ -30,6 +90,15 @@ for (let lesson = 1; lesson <= 20; lesson++) {
     assert.equal(new Set(part.words.map((word) => word.hanzi)).size, part.words.length, label);
     for (const word of part.words) {
       validText(word.meaningVi, label);
+      for (const ch of word.hanzi.match(/\p{Script=Han}/gu)) {
+        covered.add(ch);
+        const data = ink[ch];
+        assert.ok(data?.strokes.length && shapes[ch]?.radical && shapes[ch]?.layout, ch);
+        assert.equal(data.strokes.length, data.medians.length, ch);
+        assert.equal(data.strokes.length, data.types.length, ch);
+        assert.ok(data.medians.every(path => path.length >= 2 && path.every(pair => pair.length === 2 && pair.every(Number.isFinite))), ch);
+        assert.ok(shapes[ch].parts.every(p => p.steps.length && p.steps.every(step => data.strokes[step-1])), ch);
+      }
       if (word.proper) counts.names++;
       else counts.words++;
     }
@@ -46,5 +115,5 @@ for (let lesson = 1; lesson <= 20; lesson++) {
   }
 }
 assert.deepEqual(counts, { sections: 80, words: 796, names: 26, audio: 160 });
-console.log('HSK 4', counts);
+console.log('HSK 4', counts, extra, { characters: covered.size });
 

@@ -10,39 +10,56 @@
       "page": 39,
       "grammar": {
         "form": "究竟",
-        "explanation": "Nhấn mạnh điều muốn hỏi cho rõ ngọn ngành."
+        "explanation": "Nhấn mạnh điều muốn hỏi cho rõ ngọn ngành.",
+        "structure": "Chủ ngữ + 究竟 + cụm nghi vấn？",
+        "usage": "究竟 nhấn mạnh mong muốn tìm ra đáp án sau khi cân nhắc nhiều khả năng. Từ nghi vấn 哪种 vẫn phải có mặt để chỉ điều cần biết.",
+        "markers": [
+          "究竟"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "这两件衣服，你＿＿更喜欢哪一件？",
+          "answer": "究竟",
+          "meaningVi": "Rốt cuộc bạn thích chiếc nào hơn trong hai chiếc áo này?"
+        }
       },
       "summaryVi": "An Ni mua sáu lạng trà xanh, nhờ người bán đóng hộp nửa cân để tặng và gói riêng phần còn lại.",
       "lines": [
         {
           "speaker": "售货员",
           "hanzi": "您要什么茶？",
-          "pinyin": "Nín yào shén me chá？"
+          "pinyin": "Nín yào shén me chá？",
+          "meaningVi": "Chị cần loại trà nào ạ?"
         },
         {
           "speaker": "安妮",
           "hanzi": "我先看看。这里茶叶这么多，究竟买哪种好呢？",
-          "pinyin": "Wǒ xiān kàn kàn。 Zhè lǐ chá yè zhè me duō， jiū jìng mái ná zhóng hǎo ne？"
+          "pinyin": "Wǒ xiān kàn kàn。 Zhè lǐ chá yè zhè me duō， jiū jìng mái ná zhóng hǎo ne？",
+          "meaningVi": "Để tôi xem đã. Ở đây nhiều trà thế, rốt cuộc nên mua loại nào nhỉ?"
         },
         {
           "speaker": "售货员",
           "hanzi": "茶叶主要分为红茶、绿茶等，看您喜欢喝哪种。",
-          "pinyin": "Chá yè zhǔ yào fēn wéi hóng chá、 lǜ chá děng， kàn nín xǐ huan hē ná zhǒng。"
+          "pinyin": "Chá yè zhǔ yào fēn wéi hóng chá、 lǜ chá děng， kàn nín xǐ huan hē ná zhǒng。",
+          "meaningVi": "Trà chủ yếu có hồng trà, trà xanh và một số loại khác, tùy chị thích uống loại nào."
         },
         {
           "speaker": "安妮",
           "hanzi": "我想买一些自己喝，再买些送人。这种绿茶还有吗？",
-          "pinyin": "Wó xiáng mǎi yì xiē zì jǐ hē， zài mǎi xiē sòng rén。 Zhè zhǒng lǜ chá hái yǒu ma？"
+          "pinyin": "Wó xiáng mǎi yì xiē zì jǐ hē， zài mǎi xiē sòng rén。 Zhè zhǒng lǜ chá hái yǒu ma？",
+          "meaningVi": "Tôi muốn mua một ít để uống, một ít để biếu. Trà xanh loại này còn không?"
         },
         {
           "speaker": "售货员",
           "hanzi": "抱歉，暂时没有。如果自己喝，可以买这个绿茶，今天满二两送半两，超过半斤再送小礼物；如果送人，可以买个盒子装进去。",
-          "pinyin": "Bào qiàn， zàn shí méi yǒu。 Rú guǒ zì jǐ hē， ké yí mǎi zhè ge lǜ chá， jīn tiān mǎn èr liǎng sòng bàn liǎng， chāo guò bàn jīn zài sòng xiáo lǐ wù； rú guǒ sòng rén， ké yí mǎi gè hé zi zhuāng jìn qù。"
+          "pinyin": "Bào qiàn， zàn shí méi yǒu。 Rú guǒ zì jǐ hē， ké yí mǎi zhè ge lǜ chá， jīn tiān mǎn èr liǎng sòng bàn liǎng， chāo guò bàn jīn zài sòng xiáo lǐ wù； rú guǒ sòng rén， ké yí mǎi gè hé zi zhuāng jìn qù。",
+          "meaningVi": "Xin lỗi, hiện tạm hết ạ. Nếu để uống, chị có thể mua loại trà xanh này. Hôm nay mua đủ 100 gam được tặng 25 gam, mua trên 250 gam còn có quà nhỏ. Nếu để biếu, chị có thể mua hộp để đựng."
         },
         {
           "speaker": "安妮",
           "hanzi": "嗯。那就先买六两这种绿茶吧，再买一个盒子。请帮我分着装，盒子里装半斤，剩下的用纸包一下就行。",
-          "pinyin": "ǹg。 Nà jiù xiān mǎi liù liǎng zhè zhǒng lǜ chá ba， zài mǎi yí gè hé zi。 Qǐng bāng wǒ fēn zhe zhuāng， hé zi lǐ zhuāng bàn jīn， shèng xià de yòng zhǐ bāo yí xià jiù xíng。"
+          "pinyin": "ǹg。 Nà jiù xiān mǎi liù liǎng zhè zhǒng lǜ chá ba， zài mǎi yí gè hé zi。 Qǐng bāng wǒ fēn zhe zhuāng， hé zi lǐ zhuāng bàn jīn， shèng xià de yòng zhǐ bāo yí xià jiù xíng。",
+          "meaningVi": "Ừ, vậy lấy trước 300 gam trà xanh này và thêm một chiếc hộp nhé. Phiền bạn chia ra giúp tôi, cho 250 gam vào hộp, chỗ còn lại gói giấy là được."
         }
       ],
       "words": [
@@ -113,49 +130,69 @@
       "page": 41,
       "grammar": {
         "form": "首先…然后／其次…",
-        "explanation": "Sắp xếp các bước hoặc luận điểm theo thứ tự."
+        "explanation": "Sắp xếp các bước hoặc luận điểm theo thứ tự.",
+        "structure": "首先 + bước đầu，然后 + bước sau / 其次 + ý tiếp",
+        "usage": "然后 nhấn mạnh thứ tự thời gian, còn 其次 thường dùng để liệt kê theo thứ tự ưu tiên. Trong bài, người mua xem kiểu dáng trước rồi mới xem chất lượng và giá.",
+        "markers": [
+          "首先",
+          "然后"
+        ],
+        "lineIndex": 3,
+        "drill": {
+          "prompt": "首先看质量，＿＿再比较价格。",
+          "answer": "然后",
+          "meaningVi": "Trước tiên xem chất lượng, sau đó so sánh giá."
+        }
       },
       "summaryVi": "Hai chị em nghe thông báo giảm giá giày. Họ xem kiểu dáng, chất lượng và giá trước khi quyết định mua.",
       "lines": [
         {
           "speaker": "广播员",
           "hanzi": "各位顾客，本商场正在举办运动鞋假日低价促销活动，全场五折。",
-          "pinyin": "Gè wèi gù kè， běn shāng chǎng zhèng zài jǔ bàn yùn dòng xié jià rì dī jià cù xiāo huó dòng， quán cháng wǔ zhé。"
+          "pinyin": "Gè wèi gù kè， běn shāng chǎng zhèng zài jǔ bàn yùn dòng xié jià rì dī jià cù xiāo huó dòng， quán cháng wǔ zhé。",
+          "meaningVi": "Kính thưa quý khách, trung tâm thương mại đang có chương trình khuyến mãi giày thể thao dịp lễ, giảm 50% toàn bộ mặt hàng trong chương trình."
         },
         {
           "speaker": "王一雪",
           "hanzi": "一飞，广播里说价格减了一半呢，咱们过去看看？",
-          "pinyin": "Yī fēi， guǎng bō lǐ shuō jià gé jiǎn le yí bàn ne， zán men guò qù kàn kàn？"
+          "pinyin": "Yī fēi， guǎng bō lǐ shuō jià gé jiǎn le yí bàn ne， zán men guò qù kàn kàn？",
+          "meaningVi": "Nhất Phi, loa thông báo giảm nửa giá đấy. Mình qua xem nhé?"
         },
         {
           "speaker": "王一飞",
           "hanzi": "好的。不过咱们也不能只听广告说什么，还得看质量。",
-          "pinyin": "Hǎo de。 Bú guò zán men yě bù néng zhī tīng guǎng gào shuō shén me， hái děi kàn zhì liàng。"
+          "pinyin": "Hǎo de。 Bú guò zán men yě bù néng zhī tīng guǎng gào shuō shén me， hái děi kàn zhì liàng。",
+          "meaningVi": "Vâng. Nhưng mình không thể chỉ nghe quảng cáo, còn phải xem chất lượng nữa."
         },
         {
           "speaker": "王一雪",
           "hanzi": "对，首先看样子喜不喜欢，然后再看质量怎么样、价格合适不合适。",
-          "pinyin": "Duì， shǒu xiān kàn yàng zi xǐ bu xǐ huan， rán hòu zài kàn zhì liàng zěn me yàng、 jià gé hé shì bù hé shì。"
+          "pinyin": "Duì， shǒu xiān kàn yàng zi xǐ bu xǐ huan， rán hòu zài kàn zhì liàng zěn me yàng、 jià gé hé shì bù hé shì。",
+          "meaningVi": "Đúng rồi, trước tiên xem có thích kiểu dáng không, sau đó xem chất lượng thế nào, giá có hợp lý không."
         },
         {
           "speaker": "售货员",
           "hanzi": "二位看看喜欢哪双？这个牌子质量很好，今天又降价，一双减300块。",
-          "pinyin": "Èr wèi kàn kàn xǐ huan nǎ shuāng？ Zhè ge pái zi zhì liàng hén hǎo， jīn tiān yòu jiàng jià， yì shuāng jiǎn 300 kuài。"
+          "pinyin": "Èr wèi kàn kàn xǐ huan nǎ shuāng？ Zhè ge pái zi zhì liàng hén hǎo， jīn tiān yòu jiàng jià， yì shuāng jiǎn 300 kuài。",
+          "meaningVi": "Hai chị xem thích đôi nào ạ? Nhãn hiệu này chất lượng rất tốt, hôm nay lại hạ giá, mỗi đôi giảm 300 tệ."
         },
         {
           "speaker": "王一雪",
           "hanzi": "嗯，我知道这个牌子。一飞，你喜欢吗？你看，这个鞋的样式很新，价钱也不高。",
-          "pinyin": "ǹg， wǒ zhī dào zhè ge pái zi。 Yī fēi， ní xǐ huan ma？ Nǐ kàn， zhè ge xié de yàng shì hěn xīn， jià qián yě bù gāo。"
+          "pinyin": "ǹg， wǒ zhī dào zhè ge pái zi。 Yī fēi， ní xǐ huan ma？ Nǐ kàn， zhè ge xié de yàng shì hěn xīn， jià qián yě bù gāo。",
+          "meaningVi": "Ừ, tôi biết nhãn hiệu này. Nhất Phi, em thích không? Em xem, kiểu giày này rất mới, giá cũng không cao."
         },
         {
           "speaker": "王一飞",
           "hanzi": "你喜欢就买吧。我再看看别的。",
-          "pinyin": "Ní xǐ huan jiù mǎi ba。 Wǒ zài kàn kàn bié de。"
+          "pinyin": "Ní xǐ huan jiù mǎi ba。 Wǒ zài kàn kàn bié de。",
+          "meaningVi": "Chị thích thì mua đi. Em xem thêm đôi khác."
         },
         {
           "speaker": "王一雪",
           "hanzi": "好的。请给我拿一双37号的吧。",
-          "pinyin": "Hǎo de。 Qíng géi wǒ ná yì shuāng 37 hào de ba。"
+          "pinyin": "Hǎo de。 Qíng géi wǒ ná yì shuāng 37 hào de ba。",
+          "meaningVi": "Được. Phiền bạn lấy cho tôi một đôi cỡ 37 nhé."
         }
       ],
       "words": [
@@ -246,41 +283,60 @@
       "page": 43,
       "grammar": {
         "form": "加上",
-        "explanation": "Bổ sung một yếu tố cùng tạo ra kết quả."
+        "explanation": "Bổ sung một yếu tố cùng tạo ra kết quả.",
+        "structure": "Yếu tố A，加上 + yếu tố B，kết quả",
+        "usage": "加上 bổ sung thêm một nguyên nhân cùng dẫn tới kết quả. Sau 加上 có thể là cả một mệnh đề như 店员态度友好.",
+        "markers": [
+          "加上"
+        ],
+        "lineIndex": 6,
+        "drill": {
+          "prompt": "今天打折，＿＿有优惠券，这双鞋很便宜。",
+          "answer": "加上",
+          "meaningVi": "Hôm nay giảm giá, thêm phiếu ưu đãi nữa nên đôi giày này rất rẻ."
+        }
       },
       "summaryVi": "Cửa hàng của Từ Tiền bán máy chơi game cũ và hộp đồ chơi bí ẩn. Hiểu thị hiếu giới trẻ và phục vụ thân thiện giúp cửa hàng ngày càng đông khách.",
       "lines": [
         {
           "hanzi": "李文的朋友徐前在商业区开了家小店，专门卖年轻人喜欢的东西。",
-          "pinyin": "Lǐ Wén de péng you Xú Qián zài shāng yè qū kāi le jiā xiǎo diàn， zhuān mén mài nián qīng rén xǐ huan de dōng xī。"
+          "pinyin": "Lǐ Wén de péng you Xú Qián zài shāng yè qū kāi le jiā xiǎo diàn， zhuān mén mài nián qīng rén xǐ huan de dōng xī。",
+          "meaningVi": "Từ Tiền, bạn của Lý Văn, mở một cửa hàng nhỏ trong khu thương mại, chuyên bán những thứ giới trẻ thích."
         },
         {
           "hanzi": "他的店里商品种类不少，既有几十年前的老游戏机，也有最近流行的盲盒等等，很吸引年轻人。",
-          "pinyin": "Tā de diàn lǐ shāng pín zhǒng lèi bù shǎo， jì yóu jǐ shí nián qián de lǎo yóu xì jī， yé yǒu zuì jìn liú xíng de máng hé déng děng， hěn xī yǐn nián qīng rén。"
+          "pinyin": "Tā de diàn lǐ shāng pín zhǒng lèi bù shǎo， jì yóu jǐ shí nián qián de lǎo yóu xì jī， yé yǒu zuì jìn liú xíng de máng hé déng děng， hěn xī yǐn nián qīng rén。",
+          "meaningVi": "Cửa hàng có khá nhiều loại hàng, từ máy chơi game cũ cách đây mấy chục năm đến hộp đồ chơi bí mật đang thịnh hành, rất thu hút giới trẻ."
         },
         {
           "hanzi": "徐前说，自己就是年轻人，知道年轻人喜欢什么。",
-          "pinyin": "Xú Qián shuō， zì jǐ jiù shì nián qīng rén， zhī dào nián qīng rén xǐ huan shén me。"
+          "pinyin": "Xú Qián shuō， zì jǐ jiù shì nián qīng rén， zhī dào nián qīng rén xǐ huan shén me。",
+          "meaningVi": "Từ Tiền nói bản thân cũng là người trẻ nên biết giới trẻ thích gì."
         },
         {
           "hanzi": "他也常和来店里的年轻顾客聊天儿，了解他们的兴趣爱好。",
-          "pinyin": "Tā yě cháng hé lái diàn lǐ de nián qīng gù kè liáo tiān ér， liáo jiě tā men de xìng qù ài hào。"
+          "pinyin": "Tā yě cháng hé lái diàn lǐ de nián qīng gù kè liáo tiān ér， liáo jiě tā men de xìng qù ài hào。",
+          "meaningVi": "Anh còn thường trò chuyện với khách hàng trẻ ghé cửa hàng để tìm hiểu sở thích của họ."
         },
         {
           "hanzi": "前段时间刚进的盲盒很快就卖到了缺货。",
-          "pinyin": "Qián duàn shí jiān gāng jìn de máng hé hěn kuài jiù mài dào le quē huò。"
+          "pinyin": "Qián duàn shí jiān gāng jìn de máng hé hěn kuài jiù mài dào le quē huò。",
+          "meaningVi": "Lô hộp bí mật mới nhập đợt trước chẳng mấy chốc đã bán hết sạch."
         },
         {
           "hanzi": "许多年轻人表示，在徐前的店里能感受到快乐。",
-          "pinyin": "Xǔ duō nián qīng rén biǎo shì， zài Xú Qián de diàn lǐ néng gǎn shòu dào kuài lè。"
+          "pinyin": "Xǔ duō nián qīng rén biǎo shì， zài Xú Qián de diàn lǐ néng gǎn shòu dào kuài lè。",
+          "meaningVi": "Nhiều bạn trẻ cho biết họ cảm thấy vui khi đến cửa hàng của Từ Tiền."
         },
         {
           "hanzi": "小店虽然小，但东西适合年轻人，加上店员态度友好，使得小店的生意越来越好。",
-          "pinyin": "Xiǎo diàn suī rán xiǎo， dàn dōng xī shì hé nián qīng rén， jiā shàng diàn yuán tài dù yóu hǎo， shǐ de xiǎo diàn de shēng yì yuè lái yuè hǎo。"
+          "pinyin": "Xiǎo diàn suī rán xiǎo， dàn dōng xī shì hé nián qīng rén， jiā shàng diàn yuán tài dù yóu hǎo， shǐ de xiǎo diàn de shēng yì yuè lái yuè hǎo。",
+          "meaningVi": "Cửa hàng tuy nhỏ nhưng hàng hóa hợp với giới trẻ, thêm vào đó nhân viên lại thân thiện nên việc làm ăn ngày càng tốt."
         },
         {
           "hanzi": "李文觉得自己的朋友真会做生意。",
-          "pinyin": "Lǐ Wén jué de zì jǐ de péng you zhēn huì zuò shēng yì。"
+          "pinyin": "Lǐ Wén jué de zì jǐ de péng you zhēn huì zuò shēng yì。",
+          "meaningVi": "Lý Văn thấy bạn mình thật biết kinh doanh."
         }
       ],
       "words": [
@@ -356,41 +412,60 @@
       "page": 45,
       "grammar": {
         "form": "对于",
-        "explanation": "Nêu đối tượng mà nhận xét hoặc thái độ hướng tới."
+        "explanation": "Nêu đối tượng mà nhận xét hoặc thái độ hướng tới.",
+        "structure": "对于 + đối tượng，chủ ngữ + nhận xét / thái độ",
+        "usage": "对于 đưa đối tượng được bàn tới lên đầu câu. Trong bài, 想买的东西 là đối tượng được Nhất Phi xem xét về chất lượng và giá cả.",
+        "markers": [
+          "对于"
+        ],
+        "lineIndex": 5,
+        "drill": {
+          "prompt": "＿＿这次购物，我很满意。",
+          "answer": "对于",
+          "meaningVi": "Tôi rất hài lòng về lần mua sắm này."
+        }
       },
       "summaryVi": "Người mua sắm có cân nhắc sẽ so sánh giá và chất lượng dựa trên nhu cầu. Nhất Phi áp dụng cách này ngay cả khi chỉ mua một đôi tất.",
       "lines": [
         {
           "hanzi": "关于购物，你是一位冷静购物者，还是不冷静购物者？",
-          "pinyin": "Guān yú gòu wù， nǐ shì yí wèi lěng jìng gòu wù zhě， hái shi bù lěng jìng gòu wù zhě？"
+          "pinyin": "Guān yú gòu wù， nǐ shì yí wèi lěng jìng gòu wù zhě， hái shi bù lěng jìng gòu wù zhě？",
+          "meaningVi": "Khi mua sắm, bạn là người tiêu dùng điềm tĩnh hay dễ mất bình tĩnh?"
         },
         {
           "hanzi": "一般来说，冷静购物者往往是真正需要一件东西时才买。",
-          "pinyin": "Yì bān lái shuō， lěng jìng gòu wù zhé wáng wǎng shì zhēn zhèng xū yào yí jiàn dōng xī shí cái mǎi。"
+          "pinyin": "Yì bān lái shuō， lěng jìng gòu wù zhé wáng wǎng shì zhēn zhèng xū yào yí jiàn dōng xī shí cái mǎi。",
+          "meaningVi": "Nhìn chung, người mua sắm tỉnh táo thường chỉ mua khi thật sự cần."
         },
         {
           "hanzi": "购买时，还会从质量、价格等各方面仔细比较。",
-          "pinyin": "Gòu mǎi shí， hái huì cóng zhì liàng、 jià gé děng gè fāng miàn zǐ xì bǐ jiào。"
+          "pinyin": "Gòu mǎi shí， hái huì cóng zhì liàng、 jià gé děng gè fāng miàn zǐ xì bǐ jiào。",
+          "meaningVi": "Khi mua, họ còn so sánh kỹ về nhiều mặt như chất lượng và giá cả."
         },
         {
           "hanzi": "不冷静购物者看见一个东西时，只要感觉喜欢就买，不管需要不需要，结果常常买完就后悔，买的东西也成了“垃圾”，还不环保。",
-          "pinyin": "Bù lěng jìng gòu wù zhě kàn jiàn yí gè dōng xī shí， zhǐ yào gǎn jué xǐ huan jiù mǎi， bù guǎn xū yào bù xū yào， jié guǒ cháng cháng mǎi wán jiù hòu huǐ， mǎi de dōng xī yě chéng le “lā jī”， hái bù huán bǎo。"
+          "pinyin": "Bù lěng jìng gòu wù zhě kàn jiàn yí gè dōng xī shí， zhǐ yào gǎn jué xǐ huan jiù mǎi， bù guǎn xū yào bù xū yào， jié guǒ cháng cháng mǎi wán jiù hòu huǐ， mǎi de dōng xī yě chéng le “lā jī”， hái bù huán bǎo。",
+          "meaningVi": "Người mua sắm thiếu cân nhắc thấy thứ gì thích là mua, bất kể có cần hay không. Kết quả là mua xong thường hối hận, đồ mua về cũng thành “rác”, lại không thân thiện với môi trường."
         },
         {
           "hanzi": "王一飞说，她从来不随便买东西。",
-          "pinyin": "Wáng Yī fēi shuō， tā cóng lái bù suí biàn mǎi dōng xī。"
+          "pinyin": "Wáng Yī fēi shuō， tā cóng lái bù suí biàn mǎi dōng xī。",
+          "meaningVi": "Vương Nhất Phi nói cô chưa bao giờ mua sắm tùy tiện."
         },
         {
           "hanzi": "对于想买的东西，她不光看质量，还看价格。",
-          "pinyin": "Duì yú xiáng mǎi de dōng xī， tā bù guāng kàn zhì liàng， hái kàn jià gé。"
+          "pinyin": "Duì yú xiáng mǎi de dōng xī， tā bù guāng kàn zhì liàng， hái kàn jià gé。",
+          "meaningVi": "Với những thứ muốn mua, cô xem cả chất lượng lẫn giá cả."
         },
         {
           "hanzi": "无论是一件外套，还是一条裤子，甚至一双袜子，都是仔细比较后才决定买不买。",
-          "pinyin": "Wú lùn shì yí jiàn wài tào， hái shi yì tiáo kù zǐ， shèn zhì yì shuāng wà zi， dōu shì zǐ xì bǐ jiào hòu cái jué dìng mǎi bu mǎi。"
+          "pinyin": "Wú lùn shì yí jiàn wài tào， hái shi yì tiáo kù zǐ， shèn zhì yì shuāng wà zi， dōu shì zǐ xì bǐ jiào hòu cái jué dìng mǎi bu mǎi。",
+          "meaningVi": "Dù là áo khoác, quần dài hay thậm chí chỉ một đôi tất, cô đều so sánh kỹ rồi mới quyết định có mua hay không."
         },
         {
           "hanzi": "其实，不仅是买东西，人生的很多事情都一样，选择合适的才是最好的。",
-          "pinyin": "Qí shí， bù jǐn shì mǎi dōng xī， rén shēng de hěn duō shì qíng dōu yí yàng， xuǎn zé hé shì de cái shì zuì hǎo de。"
+          "pinyin": "Qí shí， bù jǐn shì mǎi dōng xī， rén shēng de hěn duō shì qíng dōu yí yàng， xuǎn zé hé shì de cái shì zuì hǎo de。",
+          "meaningVi": "Thật ra, ngoài chuyện mua sắm, nhiều việc trong đời cũng vậy. Lựa chọn phù hợp mới là tốt nhất."
         }
       ],
       "words": [
@@ -437,5 +512,123 @@
       }
     }
   ],
-  "titlePinyin": "Hé shì cái mǎi"
+  "titlePinyin": "Hé shì cái mǎi",
+  "goals": [
+    "Trao đổi về giảm giá và so sánh sản phẩm khi mua tại cửa hàng.",
+    "Bày tỏ ý định mua hàng bằng lời nói hoặc văn bản.",
+    "Tìm hiểu quan niệm tiêu dùng của người Trung Quốc."
+  ],
+  "warmup": {
+    "choices": [
+      "盒子",
+      "茶叶",
+      "降价",
+      "外套",
+      "装",
+      "抱歉"
+    ],
+    "answers": [
+      1,
+      2,
+      0,
+      5,
+      4,
+      3
+    ],
+    "prompts": [
+      {
+        "hanzi": "当你想买一个东西时，会不会等它降价的时候才买？",
+        "meaningVi": "Khi muốn mua một món đồ, bạn có đợi đến lúc giảm giá mới mua không?"
+      },
+      {
+        "hanzi": "买东西时，你觉得质量和价格哪个更重要？",
+        "meaningVi": "Khi mua hàng, bạn coi trọng chất lượng hay giá cả hơn?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      46,
+      48
+    ],
+    "banks": [
+      {
+        "choices": [
+          "暂时",
+          "表示",
+          "减",
+          "态度",
+          "两",
+          "缺"
+        ],
+        "questions": [
+          "这家饭馆不仅菜好吃，服务员服务~也特别好，所以我们经常来。",
+          "茶叶一次不用买太多，买六~就够喝一段时间了。",
+          "马上到景区了，大家准备下车，不需要的东西可以~放在车上。",
+          "网上商店正在做活动，除了直接降价外，还有满100~30的活动，挺值的。",
+          "我要买的那个手机现在~货，过几天再去看看来没来货。",
+          "高医生~，病人过几天如果没什么问题就可以出院了。"
+        ],
+        "answers": [
+          3,
+          4,
+          0,
+          2,
+          5,
+          1
+        ]
+      },
+      {
+        "choices": [
+          "许多",
+          "者",
+          "不光",
+          "分为",
+          "友好",
+          "顾客"
+        ],
+        "questions": [
+          "A：您的学生学习都很好！\nB：是的，他们~学习成绩优秀，还经常帮助别人。",
+          "A：这家店人真多！\nB：嗯，他们的商品种类多、价格合适，服务还特别好，所以很多~都喜欢来这里买东西。",
+          "A：您能简单介绍一下武汉长江大桥吗?\nB：这座桥全长1670米，~上下两层，是长江上的第一座大桥。",
+          "A：这个动物园虽然比较远，但动物特别多，有~我以前没见过的动物。\nB：是吗？有机会我也去看看。",
+          "A：你这次去那儿玩感觉怎么样？\nB：挺不错的，那里的人都很热情、~，也给了我们很多帮助。",
+          "A：电子邮件发出后，我才发现会议时间写错了。\nB：那你快给参会~重新发邮件，向他们道歉，并告诉他们正确的时间。"
+        ],
+        "answers": [
+          2,
+          5,
+          3,
+          0,
+          4,
+          1
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "对于买衣服这件事",
+        "但现在她更喜欢在网上买",
+        "她都会仔细看商品介绍",
+        "既不浪费钱"
+      ],
+      "text": "吴红在一家公司上班，工资挺高的。和许多女孩子一样，她喜欢买衣服。~，她的想法是：不需要的就不买，只买对的，不买贵的。以前，吴红喜欢去商场买衣服，~。网上的选择多，每次看到喜欢的，~，看颜色、大小、样子是不是自己满意的，都看好了才付钱。这样买东西，~，又能买到自己喜欢的。每次穿上新衣服，她都挺开心的。",
+      "answers": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "pictures": [
+      "商品",
+      "仔细",
+      "友好"
+    ],
+    "examples": [
+      "商店里的商品种类很多。",
+      "他正在仔细观察植物。",
+      "她对老年人很友好。"
+    ]
+  }
 }

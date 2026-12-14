@@ -10,44 +10,62 @@
       "page": 60,
       "grammar": {
         "form": "厉害",
-        "explanation": "Diễn tả mức độ mạnh, nghiêm trọng hoặc năng lực nổi bật."
+        "explanation": "Diễn tả mức độ mạnh, nghiêm trọng hoặc năng lực nổi bật.",
+        "structure": "Động từ / tính từ + 得 + (很) 厉害",
+        "usage": "厉害 làm bổ ngữ mức độ, thường tả triệu chứng hoặc cảm giác mạnh. 咳得很厉害 nghĩa là ho dữ dội, không phải lời khen.",
+        "markers": [
+          "咳得很厉害"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "昨天夜里我头疼得＿＿。",
+          "answer": "厉害",
+          "meaningVi": "Tối qua tôi đau đầu dữ dội."
+        }
       },
       "summaryVi": "Gia Nguyệt bị sốt và ho nhiều. Vì cô chưa từng đi khám ở Trung Quốc, Lý Văn đề nghị đến đón, đi cùng và giúp phiên dịch.",
       "lines": [
         {
           "speaker": "白家月",
           "hanzi": "喂，李文，我身体不舒服。",
-          "pinyin": "Wèi， Lǐ Wén， wǒ shēn tǐ bù shū fú。"
+          "pinyin": "Wèi， Lǐ Wén， wǒ shēn tǐ bù shū fú。",
+          "meaningVi": "A lô, Lý Văn, tớ thấy trong người không khỏe."
         },
         {
           "speaker": "李文",
           "hanzi": "你怎么了？听你的声音，好像感冒了。",
-          "pinyin": "Ní zěn me le？ Tīng nǐ de shēng yīn， hǎo xiàng gǎn mào le。"
+          "pinyin": "Ní zěn me le？ Tīng nǐ de shēng yīn， hǎo xiàng gǎn mào le。",
+          "meaningVi": "Cậu sao vậy? Nghe giọng cậu có vẻ bị cảm rồi."
         },
         {
           "speaker": "白家月",
           "hanzi": "对，我还发烧，一直咳嗽，咳得很厉害。",
-          "pinyin": "Duì， wǒ hái fā shāo， yì zhí ké sou， hāi dé hěn lì hài。"
+          "pinyin": "Duì， wǒ hái fā shāo， yì zhí ké sou， hāi dé hěn lì hài。",
+          "meaningVi": "Ừ, tớ còn sốt, ho suốt, ho dữ lắm."
         },
         {
           "speaker": "李文",
           "hanzi": "那挺严重的，最好赶快去医院检查一下。",
-          "pinyin": "Nà tǐng yán zhòng de， zuì háo gǎn kuài qù yī yuàn jiǎn chá yí xià。"
+          "pinyin": "Nà tǐng yán zhòng de， zuì háo gǎn kuài qù yī yuàn jiǎn chá yí xià。",
+          "meaningVi": "Vậy là khá nặng đấy, tốt nhất nên mau đến bệnh viện kiểm tra."
         },
         {
           "speaker": "白家月",
           "hanzi": "我也这么想，不过我来中国后还没有去过医院，不知道怎么在中国的医院看病。",
-          "pinyin": "Wó yě zhè me xiǎng， bú guò wǒ lái zhōng guó hòu hái méi yǒu qù guò yī yuàn， bù zhī dào zěn me zài zhōng guó de yī yuàn kàn bìng。"
+          "pinyin": "Wó yě zhè me xiǎng， bú guò wǒ lái zhōng guó hòu hái méi yǒu qù guò yī yuàn， bù zhī dào zěn me zài zhōng guó de yī yuàn kàn bìng。",
+          "meaningVi": "Tớ cũng nghĩ thế, nhưng từ khi sang Trung Quốc tớ chưa đến bệnh viện lần nào, không biết ở đây đi khám thế nào."
         },
         {
           "speaker": "李文",
           "hanzi": "没关系，我陪你一起去，还能帮你翻译。你在家等一下，我现在就去接你。",
-          "pinyin": "Méi guān xi， wǒ péi nǐ yì qǐ qù， hái néng bāng nǐ fān yì。 Nǐ zài jiā děng yí xià， wǒ xiàn zài jiù qù jiē nǐ。"
+          "pinyin": "Méi guān xi， wǒ péi nǐ yì qǐ qù， hái néng bāng nǐ fān yì。 Nǐ zài jiā děng yí xià， wǒ xiàn zài jiù qù jiē nǐ。",
+          "meaningVi": "Không sao, tớ đi cùng, còn có thể phiên dịch giúp cậu. Cậu đợi ở nhà một lát, tớ đến đón ngay."
         },
         {
           "speaker": "白家月",
           "hanzi": "太好了！有你陪着，我就放心多了。",
-          "pinyin": "Tài hǎo le！ Yóu nǐ péi zhe， wǒ jiù fàng xīn duō le。"
+          "pinyin": "Tài hǎo le！ Yóu nǐ péi zhe， wǒ jiù fàng xīn duō le。",
+          "meaningVi": "Tốt quá! Có cậu đi cùng, tớ yên tâm hơn nhiều."
         }
       ],
       "words": [
@@ -103,44 +121,62 @@
       "page": 62,
       "grammar": {
         "form": "（没）有什么（好）X 的",
-        "explanation": "Nhấn mạnh có hoặc không có lý do để làm gì."
+        "explanation": "Nhấn mạnh có hoặc không có lý do để làm gì.",
+        "structure": "有什么好 + động từ / tính từ + 的？",
+        "usage": "Câu hỏi tu từ mang ý phủ định “có gì mà…”. Có thể đổi thành lời khẳng định 没有什么好客气的 để trấn an người đối diện.",
+        "markers": [
+          "有什么好客气的"
+        ],
+        "lineIndex": 6,
+        "drill": {
+          "prompt": "都是朋友，有什么好＿＿的？",
+          "answer": "客气",
+          "meaningVi": "Bạn bè cả mà, có gì phải khách sáo?"
+        }
       },
       "summaryVi": "Y tá hướng dẫn Lý Văn điền thông tin của Gia Nguyệt và mang hộ chiếu đi đăng ký khám. Cô ngồi đợi ở sảnh.",
       "lines": [
         {
           "speaker": "李文",
           "hanzi": "护士，您好，我的这位外国朋友生病了，第一次来这里看病，需要怎么做？",
-          "pinyin": "Hù shì， nín hǎo， wǒ de zhè wèi wài guó péng you shēng bìng le， dì yī cì lái zhè lǐ kàn bìng， xū yào zěn me zuò？"
+          "pinyin": "Hù shì， nín hǎo， wǒ de zhè wèi wài guó péng you shēng bìng le， dì yī cì lái zhè lǐ kàn bìng， xū yào zěn me zuò？",
+          "meaningVi": "Chào chị điều dưỡng, bạn người nước ngoài này của tôi bị ốm, lần đầu đến đây khám. Chúng tôi cần làm gì ạ?"
         },
         {
           "speaker": "护士",
           "hanzi": "请在这张表上写上病人的姓名、性别、国籍、年龄、电话号码和家庭地址。",
-          "pinyin": "Qǐng zài zhè zhāng biǎo shàng xiě shàng bìng rén de xìng míng、 xìng bié、 guó jí、 nián líng、 diàn huà hào mǎ hé jiā tíng dì zhǐ。"
+          "pinyin": "Qǐng zài zhè zhāng biǎo shàng xiě shàng bìng rén de xìng míng、 xìng bié、 guó jí、 nián líng、 diàn huà hào mǎ hé jiā tíng dì zhǐ。",
+          "meaningVi": "Vui lòng điền họ tên, giới tính, quốc tịch, tuổi, số điện thoại và địa chỉ nhà của bệnh nhân vào phiếu này."
         },
         {
           "speaker": "李文",
           "hanzi": "我写好了，您看看，这样可以吗？",
-          "pinyin": "Wó xié hǎo le， nín kàn kàn， zhè yàng ké yǐ ma？"
+          "pinyin": "Wó xié hǎo le， nín kàn kàn， zhè yàng ké yǐ ma？",
+          "meaningVi": "Tôi điền xong rồi, chị xem thế này được chưa ạ?"
         },
         {
           "speaker": "护士",
           "hanzi": "没问题，您拿着病人的护照去挂号吧。",
-          "pinyin": "Méi wèn tí， nín ná zhe bìng rén de hù zhào qù guà hào ba。"
+          "pinyin": "Méi wèn tí， nín ná zhe bìng rén de hù zhào qù guà hào ba。",
+          "meaningVi": "Được rồi, anh cầm hộ chiếu bệnh nhân đi đăng ký khám nhé."
         },
         {
           "speaker": "李文",
           "hanzi": "家月，我去排队挂号，你先在大厅休息，别着急。",
-          "pinyin": "Jiā yuè， wǒ qù pái duì guà hào， nǐ xiān zài dà tīng xiū xi， bié zháo jí。"
+          "pinyin": "Jiā yuè， wǒ qù pái duì guà hào， nǐ xiān zài dà tīng xiū xi， bié zháo jí。",
+          "meaningVi": "Gia Nguyệt, tớ đi xếp hàng đăng ký. Cậu nghỉ ở sảnh trước đi, đừng lo."
         },
         {
           "speaker": "白家月",
           "hanzi": "好的，真是太谢谢你了！",
-          "pinyin": "Hǎo de， zhēn shì tài xiè xie nǐ le！"
+          "pinyin": "Hǎo de， zhēn shì tài xiè xie nǐ le！",
+          "meaningVi": "Ừ, thật sự cảm ơn cậu nhiều lắm!"
         },
         {
           "speaker": "李文",
           "hanzi": "你跟我有什么好客气的。",
-          "pinyin": "Nǐ gēn wó yǒu shén me hào kè qi de。"
+          "pinyin": "Nǐ gēn wó yǒu shén me hào kè qi de。",
+          "meaningVi": "Với tớ mà cậu còn khách sáo làm gì."
         }
       ],
       "words": [
@@ -206,37 +242,55 @@
       "page": 64,
       "grammar": {
         "form": "偶尔",
-        "explanation": "Chỉ việc thỉnh thoảng mới xảy ra."
+        "explanation": "Chỉ việc thỉnh thoảng mới xảy ra.",
+        "structure": "Chủ ngữ + 偶尔 + (才) + động từ",
+        "usage": "偶尔 đứng trước hành động ít xảy ra. Thêm 才 để nhấn mạnh lâu lâu mới có một lần, trái với 经常 (thường xuyên).",
+        "markers": [
+          "偶尔"
+        ],
+        "lineIndex": 0,
+        "drill": {
+          "prompt": "我平时骑车，＿＿坐地铁。",
+          "answer": "偶尔",
+          "meaningVi": "Ngày thường tôi đạp xe, thỉnh thoảng đi tàu điện ngầm."
+        }
       },
       "summaryVi": "Sau khi khám, Gia Nguyệt được xác định mắc cúm. Cô làm theo lời dặn của bác sĩ và thấy đỡ hơn vào sáng hôm sau.",
       "lines": [
         {
           "hanzi": "下午白家月去看病了，她告诉医生，自己平时身体不错，偶尔才会生一次病。",
-          "pinyin": "Xià wǔ Bái Jiā yuè qù kàn bìng le， tā gào sù yī shēng， zì jǐ píng shí shēn tǐ bú cuò， óu ěr cái huì shēng yí cì bìng。"
+          "pinyin": "Xià wǔ Bái Jiā yuè qù kàn bìng le， tā gào sù yī shēng， zì jǐ píng shí shēn tǐ bú cuò， óu ěr cái huì shēng yí cì bìng。",
+          "meaningVi": "Buổi chiều Gia Nguyệt đi khám. Cô nói với bác sĩ rằng bình thường mình khá khỏe, thỉnh thoảng mới ốm một lần."
         },
         {
           "hanzi": "这次她病得很厉害，头也一直疼，身上一点儿力气都没有。",
-          "pinyin": "Zhè cì tā bìng dé hěn lì hài， tóu yě yì zhí téng， shēn shàng yì diǎnr lì qi dōu méi yǒu。"
+          "pinyin": "Zhè cì tā bìng dé hěn lì hài， tóu yě yì zhí téng， shēn shàng yì diǎnr lì qi dōu méi yǒu。",
+          "meaningVi": "Lần này cô ốm rất nặng, đầu đau liên tục, người chẳng còn chút sức lực nào."
         },
         {
           "hanzi": "医生给她做了检查，检查结果出来后，发现她得了比较严重的流行性感冒。",
-          "pinyin": "Yī shēng gěi tā zuò le jiǎn chá， jiǎn chá jié guǒ chū lái hòu， fā xiàn tā dé le bǐ jiào yán zhòng de liú xíng xìng gǎn mào。"
+          "pinyin": "Yī shēng gěi tā zuò le jiǎn chá， jiǎn chá jié guǒ chū lái hòu， fā xiàn tā dé le bǐ jiào yán zhòng de liú xíng xìng gǎn mào。",
+          "meaningVi": "Bác sĩ khám cho cô. Khi có kết quả kiểm tra, bác sĩ phát hiện cô bị cúm khá nặng."
         },
         {
           "hanzi": "医生告诉她，现在需要把体温降下来，光吃药恐怕不够，打针会更有效。",
-          "pinyin": "Yī shēng gào sù tā， xiàn zài xū yào bá tǐ wēn jiàng xià lái， guāng chī yào kǒng pà bú gòu， dǎ zhēn huì gèng yǒu xiào。"
+          "pinyin": "Yī shēng gào sù tā， xiàn zài xū yào bá tǐ wēn jiàng xià lái， guāng chī yào kǒng pà bú gòu， dǎ zhēn huì gèng yǒu xiào。",
+          "meaningVi": "Bác sĩ nói hiện giờ cần hạ thân nhiệt cho cô, chỉ uống thuốc e là chưa đủ, tiêm sẽ hiệu quả hơn."
         },
         {
           "hanzi": "医生还让她回家以后按时吃药，多喝水，多休息。",
-          "pinyin": "Yī shēng huán ràng tā huí jiā yǐ hòu àn shí chī yào， duō hē shuǐ， duō xiū xi。"
+          "pinyin": "Yī shēng huán ràng tā huí jiā yǐ hòu àn shí chī yào， duō hē shuǐ， duō xiū xi。",
+          "meaningVi": "Bác sĩ còn dặn về nhà phải uống thuốc đúng giờ, uống nhiều nước và nghỉ ngơi nhiều."
         },
         {
           "hanzi": "晚上，白家月睡觉时出了一身汗。",
-          "pinyin": "Wǎn shang， Bái Jiā yuè shuì jiào shí chū le yì shēn hàn。"
+          "pinyin": "Wǎn shang， Bái Jiā yuè shuì jiào shí chū le yì shēn hàn。",
+          "meaningVi": "Đêm đó, lúc ngủ Gia Nguyệt toát mồ hôi ướt đẫm người."
         },
         {
           "hanzi": "第二天醒来时，她感觉头不那么疼了，体温也低了一些，身体不那么难受了。",
-          "pinyin": "Dì èr tiān xǐng lái shí， tā gǎn jué tóu bú nà me téng le， tǐ wēn yě dī le yì xiē， shēn tǐ bú nà me nán shòu le。"
+          "pinyin": "Dì èr tiān xǐng lái shí， tā gǎn jué tóu bú nà me téng le， tǐ wēn yě dī le yì xiē， shēn tǐ bú nà me nán shòu le。",
+          "meaningVi": "Sáng hôm sau thức dậy, cô thấy đầu đỡ đau, thân nhiệt cũng hạ một chút và người dễ chịu hơn."
         }
       ],
       "words": [
@@ -332,37 +386,55 @@
       "page": 66,
       "grammar": {
         "form": "…，好…",
-        "explanation": "Vế sau nêu mục đích mà hành động trước tạo điều kiện đạt tới."
+        "explanation": "Vế sau nêu mục đích mà hành động trước tạo điều kiện đạt tới.",
+        "structure": "Làm việc A，好 + động từ chỉ mục đích",
+        "usage": "好 ở đầu vế sau có nghĩa “để tiện, để có thể”. Việc hỏi và kiểm tra ở vế trước tạo điều kiện cho việc chọn cách điều trị.",
+        "markers": [
+          "好给出"
+        ],
+        "lineIndex": 5,
+        "drill": {
+          "prompt": "把地址发给我，我＿＿去接你。",
+          "answer": "好",
+          "meaningVi": "Gửi địa chỉ cho tôi để tôi tiện đến đón bạn."
+        }
       },
       "summaryVi": "Bài đọc so sánh khoa quốc tế và khoa thường, rồi giới thiệu các bước đăng ký, gặp bác sĩ và kiểm tra khi đi khám tại Trung Quốc.",
       "lines": [
         {
           "hanzi": "外国人第一次在中国看病，可能会担心语言不通，或者觉得看病的过程和自己的国家不同。",
-          "pinyin": "Wài guó rén dì yī cì zài zhōng guó kàn bìng， kě néng huì dān xīn yǔ yán bù tōng， huò zhě jué de kàn bìng de guò chéng hé zì jǐ de guó jiā bù tóng。"
+          "pinyin": "Wài guó rén dì yī cì zài zhōng guó kàn bìng， kě néng huì dān xīn yǔ yán bù tōng， huò zhě jué de kàn bìng de guò chéng hé zì jǐ de guó jiā bù tóng。",
+          "meaningVi": "Lần đầu đi khám ở Trung Quốc, người nước ngoài có thể lo bất đồng ngôn ngữ hoặc cảm thấy quy trình khám khác ở nước mình."
         },
         {
           "hanzi": "其实，这些问题都有办法解决。",
-          "pinyin": "Qí shí， zhè xiē wèn tí dōu yǒu bàn fá jiě jué。"
+          "pinyin": "Qí shí， zhè xiē wèn tí dōu yǒu bàn fá jiě jué。",
+          "meaningVi": "Thực ra những vấn đề này đều có cách giải quyết."
         },
         {
           "hanzi": "有的医院有国际部，那里的医生一般会说英文，交流比较方便，但是国际部的收费比较高。",
-          "pinyin": "Yǒu de yī yuàn yǒu guó jì bù， nà lǐ de yī shēng yì bān huì shuō yīng wén， jiāo liú bǐ jiào fāng biàn， dàn shì guó jì bù de shōu fèi bǐ jiào gāo。"
+          "pinyin": "Yǒu de yī yuàn yǒu guó jì bù， nà lǐ de yī shēng yì bān huì shuō yīng wén， jiāo liú bǐ jiào fāng biàn， dàn shì guó jì bù de shōu fèi bǐ jiào gāo。",
+          "meaningVi": "Một số bệnh viện có khoa quốc tế, bác sĩ ở đó thường biết tiếng Anh nên giao tiếp khá thuận tiện, nhưng chi phí khá cao."
         },
         {
           "hanzi": "如果没有特别需要，可以选择普通部，用简单的中文和医生交流。",
-          "pinyin": "Rú guǒ méi yǒu tè bié xū yào， ké yí xuǎn zé pǔ tōng bù， yòng jiǎn dān de zhōng wén hé yī shēng jiāo liú。"
+          "pinyin": "Rú guǒ méi yǒu tè bié xū yào， ké yí xuǎn zé pǔ tōng bù， yòng jiǎn dān de zhōng wén hé yī shēng jiāo liú。",
+          "meaningVi": "Nếu không có nhu cầu đặc biệt, có thể chọn khoa khám thông thường và dùng tiếng Trung đơn giản để trao đổi với bác sĩ."
         },
         {
           "hanzi": "在中国看病要先挂号，然后再去找医生。",
-          "pinyin": "Zài zhōng guó kàn bìng yào xiān guà hào， rán hòu zài qù zhǎo yī shēng。"
+          "pinyin": "Zài zhōng guó kàn bìng yào xiān guà hào， rán hòu zài qù zhǎo yī shēng。",
+          "meaningVi": "Ở Trung Quốc, trước hết phải đăng ký khám rồi mới đến gặp bác sĩ."
         },
         {
           "hanzi": "医生会问病人的情况，有时还会做一些检查，好给出合适的治疗方法。",
-          "pinyin": "Yī shēng huì wèn bìng rén de qíng kuàng， yǒu shí hái huì zuò yì xiē jiǎn chá， háo gěi chū hé shì de zhì liáo fāng fǎ。"
+          "pinyin": "Yī shēng huì wèn bìng rén de qíng kuàng， yǒu shí hái huì zuò yì xiē jiǎn chá， háo gěi chū hé shì de zhì liáo fāng fǎ。",
+          "meaningVi": "Bác sĩ sẽ hỏi tình trạng của bệnh nhân, đôi khi còn làm một số kiểm tra để có thể đưa ra phương pháp điều trị phù hợp."
         },
         {
           "hanzi": "只要按照医生说的一步一步来，一般都可以顺利得到治疗。",
-          "pinyin": "Zhī yào àn zhào yī shēng shuō de yí bù yi bù lái， yì bān dōu ké yǐ shùn lì dé dào zhì liáo。"
+          "pinyin": "Zhī yào àn zhào yī shēng shuō de yí bù yi bù lái， yì bān dōu ké yǐ shùn lì dé dào zhì liáo。",
+          "meaningVi": "Chỉ cần làm từng bước theo lời bác sĩ thì thường có thể được điều trị thuận lợi."
         }
       ],
       "words": [
@@ -419,5 +491,118 @@
       }
     }
   ],
-  "titlePinyin": "Wǒ péi nǐ qù kàn bìng"
+  "titlePinyin": "Wǒ péi nǐ qù kàn bìng",
+  "goals": [
+    "Nghe hiểu thông tin về tình trạng sức khỏe và phương án điều trị.",
+    "Kể lại quá trình đi khám bệnh bằng lời hoặc bằng văn bản.",
+    "Nắm quy trình khám bệnh cơ bản ở Trung Quốc."
+  ],
+  "warmup": {
+    "choices": [
+      "汗",
+      "醒",
+      "护士",
+      "打针",
+      "咳嗽",
+      "大厅"
+    ],
+    "answers": [
+      2,
+      5,
+      0,
+      3,
+      4,
+      1
+    ],
+    "prompts": [
+      {
+        "hanzi": "你在中国生过病吗？生病后，你是怎么做的？",
+        "meaningVi": "Bạn từng bị ốm ở Trung Quốc chưa? Khi ấy bạn đã làm gì?"
+      },
+      {
+        "hanzi": "你在中国的医院看过病吗？看病的过程中有没有遇到什么问题？",
+        "meaningVi": "Bạn từng đi khám ở bệnh viện Trung Quốc chưa? Bạn có gặp khó khăn gì khi khám không?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      67,
+      68
+    ],
+    "banks": [
+      {
+        "choices": [
+          "地址",
+          "咳嗽",
+          "赶快",
+          "护士",
+          "严重"
+        ],
+        "questions": [
+          "咱们过去问问~，看牙应该去几楼。",
+          "我这两天有点儿~，不知道是不是感冒了。",
+          "把你的~给我吧，我给你寄点儿东西。",
+          "这个问题很~，我们必须马上想办法解决。",
+          "你都发烧好几天了，~去医院检查一下吧。"
+        ],
+        "answers": [
+          3,
+          1,
+          0,
+          4,
+          2
+        ]
+      },
+      {
+        "choices": [
+          "光",
+          "醒",
+          "有效",
+          "过程",
+          "情况"
+        ],
+        "questions": [
+          "A：这道菜是怎么做的？\nB：下次我把做菜的~拍下来发给你。",
+          "A：你今天怎么这么饿？\nB：白天太忙了，~喝了点儿水，一口饭都没吃。",
+          "A：经理叫你过去，了解一下最近的工作~。\nB：好的，我现在就去他的办公室。",
+          "A：我早上给你打电话，你怎么没接啊？\nB：昨天睡得太晚了，今天10点才~。",
+          "A：你觉得看电影学中文怎么样？\nB：我觉得这种方法很~，不但能学语言，还能了解中国文化。"
+        ],
+        "answers": [
+          3,
+          0,
+          4,
+          1,
+          2
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "按时吃药",
+        "帮你翻译",
+        "如果感觉身体不舒服",
+        "检查结果出来以后"
+      ],
+      "text": "~，最好赶快去医院看看。第一次在中国的医院看病，可以先问护士应该怎么做。一般来说，顺序是先挂号，然后去找医生看病。要是怕听不懂医生说的话，可以找个中国朋友陪你一起去医院，~。看病时，医生会先问你哪儿不舒服，然后给你做一些检查。~，医生会给出治疗的方法。按照医生说的做，~，多休息，病就会好得更快。",
+      "answers": [
+        2,
+        1,
+        3,
+        0
+      ]
+    },
+    "pictures": [
+      "排队",
+      "体温",
+      "难受"
+    ],
+    "examples": [
+      "大家正在排队挂号。",
+      "护士正在给病人量体温。",
+      "她今天很难受，一直躺在床上。"
+    ],
+    "editorNote": "Đoạn văn bổ sung 问 trong cụm 问护士 để diễn đạt việc hỏi y tá."
+  }
 }

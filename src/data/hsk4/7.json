@@ -10,39 +10,56 @@
       "page": 72,
       "grammar": {
         "form": "在…方面",
-        "explanation": "Giới hạn nội dung đang nói trong một lĩnh vực cụ thể."
+        "explanation": "Giới hạn nội dung đang nói trong một lĩnh vực cụ thể.",
+        "structure": "在 + lĩnh vực + 方面，nhận xét",
+        "usage": "Cụm này giới hạn phạm vi của lời nhận xét. Trong câu hỏi này người viết chỉ xin ý kiến về nội dung, không hỏi về hình thức của bản kế hoạch.",
+        "markers": [
+          "在内容方面"
+        ],
+        "lineIndex": 0,
+        "drill": {
+          "prompt": "她在管理＿＿很有经验。",
+          "answer": "方面",
+          "meaningVi": "Cô ấy rất có kinh nghiệm về quản lý."
+        }
       },
       "summaryVi": "Nhất Tuyết góp ý bổ sung cửa hàng trực tuyến vào kế hoạch khảo sát và nhắc đồng nghiệp tìm hiểu kỹ suy nghĩ thực sự của khách hàng.",
       "lines": [
         {
           "speaker": "同事",
           "hanzi": "经理，打扰您一下。市场调查的计划书，我昨天发到您邮箱了。在内容方面，您觉得有需要改的吗？",
-          "pinyin": "Jīng lǐ， dá rǎo nín yí xià。 Shì chǎng diào chá de jì huà shū， wǒ zuó tiān fā dào nín yóu xiāng le。 Zài nèi róng fāng miàn， nín jué de yǒu xū yào gǎi de ma？"
+          "pinyin": "Jīng lǐ， dá rǎo nín yí xià。 Shì chǎng diào chá de jì huà shū， wǒ zuó tiān fā dào nín yóu xiāng le。 Zài nèi róng fāng miàn， nín jué de yǒu xū yào gǎi de ma？",
+          "meaningVi": "Thưa quản lý, xin phép làm phiền chị một chút. Hôm qua em đã gửi bản kế hoạch khảo sát thị trường vào email của chị. Về nội dung, chị thấy có gì cần sửa không ạ?"
         },
         {
           "speaker": "王一雪",
           "hanzi": "我看过了，写得不错。就是调查的地点只有超市，不太够。",
-          "pinyin": "Wǒ kàn guo le， xiě dé bú cuò。 Jiù shì diào chá de dì dián zhí yǒu chāo shì， bú tài gòu。"
+          "pinyin": "Wǒ kàn guo le， xiě dé bú cuò。 Jiù shì diào chá de dì dián zhí yǒu chāo shì， bú tài gòu。",
+          "meaningVi": "Chị xem rồi, viết khá tốt. Chỉ có điều địa điểm khảo sát mới có siêu thị thôi thì chưa đủ."
         },
         {
           "speaker": "同事",
           "hanzi": "好的，那我再加一些网店。",
-          "pinyin": "Hǎo de， nà wǒ zài jiā yì xiē wǎng diàn。"
+          "pinyin": "Hǎo de， nà wǒ zài jiā yì xiē wǎng diàn。",
+          "meaningVi": "Vâng, vậy em sẽ bổ sung một số cửa hàng trực tuyến."
         },
         {
           "speaker": "王一雪",
           "hanzi": "行，做调查的时候要细心，注意了解客户真正的想法。",
-          "pinyin": "Xíng， zuò diào chá de shí hou yào xì xīn， zhù yì liáo jiě kè hù zhēn zhèng de xiáng fǎ。"
+          "pinyin": "Xíng， zuò diào chá de shí hou yào xì xīn， zhù yì liáo jiě kè hù zhēn zhèng de xiáng fǎ。",
+          "meaningVi": "Được, khi khảo sát phải tỉ mỉ, chú ý tìm hiểu suy nghĩ thực sự của khách hàng."
         },
         {
           "speaker": "同事",
           "hanzi": "明白了，我会认真准备，按时完成任务。",
-          "pinyin": "Míng bái le， wǒ huì rèn zhēn zhǔn bèi， àn shí wán chéng rèn wu。"
+          "pinyin": "Míng bái le， wǒ huì rèn zhēn zhǔn bèi， àn shí wán chéng rèn wu。",
+          "meaningVi": "Em hiểu rồi, em sẽ chuẩn bị chu đáo và hoàn thành nhiệm vụ đúng hạn."
         },
         {
           "speaker": "王一雪",
           "hanzi": "嗯，如果遇到什么问题，及时跟我联系。",
-          "pinyin": "ǹg， rú guǒ yù dào shén me wèn tí， jí shí gēn wǒ lián xì。"
+          "pinyin": "ǹg， rú guǒ yù dào shén me wèn tí， jí shí gēn wǒ lián xì。",
+          "meaningVi": "Ừ, gặp vấn đề gì thì liên lạc ngay với chị nhé."
         }
       ],
       "words": [
@@ -123,39 +140,57 @@
       "page": 74,
       "grammar": {
         "form": "既然…就…",
-        "explanation": "Từ một sự việc đã biết, suy ra điều nên làm."
+        "explanation": "Từ một sự việc đã biết, suy ra điều nên làm.",
+        "structure": "既然 + sự việc đã rõ，就 + đề nghị / kết luận",
+        "usage": "Người nói đã biết chuyến đi kéo dài bốn ngày. Dùng 既然 để lấy sự thật ấy làm căn cứ khuyên người nghe sắp xếp thời gian.",
+        "markers": [
+          "既然",
+          "就要"
+        ],
+        "lineIndex": 5,
+        "drill": {
+          "prompt": "＿＿大家都同意了，就开始吧。",
+          "answer": "既然",
+          "meaningVi": "Mọi người đã đồng ý cả rồi thì bắt đầu thôi."
+        }
       },
       "summaryVi": "Một đồng nghiệp sắp đi Thượng Hải bốn ngày. Đồng Lạc khuyên cô chuẩn bị trước câu hỏi và sắp xếp thời gian để thu thập thông tin hữu ích.",
       "lines": [
         {
           "speaker": "同事",
           "hanzi": "杨哥，经理让我下周去上海出差，做市场调查，你有这方面的经验吗？",
-          "pinyin": "Yáng gē， jīng lǐ ràng wǒ xià zhōu qù shàng hǎi chū chāi， zuò shì chǎng diào chá， ní yǒu zhè fāng miàn de jīng yàn ma？"
+          "pinyin": "Yáng gē， jīng lǐ ràng wǒ xià zhōu qù shàng hǎi chū chāi， zuò shì chǎng diào chá， ní yǒu zhè fāng miàn de jīng yàn ma？",
+          "meaningVi": "Anh Dương, quản lý bảo em tuần sau đi công tác ở Thượng Hải để khảo sát thị trường. Anh có kinh nghiệm về việc này không?"
         },
         {
           "speaker": "杨同乐",
           "hanzi": "你要去几天？主要调查什么内容？",
-          "pinyin": "Nǐ yào qù jǐ tiān？ Zhǔ yào diào chá shén me nèi róng？"
+          "pinyin": "Nǐ yào qù jǐ tiān？ Zhǔ yào diào chá shén me nèi róng？",
+          "meaningVi": "Em đi mấy ngày? Chủ yếu khảo sát nội dung gì?"
         },
         {
           "speaker": "同事",
           "hanzi": "去四天，打算采访一些客户，了解他们对新产品的看法。",
-          "pinyin": "Qù sì tiān， dǎ suàn cái fǎng yì xiē kè hù， liáo jiě tā men duì xīn chán pǐn de kàn fǎ。"
+          "pinyin": "Qù sì tiān， dǎ suàn cái fǎng yì xiē kè hù， liáo jiě tā men duì xīn chán pǐn de kàn fǎ。",
+          "meaningVi": "Bốn ngày ạ. Em định phỏng vấn một số khách hàng để tìm hiểu ý kiến của họ về sản phẩm mới."
         },
         {
           "speaker": "杨同乐",
           "hanzi": "那你要提前准备好问题，便于和客户交流。",
-          "pinyin": "Nà nǐ yào tí qián zhǔn bèi hǎo wèn tí， biàn yú hé kè hù jiāo liú。"
+          "pinyin": "Nà nǐ yào tí qián zhǔn bèi hǎo wèn tí， biàn yú hé kè hù jiāo liú。",
+          "meaningVi": "Vậy em phải chuẩn bị sẵn câu hỏi để tiện trao đổi với khách hàng."
         },
         {
           "speaker": "同事",
           "hanzi": "好的，我已经准备了一些问题。",
-          "pinyin": "Hǎo de， wó yǐ jīng zhǔn bèi le yì xiē wèn tí。"
+          "pinyin": "Hǎo de， wó yǐ jīng zhǔn bèi le yì xiē wèn tí。",
+          "meaningVi": "Vâng, em đã chuẩn bị một số câu hỏi rồi."
         },
         {
           "speaker": "杨同乐",
           "hanzi": "很好，既然出差时间不长，就要安排好时间，多获得有用的信息。",
-          "pinyin": "Hén hǎo， jì rán chū chāi shí jiān bù cháng， jiù yào ān pái hǎo shí jiān， duō huò dé yǒu yòng de xìn xī。"
+          "pinyin": "Hén hǎo， jì rán chū chāi shí jiān bù cháng， jiù yào ān pái hǎo shí jiān， duō huò dé yǒu yòng de xìn xī。",
+          "meaningVi": "Tốt lắm. Đã biết thời gian công tác không dài thì phải sắp xếp cho hợp lý để thu được nhiều thông tin hữu ích."
         }
       ],
       "words": [
@@ -216,37 +251,55 @@
       "page": 76,
       "grammar": {
         "form": "拿…来说",
-        "explanation": "Lấy một đối tượng cụ thể làm ví dụ."
+        "explanation": "Lấy một đối tượng cụ thể làm ví dụ.",
+        "structure": "拿 + trường hợp cụ thể + 来说，nhận xét",
+        "usage": "Sau 拿 có thể là một việc như 和客户交流. Cụm này đưa ra ví dụ minh họa cho những khó khăn vừa nhắc tới.",
+        "markers": [
+          "拿和客户交流来说"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "拿今天的会议＿＿，准备工作就用了两天。",
+          "answer": "来说",
+          "meaningVi": "Lấy cuộc họp hôm nay làm ví dụ, riêng việc chuẩn bị đã mất hai ngày."
+        }
       },
       "summaryVi": "Sau nhiều lần khảo sát, người đồng nghiệp nhận ra mỗi nhóm khách hàng quan tâm đến những điểm khác nhau và điều chỉnh cách giới thiệu sản phẩm.",
       "lines": [
         {
           "hanzi": "前段时间，杨同乐的同事谈成了一笔不错的生意。",
-          "pinyin": "Qián duàn shí jiān， Yáng Tóng lè de tóng shì tán chéng le yì bǐ bú cuò de shēng yì。"
+          "pinyin": "Qián duàn shí jiān， Yáng Tóng lè de tóng shì tán chéng le yì bǐ bú cuò de shēng yì。",
+          "meaningVi": "Cách đây ít lâu, đồng nghiệp của Dương Đồng Lạc đã đàm phán thành công một thương vụ khá tốt."
         },
         {
           "hanzi": "刚开始，这位同事也遇到了一些困难。",
-          "pinyin": "Gāng kāi shǐ， zhè wèi tóng shì yě yù dào le yì xiē kùn nán。"
+          "pinyin": "Gāng kāi shǐ， zhè wèi tóng shì yě yù dào le yì xiē kùn nán。",
+          "meaningVi": "Ban đầu, cô đồng nghiệp này cũng gặp một số khó khăn."
         },
         {
           "hanzi": "拿和客户交流来说，虽然她能把产品的优缺点说得很清楚，但实际效果并不理想。",
-          "pinyin": "Ná hé kè hù jiāo liú lái shuō， suī rán tā néng bá chán pǐn de yōu quē diǎn shuō dé hěn qīng chǔ， dàn shí jì xiào guǒ bìng bù lí xiǎng。"
+          "pinyin": "Ná hé kè hù jiāo liú lái shuō， suī rán tā néng bá chán pǐn de yōu quē diǎn shuō dé hěn qīng chǔ， dàn shí jì xiào guǒ bìng bù lí xiǎng。",
+          "meaningVi": "Lấy việc trao đổi với khách hàng làm ví dụ, tuy cô có thể trình bày rất rõ ưu và nhược điểm của sản phẩm, hiệu quả thực tế vẫn không như mong muốn."
         },
         {
           "hanzi": "杨同乐告诉她，这是因为她介绍的方式都一样。",
-          "pinyin": "Yáng Tóng lè gào sù tā， zhè shì yīn wèi tā jiè shào de fāng shì dōu yí yàng。"
+          "pinyin": "Yáng Tóng lè gào sù tā， zhè shì yīn wèi tā jiè shào de fāng shì dōu yí yàng。",
+          "meaningVi": "Dương Đồng Lạc nói với cô rằng nguyên nhân là lần nào cô cũng giới thiệu theo cùng một cách."
         },
         {
           "hanzi": "其实，不同年龄、不同性别的客户对产品的关注点是不一样的。",
-          "pinyin": "Qí shí， bù tóng nián líng、 bù tóng xìng bié de kè hù duì chán pǐn de guān zhù diǎn shì bù yí yàng de。"
+          "pinyin": "Qí shí， bù tóng nián líng、 bù tóng xìng bié de kè hù duì chán pǐn de guān zhù diǎn shì bù yí yàng de。",
+          "meaningVi": "Thực ra khách hàng ở độ tuổi và giới tính khác nhau quan tâm đến những điểm khác nhau của sản phẩm."
         },
         {
           "hanzi": "于是，这位同事又认真地进行了几次市场调查，了解不同客户的想法。",
-          "pinyin": "Yú shì， zhè wèi tóng shì yòu rèn zhēn dì jìn xíng le jǐ cì shì chǎng diào chá， liáo jiě bù tóng kè hù de xiáng fǎ。"
+          "pinyin": "Yú shì， zhè wèi tóng shì yòu rèn zhēn dì jìn xíng le jǐ cì shì chǎng diào chá， liáo jiě bù tóng kè hù de xiáng fǎ。",
+          "meaningVi": "Thế là cô đồng nghiệp ấy lại tiến hành thêm vài đợt khảo sát thị trường thật kỹ để tìm hiểu suy nghĩ của từng nhóm khách hàng."
         },
         {
           "hanzi": "后来她在面对不同客户时，能根据他们的情况介绍产品，效果一下就好了很多。",
-          "pinyin": "Hòu lái tā zài miàn duì bù tóng kè hù shí， néng gēn jù tā men de qíng kuàng jiè shào chán pǐn， xiào guǒ yí xià jiù hǎo le hěn duō。"
+          "pinyin": "Hòu lái tā zài miàn duì bù tóng kè hù shí， néng gēn jù tā men de qíng kuàng jiè shào chán pǐn， xiào guǒ yí xià jiù hǎo le hěn duō。",
+          "meaningVi": "Về sau, khi gặp những khách hàng khác nhau, cô đã biết dựa vào hoàn cảnh của họ để giới thiệu sản phẩm. Hiệu quả lập tức tốt hơn nhiều."
         }
       ],
       "words": [
@@ -317,33 +370,50 @@
       "page": 78,
       "grammar": {
         "form": "主语 + 使 + 宾语 + 动词短语",
-        "explanation": "Chủ thể khiến người hoặc vật khác thực hiện hành động hay thay đổi trạng thái."
+        "explanation": "Chủ thể khiến người hoặc vật khác thực hiện hành động hay thay đổi trạng thái.",
+        "structure": "Nguyên nhân + 使 + đối tượng + kết quả",
+        "usage": "使 có nghĩa “khiến”. Đối tượng sau 使 đồng thời là chủ thể của cụm vị ngữ phía sau, ở đây là 自己的发展 chịu ảnh hưởng.",
+        "markers": [
+          "使自己的发展受到影响"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "这次调查＿＿我们更了解顾客的想法。",
+          "answer": "使",
+          "meaningVi": "Cuộc khảo sát này giúp chúng tôi hiểu rõ hơn suy nghĩ của khách hàng."
+        }
       },
       "summaryVi": "Người mới đi làm cần thời gian thích nghi, tích lũy kinh nghiệm, học cách quản lý và giao tiếp hiệu quả với đồng nghiệp.",
       "lines": [
         {
           "hanzi": "有的年轻人经常换工作，总觉得下一份工作会更好。",
-          "pinyin": "Yǒu de nián qīng rén jīng cháng huàn gōng zuò， zǒng jué de xià yí fèn gōng zuò huì gèng hǎo。"
+          "pinyin": "Yǒu de nián qīng rén jīng cháng huàn gōng zuò， zǒng jué de xià yí fèn gōng zuò huì gèng hǎo。",
+          "meaningVi": "Một số bạn trẻ thường xuyên đổi việc, lúc nào cũng nghĩ công việc tiếp theo sẽ tốt hơn."
         },
         {
           "hanzi": "但是，适应新工作往往需要比较长的时间。",
-          "pinyin": "Dàn shì， shì yìng xīn gōng zuò wáng wǎng xū yào bǐ jiào cháng de shí jiān。"
+          "pinyin": "Dàn shì， shì yìng xīn gōng zuò wáng wǎng xū yào bǐ jiào cháng de shí jiān。",
+          "meaningVi": "Nhưng thích nghi với công việc mới thường cần khá nhiều thời gian."
         },
         {
           "hanzi": "如果总是换工作，不但很难积累经验，还可能会使自己的发展受到影响。",
-          "pinyin": "Rú guó zǒng shì huàn gōng zuò， bú dàn hěn nán jī lěi jīng yàn， hái kě néng huì shǐ zì jǐ de fā zhǎn shòu dào yíng xiǎng。"
+          "pinyin": "Rú guó zǒng shì huàn gōng zuò， bú dàn hěn nán jī lěi jīng yàn， hái kě néng huì shǐ zì jǐ de fā zhǎn shòu dào yíng xiǎng。",
+          "meaningVi": "Nếu cứ đổi việc thì không những khó tích lũy kinh nghiệm mà còn có thể khiến sự phát triển của bản thân bị ảnh hưởng."
         },
         {
           "hanzi": "我认为，年轻人刚进入社会时，不能只关心工资的高低，更要重视学习。",
-          "pinyin": "Wǒ rèn wéi， nián qīng rén gāng jìn rù shè huì shí， bù néng zhī guān xīn gōng zī de gāo dī， gèng yào zhòng shì xué xí。"
+          "pinyin": "Wǒ rèn wéi， nián qīng rén gāng jìn rù shè huì shí， bù néng zhī guān xīn gōng zī de gāo dī， gèng yào zhòng shì xué xí。",
+          "meaningVi": "Theo tôi, khi mới bước vào đời, người trẻ không thể chỉ quan tâm lương cao hay thấp mà càng phải coi trọng việc học."
         },
         {
           "hanzi": "比如，学习课本中没有的专业知识，了解公司的管理方式，学会和同事有效交流，等等。",
-          "pinyin": "Bǐ rú， xué xí kè běn zhōng méi yǒu de zhuān yè zhī shí， liáo jiě gōng sī de guán lǐ fàng shì， xué huì hé tóng shì yǒu xiào jiāo liú， déng děng。"
+          "pinyin": "Bǐ rú， xué xí kè běn zhōng méi yǒu de zhuān yè zhī shí， liáo jiě gōng sī de guán lǐ fàng shì， xué huì hé tóng shì yǒu xiào jiāo liú， déng děng。",
+          "meaningVi": "Chẳng hạn, học kiến thức chuyên môn không có trong sách, tìm hiểu cách quản lý của công ty, học cách trao đổi hiệu quả với đồng nghiệp, v.v."
         },
         {
           "hanzi": "只有把这些基础打好，提高工作能力，今后才会有更好的发展机会。",
-          "pinyin": "Zhí yóu bǎ zhè xiē jī chú dá hǎo， tí gāo gōng zuò néng lì， jīn hòu cái huì yǒu gèng hǎo de fā zhǎn jī huì。"
+          "pinyin": "Zhí yóu bǎ zhè xiē jī chú dá hǎo， tí gāo gōng zuò néng lì， jīn hòu cái huì yǒu gèng hǎo de fā zhǎn jī huì。",
+          "meaningVi": "Chỉ khi xây dựng vững những nền tảng này và nâng cao năng lực làm việc thì sau này mới có cơ hội phát triển tốt hơn."
         }
       ],
       "words": [
@@ -405,5 +475,118 @@
       }
     }
   ],
-  "titlePinyin": "Zài gōng zuò zhōng xué xí"
+  "titlePinyin": "Zài gōng zuò zhōng xué xí",
+  "goals": [
+    "Trao đổi về công việc thường ngày và cách sắp xếp công việc.",
+    "Kể lại kinh nghiệm làm việc và đề xuất hướng phát triển nghề nghiệp.",
+    "Tìm hiểu cách học hỏi và tích lũy kinh nghiệm tại nơi làm việc."
+  ],
+  "warmup": {
+    "choices": [
+      "市场",
+      "想法",
+      "打扰",
+      "谈",
+      "计划",
+      "出差"
+    ],
+    "answers": [
+      2,
+      5,
+      1,
+      3,
+      4,
+      0
+    ],
+    "prompts": [
+      {
+        "hanzi": "你想做什么工作？为什么？",
+        "meaningVi": "Bạn muốn làm công việc gì? Vì sao?"
+      },
+      {
+        "hanzi": "开始工作时，你需要准备什么？",
+        "meaningVi": "Bạn cần chuẩn bị những gì khi bắt đầu đi làm?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      79,
+      80
+    ],
+    "banks": [
+      {
+        "choices": [
+          "改",
+          "想法",
+          "便于",
+          "打扰",
+          "及时"
+        ],
+        "questions": [
+          "发现问题以后，我们要~解决。",
+          "不好意思，这么晚还来~您休息。",
+          "我刚才把家属地址写错了，可以~一下吗？",
+          "他和同事交流了一下，了解了大家的~。",
+          "老师把学习材料放到了网上，~学生们复习。"
+        ],
+        "answers": [
+          4,
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "choices": [
+          "一下",
+          "基础",
+          "优点",
+          "效果",
+          "管理"
+        ],
+        "questions": [
+          "A：听说你最近一直坚持跑步。\nB：是的，我觉得~很好，身体比以前好多了。",
+          "A：经理为什么让小王去做市场调查？\nB：经理说他的~是很会和别人交流。",
+          "A：我想学好中文，有什么建议吗？\nB：刚开始的时候别太着急，先把~打好。",
+          "A：你在大学学的是什么专业？\nB：我学的是酒店~专业，现在在一家酒店工作。",
+          "A：您讲得真好，讲完我~就明白了。谢谢您！\nB：别客气，还有不懂的就来问我。"
+        ],
+        "answers": [
+          3,
+          2,
+          1,
+          4,
+          0
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "按计划完成了任务",
+        "也积累了不少经验",
+        "去客户公司做市场调查",
+        "了解他们对产品的看法"
+      ],
+      "text": "上周，小张接到经理的任务，~。她和一些客户交流了一下，~。有的客户觉得价格有点儿高，有的客户更关心产品好用不好用。昨天，小张按照客户的年龄和性别，写好了调查结果，并交给了经理，~。通过这次调查，她对客户的想法有了更多了解，~。",
+      "answers": [
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    "pictures": [
+      "调查",
+      "能力",
+      "细心"
+    ],
+    "examples": [
+      "她正在做市场调查。",
+      "他很有能力，大家都喜欢跟他一起工作。",
+      "这个孩子做题时非常细心。"
+    ],
+    "editorNote": "Bốn phương án tiếng Việt trong sách được chuyển sang tiếng Trung để điền liền mạch vào đoạn văn."
+  }
 }

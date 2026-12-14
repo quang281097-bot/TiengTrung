@@ -10,38 +10,55 @@
       "page": 2,
       "grammar": {
         "form": "任何",
-        "explanation": "Bất kỳ ai hay điều gì, thường đi với 都 hoặc 也."
+        "explanation": "Bất kỳ ai hay điều gì, thường đi với 都 hoặc 也.",
+        "structure": "任何 + danh từ + 都 / 也 + vị ngữ",
+        "usage": "任何问题 bao gồm cả những câu hỏi nhỏ. 都 đứng trước 可以, nhấn mạnh trường hợp nào cũng có thể tìm cô.",
+        "markers": [
+          "任何"
+        ],
+        "lineIndex": 5,
+        "drill": {
+          "prompt": "有＿＿问题都可以问我。",
+          "answer": "任何",
+          "meaningVi": "Có bất cứ thắc mắc nào bạn đều có thể hỏi tôi."
+        }
       },
       "summaryVi": "Gia Nguyệt và Thiên Trung nộp hộ chiếu, thị thực và giấy báo nhập học. Cô giáo trao thẻ sinh viên, hẹn thứ Hai tuần sau bắt đầu học và dặn học thử hai tuần rồi mới chọn môn trên mạng.",
       "lines": [
         {
           "speaker": "老师",
           "hanzi": "你们好，欢迎来到中国留学！请把护照、签证和入学通知书给我。",
-          "pinyin": "Nǐ men hǎo， huān yíng lái dào zhōng guó liú xué！ Qíng bǎ hù zhào、 qiān zhèng hé rù xué tōng zhī shū géi wǒ。"
+          "pinyin": "Nǐ men hǎo， huān yíng lái dào zhōng guó liú xué！ Qíng bǎ hù zhào、 qiān zhèng hé rù xué tōng zhī shū géi wǒ。",
+          "meaningVi": "Chào các em, hoan nghênh các em đến Trung Quốc du học! Cho cô xem hộ chiếu, thị thực và giấy báo nhập học nhé."
         },
         {
           "speaker": "白家月",
           "hanzi": "好的。这是我们的证件和材料。",
-          "pinyin": "Hǎo de。 Zhè shì wǒ men de zhèng jiàn hé cái liào。"
+          "pinyin": "Hǎo de。 Zhè shì wǒ men de zhèng jiàn hé cái liào。",
+          "meaningVi": "Vâng ạ. Đây là giấy tờ và hồ sơ của chúng em."
         },
         {
           "hanzi": "（几分钟后。）",
-          "pinyin": "（jǐ fēn zhōng hòu。）"
+          "pinyin": "（jǐ fēn zhōng hòu。）",
+          "meaningVi": "(Vài phút sau.)"
         },
         {
           "speaker": "老师",
           "hanzi": "办好了，这是你们的学生证，下周一开始上课。先试听两周，然后在网上选课。",
-          "pinyin": "Bàn hǎo le， zhè shì nǐ men de xué sheng zhèng， xià zhōu yī kāi shǐ shàng kè。 Xiān shì tīng liǎng zhōu， rán hòu zài wǎng shàng xuǎn kè。"
+          "pinyin": "Bàn hǎo le， zhè shì nǐ men de xué sheng zhèng， xià zhōu yī kāi shǐ shàng kè。 Xiān shì tīng liǎng zhōu， rán hòu zài wǎng shàng xuǎn kè。",
+          "meaningVi": "Xong rồi, đây là thẻ sinh viên của các em. Thứ Hai tuần sau bắt đầu học. Các em học thử hai tuần trước, sau đó đăng ký môn học trên mạng."
         },
         {
           "speaker": "白家月、陈天中",
           "hanzi": "谢谢老师。",
-          "pinyin": "Xiè xie lǎo shī。"
+          "pinyin": "Xiè xie lǎo shī。",
+          "meaningVi": "Chúng em cảm ơn cô."
         },
         {
           "speaker": "老师",
           "hanzi": "不客气，你们以后有任何问题都可以来找我。",
-          "pinyin": "Bú kè qi， nǐ men yǐ hòu yǒu rèn hé wèn tí dōu ké yǐ lái zháo wǒ。"
+          "pinyin": "Bú kè qi， nǐ men yǐ hòu yǒu rèn hé wèn tí dōu ké yǐ lái zháo wǒ。",
+          "meaningVi": "Không có gì. Sau này có bất cứ thắc mắc nào, các em cứ đến gặp cô."
         }
       ],
       "words": [
@@ -97,39 +114,57 @@
       "page": 4,
       "grammar": {
         "form": "要是…就…",
-        "explanation": "Nêu giả thiết ở vế đầu và kết quả ở vế sau."
+        "explanation": "Nêu giả thiết ở vế đầu và kết quả ở vế sau.",
+        "structure": "要是 + điều kiện，就 + kết quả",
+        "usage": "Việc nhận học bổng chưa chắc xảy ra. 要是 mở ra giả thiết ấy, còn 就能 giới thiệu điều có thể làm được khi giả thiết thành hiện thực.",
+        "markers": [
+          "要是",
+          "就能"
+        ],
+        "lineIndex": 4,
+        "drill": {
+          "prompt": "＿＿明天不下雨，我们就去爬山。",
+          "answer": "要是",
+          "meaningVi": "Nếu ngày mai trời không mưa thì chúng ta đi leo núi."
+        }
       },
       "summaryVi": "Hai bạn tham quan khuôn viên trường. Sinh viên có kết quả học tập tốt và thể hiện tốt có cơ hội nhận học bổng để giảm áp lực tài chính.",
       "lines": [
         {
           "speaker": "陈天中",
           "hanzi": "你看，咱们的校园真大！有图书馆、体育馆、超市，还有好几个食堂。",
-          "pinyin": "Nǐ kàn， zán men de xiào yuán zhēn dà！ Yǒu tú shū guǎn、 tǐ yù guǎn、 chāo shì， hái yóu háo jǐ gè shí táng。"
+          "pinyin": "Nǐ kàn， zán men de xiào yuán zhēn dà！ Yǒu tú shū guǎn、 tǐ yù guǎn、 chāo shì， hái yóu háo jǐ gè shí táng。",
+          "meaningVi": "Cậu nhìn xem, khuôn viên trường mình rộng thật! Có thư viện, nhà thi đấu, siêu thị, còn có cả mấy nhà ăn nữa."
         },
         {
           "speaker": "白家月",
           "hanzi": "是啊，我觉得学校就像一座小城市，什么都有，方便极了。",
-          "pinyin": "Shì a， wǒ jué de xué xiào jiù xiàng yí zuò xiǎo chéng shì， shén me dōu yǒu， fāng biàn jí le。"
+          "pinyin": "Shì a， wǒ jué de xué xiào jiù xiàng yí zuò xiǎo chéng shì， shén me dōu yǒu， fāng biàn jí le。",
+          "meaningVi": "Ừ, tớ thấy trường như một thành phố thu nhỏ ấy, thứ gì cũng có, tiện vô cùng."
         },
         {
           "speaker": "陈天中",
           "hanzi": "刚才老师说，咱们可以申请奖学金，你了解过吗？",
-          "pinyin": "Gāng cái lǎo shī shuō， zán men ké yǐ shēn qíng jiǎng xué jīn， ní liáo jiě guò ma？"
+          "pinyin": "Gāng cái lǎo shī shuō， zán men ké yǐ shēn qíng jiǎng xué jīn， ní liáo jiě guò ma？",
+          "meaningVi": "Lúc nãy cô nói chúng mình có thể xin học bổng. Cậu đã tìm hiểu chưa?"
         },
         {
           "speaker": "白家月",
           "hanzi": "我听说过一点儿，好像成绩好、表现好的学生都有机会获得奖学金。",
-          "pinyin": "Wǒ tīng shuō guò yì diǎnr， hǎo xiàng chéng jì hǎo、 biǎo xiàn hǎo de xué sheng dōu yǒu jī huì huò dé jiǎng xué jīn。"
+          "pinyin": "Wǒ tīng shuō guò yì diǎnr， hǎo xiàng chéng jì hǎo、 biǎo xiàn hǎo de xué sheng dōu yǒu jī huì huò dé jiǎng xué jīn。",
+          "meaningVi": "Tớ có nghe qua một chút. Hình như sinh viên có thành tích học tập và rèn luyện tốt đều có cơ hội nhận học bổng."
         },
         {
           "speaker": "陈天中",
           "hanzi": "那太好了，要是申请到奖学金，就能减轻不少经济压力。",
-          "pinyin": "Nà tài hǎo le， yào shi shēn qǐng dào jiǎng xué jīn， jiù néng jiǎn qīng bù shǎo jīng jì yā lì。"
+          "pinyin": "Nà tài hǎo le， yào shi shēn qǐng dào jiǎng xué jīn， jiù néng jiǎn qīng bù shǎo jīng jì yā lì。",
+          "meaningVi": "Thế thì tốt quá! Nếu xin được học bổng thì sẽ giảm bớt được khá nhiều áp lực tài chính."
         },
         {
           "speaker": "白家月",
           "hanzi": "没错，我们一起加油吧！",
-          "pinyin": "Méi cuò， wǒ men yì qǐ jiā yóu ba！"
+          "pinyin": "Méi cuò， wǒ men yì qǐ jiā yóu ba！",
+          "meaningVi": "Đúng thế, chúng mình cùng cố gắng nhé!"
         }
       ],
       "words": [
@@ -205,29 +240,45 @@
       "page": 6,
       "grammar": {
         "form": "随着",
-        "explanation": "Đặt trước một sự thay đổi để nói điều gì thay đổi theo."
+        "explanation": "Đặt trước một sự thay đổi để nói điều gì thay đổi theo.",
+        "structure": "随着 + sự thay đổi，chủ ngữ + 越来越…",
+        "usage": "Sau 随着 là quá trình phát triển của Trung Quốc. Vế sau nêu xu hướng diễn ra cùng lúc, ở đây là số sinh viên tăng dần.",
+        "markers": [
+          "随着"
+        ],
+        "lineIndex": 0,
+        "drill": {
+          "prompt": "＿＿天气变暖，公园里的人越来越多了。",
+          "answer": "随着",
+          "meaningVi": "Trời ấm dần, người đến công viên cũng ngày càng đông."
+        }
       },
       "summaryVi": "Du học sinh có thể học tiếng Trung trước khi chọn chuyên ngành. Việc học tập, nghiên cứu và tham gia hoạt động cùng sinh viên Trung Quốc giúp họ thích nghi nhanh hơn.",
       "lines": [
         {
           "hanzi": "随着中国的发展，越来越多的外国学生来到中国的大学学习。",
-          "pinyin": "Suí zhe zhōng guó de fā zhǎn， yuè lái yuè duō de wài guó xué sheng lái dào zhōng guó de dà xué xué xí。"
+          "pinyin": "Suí zhe zhōng guó de fā zhǎn， yuè lái yuè duō de wài guó xué sheng lái dào zhōng guó de dà xué xué xí。",
+          "meaningVi": "Cùng với sự phát triển của Trung Quốc, ngày càng có nhiều sinh viên nước ngoài đến học tại các trường đại học ở Trung Quốc."
         },
         {
           "hanzi": "他们可以先上一年的中文课程，然后根据自己的兴趣和需要选择专业。",
-          "pinyin": "Tā men ké yǐ xiān shàng yì nián de zhōng wén kè chéng， rán hòu gēn jù zì jǐ de xìng qù hé xū yào xuǎn zé zhuān yè。"
+          "pinyin": "Tā men ké yǐ xiān shàng yì nián de zhōng wén kè chéng， rán hòu gēn jù zì jǐ de xìng qù hé xū yào xuǎn zé zhuān yè。",
+          "meaningVi": "Họ có thể học tiếng Trung một năm trước, sau đó chọn chuyên ngành theo sở thích và nhu cầu của mình."
         },
         {
           "hanzi": "除了读本科课程，他们还可以申请读硕士研究生或者博士研究生。",
-          "pinyin": "Chú le dú běn kē kè chéng， tā men hái ké yǐ shēn qǐng dú shuò shì yán jiū shēng huò zhě bó shì yán jiū shēng。"
+          "pinyin": "Chú le dú běn kē kè chéng， tā men hái ké yǐ shēn qǐng dú shuò shì yán jiū shēng huò zhě bó shì yán jiū shēng。",
+          "meaningVi": "Ngoài chương trình đại học, họ còn có thể đăng ký học thạc sĩ hoặc tiến sĩ."
         },
         {
           "hanzi": "在大学里，外国学生可以和中国学生一起学习、做研究、参加校园活动。",
-          "pinyin": "Zài dà xué lǐ， wài guó xué sheng ké yǐ hé zhōng guó xué sheng yì qǐ xué xí、 zuò yán jiū、 cān jiā xiào yuán huó dòng。"
+          "pinyin": "Zài dà xué lǐ， wài guó xué sheng ké yǐ hé zhōng guó xué sheng yì qǐ xué xí、 zuò yán jiū、 cān jiā xiào yuán huó dòng。",
+          "meaningVi": "Ở trường đại học, sinh viên nước ngoài có thể cùng sinh viên Trung Quốc học tập, nghiên cứu và tham gia các hoạt động trong trường."
         },
         {
           "hanzi": "通过这些交流，外国学生能更快地适应中国的大学生活。",
-          "pinyin": "Tōng guò zhè xiē jiāo liú， wài guó xué sheng néng gèng kuài dì shì yìng zhōng guó de dà xué sheng huó。"
+          "pinyin": "Tōng guò zhè xiē jiāo liú， wài guó xué sheng néng gèng kuài dì shì yìng zhōng guó de dà xué sheng huó。",
+          "meaningVi": "Những dịp giao lưu ấy giúp sinh viên nước ngoài thích nghi nhanh hơn với cuộc sống đại học ở Trung Quốc."
         }
       ],
       "words": [
@@ -308,29 +359,46 @@
       "page": 8,
       "grammar": {
         "form": "一方面…另一方面…",
-        "explanation": "Trình bày hai mặt của cùng một vấn đề."
+        "explanation": "Trình bày hai mặt của cùng một vấn đề.",
+        "structure": "Chủ ngữ + 一方面…，另一方面…",
+        "usage": "Hai vế song song cùng trả lời câu hỏi đi du học để làm gì. Có thể dùng 也 ở vế sau để bổ sung mục đích thứ hai.",
+        "markers": [
+          "一方面",
+          "另一方面"
+        ],
+        "lineIndex": 4,
+        "drill": {
+          "prompt": "学中文一方面是为了工作，＿＿是为了旅行。",
+          "answer": "另一方面",
+          "meaningVi": "Tôi học tiếng Trung một phần để làm việc, một phần để đi du lịch."
+        }
       },
       "summaryVi": "Thiên Trung quan tâm đến kinh tế và thương mại quốc tế. An Ni muốn học giáo dục Hán ngữ quốc tế để trở thành giáo viên.",
       "lines": [
         {
           "hanzi": "很多外国学生来中国学习以前，就已经想好了自己的发展方向。",
-          "pinyin": "Hěn duō wài guó xué sheng lái zhōng guó xué xí yǐ qián， jiù yǐ jīng xiáng hǎo le zì jǐ de fā zhǎn fāng xiàng。"
+          "pinyin": "Hěn duō wài guó xué sheng lái zhōng guó xué xí yǐ qián， jiù yǐ jīng xiáng hǎo le zì jǐ de fā zhǎn fāng xiàng。",
+          "meaningVi": "Nhiều sinh viên nước ngoài đã xác định rõ hướng phát triển của mình từ trước khi đến Trung Quốc học."
         },
         {
           "hanzi": "有人对经济感兴趣，希望将来在国际公司工作；有人喜欢学医，打算回国后当一名医生；还有人对教育有热情，想要成为一名教师。",
-          "pinyin": "Yǒu rén duì jīng jì gǎn xìng qù， xī wàng jiāng lái zài guó jì gōng sī gōng zuò； yǒu rén xǐ huan xué yī， dǎ suàn huí guó hòu dāng yì míng yī shēng； hái yǒu rén duì jiào yù yǒu rè qíng， xiǎng yào chéng wéi yì míng jiào shī。"
+          "pinyin": "Yǒu rén duì jīng jì gǎn xìng qù， xī wàng jiāng lái zài guó jì gōng sī gōng zuò； yǒu rén xǐ huan xué yī， dǎ suàn huí guó hòu dāng yì míng yī shēng； hái yǒu rén duì jiào yù yǒu rè qíng， xiǎng yào chéng wéi yì míng jiào shī。",
+          "meaningVi": "Có người thích kinh tế, mong sau này làm việc ở công ty quốc tế. Có người thích học y, dự định về nước làm bác sĩ. Cũng có người đam mê giáo dục, muốn trở thành giáo viên."
         },
         {
           "hanzi": "陈天中想选择跟经济有关的专业，希望通过学习，了解更多国际贸易方面的知识。",
-          "pinyin": "Chén Tiān zhōng xiáng xuǎn zé gēn jīng jì yǒu guān de zhuān yè， xī wàng tōng guò xué xí， liáo jiě gèng duō guó jì mào yì fāng miàn de zhī shi。"
+          "pinyin": "Chén Tiān zhōng xiáng xuǎn zé gēn jīng jì yǒu guān de zhuān yè， xī wàng tōng guò xué xí， liáo jiě gèng duō guó jì mào yì fāng miàn de zhī shi。",
+          "meaningVi": "Trần Thiên Trung muốn chọn ngành liên quan đến kinh tế. Cậu mong qua việc học sẽ biết thêm về thương mại quốc tế."
         },
         {
           "hanzi": "安妮以后想做一名中文老师，所以要选择国际中文教育专业。",
-          "pinyin": "Ān nī yǐ hòu xiǎng zuò yì míng zhōng wén lǎo shī， suó yǐ yào xuǎn zé guó jì zhōng wén jiào yù zhuān yè。"
+          "pinyin": "Ān nī yǐ hòu xiǎng zuò yì míng zhōng wén lǎo shī， suó yǐ yào xuǎn zé guó jì zhōng wén jiào yù zhuān yè。",
+          "meaningVi": "An Ni muốn làm giáo viên tiếng Trung nên sẽ chọn ngành Giáo dục tiếng Trung quốc tế."
         },
         {
           "hanzi": "对他们来说，来到中国留学，一方面是为了学习语言和知识，另一方面也是为将来的工作和生活做准备。",
-          "pinyin": "Duì tā men lái shuō， lái dào zhōng guó liú xué， yì fāng miàn shì wèi le xué xí yǔ yán hé zhī shi， lìng yì fāng miàn yě shì wèi jiāng lái de gōng zuò hé shēng huó zuò zhǔn bèi。"
+          "pinyin": "Duì tā men lái shuō， lái dào zhōng guó liú xué， yì fāng miàn shì wèi le xué xí yǔ yán hé zhī shi， lìng yì fāng miàn yě shì wèi jiāng lái de gōng zuò hé shēng huó zuò zhǔn bèi。",
+          "meaningVi": "Với họ, đến Trung Quốc du học một mặt là để học ngôn ngữ và kiến thức, mặt khác cũng là để chuẩn bị cho công việc và cuộc sống sau này."
         }
       ],
       "words": [
@@ -397,5 +465,118 @@
       }
     }
   ],
-  "titlePinyin": "Wǒ men lái zhōng guó xué xí le"
+  "titlePinyin": "Wǒ men lái zhōng guó xué xí le",
+  "goals": [
+    "Nghe hiểu và trao đổi về thủ tục nhập học, xin học bổng.",
+    "Nói hoặc viết về lý do chọn ngành và định hướng nghề nghiệp.",
+    "Tìm hiểu việc học và sinh hoạt của du học sinh ở đại học Trung Quốc."
+  ],
+  "warmup": {
+    "choices": [
+      "证件",
+      "博士",
+      "食堂",
+      "材料",
+      "教师",
+      "加油"
+    ],
+    "answers": [
+      4,
+      2,
+      5,
+      3,
+      0,
+      1
+    ],
+    "prompts": [
+      {
+        "hanzi": "到中国留学，需要准备什么证件和材料？",
+        "meaningVi": "Để du học Trung Quốc, cần chuẩn bị giấy tờ và hồ sơ gì?"
+      },
+      {
+        "hanzi": "你打算学习什么专业？为什么？",
+        "meaningVi": "Bạn định học chuyên ngành gì? Vì sao?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      9,
+      10
+    ],
+    "banks": [
+      {
+        "choices": [
+          "入学",
+          "签证",
+          "获得",
+          "专业",
+          "食堂"
+        ],
+        "questions": [
+          "她~了三年的奖学金，高兴极了。",
+          "我是2024年~的，学的是国际经济专业。",
+          "我打算考研究生，提高自己的~水平。",
+          "咱们晚上别去~吃饭了，我请你出去吃饭吧。",
+          "王经理今天下午去办~了，您明天再来找他吧。"
+        ],
+        "answers": [
+          2,
+          0,
+          3,
+          4,
+          1
+        ]
+      },
+      {
+        "choices": [
+          "加油",
+          "研究",
+          "活动",
+          "任何",
+          "将来"
+        ],
+        "questions": [
+          "A：你~想做什么工作？\nB：我想在国际公司工作，有更多的发展机会。",
+          "A：你为什么选择这门课程？\nB：因为我想认真~中国的历史和文化。",
+          "A：今天下午公司有~，我晚点儿回家。\nB：好。大概几点结束？需要我去接你吗？",
+          "A：你们要去哪儿？\nB：我们要去给参加比赛的同学~，你去吗？",
+          "A：你们这次旅游怎么样？\nB：虽然天气不太好，但是和朋友在一起，做~事情都很有意思。"
+        ],
+        "answers": [
+          4,
+          1,
+          2,
+          0,
+          3
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "也会觉得有一些压力",
+        "她除了复习大学学过的课程",
+        "她决定参加硕士研究生考试",
+        "希望拿到研究生的入学通知书"
+      ],
+      "text": "李雪还有一年就本科毕业了，~。为了准备考试，~，还读了一些新的专业书，希望更多地了解这方面的知识。有时候她学习的时间很长，~，但是她还是坚持每天学习。随着考试的时间越来越近，李雪也更努力地复习，~，在新的学校里继续学习更多知识。",
+      "answers": [
+        2,
+        1,
+        0,
+        3
+      ]
+    },
+    "pictures": [
+      "申请",
+      "通知",
+      "压力"
+    ],
+    "examples": [
+      "她正在填写奖学金申请表。",
+      "男孩把通知贴在墙上。",
+      "工作太多了，他感到压力很大。"
+    ],
+    "editorNote": "Ở câu 9, thêm 给 trước người được cổ vũ để làm rõ cấu trúc 给……加油."
+  }
 }

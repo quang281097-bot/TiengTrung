@@ -10,39 +10,56 @@
       "page": 63,
       "grammar": {
         "form": "把 + 宾语 + 动词 + 了",
-        "explanation": "Diễn tả hành động đã xử lý xong đối tượng."
+        "explanation": "Diễn tả hành động đã xử lý xong đối tượng.",
+        "structure": "Chủ ngữ + 把 + đối tượng xác định + động từ + 了",
+        "usage": "Đưa vé máy bay và phòng đã đặt lên trước động từ để nhấn mạnh cách xử lý. 已经 đứng trước 把, còn 了 đánh dấu việc hủy đã hoàn tất.",
+        "markers": [
+          "把机票和酒店取消了"
+        ],
+        "lineIndex": 3,
+        "drill": {
+          "prompt": "她把明天的会议取消＿＿。",
+          "answer": "了",
+          "meaningVi": "Cô ấy đã hủy cuộc họp ngày mai."
+        }
       },
       "summaryVi": "Gia Nguyệt hoãn chuyến đi Nam Kinh vì trường đột xuất thông báo có bài thi. Cô đã hủy vé máy bay và phòng khách sạn.",
       "lines": [
         {
           "speaker": "王一雪",
           "hanzi": "家月，周末你还打算去南京旅游吗？我去年去过那里，可以给你介绍一下。",
-          "pinyin": "Jiā yuè， zhōu mò nǐ hái dǎ suàn qù nán jīng lǚ yóu ma？ Wǒ qù nián qù guò nà lǐ， ké yí géi nǐ jiè shào yí xià。"
+          "pinyin": "Jiā yuè， zhōu mò nǐ hái dǎ suàn qù nán jīng lǚ yóu ma？ Wǒ qù nián qù guò nà lǐ， ké yí géi nǐ jiè shào yí xià。",
+          "meaningVi": "Gia Nguyệt, cuối tuần em vẫn định đi Nam Kinh du lịch chứ? Năm ngoái chị đến đó rồi, có thể giới thiệu cho em đôi chút."
         },
         {
           "speaker": "白家月",
           "hanzi": "本来都计划好了，可是昨天突然接到通知，下周学校要安排一次考试，所以周末只好在家复习了。",
-          "pinyin": "Běn lái dōu jì huà hǎo le， kě shì zuó tiān tū rán jiē dào tōng zhī， xià zhōu xué xiào yào ān pái yí cì kǎo shì， suó yǐ zhōu mò zhí hǎo zài jiā fù xí le。"
+          "pinyin": "Běn lái dōu jì huà hǎo le， kě shì zuó tiān tū rán jiē dào tōng zhī， xià zhōu xué xiào yào ān pái yí cì kǎo shì， suó yǐ zhōu mò zhí hǎo zài jiā fù xí le。",
+          "meaningVi": "Vốn em đã lên kế hoạch xong hết rồi, nhưng hôm qua bất ngờ nhận thông báo tuần sau trường tổ chức thi, nên cuối tuần đành ở nhà ôn bài."
         },
         {
           "speaker": "王一雪",
           "hanzi": "真是计划赶不上变化啊！看来你的旅行计划只能推迟了。",
-          "pinyin": "Zhēn shì jì huà gǎn bú shàng biàn huà a！ Kàn lái nǐ de lǚ xíng jì huà zhǐ néng tuī chí le。"
+          "pinyin": "Zhēn shì jì huà gǎn bú shàng biàn huà a！ Kàn lái nǐ de lǚ xíng jì huà zhǐ néng tuī chí le。",
+          "meaningVi": "Đúng là kế hoạch không theo kịp thay đổi! Xem ra chuyến đi của em đành phải hoãn rồi."
         },
         {
           "speaker": "白家月",
           "hanzi": "是的，我已经把机票和酒店取消了。虽然有点儿可惜，但学习更重要。",
-          "pinyin": "Shì de， wó yǐ jīng bǎ jī piào hé jiǔ diàn qǔ xiāo le。 Suī rán yóu diǎn er kě xī， dàn xué xí gèng zhòng yào。"
+          "pinyin": "Shì de， wó yǐ jīng bǎ jī piào hé jiǔ diàn qǔ xiāo le。 Suī rán yóu diǎn er kě xī， dàn xué xí gèng zhòng yào。",
+          "meaningVi": "Vâng, em đã hủy vé máy bay và phòng khách sạn. Tuy hơi tiếc nhưng việc học quan trọng hơn."
         },
         {
           "speaker": "王一雪",
           "hanzi": "学习确实要放在第一位。等到考试结束后，你再找个时间去。",
-          "pinyin": "Xué xí què shí yào fàng zài dì yī wèi。 Děng dào kǎo shì jié shù hòu， nǐ zài zhǎo gè shí jiān qù。"
+          "pinyin": "Xué xí què shí yào fàng zài dì yī wèi。 Děng dào kǎo shì jié shù hòu， nǐ zài zhǎo gè shí jiān qù。",
+          "meaningVi": "Đúng là phải đặt việc học lên hàng đầu. Thi xong rồi em thu xếp lúc khác đi nhé."
         },
         {
           "speaker": "白家月",
           "hanzi": "我也是这么想的，以后肯定还有很多机会。",
-          "pinyin": "Wó yě shì zhè me xiǎng de， yǐ hòu kěn dìng hái yóu hěn duō jī huì。"
+          "pinyin": "Wó yě shì zhè me xiǎng de， yǐ hòu kěn dìng hái yóu hěn duō jī huì。",
+          "meaningVi": "Em cũng nghĩ vậy, sau này chắc chắn còn nhiều cơ hội."
         }
       ],
       "words": [
@@ -108,49 +125,68 @@
       "page": 65,
       "grammar": {
         "form": "…，并且…",
-        "explanation": "Nối thêm một ý cùng hướng hoặc ở mức cao hơn."
+        "explanation": "Nối thêm một ý cùng hướng hoặc ở mức cao hơn.",
+        "structure": "Cụm động từ 1，并且 + cụm động từ 2",
+        "usage": "并且 nối các hành động cùng hướng, vế sau thêm một yêu cầu. Nếu cùng người thực hiện, không cần nhắc lại chủ ngữ.",
+        "markers": [
+          "并且"
+        ],
+        "lineIndex": 5,
+        "drill": {
+          "prompt": "他改变了计划，＿＿通知了所有人。",
+          "answer": "并且",
+          "meaningVi": "Anh ấy thay đổi kế hoạch và đã thông báo cho tất cả mọi người."
+        }
       },
       "summaryVi": "Cuộc họp được lùi sang tuần sau. Đồng Lạc và Nhất Tuyết dùng thời gian có thêm để kiểm tra tài liệu và bổ sung ví dụ.",
       "lines": [
         {
           "speaker": "杨同乐",
           "hanzi": "刚接到通知，明天早晨的会议，时间改到下周了。",
-          "pinyin": "Gāng jiē dào tōng zhī， míng tiān zǎo chén de huì yì， shí jiān gǎi dào xià zhōu le。"
+          "pinyin": "Gāng jiē dào tōng zhī， míng tiān zǎo chén de huì yì， shí jiān gǎi dào xià zhōu le。",
+          "meaningVi": "Tôi vừa nhận thông báo, cuộc họp sáng mai chuyển sang tuần sau rồi."
         },
         {
           "speaker": "王一雪",
           "hanzi": "啊？时间都安排好了，怎么说变就变了？",
-          "pinyin": "A？ Shí jiān dōu ān pái hǎo le， zěn me shuō biàn jiù biàn le？"
+          "pinyin": "A？ Shí jiān dōu ān pái hǎo le， zěn me shuō biàn jiù biàn le？",
+          "meaningVi": "Ơ? Thời gian đã sắp xếp xong hết, sao nói đổi là đổi vậy?"
         },
         {
           "speaker": "杨同乐",
           "hanzi": "是啊，没想到忽然要改时间。",
-          "pinyin": "Shì a， méi xiǎng dào hū rán yào gǎi shí jiān。"
+          "pinyin": "Shì a， méi xiǎng dào hū rán yào gǎi shí jiān。",
+          "meaningVi": "Đúng thế, không ngờ lại đột ngột đổi giờ."
         },
         {
           "speaker": "王一雪",
           "hanzi": "好吧，那再看看有没有新的安排，或者增加的会议内容。",
-          "pinyin": "Hǎo ba， nà zài kàn kàn yǒu méi yǒu xīn de ān pái， huò zhě zēng jiā de huì yì nèi róng。"
+          "pinyin": "Hǎo ba， nà zài kàn kàn yǒu méi yǒu xīn de ān pái， huò zhě zēng jiā de huì yì nèi róng。",
+          "meaningVi": "Thôi được, vậy xem lại có sắp xếp gì mới hay bổ sung nội dung họp nào không."
         },
         {
           "speaker": "杨同乐",
           "hanzi": "好的。会议材料还需要调整吗？",
-          "pinyin": "Hǎo de。 Huì yì cái liào hái xū yào tiáo zhěng ma？"
+          "pinyin": "Hǎo de。 Huì yì cái liào hái xū yào tiáo zhěng ma？",
+          "meaningVi": "Được. Tài liệu họp còn cần điều chỉnh không?"
         },
         {
           "speaker": "王一雪",
           "hanzi": "再检查一下有没有细节上的错误，并且试着增加一些例子，把内容准备得更全一些。",
-          "pinyin": "Zài jiǎn chá yí xià yǒu méi yǒu xì jié shàng de cuò wù， bìng qiě shì zhe zēng jiā yì xiē lì zǐ， bǎ nèi róng zhǔn bèi dé gèng quán yì xiē。"
+          "pinyin": "Zài jiǎn chá yí xià yǒu méi yǒu xì jié shàng de cuò wù， bìng qiě shì zhe zēng jiā yì xiē lì zǐ， bǎ nèi róng zhǔn bèi dé gèng quán yì xiē。",
+          "meaningVi": "Kiểm tra lại xem có sai sót chi tiết nào không và thử thêm vài ví dụ để nội dung được chuẩn bị đầy đủ hơn."
         },
         {
           "speaker": "杨同乐",
           "hanzi": "没问题，这样效果肯定会更好。",
-          "pinyin": "Méi wèn tí， zhè yàng xiào guó kěn dìng huì gèng hǎo。"
+          "pinyin": "Méi wèn tí， zhè yàng xiào guó kěn dìng huì gèng hǎo。",
+          "meaningVi": "Không vấn đề gì, như vậy hiệu quả chắc chắn sẽ tốt hơn."
         },
         {
           "speaker": "王一雪",
           "hanzi": "看来有时候变化不一定是坏事，关键是我们怎么去适应变化。",
-          "pinyin": "Kàn lái yǒu shí hou biàn huà bù yí dìng shì huài shì， guān jiàn shì wǒ men zěn me qù shì yìng biàn huà。"
+          "pinyin": "Kàn lái yǒu shí hou biàn huà bù yí dìng shì huài shì， guān jiàn shì wǒ men zěn me qù shì yìng biàn huà。",
+          "meaningVi": "Xem ra đôi khi thay đổi chưa hẳn là chuyện xấu, mấu chốt là chúng ta thích nghi với thay đổi ra sao."
         }
       ],
       "words": [
@@ -211,29 +247,45 @@
       "page": 67,
       "grammar": {
         "form": "说不定",
-        "explanation": "Diễn tả khả năng có thể xảy ra nhưng chưa chắc chắn."
+        "explanation": "Diễn tả khả năng có thể xảy ra nhưng chưa chắc chắn.",
+        "structure": "说不定 + chủ ngữ / vị ngữ + (也) 会…",
+        "usage": "说不定 đưa ra khả năng chưa chắc chắn, thường có chút bất ngờ. Ở đây người viết gợi ý rằng làm việc không theo kế hoạch vẫn có thể đem lại phát hiện mới.",
+        "markers": [
+          "说不定"
+        ],
+        "lineIndex": 3,
+        "drill": {
+          "prompt": "带上伞吧，下午＿＿会下雨。",
+          "answer": "说不定",
+          "meaningVi": "Mang ô đi, chiều có khi sẽ mưa."
+        }
       },
       "summaryVi": "Lập kế hoạch giúp chủ động, còn linh hoạt có thể đem lại khám phá mới. Cách phù hợp là cách giúp hoàn thành công việc đúng hạn.",
       "lines": [
         {
           "hanzi": "在生活和工作中，有的人喜欢做计划，他们会提前安排好每天要做的事情，然后按照详细的时间表去完成任务，觉得这样做更有把握。",
-          "pinyin": "Zài shēng huó hé gōng zuò zhōng， yǒu de rén xǐ huan zuò jì huà， tā men huì tí qián ān pái háo měi tiān yào zuò de shì qíng， rán hòu àn zhào xiáng xì de shí jiān biǎo qù wán chéng rèn wu， jué de zhè yàng zuò gèng yóu bǎ wò。"
+          "pinyin": "Zài shēng huó hé gōng zuò zhōng， yǒu de rén xǐ huan zuò jì huà， tā men huì tí qián ān pái háo měi tiān yào zuò de shì qíng， rán hòu àn zhào xiáng xì de shí jiān biǎo qù wán chéng rèn wu， jué de zhè yàng zuò gèng yóu bǎ wò。",
+          "meaningVi": "Trong cuộc sống và công việc, có người thích lập kế hoạch. Họ sắp xếp trước việc cần làm mỗi ngày rồi theo thời gian biểu chi tiết để hoàn thành nhiệm vụ, vì thấy làm vậy chắc chắn hơn."
         },
         {
           "hanzi": "相反，也有一部分人不爱做计划，他们认为随意一些也很好，想到什么就去做什么，感觉这样比较轻松。",
-          "pinyin": "Xiāng fǎn， yé yǒu yí bù fen rén bú ài zuò jì huà， tā men rèn wèi suí yì yì xiē yé hén hǎo， xiǎng dào shén me jiù qù zuò shén me， gǎn jué zhè yàng bǐ jiào qīng sōng。"
+          "pinyin": "Xiāng fǎn， yé yǒu yí bù fen rén bú ài zuò jì huà， tā men rèn wèi suí yì yì xiē yé hén hǎo， xiǎng dào shén me jiù qù zuò shén me， gǎn jué zhè yàng bǐ jiào qīng sōng。",
+          "meaningVi": "Ngược lại, một số người không thích lập kế hoạch. Họ thấy tùy hứng một chút cũng hay, nghĩ ra gì thì làm nấy, như thế thoải mái hơn."
         },
         {
           "hanzi": "其实，事前做计划是好是坏没有标准答案。",
-          "pinyin": "Qí shí， shì qián zuò jì huà shì hǎo shì huài méi yǒu biāo zhǔn dá àn。"
+          "pinyin": "Qí shí， shì qián zuò jì huà shì hǎo shì huài méi yǒu biāo zhǔn dá àn。",
+          "meaningVi": "Thực ra, chuyện lập kế hoạch trước là tốt hay xấu không có đáp án chuẩn."
         },
         {
           "hanzi": "严格按照计划做事，常常能取得不错的效果；而不做计划，说不定也会带来新的发现。",
-          "pinyin": "Yán gé àn zhào jì huà zuò shì， cháng cháng néng qǔ dé bú cuò de xiào guǒ； ér bú zuò jì huà， shuō bú dìng yě huì dài lái xīn de fā xiàn。"
+          "pinyin": "Yán gé àn zhào jì huà zuò shì， cháng cháng néng qǔ dé bú cuò de xiào guǒ； ér bú zuò jì huà， shuō bú dìng yě huì dài lái xīn de fā xiàn。",
+          "meaningVi": "Làm việc theo sát kế hoạch thường đem lại hiệu quả khá tốt, còn không lập kế hoạch biết đâu lại mang đến những phát hiện mới."
         },
         {
           "hanzi": "无论做不做计划，只要既能按时完成任务，又能根据情况灵活调整，就是适合自己的方式。",
-          "pinyin": "Wú lùn zuò bu zuò jì huà， zhǐ yào jì néng àn shí wán chéng rèn wu， yòu néng gēn jù qíng kuàng líng huó tiáo zhěng， jiù shì shì hé zì jǐ de fāng shì。"
+          "pinyin": "Wú lùn zuò bu zuò jì huà， zhǐ yào jì néng àn shí wán chéng rèn wu， yòu néng gēn jù qíng kuàng líng huó tiáo zhěng， jiù shì shì hé zì jǐ de fāng shì。",
+          "meaningVi": "Dù có lập kế hoạch hay không, chỉ cần vừa hoàn thành nhiệm vụ đúng hạn vừa linh hoạt điều chỉnh theo tình hình thì đó là cách phù hợp với mình."
         }
       ],
       "words": [
@@ -309,37 +361,55 @@
       "page": 69,
       "grammar": {
         "form": "却",
-        "explanation": "Nhấn mạnh kết quả trái với dự tính."
+        "explanation": "Nhấn mạnh kết quả trái với dự tính.",
+        "structure": "Chủ ngữ + 却 + vị ngữ trái dự đoán",
+        "usage": "却 đứng trước vị ngữ để chỉ bước ngoặt bất ngờ. Khi vế sau có chủ ngữ riêng, đặt 却 sau chủ ngữ ấy.",
+        "markers": [
+          "却突然"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "我本来想早点儿走，最后＿＿迟到了。",
+          "answer": "却",
+          "meaningVi": "Ban đầu tôi định đi sớm, thế mà cuối cùng lại đến muộn."
+        }
       },
       "summaryVi": "Thay đổi kế hoạch đôi khi mang đến cơ hội mới. Học cách thích nghi giúp ta giải quyết vấn đề và sống thoải mái hơn.",
       "lines": [
         {
           "hanzi": "人们常说“计划赶不上变化”。",
-          "pinyin": "Rén men cháng shuō “jì huà gǎn bú shàng biàn huà”。"
+          "pinyin": "Rén men cháng shuō “jì huà gǎn bú shàng biàn huà”。",
+          "meaningVi": "Người ta thường nói “Kế hoạch không theo kịp thay đổi”."
         },
         {
           "hanzi": "有时候，你准备好了一切，却突然出现了新情况，让你不得不改变计划。",
-          "pinyin": "Yǒu shí hou， ní zhǔn bèi hǎo le yí qiè， què tū rán chū xiàn le xīn qíng kuàng， ràng nǐ bù dé bù gǎi biàn jì huà。"
+          "pinyin": "Yǒu shí hou， ní zhǔn bèi hǎo le yí qiè， què tū rán chū xiàn le xīn qíng kuàng， ràng nǐ bù dé bù gǎi biàn jì huà。",
+          "meaningVi": "Đôi khi bạn đã chuẩn bị mọi thứ, vậy mà tình huống mới đột nhiên xuất hiện, buộc bạn phải đổi kế hoạch."
         },
         {
           "hanzi": "比如准备出去旅行，可能因为有事而取消；约好见朋友，可能因为天气不好而推迟。",
-          "pinyin": "Bǐ rú zhǔn bèi chū qù lǚ xíng， kě néng yīn wèi yǒu shì ér qǔ xiāo； yuē hǎo jiàn péng you， kě néng yīn wèi tiān qì bù hǎo ér tuī chí。"
+          "pinyin": "Bǐ rú zhǔn bèi chū qù lǚ xíng， kě néng yīn wèi yǒu shì ér qǔ xiāo； yuē hǎo jiàn péng you， kě néng yīn wèi tiān qì bù hǎo ér tuī chí。",
+          "meaningVi": "Chẳng hạn, chuyến du lịch đã chuẩn bị có thể bị hủy vì bận việc, cuộc hẹn gặp bạn có thể bị hoãn vì thời tiết xấu."
         },
         {
           "hanzi": "虽然变化经常打乱计划，给我们带来不便，甚至让人感到失望，但这些变化也许会给生活带来新的可能。",
-          "pinyin": "Suī rán biàn huà jīng cháng dǎ luàn jì huà， géi wǒ men dài lái bú biàn， shèn zhì ràng rén gǎn dào shī wàng， dàn zhè xiē biàn huà yé xǔ huì gěi shēng huó dài lái xīn de kě néng。"
+          "pinyin": "Suī rán biàn huà jīng cháng dǎ luàn jì huà， géi wǒ men dài lái bú biàn， shèn zhì ràng rén gǎn dào shī wàng， dàn zhè xiē biàn huà yé xǔ huì gěi shēng huó dài lái xīn de kě néng。",
+          "meaningVi": "Dù thay đổi thường làm đảo lộn kế hoạch, gây bất tiện, thậm chí khiến ta thất vọng, chúng cũng có thể mở ra những khả năng mới trong cuộc sống."
         },
         {
           "hanzi": "比如没去成旅行，于是在家门口的小公园逛了逛，发现那里也很有趣；没见到朋友，于是在家观看了一部电影，心情也变得很愉快。",
-          "pinyin": "Bǐ rú méi qù chéng lǚ xíng， yú shì zài jiā mén kǒu de xiǎo gōng yuán guàng le guàng， fā xiàn nà lí yé hén yǒu qù； méi jiàn dào péng you， yú shì zài jiā guān kàn le yí bù diàn yǐng， xīn qíng yě biàn de hěn yú kuài。"
+          "pinyin": "Bǐ rú méi qù chéng lǚ xíng， yú shì zài jiā mén kǒu de xiǎo gōng yuán guàng le guàng， fā xiàn nà lí yé hén yǒu qù； méi jiàn dào péng you， yú shì zài jiā guān kàn le yí bù diàn yǐng， xīn qíng yě biàn de hěn yú kuài。",
+          "meaningVi": "Ví dụ, không đi du lịch được nên ghé công viên nhỏ gần nhà dạo một vòng, lại thấy nơi đó rất thú vị. Không gặp được bạn nên ở nhà xem phim, tâm trạng cũng vui hẳn lên."
         },
         {
           "hanzi": "生活中很多变化是无法提前知道的，我们要做的就是学会接受变化、适应变化，在变化中找到新的解决办法。",
-          "pinyin": "Shēng huó zhōng hěn duō biàn huà shì wú fǎ tí qián zhī dào de， wǒ men yào zuò de jiù shì xué huì jiē shòu biàn huà、 shì yìng biàn huà， zài biàn huà zhōng zhǎo dào xīn de jiě jué bàn fǎ。"
+          "pinyin": "Shēng huó zhōng hěn duō biàn huà shì wú fǎ tí qián zhī dào de， wǒ men yào zuò de jiù shì xué huì jiē shòu biàn huà、 shì yìng biàn huà， zài biàn huà zhōng zhǎo dào xīn de jiě jué bàn fǎ。",
+          "meaningVi": "Nhiều thay đổi trong đời không thể biết trước. Điều chúng ta cần làm là học cách đón nhận, thích nghi và tìm cách giải quyết mới giữa những đổi thay."
         },
         {
           "hanzi": "这样不仅能锻炼自己在面对不同情况时解决问题的能力，也能让我们的生活更轻松。",
-          "pinyin": "Zhè yàng bù jǐn néng duàn liàn zì jǐ zài miàn duì bù tóng qíng kuàng shí jiě jué wèn tí de néng lì， yě néng ràng wǒ men de shēng huó gèng qīng sōng。"
+          "pinyin": "Zhè yàng bù jǐn néng duàn liàn zì jǐ zài miàn duì bù tóng qíng kuàng shí jiě jué wèn tí de néng lì， yě néng ràng wǒ men de shēng huó gèng qīng sōng。",
+          "meaningVi": "Như vậy vừa rèn được khả năng giải quyết vấn đề trước nhiều tình huống, vừa giúp cuộc sống nhẹ nhàng hơn."
         }
       ],
       "words": [
@@ -421,5 +491,123 @@
       }
     }
   ],
-  "titlePinyin": "Jì huà gǎn bu shàng biàn huà"
+  "titlePinyin": "Jì huà gǎn bu shàng biàn huà",
+  "goals": [
+    "Trao đổi về kế hoạch và thay đổi trong công việc, đời sống.",
+    "Trình bày lịch trình cá nhân và cách điều chỉnh khi cần.",
+    "Hiểu các quan điểm về lập kế hoạch và cách ứng phó với thay đổi."
+  ],
+  "warmup": {
+    "choices": [
+      "时间表",
+      "观看",
+      "增加",
+      "早晨",
+      "旅行",
+      "失望"
+    ],
+    "answers": [
+      4,
+      3,
+      0,
+      1,
+      2,
+      5
+    ],
+    "prompts": [
+      {
+        "hanzi": "你平时经常做计划吗？一般会做哪些计划？",
+        "meaningVi": "Bạn có thường lập kế hoạch không? Bạn thường lập những kế hoạch gì?"
+      },
+      {
+        "hanzi": "你觉得做计划重要吗？为什么？",
+        "meaningVi": "Bạn thấy lập kế hoạch có quan trọng không? Vì sao?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      71,
+      72
+    ],
+    "banks": [
+      {
+        "choices": [
+          "等到",
+          "关键",
+          "例子",
+          "本来",
+          "确实",
+          "可惜"
+        ],
+        "questions": [
+          "要想提高成绩，~是坚持每天复习。",
+          "他~说得很对，我也同意他的看法。",
+          "你没能参加文化节活动，真是太~了。",
+          "~工作不那么忙了，我想和家人去旅游。",
+          "我~打算周末出去玩，可是后来有事，就没去成。",
+          "王老师讲课时常常会用一些~，帮助学生们更好地理解。"
+        ],
+        "answers": [
+          1,
+          4,
+          5,
+          0,
+          3,
+          2
+        ]
+      },
+      {
+        "choices": [
+          "约",
+          "标准",
+          "相反",
+          "详细",
+          "无法",
+          "一切"
+        ],
+        "questions": [
+          "A：这次公司招聘的~是什么？\nB：至少有五年的工作经验，并且有较强的个人工作能力。",
+          "A：老师，这个问题可以讲得再~一点儿吗？\nB：好的，我再给你讲一遍。",
+          "A：很久没有见到你了，你最近过得怎么样？\nB：还不错，~都很顺利。",
+          "A：我以为他会同意，没想到结果正好~。\nB：是啊，看来他还是不太愿意参加。",
+          "A：你什么时候有时间？我想~你喝杯咖啡。\nB：好啊，我也正想跟你聊聊呢。明天中午怎么样？",
+          "A：经理，我明天有事，~参加会议，想跟您请假。\nB：好的，那你提前把工作安排好吧。"
+        ],
+        "answers": [
+          1,
+          3,
+          5,
+          2,
+          0,
+          4
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "虽然有点儿失望",
+        "天气忽然变阴了",
+        "他只好取消了爬山的计划",
+        "需要学会接受新的情况"
+      ],
+      "text": "小李周末本来计划和朋友去爬山，还提前准备好了水和食物。可是周六早晨，~，看起来可能会下雨。为了安全，~。~，但小李重新做了计划，用原来爬山的时间完成了一些学习任务。周末结束后，他觉得这样安排也不错。这次经历让他明白，遇到变化时，~。只要灵活调整计划，就能把事情安排好，让自己过得轻松、愉快。",
+      "answers": [
+        1,
+        2,
+        0,
+        3
+      ]
+    },
+    "pictures": [
+      "逛",
+      "有趣",
+      "错误"
+    ],
+    "examples": [
+      "周末她喜欢去逛街。",
+      "这本书里的故事很有趣。",
+      "老师指出了他作业中的错误。"
+    ]
+  }
 }

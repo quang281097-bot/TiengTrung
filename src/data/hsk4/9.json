@@ -10,39 +10,57 @@
       "page": 96,
       "grammar": {
         "form": "不…也…",
-        "explanation": "Diễn tả dù thiếu điều kiện phía trước thì kết quả vẫn xảy ra."
+        "explanation": "Diễn tả dù thiếu điều kiện phía trước thì kết quả vẫn xảy ra.",
+        "structure": "Chủ ngữ 1 + 不 + hành động，chủ ngữ 2 + 也…",
+        "usage": "Dù hành động đầu không xảy ra, kết quả sau vẫn đúng. Có thể thêm 即使 trước 我 để làm rõ ý “cho dù”.",
+        "markers": [
+          "不说",
+          "也懂"
+        ],
+        "lineIndex": 3,
+        "drill": {
+          "prompt": "你不说，我＿＿知道你在想什么。",
+          "answer": "也",
+          "meaningVi": "Bạn không nói tôi cũng biết bạn đang nghĩ gì."
+        }
       },
       "summaryVi": "Lý Văn nhớ loại sô cô la Gia Nguyệt từng để ý ở siêu thị. Món quà sinh nhật khiến cô cảm động và hai người nhắc lại chuyện quen nhau.",
       "lines": [
         {
           "speaker": "李文",
           "hanzi": "家月，给你的，祝你生日快乐！",
-          "pinyin": "Jiā yuè， géi nǐ de， zhù nǐ shēng rì kuài lè！"
+          "pinyin": "Jiā yuè， géi nǐ de， zhù nǐ shēng rì kuài lè！",
+          "meaningVi": "Gia Nguyệt, tặng cậu này. Chúc cậu sinh nhật vui vẻ!"
         },
         {
           "speaker": "白家月",
           "hanzi": "啊，好漂亮的花！还有巧克力！你怎么知道我喜欢这个巧克力？",
-          "pinyin": "A， hǎo piào liang de huā！ Hái yóu qiǎo kè lì！ Ní zěn me zhī dào wó xǐ huan zhè ge qiǎo kè lì？"
+          "pinyin": "A， hǎo piào liang de huā！ Hái yóu qiǎo kè lì！ Ní zěn me zhī dào wó xǐ huan zhè ge qiǎo kè lì？",
+          "meaningVi": "Ôi, hoa đẹp quá! Còn có cả sô cô la nữa! Sao cậu biết tớ thích loại này?"
         },
         {
           "speaker": "李文",
           "hanzi": "上次咱们去超市，看你拿起来看了看又放下了，我就记住了。",
-          "pinyin": "Shàng cì zán men qù chāo shì， kàn nǐ ná qǐ lái kàn le kàn yòu fàng xià le， wǒ jiù jì zhù le。"
+          "pinyin": "Shàng cì zán men qù chāo shì， kàn nǐ ná qǐ lái kàn le kàn yòu fàng xià le， wǒ jiù jì zhù le。",
+          "meaningVi": "Lần trước đi siêu thị, thấy cậu cầm lên xem rồi lại đặt xuống nên tớ đã nhớ."
         },
         {
           "speaker": "白家月",
           "hanzi": "好感动！我不说你也懂我在想什么，你真是细心又浪漫。其实刚认识不久，你的幽默与耐心就很吸引我，不过我当时也只把你当普通朋友。如果你没有一直找我聊天儿，我们可能就错过了。",
-          "pinyin": "Háo gǎn dòng！ Wǒ bù shuō ní yé dóng wǒ zài xiǎng shén me， nǐ zhēn shì xì xīn yòu làng màn。 Qí shí gāng rèn shi bù jiǔ， nǐ de yōu mò yǔ nài xīn jiù hěn xī yín wǒ， bú guò wǒ dāng shí yě zhī bá nǐ dāng pǔ tōng péng you。 Rú guó nǐ méi yǒu yì zhí zháo wǒ liáo tiān ér， wǒ men kě néng jiù cuò guò le。"
+          "pinyin": "Háo gǎn dòng！ Wǒ bù shuō ní yé dóng wǒ zài xiǎng shén me， nǐ zhēn shì xì xīn yòu làng màn。 Qí shí gāng rèn shi bù jiǔ， nǐ de yōu mò yǔ nài xīn jiù hěn xī yín wǒ， bú guò wǒ dāng shí yě zhī bá nǐ dāng pǔ tōng péng you。 Rú guó nǐ méi yǒu yì zhí zháo wǒ liáo tiān ér， wǒ men kě néng jiù cuò guò le。",
+          "meaningVi": "Cảm động quá! Tớ chẳng nói mà cậu cũng hiểu tớ nghĩ gì. Cậu thật tinh tế và lãng mạn. Thật ra mới quen chưa lâu, sự hài hước và kiên nhẫn của cậu đã rất cuốn hút tớ, nhưng lúc ấy tớ vẫn chỉ coi cậu là bạn bình thường. Nếu cậu không thường xuyên tìm tớ trò chuyện, có lẽ chúng mình đã bỏ lỡ nhau."
         },
         {
           "speaker": "李文",
           "hanzi": "我终于遇见了对的人，哪能错过呢？",
-          "pinyin": "Wǒ zhōng yú yù jiàn le duì de rén， nǎ néng cuò guò ne？"
+          "pinyin": "Wǒ zhōng yú yù jiàn le duì de rén， nǎ néng cuò guò ne？",
+          "meaningVi": "Cuối cùng tớ mới gặp được đúng người, sao có thể bỏ lỡ chứ?"
         },
         {
           "speaker": "白家月",
           "hanzi": "遇见你，我也觉得很幸运。",
-          "pinyin": "Yù jiàn nǐ， wó yě jué de hěn xìng yùn。"
+          "pinyin": "Yù jiàn nǐ， wó yě jué de hěn xìng yùn。",
+          "meaningVi": "Gặp được cậu, tớ cũng thấy mình thật may mắn."
         }
       ],
       "words": [
@@ -113,39 +131,57 @@
       "page": 98,
       "grammar": {
         "form": "尽管…但是／可是…",
-        "explanation": "Thừa nhận một sự thật rồi nêu kết quả trái dự đoán."
+        "explanation": "Thừa nhận một sự thật rồi nêu kết quả trái dự đoán.",
+        "structure": "尽管 + sự thật A，但是 / 可是 + kết quả B",
+        "usage": "尽管 thừa nhận một thực tế. Vế thứ hai trái với điều thường suy ra từ thực tế đó. Nếu hai vế cùng chủ ngữ, có thể đặt chủ ngữ trước 尽管.",
+        "markers": [
+          "尽管",
+          "但是"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "＿＿住得很远，我们还是常常见面。",
+          "answer": "尽管",
+          "meaningVi": "Dù ở xa nhau, chúng tôi vẫn thường gặp nhau."
+        }
       },
       "summaryVi": "Nhất Tuyết và Lưu Minh vui vì Nhất Phi và Đồng Lạc hạnh phúc sau khi kết hôn. Họ mong hai người luôn thấu hiểu và ủng hộ nhau.",
       "lines": [
         {
           "speaker": "王一雪",
           "hanzi": "看到一飞和同乐结婚后这么幸福，我这个介绍人也特别开心。",
-          "pinyin": "Kàn dào Yī fēi hé Tóng lè jié hūn hòu zhè me xìng fú， wǒ zhè ge jiè shào rén yě tè bié kāi xīn。"
+          "pinyin": "Kàn dào Yī fēi hé Tóng lè jié hūn hòu zhè me xìng fú， wǒ zhè ge jiè shào rén yě tè bié kāi xīn。",
+          "meaningVi": "Thấy Nhất Phi và Đồng Lạc hạnh phúc như vậy sau khi kết hôn, em là người mai mối cũng vui lắm."
         },
         {
           "speaker": "刘明",
           "hanzi": "是啊，同乐是你的好朋友，一飞是你妹妹，你都很了解。",
-          "pinyin": "Shì a， Tóng lè shì nǐ de hǎo péng you， Yī fēi shì nǐ mèi mei， nǐ dōu hén liáo jiě。"
+          "pinyin": "Shì a， Tóng lè shì nǐ de hǎo péng you， Yī fēi shì nǐ mèi mei， nǐ dōu hén liáo jiě。",
+          "meaningVi": "Ừ, Đồng Lạc là bạn thân em, Nhất Phi là em gái em, em đều hiểu rõ cả hai."
         },
         {
           "speaker": "王一雪",
           "hanzi": "嗯，他们尽管性格不同，但是有很多共同爱好。特别是同乐人好，性格也好，很有责任感。",
-          "pinyin": "ǹg， tā men jín guǎn xìng gé bù tóng， dàn shì yóu hěn duō gòng tóng ài hào。 Tè bié shì Tóng lè rén hǎo， xìng gé yé hǎo， hén yǒu zé rèn gǎn。"
+          "pinyin": "ǹg， tā men jín guǎn xìng gé bù tóng， dàn shì yóu hěn duō gòng tóng ài hào。 Tè bié shì Tóng lè rén hǎo， xìng gé yé hǎo， hén yǒu zé rèn gǎn。",
+          "meaningVi": "Vâng, tuy tính cách khác nhau nhưng họ có nhiều sở thích chung. Đặc biệt Đồng Lạc là người tốt, tính tình dễ chịu, rất có trách nhiệm."
         },
         {
           "speaker": "刘明",
           "hanzi": "是的，一飞也算在对的时间遇到了对的人。后边的路还很长，希望他们能一直相互理解、相互支持。",
-          "pinyin": "Shì de， Yī fēi yě suàn zài duì de shí jiān yù dào le duì de rén。 Hòu biān de lù hái hěn cháng， xī wàng tā men néng yì zhí xiāng hù lí jiě、 xiāng hù zhī chí。"
+          "pinyin": "Shì de， Yī fēi yě suàn zài duì de shí jiān yù dào le duì de rén。 Hòu biān de lù hái hěn cháng， xī wàng tā men néng yì zhí xiāng hù lí jiě、 xiāng hù zhī chí。",
+          "meaningVi": "Đúng vậy, Nhất Phi cũng coi như gặp đúng người vào đúng lúc. Đường phía trước còn dài, mong họ luôn thấu hiểu và ủng hộ nhau."
         },
         {
           "speaker": "王一雪",
           "hanzi": "我了解同乐，更了解一飞，相信他们会一直走下去的。",
-          "pinyin": "Wó liáo jiě Tóng lè， gèng liáo jiě Yī fēi， xiāng xìn tā men huì yì zhí zǒu xià qù de。"
+          "pinyin": "Wó liáo jiě Tóng lè， gèng liáo jiě Yī fēi， xiāng xìn tā men huì yì zhí zǒu xià qù de。",
+          "meaningVi": "Em hiểu Đồng Lạc, lại càng hiểu Nhất Phi. Em tin họ sẽ luôn đồng hành bên nhau."
         },
         {
           "speaker": "刘明",
           "hanzi": "祝他们越来越幸福。",
-          "pinyin": "Zhù tā men yuè lái yuè xìng fú。"
+          "pinyin": "Zhù tā men yuè lái yuè xìng fú。",
+          "meaningVi": "Chúc hai đứa ngày càng hạnh phúc."
         }
       ],
       "words": [
@@ -206,29 +242,46 @@
       "page": 100,
       "grammar": {
         "form": "此",
-        "explanation": "Chỉ người, việc hoặc thời điểm vừa nhắc, hay gặp trong văn viết."
+        "explanation": "Chỉ người, việc hoặc thời điểm vừa nhắc, hay gặp trong văn viết.",
+        "structure": "此 + lượng từ / danh từ；从此 + hành động",
+        "usage": "此 là cách nói trang trọng để chỉ điều vừa nhắc đến. 此次 trỏ lại chuyến công tác này, còn 从此 lấy chuyến đi làm mốc “từ đó về sau”.",
+        "markers": [
+          "此次",
+          "从此"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "他们在大学认识，从＿＿成了好朋友。",
+          "answer": "此",
+          "meaningVi": "Họ quen nhau ở đại học và từ đó trở thành bạn thân."
+        }
       },
       "summaryVi": "Nhất Tuyết quen Đồng Lạc ở công ty rồi giới thiệu anh với em gái mình. Tình bạn giữa hai đồng nghiệp đã dẫn đến một mối tình đẹp.",
       "lines": [
         {
           "hanzi": "王一雪比杨同乐更早进入公司。",
-          "pinyin": "Wáng Yī xué bǐ Yáng Tóng lè gèng zǎo jìn rù gōng sī。"
+          "pinyin": "Wáng Yī xué bǐ Yáng Tóng lè gèng zǎo jìn rù gōng sī。",
+          "meaningVi": "Vương Nhất Tuyết vào công ty trước Dương Đồng Lạc."
         },
         {
           "hanzi": "杨同乐刚来不久，王一雪对他印象就非常好：人很实在，性格阳光，工作负责，表现积极……后来他们一起出了次差，此次出差，让两人熟悉了起来，从此成了好朋友。",
-          "pinyin": "Yáng Tóng lè gāng lái bù jiǔ， Wáng Yī xuě duì tā yìn xiàng jiù fēi cháng hǎo： rén hěn shí zài， xìng gé yáng guāng， gōng zuò fù zé， biǎo xiàn jī jí …… hòu lái tā men yì qǐ chū le cì chà， cǐ cì chū chāi， ràng liǎng rén shú xī le qǐ lái， cóng cǐ chéng le hǎo péng you。"
+          "pinyin": "Yáng Tóng lè gāng lái bù jiǔ， Wáng Yī xuě duì tā yìn xiàng jiù fēi cháng hǎo： rén hěn shí zài， xìng gé yáng guāng， gōng zuò fù zé， biǎo xiàn jī jí …… hòu lái tā men yì qǐ chū le cì chà， cǐ cì chū chāi， ràng liǎng rén shú xī le qǐ lái， cóng cǐ chéng le hǎo péng you。",
+          "meaningVi": "Đồng Lạc mới đến chưa lâu, Nhất Tuyết đã có ấn tượng rất tốt về anh. Anh chân thành, tính tình vui vẻ, làm việc có trách nhiệm và tích cực… Sau đó họ đi công tác cùng nhau. Chuyến đi ấy khiến hai người thân thiết hơn, từ đó trở thành bạn tốt."
         },
         {
           "hanzi": "一次聊天儿时，王一雪了解到杨同乐还没女朋友，正好自己的妹妹王一飞也没有男朋友，于是王一雪就把王一飞介绍给了他。",
-          "pinyin": "Yí cì liáo tiān ér shí， Wáng Yī xué liáo jiě dào Yáng Tóng lè hái méi nǚ péng you， zhèng hǎo zì jǐ de mèi mei Wáng Yī fēi yě méi yǒu nán péng you， yú shì Wáng Yī xuě jiù bǎ Wáng Yī fēi jiè shào gěi le tā。"
+          "pinyin": "Yí cì liáo tiān ér shí， Wáng Yī xué liáo jiě dào Yáng Tóng lè hái méi nǚ péng you， zhèng hǎo zì jǐ de mèi mei Wáng Yī fēi yě méi yǒu nán péng you， yú shì Wáng Yī xuě jiù bǎ Wáng Yī fēi jiè shào gěi le tā。",
+          "meaningVi": "Một lần trò chuyện, Nhất Tuyết biết Đồng Lạc chưa có bạn gái. Đúng lúc em gái cô là Vương Nhất Phi cũng chưa có bạn trai, thế là cô giới thiệu em mình cho anh."
         },
         {
           "hanzi": "杨同乐和王一飞认识后，很聊得来，两人之间慢慢产生了爱情，最后成了夫妻。",
-          "pinyin": "Yáng Tóng lè hé Wáng Yī fēi rèn shi hòu， hěn liáo dé lái， liǎng rén zhī jiān màn màn chǎn shēng le ài qíng， zuì hòu chéng le fū qī。"
+          "pinyin": "Yáng Tóng lè hé Wáng Yī fēi rèn shi hòu， hěn liáo dé lái， liǎng rén zhī jiān màn màn chǎn shēng le ài qíng， zuì hòu chéng le fū qī。",
+          "meaningVi": "Sau khi quen nhau, Đồng Lạc và Nhất Phi nói chuyện rất hợp. Tình yêu dần nảy nở giữa hai người và cuối cùng họ thành vợ chồng."
         },
         {
           "hanzi": "杨同乐说自己很幸运，和王一雪这份同事间的友情，给他带来了美好的爱情。",
-          "pinyin": "Yáng Tóng lè shuō zì jí hěn xìng yùn， hé Wáng Yī xuě zhè fèn tóng shì jiān de yǒu qíng， gěi tā dài lái le méi hǎo de ài qíng。"
+          "pinyin": "Yáng Tóng lè shuō zì jí hěn xìng yùn， hé Wáng Yī xuě zhè fèn tóng shì jiān de yǒu qíng， gěi tā dài lái le méi hǎo de ài qíng。",
+          "meaningVi": "Đồng Lạc nói mình rất may mắn, tình bạn đồng nghiệp với Nhất Tuyết đã mang đến cho anh một tình yêu đẹp."
         }
       ],
       "words": [
@@ -309,33 +362,50 @@
       "page": 102,
       "grammar": {
         "form": "从来",
-        "explanation": "Chỉ tình trạng từ trước tới nay, thường dùng với phủ định."
+        "explanation": "Chỉ tình trạng từ trước tới nay, thường dùng với phủ định.",
+        "structure": "从来 + 都 + vị ngữ / 从来 + 没 + động từ + 过",
+        "usage": "从来 bao quát suốt một khoảng thời gian từ trước đến nay. Dạng khẳng định thường thêm 都, dạng phủ định diễn tả chưa từng trải qua điều gì.",
+        "markers": [
+          "从来都"
+        ],
+        "lineIndex": 5,
+        "drill": {
+          "prompt": "我＿＿没忘记过你的生日。",
+          "answer": "从来",
+          "meaningVi": "Tôi chưa từng quên sinh nhật bạn."
+        }
       },
       "summaryVi": "Gặp đúng người là sự khởi đầu. Tình cảm lâu dài cần sự vun đắp, tôn trọng, thấu hiểu và quan tâm tới cảm xúc của nhau.",
       "lines": [
         {
           "hanzi": "李文在校园里遇见白家月，从此，他们的人生变得更加精彩；王一飞和杨同乐通过王一雪介绍认识后，感情越来越深，最后两人幸福地走到了一起。",
-          "pinyin": "Lǐ Wén zài xiào yuán lǐ yù jiàn Bái Jiā yuè， cóng cǐ， tā men de rén shēng biàn de gèng jiā jīng cǎi； Wáng Yī fēi hé Yáng Tóng lè tōng guò Wáng Yī xuě jiè shào rèn shi hòu， gǎn qíng yuè lái yuè shēn， zuì hòu liǎng rén xìng fú dì zǒu dào le yì qǐ。"
+          "pinyin": "Lǐ Wén zài xiào yuán lǐ yù jiàn Bái Jiā yuè， cóng cǐ， tā men de rén shēng biàn de gèng jiā jīng cǎi； Wáng Yī fēi hé Yáng Tóng lè tōng guò Wáng Yī xuě jiè shào rèn shi hòu， gǎn qíng yuè lái yuè shēn， zuì hòu liǎng rén xìng fú dì zǒu dào le yì qǐ。",
+          "meaningVi": "Lý Văn gặp Bạch Gia Nguyệt trong khuôn viên trường, từ đó cuộc đời họ thêm nhiều màu sắc. Vương Nhất Phi và Dương Đồng Lạc quen nhau qua sự giới thiệu của Vương Nhất Tuyết, tình cảm ngày càng sâu đậm, cuối cùng hạnh phúc đến với nhau."
         },
         {
           "hanzi": "在我看来，遇见爱情的方式并不重要，重要的是在合适的时间遇到了合适的人。",
-          "pinyin": "Zài wǒ kàn lái， yù jiàn ài qíng de fāng shì bìng bú zhòng yào， zhòng yào de shì zài hé shì de shí jiān yù dào le hé shì de rén。"
+          "pinyin": "Zài wǒ kàn lái， yù jiàn ài qíng de fāng shì bìng bú zhòng yào， zhòng yào de shì zài hé shì de shí jiān yù dào le hé shì de rén。",
+          "meaningVi": "Theo tôi, yêu nhau từ hoàn cảnh nào không quan trọng, quan trọng là gặp đúng người vào đúng thời điểm."
         },
         {
           "hanzi": "遇见你，刚刚好。",
-          "pinyin": "Yù jiàn nǐ， gāng gāng hǎo。"
+          "pinyin": "Yù jiàn nǐ， gāng gāng hǎo。",
+          "meaningVi": "Gặp em, thật vừa đúng lúc."
         },
         {
           "hanzi": "不过美好的遇见只是爱的开始，爱更需要经营。",
-          "pinyin": "Bú guò méi hǎo de yù jiàn zhǐ shì ài de kāi shǐ， ài gèng xū yào jīng yíng。"
+          "pinyin": "Bú guò méi hǎo de yù jiàn zhǐ shì ài de kāi shǐ， ài gèng xū yào jīng yíng。",
+          "meaningVi": "Nhưng cuộc gặp đẹp chỉ là khởi đầu của tình yêu. Tình yêu càng cần được vun đắp."
         },
         {
           "hanzi": "在一段感情中，两个人要多关注对方的感受，尤其是结婚后，更要共同经营家庭，日子才能越过越好。",
-          "pinyin": "Zài yí duàn gǎn qíng zhōng， liǎng gè rén yào duō guān zhù duì fāng de gǎn shòu， yóu qí shì jié hūn hòu， gèng yào gòng tóng jīng yíng jiā tíng， rì zi cái néng yuè guò yuè hǎo。"
+          "pinyin": "Zài yí duàn gǎn qíng zhōng， liǎng gè rén yào duō guān zhù duì fāng de gǎn shòu， yóu qí shì jié hūn hòu， gèng yào gòng tóng jīng yíng jiā tíng， rì zi cái néng yuè guò yuè hǎo。",
+          "meaningVi": "Trong tình yêu, hai người cần quan tâm nhiều hơn đến cảm nhận của nhau. Đặc biệt sau khi kết hôn, càng phải cùng nhau vun vén gia đình thì cuộc sống mới ngày càng tốt đẹp."
         },
         {
           "hanzi": "爱，从来都是相互尊重、理解与支持，不是吗？",
-          "pinyin": "Ài， cóng lái dōu shì xiāng hù zūn zhòng、 lí jié yǔ zhī chí， bú shì ma？"
+          "pinyin": "Ài， cóng lái dōu shì xiāng hù zūn zhòng、 lí jié yǔ zhī chí， bú shì ma？",
+          "meaningVi": "Tình yêu xưa nay vẫn là sự tôn trọng, thấu hiểu và nâng đỡ lẫn nhau, phải không?"
         }
       ],
       "words": [
@@ -402,5 +472,118 @@
       }
     }
   ],
-  "titlePinyin": "Yù jiàn nǐ， gāng gāng hǎo"
+  "titlePinyin": "Yù jiàn nǐ， gāng gāng hǎo",
+  "goals": [
+    "Nghe hiểu và trò chuyện về tình yêu, tình bạn.",
+    "Nói hoặc viết về giá trị của tình yêu và tình bạn.",
+    "Tìm hiểu quan niệm của người Trung Quốc về hai tình cảm này."
+  ],
+  "warmup": {
+    "choices": [
+      "浪漫",
+      "人生",
+      "巧克力",
+      "支持",
+      "耐心",
+      "祝"
+    ],
+    "answers": [
+      4,
+      3,
+      0,
+      5,
+      1,
+      2
+    ],
+    "prompts": [
+      {
+        "hanzi": "生日这天你一般都怎么过？",
+        "meaningVi": "Bạn thường làm gì vào ngày sinh nhật?"
+      },
+      {
+        "hanzi": "你和好朋友是怎么认识的？你们经常见面吗？",
+        "meaningVi": "Bạn và người bạn thân quen nhau như thế nào? Hai người có thường gặp nhau không?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      103,
+      104
+    ],
+    "banks": [
+      {
+        "choices": [
+          "祝",
+          "尤其",
+          "性格",
+          "吸引",
+          "负责"
+        ],
+        "questions": [
+          "这次比赛~了很多同学参加，大家都表现得非常积极。",
+          "我特别喜欢吃水果，~喜欢吃香蕉。",
+          "今天是妈妈的生日，我和爸爸给她买了生日蛋糕，一起给她唱生日歌，~她永远年轻、美丽。",
+          "人要对自己说过的话~，说到就一定要做到。",
+          "这位新同事做事积极，~也很好，大家都很喜欢她。"
+        ],
+        "answers": [
+          3,
+          1,
+          0,
+          4,
+          2
+        ]
+      },
+      {
+        "choices": [
+          "日子",
+          "感受",
+          "感情",
+          "深",
+          "爱情"
+        ],
+        "questions": [
+          "A：他们夫妻两人的~一直特别好。\nB：是的，他们家真是一个幸福的家庭。",
+          "A：你结婚的~定了吗？\nB：嗯，定在了下周六，到时候你一定要来啊！",
+          "A：我希望自己遇见的~简单、美好，你呢？\nB：我的想法和你一样，我也希望遇到简单的人，结婚后过简单的日子。",
+          "A：我记得第一次看这个电影时，我都感动得哭了。\nB：嗯，我对它的印象也很~。",
+          "A：看完刚才的足球比赛，你有什么~？\nB：我觉得球员们踢得很精彩，尤其是8号，表现特别好。"
+        ],
+        "answers": [
+          2,
+          0,
+          4,
+          3,
+          1
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "于是她们互相加了微信",
+        "后来去了不同城市上大学",
+        "尽管这么多年过去了",
+        "她看了好一会儿"
+      ],
+      "text": "去年，我刷短视频时看到有个人发了很多老照片，照片里有个女孩儿特别像我妈妈。我给妈妈看了这个视频，~，说那就是她。原来那些照片是她和她以前的好朋友小江一起拍的。她们从小一起长大，~，从此就慢慢失去了联系。我跟发视频的人联系了一下，对方马上向我要了妈妈的微信号，~。从此，她们常在网上聊天儿，好像回到了年轻时。妈妈说，~，但是她们还能联系上，而且美好的友情还在，她觉得很幸运。",
+      "answers": [
+        3,
+        1,
+        0,
+        2
+      ]
+    },
+    "pictures": [
+      "精彩",
+      "友情",
+      "错过"
+    ],
+    "examples": [
+      "这场篮球比赛非常精彩。",
+      "我很重视我们之间的友情。",
+      "他来晚了，错过了这趟飞机。"
+    ],
+    "editorNote": "Câu 10 dùng 看完 (xem xong) thay cho 希望. Phương án D của đoạn văn dùng 她看了好一会儿 để diễn tả người mẹ xem video một lúc lâu."
+  }
 }

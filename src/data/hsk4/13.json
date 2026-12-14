@@ -10,44 +10,62 @@
       "page": 26,
       "grammar": {
         "form": "怎么都／也不／没…",
-        "explanation": "Dù làm cách nào vẫn không đạt kết quả."
+        "explanation": "Dù làm cách nào vẫn không đạt kết quả.",
+        "structure": "怎么 + 都 / 也 + 不 / 没 + động từ",
+        "usage": "怎么 ở đây bao quát mọi cách thử. 不 đi với điều không thể làm, còn 没 thường nói về kết quả đã không xảy ra, như không tài nào ngờ tới.",
+        "markers": [
+          "怎么也没想到"
+        ],
+        "lineIndex": 5,
+        "drill": {
+          "prompt": "钥匙怎么找＿＿找不到。",
+          "answer": "也",
+          "meaningVi": "Tìm thế nào cũng không thấy chìa khóa."
+        }
       },
       "summaryVi": "Tiểu Minh cùng bố mẹ đến Công viên Động vật hoang dã Bắc Kinh. Bố mẹ nhắc em giữ an toàn và đi sát gia đình trong ngày lễ đông người.",
       "lines": [
         {
           "speaker": "刘小明",
           "hanzi": "爸爸、妈妈，快看，熊和老虎都在这儿呢！",
-          "pinyin": "Bà ba、 mā ma， kuài kàn， xióng hé láo hǔ dōu zài zhè ér ne！"
+          "pinyin": "Bà ba、 mā ma， kuài kàn， xióng hé láo hǔ dōu zài zhè ér ne！",
+          "meaningVi": "Bố mẹ ơi, mau nhìn kìa, gấu và hổ đều ở đây!"
         },
         {
           "speaker": "王一雪",
           "hanzi": "小明，注意安全，不要一直大喊！",
-          "pinyin": "Xiǎo míng， zhù yì ān quán， bú yào yì zhí dà hǎn！"
+          "pinyin": "Xiǎo míng， zhù yì ān quán， bú yào yì zhí dà hǎn！",
+          "meaningVi": "Tiểu Minh, chú ý an toàn, đừng cứ hét to mãi!"
         },
         {
           "speaker": "刘明",
           "hanzi": "你们看，那个叫东北虎，是国家一级保护动物。那边树林里还有很多动物呢。",
-          "pinyin": "Nǐ men kàn， nà ge jiào dōng béi hǔ， shì guó jiā yī jí bǎo hù dòng wù。 Nà biān shù lín lǐ hái yóu hěn duō dòng wù ne。"
+          "pinyin": "Nǐ men kàn， nà ge jiào dōng béi hǔ， shì guó jiā yī jí bǎo hù dòng wù。 Nà biān shù lín lǐ hái yóu hěn duō dòng wù ne。",
+          "meaningVi": "Mọi người nhìn kìa, con kia gọi là hổ Đông Bắc, là động vật được bảo vệ cấp một của quốc gia. Trong rừng bên kia còn rất nhiều loài nữa."
         },
         {
           "speaker": "刘小明",
           "hanzi": "咱们都能看到吧？",
-          "pinyin": "Zán men dōu néng kàn dào ba？"
+          "pinyin": "Zán men dōu néng kàn dào ba？",
+          "meaningVi": "Mình sẽ được nhìn thấy hết chứ ạ?"
         },
         {
           "speaker": "王一雪",
           "hanzi": "对。景区的车每到一个动物区都会停一会儿，让人们能近距离看看这些动物。",
-          "pinyin": "Duì。 Jǐng qū de chē měi dào yí gè dòng wù qū dōu huì tíng yí huìr， ràng rén men néng jìn jù lí kàn kàn zhè xiē dòng wù。"
+          "pinyin": "Duì。 Jǐng qū de chē měi dào yí gè dòng wù qū dōu huì tíng yí huìr， ràng rén men néng jìn jù lí kàn kàn zhè xiē dòng wù。",
+          "meaningVi": "Ừ. Mỗi khi tới một khu nuôi thú, xe tham quan đều dừng một lát để mọi người có thể ngắm các con vật ở cự ly gần."
         },
         {
           "speaker": "刘明",
           "hanzi": "真不错，这景区真大、真美！我知道北京野生动物园很大，可怎么也没想到这么大！",
-          "pinyin": "Zhēn bú cuò， zhè jǐng qū zhēn dà、 zhēn měi！ Wǒ zhī dào běi jīng yě shēng dòng wù yuán hěn dà， ké zěn me yě méi xiǎng dào zhè me dà！"
+          "pinyin": "Zhēn bú cuò， zhè jǐng qū zhēn dà、 zhēn měi！ Wǒ zhī dào běi jīng yě shēng dòng wù yuán hěn dà， ké zěn me yě méi xiǎng dào zhè me dà！",
+          "meaningVi": "Tuyệt thật, khu này rộng và đẹp quá! Bố biết Vườn thú hoang dã Bắc Kinh rất rộng, nhưng không tài nào ngờ lại rộng đến thế!"
         },
         {
           "speaker": "王一雪",
           "hanzi": "这里有几千只动物呢，能不大吗？现在是节假日，人多。小明，一会儿千万别跑丢了，我可不是开玩笑呢。",
-          "pinyin": "Zhè lí yóu jǐ qiān zhī dòng wù ne， néng bú dà ma？ Xiàn zài shì jié jiǎ rì， rén duō。 Xiǎo míng， yí huìr qiān wàn bié pǎo diū le， wó kě bú shì kāi wán xiào ne。"
+          "pinyin": "Zhè lí yóu jǐ qiān zhī dòng wù ne， néng bú dà ma？ Xiàn zài shì jié jiǎ rì， rén duō。 Xiǎo míng， yí huìr qiān wàn bié pǎo diū le， wó kě bú shì kāi wán xiào ne。",
+          "meaningVi": "Ở đây có mấy nghìn con vật, sao không rộng được? Đang dịp lễ nên đông người lắm. Tiểu Minh, lát nữa tuyệt đối đừng chạy lạc nhé, mẹ không đùa đâu."
         }
       ],
       "words": [
@@ -135,49 +153,68 @@
       "page": 29,
       "grammar": {
         "form": "一 + 量词 + 比 + 一 + 量词",
-        "explanation": "So sánh các đối tượng nối tiếp để diễn tả mức độ tăng dần."
+        "explanation": "So sánh các đối tượng nối tiếp để diễn tả mức độ tăng dần.",
+        "structure": "一 + lượng từ + 比 + 一 + cùng lượng từ + tính từ",
+        "usage": "So sánh các đơn vị kế tiếp nhau để diễn tả xu hướng tăng dần. 一年比一年热闹 nghĩa là năm sau lại nhộn nhịp hơn năm trước.",
+        "markers": [
+          "一年比一年"
+        ],
+        "lineIndex": 5,
+        "drill": {
+          "prompt": "月饼一年＿＿一年贵。",
+          "answer": "比",
+          "meaningVi": "Bánh trung thu mỗi năm một đắt."
+        }
       },
       "summaryVi": "Các bạn cùng thưởng trà và bánh Trung thu. Lý Văn vắng mặt vì ngày lễ trùng với sinh nhật ông nội.",
       "lines": [
         {
           "speaker": "王一飞",
           "hanzi": "来，大家快吃月饼，这儿还有葡萄、西瓜。",
-          "pinyin": "Lái， dà jiā kuài chī yuè bǐng， zhè ér hái yǒu pú táo、 xī guā。"
+          "pinyin": "Lái， dà jiā kuài chī yuè bǐng， zhè ér hái yǒu pú táo、 xī guā。",
+          "meaningVi": "Nào, mọi người ăn bánh Trung thu đi, ở đây còn có nho và dưa hấu."
         },
         {
           "speaker": "杨同乐",
           "hanzi": "这是今年的新茶，你们也尝尝。",
-          "pinyin": "Zhè shì jīn nián de xīn chá， nǐ men yě cháng cháng。"
+          "pinyin": "Zhè shì jīn nián de xīn chá， nǐ men yě cháng cháng。",
+          "meaningVi": "Đây là trà mới năm nay, các em cũng thử đi."
         },
         {
           "speaker": "陈天中",
           "hanzi": "好的。这茶闻着真香！",
-          "pinyin": "Hǎo de。 Zhè chá wén zhe zhēn xiāng！"
+          "pinyin": "Hǎo de。 Zhè chá wén zhe zhēn xiāng！",
+          "meaningVi": "Vâng. Trà này ngửi thơm thật!"
         },
         {
           "speaker": "白家月",
           "hanzi": "我还是第一次在中国过中秋节呢。",
-          "pinyin": "Wǒ hái shi dì yī cì zài zhōng guó guò zhōng qiū jié ne。"
+          "pinyin": "Wǒ hái shi dì yī cì zài zhōng guó guò zhōng qiū jié ne。",
+          "meaningVi": "Đây là lần đầu em đón Trung thu ở Trung Quốc đấy."
         },
         {
           "speaker": "安妮",
           "hanzi": "我在加拿大时和中国朋友一起过过中秋节。我记得那天，外面的街道、剧院有很多演出活动。",
-          "pinyin": "Wǒ zài jiā ná dà shí hé zhōng guó péng you yì qǐ guò guò zhōng qiū jié。 Wǒ jì de nà tiān， wài miàn de jiē dào、 jù yuàn yóu hěn duō yǎn chū huó dòng。"
+          "pinyin": "Wǒ zài jiā ná dà shí hé zhōng guó péng you yì qǐ guò guò zhōng qiū jié。 Wǒ jì de nà tiān， wài miàn de jiē dào、 jù yuàn yóu hěn duō yǎn chū huó dòng。",
+          "meaningVi": "Hồi ở Canada em từng đón Trung thu cùng các bạn Trung Quốc. Em nhớ hôm đó ngoài phố và trong nhà hát có nhiều hoạt động biểu diễn."
         },
         {
           "speaker": "王一飞",
           "hanzi": "在中国，每年中秋节都会举办很多活动，而且这几年一年比一年热闹。对了，家月，今天是李文爷爷的生日，李文来不了了，你就多吃一块月饼吧。",
-          "pinyin": "Zài zhōng guó， měi nián zhōng qiū jié dōu huì jǔ bàn hěn duō huó dòng， ér qiě zhè jǐ nián yi nián bǐ yì nián rè nao。 Duì le， Jiā yuè， jīn tiān shì Lǐ Wén yé ye de shēng rì， Lǐ Wén lái bu liǎo le， nǐ jiù duō chī yí kuài yuè bǐng ba。"
+          "pinyin": "Zài zhōng guó， měi nián zhōng qiū jié dōu huì jǔ bàn hěn duō huó dòng， ér qiě zhè jǐ nián yi nián bǐ yì nián rè nao。 Duì le， Jiā yuè， jīn tiān shì Lǐ Wén yé ye de shēng rì， Lǐ Wén lái bu liǎo le， nǐ jiù duō chī yí kuài yuè bǐng ba。",
+          "meaningVi": "Ở Trung Quốc, Trung thu năm nào cũng có nhiều hoạt động, mấy năm nay càng lúc càng náo nhiệt. À, Gia Nguyệt, hôm nay là sinh nhật ông nội Lý Văn nên Lý Văn không đến được, em ăn thêm một miếng bánh nhé."
         },
         {
           "speaker": "白家月",
           "hanzi": "谢谢，那我就不客气了。",
-          "pinyin": "Xiè xie， nà wǒ jiù bú kè qi le。"
+          "pinyin": "Xiè xie， nà wǒ jiù bú kè qi le。",
+          "meaningVi": "Em cảm ơn, vậy em không khách sáo nữa."
         },
         {
           "speaker": "杨同乐",
           "hanzi": "中秋节和生日赶在了一块儿，真巧、真好！中秋节多陪陪家人也是应该的。",
-          "pinyin": "Zhōng qiū jié hé shēng rì gǎn zài le yí kuàir ， zhēn qiǎo、 zhēn hǎo！ Zhōng qiū jié duō péi péi jiā rén yě shì yīng gāi de。"
+          "pinyin": "Zhōng qiū jié hé shēng rì gǎn zài le yí kuàir ， zhēn qiǎo、 zhēn hǎo！ Zhōng qiū jié duō péi péi jiā rén yě shì yīng gāi de。",
+          "meaningVi": "Trung thu trùng với sinh nhật, thật khéo, thật tuyệt! Dịp Trung thu cũng nên ở bên gia đình nhiều hơn."
         }
       ],
       "words": [
@@ -250,45 +287,66 @@
       "page": 31,
       "grammar": {
         "form": "大约／左右",
-        "explanation": "Đặt 大约 trước hoặc 左右 sau số lượng để nói ước chừng."
+        "explanation": "Đặt 大约 trước hoặc 左右 sau số lượng để nói ước chừng.",
+        "structure": "大约 + số lượng / số lượng + 左右",
+        "usage": "Cả hai đều chỉ con số ước chừng. Đặt 大约 trước con số hoặc 左右 sau con số, thường chỉ cần chọn một cách cho mỗi mốc.",
+        "markers": [
+          "五点左右",
+          "大约七点"
+        ],
+        "lineIndex": 5,
+        "drill": {
+          "prompt": "我们晚上八点＿＿到家。",
+          "answer": "左右",
+          "meaningVi": "Khoảng tám giờ tối chúng tôi về đến nhà."
+        }
       },
       "summaryVi": "Chu Lực phải trực đường sắt dịp Trung thu. Cha mẹ đi tàu cao tốc đến nơi anh làm việc và chuẩn bị bữa cơm đoàn viên bất ngờ.",
       "lines": [
         {
           "hanzi": "中秋节时中国人一般都会回家过节。",
-          "pinyin": "Zhōng qiū jié shí zhōng guó rén yì bān dōu huì huí jiā guò jié。"
+          "pinyin": "Zhōng qiū jié shí zhōng guó rén yì bān dōu huì huí jiā guò jié。",
+          "meaningVi": "Vào dịp Trung thu, người Trung Quốc thường về nhà đón lễ."
         },
         {
           "hanzi": "但是有些人由于工作需要，不能回家，只能一个人留在工作的地方过节。",
-          "pinyin": "Dàn shì yǒu xiē rén yóu yú gōng zuò xū yào， bù néng huí jiā， zhǐ néng yí gè rén liú zài gōng zuò de dì fang guò jié。"
+          "pinyin": "Dàn shì yǒu xiē rén yóu yú gōng zuò xū yào， bù néng huí jiā， zhǐ néng yí gè rén liú zài gōng zuò de dì fang guò jié。",
+          "meaningVi": "Nhưng có người do yêu cầu công việc không thể về nhà, chỉ có thể đón lễ một mình ở nơi làm việc."
         },
         {
           "hanzi": "周力就是这些人之中的一位。",
-          "pinyin": "Zhōu lì jiù shì zhè xiē rén zhī zhōng de yí wèi。"
+          "pinyin": "Zhōu lì jiù shì zhè xiē rén zhī zhōng de yí wèi。",
+          "meaningVi": "Chu Lực là một trong số đó."
         },
         {
           "hanzi": "他是一名铁路工作人员，今年中秋假期，要负责铁路安全检查。",
-          "pinyin": "Tā shì yì míng tiě lù gōng zuò rén yuán， jīn nián zhōng qiū jià qī， yào fù zé tiě lù ān quán jiǎn chá。"
+          "pinyin": "Tā shì yì míng tiě lù gōng zuò rén yuán， jīn nián zhōng qiū jià qī， yào fù zé tiě lù ān quán jiǎn chá。",
+          "meaningVi": "Anh là nhân viên đường sắt. Kỳ nghỉ Trung thu năm nay, anh phải phụ trách kiểm tra an toàn đường sắt."
         },
         {
           "hanzi": "周力的父母知道儿子这次不能回家后，就决定来一次“反向团圆”。",
-          "pinyin": "Zhōu lì de fù mǔ zhī dào ér zi zhè cì bù néng huí jiā hòu， jiù jué dìng lái yí cì “fǎn xiàng tuán yuán”。"
+          "pinyin": "Zhōu lì de fù mǔ zhī dào ér zi zhè cì bù néng huí jiā hòu， jiù jué dìng lái yí cì “fǎn xiàng tuán yuán”。",
+          "meaningVi": "Biết lần này con trai không thể về nhà, bố mẹ Chu Lực quyết định làm một cuộc “đoàn viên ngược”."
         },
         {
           "hanzi": "早上五点左右他们就坐上了高铁，大约七点就来到了儿子工作的城市。",
-          "pinyin": "Zǎo shang wú dián zuǒ yòu tā men jiù zuò shàng le gāo tiě， dà yuē qī diǎn jiù lái dào le ér zi gōng zuò de chéng shì。"
+          "pinyin": "Zǎo shang wú dián zuǒ yòu tā men jiù zuò shàng le gāo tiě， dà yuē qī diǎn jiù lái dào le ér zi gōng zuò de chéng shì。",
+          "meaningVi": "Khoảng năm giờ sáng, họ đã lên tàu cao tốc. Khoảng bảy giờ, họ đã tới thành phố nơi con trai làm việc."
         },
         {
           "hanzi": "在儿子家，他们做了一桌儿子爱吃的饭菜，有烤肉、烤鱼、饺子等等，还有西红柿鸡蛋汤。",
-          "pinyin": "Zài ér zi jiā， tā men zuò le yì zhuō ér zi ài chī de fàn cài， yóu kǎo ròu、 kǎo yú、 jiáo zí déng děng， hái yǒu xī hóng shì jī dàn tāng。"
+          "pinyin": "Zài ér zi jiā， tā men zuò le yì zhuō ér zi ài chī de fàn cài， yóu kǎo ròu、 kǎo yú、 jiáo zí déng děng， hái yǒu xī hóng shì jī dàn tāng。",
+          "meaningVi": "Tại nhà con trai, họ nấu cả bàn món anh thích, có thịt nướng, cá nướng, sủi cảo và cả canh trứng cà chua."
         },
         {
           "hanzi": "周力下班回家，看到一桌子饭菜和突然出现的父母，他感觉特别幸福。",
-          "pinyin": "Zhōu lì xià bān huí jiā， kàn dào yì zhuō zi fàn cài hé tū rán chū xiàn de fù mǔ， tā gǎn jué tè bié xìng fú。"
+          "pinyin": "Zhōu lì xià bān huí jiā， kàn dào yì zhuō zi fàn cài hé tū rán chū xiàn de fù mǔ， tā gǎn jué tè bié xìng fú。",
+          "meaningVi": "Tan làm về nhà, thấy cả bàn thức ăn và bố mẹ bất ngờ xuất hiện, Chu Lực cảm thấy vô cùng hạnh phúc."
         },
         {
           "hanzi": "这个中秋节，地点变了，但爱没变。",
-          "pinyin": "Zhè ge zhōng qiū jié， dì diǎn biàn le， dàn ài méi biàn。"
+          "pinyin": "Zhè ge zhōng qiū jié， dì diǎn biàn le， dàn ài méi biàn。",
+          "meaningVi": "Trung thu này, địa điểm thay đổi nhưng tình yêu thương vẫn vẹn nguyên."
         }
       ],
       "words": [
@@ -359,41 +417,60 @@
       "page": 33,
       "grammar": {
         "form": "作为",
-        "explanation": "Nêu tư cách hoặc vai trò của người hay sự vật."
+        "explanation": "Nêu tư cách hoặc vai trò của người hay sự vật.",
+        "structure": "作为 + vai trò / tư cách，chủ thể + vị ngữ",
+        "usage": "作为 nêu tư cách của chủ thể theo sau. Cụm “ngày lễ truyền thống quan trọng nhất năm” ở đây mô tả Tết Nguyên đán.",
+        "markers": [
+          "作为"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "＿＿哥哥，我应该照顾妹妹。",
+          "answer": "作为",
+          "meaningVi": "Là anh trai, tôi nên chăm sóc em gái."
+        }
       },
       "summaryVi": "Tết Nguyên đán gắn với việc dọn nhà, chuẩn bị món ngon, ăn cơm tất niên và ký ức sum họp thời thơ ấu.",
       "lines": [
         {
           "hanzi": "中国有很多节日，比如春节、元宵节、端午节、中秋节等。",
-          "pinyin": "Zhōng guó yóu hěn duō jié rì， bǐ rú chūn jié、 yuán xiāo jié、 duān wǔ jié、 zhōng qiū jié děng。"
+          "pinyin": "Zhōng guó yóu hěn duō jié rì， bǐ rú chūn jié、 yuán xiāo jié、 duān wǔ jié、 zhōng qiū jié děng。",
+          "meaningVi": "Trung Quốc có nhiều ngày lễ như Tết Nguyên đán, Tết Nguyên tiêu, Tết Đoan ngọ, Tết Trung thu…"
         },
         {
           "hanzi": "作为一年里最重要的传统节日，春节对中国人来说有着特别的意义。",
-          "pinyin": "Zuò wéi yì nián lǐ zuì zhòng yào de chuán tǒng jié rì， chūn jié duì zhōng guó rén lái shuō yǒu zhe tè bié de yì yì。"
+          "pinyin": "Zuò wéi yì nián lǐ zuì zhòng yào de chuán tǒng jié rì， chūn jié duì zhōng guó rén lái shuō yǒu zhe tè bié de yì yì。",
+          "meaningVi": "Là ngày lễ truyền thống quan trọng nhất năm, Tết Nguyên đán có ý nghĩa đặc biệt với người Trung Quốc."
         },
         {
           "hanzi": "春节到来时，人们不管在哪里，都想回家过年。",
-          "pinyin": "Chūn jié dào lái shí， rén men bù guǎn zài ná lǐ， dōu xiǎng huí jiā guò nián。"
+          "pinyin": "Chūn jié dào lái shí， rén men bù guǎn zài ná lǐ， dōu xiǎng huí jiā guò nián。",
+          "meaningVi": "Khi Tết đến, dù ở đâu mọi người cũng muốn về nhà ăn Tết."
         },
         {
           "hanzi": "春节前也最忙，既要收拾房子、打扫卫生，又要准备各种美食。",
-          "pinyin": "Chūn jié qián yě zuì máng， jì yào shōu shi fáng zi、 dá sǎo wèi shēng， yòu yào zhǔn bèi gè zhóng měi shí。"
+          "pinyin": "Chūn jié qián yě zuì máng， jì yào shōu shi fáng zi、 dá sǎo wèi shēng， yòu yào zhǔn bèi gè zhóng měi shí。",
+          "meaningVi": "Trước Tết cũng là lúc bận nhất, vừa phải thu dọn nhà cửa, quét dọn vệ sinh, vừa phải chuẩn bị đủ món ngon."
         },
         {
           "hanzi": "除夕这天晚上，一家人一边吃年夜饭，一边看春晚。",
-          "pinyin": "Chú xī zhè tiān wǎn shang， yì jiā rén yì biān chī nián yè fàn， yì biān kàn chūn wǎn。"
+          "pinyin": "Chú xī zhè tiān wǎn shang， yì jiā rén yì biān chī nián yè fàn， yì biān kàn chūn wǎn。",
+          "meaningVi": "Đêm giao thừa, cả nhà vừa ăn cơm tất niên vừa xem chương trình văn nghệ đón xuân."
         },
         {
           "hanzi": "零点一到，大家互相祝新年快乐，到处都是幸福的笑声。",
-          "pinyin": "Líng diǎn yí dào， dà jiā hù xiāng zhù xīn nián kuài lè， dào chù dōu shì xìng fú de xiào shēng。"
+          "pinyin": "Líng diǎn yí dào， dà jiā hù xiāng zhù xīn nián kuài lè， dào chù dōu shì xìng fú de xiào shēng。",
+          "meaningVi": "Vừa đến nửa đêm, mọi người chúc nhau năm mới vui vẻ, khắp nơi rộn rã tiếng cười hạnh phúc."
         },
         {
           "hanzi": "每当回忆起童年，我最美好的记忆很多也发生在过年时。",
-          "pinyin": "Měi dāng huí yì qǐ tóng nián， wǒ zuì méi hǎo de jì yì hěn duō yě fā shēng zài guò nián shí。"
+          "pinyin": "Měi dāng huí yì qǐ tóng nián， wǒ zuì méi hǎo de jì yì hěn duō yě fā shēng zài guò nián shí。",
+          "meaningVi": "Mỗi khi nhớ lại tuổi thơ, tôi thấy nhiều kỷ niệm đẹp nhất của mình cũng diễn ra vào dịp Tết."
         },
         {
           "hanzi": "虽然现在已人到中年，离开了家，但是春节仍然是我最喜欢的节日，过年时也更想父母、兄弟姐妹。",
-          "pinyin": "Suī rán xiàn zài yǐ rén dào zhōng nián， lí kāi le jiā， dàn shì chūn jié réng rán shì wǒ zuì xǐ huan de jié rì， guò nián shí yě gèng xiǎng fù mǔ、 xiōng dì jiě mèi。"
+          "pinyin": "Suī rán xiàn zài yǐ rén dào zhōng nián， lí kāi le jiā， dàn shì chūn jié réng rán shì wǒ zuì xǐ huan de jié rì， guò nián shí yě gèng xiǎng fù mǔ、 xiōng dì jiě mèi。",
+          "meaningVi": "Tuy nay đã bước vào tuổi trung niên và sống xa nhà, Tết vẫn là dịp lễ tôi thích nhất. Mỗi khi Tết đến, tôi lại càng nhớ bố mẹ và anh chị em."
         }
       ],
       "words": [
@@ -480,5 +557,123 @@
       }
     }
   ],
-  "titlePinyin": "Méi hǎo de rì zi"
+  "titlePinyin": "Méi hǎo de rì zi",
+  "goals": [
+    "Trao đổi về sinh hoạt trong các dịp lễ, Tết.",
+    "Mô tả đặc điểm và hoạt động trong ngày lễ.",
+    "Hiểu ý nghĩa văn hóa của những lễ hội truyền thống quan trọng ở Trung Quốc."
+  ],
+  "warmup": {
+    "choices": [
+      "兄弟",
+      "老虎",
+      "树林",
+      "葡萄",
+      "月饼",
+      "喊"
+    ],
+    "answers": [
+      5,
+      0,
+      2,
+      3,
+      4,
+      1
+    ],
+    "prompts": [
+      {
+        "hanzi": "你的国家有哪些重要节日？这些节日到来时人们会吃什么美食？",
+        "meaningVi": "Nước bạn có những ngày lễ quan trọng nào? Mọi người ăn món gì vào dịp đó?"
+      },
+      {
+        "hanzi": "你和兄弟姐妹或者好朋友节假日在一起时都会做些什么？",
+        "meaningVi": "Bạn thường làm gì cùng anh chị em hoặc bạn bè vào kỳ nghỉ lễ?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      34,
+      36
+    ],
+    "banks": [
+      {
+        "choices": [
+          "仍然",
+          "已",
+          "香",
+          "之中",
+          "有着",
+          "出现"
+        ],
+        "questions": [
+          "西安也是一座~三千多年历史的城市，欢迎您参观游玩。",
+          "他~在中国生活二十年了，生活习惯和我们没什么不同。",
+          "有妈妈细心照顾，孩子们每天都生活在幸福~。",
+          "妈妈终于~在车站出口，孩子们开心极了。",
+          "虽然遇到了很大困难，他~坚持下来了。",
+          "这是什么咖啡？闻起来真~。"
+        ],
+        "answers": [
+          4,
+          1,
+          3,
+          5,
+          0,
+          2
+        ]
+      },
+      {
+        "choices": [
+          "到来",
+          "老虎",
+          "喊",
+          "回忆",
+          "千万",
+          "巧"
+        ],
+        "questions": [
+          "A：你去的那家动物园有~吗？\nB：有，还有熊、大熊猫等好多种动物呢。",
+          "A：虽然离开家已四十年，但我还会经常~起小时候在家时的生活。\nB：我也是，年龄越大越想家。",
+          "A：明天的活动你们一定要来，~别忘了。\nB：好的，放心吧，我们会来的。",
+          "A：我刚才~了你几遍，你都没看我。\nB：对不起，我戴着耳机呢，没听见。",
+          "A：没想到咱们在机场遇见了，真是太~了。我去北京，你呢？\nB：是啊，我也去北京出差。",
+          "A：小雨，你的生日快到了。生日~时，你想要什么礼物？\nB：我想要一个大蛋糕。"
+        ],
+        "answers": [
+          1,
+          3,
+          4,
+          2,
+          5,
+          0
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "兄弟姐妹都离开了家",
+        "很难见面",
+        "小时候喜欢过节",
+        "一家人聚在一起"
+      ],
+      "text": "冬冬从小到大都喜欢过节，特别是春节和元宵节。~，是因为可以吃到很多好吃的。长大后，~，去外地上大学、工作。平时大家很忙，~，但一到重要节日，在外地的兄弟姐妹就都回来了，和父母一起过节。~，特别热闹，也特别开心。",
+      "answers": [
+        2,
+        0,
+        1,
+        3
+      ]
+    },
+    "pictures": [
+      "剧院",
+      "景区",
+      "节假日"
+    ],
+    "examples": [
+      "今天晚上我们去剧院看演出吧。",
+      "这个景区晚上也很漂亮。",
+      "节假日来这里旅游的人特别多。"
+    ]
+  }
 }

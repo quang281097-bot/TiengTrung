@@ -129,6 +129,10 @@ Tra `art` trong dữ liệu bài để xác định bảng và ô. Với HSK 2 v
 
 ### 1.3. Giáo trình HSK 4
 
+- Trang đầu dùng `goals` và `warmup`. Giữ hai câu hỏi theo cặp và thứ tự hình của từng bài. Bài 5 có thêm phần ghép hương vị. Phần `comprehensive` bám theo 综合练习 của từng tập, tách khỏi Tự luyện. Dấu `~` là một ô điền, chỉ số đáp án bắt đầu từ 0. Ghi rõ các hiệu đính ở `editorNote`. Câu tự viết chỉ có ví dụ tham khảo.
+- Mỗi dòng bài khóa có `meaningVi` riêng. `grammar.lineIndex` bắt đầu từ 0, `markers` chứa các cụm chữ có thật trong dòng đó. Kiểm tra lại vị trí và phần giải thích khi thay đổi cách ngắt câu.
+- Liên kết trong bảng từ vựng mở hướng dẫn viết theo tham số `word`. Các từ trong bài khóa vẫn cho tra nhanh. Dữ liệu nét theo bài và nguồn giấy phép ở `public/lessons/hsk4-writing/`, hình bài tập ở `public/lessons/hsk4-practice/`.
+
 - Hai tập 4A và 4B có 10 bài mỗi tập. Bài 11 bắt đầu lại từ trang 001 của 4B. Mỗi tệp trong `src/data/hsk4/` gồm hai hội thoại, hai bài đọc và từ mới theo thứ tự từng bài khóa. Kiểm tra chữ Hán với trang sách và MP3, đặc biệt các trang có lời dịch tiếng Việt thay cho tiếng Trung.
 - Mỗi bài có 8 MP3 ở `public/audio/hsk4/`. Bài khóa thứ k dùng bản nghe 2k−1 cho nội dung và 2k cho từ mới. Giữ nguyên cả danh từ riêng. Phần `summaryVi` là tóm tắt nội dung. Các câu hỏi nghe hiểu, điền từ và chọn nghĩa phục vụ tự luyện.
 - Dùng bảng nhân vật ở mục 1.1. Xem [prompt và tranh HSK 4](docs/hsk4-illustrations.md), `Hsk4Scene.tsx` và `hsk4Sheets.ts` để xác định đúng ô tranh. Nội dung hội thoại do giáo trình quyết định. Khi sai vai nhân vật, sửa tranh.

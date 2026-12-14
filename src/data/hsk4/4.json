@@ -10,39 +10,57 @@
       "page": 36,
       "grammar": {
         "form": "动词 + 得／不 + 了",
-        "explanation": "Cho biết có thể hay không thể hoàn thành hành động. Đọc 了 là liǎo."
+        "explanation": "Cho biết có thể hay không thể hoàn thành hành động. Đọc 了 là liǎo.",
+        "structure": "Động từ + 得 / 不 + 了 (liǎo) + tân ngữ",
+        "usage": "了 ở đây đọc liǎo, chỉ khả năng thực hiện. Trong 买不了地铁票了, chữ 了 cuối câu lại đọc nhẹ là le, báo tình huống đã thay đổi.",
+        "markers": [
+          "上不了",
+          "买不了"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "这么多菜，我一个人吃＿＿。",
+          "answer": "不了",
+          "meaningVi": "Nhiều món thế này một mình tôi ăn không hết."
+        }
       },
       "summaryVi": "Điện thoại Thiên Trung bị ngừng dịch vụ vì chưa đóng cước. Anh không có tiền mặt nên một người đi đường mua giúp vé tàu.",
       "lines": [
         {
           "speaker": "陈天中",
           "hanzi": "啊，我的手机停机了！怎么办啊？",
-          "pinyin": "A， wǒ de shǒu jī tíng jī le！ Zěn me bàn a？"
+          "pinyin": "A， wǒ de shǒu jī tíng jī le！ Zěn me bàn a？",
+          "meaningVi": "Ôi, điện thoại của mình bị khóa dịch vụ rồi! Làm sao đây?"
         },
         {
           "speaker": "路人",
           "hanzi": "你好，你看上去很着急，需要帮忙吗？",
-          "pinyin": "Ní hǎo， nǐ kàn shàng qù hěn zháo jí， xū yào bāng máng ma？"
+          "pinyin": "Ní hǎo， nǐ kàn shàng qù hěn zháo jí， xū yào bāng máng ma？",
+          "meaningVi": "Chào bạn, trông bạn có vẻ rất sốt ruột, cần giúp gì không?"
         },
         {
           "speaker": "陈天中",
           "hanzi": "我忘了交电话费，手机停机了。我没带现金，手机没有信号，上不了网，买不了地铁票了。",
-          "pinyin": "Wǒ wàng le jiāo diàn huà fèi， shǒu jī tíng jī le。 Wǒ méi dài xiàn jīn， shǒu jī méi yǒu xìn hào， shàng bù liáo wǎng， mǎi bu liǎo dì tiě piào le。"
+          "pinyin": "Wǒ wàng le jiāo diàn huà fèi， shǒu jī tíng jī le。 Wǒ méi dài xiàn jīn， shǒu jī méi yǒu xìn hào， shàng bù liáo wǎng， mǎi bu liǎo dì tiě piào le。",
+          "meaningVi": "Tôi quên đóng cước nên điện thoại bị khóa dịch vụ. Tôi không mang tiền mặt, điện thoại lại mất sóng, không vào mạng được nên chẳng mua được vé tàu điện ngầm."
         },
         {
           "speaker": "路人",
           "hanzi": "你要去哪儿？我帮你买张票。",
-          "pinyin": "Nǐ yào qù nǎ ér？ Wǒ bāng ní mǎi zhāng piào。"
+          "pinyin": "Nǐ yào qù nǎ ér？ Wǒ bāng ní mǎi zhāng piào。",
+          "meaningVi": "Bạn định đi đâu? Để tôi mua vé giúp."
         },
         {
           "speaker": "陈天中",
           "hanzi": "太感谢你了，我要去北京大学站。对了，能不能告诉我你的联系方式？我想把钱还给你。",
-          "pinyin": "Tài gǎn xiè nǐ le， wǒ yào qù běi jīng dà xué zhàn。 Duì le， néng bu néng gào sù wó nǐ de lián xì fāng shì？ Wó xiáng bǎ qián huán géi nǐ。"
+          "pinyin": "Tài gǎn xiè nǐ le， wǒ yào qù běi jīng dà xué zhàn。 Duì le， néng bu néng gào sù wó nǐ de lián xì fāng shì？ Wó xiáng bǎ qián huán géi nǐ。",
+          "meaningVi": "Cảm ơn bạn nhiều lắm, tôi đến ga Đại học Bắc Kinh. À, bạn có thể cho tôi cách liên lạc được không? Tôi muốn gửi lại tiền cho bạn."
         },
         {
           "speaker": "路人",
           "hanzi": "别客气，很高兴能帮助你。",
-          "pinyin": "Bié kè qi， hěn gāo xìng néng bāng zhù nǐ。"
+          "pinyin": "Bié kè qi， hěn gāo xìng néng bāng zhù nǐ。",
+          "meaningVi": "Đừng khách sáo, tôi rất vui được giúp bạn."
         }
       ],
       "words": [
@@ -108,39 +126,56 @@
       "page": 38,
       "grammar": {
         "form": "再说",
-        "explanation": "Bổ sung một lý do cho ý kiến vừa nêu."
+        "explanation": "Bổ sung một lý do cho ý kiến vừa nêu.",
+        "structure": "Lý do thứ nhất，再说 + lý do bổ sung",
+        "usage": "再说 mang nghĩa “vả lại”. Gia Nguyệt đã đưa ra lý do rèn luyện sức khỏe rồi mới nhắc thêm tình nghĩa láng giềng.",
+        "markers": [
+          "再说"
+        ],
+        "lineIndex": 4,
+        "drill": {
+          "prompt": "现在太晚了，＿＿外面还下着雨。",
+          "answer": "再说",
+          "meaningVi": "Giờ muộn quá rồi, vả lại bên ngoài vẫn đang mưa."
+        }
       },
       "summaryVi": "Gia Nguyệt chủ động xách giúp những túi đồ nặng của người hàng xóm. Cô coi đó là cách vừa vận động vừa giúp đỡ nhau.",
       "lines": [
         {
           "speaker": "白家月",
           "hanzi": "阿姨，您怎么站在这儿不上楼？",
-          "pinyin": "Ā yí， nín zěn me zhàn zài zhè ér bú shàng lóu？"
+          "pinyin": "Ā yí， nín zěn me zhàn zài zhè ér bú shàng lóu？",
+          "meaningVi": "Cô ơi, sao cô đứng đây mà không lên nhà ạ?"
         },
         {
           "speaker": "邻居",
           "hanzi": "我开车去超市买了不少东西，刚拿过来了一些。我先休息一会儿，再去车里拿剩下的。",
-          "pinyin": "Wǒ kāi chē qù chāo shì mǎi le bù shǎo dōng xī， gāng ná guò lái le yì xiē。 Wǒ xiān xiū xi yí huìr， zài qù chē lǐ ná shèng xià de。"
+          "pinyin": "Wǒ kāi chē qù chāo shì mǎi le bù shǎo dōng xī， gāng ná guò lái le yì xiē。 Wǒ xiān xiū xi yí huìr， zài qù chē lǐ ná shèng xià de。",
+          "meaningVi": "Cô lái xe đi siêu thị mua khá nhiều đồ, vừa mang qua đây một ít. Cô nghỉ một lát rồi ra xe lấy nốt."
         },
         {
           "speaker": "白家月",
           "hanzi": "我正好要上楼，我帮您提上去吧。",
-          "pinyin": "Wǒ zhèng hǎo yào shàng lóu， wǒ bāng nín tí shàng qù ba。"
+          "pinyin": "Wǒ zhèng hǎo yào shàng lóu， wǒ bāng nín tí shàng qù ba。",
+          "meaningVi": "Cháu cũng đang định lên, để cháu xách lên giúp cô nhé."
         },
         {
           "speaker": "邻居",
           "hanzi": "不用不用，这几个袋子太重了，我自己拿吧。",
-          "pinyin": "Bú yòng bu yòng， zhè jǐ gè dài zi tài zhòng le， wǒ zì jǐ ná ba。"
+          "pinyin": "Bú yòng bu yòng， zhè jǐ gè dài zi tài zhòng le， wǒ zì jǐ ná ba。",
+          "meaningVi": "Thôi, thôi, mấy túi này nặng lắm, để cô tự mang."
         },
         {
           "speaker": "白家月",
           "hanzi": "没事，我提着这些东西就算锻炼身体了，再说邻居之间就是要互相帮助啊。",
-          "pinyin": "Méi shì， wǒ tí zhe zhè xiē dōng xī jiù suàn duàn liàn shēn tǐ le， zài shuō lín jū zhī jiān jiù shì yào hù xiāng bāng zhù a。"
+          "pinyin": "Méi shì， wǒ tí zhe zhè xiē dōng xī jiù suàn duàn liàn shēn tǐ le， zài shuō lín jū zhī jiān jiù shì yào hù xiāng bāng zhù a。",
+          "meaningVi": "Không sao đâu ạ, cháu xách mấy thứ này coi như tập thể dục. Vả lại, hàng xóm vốn phải giúp đỡ nhau mà."
         },
         {
           "speaker": "邻居",
           "hanzi": "谢谢家月！那就辛苦你了。",
-          "pinyin": "Xiè xie Jiā yuè！ Nà jiù xīn kú nǐ le。"
+          "pinyin": "Xiè xie Jiā yuè！ Nà jiù xīn kú nǐ le。",
+          "meaningVi": "Cảm ơn Gia Nguyệt! Vậy làm phiền cháu nhé."
         }
       ],
       "words": [
@@ -206,33 +241,51 @@
       "page": 40,
       "grammar": {
         "form": "既…又／也…",
-        "explanation": "Diễn tả hai đặc điểm cùng tồn tại."
+        "explanation": "Diễn tả hai đặc điểm cùng tồn tại.",
+        "structure": "Chủ ngữ + 既…，又 / 也…",
+        "usage": "既 và 又 nối hai đặc điểm cùng tồn tại của một đối tượng. Muốn kể thêm lợi ích thứ ba, có thể nối tiếp bằng 还.",
+        "markers": [
+          "既方便",
+          "又能"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "坐地铁＿＿方便又便宜。",
+          "answer": "既",
+          "meaningVi": "Đi tàu điện ngầm vừa tiện vừa rẻ."
+        }
       },
       "summaryVi": "Gia Nguyệt thích đi xe đạp vì tiện, tốt cho sức khỏe và môi trường. Thiên Trung tính mua xe điện để đỡ tốn sức.",
       "lines": [
         {
           "hanzi": "在城市里，人们出行的方式越来越多。",
-          "pinyin": "Zài chéng shì lǐ， rén men chū xíng de fāng shì yuè lái yuè duō。"
+          "pinyin": "Zài chéng shì lǐ， rén men chū xíng de fāng shì yuè lái yuè duō。",
+          "meaningVi": "Trong thành phố, người ta ngày càng có nhiều cách đi lại."
         },
         {
           "hanzi": "短距离出行时，骑自行车往往是人们常见的选择。",
-          "pinyin": "Duǎn jù lí chū xíng shí， qí zì xíng chē wáng wǎng shì rén men cháng jiàn de xuǎn zé。"
+          "pinyin": "Duǎn jù lí chū xíng shí， qí zì xíng chē wáng wǎng shì rén men cháng jiàn de xuǎn zé。",
+          "meaningVi": "Khi đi quãng đường ngắn, xe đạp thường là lựa chọn phổ biến."
         },
         {
           "hanzi": "白家月就很喜欢骑车去学校，她觉得这样既方便，又能锻炼身体，还能保护环境。",
-          "pinyin": "Bái Jiā yuè jiù hén xǐ huan qí chē qù xué xiào， tā jué de zhè yàng jì fāng biàn， yòu néng duàn liàn shēn tǐ， hái néng bǎo hù huán jìng。"
+          "pinyin": "Bái Jiā yuè jiù hén xǐ huan qí chē qù xué xiào， tā jué de zhè yàng jì fāng biàn， yòu néng duàn liàn shēn tǐ， hái néng bǎo hù huán jìng。",
+          "meaningVi": "Bạch Gia Nguyệt rất thích đạp xe đến trường. Cô thấy như vậy vừa tiện, vừa rèn luyện sức khỏe, lại bảo vệ được môi trường."
         },
         {
           "hanzi": "除了骑自行车，人们还会选择骑电动车。",
-          "pinyin": "Chú le qí zì xíng chē， rén men hái huì xuǎn zé qí diàn dòng chē。"
+          "pinyin": "Chú le qí zì xíng chē， rén men hái huì xuǎn zé qí diàn dòng chē。",
+          "meaningVi": "Ngoài xe đạp, người ta còn chọn đi xe điện."
         },
         {
           "hanzi": "电动车速度快，价格不高，充电也很方便，所以越来越流行。",
-          "pinyin": "Diàn dòng chē sù dù kuài， jià gé bù gāo， chōng diàn yé hěn fāng biàn， suó yǐ yuè lái yuè liú xíng。"
+          "pinyin": "Diàn dòng chē sù dù kuài， jià gé bù gāo， chōng diàn yé hěn fāng biàn， suó yǐ yuè lái yuè liú xíng。",
+          "meaningVi": "Xe điện chạy nhanh, giá không cao, sạc điện cũng tiện nên ngày càng phổ biến."
         },
         {
           "hanzi": "陈天中平时也骑自行车，不过为了省力气，他最近打算买一辆电动车。",
-          "pinyin": "Chén Tiān zhōng píng shí yě qí zì xíng chē， bú guò wèi le shěng lì qi， tā zuì jìn dǎ suàn mǎi yí liàng diàn dòng chē。"
+          "pinyin": "Chén Tiān zhōng píng shí yě qí zì xíng chē， bú guò wèi le shěng lì qi， tā zuì jìn dǎ suàn mǎi yí liàng diàn dòng chē。",
+          "meaningVi": "Trần Thiên Trung thường ngày cũng đi xe đạp, nhưng gần đây cậu định mua xe điện để đỡ tốn sức."
         }
       ],
       "words": [
@@ -303,25 +356,40 @@
       "page": 42,
       "grammar": {
         "form": "来得及／来不及",
-        "explanation": "Diễn tả còn kịp hay không kịp thời gian."
+        "explanation": "Diễn tả còn kịp hay không kịp thời gian.",
+        "structure": "来得及 / 来不及 + việc cần làm",
+        "usage": "来不及 diễn tả thời gian còn lại không đủ. 没来得及 nhấn mạnh một việc đã không kịp làm, ở đây là ăn sáng trước khi tới ga.",
+        "markers": [
+          "没来得及"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "快点儿，还＿＿赶上末班车。",
+          "answer": "来得及",
+          "meaningVi": "Nhanh lên, vẫn còn kịp chuyến xe cuối."
+        }
       },
       "summaryVi": "Ngoài việc đi lại, hành khách có thể mua đồ ăn, mượn ô hoặc mua hoa ở một số ga tàu điện ngầm.",
       "lines": [
         {
           "hanzi": "在中国，乘客可以在不少地铁站里直接扫码购买食物和饮料，有的地铁站还提供免费借雨伞、发雨衣等服务。",
-          "pinyin": "Zài zhōng guó， chéng kè ké yǐ zài bù shǎo dì tiě zhàn lǐ zhí jiē sáo mǎ gòu mǎi shí wù hé yǐn liào， yǒu de dì tiě zhàn hái tí gōng miǎn fèi jiè yú sǎn、 fā yǔ yī děng fú wù。"
+          "pinyin": "Zài zhōng guó， chéng kè ké yǐ zài bù shǎo dì tiě zhàn lǐ zhí jiē sáo mǎ gòu mǎi shí wù hé yǐn liào， yǒu de dì tiě zhàn hái tí gōng miǎn fèi jiè yú sǎn、 fā yǔ yī děng fú wù。",
+          "meaningVi": "Ở Trung Quốc, tại nhiều ga tàu điện ngầm, hành khách có thể quét mã để mua đồ ăn, thức uống. Một số ga còn cho mượn ô miễn phí, phát áo mưa và cung cấp các dịch vụ khác."
         },
         {
           "hanzi": "有些地铁站附近公司比较多，工作日站里还有早餐车，没来得及吃早饭的人在这里就能买到热包子和牛奶等，省了不少时间。",
-          "pinyin": "Yǒu xiē dì tiě zhàn fù jìn gōng sī bǐ jiào duō， gōng zuò rì zhàn lǐ hái yóu zǎo cān chē， méi lái de jí chī zǎo fàn de rén zài zhè lǐ jiù néng mǎi dào rè bāo zǐ hé niú nái děng， shěng le bù shǎo shí jiān。"
+          "pinyin": "Yǒu xiē dì tiě zhàn fù jìn gōng sī bǐ jiào duō， gōng zuò rì zhàn lǐ hái yóu zǎo cān chē， méi lái de jí chī zǎo fàn de rén zài zhè lǐ jiù néng mǎi dào rè bāo zǐ hé niú nái děng， shěng le bù shǎo shí jiān。",
+          "meaningVi": "Gần một số ga có khá nhiều công ty. Vào ngày đi làm, trong ga còn có xe bán đồ ăn sáng. Người chưa kịp ăn sáng có thể mua bánh bao nóng, sữa và các món khác ngay tại đây, tiết kiệm được khá nhiều thời gian."
         },
         {
           "hanzi": "有的地铁站里甚至还有鲜花店，乘客下班时可以顺便买花送给家人。",
-          "pinyin": "Yǒu de dì tiě zhàn lǐ shèn zhì hái yǒu xiān huā diàn， chéng kè xià bān shí ké yǐ shùn biàn mǎi huā sòng gěi jiā rén。"
+          "pinyin": "Yǒu de dì tiě zhàn lǐ shèn zhì hái yǒu xiān huā diàn， chéng kè xià bān shí ké yǐ shùn biàn mǎi huā sòng gěi jiā rén。",
+          "meaningVi": "Thậm chí có ga còn có cửa hàng hoa tươi. Lúc tan làm, hành khách có thể tiện đường mua hoa tặng người nhà."
         },
         {
           "hanzi": "这些小小的服务，不仅方便了人们的出行，也让大家的心情变得更加愉快。",
-          "pinyin": "Zhè xiē xiáo xiǎo de fú wù， bù jǐn fāng biàn le rén men de chū xíng， yě ràng dà jiā de xīn qíng biàn de gèng jiā yú kuài。"
+          "pinyin": "Zhè xiē xiáo xiǎo de fú wù， bù jǐn fāng biàn le rén men de chū xíng， yě ràng dà jiā de xīn qíng biàn de gèng jiā yú kuài。",
+          "meaningVi": "Những dịch vụ nho nhỏ này vừa giúp việc đi lại thuận tiện hơn, vừa khiến mọi người cảm thấy vui vẻ hơn."
         }
       ],
       "words": [
@@ -393,5 +461,118 @@
       }
     }
   ],
-  "titlePinyin": "Hěn gāo xìng néng bāng zhù nǐ"
+  "titlePinyin": "Hěn gāo xìng néng bāng zhù nǐ",
+  "goals": [
+    "Nghe hiểu cách nhờ người khác giúp đỡ và đề nghị giúp đỡ trong đời sống.",
+    "Mô tả ưu điểm và hạn chế của các cách di chuyển.",
+    "Tìm hiểu các dịch vụ tiện ích ở đô thị Trung Quốc."
+  ],
+  "warmup": {
+    "choices": [
+      "袋子",
+      "感谢",
+      "早餐",
+      "乘客",
+      "鲜花",
+      "电动车"
+    ],
+    "answers": [
+      5,
+      3,
+      0,
+      4,
+      1,
+      2
+    ],
+    "prompts": [
+      {
+        "hanzi": "你帮助过别人吗？你是怎么提供帮助的？",
+        "meaningVi": "Bạn từng giúp ai chưa? Bạn đã giúp bằng cách nào?"
+      },
+      {
+        "hanzi": "你最常用的出行方式是什么？为什么？",
+        "meaningVi": "Bạn thường đi lại bằng cách nào nhất? Vì sao?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      43,
+      44
+    ],
+    "banks": [
+      {
+        "choices": [
+          "停",
+          "算",
+          "剩",
+          "联系",
+          "之间"
+        ],
+        "questions": [
+          "还~不少菜，我们带回家吃吧。",
+          "外面的雨~了，咱们出去走走吧。",
+          "同学~应该互相帮助、互相学习。",
+          "今天我再准备一下材料，明天跟您~。",
+          "妈妈说她每天打扫房间，就~做运动了。"
+        ],
+        "answers": [
+          2,
+          0,
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "choices": [
+          "更加",
+          "距离",
+          "顺便",
+          "流行",
+          "力气"
+        ],
+        "questions": [
+          "A：你要去超市吗？能不能~帮我买个面包？\nB：没问题。",
+          "A：听说你最近一直坚持锻炼。\nB：是的，我希望自己的身体~健康。",
+          "A：我发现街上很多人都穿绿色的衣服。\nB：是啊，看起来今年比较~绿色。",
+          "A：咱们先休息休息吧，我一点儿~也没有了。\nB：好，你先坐一会儿，我去给你买瓶饮料。",
+          "A：你每天走路上下班吗？\nB：对，我家到公司的~不算远，走路大概半个小时。"
+        ],
+        "answers": [
+          2,
+          0,
+          3,
+          4,
+          1
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "扫不了码",
+        "一天的心情都非常愉快",
+        "小王非常感谢她",
+        "没来得及吃早饭就去上班了"
+      ],
+      "text": "小王今天早上起晚了，~。她坐地铁到了公司附近，想在地铁站买点儿吃的。小王选好早餐后，突然发现手机没电了，~。她正要把吃的放回去，一位乘客看到了，问她需不需要帮忙。小王把事情告诉了她，她就给小王买了一份早餐。~，一直向她说“谢谢”。小王因为这件事，~。",
+      "answers": [
+        3,
+        0,
+        2,
+        1
+      ]
+    },
+    "pictures": [
+      "重",
+      "心情",
+      "提"
+    ],
+    "examples": [
+      "这个箱子太重了，两个人才能搬得动。",
+      "天气这么好，她的心情也很好。",
+      "她两只手都提着购物袋。"
+    ],
+    "editorNote": "Tranh đầu có hai người nâng thùng nặng. Từ gợi ý được hiệu đính từ 童 thành 重 (nặng)."
+  }
 }

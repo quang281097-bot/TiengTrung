@@ -1,20 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Hsk4Lesson, Hsk4Section, Hsk4Word } from '../../data/hsk4Catalog';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import { Comprehensive, Warmup } from './Hsk4Exercises';
+import Hsk4WordGuide from './Hsk4WordGuide';
 import Hsk4Scene from './Hsk4Scene';
 import IllustrationPanel from './IllustrationPanel';
 import SpeakButton from './SpeakButton';
 import Toggle from './Toggle';
 import styles from './Hsk4Lesson.module.css';
 
-const tabs = ['Hội thoại 1', 'Hội thoại 2', 'Bài đọc 1', 'Bài đọc 2', 'Từ vựng', 'Ngữ pháp', 'Luyện tập'];
+const tabs = ['Khởi động', 'Hội thoại 1', 'Hội thoại 2', 'Bài đọc 1', 'Bài đọc 2', 'Từ vựng', 'Ngữ pháp', 'Luyện tập tổng hợp', 'Tự luyện'];
 const portraits: Record<string, number> = {
   陈天中: 1, 白家月: 2, 李文: 3, 安妮: 4, 王一雪: 5, 刘明: 6, 杨同乐: 7, 刘小雪: 8, 刘小明: 9, 王一飞: 15,
 };
@@ -24,15 +26,24 @@ function showWord(word: Hsk4Word) {
 }
 
 // Chỉ đánh dấu những từ có trong bài. Ưu tiên cụm dài khi có chung tiền tố.
-function Passage({ text, words }: { text: string; words: Hsk4Word[] }) {
+function Passage({ text, words, markers = [] }: { text: string; words: Hsk4Word[]; markers?: string[] }) {
   const entries = new Map(words.map((w) => [w.hanzi, w]));
   const tokens = Array.from(entries.keys()).sort((a, b) => b.length - a.length);
   const pattern = tokens.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const ranges = markers.map((m) => {
+    const start = text.indexOf(m);
+    return { start, end: start + m.length };
+  });
+  let offset = 0;
   return <span lang="zh-CN">{text.split(new RegExp(`(${pattern})`, 'g')).map((part, i) => {
     const word = entries.get(part);
+    const start = offset;
+    offset += part.length;
+    const content = ranges.length ? part.split('').map((c, k) =>
+      ranges.some((r) => start + k >= r.start && start + k < r.end) ? <mark key={k}>{c}</mark> : c) : part;
     return word
-      ? <button type="button" key={i} className={styles.term} onClick={() => showWord(word)}>{part}</button>
-      : part;
+      ? <button type="button" key={i} className={styles.term} onClick={() => showWord(word)}>{content}</button>
+      : content;
   })}</span>;
 }
 
@@ -91,10 +102,16 @@ function practice(section: Hsk4Section, index: number) {
 export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
   const { lessonNumber: number, sections } = lesson;
   const router = useRouter();
+  const params = useSearchParams();
   const speech = useChineseSpeech();
   const stage = useRef<HTMLDivElement>(null);
   const player = useRef<HTMLAudioElement | null>(null);
-  const [tab, setTab] = useState(0);
+  const wordOrigin = useRef<HTMLAnchorElement | null>(null);
+  // Giữ chỉ số 0–3 trùng với bài khóa và thứ tự tệp âm thanh.
+  const [tab, setTab] = useState(() => {
+    const from = Number(params.get('part') ?? 4);
+    return params.has('word') && Number.isInteger(from) && from >= 0 && from <= 4 ? from : -1;
+  });
   const [pinyin, setPinyin] = useState(true);
   const [meaning, setMeaning] = useState(true);
   const [filter, setFilter] = useState(0);
@@ -105,6 +122,7 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
   const [note, setNote] = useState('');
   const section = sections[tab];
   const allWords = sections.flatMap((s) => s.words);
+  const selectedWord = allWords.find((item) => item.hanzi === params.get('word'));
   const questions = sections.flatMap(practice);
   const score = questions.filter((q, i) => q.word.hanzi === answers[i]).length;
   const finished = questions.length === Object.keys(answers).length;
@@ -126,12 +144,31 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
     };
   }, [progressUrl, localKey]);
 
-  function changeTab(i: number) {
+  useEffect(() => {
+    if (selectedWord) {
+      stage.current?.scrollIntoView({ block: 'start' });
+    } else if (wordOrigin.current) {
+      wordOrigin.current.focus({ preventScroll: true });
+      wordOrigin.current.scrollIntoView({ block: 'nearest' });
+      wordOrigin.current = null;
+    }
+  }, [selectedWord]);
+
+  function closeWord() {
+    speech.stop();
+    if (wordOrigin.current) window.history.back();
+    else window.history.replaceState(null, '', `/learn?level=4&lesson=${number}`);
+  }
+
+  function changeTab(i: number, targetId?: string) {
     player.current?.pause();
     speech.stop();
     setNote('');
     setTab(i);
-    stage.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(() => {
+      const target = targetId ? document.getElementById(targetId) : stage.current;
+      target?.scrollIntoView({ behavior: 'smooth', block: targetId ? 'center' : 'start' });
+    });
   }
 
   function play(audio: HTMLAudioElement) {
@@ -182,11 +219,19 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
   function wordList(words: Hsk4Word[]) {
     return <ul className={styles.words}>{words.map((word) => (
       <li key={word.hanzi}>
-        <button type="button" onClick={() => showWord(word)}>
+        <a href={`/learn?level=4&lesson=${number}&part=${tab}&word=${encodeURIComponent(word.hanzi)}`}
+          onClick={(event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            wordOrigin.current = event.currentTarget;
+            player.current?.pause();
+            speech.stop();
+            window.history.pushState(null, '', event.currentTarget.href);
+          }}>
           <strong lang="zh-CN">{word.hanzi}</strong>
           {pinyin && <span className={styles.pinyin}>{word.pinyin}</span>}
           {meaning && <span>{word.meaningVi}</span>}
-        </button>
+        </a>
         <SpeakButton speech={speech} text={word.hanzi} pinyin={word.pinyin} small label={`Nghe từ ${word.hanzi}`} />
       </li>
     ))}</ul>;
@@ -199,6 +244,9 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
   return (
     <div className={styles.root} ref={stage}
       onClickCapture={(e) => { if ((e.target as HTMLElement).closest('.lx-speak')) player.current?.pause(); }}>
+      {selectedWord && <Hsk4WordGuide key={selectedWord.hanzi} word={selectedWord} lesson={lesson}
+        back={closeWord} speech={speech} meaning={meaning} pinyin={pinyin} />}
+      <div hidden={Boolean(selectedWord)}>
       <header className={styles.header}>
         <div>
           <span className={styles.kicker}>HSK {lesson.volume} · Bài {String(number).padStart(2, '0')} / 20 · Trang {lesson.pageRange}</span>
@@ -213,10 +261,11 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
         </div>
       </header>
       <nav className={styles.tabs} aria-label="Nội dung bài học">
-        {tabs.map((label, i) => <button type="button" key={i} aria-current={tab === i ? 'step' : undefined}
-          onClick={() => changeTab(i)}>{label}</button>)}
+        {tabs.map((label, i) => <button type="button" key={i} aria-current={tab === i - 1 ? 'step' : undefined}
+          onClick={() => changeTab(i - 1)}>{label}</button>)}
       </nav>
 
+      <div hidden={tab !== -1}><Warmup lesson={lesson} meaning={meaning} /></div>
       {section && <div className={styles.columns}>
         <article className={styles.card}>
           <span className={styles.kicker}>课文 {tab + 1} · Trang {section.page}</span>
@@ -224,29 +273,34 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
           <Track number={number} track={tab * 2 + 1} onPlay={play} />
           <Comprehension key={tab} question={section.comprehension} />
           <Hsk4Scene lesson={number} section={tab} title={section.title} className={styles.picture} />
-          {section.lines.map(({ speaker, hanzi, pinyin: reading }, i) => (
-            <div className={styles.line} key={i}>
+          {section.lines.map(({ speaker, hanzi, pinyin: reading, meaningVi, sourceNote }, i) => (
+            <div className={styles.line} key={i} data-speaker={speaker ? (speaker === section.lines[0].speaker ? 'first' : 'other') : undefined}
+              id={section.grammar.lineIndex === i ? 'hsk4-example' : undefined}>
               <div>
                 {speaker && <div className={styles.speaker}>
                   {portraits[speaker] && <IllustrationPanel level={4} rounded tile={['cast', portraits[speaker]]} />}
                   <strong lang="zh-CN">{speaker}</strong>
                 </div>}
-                <div className={styles.chinese}><Passage text={hanzi} words={section.words} /></div>
+                <div className={styles.chinese}><Passage text={hanzi} words={section.words}
+                  markers={section.grammar.lineIndex === i ? section.grammar.markers : undefined} /></div>
                 {pinyin && <p className={styles.pinyin}>{reading}</p>}
+                {meaning && <p className={styles.translation}>{meaningVi}</p>}
+                {sourceNote && <aside className={styles.inlineNote}>{sourceNote}</aside>}
+                {section.grammar.lineIndex === i && <aside className={styles.inlineNote}>
+                  <strong>Ngữ pháp · <span lang="zh-CN">{section.grammar.form}</span></strong>
+                  <p>{section.grammar.usage}</p>
+                  <button className={styles.returnLink} onClick={() => changeTab(5, `grammar-${tab}`)}>Xem cấu trúc và ví dụ →</button>
+                </aside>}
               </div>
               <SpeakButton speech={speech} text={hanzi} pinyin={reading} speakKey={`hsk4-${number}-${tab}-${i}`}
                 label={`Nghe câu ${i + 1}`} small />
             </div>
           ))}
           {meaning && <div className={styles.summary}><strong>Ý chính</strong><p>{section.summaryVi}</p></div>}
-          <div className={styles.grammar}>
-            <span className={styles.kicker}>Ngữ pháp trong bài</span>
-            <h3 lang="zh-CN">{section.grammar.form}</h3>
-            <p>{section.grammar.explanation}</p>
-          </div>
         </article>
         <aside className={styles.card}>
           <h2>Từ mới <small>· {section.words.length}</small></h2>
+          <p className={styles.hint}>Chọn từ để xem cấu tạo và cách viết từng nét.</p>
           <Track number={number} track={tab * 2 + 2} onPlay={play} />
           {wordList(section.words)}
         </aside>
@@ -254,6 +308,7 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
 
       {tab === 4 && <article className={styles.card}>
         <h2>Từ vựng bài {number} <small>· {allWords.length} mục</small></h2>
+        <p className={styles.hint}>Chọn từ để xem cấu tạo và cách viết từng nét.</p>
         <div className={styles.actions}>
           <input type="search" value={query} placeholder="Tìm chữ Hán, pinyin, nghĩa" aria-label="Tìm từ trong bài" onChange={(e) => setQuery(e.target.value)} />
           <select value={filter} onChange={(e) => setFilter(Number(e.target.value))} aria-label="Lọc theo bài khóa">
@@ -274,17 +329,38 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
 
       {tab === 5 && <article className={styles.card}>
         <h2>Ngữ pháp trọng tâm</h2>
-        <div className={styles.groups}>{sections.map((s, i) => (
-          <section className={styles.grammar} key={i}>
+        <div className={styles.groups}>{sections.map((s, i) => {
+          const example = s.lines[s.grammar.lineIndex];
+          return (
+          <section className={styles.grammar} key={i} id={`grammar-${i}`}>
             <span className={styles.kicker}>0{i+1} · {s.title}</span>
             <h3 lang="zh-CN">{s.grammar.form}</h3><p>{s.grammar.explanation}</p>
-            <button type="button" className="lx-button lx-button-ghost" onClick={() => changeTab(i)}>Xem bài khóa {i+1} <Icon name="arrow-right" size={14}/></button>
+            <div className={styles.structure}>{s.grammar.structure}</div>
+            <div className={styles.chinese}>
+              <Passage text={example.hanzi} words={s.words} markers={s.grammar.markers} />{' '}
+              <SpeakButton speech={speech} text={example.hanzi} pinyin={example.pinyin} small label={`Nghe ví dụ ${i+1}`} />
+            </div>
+            {pinyin && <p className={styles.pinyin}>{example.pinyin}</p>}
+            {meaning && <p className={styles.translation}>{example.meaningVi}</p>}
+            <p className={styles.usage}>{s.grammar.usage}</p>
+            <div className={styles.drill}>
+              <strong>Thử điền mẫu câu</strong>
+              <p lang="zh-CN">{s.grammar.drill.prompt}</p>
+              <details>
+                <summary>Gợi ý đáp án</summary>
+                <p lang="zh-CN">{s.grammar.drill.prompt.replace('＿＿', s.grammar.drill.answer)}</p>
+                {meaning && <p>{s.grammar.drill.meaningVi}</p>}
+              </details>
+            </div>
+            <button type="button" className="lx-button lx-button-ghost" onClick={() => changeTab(i, 'hsk4-example')}>Xem trong bài khóa {i+1} <Icon name="arrow-right" size={14}/></button>
           </section>
-        ))}</div>
+          );
+        })}</div>
       </article>}
 
-      {tab === 6 && <article className={styles.card}>
-        <h2>Luyện tập <small>· {Object.keys(answers).length} / {questions.length}</small></h2>
+      <div hidden={tab !== 6}><Comprehensive lesson={lesson} /></div>
+      {tab === 7 && <article className={styles.card}>
+        <h2>Tự luyện <small>· {Object.keys(answers).length} / {questions.length}</small></h2>
         <div className={styles.groups}>{questions.map((q, i) => (
           <fieldset key={i} className={styles.question}>
             <legend>{i+1}. {q.label}</legend>
@@ -299,19 +375,20 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
         ))}</div>
         {finished && <p role="status">Bạn trả lời đúng {score}/{questions.length} câu.</p>}
         <div className={styles.actions}>
-          <button type="button" className="lx-button lx-button-ghost" onClick={() => { setAnswers({}); changeTab(6); }}>Làm lại</button>
+          <button type="button" className="lx-button lx-button-ghost" onClick={() => { setAnswers({}); changeTab(7); }}>Làm lại</button>
           {!completed && <button type="button" className="lx-button" disabled={saving} onClick={saveDone}>Hoàn thành bài {number}</button>}
           {completed && <strong>Đã hoàn thành bài {number}</strong>}
         </div>
       </article>}
       {note && <p role="status">{note}</p>}
       <footer className={styles.footer}>
-        {tab > 0 ? <button className="lx-button lx-button-ghost" onClick={() => changeTab(tab-1)}>Quay lại</button>
+        {tab > -1 ? <button className="lx-button lx-button-ghost" onClick={() => changeTab(tab-1)}>Quay lại</button>
           : number > 1 ? <Link className="lx-button lx-button-ghost" href={`/learn?level=4&lesson=${number-1}`}>Bài {number-1}</Link> : <span />}
-        {tab < 6 ? <button className="lx-button" onClick={() => changeTab(tab+1)}>{tabs[tab+1]} <Icon name="arrow-right" size={16}/></button>
+        {tab < 7 ? <button className="lx-button" onClick={() => changeTab(tab+1)}>{tabs[tab+2]} <Icon name="arrow-right" size={16}/></button>
           : number < 20 ? <Link className="lx-button" href={`/learn?level=4&lesson=${number+1}`}>Bài {number+1} <Icon name="arrow-right" size={16}/></Link>
           : <Link className="lx-button" href="/review?deck=hsk-4">Ôn tập HSK 4</Link>}
       </footer>
+      </div>
     </div>
   );
 }

@@ -9,12 +9,22 @@ export type Hsk4Word = {
 export type Hsk4Section = {
   title: string;
   page: number;
-  grammar: { form: string; explanation: string };
+  grammar: {
+    form: string;
+    explanation: string;
+    structure: string;
+    usage: string;
+    markers: string[];
+    lineIndex: number;
+    drill: { prompt: string; answer: string; meaningVi: string };
+  };
   summaryVi: string;
   comprehension: { prompt: string; options: string[]; answer: number };
-  lines: { speaker?: string; hanzi: string; pinyin: string }[];
+  lines: { speaker?: string; hanzi: string; pinyin: string; meaningVi: string; sourceNote?: string }[];
   words: Hsk4Word[];
 };
+
+export type Hsk4Options = { choices: string[]; answers: number[] };
 
 export type Hsk4Lesson = {
   lessonNumber: number;
@@ -23,6 +33,19 @@ export type Hsk4Lesson = {
   titleZh: string;
   titleVi: string;
   titlePinyin: string;
+  goals: string[];
+  warmup: Hsk4Options & {
+    flavors?: Hsk4Options;
+    prompts: { hanzi: string; meaningVi: string }[];
+  };
+  comprehensive: {
+    pages: number[];
+    banks: (Hsk4Options & { questions: string[] })[];
+    paragraph: Hsk4Options & { text: string };
+    pictures: string[];
+    examples: string[];
+    editorNote?: string;
+  };
   sections: Hsk4Section[];
 };
 

@@ -10,39 +10,56 @@
       "page": 108,
       "grammar": {
         "form": "说什么／怎么（着）也得…",
-        "explanation": "Nhấn mạnh dù thế nào cũng phải làm một việc."
+        "explanation": "Nhấn mạnh dù thế nào cũng phải làm một việc.",
+        "structure": "说什么 / 怎么着 + 也得 + động từ",
+        "usage": "Cả cụm có nghĩa “dù thế nào cũng phải”. 得 đọc děi, nhấn mạnh điều người nói cho là nhất thiết phải làm.",
+        "markers": [
+          "说什么也得"
+        ],
+        "lineIndex": 5,
+        "drill": {
+          "prompt": "外面这么冷，今天说什么也＿＿穿厚一点儿。",
+          "answer": "得",
+          "meaningVi": "Ngoài trời lạnh thế này, hôm nay kiểu gì cũng phải mặc dày một chút."
+        }
       },
       "summaryVi": "Lưu Minh kể chuyện một chàng trai từ Quảng Châu đến Cáp Nhĩ Tân gặp nhiệt độ âm 29 độ. Hai vợ chồng nhắc đến chuyện xem dự báo và mặc đủ ấm.",
       "lines": [
         {
           "speaker": "刘明",
           "hanzi": "你看，这个小伙子从广州去哈尔滨出差，没想到哈尔滨的气温降到了零下二十九度，把他冻坏了。",
-          "pinyin": "Nǐ kàn， zhè ge xiáo huó zǐ cóng guǎng zhōu qù hā ěr bīn chū chāi， méi xiǎng dào hā ěr bīn de qì wēn jiàng dào le líng xià èr shí jiǔ dù， bǎ tā dòng huài le。"
+          "pinyin": "Nǐ kàn， zhè ge xiáo huó zǐ cóng guǎng zhōu qù hā ěr bīn chū chāi， méi xiǎng dào hā ěr bīn de qì wēn jiàng dào le líng xià èr shí jiǔ dù， bǎ tā dòng huài le。",
+          "meaningVi": "Em nhìn này, cậu thanh niên này từ Quảng Châu đi công tác ở Cáp Nhĩ Tân, không ngờ nhiệt độ ở đó hạ xuống âm 29 độ, làm cậu ấy rét cóng."
         },
         {
           "speaker": "王一雪",
           "hanzi": "他一定后悔自己穿少了吧？",
-          "pinyin": "Tā yí dìng hòu huǐ zì jǐ chuān shǎo le ba？"
+          "pinyin": "Tā yí dìng hòu huǐ zì jǐ chuān shǎo le ba？",
+          "meaningVi": "Chắc cậu ấy hối hận vì mặc phong phanh quá nhỉ?"
         },
         {
           "speaker": "刘明",
           "hanzi": "是啊，这就叫南方不懂北方的冷。",
-          "pinyin": "Shì a， zhè jiù jiào nán fāng bù dóng běi fāng de lěng。"
+          "pinyin": "Shì a， zhè jiù jiào nán fāng bù dóng běi fāng de lěng。",
+          "meaningVi": "Đúng thế, đây gọi là người miền Nam không hiểu cái lạnh miền Bắc."
         },
         {
           "speaker": "王一雪",
           "hanzi": "就是呢，冬天北方和南方的温度差别还是很大的。",
-          "pinyin": "Jiù shì ne， dōng tiān běi fāng hé nán fāng de wēn dù chā bié hái shi hěn dà de。"
+          "pinyin": "Jiù shì ne， dōng tiān běi fāng hé nán fāng de wēn dù chā bié hái shi hěn dà de。",
+          "meaningVi": "Đúng vậy, mùa đông nhiệt độ hai miền Bắc và Nam vẫn chênh lệch rất lớn."
         },
         {
           "speaker": "刘明",
           "hanzi": "所以冬天来北方，尤其是东北，一定要提前查好目的地的天气，看看下不下雪，气温怎么样。",
-          "pinyin": "Suó yǐ dōng tiān lái běi fāng， yóu qí shì dōng běi， yí dìng yào tí qián chá hǎo mù dì dì de tiān qì， kàn kàn xià bu xià xuě， qì wēn zěn me yàng。"
+          "pinyin": "Suó yǐ dōng tiān lái běi fāng， yóu qí shì dōng běi， yí dìng yào tí qián chá hǎo mù dì dì de tiān qì， kàn kàn xià bu xià xuě， qì wēn zěn me yàng。",
+          "meaningVi": "Vì thế mùa đông đến miền Bắc, nhất là vùng Đông Bắc, nhất định phải xem trước thời tiết nơi đến, xem có tuyết rơi không và nhiệt độ thế nào."
         },
         {
           "speaker": "王一雪",
           "hanzi": "对。更重要的是，说什么也得穿上厚一点儿的衣服。",
-          "pinyin": "Duì。 Gèng zhòng yào de shì， shuō shén me yé děi chuān shàng hòu yì diǎnr de yī fu。"
+          "pinyin": "Duì。 Gèng zhòng yào de shì， shuō shén me yé děi chuān shàng hòu yì diǎnr de yī fu。",
+          "meaningVi": "Đúng rồi. Quan trọng hơn là dù thế nào cũng phải mặc quần áo dày một chút."
         }
       ],
       "words": [
@@ -113,39 +130,56 @@
       "page": 110,
       "grammar": {
         "form": "有的是",
-        "explanation": "Khẳng định số lượng rất nhiều, dư dả."
+        "explanation": "Khẳng định số lượng rất nhiều, dư dả.",
+        "structure": "Chủ ngữ + 有的是 + danh từ",
+        "usage": "有的是 nhấn mạnh số lượng dư dả. Trong câu này, người nói khẳng định mình có thừa áo ấm nên không lo trời lạnh.",
+        "markers": [
+          "有的是"
+        ],
+        "lineIndex": 3,
+        "drill": {
+          "prompt": "别着急，我们＿＿时间。",
+          "answer": "有的是",
+          "meaningVi": "Đừng vội, chúng ta còn khối thời gian."
+        }
       },
       "summaryVi": "Thiên Trung muốn ngắm tuyết ở Cáp Nhĩ Tân, còn Gia Nguyệt muốn đến Quảng Châu ngắm hoa trong kỳ nghỉ đông.",
       "lines": [
         {
           "speaker": "王一飞",
           "hanzi": "寒假你们打算做什么呢？",
-          "pinyin": "Hán jià nǐ men dǎ suàn zuò shén me ne？"
+          "pinyin": "Hán jià nǐ men dǎ suàn zuò shén me ne？",
+          "meaningVi": "Kỳ nghỉ đông các em định làm gì?"
         },
         {
           "speaker": "陈天中",
           "hanzi": "我们刚刚还说呢，家月春节时要去广州，我计划去哈尔滨。",
-          "pinyin": "Wǒ men gāng gāng hái shuō ne， Jiā yuè chūn jié shí yào qù guǎng zhōu， wǒ jì huà qù hā ěr bīn。"
+          "pinyin": "Wǒ men gāng gāng hái shuō ne， Jiā yuè chūn jié shí yào qù guǎng zhōu， wǒ jì huà qù hā ěr bīn。",
+          "meaningVi": "Chúng em vừa nói đến chuyện đó. Tết này Gia Nguyệt sẽ đi Quảng Châu, còn em dự định đi Cáp Nhĩ Tân."
         },
         {
           "speaker": "王一飞",
           "hanzi": "那时候广州暖和，但哈尔滨特别冷，气温一般都低于零下十摄氏度甚至零下二十摄氏度，这么低的温度你受不了吧？",
-          "pinyin": "Nà shí hou guǎng zhōu nuǎn huo， dàn hā ěr bīn tè bié lěng， qì wēn yì bān dōu dī yú líng xià shí shè shì dù shèn zhì líng xià èr shí shè shì dù， zhè me dī de wēn dù nǐ shòu bu liǎo ba？"
+          "pinyin": "Nà shí hou guǎng zhōu nuǎn huo， dàn hā ěr bīn tè bié lěng， qì wēn yì bān dōu dī yú líng xià shí shè shì dù shèn zhì líng xià èr shí shè shì dù， zhè me dī de wēn dù nǐ shòu bu liǎo ba？",
+          "meaningVi": "Lúc đó Quảng Châu ấm áp, nhưng Cáp Nhĩ Tân lạnh lắm. Nhiệt độ thường dưới âm 10, thậm chí dưới âm 20 độ C. Lạnh thế e là em không chịu nổi nhỉ?"
         },
         {
           "speaker": "陈天中",
           "hanzi": "没问题，受得了，我有的是厚衣服。我去哈尔滨主要是想看雪，听说春节那里会举办很多活动。",
-          "pinyin": "Méi wèn tí， shòu de liǎo， wó yǒu de shì hòu yī fu。 Wǒ qù hā ěr bīn zhǔ yào shi xiǎng kàn xuě， tīng shuō chūn jié nà lǐ huì jǔ bàn hěn duō huó dòng。"
+          "pinyin": "Méi wèn tí， shòu de liǎo， wó yǒu de shì hòu yī fu。 Wǒ qù hā ěr bīn zhǔ yào shi xiǎng kàn xuě， tīng shuō chūn jié nà lǐ huì jǔ bàn hěn duō huó dòng。",
+          "meaningVi": "Không sao ạ, em chịu được, em có nhiều quần áo dày lắm. Em đến Cáp Nhĩ Tân chủ yếu để ngắm tuyết. Nghe nói dịp Tết ở đó tổ chức rất nhiều hoạt động."
         },
         {
           "speaker": "白家月",
           "hanzi": "我想在广州过年，那里冬天比较暖和。而且我喜欢看花，听说广州的鲜花市场很有名，里面有各种植物。",
-          "pinyin": "Wó xiǎng zài guǎng zhōu guò nián， nà lǐ dōng tiān bǐ jiào nuǎn huo。 Ér qié wó xǐ huan kàn huā， tīng shuō guǎng zhōu de xiān huā shì cháng hén yǒu míng， lǐ miàn yǒu gè zhǒng zhí wù。"
+          "pinyin": "Wó xiǎng zài guǎng zhōu guò nián， nà lǐ dōng tiān bǐ jiào nuǎn huo。 Ér qié wó xǐ huan kàn huā， tīng shuō guǎng zhōu de xiān huā shì cháng hén yǒu míng， lǐ miàn yǒu gè zhǒng zhí wù。",
+          "meaningVi": "Em muốn đón Tết ở Quảng Châu, mùa đông ở đó khá ấm. Em lại thích ngắm hoa, nghe nói chợ hoa tươi Quảng Châu rất nổi tiếng, có đủ loại cây cối."
         },
         {
           "speaker": "王一飞",
           "hanzi": "真不错！听你们这么一说，我也想外出旅游了。",
-          "pinyin": "Zhēn bú cuò！ Tīng nǐ men zhè me yì shuō， wó yé xiǎng wài chū lǚ yóu le。"
+          "pinyin": "Zhēn bú cuò！ Tīng nǐ men zhè me yì shuō， wó yé xiǎng wài chū lǚ yóu le。",
+          "meaningVi": "Hay quá! Nghe các em nói thế cô cũng muốn đi du lịch rồi."
         }
       ],
       "words": [
@@ -206,37 +240,55 @@
       "page": 112,
       "grammar": {
         "form": "而",
-        "explanation": "Nối hai vế có ý tương phản hoặc bổ sung trong văn viết."
+        "explanation": "Nối hai vế có ý tương phản hoặc bổ sung trong văn viết.",
+        "structure": "A + vị ngữ 1，而 + B + vị ngữ 2",
+        "usage": "而 đặt hai đối tượng cạnh nhau để làm nổi bật sự tương phản trên cùng một phương diện. Trong đoạn này, hãy so sánh mùa đông rồi đến phương ngữ của hai thành phố.",
+        "markers": [
+          "而哈尔滨"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "南方已经暖和了，＿＿北方还在下雪。",
+          "answer": "而",
+          "meaningVi": "Miền Nam đã ấm lên, còn miền Bắc vẫn đang có tuyết rơi."
+        }
       },
       "summaryVi": "Quảng Châu và Cáp Nhĩ Tân khác nhau cả về khí hậu lẫn phương ngữ. Tiếng Phổ thông giúp người ở các vùng giao tiếp thuận lợi.",
       "lines": [
         {
           "hanzi": "广州和哈尔滨，一个在南方，一个在北方，两个城市之间的距离有三千多公里，气候也大不相同。",
-          "pinyin": "Guǎng zhōu hé hā ěr bīn， yí gè zài nán fāng， yí gè zài běi fāng， liǎng gè chéng shì zhī jiān de jù lí yǒu sān qiān duō gōng lǐ， qì hòu yě dà bù xiāng tóng。"
+          "pinyin": "Guǎng zhōu hé hā ěr bīn， yí gè zài nán fāng， yí gè zài běi fāng， liǎng gè chéng shì zhī jiān de jù lí yǒu sān qiān duō gōng lǐ， qì hòu yě dà bù xiāng tóng。",
+          "meaningVi": "Quảng Châu và Cáp Nhĩ Tân, một ở miền Nam, một ở miền Bắc. Hai thành phố cách nhau hơn ba nghìn kilômét, khí hậu cũng rất khác nhau."
         },
         {
           "hanzi": "广州基本上没有冬天，而哈尔滨的冬天一般会从十月开始，到第二年的三四月才结束。",
-          "pinyin": "Guǎng zhōu jī běn shàng méi yǒu dōng tiān， ér hā ěr bīn de dōng tiān yì bān huì cóng shí yuè kāi shǐ， dào dì èr nián de sān sì yuè cái jié shù。"
+          "pinyin": "Guǎng zhōu jī běn shàng méi yǒu dōng tiān， ér hā ěr bīn de dōng tiān yì bān huì cóng shí yuè kāi shǐ， dào dì èr nián de sān sì yuè cái jié shù。",
+          "meaningVi": "Quảng Châu hầu như không có mùa đông, còn mùa đông ở Cáp Nhĩ Tân thường bắt đầu từ tháng Mười, đến tháng Ba hoặc tháng Tư năm sau mới kết thúc."
         },
         {
           "hanzi": "广州四季开满鲜花，所以又叫“花城”；哈尔滨冬天冰雪多，所以也叫“冰城”。",
-          "pinyin": "Guǎng zhōu sì jì kāi mǎn xiān huā， suó yǐ yòu jiào “huā chéng”； hā ěr bīn dōng tiān bīng xuě duō， suó yí yě jiào “bīng chéng”。"
+          "pinyin": "Guǎng zhōu sì jì kāi mǎn xiān huā， suó yǐ yòu jiào “huā chéng”； hā ěr bīn dōng tiān bīng xuě duō， suó yí yě jiào “bīng chéng”。",
+          "meaningVi": "Quảng Châu bốn mùa hoa nở nên còn gọi là “thành phố hoa”. Cáp Nhĩ Tân mùa đông nhiều băng tuyết nên còn gọi là “thành phố băng”."
         },
         {
           "hanzi": "此外，两地的方言也不一样。",
-          "pinyin": "Cǐ wài， liǎng dì de fāng yán yě bù yí yàng。"
+          "pinyin": "Cǐ wài， liǎng dì de fāng yán yě bù yí yàng。",
+          "meaningVi": "Ngoài ra, phương ngữ hai nơi cũng khác nhau."
         },
         {
           "hanzi": "哈尔滨方言和普通话听起来比较像，而广州方言和普通话差别较大。",
-          "pinyin": "Hā ěr bīn fāng yán hé Pǔ tōng huà tīng qǐ lái bǐ jiào xiàng， ér guǎng zhōu fāng yán hé Pǔ tōng huà chā bié jiào dà。"
+          "pinyin": "Hā ěr bīn fāng yán hé Pǔ tōng huà tīng qǐ lái bǐ jiào xiàng， ér guǎng zhōu fāng yán hé Pǔ tōng huà chā bié jiào dà。",
+          "meaningVi": "Giọng Cáp Nhĩ Tân nghe khá giống tiếng Phổ thông, còn tiếng Quảng Châu khác tiếng Phổ thông khá nhiều."
         },
         {
           "hanzi": "如果广州人和哈尔滨人都只使用自己的方言，那么交流就很困难，甚至还可能引起误会。",
-          "pinyin": "Rú guó guǎng zhōu rén hé hā ěr bīn rén dōu zhī shǐ yòng zì jǐ de fāng yán， nà me jiāo liú jiù hěn kùn nán， shèn zhì hái kě néng yín qǐ wù huì。"
+          "pinyin": "Rú guó guǎng zhōu rén hé hā ěr bīn rén dōu zhī shǐ yòng zì jǐ de fāng yán， nà me jiāo liú jiù hěn kùn nán， shèn zhì hái kě néng yín qǐ wù huì。",
+          "meaningVi": "Nếu người Quảng Châu và người Cáp Nhĩ Tân đều chỉ dùng phương ngữ của mình thì sẽ rất khó giao tiếp, thậm chí có thể gây hiểu lầm."
         },
         {
           "hanzi": "其实，中国很多地方都有自己的方言，所以，为了顺利交流，中国人从小都要学习普通话。",
-          "pinyin": "Qí shí， zhōng guó hěn duō dì fang dōu yǒu zì jǐ de fāng yán， suó yǐ， wèi le shùn lì jiāo liú， zhōng guó rén cóng xiǎo dōu yào xué xí Pǔ tōng huà。"
+          "pinyin": "Qí shí， zhōng guó hěn duō dì fang dōu yǒu zì jǐ de fāng yán， suó yǐ， wèi le shùn lì jiāo liú， zhōng guó rén cóng xiǎo dōu yào xué xí Pǔ tōng huà。",
+          "meaningVi": "Thực ra nhiều nơi ở Trung Quốc đều có phương ngữ riêng. Vì vậy, để giao tiếp thuận lợi, người Trung Quốc đều phải học tiếng Phổ thông từ nhỏ."
         }
       ],
       "words": [
@@ -307,49 +359,70 @@
       "page": 115,
       "grammar": {
         "form": "再次",
-        "explanation": "Cho biết sự việc được thực hiện thêm một lần."
+        "explanation": "Cho biết sự việc được thực hiện thêm một lần.",
+        "structure": "Chủ ngữ + 再次 + động từ",
+        "usage": "再次 đứng trước động từ, cho biết hoạt động đã diễn ra trước đó và nay được lặp lại. Cách dùng này thường gặp trong thông báo, diễn văn.",
+        "markers": [
+          "再次"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "离开十年后，他＿＿回到了家乡。",
+          "answer": "再次",
+          "meaningVi": "Mười năm sau khi đi xa, anh lại trở về quê."
+        }
       },
       "summaryVi": "Nhân Ngày Môi trường thế giới, hội học sinh kêu gọi đi lại xanh, tránh lãng phí tài nguyên và phân loại rác.",
       "lines": [
         {
           "hanzi": "亲爱的同学们：",
-          "pinyin": "Qīn ài de tóng xué men："
+          "pinyin": "Qīn ài de tóng xué men：",
+          "meaningVi": "Các bạn học sinh, sinh viên thân mến!"
         },
         {
           "hanzi": "今年的“世界环境日”，我们再次开展“绿色生活”活动，希望同学们做到：",
-          "pinyin": "Jīn nián de “shì jiè huán jìng rì”， wǒ men zài cì kāi zhǎn “lǜ sè shēng huó” huó dòng， xī wàng tóng xué men zuò dào："
+          "pinyin": "Jīn nián de “shì jiè huán jìng rì”， wǒ men zài cì kāi zhǎn “lǜ sè shēng huó” huó dòng， xī wàng tóng xué men zuò dào：",
+          "meaningVi": "Nhân Ngày Môi trường thế giới năm nay, chúng tôi lại tổ chức hoạt động “Sống xanh” và mong các bạn thực hiện những việc sau."
         },
         {
           "hanzi": "一、绿色出行",
-          "pinyin": "Yī、 lǜ sè chū xíng"
+          "pinyin": "Yī、 lǜ sè chū xíng",
+          "meaningVi": "1. Đi lại xanh"
         },
         {
           "hanzi": "绿色一小步，环保一大步。根据距离选择绿色交通方式。距离短时可以走路或者骑自行车，距离长时多乘坐公交车或者地铁。",
-          "pinyin": "Lǜ sè yì xiǎo bù， huán bǎo yí dà bù。 Gēn jù jù lí xuǎn zé lǜ sè jiāo tōng fāng shì。 Jù lí duǎn shí ké yí zǒu lù huò zhě qí zì xíng chē， jù lí cháng shí duō chéng zuò gōng jiāo chē huò zhě dì tiě。"
+          "pinyin": "Lǜ sè yì xiǎo bù， huán bǎo yí dà bù。 Gēn jù jù lí xuǎn zé lǜ sè jiāo tōng fāng shì。 Jù lí duǎn shí ké yí zǒu lù huò zhě qí zì xíng chē， jù lí cháng shí duō chéng zuò gōng jiāo chē huò zhě dì tiě。",
+          "meaningVi": "Một bước nhỏ sống xanh, một bước lớn bảo vệ môi trường. Hãy chọn phương tiện thân thiện với môi trường tùy theo quãng đường. Đi gần có thể đi bộ hoặc đạp xe, đi xa nên ưu tiên xe buýt hoặc tàu điện ngầm."
         },
         {
           "hanzi": "二、拒绝浪费",
-          "pinyin": "Èr、 jù jué làng fèi"
+          "pinyin": "Èr、 jù jué làng fèi",
+          "meaningVi": "2. Nói không với lãng phí"
         },
         {
           "hanzi": "节约资源，坚持一水多用、人走灯关、餐餐都“光盘”。",
-          "pinyin": "Jié yuē zī yuán， jiān chí yì shuǐ duō yòng、 rén zǒu dēng guān、 cān cān dōu “guāng pán”。"
+          "pinyin": "Jié yuē zī yuán， jiān chí yì shuǐ duō yòng、 rén zǒu dēng guān、 cān cān dōu “guāng pán”。",
+          "meaningVi": "Tiết kiệm tài nguyên, tận dụng nước cho nhiều việc, ra khỏi phòng thì tắt đèn, bữa nào cũng ăn hết phần của mình."
         },
         {
           "hanzi": "三、垃圾分类",
-          "pinyin": "Sān、 lā jī fēn lèi"
+          "pinyin": "Sān、 lā jī fēn lèi",
+          "meaningVi": "3. Phân loại rác"
         },
         {
           "hanzi": "积极参加校园、小区环保活动，学习垃圾分类知识，从小事做起，做好垃圾分类。",
-          "pinyin": "Jī jí cān jiā xiào yuán、 xiǎo qū huán bǎo huó dòng， xué xí lā jī fēn lèi zhī shi， cóng xiǎo shì zuò qǐ， zuò hǎo lā jī fēn lèi。"
+          "pinyin": "Jī jí cān jiā xiào yuán、 xiǎo qū huán bǎo huó dòng， xué xí lā jī fēn lèi zhī shi， cóng xiǎo shì zuò qǐ， zuò hǎo lā jī fēn lèi。",
+          "meaningVi": "Tích cực tham gia các hoạt động bảo vệ môi trường ở trường và khu dân cư, học cách phân loại rác, bắt đầu từ những việc nhỏ và phân loại rác thật tốt."
         },
         {
           "hanzi": "保护环境是每一个人的责任。同学们，让我们共同努力，让绿色生活成为我们的日常习惯！",
-          "pinyin": "Bǎo hù huán jìng shì měi yí gè rén de zé rèn。 Tóng xué men， ràng wǒ men gòng tóng nǔ lì， ràng lǜ sè shēng huó chéng wéi wǒ men de rì cháng xí guàn！"
+          "pinyin": "Bǎo hù huán jìng shì měi yí gè rén de zé rèn。 Tóng xué men， ràng wǒ men gòng tóng nǔ lì， ràng lǜ sè shēng huó chéng wéi wǒ men de rì cháng xí guàn！",
+          "meaningVi": "Bảo vệ môi trường là trách nhiệm của mỗi người. Các bạn hãy cùng cố gắng để sống xanh trở thành thói quen hằng ngày của chúng ta!"
         },
         {
           "hanzi": "校学生会　2026年6月5日",
-          "pinyin": "Xiào xué sheng huì 　2026 nián 6 yuè 5 rì"
+          "pinyin": "Xiào xué sheng huì 　2026 nián 6 yuè 5 rì",
+          "meaningVi": "Hội Sinh viên trường, ngày 5 tháng 6 năm 2026."
         }
       ],
       "words": [
@@ -426,5 +499,117 @@
       }
     }
   ],
-  "titlePinyin": "Nán fāng bù dóng běi fāng de lěng"
+  "titlePinyin": "Nán fāng bù dóng běi fāng de lěng",
+  "goals": [
+    "Trao đổi về mối liên hệ giữa khí hậu, môi trường và đời sống.",
+    "Giải thích vì sao cần bảo vệ môi trường và nêu cách làm cụ thể.",
+    "Nhận biết khác biệt khí hậu và đời sống giữa miền Nam và miền Bắc Trung Quốc."
+  ],
+  "warmup": {
+    "choices": [
+      "寒假",
+      "温度",
+      "误会",
+      "植物",
+      "拒绝",
+      "垃圾"
+    ],
+    "answers": [
+      1,
+      3,
+      0,
+      4,
+      5,
+      2
+    ],
+    "prompts": [
+      {
+        "hanzi": "你住的地方气候怎么样？对你们的生活有什么影响？",
+        "meaningVi": "Khí hậu nơi bạn sống thế nào? Điều đó ảnh hưởng ra sao đến sinh hoạt của mọi người?"
+      },
+      {
+        "hanzi": "你喜欢比较冷还是比较热的天气？为什么？",
+        "meaningVi": "Bạn thích trời lạnh hay trời nóng hơn? Vì sao?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      116,
+      117
+    ],
+    "banks": [
+      {
+        "choices": [
+          "此外",
+          "节约",
+          "引起",
+          "厚",
+          "举办"
+        ],
+        "questions": [
+          "这个时候你还是不要乱说话，否则可能会~更大的误会。",
+          "为了保护环境，我们学校每年都~垃圾分类活动。",
+          "老师说我们一定要学好知识、打好基础，~，还要多出去走走，了解市场情况。",
+          "这本书太~了，一个星期都看不完。",
+          "每个人平时都应该注意~用水，不要浪费。"
+        ],
+        "answers": [
+          2,
+          4,
+          0,
+          3,
+          1
+        ]
+      },
+      {
+        "choices": [
+          "受不了",
+          "环保",
+          "普通话",
+          "就是",
+          "摄氏度"
+        ],
+        "questions": [
+          "A：老师今天怎么一直咳嗽？\nB：~啊，是不是感冒了？",
+          "A：北京那天只有零下五~，你们还是去了长城？\nB：是的，我们去爬了长城。虽然温度低，但风不大，不觉得冷。",
+          "A：你怎么回来了？\nB：那里太冷了，我实在~那儿的气候。",
+          "A：不好意思，我~说得不太好。\nB：没有啊，我觉得您说得挺好的。",
+          "A：这些垃圾不能放在一起，不~。\nB：好的，我们马上就把它们分好类。"
+        ],
+        "answers": [
+          3,
+          4,
+          0,
+          2,
+          1
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "温度能达到二十几度",
+        "而南方的气候比较好",
+        "一到冬天",
+        "还可以去超市买新鲜的水果和菜等"
+      ],
+      "text": "现在，~，越来越多生活在北方，特别是东北的老年人就会到南方生活一段时间。这是因为冬天的北方比较冷，~，很暖和，特别是云南、海南的一些城市，~，很适合老年人。除了气候，在南方城市的生活和北方没有很大差别，老人平时可以去家附近的公园活动活动，~。冬天结束后，老人们才回到自己北方的家。",
+      "answers": [
+        2,
+        1,
+        0,
+        3
+      ]
+    },
+    "pictures": [
+      "暖和",
+      "浪费",
+      "后悔"
+    ],
+    "examples": [
+      "春天到了，天气越来越暖和了。",
+      "不要把吃不完的菜扔掉，太浪费了。",
+      "他很后悔没有早点儿开始复习。"
+    ]
+  }
 }

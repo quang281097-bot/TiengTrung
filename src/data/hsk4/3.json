@@ -10,39 +10,57 @@
       "page": 24,
       "grammar": {
         "form": "X 是 X，就是／不过…",
-        "explanation": "Thừa nhận một điểm rồi nêu điều còn băn khoăn."
+        "explanation": "Thừa nhận một điểm rồi nêu điều còn băn khoăn.",
+        "structure": "X 是 X，不过 / 就是 + điều hạn chế",
+        "usage": "Cách nói này thừa nhận ý đối phương trước khi bổ sung ý khác. Khi đã rõ chủ đề, có thể nói 北京是大 thay cho 北京大是大.",
+        "markers": [
+          "北京是大",
+          "不过"
+        ],
+        "lineIndex": 3,
+        "drill": {
+          "prompt": "这件衣服好看＿＿好看，就是太贵了。",
+          "answer": "是",
+          "meaningVi": "Chiếc áo này đẹp thì đẹp thật, chỉ có điều đắt quá."
+        }
       },
       "summaryVi": "Thiên Trung hỏi đường đến khu Hoa Viên. Một bạn cùng trường chỉ anh rẽ phải ở ngã tư và gợi ý dùng bản đồ trên điện thoại.",
       "lines": [
         {
           "speaker": "陈天中",
           "hanzi": "请问，花园小区怎么走？",
-          "pinyin": "Qǐng wèn， huā yuán xiǎo qū zěn me zǒu？"
+          "pinyin": "Qǐng wèn， huā yuán xiǎo qū zěn me zǒu？",
+          "meaningVi": "Xin hỏi, đi đến khu dân cư Hoa Viên thế nào ạ?"
         },
         {
           "speaker": "同学",
           "hanzi": "你往前走，到十字路口不要过马路，直接右转就到小区门口了。正好我也去那边，一起走吧。",
-          "pinyin": "Ní wǎng qián zǒu， dào shí zì lù kǒu bú yào guò mǎ lù， zhí jiē yòu zhuǎn jiù dào xiǎo qū mén kǒu le。 Zhèng háo wó yě qù nà biān， yì qí zǒu ba。"
+          "pinyin": "Ní wǎng qián zǒu， dào shí zì lù kǒu bú yào guò mǎ lù， zhí jiē yòu zhuǎn jiù dào xiǎo qū mén kǒu le。 Zhèng háo wó yě qù nà biān， yì qí zǒu ba。",
+          "meaningVi": "Bạn đi thẳng, đến ngã tư đừng băng qua đường, cứ rẽ phải là tới cổng khu nhà. Đúng lúc mình cũng đi về phía đó, cùng đi nhé."
         },
         {
           "speaker": "陈天中",
           "hanzi": "好的。我刚来中国，不熟悉路。北京真是太大了。",
-          "pinyin": "Hǎo de。 Wǒ gāng lái zhōng guó， bù shú xī lù。 Běi jīng zhēn shì tài dà le。"
+          "pinyin": "Hǎo de。 Wǒ gāng lái zhōng guó， bù shú xī lù。 Běi jīng zhēn shì tài dà le。",
+          "meaningVi": "Được. Mình mới đến Trung Quốc nên chưa quen đường. Bắc Kinh rộng quá!"
         },
         {
           "speaker": "同学",
           "hanzi": "北京是大，不过这边的路基本上都是正南正北、正东正西的，很好找。你也可以用手机地图，很容易就能找到目的地。",
-          "pinyin": "Běi jīng shì dà， bú guò zhè biān de lù jī běn shàng dōu shì zhèng nán zhèng běi、 zhèng dōng zhèng xī de， hén háo zhǎo。 Ní yé ké yǐ yòng shǒu jī dì tú， hěn róng yì jiù néng zhǎo dào mù dì dì。"
+          "pinyin": "Běi jīng shì dà， bú guò zhè biān de lù jī běn shàng dōu shì zhèng nán zhèng běi、 zhèng dōng zhèng xī de， hén háo zhǎo。 Ní yé ké yǐ yòng shǒu jī dì tú， hěn róng yì jiù néng zhǎo dào mù dì dì。",
+          "meaningVi": "Bắc Kinh đúng là rộng, nhưng đường ở đây phần lớn chạy thẳng theo hướng nam bắc hoặc đông tây nên rất dễ tìm. Bạn cũng có thể dùng bản đồ trên điện thoại, tìm điểm đến rất dễ."
         },
         {
           "speaker": "陈天中",
           "hanzi": "嗯，不过很多中文地名我还不认识。",
-          "pinyin": "ǹg， bú guò hěn duō zhōng wén dì míng wǒ hái bú rèn shi。"
+          "pinyin": "ǹg， bú guò hěn duō zhōng wén dì míng wǒ hái bú rèn shi。",
+          "meaningVi": "Ừ, nhưng nhiều địa danh bằng tiếng Trung mình còn chưa đọc được."
         },
         {
           "speaker": "同学",
           "hanzi": "没关系，你很快就会熟悉的。",
-          "pinyin": "Méi guān xi， ní hěn kuài jiù huì shú xī de。"
+          "pinyin": "Méi guān xi， ní hěn kuài jiù huì shú xī de。",
+          "meaningVi": "Không sao đâu, bạn sẽ sớm quen thôi."
         }
       ],
       "words": [
@@ -98,39 +116,57 @@
       "page": 26,
       "grammar": {
         "form": "不仅／不光…还／而且…",
-        "explanation": "Bổ sung một ý mạnh hơn ý trước."
+        "explanation": "Bổ sung một ý mạnh hơn ý trước.",
+        "structure": "Chủ ngữ + 不仅 / 不光…，还 / 而且…",
+        "usage": "Cả hai kỹ năng đều của Thiên Trung nên 我 đứng trước 不仅. Nếu hai vế có chủ ngữ khác nhau, đặt 不仅 trước chủ ngữ thứ nhất.",
+        "markers": [
+          "不仅",
+          "还会"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "这款手机＿＿能拍照，还能翻译。",
+          "answer": "不仅",
+          "meaningVi": "Điện thoại này không chỉ chụp ảnh được mà còn có thể dịch."
+        }
       },
       "summaryVi": "Lý Văn đã chỉ hai bạn cách dùng WeChat và Alipay. Thiên Trung phải về ngay vì chiếc máy tính đặt trên mạng sắp được giao.",
       "lines": [
         {
           "speaker": "陈天中",
           "hanzi": "前两天和李文喝咖啡时，他帮我下载了微信和支付宝，教我认识里边的汉字，还教我用手机进行支付。",
-          "pinyin": "Qián liǎng tiān hé Lǐ Wén hē kā fēi shí， tā bāng wǒ xià zài le wēi xìn hé zhī fù bǎo， jiào wǒ rèn shi lǐ bian de hàn zì， hái jiào wǒ yòng shǒu jī jìn xíng zhī fù。"
+          "pinyin": "Qián liǎng tiān hé Lǐ Wén hē kā fēi shí， tā bāng wǒ xià zài le wēi xìn hé zhī fù bǎo， jiào wǒ rèn shi lǐ bian de hàn zì， hái jiào wǒ yòng shǒu jī jìn xíng zhī fù。",
+          "meaningVi": "Hôm trước đi uống cà phê với Lý Văn, cậu ấy giúp tớ tải WeChat và Alipay, dạy tớ nhận mặt chữ trong ứng dụng, còn chỉ cả cách thanh toán bằng điện thoại."
         },
         {
           "speaker": "白家月",
           "hanzi": "他也教了我怎么用这两个软件。",
-          "pinyin": "Tā yě jiào le wó zěn me yòng zhè liǎng gè ruǎn jiàn。"
+          "pinyin": "Tā yě jiào le wó zěn me yòng zhè liǎng gè ruǎn jiàn。",
+          "meaningVi": "Cậu ấy cũng dạy tớ cách dùng hai ứng dụng này."
         },
         {
           "speaker": "陈天中",
           "hanzi": "现在我不仅会扫码结账，还会用手机在网上购物了。昨天我就在网上订了一台电脑，今天下午一点送到。",
-          "pinyin": "Xiàn zài wǒ bù jǐn huì sáo mǎ jié zhàng， hái huì yòng shǒu jī zài wǎng shàng gòu wù le。 Zuó tiān wǒ jiù zài wǎng shàng dìng le yì tái diàn nǎo， jīn tiān xià wǔ yì diǎn sòng dào。"
+          "pinyin": "Xiàn zài wǒ bù jǐn huì sáo mǎ jié zhàng， hái huì yòng shǒu jī zài wǎng shàng gòu wù le。 Zuó tiān wǒ jiù zài wǎng shàng dìng le yì tái diàn nǎo， jīn tiān xià wǔ yì diǎn sòng dào。",
+          "meaningVi": "Giờ tớ không chỉ biết quét mã thanh toán mà còn biết dùng điện thoại mua hàng trên mạng. Hôm qua tớ đặt một chiếc máy tính, một giờ chiều nay họ giao tới."
         },
         {
           "speaker": "白家月",
           "hanzi": "学会了这些，我们在中国生活真是方便了不少。",
-          "pinyin": "Xué huì le zhè xiē， wǒ men zài zhōng guó shēng huó zhēn shì fāng biàn le bù shǎo。"
+          "pinyin": "Xué huì le zhè xiē， wǒ men zài zhōng guó shēng huó zhēn shì fāng biàn le bù shǎo。",
+          "meaningVi": "Biết những thứ này rồi, cuộc sống của bọn mình ở Trung Quốc tiện hơn hẳn."
         },
         {
           "speaker": "陈天中",
           "hanzi": "对。快递员要到了，我得马上回去！家月，明天见！",
-          "pinyin": "Duì。 Kuài dì yuán yào dào le， wó déi mǎ shàng huí qù！ Jiā yuè， míng tiān jiàn！"
+          "pinyin": "Duì。 Kuài dì yuán yào dào le， wó déi mǎ shàng huí qù！ Jiā yuè， míng tiān jiàn！",
+          "meaningVi": "Đúng thế. Nhân viên giao hàng sắp đến rồi, tớ phải về ngay! Gia Nguyệt, mai gặp nhé!"
         },
         {
           "speaker": "白家月",
           "hanzi": "好的，天中，再见。",
-          "pinyin": "Hǎo de， Tiān zhōng， zài jiàn。"
+          "pinyin": "Hǎo de， Tiān zhōng， zài jiàn。",
+          "meaningVi": "Ừ, tạm biệt Thiên Trung."
         }
       ],
       "words": [
@@ -201,29 +237,45 @@
       "page": 28,
       "grammar": {
         "form": "甚至",
-        "explanation": "Đưa ra trường hợp nổi bật hoặc vượt ngoài dự đoán."
+        "explanation": "Đưa ra trường hợp nổi bật hoặc vượt ngoài dự đoán.",
+        "structure": "Thông tin thông thường，甚至 + điều vượt dự đoán",
+        "usage": "甚至 đặt trước kết quả nổi bật nhất. Ở đây sự tiện lợi còn khiến người mua thay đổi cả thói quen mua sắm.",
+        "markers": [
+          "甚至"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "他忙得＿＿忘了吃午饭。",
+          "answer": "甚至",
+          "meaningVi": "Anh ấy bận đến mức quên cả ăn trưa."
+        }
       },
       "summaryVi": "Hai bạn đã quen thanh toán bằng điện thoại. Mua sắm trực tuyến tiện lợi nhưng cũng khiến họ lo mình tiêu tiền tùy hứng.",
       "lines": [
         {
           "hanzi": "白家月和陈天中刚到北京时就发现，中国人在饭馆或超市结账时，几乎都用手机支付，只有他们用现金结账。",
-          "pinyin": "Bái Jiā yuè hé Chén Tiān zhōng gāng dào běi jīng shí jiù fā xiàn， zhōng guó rén zài fàn guǎn huò chāo shì jié zhàng shí， jī hū dōu yòng shǒu jī zhī fù， zhí yǒu tā men yòng xiàn jīn jié zhàng。"
+          "pinyin": "Bái Jiā yuè hé Chén Tiān zhōng gāng dào běi jīng shí jiù fā xiàn， zhōng guó rén zài fàn guǎn huò chāo shì jié zhàng shí， jī hū dōu yòng shǒu jī zhī fù， zhí yǒu tā men yòng xiàn jīn jié zhàng。",
+          "meaningVi": "Vừa tới Bắc Kinh, Bạch Gia Nguyệt và Trần Thiên Trung đã nhận ra khi tính tiền ở nhà hàng hay siêu thị, người Trung Quốc hầu như đều trả bằng điện thoại, chỉ có hai người dùng tiền mặt."
         },
         {
           "hanzi": "在李文的帮助下，白家月和陈天中也都学会了用手机支付、网购、寄快递等等。",
-          "pinyin": "Zài Lǐ Wén de bāng zhù xià， Bái Jiā yuè hé Chén Tiān zhōng yě dōu xué huì le yòng shǒu jī zhī fù、 wǎng gòu、 jì kuài dì déng děng。"
+          "pinyin": "Zài Lǐ Wén de bāng zhù xià， Bái Jiā yuè hé Chén Tiān zhōng yě dōu xué huì le yòng shǒu jī zhī fù、 wǎng gòu、 jì kuài dì déng děng。",
+          "meaningVi": "Nhờ Lý Văn giúp đỡ, cả hai cũng học được cách thanh toán bằng điện thoại, mua sắm trực tuyến, gửi hàng chuyển phát nhanh và nhiều việc khác."
         },
         {
           "hanzi": "在中国网购，不仅选择多、价格不高，而且送货很快，很多留学生甚至改变了自己购物的习惯。",
-          "pinyin": "Zài zhōng guó wǎng gòu， bù jín xuǎn zé duō、 jià gé bù gāo， ér qiě sòng huò hěn kuài， hěn duō liú xué sheng shèn zhì gǎi biàn le zì jǐ gòu wù de xí guàn。"
+          "pinyin": "Zài zhōng guó wǎng gòu， bù jín xuǎn zé duō、 jià gé bù gāo， ér qiě sòng huò hěn kuài， hěn duō liú xué sheng shèn zhì gǎi biàn le zì jǐ gòu wù de xí guàn。",
+          "meaningVi": "Mua hàng trên mạng ở Trung Quốc không chỉ có nhiều lựa chọn, giá cả phải chăng mà còn được giao rất nhanh. Nhiều du học sinh thậm chí đã thay đổi thói quen mua sắm."
         },
         {
           "hanzi": "不过，由于网购太方便了，动动手指就能买到想要的东西，他们也开始担心自己在网购时会乱花钱。",
-          "pinyin": "Bú guò， yóu yú wǎng gòu tài fāng biàn le， dòng dòng shóu zhǐ jiù néng mǎi dào xiǎng yào de dōng xī， tā men yě kāi shǐ dān xīn zì jǐ zài wǎng gòu shí huì luàn huā qián。"
+          "pinyin": "Bú guò， yóu yú wǎng gòu tài fāng biàn le， dòng dòng shóu zhǐ jiù néng mǎi dào xiǎng yào de dōng xī， tā men yě kāi shǐ dān xīn zì jǐ zài wǎng gòu shí huì luàn huā qián。",
+          "meaningVi": "Tuy vậy, vì mua sắm trực tuyến quá tiện, chỉ cần chạm ngón tay đã mua được thứ mình muốn nên họ cũng bắt đầu lo mình sẽ tiêu tiền bừa bãi khi mua hàng trên mạng."
         },
         {
           "hanzi": "怎么才能管住自己不乱花钱呢？",
-          "pinyin": "Zěn me cái néng guǎn zhù zì jǐ bú luàn huā qián ne？"
+          "pinyin": "Zěn me cái néng guǎn zhù zì jǐ bú luàn huā qián ne？",
+          "meaningVi": "Làm thế nào để kiềm chế bản thân, không tiêu tiền lung tung đây?"
         }
       ],
       "words": [
@@ -294,29 +346,45 @@
       "page": 30,
       "grammar": {
         "form": "于是",
-        "explanation": "Giới thiệu hành động tiếp theo xuất phát từ tình huống trước."
+        "explanation": "Giới thiệu hành động tiếp theo xuất phát từ tình huống trước.",
+        "structure": "Tình huống A，于是 + hành động tiếp theo",
+        "usage": "于是 nối hai sự việc theo trình tự thời gian. Nỗi lo đã có trước, rồi người ta mới lên mạng chia sẻ điều đó.",
+        "markers": [
+          "于是"
+        ],
+        "lineIndex": 2,
+        "drill": {
+          "prompt": "手机没电了，＿＿我向朋友借了充电器。",
+          "answer": "于是",
+          "meaningVi": "Điện thoại hết pin nên tôi mượn bạn bộ sạc."
+        }
       },
       "summaryVi": "Khi đặt hàng hay mua vé trực tuyến, cần chú ý bảo vệ mật khẩu và thông tin cá nhân. Bài đọc cũng nhắc đến các biện pháp kỹ thuật và pháp luật.",
       "lines": [
         {
           "hanzi": "网上购物或者订票时，我们经常需要提供姓名、手机号、身份证号等个人信息。",
-          "pinyin": "Wǎng shàng gòu wù huò zhě dìng piào shí， wǒ men jīng cháng xū yào tí gōng xìng míng、 shǒu jī hào、 shēn fèn zhèng hào děng gè rén xìn xī。"
+          "pinyin": "Wǎng shàng gòu wù huò zhě dìng piào shí， wǒ men jīng cháng xū yào tí gōng xìng míng、 shǒu jī hào、 shēn fèn zhèng hào děng gè rén xìn xī。",
+          "meaningVi": "Khi mua hàng hoặc đặt vé trên mạng, chúng ta thường phải cung cấp thông tin cá nhân như họ tên, số điện thoại và số giấy tờ tùy thân."
         },
         {
           "hanzi": "在提供这些信息时，我们也会担心：我的个人信息能否得到保护？",
-          "pinyin": "Zài tí gòng zhè xiē xìn xī shí， wǒ men yě huì dān xīn： wǒ de gè rén xìn xī néng fǒu dé dào bǎo hù？"
+          "pinyin": "Zài tí gòng zhè xiē xìn xī shí， wǒ men yě huì dān xīn： wǒ de gè rén xìn xī néng fǒu dé dào bǎo hù？",
+          "meaningVi": "Khi cung cấp những thông tin này, chúng ta cũng băn khoăn liệu thông tin cá nhân của mình có được bảo vệ không."
         },
         {
           "hanzi": "于是，有人在网上说出了自己的担心，很快就有人发出了一些建议。",
-          "pinyin": "Yú shì， yǒu rén zài wǎng shàng shuō chū le zì jǐ de dān xīn， hěn kuài jiù yǒu rén fā chū le yì xiē jiàn yì。"
+          "pinyin": "Yú shì， yǒu rén zài wǎng shàng shuō chū le zì jǐ de dān xīn， hěn kuài jiù yǒu rén fā chū le yì xiē jiàn yì。",
+          "meaningVi": "Thế là có người bày tỏ nỗi lo của mình trên mạng và chẳng bao lâu đã có người đưa ra một số gợi ý."
         },
         {
           "hanzi": "比如，别把密码随便告诉别人，不在网上发自己的车票、机票信息……现在，很多国家也通过技术、法律等手段来保证个人信息安全。",
-          "pinyin": "Bǐ rú， bié bǎ mì mǎ suí biàn gào sù bié rén， bú zài wǎng shàng fā zì jǐ de chē piào、 jī piào xìn xī …… xiàn zài， hěn duō guó jiā yě tōng guò jì shù、 fǎ lǜ déng shǒu duàn lái bǎo zhèng gè rén xìn Xī ān quán。"
+          "pinyin": "Bǐ rú， bié bǎ mì mǎ suí biàn gào sù bié rén， bú zài wǎng shàng fā zì jǐ de chē piào、 jī piào xìn xī …… xiàn zài， hěn duō guó jiā yě tōng guò jì shù、 fǎ lǜ déng shǒu duàn lái bǎo zhèng gè rén xìn Xī ān quán。",
+          "meaningVi": "Chẳng hạn, đừng tùy tiện nói mật khẩu cho người khác, đừng đăng thông tin vé tàu xe hay vé máy bay của mình lên mạng… Hiện nay nhiều nước cũng dùng các biện pháp kỹ thuật, pháp luật và những cách khác để bảo đảm an toàn thông tin cá nhân."
         },
         {
           "hanzi": "比如中国的网络安全法、个人信息保护法等就很好地保护了人们的个人信息。",
-          "pinyin": "Bǐ rú zhōng guó de wǎng luò ān quán fǎ、 gè rén xìn xī bǎo hù fá děng jiù hén hǎo dì bǎo hù le rén men de gè rén xìn xī。"
+          "pinyin": "Bǐ rú zhōng guó de wǎng luò ān quán fǎ、 gè rén xìn xī bǎo hù fá děng jiù hén hǎo dì bǎo hù le rén men de gè rén xìn xī。",
+          "meaningVi": "Ví dụ, Luật An ninh mạng và Luật Bảo vệ thông tin cá nhân của Trung Quốc đã bảo vệ tốt thông tin cá nhân của người dân."
         }
       ],
       "words": [
@@ -398,5 +466,118 @@
       }
     }
   ],
-  "titlePinyin": "Shǒu jī sǎo yí xià"
+  "titlePinyin": "Shǒu jī sǎo yí xià",
+  "goals": [
+    "Trao đổi về tải ứng dụng, mua hàng trực tuyến và thanh toán bằng điện thoại.",
+    "Trình bày các công dụng của điện thoại di động.",
+    "Biết cách bảo vệ thông tin cá nhân trên mạng."
+  ],
+  "warmup": {
+    "choices": [
+      "保险",
+      "手机支付",
+      "网购",
+      "快递员",
+      "看电视",
+      "保护"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "prompts": [
+      {
+        "hanzi": "你在网上购物吗？如果你网购，说说你是怎么进行网购的；如果你不网购，为什么？",
+        "meaningVi": "Bạn có mua hàng trực tuyến không? Hãy kể cách bạn mua hoặc giải thích vì sao bạn không mua."
+      },
+      {
+        "hanzi": "用手机时，你会怎样保护自己的信息？",
+        "meaningVi": "Bạn bảo vệ thông tin cá nhân thế nào khi dùng điện thoại?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      31,
+      32
+    ],
+    "banks": [
+      {
+        "choices": [
+          "结账",
+          "于是",
+          "转",
+          "寄",
+          "正好"
+        ],
+        "questions": [
+          "丽丽去快递站拿快递时，又~了一个快递。",
+          "从这儿走到十字路口，再向左~，就是超市了。",
+          "在十字路口等了半个小时，他们也没来，~我就一个人去图书馆了。",
+          "在商场购物的时候，我喜欢用信用卡~。",
+          "我们到电影院的时候，电影~开始了。"
+        ],
+        "answers": [
+          3,
+          2,
+          1,
+          0,
+          4
+        ]
+      },
+      {
+        "choices": [
+          "保证",
+          "现金",
+          "购物",
+          "提供",
+          "技术"
+        ],
+        "questions": [
+          "A：我用~结账可以吗？\nB：当然，这些一共125块。",
+          "A：这个工作要求对网络~很了解，你可以吗？\nB：没问题，我做这方面的工作已经有五年了。",
+          "A：你们能~这些货下午就送到吗？\nB：您放心，我们有“闪送”服务，下午两点前能送到。",
+          "A：这个商场特别漂亮，在这里~很舒服。\nB：是啊，周末过来走走、看看，累了还可以坐下来喝喝咖啡或者茶。",
+          "A：您好，办入住需要您~身份证和手机号后四位。\nB：好的，这是我的身份证，手机号后四位是5063。"
+        ],
+        "answers": [
+          1,
+          4,
+          0,
+          2,
+          3
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "马上给她提供帮助",
+        "爱丽觉得太方便了",
+        "第一次点外卖时",
+        "爱丽刚来北京留学时"
+      ],
+      "text": "在中国，用手机支付、网购和寄快递都很方便，所以很多人觉得自己快要离不开手机了。~，还不会用中国人常用的手机App，她很着急。她的中国朋友知道后，~，教她怎么用，她很快就学会用手机支付和网购了。~，不到40分钟，外卖员就把饭送来了，~。现在，她几乎每天都用手机点外卖或网购。",
+      "answers": [
+        3,
+        0,
+        2,
+        1
+      ]
+    },
+    "pictures": [
+      "结账",
+      "密码",
+      "身份证"
+    ],
+    "examples": [
+      "他用手机扫码结账。",
+      "付钱时，请不要让别人看到你的密码。",
+      "办理入住时，请出示身份证。"
+    ],
+    "editorNote": "Ở câu 8, bản in lặp lại 结账 từ nhóm trước. Bài này dùng 保证 để hỏi liệu hàng có được giao đúng hẹn."
+  }
 }

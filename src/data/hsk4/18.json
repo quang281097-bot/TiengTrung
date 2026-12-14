@@ -10,44 +10,62 @@
       "page": 87,
       "grammar": {
         "form": "数词 + 形容词 + 量词",
-        "explanation": "Đặt tính từ giữa số từ và lượng từ để nhấn mạnh quy mô."
+        "explanation": "Đặt tính từ giữa số từ và lượng từ để nhấn mạnh quy mô.",
+        "structure": "số từ + tính từ + lượng từ",
+        "usage": "小 bổ nghĩa cho 段 và đứng giữa 一 với 段. 一小段 diễn tả quãng đường rất ngắn mà An Ni phải dắt xe.",
+        "markers": [
+          "一小段"
+        ],
+        "lineIndex": 3,
+        "drill": {
+          "prompt": "他喝了一＿＿杯水。",
+          "answer": "大",
+          "meaningVi": "Anh ấy uống một cốc nước lớn."
+        }
       },
       "summaryVi": "An Ni kết hợp xe buýt với xe đạp dùng chung. Thiên Trung giải thích cách quét mã và đăng ký sử dụng xe.",
       "lines": [
         {
           "speaker": "白家月",
           "hanzi": "安妮，我们在这儿呢。",
-          "pinyin": "Ān nī， wǒ men zài zhè ér ne。"
+          "pinyin": "Ān nī， wǒ men zài zhè ér ne。",
+          "meaningVi": "An Ni, bọn mình ở đây này."
         },
         {
           "speaker": "安妮",
           "hanzi": "天中、家月，你们猜我是怎么过来的？",
-          "pinyin": "Tiān zhōng、 Jiā yuè， nǐ men cāi wǒ shì zěn me guò lái de？"
+          "pinyin": "Tiān zhōng、 Jiā yuè， nǐ men cāi wǒ shì zěn me guò lái de？",
+          "meaningVi": "Thiên Trung, Gia Nguyệt, các cậu đoán xem mình đến đây bằng cách nào?"
         },
         {
           "speaker": "白家月",
           "hanzi": "坐公交车吗？",
-          "pinyin": "Zuò gōng jiāo chē ma？"
+          "pinyin": "Zuò gōng jiāo chē ma？",
+          "meaningVi": "Đi xe buýt à?"
         },
         {
           "speaker": "安妮",
           "hanzi": "我先坐的公交车，然后骑共享单车，快到那边那个出口时又推了一小段。",
-          "pinyin": "Wǒ xiān zuò de gōng jiāo chē， rán hòu qí gòng xiǎng dān chē， kuài dào nà biān nà ge chū kǒu shí yòu tuī le yì xiǎo duàn。"
+          "pinyin": "Wǒ xiān zuò de gōng jiāo chē， rán hòu qí gòng xiǎng dān chē， kuài dào nà biān nà ge chū kǒu shí yòu tuī le yì xiǎo duàn。",
+          "meaningVi": "Đầu tiên mình đi xe buýt, sau đó đạp xe đạp công cộng. Lúc sắp đến lối ra đằng kia, mình còn dắt xe một đoạn ngắn."
         },
         {
           "speaker": "白家月",
           "hanzi": "我看很多人都骑共享单车，我还没骑过呢。",
-          "pinyin": "Wǒ kàn hěn duō rén dōu qí gòng xiǎng dān chē， wǒ hái méi qí guò ne。"
+          "pinyin": "Wǒ kàn hěn duō rén dōu qí gòng xiǎng dān chē， wǒ hái méi qí guò ne。",
+          "meaningVi": "Mình thấy nhiều người đi xe đạp công cộng nhưng mình chưa đi bao giờ."
         },
         {
           "speaker": "陈天中",
           "hanzi": "我骑过，很方便的。第一次骑的时候，你打开微信，对着共享单车上的二维码扫一下，在App上完成注册就可以了，怎么使用、费用标准什么的App上都有说明。",
-          "pinyin": "Wǒ qí guò， hěn fāng biàn de。 Dì yī cì qí de shí hou， ní dǎ kāi wēi xìn， duì zhe gòng xiǎng dān chē shàng de èr wéi má sǎo yí xià， zài App shàng wán chéng zhù cè jiù ké yǐ le， zěn me shǐ yòng、 fèi yòng biāo zhǔn shén me de App shàng dōu yǒu shuō míng。"
+          "pinyin": "Wǒ qí guò， hěn fāng biàn de。 Dì yī cì qí de shí hou， ní dǎ kāi wēi xìn， duì zhe gòng xiǎng dān chē shàng de èr wéi má sǎo yí xià， zài App shàng wán chéng zhù cè jiù ké yǐ le， zěn me shǐ yòng、 fèi yòng biāo zhǔn shén me de App shàng dōu yǒu shuō míng。",
+          "meaningVi": "Mình đi rồi, tiện lắm. Lần đầu dùng, cậu mở WeChat, quét mã QR trên xe rồi hoàn tất đăng ký trên ứng dụng là được. Cách sử dụng, mức phí và những thông tin khác đều có hướng dẫn trên ứng dụng."
         },
         {
           "speaker": "白家月",
           "hanzi": "好啊！哪天我出去办事时也试试。",
-          "pinyin": "Hǎo a！ Nǎ tiān wǒ chū qù bàn shì shí yě shì shì。"
+          "pinyin": "Hǎo a！ Nǎ tiān wǒ chū qù bàn shì shí yě shì shì。",
+          "meaningVi": "Hay quá! Hôm nào ra ngoài có việc mình cũng thử xem."
         }
       ],
       "words": [
@@ -118,44 +136,63 @@
       "page": 89,
       "grammar": {
         "form": "主语 + 让／叫 + 宾语 + 动词 + 其他成分",
-        "explanation": "Nêu người hoặc vật chịu tác động rồi chỉ ra tác nhân."
+        "explanation": "Nêu người hoặc vật chịu tác động rồi chỉ ra tác nhân.",
+        "structure": "đối tượng chịu tác động + 让 / 叫 + người thực hiện + động từ + thành phần khác",
+        "usage": "Ở đây video được bạn học đăng lên mạng. So với 叫各个小组拍 ở trên, chủ ngữ 视频 chịu tác động, còn 老师 là người giao việc.",
+        "markers": [
+          "视频让我同学",
+          "放到了"
+        ],
+        "lineIndex": 4,
+        "drill": {
+          "prompt": "我的自行车＿＿弟弟骑走了。",
+          "answer": "让",
+          "meaningVi": "Xe đạp của tôi bị em trai lấy đi rồi."
+        }
       },
       "summaryVi": "Nhóm An Ni làm video giới thiệu món ăn Trung Quốc với Tiểu Ngữ đóng vai đầu bếp. Video được nhiều lượt thích nên nhóm muốn làm tiếp.",
       "lines": [
         {
           "speaker": "安妮",
           "hanzi": "差点儿忘了，我给你们看个短视频。",
-          "pinyin": "Chà diǎnr wàng le， wó géi nǐ men kàn gè duǎn shì pín。"
+          "pinyin": "Chà diǎnr wàng le， wó géi nǐ men kàn gè duǎn shì pín。",
+          "meaningVi": "Suýt nữa mình quên, để mình cho các cậu xem một video ngắn."
         },
         {
           "speaker": "白家月",
           "hanzi": "啊？你们拍的？真不错！",
-          "pinyin": "A？ Nǐ men pāi de？ Zhēn bú cuò！"
+          "pinyin": "A？ Nǐ men pāi de？ Zhēn bú cuò！",
+          "meaningVi": "Ồ, các cậu quay à? Hay thật đấy!"
         },
         {
           "speaker": "安妮",
           "hanzi": "对！前段时间老师留了个作业，叫各个小组拍个短视频，介绍中国美食。我们小组讨论后决定，由AI小语演厨师，做出中国各地的著名小吃。拍完后，老师说很不错。",
-          "pinyin": "Duì！ Qián duàn shí jiān lǎo shī liú le gè zuò yè， jiào gè gè xiáo zǔ pāi gè duǎn shì pín， jiè shào zhōng guó měi shí。 Wǒ men xiáo zú tǎo lùn hòu jué dìng， yóu AI xiáo yú yǎn chú shī， zuò chū zhōng guó gè dì de zhù míng xiǎo chī。 Pāi wán hòu， lǎo shī shuō hěn bú cuò。"
+          "pinyin": "Duì！ Qián duàn shí jiān lǎo shī liú le gè zuò yè， jiào gè gè xiáo zǔ pāi gè duǎn shì pín， jiè shào zhōng guó měi shí。 Wǒ men xiáo zú tǎo lùn hòu jué dìng， yóu AI xiáo yú yǎn chú shī， zuò chū zhōng guó gè dì de zhù míng xiǎo chī。 Pāi wán hòu， lǎo shī shuō hěn bú cuò。",
+          "meaningVi": "Đúng rồi! Dạo trước cô giao bài tập, yêu cầu mỗi nhóm quay một video ngắn giới thiệu ẩm thực Trung Quốc. Sau khi bàn bạc, nhóm mình quyết định để Tiểu Ngữ AI đóng vai đầu bếp, làm các món ăn vặt nổi tiếng khắp Trung Quốc. Quay xong cô khen rất tốt."
         },
         {
           "speaker": "陈天中",
           "hanzi": "嗯，语言也很幽默！",
-          "pinyin": "ǹg， yǔ yán yé hěn yōu mò！"
+          "pinyin": "ǹg， yǔ yán yé hěn yōu mò！",
+          "meaningVi": "Ừ, lời thoại cũng hài hước lắm!"
         },
         {
           "speaker": "安妮",
           "hanzi": "后来这个视频让我同学放到了互联网上，很多人都来点赞。",
-          "pinyin": "Hòu lái zhè ge shì pín ràng wǒ tóng xué fàng dào le hù lián wǎng shàng， hěn duō rén dōu lái diǎn zàn。"
+          "pinyin": "Hòu lái zhè ge shì pín ràng wǒ tóng xué fàng dào le hù lián wǎng shàng， hěn duō rén dōu lái diǎn zàn。",
+          "meaningVi": "Sau đó video này được bạn học của mình đăng lên mạng, rất nhiều người vào bấm thích."
         },
         {
           "speaker": "白家月",
           "hanzi": "看来大家都喜欢这个视频。",
-          "pinyin": "Kàn lái dà jiā dōu xǐ huan zhè ge shì pín。"
+          "pinyin": "Kàn lái dà jiā dōu xǐ huan zhè ge shì pín。",
+          "meaningVi": "Xem ra mọi người đều thích video này."
         },
         {
           "speaker": "安妮",
           "hanzi": "后边我们打算拍第二个、第三个，让小语带大家到中国各地走一走、看一看。",
-          "pinyin": "Hòu biān wǒ men dǎ suàn pāi dì èr gè、 dì sān gè， ràng xiáo yǔ dài dà jiā dào zhōng guó gè dì zǒu yi zǒu、 kàn yi kàn。"
+          "pinyin": "Hòu biān wǒ men dǎ suàn pāi dì èr gè、 dì sān gè， ràng xiáo yǔ dài dà jiā dào zhōng guó gè dì zǒu yi zǒu、 kàn yi kàn。",
+          "meaningVi": "Sắp tới bọn mình định quay tiếp phần hai, phần ba để Tiểu Ngữ dẫn mọi người đi tham quan khắp Trung Quốc."
         }
       ],
       "words": [
@@ -236,37 +273,55 @@
       "page": 91,
       "grammar": {
         "form": "到底",
-        "explanation": "Nhấn mạnh điều người nói muốn biết chính xác."
+        "explanation": "Nhấn mạnh điều người nói muốn biết chính xác.",
+        "structure": "chủ ngữ + 到底 + phần nghi vấn",
+        "usage": "到底 nhấn vào điều người nói muốn tìm hiểu đến cùng. 怎样的影响 mới là nội dung được hỏi, nên có thể dịch 到底 là “rốt cuộc”.",
+        "markers": [
+          "到底"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "这个程序＿＿怎么用？",
+          "answer": "到底",
+          "meaningVi": "Rốt cuộc chương trình này dùng thế nào?"
+        }
       },
       "summaryVi": "Ba bạn bàn về ảnh hưởng của công nghệ tới đời sống, từ xe đạp dùng chung đến kính AI, máy in 3D và cách làm video bằng điện thoại.",
       "lines": [
         {
           "hanzi": "安妮骑共享单车到了白家月、陈天中的学校，三人从共享单车聊到AI眼镜和3D打印机，从绿色经济聊到上门经济。",
-          "pinyin": "Ān nī qí gòng xiǎng dān chē dào le Bái Jiā yuè、 Chén Tiān zhōng de xué xiào， sān rén cóng gòng xiǎng dān chē liáo dào AI yǎn jìng hé 3D dǎ yìn jī， cóng lǜ sè jīng jì liáo dào shàng mén jīng jì。"
+          "pinyin": "Ān nī qí gòng xiǎng dān chē dào le Bái Jiā yuè、 Chén Tiān zhōng de xué xiào， sān rén cóng gòng xiǎng dān chē liáo dào AI yǎn jìng hé 3D dǎ yìn jī， cóng lǜ sè jīng jì liáo dào shàng mén jīng jì。",
+          "meaningVi": "An Ni đạp xe công cộng đến trường của Bạch Gia Nguyệt và Trần Thiên Trung. Ba người trò chuyện từ xe đạp công cộng đến kính AI và máy in 3D, từ kinh tế xanh đến kinh tế dịch vụ tận nhà."
         },
         {
           "hanzi": "科技到底对世界产生了怎样的影响？",
-          "pinyin": "Kē jì dào dǐ duì shì jiè chǎn shēng le zěn yàng de yíng xiǎng？"
+          "pinyin": "Kē jì dào dǐ duì shì jiè chǎn shēng le zěn yàng de yíng xiǎng？",
+          "meaningVi": "Rốt cuộc công nghệ đã tác động như thế nào đến thế giới?"
         },
         {
           "hanzi": "他们都认为，科技确实改变了人们的生活。",
-          "pinyin": "Tā men dōu rèn wéi， kē jì què shí gǎi biàn le rén men de shēng huó。"
+          "pinyin": "Tā men dōu rèn wéi， kē jì què shí gǎi biàn le rén men de shēng huó。",
+          "meaningVi": "Cả ba đều cho rằng công nghệ thực sự đã thay đổi cuộc sống con người."
         },
         {
           "hanzi": "接着，安妮给大家看了她和同学们拍的短视频。",
-          "pinyin": "Jiē zhe， Ān nī gěi dà jiā kàn le tā hé tóng xué men pāi de duǎn shì pín。"
+          "pinyin": "Jiē zhe， Ān nī gěi dà jiā kàn le tā hé tóng xué men pāi de duǎn shì pín。",
+          "meaningVi": "Tiếp đó, An Ni cho các bạn xem video ngắn cô và các bạn cùng lớp đã quay."
         },
         {
           "hanzi": "安妮说，短视频是用手机拍的，他们装了一些免费的App，仅用几天就拍完了。",
-          "pinyin": "Ān nī shuō， duǎn shì pín shì yòng shǒu jī pāi de， tā men zhuāng le yì xiē miǎn fèi de App， jǐn yòng jǐ tiān jiù pāi wán le。"
+          "pinyin": "Ān nī shuō， duǎn shì pín shì yòng shǒu jī pāi de， tā men zhuāng le yì xiē miǎn fèi de App， jǐn yòng jǐ tiān jiù pāi wán le。",
+          "meaningVi": "An Ni nói video được quay bằng điện thoại. Họ cài vài ứng dụng miễn phí và chỉ mất vài ngày để quay xong."
         },
         {
           "hanzi": "视频里，小语做的小吃丰富多样，看起来好吃极了。",
-          "pinyin": "Shì pín lǐ， xiáo yǔ zuò de xiǎo chī fēng fù duō yàng， kàn qǐ lái hǎo chī jí le。"
+          "pinyin": "Shì pín lǐ， xiáo yǔ zuò de xiǎo chī fēng fù duō yàng， kàn qǐ lái hǎo chī jí le。",
+          "meaningVi": "Trong video, các món ăn vặt Tiểu Ngữ làm rất phong phú, trông vô cùng ngon mắt."
         },
         {
           "hanzi": "短视频推出后，大家认为非常精彩，白家月和陈天中看后也特别喜欢，并且表示支持他们拍更多的视频。",
-          "pinyin": "Duǎn shì pín tuī chū hòu， dà jiā rèn wéi fēi cháng jīng cǎi， Bái Jiā yuè hé Chén Tiān zhōng kàn hòu yě tè bié xǐ huan， bìng qié biǎo shì zhī chí tā men pāi gèng duō de shì pín。"
+          "pinyin": "Duǎn shì pín tuī chū hòu， dà jiā rèn wéi fēi cháng jīng cǎi， Bái Jiā yuè hé Chén Tiān zhōng kàn hòu yě tè bié xǐ huan， bìng qié biǎo shì zhī chí tā men pāi gèng duō de shì pín。",
+          "meaningVi": "Sau khi video ra mắt, mọi người đều đánh giá rất hay. Bạch Gia Nguyệt và Trần Thiên Trung xem xong cũng rất thích và bày tỏ sự ủng hộ nhóm quay thêm nhiều video."
         }
       ],
       "words": [
@@ -322,29 +377,45 @@
       "page": 93,
       "grammar": {
         "form": "…，然而…",
-        "explanation": "Nối hai ý tương phản, thường dùng trong văn viết."
+        "explanation": "Nối hai ý tương phản, thường dùng trong văn viết.",
+        "structure": "vế nêu tình huống，然而 + vế chuyển ý",
+        "usage": "然而 đưa ra điều trái với sự thuận lợi mà ta mong đợi. Cô Triệu phải đi công tác nhưng lại lo cho mèo. Cách nối này thường gặp trong văn viết.",
+        "markers": [
+          "然而"
+        ],
+        "lineIndex": 1,
+        "drill": {
+          "prompt": "手机很方便，＿＿用得太久对眼睛不好。",
+          "answer": "然而",
+          "meaningVi": "Điện thoại rất tiện, tuy nhiên dùng quá lâu có hại cho mắt."
+        }
       },
       "summaryVi": "Dịch vụ đặt trước qua mạng giúp cô Triệu có người đến chăm mèo khi đi công tác. Bài đọc cũng đề cập yêu cầu nâng cao chất lượng dịch vụ.",
       "lines": [
         {
           "hanzi": "随着互联网技术的发展，现在又出现了一种新的服务方式——上门经济，就是预约者通过网上预约，让服务人员在合适的时间到家里或者约好的地点服务，服务内容有上门做饭、照顾小动物、取东西等。",
-          "pinyin": "Suí zhe hù lián wǎng jì shù de fā zhǎn， xiàn zài yòu chū xiàn le yì zhǒng xīn de fú wù fāng shì —— shàng mén jīng jì， jiù shì yù yuē zhě tōng guò wǎng shàng yù yuē， ràng fú wù rén yuán zài hé shì de shí jiān dào jiā lǐ huò zhě yuē hǎo de dì diǎn fú wù， fú wù nèi róng yǒu shàng mén zuò fàn、 zhào gù xiǎo dòng wù、 qǔ dōng xī děng。"
+          "pinyin": "Suí zhe hù lián wǎng jì shù de fā zhǎn， xiàn zài yòu chū xiàn le yì zhǒng xīn de fú wù fāng shì —— shàng mén jīng jì， jiù shì yù yuē zhě tōng guò wǎng shàng yù yuē， ràng fú wù rén yuán zài hé shì de shí jiān dào jiā lǐ huò zhě yuē hǎo de dì diǎn fú wù， fú wù nèi róng yǒu shàng mén zuò fàn、 zhào gù xiǎo dòng wù、 qǔ dōng xī děng。",
+          "meaningVi": "Cùng với sự phát triển của công nghệ Internet, một hình thức dịch vụ mới đã xuất hiện là kinh tế dịch vụ tận nhà. Khách đặt lịch trực tuyến để nhân viên đến nhà hoặc địa điểm đã hẹn vào giờ phù hợp. Các dịch vụ gồm nấu ăn tận nhà, chăm sóc thú cưng, lấy đồ và nhiều việc khác."
         },
         {
           "hanzi": "赵女士养了一只猫，由于工作等原因，她需要经常出差，然而又很担心猫的安全。",
-          "pinyin": "Zhào nǚ shì yǎng le yì zhī māo， yóu yú gōng zuò děng yuán yīn， tā xū yào jīng cháng chū chāi， rán ér yòu hěn dān xīn māo de ān quán。"
+          "pinyin": "Zhào nǚ shì yǎng le yì zhī māo， yóu yú gōng zuò děng yuán yīn， tā xū yào jīng cháng chū chāi， rán ér yòu hěn dān xīn māo de ān quán。",
+          "meaningVi": "Cô Triệu nuôi một con mèo. Vì công việc và một số lý do khác, cô thường phải đi công tác nhưng lại rất lo cho sự an toàn của mèo."
         },
         {
           "hanzi": "有了上门服务后，她觉得方便多了，不必再找亲戚帮忙。",
-          "pinyin": "Yǒu le shàng mén fú wù hòu， tā jué de fāng biàn duō le， bú bì zài zhǎo qīn qi bāng máng。"
+          "pinyin": "Yǒu le shàng mén fú wù hòu， tā jué de fāng biàn duō le， bú bì zài zhǎo qīn qi bāng máng。",
+          "meaningVi": "Từ khi có dịch vụ tận nhà, cô thấy tiện hơn nhiều và không cần nhờ họ hàng giúp nữa."
         },
         {
           "hanzi": "每次出差，在网上预约并支付费用后，服务人员就会按她提出的要求上门照顾小猫，大大减轻了她的压力，赵女士也特别满意。",
-          "pinyin": "Měi cì chū chāi， zài wǎng shàng yù yuē bìng zhī fù fèi yòng hòu， fú wù rén yuán jiù huì àn tā tí chū de yāo qiú shàng mén zhào gù xiǎo māo， dà dà jiǎn qīng le tā de yā lì， zhào nǚ shì yě tè bié mǎn yì。"
+          "pinyin": "Měi cì chū chāi， zài wǎng shàng yù yuē bìng zhī fù fèi yòng hòu， fú wù rén yuán jiù huì àn tā tí chū de yāo qiú shàng mén zhào gù xiǎo māo， dà dà jiǎn qīng le tā de yā lì， zhào nǚ shì yě tè bié mǎn yì。",
+          "meaningVi": "Mỗi lần đi công tác, sau khi cô đặt lịch và trả phí trực tuyến, nhân viên sẽ đến nhà chăm sóc mèo con theo yêu cầu. Việc này giúp cô giảm rất nhiều áp lực và cô rất hài lòng."
         },
         {
           "hanzi": "当然，上门经济也有一些问题，特别是现有服务人员有些还不够专业，需要重新学习，提高服务质量。",
-          "pinyin": "Dāng rán， shàng mén jīng jì yé yǒu yì xiē wèn tí， tè bié shì xiàn yǒu fú wù rén yuán yǒu xiē hái bú gòu zhuān yè， xū yào chóng xīn xué xí， tí gāo fú wù zhì liàng。"
+          "pinyin": "Dāng rán， shàng mén jīng jì yé yǒu yì xiē wèn tí， tè bié shì xiàn yǒu fú wù rén yuán yǒu xiē hái bú gòu zhuān yè， xū yào chóng xīn xué xí， tí gāo fú wù zhì liàng。",
+          "meaningVi": "Dĩ nhiên, kinh tế dịch vụ tận nhà cũng có một số vấn đề. Đặc biệt, một số nhân viên hiện còn thiếu chuyên nghiệp, cần được đào tạo lại để nâng cao chất lượng dịch vụ."
         }
       ],
       "words": [
@@ -411,5 +482,123 @@
       }
     }
   ],
-  "titlePinyin": "Kē jì gǎi biàn shēng huó"
+  "titlePinyin": "Kē jì gǎi biàn shēng huó",
+  "goals": [
+    "Trao đổi về ứng dụng của công nghệ mới trong đời sống.",
+    "Mô tả cách quay video ngắn và nêu quan điểm cá nhân.",
+    "Tìm hiểu xe đạp công cộng, video ngắn và dịch vụ tận nhà ở Trung Quốc."
+  ],
+  "warmup": {
+    "choices": [
+      "厨师",
+      "推",
+      "小吃",
+      "拍",
+      "取",
+      "3D打印机"
+    ],
+    "answers": [
+      4,
+      2,
+      0,
+      1,
+      5,
+      3
+    ],
+    "prompts": [
+      {
+        "hanzi": "你喜欢看什么样的短视频？",
+        "meaningVi": "Bạn thích xem video ngắn kiểu nào?"
+      },
+      {
+        "hanzi": "你拍过短视频吗？如果拍过，请介绍一下你拍的短视频；如果没拍过，你想不想试试拍短视频？",
+        "meaningVi": "Bạn từng quay video ngắn chưa? Hãy giới thiệu video của bạn. Nếu chưa, bạn có muốn thử không?"
+      }
+    ]
+  },
+  "comprehensive": {
+    "pages": [
+      95,
+      96
+    ],
+    "banks": [
+      {
+        "choices": [
+          "互联网",
+          "猜",
+          "提出",
+          "按",
+          "差点儿",
+          "各地"
+        ],
+        "questions": [
+          "请大家~一下，我手里拿的是什么东西？",
+          "你从手机上打开使用说明，~说明一步一步做就行了。",
+          "春节前，~火车站都增加了服务人员，保证大家出行安全。",
+          "他们~了一个能够更好地保护环境的建议。",
+          "由于早上起晚了，他们~没赶上飞机。",
+          "~让我们的生活越来越方便，我们可以在网上购物，也可以和在外地的父母视频聊天儿。"
+        ],
+        "answers": [
+          1,
+          3,
+          5,
+          2,
+          4,
+          0
+        ]
+      },
+      {
+        "choices": [
+          "推出",
+          "不必",
+          "到底",
+          "讨论",
+          "仅",
+          "取"
+        ],
+        "questions": [
+          "A：经理，这次调查发现，还是有一些客人对我们酒店的服务不太满意。\nB：我们周五开个会，~下怎么解决这个问题。",
+          "A：这是什么菜？味道真好，我以前都没吃过。\nB：您好，这是我们新~的一道菜，叫香辣鱼块。",
+          "A：你们的这个小船~是不是用纸做的？\nB：是用纸做的，但不是普通的纸。",
+          "A：我去~个快递，顺便买个早餐，你想吃什么？\nB：给我带两个包子吧。",
+          "A：这把伞我明天就还给你。\nB：你用吧，~还给我了，我还有一把。",
+          "A：这道题我们都做不出来，他~用不到五分钟就做出来了。\nB：我知道他特别聪明。"
+        ],
+        "answers": [
+          3,
+          0,
+          2,
+          5,
+          1,
+          4
+        ]
+      }
+    ],
+    "paragraph": {
+      "choices": [
+        "线上看病一般分为以下几步",
+        "病人只要有手机和网络",
+        "给人们看病提供了方便",
+        "最后才能和医生线上交流"
+      ],
+      "text": "随着科技的发展，社会上有了一种新的看病方式——线上看病，互联网医院就这样出现了。~，就可以在互联网医院线上看病。~：首先病人根据病情选择好医院和科室，然后在网上填写姓名、身体情况和看病经历等，~。互联网医院的出现，~，这种方式也越来越受到欢迎。",
+      "answers": [
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    "pictures": [
+      "小组",
+      "亲戚",
+      "办事"
+    ],
+    "examples": [
+      "他们正在进行小组讨论。",
+      "节日里，亲戚们聚在一起吃饭。",
+      "他来这里办事，需要先填一张表。"
+    ]
+  }
 }
