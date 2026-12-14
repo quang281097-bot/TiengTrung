@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Hsk4Lesson, Hsk4Section, Hsk4Word } from '../../data/hsk4Catalog';
+import { courseAccessChanged } from '../../data/homeData';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
 import { Comprehensive, Warmup } from './Hsk4Exercises';
@@ -160,6 +161,11 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
     setSaving(true);
     try {
       const response = await fetch(progressUrl, { method: 'POST' });
+      if (response.status === 423) {
+        setNote('Khóa học đang tạm khóa.');
+        window.dispatchEvent(new Event(courseAccessChanged));
+        return;
+      }
       if (!response.ok) throw new Error();
       window.dispatchEvent(new CustomEvent('course-progress-updated', { detail: { courseSlug: 'hsk-4', lessonNumber: number } }));
       setCompleted(true);

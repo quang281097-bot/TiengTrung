@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { getSessionUser } from '../../../../../../../lib/auth';
+import { lockedCourseResponse } from '../../../../../../../lib/courseAccess';
 import { getPool } from '../../../../../../../lib/db';
 
 export const runtime = 'nodejs';
@@ -64,8 +65,8 @@ export async function GET(_request: Request, { params }: RouteContext) {
   const user = await getSessionUser();
   const isAdmin = user?.role === 'admin';
   try {
-    const lessonResult = await pool.query<{ id: number }>(
-      `SELECT lesson.id
+    const lessonResult = await pool.query<{ id: number; locked: boolean }>(
+      `SELECT lesson.id, course.access_locked_at IS NOT NULL AS locked
        FROM khoa_hoc AS course
        JOIN bai_hoc AS lesson ON lesson.course_id = course.id
        WHERE course.slug = $1
@@ -73,8 +74,9 @@ export async function GET(_request: Request, { params }: RouteContext) {
          AND ($3::boolean OR (course.is_published AND lesson.is_published))`,
       [parsed.courseSlug, parsed.lessonNumber, isAdmin],
     );
-    const lessonId = lessonResult.rows[0]?.id;
-    if (!lessonId) return NextResponse.json({ error: 'Không tìm thấy bài học.' }, { status: 404 });
+    const lesson = lessonResult.rows[0];
+    if (!lesson) return NextResponse.json({ error: 'Không tìm thấy bài học.' }, { status: 404 });
+    if (lesson.locked && !isAdmin) return lockedCourseResponse();
 
     const result = await pool.query<{
       id: string;
@@ -95,7 +97,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
          AND question.kind = 'single_choice'
          AND ($2::boolean OR question.is_published)
        ORDER BY question.position, question.id`,
-      [lessonId, isAdmin],
+      [lesson.id, isAdmin],
     );
     return NextResponse.json({ exercises: result.rows });
   } catch (error) {

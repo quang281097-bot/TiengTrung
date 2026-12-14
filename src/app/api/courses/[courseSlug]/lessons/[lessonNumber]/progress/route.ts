@@ -1,8 +1,10 @@
 import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
+import type { Pool, PoolClient } from 'pg';
 
 import { getSessionUser } from '../../../../../../../lib/auth';
 import { getPool } from '../../../../../../../lib/db';
+import { lockedCourseResponse } from '../../../../../../../lib/courseAccess';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -21,20 +23,19 @@ function parseParams(params: RouteContext['params']) {
   return { courseSlug: params.courseSlug, lessonNumber };
 }
 
-async function findLessonId(courseSlug: string, lessonNumber: number) {
-  const pool = getPool();
-  if (!pool) return null;
-  const result = await pool.query<{ id: number }>(
-    `SELECT lesson.id
+async function findLesson(db: Pool | PoolClient, courseSlug: string, lessonNumber: number, forUpdate = false) {
+  const result = await db.query<{ id: number; locked: boolean }>(
+    `SELECT lesson.id, course.access_locked_at IS NOT NULL AS locked
      FROM khoa_hoc AS course
      JOIN bai_hoc AS lesson ON lesson.course_id = course.id
      WHERE course.slug = $1
        AND lesson.number = $2
        AND course.is_published
-       AND lesson.is_published`,
+       AND lesson.is_published
+       ${forUpdate ? 'FOR SHARE OF course' : ''}`,
     [courseSlug, lessonNumber],
   );
-  return result.rows[0]?.id ?? null;
+  return result.rows[0];
 }
 
 export async function GET(_request: Request, { params }: RouteContext) {
@@ -48,15 +49,16 @@ export async function GET(_request: Request, { params }: RouteContext) {
   if (!pool) return NextResponse.json({ error: 'Database chưa được cấu hình.' }, { status: 503 });
 
   try {
-    const lessonId = await findLessonId(parsed.courseSlug, parsed.lessonNumber);
-    if (!lessonId) return NextResponse.json({ error: 'Không tìm thấy bài học.' }, { status: 404 });
+    const lesson = await findLesson(pool, parsed.courseSlug, parsed.lessonNumber);
+    if (!lesson) return NextResponse.json({ error: 'Không tìm thấy bài học.' }, { status: 404 });
+    if (lesson.locked && user.role !== 'admin') return lockedCourseResponse();
 
     const result = await pool.query<{ completed: boolean; completedAt: Date | null }>(
       `SELECT progress.completed_at IS NOT NULL AS completed,
               progress.completed_at AS "completedAt"
        FROM tien_do_bai_hoc AS progress
        WHERE progress.user_id = $1 AND progress.lesson_id = $2`,
-      [user.id, lessonId],
+      [user.id, lesson.id],
     );
     return NextResponse.json({
       completed: result.rows[0]?.completed ?? false,
@@ -80,10 +82,13 @@ export async function POST(_request: Request, { params }: RouteContext) {
 
   const client = await pool.connect();
   try {
-    const lessonId = await findLessonId(parsed.courseSlug, parsed.lessonNumber);
-    if (!lessonId) return NextResponse.json({ error: 'Không tìm thấy bài học.' }, { status: 404 });
-
     await client.query('BEGIN');
+    const lesson = await findLesson(client, parsed.courseSlug, parsed.lessonNumber, true);
+    if (!lesson || (lesson.locked && user.role !== 'admin')) {
+      await client.query('ROLLBACK');
+      return lesson ? lockedCourseResponse() : NextResponse.json({ error: 'Không tìm thấy bài học.' }, { status: 404 });
+    }
+    const lessonId = lesson.id;
     let completedAt: Date | undefined;
     let newlyCompleted = false;
 

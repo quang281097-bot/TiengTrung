@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { getSessionUser } from '../../../../../../../../lib/auth';
+import { lockedCourseResponse } from '../../../../../../../../lib/courseAccess';
 import { getPool } from '../../../../../../../../lib/db';
 
 export const runtime = 'nodejs';
@@ -73,8 +74,8 @@ export async function POST(request: Request, { params }: RouteContext) {
   if (!pool) return NextResponse.json({ error: 'Database chưa được cấu hình.' }, { status: 503 });
 
   try {
-    const quizResult = await pool.query<{ id: number }>(
-      `SELECT quiz.id
+    const quizResult = await pool.query<{ id: number; locked: boolean }>(
+      `SELECT quiz.id, course.access_locked_at IS NOT NULL AS locked
        FROM bai_kiem_tra AS quiz
        JOIN bai_hoc AS lesson ON lesson.id = quiz.lesson_id
        JOIN khoa_hoc AS course ON course.id = lesson.course_id
@@ -85,8 +86,11 @@ export async function POST(request: Request, { params }: RouteContext) {
          AND quiz.kind = 'lesson'`,
       [parsedParams.courseSlug, parsedParams.lessonNumber],
     );
-    const quizId = quizResult.rows[0]?.id;
-    if (!quizId) return NextResponse.json({ error: 'Không tìm thấy bài kiểm tra.' }, { status: 404 });
+    const quiz = quizResult.rows[0];
+    if (!quiz) return NextResponse.json({ error: 'Không tìm thấy bài kiểm tra.' }, { status: 404 });
+    const isAdmin = user.role === 'admin';
+    if (quiz.locked && !isAdmin) return lockedCourseResponse();
+    const quizId = quiz.id;
 
     const questions = await pool.query<{
       id: number;
@@ -129,7 +133,12 @@ export async function POST(request: Request, { params }: RouteContext) {
       `INSERT INTO lan_lam_bai_kiem_tra (
          user_id, quiz_id, correct_count, total_count, answers
        )
-       VALUES ($1, $2, $3, $4, $5::jsonb)
+       SELECT $1, quiz.id, $3, $4, $5::jsonb
+       FROM bai_kiem_tra AS quiz
+       JOIN bai_hoc AS lesson ON lesson.id = quiz.lesson_id
+       JOIN khoa_hoc AS course ON course.id = lesson.course_id
+       WHERE quiz.id = $2 AND ($6::boolean OR course.access_locked_at IS NULL)
+       FOR SHARE OF course
        RETURNING id::text AS id, finished_at AS "finishedAt"`,
       [
         user.id,
@@ -137,8 +146,10 @@ export async function POST(request: Request, { params }: RouteContext) {
         correctCount,
         results.length,
         JSON.stringify(Object.fromEntries(answers.map((answer) => [answer.id, answer.selectedIndex]))),
+        isAdmin,
       ],
     );
+    if (!attempt.rowCount) return lockedCourseResponse();
 
     return NextResponse.json({
       results,

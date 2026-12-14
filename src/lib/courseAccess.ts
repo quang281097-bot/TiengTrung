@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { cache } from 'react';
+import { NextResponse } from 'next/server';
 import type { Pool } from 'pg';
 import { activeCourseLevels } from '../data/homeData';
 import { getSessionUser } from './auth';
@@ -9,6 +10,13 @@ import { getPool } from './db';
 export type CourseLock = { slug: string; lockedAt: string | null };
 export type CourseStatus = 'open' | 'locked' | 'unavailable';
 const slugs = activeCourseLevels.map(course => course.slug);
+
+export function lockedCourseResponse() {
+  return NextResponse.json({ error: 'Khóa học này đang tạm khóa.' }, {
+    status: 423,
+    headers: { 'Cache-Control': 'no-store' },
+  });
+}
 
 export async function listCourseLocks(pool: Pool): Promise<CourseLock[]> {
   const result = await pool.query<{ slug: string; lockedAt: Date | null }>(

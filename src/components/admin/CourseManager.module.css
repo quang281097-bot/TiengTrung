@@ -1,0 +1,35 @@
+.description { color: #736457; padding: 8px 0 20px; }
+.list { margin: 0; padding: 0; list-style: none; }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, auto) minmax(178px, auto);
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+}
+.row + .row { border-top: 1px solid #ebdfd0; }
+.row > span { justify-self: start; }
+.identity, .actions { display: flex; align-items: center; gap: 12px; }
+.identity h2 { font-size: 17px; }
+.identity p { color: #736457; font-size: 13px; }
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  color: #824518;
+  background: #fbecd6;
+}
+.actions { justify-content: flex-end; }
+.actions a { color: #17665d; white-space: nowrap; font-size: 14px; }
+.actions .action { min-width: 100px; color: #921f18; white-space: nowrap; }
+.actions .action[data-unlock=true] { color: #17665d; }
+.confirmCopy { margin-top: 12px !important; }
+
+@container accounts (max-width: 480px) {
+  .row { grid-template-columns: minmax(0,1fr) auto; gap: 12px; padding: 14px; }
+  .row > span { justify-self: end; }
+  .actions { grid-column: 1 / -1; gap: 16px; }
+}

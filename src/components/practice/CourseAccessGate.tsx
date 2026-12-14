@@ -33,15 +33,17 @@ export default function CourseAccessGate({ slug, label, status, adminPreview, ch
   const showLocked = !adminPreview && (status === 'locked' || lockedNow);
   if (!showLocked && status === 'open') return children;
 
-  return <>
+  return (
     <PracticeHeader eyebrow="Khóa học"
       title={showLocked ? `${label} đang tạm khóa` : `Chưa thể mở ${label}`}
       description={showLocked
         ? 'Bạn có thể tiếp tục học khi quản trị viên mở lại khóa.'
-        : 'Hệ thống chưa kiểm tra được trạng thái khóa học. Vui lòng thử lại sau.'} />
-    <section className="lx-card lx-stage" aria-label="Trạng thái khóa học">
-      <div className="lx-course-lock-icon" aria-hidden="true"><Icon name="lock" size={22} /></div>
-      <Link href="/lessons" className="lx-button lx-button-ghost">Xem danh sách khóa học</Link>
-    </section>
-  </>;
+        : 'Hệ thống chưa kiểm tra được trạng thái khóa học. Vui lòng thử lại sau.'}
+      aside={<div className="lx-page-actions">
+        <Link href="/lessons" className="lx-button lx-button-ghost">
+          <Icon name="book" size={16} /> Xem danh sách khóa học
+        </Link>
+      </div>}
+    />
+  );
 }
