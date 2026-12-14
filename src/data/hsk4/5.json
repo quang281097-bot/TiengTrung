@@ -10,9 +10,13 @@
       "page": 48,
       "grammar": {
         "form": "至少",
-        "explanation": "Chỉ mức tối thiểu về số lượng hoặc phạm vi.",
-        "structure": "至少 + số lượng / khoảng thời gian",
-        "usage": "至少 xác định mức thấp nhất. 两个月 là mốc tối thiểu, thời gian thực tế có thể dài hơn. Từ đối lập là 至多 (nhiều nhất).",
+        "category": "Phó từ chỉ phạm vi",
+        "sourcePages": [
+          49
+        ],
+        "explanation": [
+          "“至少” đặt ra mức tối thiểu cho thời gian, số lượng hoặc mức độ. Giá trị được nói đến có thể bằng hoặc cao hơn mức đó."
+        ],
         "markers": [
           "至少"
         ],
@@ -158,9 +162,14 @@
       "page": 50,
       "grammar": {
         "form": "够",
-        "explanation": "Đứng trước tính từ hoặc sau động từ để biểu thị mức độ đủ.",
-        "structure": "够 + tính từ + 的 / 不够 + tính từ",
-        "usage": "够高的 khen trình độ cao đến mức đáng ngạc nhiên. Trong 不够辣, 够 lại chỉ mức cần đạt, tức món ăn chưa đủ cay.",
+        "category": "Phó từ hoặc động từ",
+        "sourcePages": [
+          51
+        ],
+        "explanation": [
+          "Làm phó từ, “够” chỉ mức độ cao và thường dùng trong mẫu “够…的”.",
+          "Làm động từ, “够” cho biết số lượng đáp ứng nhu cầu hoặc đạt đến một mức đã định."
+        ],
         "markers": [
           "够高的",
           "不够辣"
@@ -175,12 +184,12 @@
           ],
           "answer": 2,
           "parts": [
-            "这张桌子",
-            "够大，",
-            "坐得下",
-            "六个人。"
+            "今天",
+            "够冷的，",
+            "出门",
+            "多穿点儿。"
           ],
-          "meaningVi": "Chiếc bàn này đủ lớn cho sáu người ngồi."
+          "meaningVi": "Hôm nay khá lạnh đấy, ra ngoài mặc thêm áo nhé."
         },
         "drill": {
           "prompt": "这碗汤还不＿＿热。",
@@ -286,9 +295,13 @@
       "page": 52,
       "grammar": {
         "form": "各 X 各的",
-        "explanation": "Mỗi người thực hiện hành động theo cách riêng.",
-        "structure": "各 + động từ + 各的 (+ danh từ)",
-        "usage": "Lặp 各 ở hai vị trí để chia việc cho từng người. Sau 各的 có thể lược danh từ đã rõ, ở đây là phần tiền ăn của mỗi người.",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          53
+        ],
+        "explanation": [
+          "Mọi người cùng thực hiện một loại hành động, nhưng mỗi người làm phần của mình, không ảnh hưởng đến người khác."
+        ],
         "markers": [
           "各付各的"
         ],
@@ -431,9 +444,13 @@
       "page": 54,
       "grammar": {
         "form": "等",
-        "explanation": "Đặt sau danh sách ví dụ để cho biết vẫn còn những trường hợp khác.",
-        "structure": "等 + người / việc + động từ + 后，再…",
-        "usage": "等 đặt ra mốc phải chờ. Hai động từ 坐 có chủ thể khác nhau, người lớn tuổi ngồi trước, người trẻ mới ngồi sau.",
+        "category": "Giới từ",
+        "sourcePages": [
+          55
+        ],
+        "explanation": [
+          "Trong bài này, “等” có nghĩa là “cho đến khi”, dùng để dẫn ra mốc thời gian hoặc điều kiện."
+        ],
         "markers": [
           "等老人",
           "再坐"

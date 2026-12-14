@@ -11,9 +11,9 @@ export type Hsk4Section = {
   page: number;
   grammar: {
     form: string;
-    explanation: string;
-    structure: string;
-    usage: string;
+    category: string;
+    sourcePages: [number, number?];
+    explanation: string[];
     markers: string[];
     lineIndex: number;
     practice: {

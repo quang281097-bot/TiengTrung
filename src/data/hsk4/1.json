@@ -10,9 +10,14 @@
       "page": 2,
       "grammar": {
         "form": "任何",
-        "explanation": "Bất kỳ ai hay điều gì, thường đi với 都 hoặc 也.",
-        "structure": "任何 + danh từ + 都 / 也 + vị ngữ",
-        "usage": "任何问题 bao gồm cả những câu hỏi nhỏ. 都 đứng trước 可以, nhấn mạnh trường hợp nào cũng có thể tìm cô.",
+        "category": "Đại từ chỉ định",
+        "sourcePages": [
+          3
+        ],
+        "explanation": [
+          "“任何” mang nghĩa “bất kỳ”, chỉ mọi trường hợp có thể xét đến.",
+          "Khi “任何” bổ nghĩa cho danh từ, thông thường không thêm “的”. Phía sau thường có “都” hoặc “也” đi kèm."
+        ],
         "markers": [
           "任何"
         ],
@@ -129,10 +134,14 @@
       "title": "Xin học bổng",
       "page": 4,
       "grammar": {
-        "form": "要是…就…",
-        "explanation": "Nêu giả thiết ở vế đầu và kết quả ở vế sau.",
-        "structure": "要是 + điều kiện，就 + kết quả",
-        "usage": "Việc nhận học bổng chưa chắc xảy ra. 要是 mở ra giả thiết ấy, còn 就能 giới thiệu điều có thể làm được khi giả thiết thành hiện thực.",
+        "form": "要是…，就…",
+        "category": "Câu phức giả thiết",
+        "sourcePages": [
+          5
+        ],
+        "explanation": [
+          "Vế trước với “要是” nêu giả thiết. Vế sau với “就” cho biết kết quả sẽ xảy ra khi giả thiết ấy thành hiện thực."
+        ],
         "markers": [
           "要是",
           "就能"
@@ -272,9 +281,13 @@
       "page": 6,
       "grammar": {
         "form": "随着",
-        "explanation": "Đặt trước một sự thay đổi để nói điều gì thay đổi theo.",
-        "structure": "随着 + sự thay đổi，chủ ngữ + 越来越…",
-        "usage": "Sau 随着 là quá trình phát triển của Trung Quốc. Vế sau nêu xu hướng diễn ra cùng lúc, ở đây là số sinh viên tăng dần.",
+        "category": "Giới từ",
+        "sourcePages": [
+          7
+        ],
+        "explanation": [
+          "Sau “随着” thường là từ ngữ hoặc một mệnh đề diễn tả sự thay đổi. Mẫu này trình bày một sự việc làm điều kiện để sự việc khác xảy ra."
+        ],
         "markers": [
           "随着"
         ],
@@ -406,10 +419,15 @@
       "title": "Chọn chuyên ngành",
       "page": 8,
       "grammar": {
-        "form": "一方面…另一方面…",
-        "explanation": "Trình bày hai mặt của cùng một vấn đề.",
-        "structure": "Chủ ngữ + 一方面…，另一方面…",
-        "usage": "Hai vế song song cùng trả lời câu hỏi đi du học để làm gì. Có thể dùng 也 ở vế sau để bổ sung mục đích thứ hai.",
+        "form": "一方面…，另一方面…",
+        "category": "Câu phức song song",
+        "sourcePages": [
+          8,
+          9
+        ],
+        "explanation": [
+          "Dùng để trình bày hai mặt cùng tồn tại, chẳng hạn hai nguyên nhân hoặc hai tình huống."
+        ],
         "markers": [
           "一方面",
           "另一方面"

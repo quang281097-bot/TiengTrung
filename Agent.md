@@ -131,6 +131,7 @@ Tra `art` trong dữ liệu bài để xác định bảng và ô. Với HSK 2 v
 
 - Trang đầu dùng `goals` và `warmup`. Giữ hai câu hỏi theo cặp và thứ tự hình của từng bài. Bài 5 có thêm phần ghép hương vị. Phần `comprehensive` bám theo 综合练习 của từng tập, tách khỏi Tự luyện. Dấu `~` là một ô điền, chỉ số đáp án bắt đầu từ 0. Ghi rõ các hiệu đính ở `editorNote`. Câu tự viết chỉ có ví dụ tham khảo.
 - Mỗi dòng bài khóa có `meaningVi` riêng. `grammar.lineIndex` bắt đầu từ 0, `markers` chứa các cụm chữ có thật trong dòng đó. Kiểm tra lại vị trí và phần giải thích khi thay đổi cách ngắt câu.
+- Giải thích ngữ pháp HSK 4 lấy từ mục 小语讲堂 của đúng bài khóa trong hai tập giáo trình. Giữ đủ các cách dùng, điều kiện và phạm vi mà bài giới thiệu. Lưu số trang in trong `grammar.sourcePages` và phần giải thích tiếng Việt trong `grammar.explanation`. Ví dụ và bài tập có thể biên soạn thêm theo điểm ngữ pháp đó, có nhãn phân biệt với phần giải thích theo sách.
 - Liên kết trong bảng từ vựng mở hướng dẫn viết theo tham số `word`. Các từ trong bài khóa vẫn cho tra nhanh. Dữ liệu nét theo bài và nguồn giấy phép ở `public/lessons/hsk4-writing/`, hình bài tập ở `public/lessons/hsk4-practice/`.
 
 - Hai tập 4A và 4B có 10 bài mỗi tập. Bài 11 bắt đầu lại từ trang 001 của 4B. Mỗi tệp trong `src/data/hsk4/` gồm hai hội thoại, hai bài đọc và từ mới theo thứ tự từng bài khóa. Kiểm tra chữ Hán với trang sách và MP3, đặc biệt các trang có lời dịch tiếng Việt thay cho tiếng Trung.

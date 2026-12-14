@@ -9,10 +9,14 @@
       "title": "Kế hoạch đi chơi",
       "page": 63,
       "grammar": {
-        "form": "把 + 宾语 + 动词 + 了",
-        "explanation": "Diễn tả hành động đã xử lý xong đối tượng.",
-        "structure": "Chủ ngữ + 把 + đối tượng xác định + động từ + 了",
-        "usage": "Đưa vé máy bay và phòng đã đặt lên trước động từ để nhấn mạnh cách xử lý. 已经 đứng trước 把, còn 了 đánh dấu việc hủy đã hoàn tất.",
+        "form": "Chủ ngữ + 把 + tân ngữ + động từ + 了",
+        "category": "Câu chữ 把",
+        "sourcePages": [
+          64
+        ],
+        "explanation": [
+          "Mẫu này diễn tả việc tác động lên một người hoặc sự vật xác định, tạo ra một kết quả."
+        ],
         "markers": [
           "把机票和酒店取消了"
         ],
@@ -141,9 +145,13 @@
       "page": 65,
       "grammar": {
         "form": "…，并且…",
-        "explanation": "Nối thêm một ý cùng hướng hoặc ở mức cao hơn.",
-        "structure": "Cụm động từ 1，并且 + cụm động từ 2",
-        "usage": "并且 nối các hành động cùng hướng, vế sau thêm một yêu cầu. Nếu cùng người thực hiện, không cần nhắc lại chủ ngữ.",
+        "category": "Câu phức tăng tiến",
+        "sourcePages": [
+          66
+        ],
+        "explanation": [
+          "“并且” nối các hành động hoặc tình huống để bổ sung thêm một bước giải thích."
+        ],
         "markers": [
           "并且"
         ],
@@ -279,9 +287,13 @@
       "page": 67,
       "grammar": {
         "form": "说不定",
-        "explanation": "Diễn tả khả năng có thể xảy ra nhưng chưa chắc chắn.",
-        "structure": "说不定 + chủ ngữ / vị ngữ + (也) 会…",
-        "usage": "说不定 đưa ra khả năng chưa chắc chắn, thường có chút bất ngờ. Ở đây người viết gợi ý rằng làm việc không theo kế hoạch vẫn có thể đem lại phát hiện mới.",
+        "category": "Cụm từ cố định",
+        "sourcePages": [
+          68
+        ],
+        "explanation": [
+          "“说不定” diễn tả sự suy đoán về tình huống hoặc kết quả có thể xảy ra."
+        ],
         "markers": [
           "说不定"
         ],
@@ -409,9 +421,13 @@
       "page": 69,
       "grammar": {
         "form": "却",
-        "explanation": "Nhấn mạnh kết quả trái với dự tính.",
-        "structure": "Chủ ngữ + 却 + vị ngữ trái dự đoán",
-        "usage": "却 đứng trước vị ngữ để chỉ bước ngoặt bất ngờ. Khi vế sau có chủ ngữ riêng, đặt 却 sau chủ ngữ ấy.",
+        "category": "Phó từ liên kết",
+        "sourcePages": [
+          70
+        ],
+        "explanation": [
+          "“却” thể hiện sự chuyển ý giữa các nội dung được nêu."
+        ],
         "markers": [
           "却突然"
         ],

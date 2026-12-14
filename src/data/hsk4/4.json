@@ -9,10 +9,14 @@
       "title": "Ở ga tàu điện ngầm",
       "page": 36,
       "grammar": {
-        "form": "动词 + 得／不 + 了",
-        "explanation": "Cho biết có thể hay không thể hoàn thành hành động. Đọc 了 là liǎo.",
-        "structure": "Động từ + 得 / 不 + 了 (liǎo) + tân ngữ",
-        "usage": "了 ở đây đọc liǎo, chỉ khả năng thực hiện. Trong 买不了地铁票了, chữ 了 cuối câu lại đọc nhẹ là le, báo tình huống đã thay đổi.",
+        "form": "Động từ + 得／不 + 了",
+        "category": "Bổ ngữ khả năng",
+        "sourcePages": [
+          37
+        ],
+        "explanation": [
+          "“得了” và “不了” đứng sau động từ hoặc xen vào giữa động từ ly hợp để tạo bổ ngữ khả năng. Bổ ngữ này cho biết hành động hoặc kết quả có thể hoàn thành hay thực hiện được hay không."
+        ],
         "markers": [
           "上不了",
           "买不了"
@@ -142,9 +146,13 @@
       "page": 38,
       "grammar": {
         "form": "再说",
-        "explanation": "Bổ sung một lý do cho ý kiến vừa nêu.",
-        "structure": "Lý do thứ nhất，再说 + lý do bổ sung",
-        "usage": "再说 mang nghĩa “vả lại”. Gia Nguyệt đã đưa ra lý do rèn luyện sức khỏe rồi mới nhắc thêm tình nghĩa láng giềng.",
+        "category": "Liên từ",
+        "sourcePages": [
+          39
+        ],
+        "explanation": [
+          "Sau khi đã nêu một lý do hoặc tình huống, dùng “再说” để bổ sung một lý do hay tình huống khác."
+        ],
         "markers": [
           "再说"
         ],
@@ -272,10 +280,14 @@
       "title": "Xe đạp và xe điện",
       "page": 40,
       "grammar": {
-        "form": "既…又／也…",
-        "explanation": "Diễn tả hai đặc điểm cùng tồn tại.",
-        "structure": "Chủ ngữ + 既…，又 / 也…",
-        "usage": "既 và 又 nối hai đặc điểm cùng tồn tại của một đối tượng. Muốn kể thêm lợi ích thứ ba, có thể nối tiếp bằng 还.",
+        "form": "既…，又／也…",
+        "category": "Câu phức song song",
+        "sourcePages": [
+          41
+        ],
+        "explanation": [
+          "Mẫu này nối các tính từ, động từ hoặc cụm từ, cho biết nhiều đặc điểm hay tình huống cùng tồn tại."
+        ],
         "markers": [
           "既方便",
           "又能"
@@ -404,9 +416,13 @@
       "page": 42,
       "grammar": {
         "form": "来得及／来不及",
-        "explanation": "Diễn tả còn kịp hay không kịp thời gian.",
-        "structure": "来得及 / 来不及 + việc cần làm",
-        "usage": "来不及 diễn tả thời gian còn lại không đủ. 没来得及 nhấn mạnh một việc đã không kịp làm, ở đây là ăn sáng trước khi tới ga.",
+        "category": "Cụm từ cố định",
+        "sourcePages": [
+          43
+        ],
+        "explanation": [
+          "“来得及” cho biết vẫn còn thời gian để làm hoặc đuổi kịp. “来不及” cho biết thời gian quá gấp nên không thể làm kịp hoặc đuổi kịp."
+        ],
         "markers": [
           "没来得及"
         ],

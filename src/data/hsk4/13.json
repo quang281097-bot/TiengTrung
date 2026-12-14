@@ -9,10 +9,14 @@
       "title": "Đi công viên động vật",
       "page": 26,
       "grammar": {
-        "form": "怎么都／也不／没…",
-        "explanation": "Dù làm cách nào vẫn không đạt kết quả.",
-        "structure": "怎么 + 都 / 也 + 不 / 没 + động từ",
-        "usage": "怎么 ở đây bao quát mọi cách thử. 不 đi với điều không thể làm, còn 没 thường nói về kết quả đã không xảy ra, như không tài nào ngờ tới.",
+        "form": "怎么都／也 + 不／没…",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          28
+        ],
+        "explanation": [
+          "Dùng khi đã tìm mọi cách mà vẫn không đạt được kết quả. Đôi khi mẫu này cũng bộc lộ sự ngạc nhiên hoặc điều ngoài dự đoán."
+        ],
         "markers": [
           "怎么也没想到"
         ],
@@ -168,10 +172,15 @@
       "title": "Đón Trung thu",
       "page": 29,
       "grammar": {
-        "form": "一 + 量词 + 比 + 一 + 量词",
-        "explanation": "So sánh các đối tượng nối tiếp để diễn tả mức độ tăng dần.",
-        "structure": "一 + lượng từ + 比 + 一 + cùng lượng từ + tính từ",
-        "usage": "So sánh các đơn vị kế tiếp nhau để diễn tả xu hướng tăng dần. 一年比一年热闹 nghĩa là năm sau lại nhộn nhịp hơn năm trước.",
+        "form": "一 + lượng từ + 比 + 一 + lượng từ",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          30
+        ],
+        "explanation": [
+          "So sánh hai hoặc nhiều sự vật, nhấn mạnh cái sau có mức độ cao hơn cái trước.",
+          "Mẫu này thường có tính từ ở cuối để nêu đặc điểm được so sánh."
+        ],
         "markers": [
           "一年比一年"
         ],
@@ -319,9 +328,14 @@
       "page": 31,
       "grammar": {
         "form": "大约／左右",
-        "explanation": "Đặt 大约 trước hoặc 左右 sau số lượng để nói ước chừng.",
-        "structure": "大约 + số lượng / số lượng + 左右",
-        "usage": "Cả hai đều chỉ con số ước chừng. Đặt 大约 trước con số hoặc 左右 sau con số, thường chỉ cần chọn một cách cho mỗi mốc.",
+        "category": "Biểu thị thời gian ước chừng",
+        "sourcePages": [
+          32
+        ],
+        "explanation": [
+          "Cả hai từ chỉ sự ước chừng. Bài này xét cách dùng với từ ngữ chỉ thời gian.",
+          "“大约” đặt trước, còn “左右” đặt sau từ ngữ chỉ thời gian."
+        ],
         "markers": [
           "五点左右",
           "大约七点"
@@ -331,17 +345,17 @@
           "prompt": "从这里走到车站要十分钟＿＿。",
           "choices": [
             "大约",
-            "差不多",
+            "之前",
             "左右"
           ],
           "answer": 2,
           "parts": [
-            "这间教室",
+            "我们",
             "大约",
-            "能坐",
-            "三十个人。"
+            "八点半",
+            "到车站。"
           ],
-          "meaningVi": "Phòng học này chứa được khoảng ba mươi người."
+          "meaningVi": "Chúng tôi đến ga vào khoảng tám giờ rưỡi."
         },
         "drill": {
           "prompt": "我们晚上八点＿＿到家。",
@@ -465,9 +479,13 @@
       "page": 33,
       "grammar": {
         "form": "作为",
-        "explanation": "Nêu tư cách hoặc vai trò của người hay sự vật.",
-        "structure": "作为 + vai trò / tư cách，chủ thể + vị ngữ",
-        "usage": "作为 nêu tư cách của chủ thể theo sau. Cụm “ngày lễ truyền thống quan trọng nhất năm” ở đây mô tả Tết Nguyên đán.",
+        "category": "Giới từ",
+        "sourcePages": [
+          34
+        ],
+        "explanation": [
+          "“作为” nêu tư cách của một người hoặc tính chất của một sự vật. Từ này kết hợp với từ ngữ đứng sau để tạo thành một thành phần câu."
+        ],
         "markers": [
           "作为"
         ],

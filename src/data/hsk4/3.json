@@ -10,9 +10,13 @@
       "page": 24,
       "grammar": {
         "form": "X 是 X，就是／不过…",
-        "explanation": "Thừa nhận một điểm rồi nêu điều còn băn khoăn.",
-        "structure": "X 是 X，不过 / 就是 + điều hạn chế",
-        "usage": "Cách nói này thừa nhận ý đối phương trước khi bổ sung ý khác. Khi đã rõ chủ đề, có thể nói 北京是大 thay cho 北京大是大.",
+        "category": "Câu phức chuyển ý",
+        "sourcePages": [
+          25
+        ],
+        "explanation": [
+          "“X 是 X” thừa nhận một đặc điểm hoặc nhận định. Vế sau dùng “就是” hoặc “不过” để chuyển ý hay bổ sung một điểm giới hạn cho điều vừa thừa nhận."
+        ],
         "markers": [
           "北京是大",
           "不过"
@@ -131,10 +135,15 @@
       "title": "Thanh toán bằng điện thoại",
       "page": 26,
       "grammar": {
-        "form": "不仅／不光…还／而且…",
-        "explanation": "Bổ sung một ý mạnh hơn ý trước.",
-        "structure": "Chủ ngữ + 不仅 / 不光…，还 / 而且…",
-        "usage": "Cả hai kỹ năng đều của Thiên Trung nên 我 đứng trước 不仅. Nếu hai vế có chủ ngữ khác nhau, đặt 不仅 trước chủ ngữ thứ nhất.",
+        "form": "不仅／不光…，还／而且…",
+        "category": "Câu phức tăng tiến",
+        "sourcePages": [
+          27
+        ],
+        "explanation": [
+          "Vế sau bổ sung hoặc mở rộng vế trước, thể hiện ý nghĩa hay mức độ tăng thêm một bước.",
+          "Bài này luyện mẫu hai vế cùng chủ ngữ."
+        ],
         "markers": [
           "不仅",
           "还会"
@@ -270,9 +279,13 @@
       "page": 28,
       "grammar": {
         "form": "甚至",
-        "explanation": "Đưa ra trường hợp nổi bật hoặc vượt ngoài dự đoán.",
-        "structure": "Thông tin thông thường，甚至 + điều vượt dự đoán",
-        "usage": "甚至 đặt trước kết quả nổi bật nhất. Ở đây sự tiện lợi còn khiến người mua thay đổi cả thói quen mua sắm.",
+        "category": "Liên từ",
+        "sourcePages": [
+          29
+        ],
+        "explanation": [
+          "“甚至” nhấn mạnh một tình huống nổi bật hơn, vượt quá điều thường được dự đoán."
+        ],
         "markers": [
           "甚至"
         ],
@@ -394,10 +407,14 @@
       "title": "Thông tin cá nhân",
       "page": 30,
       "grammar": {
-        "form": "于是",
-        "explanation": "Giới thiệu hành động tiếp theo xuất phát từ tình huống trước.",
-        "structure": "Tình huống A，于是 + hành động tiếp theo",
-        "usage": "于是 nối hai sự việc theo trình tự thời gian. Nỗi lo đã có trước, rồi người ta mới lên mạng chia sẻ điều đó.",
+        "form": "…，于是…",
+        "category": "Câu phức nối tiếp",
+        "sourcePages": [
+          31
+        ],
+        "explanation": [
+          "Hai vế kể các hành động hoặc sự việc nối tiếp nhau. “于是” đặt ở đầu vế sau. Các sự việc vừa có thứ tự trước sau, vừa có quan hệ tiếp nối về logic."
+        ],
         "markers": [
           "于是"
         ],

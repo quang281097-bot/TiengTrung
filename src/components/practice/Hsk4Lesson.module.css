@@ -22,7 +22,7 @@
 .header, .actions, .footer, .track strong { display: flex; align-items: center; gap: 10px; }
 .header, .footer { justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 .header { padding: 5px 0 20px; }
-.header h1, .card h2, .grammar h3, .card p, .header p { margin: 0; }
+.header h1, .card h2, .card p, .header p { margin: 0; }
 .header h1 { font-size: clamp(25px, 3.4vw, 39px); line-height: 1.4; margin: 7px 0 2px; }
 .header p { color: var(--quiet); margin-top: 4px; }
 .kicker, .track strong { color: var(--accent); font-size: 14px; font-weight: 650; }
@@ -57,7 +57,6 @@
 .words li span:last-child:not(.pinyin) { color: var(--quiet); width: 100%; line-height: 1.5; }
 .summary, .grammar { padding: 18px; margin-top: 18px; line-height: 1.65; border-radius: 14px; background: #f0f7f4; }
 .grammar { background: #fdf6eb; }
-.grammar h3 { font-size: 21px; margin: 6px 0; }
 .question { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
 .question legend { font-weight: 600; color: var(--accent); }
 .question button { display: block; width: 100%; text-align: left; background: white; border: 1px solid var(--line); margin: 8px 0; padding: 10px; border-radius: 10px; color: inherit; font: inherit; }
@@ -95,8 +94,13 @@
 .card mark { background: #ffdf99; color: #6c250d; border-radius: 2px; }
 .inlineNote { border-left: 3px solid #d58a2f; padding: 12px 14px; margin-top: 14px; background: #fff2d7; border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.65; }
 .inlineNote strong { color: #823913; }
-.structure { background: #fff; border: 1px solid var(--line); font-size: 17px; padding: 10px 14px; font-weight: 600; margin: 14px 0; border-radius: 12px; }
-.grammar .usage { border-top: 1px solid #e5d7c5; margin-top: 14px; padding-top: 12px; }
+.grammarSource { display: flex; flex-direction: column; gap: 3px; }
+.grammarSource strong { color: var(--accent); }
+.grammarSource small { font-size: 13px; line-height: 1.5; }
+.grammarExplanation { display: grid; gap: 8px; margin-top: 12px; }
+.grammarExample { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #e5d7c5; }
+.grammarExample figcaption { color: var(--teal); font-size: 14px; font-weight: 600; }
+.practice .practiceNote { margin: -8px 0 14px; color: var(--quiet); font-size: 14px; }
 .drill { background: #fff; border-radius: 12px; padding: 12px 14px; margin-top: 15px; }
 .drill p[lang] { font-size: 18px; padding: 4px 0; }
 .drill summary { color: var(--teal); font-weight: 600; cursor: pointer; }

@@ -10,9 +10,13 @@
       "page": 60,
       "grammar": {
         "form": "厉害",
-        "explanation": "Diễn tả mức độ mạnh, nghiêm trọng hoặc năng lực nổi bật.",
-        "structure": "Động từ / tính từ + 得 + (很) 厉害",
-        "usage": "厉害 làm bổ ngữ mức độ, thường tả triệu chứng hoặc cảm giác mạnh. 咳得很厉害 nghĩa là ho dữ dội, không phải lời khen.",
+        "category": "Tính từ",
+        "sourcePages": [
+          61
+        ],
+        "explanation": [
+          "Sau động từ hoặc tính từ, “得厉害” diễn tả mức độ rất cao. Hai mẫu là “động từ + 得 + 厉害” và “tính từ + 得 + 厉害”."
+        ],
         "markers": [
           "咳得很厉害"
         ],
@@ -137,9 +141,13 @@
       "page": 62,
       "grammar": {
         "form": "（没）有什么（好）X 的",
-        "explanation": "Nhấn mạnh có hoặc không có lý do để làm gì.",
-        "structure": "有什么好 + động từ / tính từ + 的？",
-        "usage": "Câu hỏi tu từ mang ý phủ định “có gì mà…”. Có thể đổi thành lời khẳng định 没有什么好客气的 để trấn an người đối diện.",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          63
+        ],
+        "explanation": [
+          "Diễn tả việc gì đó không cần làm hoặc không có gì đáng để làm."
+        ],
         "markers": [
           "有什么好客气的"
         ],
@@ -274,9 +282,13 @@
       "page": 64,
       "grammar": {
         "form": "偶尔",
-        "explanation": "Chỉ việc thỉnh thoảng mới xảy ra.",
-        "structure": "Chủ ngữ + 偶尔 + (才) + động từ",
-        "usage": "偶尔 đứng trước hành động ít xảy ra. Thêm 才 để nhấn mạnh lâu lâu mới có một lần, trái với 经常 (thường xuyên).",
+        "category": "Phó từ chỉ tần suất",
+        "sourcePages": [
+          65
+        ],
+        "explanation": [
+          "“偶尔” cho biết hành động hay tình huống chỉ xảy ra thỉnh thoảng, tần suất thấp."
+        ],
         "markers": [
           "偶尔"
         ],
@@ -435,9 +447,14 @@
       "page": 66,
       "grammar": {
         "form": "…，好…",
-        "explanation": "Vế sau nêu mục đích mà hành động trước tạo điều kiện đạt tới.",
-        "structure": "Làm việc A，好 + động từ chỉ mục đích",
-        "usage": "好 ở đầu vế sau có nghĩa “để tiện, để có thể”. Việc hỏi và kiểm tra ở vế trước tạo điều kiện cho việc chọn cách điều trị.",
+        "category": "Câu phức chỉ mục đích",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "explanation": [
+          "Vế trước nêu hành động hoặc tình huống. Vế sau với “好” nêu mục đích của hành động đó."
+        ],
         "markers": [
           "好给出"
         ],

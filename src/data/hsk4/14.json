@@ -10,9 +10,13 @@
       "page": 39,
       "grammar": {
         "form": "究竟",
-        "explanation": "Nhấn mạnh điều muốn hỏi cho rõ ngọn ngành.",
-        "structure": "Chủ ngữ + 究竟 + cụm nghi vấn？",
-        "usage": "究竟 nhấn mạnh mong muốn tìm ra đáp án sau khi cân nhắc nhiều khả năng. Từ nghi vấn 哪种 vẫn phải có mặt để chỉ điều cần biết.",
+        "category": "Phó từ ngữ khí",
+        "sourcePages": [
+          40
+        ],
+        "explanation": [
+          "Đặt trong câu hỏi để truy hỏi, tìm câu trả lời rõ ràng về điều được hỏi."
+        ],
         "markers": [
           "究竟"
         ],
@@ -145,10 +149,14 @@
       "title": "Chọn giày thể thao",
       "page": 41,
       "grammar": {
-        "form": "首先…然后／其次…",
-        "explanation": "Sắp xếp các bước hoặc luận điểm theo thứ tự.",
-        "structure": "首先 + bước đầu，然后 + bước sau / 其次 + ý tiếp",
-        "usage": "然后 nhấn mạnh thứ tự thời gian, còn 其次 thường dùng để liệt kê theo thứ tự ưu tiên. Trong bài, người mua xem kiểu dáng trước rồi mới xem chất lượng và giá.",
+        "form": "首先…，然后／其次…",
+        "category": "Câu phức nối tiếp",
+        "sourcePages": [
+          42
+        ],
+        "explanation": [
+          "Dùng để chỉ thứ tự trước sau hoặc phân biệt điều chính và điều phụ."
+        ],
         "markers": [
           "首先",
           "然后"
@@ -315,9 +323,13 @@
       "page": 43,
       "grammar": {
         "form": "加上",
-        "explanation": "Bổ sung một yếu tố cùng tạo ra kết quả.",
-        "structure": "Yếu tố A，加上 + yếu tố B，kết quả",
-        "usage": "加上 bổ sung thêm một nguyên nhân cùng dẫn tới kết quả. Sau 加上 có thể là cả một mệnh đề như 店员态度友好.",
+        "category": "Liên từ",
+        "sourcePages": [
+          44
+        ],
+        "explanation": [
+          "“加上” tiếp nối câu trước bằng cách nêu thêm một yếu tố. Phần sau nêu kết quả của các yếu tố đó."
+        ],
         "markers": [
           "加上"
         ],
@@ -461,9 +473,13 @@
       "page": 45,
       "grammar": {
         "form": "对于",
-        "explanation": "Nêu đối tượng mà nhận xét hoặc thái độ hướng tới.",
-        "structure": "对于 + đối tượng，chủ ngữ + nhận xét / thái độ",
-        "usage": "对于 đưa đối tượng được bàn tới lên đầu câu. Trong bài, 想买的东西 là đối tượng được Nhất Phi xem xét về chất lượng và giá cả.",
+        "category": "Giới từ",
+        "sourcePages": [
+          46
+        ],
+        "explanation": [
+          "“对于” dẫn ra đối tượng cụ thể mà hành động đề cập đến, có thể là người, sự việc hoặc sự vật."
+        ],
         "markers": [
           "对于"
         ],

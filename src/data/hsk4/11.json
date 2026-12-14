@@ -9,10 +9,14 @@
       "title": "Đi dạo trong công viên",
       "page": 2,
       "grammar": {
-        "form": "即使…也…",
-        "explanation": "Nêu giả thiết mang tính nhượng bộ mà kết quả vẫn không đổi.",
-        "structure": "即使 + hoàn cảnh bất lợi，也 + hành động",
-        "usage": "即使 đặt ra một giả thiết hoặc hoàn cảnh có thể gây trở ngại. 也 đứng trước vị ngữ để nhấn mạnh kết quả vẫn giữ nguyên.",
+        "form": "即使…，也…",
+        "category": "Câu phức nhượng bộ",
+        "sourcePages": [
+          3
+        ],
+        "explanation": [
+          "Vế với “即使” nêu một giả thiết thường bất lợi hoặc cực đoan. Vế sau cho biết kết quả vẫn như cũ hoặc không bị ảnh hưởng."
+        ],
         "markers": [
           "即使",
           "也坚持"
@@ -147,10 +151,15 @@
       "title": "Lớp học số",
       "page": 4,
       "grammar": {
-        "form": "就是…也…",
-        "explanation": "Nhấn mạnh ngay cả trong tình huống ấy kết quả vẫn vậy.",
-        "structure": "就是 + giả thiết，也 + kết quả",
-        "usage": "就是 trong mẫu này có thể thay bằng 即使. Người nói chọn tình huống không ở lớp để khẳng định mình vẫn có thể học.",
+        "form": "就是…，也…",
+        "category": "Câu phức nhượng bộ",
+        "sourcePages": [
+          5
+        ],
+        "explanation": [
+          "Trong mẫu này, “就是” là liên từ và thường dùng trong khẩu ngữ.",
+          "Vế trước nêu giả thiết cực đoan hoặc điều kiện nhượng bộ. Vế sau cho biết kết quả vẫn như cũ, hoặc thái độ hay hành động vẫn được duy trì."
+        ],
         "markers": [
           "就是不在",
           "也可以"
@@ -300,10 +309,15 @@
       "title": "Thói quen của trẻ",
       "page": 6,
       "grammar": {
-        "form": "不是…而是…",
-        "explanation": "Bác bỏ nhận định đầu và đưa ra nhận định đúng.",
-        "structure": "不是 + cách hiểu A，而是 + cách hiểu B",
-        "usage": "Mẫu này bác bỏ cách hiểu thứ nhất rồi đưa ra điều người nói cho là đúng. Hai vế sau 不是 và 而是 nên cùng loại, ở đây đều là cụm động từ.",
+        "form": "不是…，而是…",
+        "category": "Câu phức song song",
+        "sourcePages": [
+          7,
+          8
+        ],
+        "explanation": [
+          "Phủ định tình huống ở vế trước và khẳng định tình huống ở vế sau, nhấn mạnh sự khác biệt hoặc đối lập giữa hai vế."
+        ],
         "markers": [
           "不是让",
           "而是"
@@ -443,9 +457,13 @@
       "page": 8,
       "grammar": {
         "form": "就是说",
-        "explanation": "Giải thích lại ý vừa nêu cho rõ hơn.",
-        "structure": "Nhận định A，就是说 + cách diễn đạt lại",
-        "usage": "就是说 báo hiệu phần sau giải thích ý trước bằng lời dễ hiểu hơn. Ở đây việc kiên trì học được diễn giải thành học suốt đời.",
+        "category": "Cụm từ cố định",
+        "sourcePages": [
+          9
+        ],
+        "explanation": [
+          "Dùng để giải thích rõ hơn điều vừa nói bằng một cách diễn đạt khác."
+        ],
         "markers": [
           "就是说"
         ],

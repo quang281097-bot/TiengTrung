@@ -9,10 +9,14 @@
       "title": "Xem nhà",
       "page": 13,
       "grammar": {
-        "form": "…就是了",
-        "explanation": "Đặt cuối câu để trấn an hoặc đề nghị cách xử lý đơn giản.",
-        "structure": "Động từ + tân ngữ + 就是了",
-        "usage": "Đặt 就是了 cuối lời đề nghị để diễn đạt “cứ làm thế là được”. Chủ nhà muốn người thuê thấy thủ tục rất đơn giản.",
+        "form": "X 就是了",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          14
+        ],
+        "explanation": [
+          "Trong khẩu ngữ, “就是了” thường đặt cuối câu để thể hiện sự khẳng định."
+        ],
         "markers": [
           "就是了"
         ],
@@ -123,9 +127,13 @@
       "page": 15,
       "grammar": {
         "form": "…，不过…",
-        "explanation": "Chuyển sang ý hạn chế hoặc trái với điều vừa nói.",
-        "structure": "Nhận xét A，不过 + điều cần cân nhắc B",
-        "usage": "不过 chuyển nhẹ từ lời khen sang điều đáng lo. Ở đây Lý Văn vẫn công nhận khu nhà đẹp dù lo cuối tuần sẽ ồn.",
+        "category": "Câu phức chuyển ý",
+        "sourcePages": [
+          16
+        ],
+        "explanation": [
+          "Liên từ “不过” đứng đầu vế thứ hai của câu phức, thể hiện sự chuyển ý hoặc đối lập về nghĩa giữa hai vế."
+        ],
         "markers": [
           "不过"
         ],
@@ -244,9 +252,14 @@
       "page": 17,
       "grammar": {
         "form": "并",
-        "explanation": "Nối hai hành động liên tiếp, hoặc nhấn mạnh ý phủ định trước 不 và 没.",
-        "structure": "Chủ ngữ + hành động 1，并 + hành động 2",
-        "usage": "并 nối hai việc cùng do chủ nhà làm. Phân biệt với 并不容易 ở bài khóa sau, nơi 并 đứng trước từ phủ định để nhấn mạnh.",
+        "category": "Liên từ hoặc phó từ",
+        "sourcePages": [
+          18
+        ],
+        "explanation": [
+          "Làm liên từ, “并” nối những thành phần song song như động từ, tính từ, cụm từ hoặc vế câu, với ý bổ sung thêm một bước.",
+          "Làm phó từ, “并” đứng trước từ ngữ phủ định để nhấn mạnh sự phủ định, làm rõ rằng điều được nói tới không đúng với thực tế."
+        ],
         "markers": [
           "并告诉"
         ],
@@ -260,12 +273,12 @@
           ],
           "answer": 1,
           "parts": [
-            "她",
-            "收到了邮件，",
-            "并",
-            "马上回复了。"
+            "这个说法不对。",
+            "我",
+            "并没有",
+            "答应他。"
           ],
-          "meaningVi": "Cô ấy nhận được thư và trả lời ngay."
+          "meaningVi": "Nói vậy là sai. Tôi đâu có đồng ý với anh ấy."
         },
         "drill": {
           "prompt": "请填写表格，＿＿留下电话号码。",
@@ -374,9 +387,15 @@
       "page": 19,
       "grammar": {
         "form": "由于",
-        "explanation": "Nêu nguyên nhân, thường đi cùng 所以 ở vế kết quả.",
-        "structure": "由于 + nguyên nhân，(所以) + kết quả",
-        "usage": "由于 dẫn nguyên nhân khách quan, thường dùng khi giải thích một hiện tượng. Có thể lược 所以 khi quan hệ nhân quả đã rõ.",
+        "category": "Liên từ hoặc giới từ",
+        "sourcePages": [
+          19,
+          20
+        ],
+        "explanation": [
+          "Làm liên từ, “由于” đứng đầu vế nêu nguyên nhân. Vế kết quả thường có “所以” hoặc “因此”.",
+          "Làm giới từ, “由于” dẫn ra nguyên nhân hoặc lý do."
+        ],
         "markers": [
           "由于",
           "所以"

@@ -39,6 +39,7 @@ export default function Hsk4GrammarPractice({ grammar, attempt, update, meaning 
       <h3>Bài tập ngữ pháp</h3>
       <strong aria-live="polite">Đúng {score}/2</strong>
     </div>
+    <p className={styles.practiceNote}>Bài tập bổ sung của DoDo</p>
     <fieldset className={styles.task}>
       <legend>1. Chọn từ hoặc cụm từ điền vào chỗ trống</legend>
       <p lang="zh-CN">{choice === answer ? prompt.replace('＿＿', choices[answer]) : prompt}</p>

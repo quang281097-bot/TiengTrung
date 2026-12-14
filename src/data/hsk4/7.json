@@ -10,9 +10,13 @@
       "page": 72,
       "grammar": {
         "form": "在…方面",
-        "explanation": "Giới hạn nội dung đang nói trong một lĩnh vực cụ thể.",
-        "structure": "在 + lĩnh vực + 方面，nhận xét",
-        "usage": "Cụm này giới hạn phạm vi của lời nhận xét. Trong câu hỏi này người viết chỉ xin ý kiến về nội dung, không hỏi về hình thức của bản kế hoạch.",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          73
+        ],
+        "explanation": [
+          "Dùng để giới hạn phạm vi hoặc lĩnh vực đang được nói đến."
+        ],
         "markers": [
           "在内容方面"
         ],
@@ -155,10 +159,14 @@
       "title": "Chuẩn bị đi công tác",
       "page": 74,
       "grammar": {
-        "form": "既然…就…",
-        "explanation": "Từ một sự việc đã biết, suy ra điều nên làm.",
-        "structure": "既然 + sự việc đã rõ，就 + đề nghị / kết luận",
-        "usage": "Người nói đã biết chuyến đi kéo dài bốn ngày. Dùng 既然 để lấy sự thật ấy làm căn cứ khuyên người nghe sắp xếp thời gian.",
+        "form": "既然…，就…",
+        "category": "Câu phức nhân quả",
+        "sourcePages": [
+          75
+        ],
+        "explanation": [
+          "Vế “既然” nêu tiền đề. Vế “就” trình bày kết luận rút ra từ tiền đề đó."
+        ],
         "markers": [
           "既然",
           "就要"
@@ -283,9 +291,13 @@
       "page": 76,
       "grammar": {
         "form": "拿…来说",
-        "explanation": "Lấy một đối tượng cụ thể làm ví dụ.",
-        "structure": "拿 + trường hợp cụ thể + 来说，nhận xét",
-        "usage": "Sau 拿 có thể là một việc như 和客户交流. Cụm này đưa ra ví dụ minh họa cho những khó khăn vừa nhắc tới.",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          77
+        ],
+        "explanation": [
+          "Dùng để dẫn ra một khía cạnh cụ thể hoặc một ví dụ."
+        ],
         "markers": [
           "拿和客户交流来说"
         ],
@@ -418,10 +430,15 @@
       "title": "Học qua công việc",
       "page": 78,
       "grammar": {
-        "form": "主语 + 使 + 宾语 + 动词短语",
-        "explanation": "Chủ thể khiến người hoặc vật khác thực hiện hành động hay thay đổi trạng thái.",
-        "structure": "Nguyên nhân + 使 + đối tượng + kết quả",
-        "usage": "使 có nghĩa “khiến”. Đối tượng sau 使 đồng thời là chủ thể của cụm vị ngữ phía sau, ở đây là 自己的发展 chịu ảnh hưởng.",
+        "form": "Chủ ngữ + 使 + tân ngữ + cụm động từ",
+        "category": "Câu kiêm ngữ",
+        "sourcePages": [
+          78,
+          79
+        ],
+        "explanation": [
+          "Mẫu này diễn tả một tình huống hoặc nguyên nhân khiến người hay sự vật thay đổi hoặc tạo ra một kết quả."
+        ],
         "markers": [
           "使自己的发展受到影响"
         ],
@@ -435,12 +452,12 @@
           ],
           "answer": 0,
           "parts": [
-            "这个消息",
+            "这场大雨",
             "使",
-            "大家",
-            "非常高兴。"
+            "我们",
+            "改变了行程。"
           ],
-          "meaningVi": "Tin này khiến mọi người rất vui."
+          "meaningVi": "Cơn mưa lớn khiến chúng tôi thay đổi lịch trình."
         },
         "drill": {
           "prompt": "这次调查＿＿我们更了解顾客的想法。",

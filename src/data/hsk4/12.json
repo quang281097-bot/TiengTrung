@@ -10,9 +10,13 @@
       "page": 14,
       "grammar": {
         "form": "不怎么",
-        "explanation": "Phủ định nhẹ về mức độ hoặc tần suất.",
-        "structure": "不怎么 + động từ / tính từ",
-        "usage": "不怎么 giảm nhẹ mức phủ định, có nghĩa “không… lắm”. Dùng khi nhận xét để tránh nói thẳng một cách quá tuyệt đối.",
+        "category": "Cụm từ cố định",
+        "sourcePages": [
+          15
+        ],
+        "explanation": [
+          "Diễn tả mức độ thấp hoặc tần suất thấp, tương đương “不太”, “不很” hay “不常” tùy theo nội dung câu."
+        ],
         "markers": [
           "不怎么"
         ],
@@ -146,9 +150,14 @@
       "page": 16,
       "grammar": {
         "form": "双重否定",
-        "explanation": "Hai lần phủ định tạo ý khẳng định mạnh, như 不得不.",
-        "structure": "不是 + 不 + động từ",
-        "usage": "Hai lần phủ định tạo ý khẳng định có nhấn mạnh. 不是不知道 nghĩa là vẫn biết rõ, thường dùng khi hành động có vẻ trái với điều người đó biết.",
+        "category": "Phủ định kép",
+        "sourcePages": [
+          17
+        ],
+        "explanation": [
+          "Hai lớp phủ định tạo ý khẳng định với ngữ khí mạnh hơn câu khẳng định thông thường.",
+          "Các mẫu thường gặp gồm “不是不”, “不能不” và “不得不”."
+        ],
         "markers": [
           "不是不知道"
         ],
@@ -293,10 +302,14 @@
       "title": "Cha mẹ và con cái",
       "page": 18,
       "grammar": {
-        "form": "无论…都／也…",
-        "explanation": "Dù trong điều kiện nào thì kết quả vẫn như nhau.",
-        "structure": "无论 + từ nghi vấn / lựa chọn，chủ ngữ + 都 / 也…",
-        "usage": "有多忙 nêu mức độ có thể thay đổi. 都 gắn với thói quen gọi điện không đổi. 无论 gần nghĩa với 不管 và trang trọng hơn.",
+        "form": "无论…，都／也…",
+        "category": "Câu phức điều kiện",
+        "sourcePages": [
+          19
+        ],
+        "explanation": [
+          "Kết quả ở vế sau vẫn như nhau trong bất kỳ điều kiện nào được nêu ở vế trước."
+        ],
         "markers": [
           "无论",
           "都会"
@@ -440,9 +453,13 @@
       "page": 20,
       "grammar": {
         "form": "为了…而…",
-        "explanation": "Đưa mục đích lên trước hành động được thực hiện.",
-        "structure": "为了 + mục đích + 而 + hành động",
-        "usage": "为了 nêu mục đích, 而 nối với hành động thực hiện vì mục đích đó. Nếu hành động bị phủ định, đặt 不 sau 而.",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          21
+        ],
+        "explanation": [
+          "Phần mở đầu bằng “为了” nêu mục đích hoặc mục tiêu. Phần mở đầu bằng “而” nêu hành động được thực hiện để đạt mục đích hoặc mục tiêu đó."
+        ],
         "markers": [
           "为了节约时间",
           "而不好好吃饭"

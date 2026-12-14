@@ -9,10 +9,14 @@
       "title": "Tin thời tiết",
       "page": 108,
       "grammar": {
-        "form": "说什么／怎么（着）也得…",
-        "explanation": "Nhấn mạnh dù thế nào cũng phải làm một việc.",
-        "structure": "说什么 / 怎么着 + 也得 + động từ",
-        "usage": "Cả cụm có nghĩa “dù thế nào cũng phải”. 得 đọc děi, nhấn mạnh điều người nói cho là nhất thiết phải làm.",
+        "form": "说什么／怎么（着）也得 X",
+        "category": "Mẫu câu cố định",
+        "sourcePages": [
+          109
+        ],
+        "explanation": [
+          "Diễn tả việc nhất định phải làm, thường dùng trong khẩu ngữ."
+        ],
         "markers": [
           "说什么也得"
         ],
@@ -146,9 +150,13 @@
       "page": 110,
       "grammar": {
         "form": "有的是",
-        "explanation": "Khẳng định số lượng rất nhiều, dư dả.",
-        "structure": "Chủ ngữ + 有的是 + danh từ",
-        "usage": "有的是 nhấn mạnh số lượng dư dả. Trong câu này, người nói khẳng định mình có thừa áo ấm nên không lo trời lạnh.",
+        "category": "Cụm từ cố định",
+        "sourcePages": [
+          111
+        ],
+        "explanation": [
+          "“有的是” nhấn mạnh số lượng rất nhiều. Cụm này thường dùng trong khẩu ngữ."
+        ],
         "markers": [
           "有的是"
         ],
@@ -272,9 +280,17 @@
       "page": 112,
       "grammar": {
         "form": "而",
-        "explanation": "Nối hai vế có ý tương phản hoặc bổ sung trong văn viết.",
-        "structure": "A + vị ngữ 1，而 + B + vị ngữ 2",
-        "usage": "而 đặt hai đối tượng cạnh nhau để làm nổi bật sự tương phản trên cùng một phương diện. Trong đoạn này, hãy so sánh mùa đông rồi đến phương ngữ của hai thành phố.",
+        "category": "Liên từ",
+        "sourcePages": [
+          113,
+          114
+        ],
+        "explanation": [
+          "“而” có thể nối động từ, tính từ, cụm từ hoặc vế câu. Bài này trình bày ba cách dùng.",
+          "Chỉ sự chuyển ý khi hai thành phần đối lập về nghĩa.",
+          "Diễn tả sự liền mạch về nghĩa giữa hai thành phần được nối.",
+          "Chỉ quan hệ nguyên nhân và kết quả giữa hai thành phần."
+        ],
         "markers": [
           "而哈尔滨"
         ],
@@ -288,18 +304,16 @@
           ],
           "answer": 2,
           "parts": [
-            "我",
-            "爱喝茶，",
-            "而",
-            "她",
-            "更喜欢咖啡。"
+            "志愿者们",
+            "带着紧张而兴奋的心情",
+            "走进了会场。"
           ],
-          "meaningVi": "Tôi thích uống trà, còn cô ấy thích cà phê hơn."
+          "meaningVi": "Các tình nguyện viên bước vào hội trường trong tâm trạng vừa hồi hộp vừa hào hứng."
         },
         "drill": {
-          "prompt": "南方已经暖和了，＿＿北方还在下雪。",
+          "prompt": "这家小店因为服务周到＿＿受到顾客欢迎。",
           "answer": "而",
-          "meaningVi": "Miền Nam đã ấm lên, còn miền Bắc vẫn đang có tuyết rơi."
+          "meaningVi": "Cửa hàng nhỏ này được khách hàng ưa chuộng vì phục vụ chu đáo."
         }
       },
       "summaryVi": "Quảng Châu và Cáp Nhĩ Tân khác nhau cả về khí hậu lẫn phương ngữ. Tiếng Phổ thông giúp người ở các vùng giao tiếp thuận lợi.",
@@ -408,9 +422,13 @@
       "page": 115,
       "grammar": {
         "form": "再次",
-        "explanation": "Cho biết sự việc được thực hiện thêm một lần.",
-        "structure": "Chủ ngữ + 再次 + động từ",
-        "usage": "再次 đứng trước động từ, cho biết hoạt động đã diễn ra trước đó và nay được lặp lại. Cách dùng này thường gặp trong thông báo, diễn văn.",
+        "category": "Phó từ chỉ tần suất",
+        "sourcePages": [
+          116
+        ],
+        "explanation": [
+          "“再次” đứng trước động từ, chỉ hành động diễn ra lần thứ hai hoặc lặp lại một lần nữa."
+        ],
         "markers": [
           "再次"
         ],

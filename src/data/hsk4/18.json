@@ -9,10 +9,15 @@
       "title": "Xe đạp dùng chung",
       "page": 87,
       "grammar": {
-        "form": "数词 + 形容词 + 量词",
-        "explanation": "Đặt tính từ giữa số từ và lượng từ để nhấn mạnh quy mô.",
-        "structure": "số từ + tính từ + lượng từ",
-        "usage": "小 bổ nghĩa cho 段 và đứng giữa 一 với 段. 一小段 diễn tả quãng đường rất ngắn mà An Ni phải dắt xe.",
+        "form": "Số từ + tính từ + lượng từ",
+        "category": "Cấu trúc số lượng",
+        "sourcePages": [
+          88
+        ],
+        "explanation": [
+          "Mẫu này mang sắc thái phóng đại, nhấn mạnh lượng lớn hay nhỏ theo cách nhìn của người nói. Thường gặp trong khẩu ngữ.",
+          "Số từ thường là “一”, tính từ thường là từ một âm tiết như “大” hoặc “小”, và lượng từ thường là danh lượng từ lâm thời."
+        ],
         "markers": [
           "一小段"
         ],
@@ -26,12 +31,12 @@
           ],
           "answer": 0,
           "parts": [
-            "他",
+            "弟弟",
             "一口气",
-            "吃了",
-            "两大碗面。"
+            "喝了",
+            "一大碗汤。"
           ],
-          "meaningVi": "Anh ấy ăn liền hai bát mì lớn."
+          "meaningVi": "Em trai uống liền một bát canh lớn."
         },
         "drill": {
           "prompt": "他喝了一＿＿杯水。",
@@ -151,10 +156,15 @@
       "title": "Trong quán cà phê",
       "page": 89,
       "grammar": {
-        "form": "主语 + 让／叫 + 宾语 + 动词 + 其他成分",
-        "explanation": "Nêu người hoặc vật chịu tác động rồi chỉ ra tác nhân.",
-        "structure": "đối tượng chịu tác động + 让 / 叫 + người thực hiện + động từ + thành phần khác",
-        "usage": "Ở đây video được bạn học đăng lên mạng. So với 叫各个小组拍 ở trên, chủ ngữ 视频 chịu tác động, còn 老师 là người giao việc.",
+        "form": "Chủ ngữ + 让／叫 + tân ngữ + động từ + thành phần khác",
+        "category": "Câu bị động",
+        "sourcePages": [
+          90
+        ],
+        "explanation": [
+          "Chủ ngữ là bên chịu tác động. “让” hoặc “叫” dẫn ra bên thực hiện hành động. Cách nói này thường gặp trong khẩu ngữ.",
+          "Ở phần động từ thường gặp “给”, bổ ngữ hoặc trợ từ động thái."
+        ],
         "markers": [
           "视频让我同学",
           "放到了"
@@ -305,9 +315,13 @@
       "page": 91,
       "grammar": {
         "form": "到底",
-        "explanation": "Nhấn mạnh điều người nói muốn biết chính xác.",
-        "structure": "chủ ngữ + 到底 + phần nghi vấn",
-        "usage": "到底 nhấn vào điều người nói muốn tìm hiểu đến cùng. 怎样的影响 mới là nội dung được hỏi, nên có thể dịch 到底 là “rốt cuộc”.",
+        "category": "Phó từ ngữ khí",
+        "sourcePages": [
+          92
+        ],
+        "explanation": [
+          "Trong câu hỏi, “到底” diễn tả sự truy hỏi hoặc muốn tìm hiểu đến cùng. Từ này thường dùng trong khẩu ngữ."
+        ],
         "markers": [
           "到底"
         ],
@@ -425,9 +439,13 @@
       "page": 93,
       "grammar": {
         "form": "…，然而…",
-        "explanation": "Nối hai ý tương phản, thường dùng trong văn viết.",
-        "structure": "vế nêu tình huống，然而 + vế chuyển ý",
-        "usage": "然而 đưa ra điều trái với sự thuận lợi mà ta mong đợi. Cô Triệu phải đi công tác nhưng lại lo cho mèo. Cách nối này thường gặp trong văn viết.",
+        "category": "Câu phức chuyển ý",
+        "sourcePages": [
+          94
+        ],
+        "explanation": [
+          "“然而” đứng đầu vế sau. Tình huống trong vế này có thể đối lập với vế trước hoặc khác với điều dự đoán từ vế trước."
+        ],
         "markers": [
           "然而"
         ],

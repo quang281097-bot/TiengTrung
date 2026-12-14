@@ -10,9 +10,14 @@
       "page": 112,
       "grammar": {
         "form": "难道",
-        "explanation": "Đặt câu hỏi tu từ để nhấn mạnh quan điểm.",
-        "structure": "难道 + điều khó tin + 吗？",
-        "usage": "难道 đặt trước điều người nói thấy bất ngờ. Gia Nguyệt thấy bạn cứ đứng mãi nên hỏi “chẳng lẽ cậu mua vé đứng ư?”.",
+        "category": "Phó từ ngữ khí",
+        "sourcePages": [
+          114
+        ],
+        "explanation": [
+          "“难道” có thể diễn tả sự phỏng đoán. Trong mẫu hỏi tu từ “难道…吗？”, từ này làm mạnh thêm ý khẳng định hoặc phủ định.",
+          "Câu hỏi tu từ ở dạng khẳng định mang ý phủ định, và câu hỏi tu từ ở dạng phủ định mang ý khẳng định."
+        ],
         "markers": [
           "难道"
         ],
@@ -169,10 +174,15 @@
       "title": "Ở sân bay",
       "page": 115,
       "grammar": {
-        "form": "疑问代词反问",
-        "explanation": "Dùng đại từ nghi vấn để hỏi ngược và khẳng định ý của người nói.",
-        "structure": "đại từ nghi vấn + vị ngữ + 呢？",
-        "usage": "谁 trong 谁说不是呢 không yêu cầu nêu tên ai. Câu hỏi tu từ phủ nhận khả năng có người phản đối, qua đó bày tỏ sự đồng tình rất mạnh.",
+        "form": "Câu hỏi tu từ với đại từ nghi vấn",
+        "category": "Câu hỏi tu từ",
+        "sourcePages": [
+          116
+        ],
+        "explanation": [
+          "Có thể dùng “谁”, “什么”, “怎么”, “哪里” hoặc “为什么” để tạo câu hỏi tu từ và nhấn mạnh ngữ khí.",
+          "Dạng khẳng định diễn đạt ý phủ định. Dạng phủ định diễn đạt ý khẳng định."
+        ],
         "markers": [
           "谁说不是呢"
         ],
@@ -348,9 +358,13 @@
       "page": 117,
       "grammar": {
         "form": "X 就 X（点儿）吧",
-        "explanation": "Biểu thị chấp nhận một điều dù chưa thật vừa ý.",
-        "structure": "X + 就 + X（点儿）+ 吧",
-        "usage": "Lặp tính từ 累 hai lần để chấp nhận một điều bất tiện. 点儿 và 吧 làm giọng nhẹ đi vì người nói thấy đổi lại như vậy vẫn đáng.",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          118
+        ],
+        "explanation": [
+          "Diễn tả sự nhượng bộ hoặc thỏa hiệp, chấp nhận tình hình ở mức gần đúng hoặc tạm được. Thường dùng trong khẩu ngữ."
+        ],
         "markers": [
           "累就累点儿吧"
         ],
@@ -497,10 +511,15 @@
       "title": "Trải nghiệm văn hóa",
       "page": 119,
       "grammar": {
-        "form": "要是…（就）…，否则…",
-        "explanation": "Đặt điều kiện, nêu kết quả và thêm khả năng nếu điều kiện không được đáp ứng.",
-        "structure": "要是 + điều kiện，就 + việc cần làm，否则 + hậu quả",
-        "usage": "要是 mở đầu mong muốn hiểu thêm về Trung Quốc. 就 nêu điều cần làm, còn 否则 cho biết kết quả nếu bỏ qua lời khuyên đi trải nghiệm thực tế.",
+        "form": "要是…，（就）…，否则…",
+        "category": "Câu phức giả thiết",
+        "sourcePages": [
+          120
+        ],
+        "explanation": [
+          "Phần “要是…，（就）…” nêu điều kiện giả định cùng hành động nên làm hoặc kết quả có thể xảy ra trong điều kiện ấy.",
+          "Sau “否则” là hậu quả nếu không làm theo hoặc nếu tình huống trước đó không thành hiện thực."
+        ],
         "markers": [
           "要是",
           "就不能",

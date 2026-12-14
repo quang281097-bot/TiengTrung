@@ -10,9 +10,14 @@
       "page": 51,
       "grammar": {
         "form": "再也不／没…",
-        "explanation": "Nhấn mạnh một hành động sẽ không hoặc đã không lặp lại.",
-        "structure": "再也没 + động từ + 过 / 再也不 + động từ",
-        "usage": "再也没 nhấn mạnh từ một mốc trong quá khứ đến nay việc đó chưa lặp lại lần nào. 再也不 thường nói về quyết định từ nay sẽ không làm nữa.",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          52
+        ],
+        "explanation": [
+          "“再也不” chỉ việc sẽ không còn xảy ra lần nào nữa trong tương lai.",
+          "“再也没” chỉ việc đã không xảy ra lại từ một thời điểm trong quá khứ cho đến hiện tại."
+        ],
         "markers": [
           "再也没见过"
         ],
@@ -146,9 +151,13 @@
       "page": 53,
       "grammar": {
         "form": "由",
-        "explanation": "Giới thiệu người hay đơn vị phụ trách hành động.",
-        "structure": "由 + người phụ trách + (来) + động từ",
-        "usage": "由 giới thiệu người đảm nhận một công việc. Trong 是由…来…的, thông tin cần nhấn mạnh là ai trực tiếp phỏng vấn.",
+        "category": "Giới từ",
+        "sourcePages": [
+          54
+        ],
+        "explanation": [
+          "Trong bài này, “由” giới thiệu người hoặc bên thực hiện hành động."
+        ],
         "markers": [
           "由部门负责人"
         ],
@@ -293,10 +302,14 @@
       "title": "Tin từ công ty",
       "page": 55,
       "grammar": {
-        "form": "把 + 宾语 + 动词（一／了）+ 动词",
-        "explanation": "Lặp động từ để diễn tả thao tác ngắn với đối tượng.",
-        "structure": "把 + đối tượng + V了V / V一V",
-        "usage": "Lặp động từ để nói làm một chút. 理了理 là việc đã làm, còn 练一练 đi sau 打算 diễn tả việc định làm.",
+        "form": "Chủ ngữ + 把 + tân ngữ + động từ lặp",
+        "category": "Câu chữ 把",
+        "sourcePages": [
+          56
+        ],
+        "explanation": [
+          "Động từ trong mẫu câu này có thể lặp theo ba dạng “VV”, “V一V” hoặc “V了V”. Cách lặp diễn tả hành động diễn ra trong thời gian tương đối ngắn hoặc ở mức độ nhẹ."
+        ],
         "markers": [
           "把头发理了理",
           "把自我介绍练一练"
@@ -414,10 +427,14 @@
       "title": "Học và thực hành",
       "page": 57,
       "grammar": {
-        "form": "A 不如 B（+ 形容词）",
-        "explanation": "Nói A kém B về một phương diện.",
-        "structure": "A + 不如 + B + (tính từ)",
-        "usage": "A kém B về một phương diện. Khi so sánh hai cách làm, có thể bỏ tính từ nếu người nghe đã hiểu tiêu chí, chẳng hạn hiệu quả học tập.",
+        "form": "A 不如 B（+ tính từ）",
+        "category": "Câu so sánh",
+        "sourcePages": [
+          58
+        ],
+        "explanation": [
+          "“A 不如 B” cho biết A không bằng B. Nếu có tính từ, A có mức độ thấp hơn B ở đặc điểm mà tính từ nêu ra."
+        ],
         "markers": [
           "不如"
         ],

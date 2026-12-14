@@ -10,9 +10,13 @@
       "page": 75,
       "grammar": {
         "form": "你 X 你的吧",
-        "explanation": "Để người đối thoại tiếp tục làm việc của mình.",
-        "structure": "你 + động từ + 你的 + 吧",
-        "usage": "走 được lặp ý qua 您的, nghĩa là “chị cứ đi trước đi”. Dùng 您 vì Đồng Lạc đang nói với người lớn tuổi hơn.",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          76
+        ],
+        "explanation": [
+          "Mẫu này cho biết mỗi người có thể làm việc riêng của mình mà không cần làm chung. Thường dùng để từ chối một cách lịch sự."
+        ],
         "markers": [
           "您走您的吧"
         ],
@@ -26,12 +30,12 @@
           ],
           "answer": 1,
           "parts": [
-            "你",
-            "看你的书吧，",
-            "不用",
-            "管我。"
+            "你们",
+            "玩你们的吧，",
+            "我还要",
+            "写作业。"
           ],
-          "meaningVi": "Bạn cứ đọc sách của bạn đi, không cần bận tâm đến tôi."
+          "meaningVi": "Các bạn cứ chơi đi, tôi còn phải làm bài tập."
         },
         "drill": {
           "prompt": "你忙＿＿吧，不用等我。",
@@ -126,9 +130,13 @@
       "page": 77,
       "grammar": {
         "form": "一 A 一 B",
-        "explanation": "Ghép hai hoạt động hoặc trạng thái đi đôi với nhau.",
-        "structure": "一 + A + 一 + B",
-        "usage": "来 và 回 chỉ hai chiều của cùng một hành trình. 一来一回 tính gộp thời gian cả đi lẫn về, không phải mỗi chiều mất nửa tiếng.",
+        "category": "Cụm từ cố định",
+        "sourcePages": [
+          78
+        ],
+        "explanation": [
+          "Diễn tả sự đối xứng hoặc tình huống ở hai mặt. A và B đều là từ một âm tiết."
+        ],
         "markers": [
           "一来一回"
         ],
@@ -258,10 +266,14 @@
       "title": "Phòng tập",
       "page": 79,
       "grammar": {
-        "form": "表扬／批评 + 宾语 + 动词 + 宾语",
-        "explanation": "Đối tượng được khen hay bị phê bình cũng là chủ thể của hành động sau.",
-        "structure": "表扬 / 批评 + người + hành động được nhận xét",
-        "usage": "他 vừa là người được khen vừa là người đạt tiến bộ. Đặt 取得了很大的进步 sau 他 để nói cụ thể lý do được khen.",
+        "form": "Chủ ngữ + 表扬／批评 + tân ngữ 1 + động từ + tân ngữ 2",
+        "category": "Câu kiêm ngữ",
+        "sourcePages": [
+          80
+        ],
+        "explanation": [
+          "Dùng để đánh giá việc mà một người đã làm."
+        ],
         "markers": [
           "表扬他",
           "取得"
@@ -400,9 +412,13 @@
       "page": 81,
       "grammar": {
         "form": "连…也／都…，…更…",
-        "explanation": "Nêu trường hợp nổi bật để suy ra trường hợp khác càng như vậy.",
-        "structure": "连 + trường hợp đặc biệt + 都 / 也 …，đối tượng khác + 更 …",
-        "usage": "Đưa người cao tuổi lên trước để nhấn mạnh “ngay cả”. 更是 nối sang người trẻ, nhóm càng có lý do chơi thể thao hằng ngày.",
+        "category": "Câu phức tăng tiến",
+        "sourcePages": [
+          82
+        ],
+        "explanation": [
+          "Mẫu này làm rõ một tình huống bằng cách nhấn mạnh một ví dụ cực đoan."
+        ],
         "markers": [
           "连",
           "都坚持",

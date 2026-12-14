@@ -9,10 +9,14 @@
       "title": "Chuẩn bị biểu diễn",
       "page": 100,
       "grammar": {
-        "form": "不是…就是…",
-        "explanation": "Nêu hai khả năng và khẳng định một trong hai sẽ xảy ra.",
-        "structure": "不是 + A，就是 + B",
-        "usage": "Nêu hai khả năng hay xảy ra luân phiên. 不是忘词，就是忘记做动作 có nghĩa là lúc thì quên lời, lúc lại quên động tác.",
+        "form": "不是…，就是…",
+        "category": "Câu phức lựa chọn",
+        "sourcePages": [
+          101
+        ],
+        "explanation": [
+          "Diễn tả quan hệ lựa chọn giữa hai tình huống."
+        ],
         "markers": [
           "不是忘词",
           "就是"
@@ -137,10 +141,14 @@
       "title": "Cuộc gọi video",
       "page": 102,
       "grammar": {
-        "form": "动词 + 一 X 是一 X",
-        "explanation": "Nhấn mạnh làm được đến đâu thì tính đến đó.",
-        "structure": "động từ + 一 X 是一 X",
-        "usage": "Lặp lại cùng một đơn vị để diễn đạt làm được bao nhiêu thì hay bấy nhiêu. Ở đây 一点儿 chỉ phần nội dung có thể hiểu được.",
+        "form": "Động từ + 一 X 是一 X",
+        "category": "Cấu trúc cố định",
+        "sourcePages": [
+          103
+        ],
+        "explanation": [
+          "Nhấn mạnh việc cố gắng làm được đến đâu hay đến đó trong điều kiện nhất định."
+        ],
         "markers": [
           "一点儿是一点儿"
         ],
@@ -298,10 +306,15 @@
       "title": "Xem Kinh kịch",
       "page": 104,
       "grammar": {
-        "form": "把 + 宾语 + 动词 + 动量补语",
-        "explanation": "Đặt số lần thực hiện hành động sau động từ.",
-        "structure": "把 + đối tượng + động từ + 了 + số lần",
-        "usage": "一遍 đếm một lượt từ đầu đến cuối. 把 đưa 故事 lên trước 了解, để sau động từ là số lượt đã tìm hiểu.",
+        "form": "Chủ ngữ + 把 + tân ngữ + động từ + bổ ngữ động lượng",
+        "category": "Câu chữ 把 với bổ ngữ động lượng",
+        "sourcePages": [
+          105
+        ],
+        "explanation": [
+          "Mẫu này nhấn mạnh số lần hoặc tần suất hành động tác động lên tân ngữ.",
+          "Bổ ngữ động lượng có dạng “số từ + động lượng từ” và đứng sau động từ."
+        ],
         "markers": [
           "把故事",
           "一遍"
@@ -439,10 +452,15 @@
       "title": "Marco Polo",
       "page": 106,
       "grammar": {
-        "form": "把 + 宾语 + 动词 + 时量补语",
-        "explanation": "Đặt khoảng thời gian diễn ra hành động sau động từ.",
-        "structure": "把 + đối tượng + động từ + 了 + khoảng thời gian",
-        "usage": "两天 trả lời câu hỏi 看了多久, cho biết thời gian dành để đọc. So sánh với 两遍 là đọc hai lượt.",
+        "form": "Chủ ngữ + 把 + tân ngữ + động từ + bổ ngữ thời lượng",
+        "category": "Câu chữ 把 với bổ ngữ thời lượng",
+        "sourcePages": [
+          107
+        ],
+        "explanation": [
+          "Mẫu này nhấn mạnh khoảng thời gian hành động của chủ ngữ kéo dài đối với tân ngữ.",
+          "Từ ngữ chỉ độ dài thời gian khi làm bổ ngữ được gọi là bổ ngữ thời lượng."
+        ],
         "markers": [
           "把这本书",
           "两天"

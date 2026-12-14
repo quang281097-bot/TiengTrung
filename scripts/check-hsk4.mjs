@@ -85,13 +85,18 @@ for (let lesson = 1; lesson <= 20; lesson++) {
     const label = `Bài ${lesson}, bài khóa ${i + 1}`;
     counts.sections++;
     assert.ok(part.page >= start && part.page <= end, label);
-    for (const value of [part.title, part.summaryVi, part.grammar.form, part.grammar.explanation]) {
+    const { lineIndex, markers, form, category, sourcePages, explanation } = part.grammar;
+    for (const value of [part.title, part.summaryVi, form, category]) {
       validText(value, label);
     }
     assert.ok(part.lines.length && part.words.length >= 5, label);
-    const { lineIndex, markers, structure, usage } = part.grammar;
-    validText(structure, label);
-    validText(usage, label);
+    assert.ok(Array.isArray(explanation) && explanation.length > 0, label);
+    explanation.forEach(point => validText(point, label));
+    assert.ok(sourcePages.length === 1 || sourcePages.length === 2, label);
+    assert.ok(sourcePages.every((page, offset) => Number.isInteger(page)
+      && page >= part.page && page <= end && page === sourcePages[0] + offset), label);
+    const nextPart = book.sections[i + 1];
+    if (nextPart) assert.ok(sourcePages.at(-1) <= nextPart.page, label);
     assert.match(part.grammar.drill.prompt, /＿＿/, label);
     validText(part.grammar.drill.answer, label);
     validText(part.grammar.drill.meaningVi, label);

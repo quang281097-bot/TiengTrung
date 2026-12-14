@@ -9,10 +9,15 @@
       "title": "Cuộc hẹn cuối tuần",
       "page": 84,
       "grammar": {
-        "form": "不管…都／也…",
-        "explanation": "Kết quả vẫn giữ nguyên dù điều kiện thay đổi.",
-        "structure": "不管 + từ nghi vấn / các khả năng，…都 / 也…",
-        "usage": "去哪儿 trong mẫu này bao quát mọi địa điểm. Dù địa điểm thay đổi, yêu cầu được thư giãn vẫn giữ nguyên.",
+        "form": "不管…，都／也…",
+        "category": "Câu phức điều kiện",
+        "sourcePages": [
+          85
+        ],
+        "explanation": [
+          "Vế trước nêu những điều kiện, tình huống hoặc thay đổi có thể xảy ra. Vế sau cho biết kết quả vẫn như nhau.",
+          "Mẫu cơ bản là “不管 + điều kiện hoặc tình huống, (chủ ngữ) + 都／也 + kết quả”."
+        ],
         "markers": [
           "不管",
           "都行"
@@ -159,9 +164,13 @@
       "page": 86,
       "grammar": {
         "form": "…，否则…",
-        "explanation": "Nêu kết quả có thể xảy ra nếu không thực hiện điều vừa nói.",
-        "structure": "Lời nhắc / đề nghị，否则 + hậu quả",
-        "usage": "否则 thay cho “nếu không làm như vậy”. Ở đây điều kiện ngầm là cứ tiếp tục gây áp lực quá lớn cho bản thân.",
+        "category": "Câu phức giả thiết",
+        "sourcePages": [
+          87
+        ],
+        "explanation": [
+          "Vế trước nêu yêu cầu, đề nghị hoặc điều kiện. Vế bắt đầu bằng “否则” nói hậu quả nếu điều nêu trước đó không được thực hiện."
+        ],
         "markers": [
           "否则"
         ],
@@ -290,9 +299,13 @@
       "page": 88,
       "grammar": {
         "form": "跟…相比",
-        "explanation": "Đưa ra đối tượng làm mốc so sánh.",
-        "structure": "跟 + đối tượng làm mốc + 相比，đối tượng còn lại + 更…",
-        "usage": "Đặt cách làm dùng làm mốc trước 相比. Điều được đánh giá hiệu quả hơn ở vế sau là nghỉ đủ rồi mới làm việc.",
+        "category": "Câu so sánh",
+        "sourcePages": [
+          89
+        ],
+        "explanation": [
+          "“跟…相比” dùng để so sánh. “跟” thường dùng trong khẩu ngữ hoặc tình huống ít trang trọng. Văn viết và tình huống trang trọng thường dùng “与”."
+        ],
         "markers": [
           "跟一直加班相比"
         ],
@@ -420,9 +433,13 @@
       "page": 90,
       "grammar": {
         "form": "有 A 有 B",
-        "explanation": "Nhấn mạnh cùng có cả hai yếu tố.",
-        "structure": "有 + danh từ A + 有 + danh từ B",
-        "usage": "Lặp 有 trước hai danh từ để miêu tả sinh động những gì cùng hiện diện ở một nơi. Sau đó có thể dùng 还有 để kể thêm.",
+        "category": "Cụm từ cố định",
+        "sourcePages": [
+          91
+        ],
+        "explanation": [
+          "A và B thường là từ một âm tiết, ít khi là từ hai âm tiết. Hai từ thường có nghĩa liên quan, gần nghĩa hoặc đối lập với nhau."
+        ],
         "markers": [
           "有山有水"
         ],

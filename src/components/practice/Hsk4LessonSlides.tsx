@@ -263,8 +263,7 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
               {sourceNote && <aside className={styles.inlineNote}>{sourceNote}</aside>}
               {marked && <aside className={styles.inlineNote}>
                 <strong>Ngữ pháp · <span lang="zh-CN">{section.grammar.form}</span></strong>
-                <p>{section.grammar.usage}</p>
-                <button type="button" className={styles.returnLink} onClick={() => jumpTo('hsk4-grammar')}>Xem cấu trúc và luyện tập ↓</button>
+                <button type="button" className={styles.returnLink} onClick={() => jumpTo('hsk4-grammar')}>Xem giải thích và bài tập ↓</button>
               </aside>}
             </>;
             const exampleId = marked ? 'hsk4-example' : undefined;
@@ -306,17 +305,26 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
         </div>
         <div className={styles.grammarColumns}>
           <div className={styles.grammar}>
-            <p>{section.grammar.explanation}</p>
-            <div className={styles.structure}>{section.grammar.structure}</div>
-            <div className={styles.chinese}>
-              <PassageText text={example.hanzi} words={section.words} level={4} markers={section.grammar.markers} />{' '}
-              <SpeakButton speech={speech} text={example.hanzi} pinyin={example.pinyin} small label="Nghe ví dụ" />
+            <div className={styles.grammarSource}>
+              <strong>{section.grammar.category}</strong>
+              <small><span lang="zh-CN">《新HSK教程》</span> {lesson.volume} · <span lang="zh-CN">小语讲堂</span> ·
+                {' '}tr. {section.grammar.sourcePages.map(page => String(page).padStart(3, '0')).join('–')}
+              </small>
             </div>
-            {pinyin && <p className={styles.pinyin}>{example.pinyin}</p>}
-            {meaning && <p className={styles.translation}>{example.meaningVi}</p>}
-            <p className={styles.usage}>{section.grammar.usage}</p>
+            <div className={styles.grammarExplanation}>
+              {section.grammar.explanation.map(point => <p key={point}>{point}</p>)}
+            </div>
+            <figure className={styles.grammarExample}>
+              <figcaption>Câu mẫu trong bài khóa</figcaption>
+              <div className={styles.chinese}>
+                <PassageText text={example.hanzi} words={section.words} level={4} markers={section.grammar.markers} />{' '}
+                <SpeakButton speech={speech} text={example.hanzi} pinyin={example.pinyin} small label="Nghe ví dụ" />
+              </div>
+              {pinyin && <p className={styles.pinyin}>{example.pinyin}</p>}
+              {meaning && <p className={styles.translation}>{example.meaningVi}</p>}
+            </figure>
             <div className={styles.drill}>
-              <strong>Thử điền mẫu câu</strong>
+              <strong>Điền mẫu câu bổ sung</strong>
               <p lang="zh-CN">{section.grammar.drill.prompt}</p>
               <details key={tab}>
                 <summary>Gợi ý đáp án</summary>

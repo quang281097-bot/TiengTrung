@@ -10,9 +10,13 @@
       "page": 96,
       "grammar": {
         "form": "不…也…",
-        "explanation": "Diễn tả dù thiếu điều kiện phía trước thì kết quả vẫn xảy ra.",
-        "structure": "Chủ ngữ 1 + 不 + hành động，chủ ngữ 2 + 也…",
-        "usage": "Dù hành động đầu không xảy ra, kết quả sau vẫn đúng. Có thể thêm 即使 trước 我 để làm rõ ý “cho dù”.",
+        "category": "Câu phức rút gọn",
+        "sourcePages": [
+          97
+        ],
+        "explanation": [
+          "Dù điều kiện ở phần trước mang ý phủ định, kết quả ở phần sau vẫn được xem là xác định. Mẫu này thường gặp trong khẩu ngữ."
+        ],
         "markers": [
           "不说",
           "也懂"
@@ -146,10 +150,14 @@
       "title": "Chuyện hôn nhân",
       "page": 98,
       "grammar": {
-        "form": "尽管…但是／可是…",
-        "explanation": "Thừa nhận một sự thật rồi nêu kết quả trái dự đoán.",
-        "structure": "尽管 + sự thật A，但是 / 可是 + kết quả B",
-        "usage": "尽管 thừa nhận một thực tế. Vế thứ hai trái với điều thường suy ra từ thực tế đó. Nếu hai vế cùng chủ ngữ, có thể đặt chủ ngữ trước 尽管.",
+        "form": "尽管…，但是／可是…",
+        "category": "Câu phức chuyển ý",
+        "sourcePages": [
+          99
+        ],
+        "explanation": [
+          "“尽管” mang nghĩa “mặc dù”, dùng để dẫn ra một tình huống. “但是” hoặc “可是” dẫn ra tình huống hay kết quả trái với điều vừa nêu."
+        ],
         "markers": [
           "尽管",
           "但是"
@@ -274,9 +282,13 @@
       "page": 100,
       "grammar": {
         "form": "此",
-        "explanation": "Chỉ người, việc hoặc thời điểm vừa nhắc, hay gặp trong văn viết.",
-        "structure": "此 + lượng từ / danh từ；从此 + hành động",
-        "usage": "此 là cách nói trang trọng để chỉ điều vừa nhắc đến. 此次 trỏ lại chuyến công tác này, còn 从此 lấy chuyến đi làm mốc “từ đó về sau”.",
+        "category": "Đại từ chỉ định",
+        "sourcePages": [
+          101
+        ],
+        "explanation": [
+          "“此” tương đương “这” hoặc “这个”, thường dùng trong văn viết hoặc tình huống trang trọng."
+        ],
         "markers": [
           "此次",
           "从此"
@@ -409,9 +421,13 @@
       "page": 102,
       "grammar": {
         "form": "从来",
-        "explanation": "Chỉ tình trạng từ trước tới nay, thường dùng với phủ định.",
-        "structure": "从来 + 都 + vị ngữ / 从来 + 没 + động từ + 过",
-        "usage": "从来 bao quát suốt một khoảng thời gian từ trước đến nay. Dạng khẳng định thường thêm 都, dạng phủ định diễn tả chưa từng trải qua điều gì.",
+        "category": "Phó từ chỉ thời gian",
+        "sourcePages": [
+          103
+        ],
+        "explanation": [
+          "“从来” chỉ một sự việc luôn như vậy từ quá khứ đến hiện tại. Từ này thường dùng trong câu phủ định và đôi khi cũng dùng trong câu khẳng định."
+        ],
         "markers": [
           "从来都"
         ],
