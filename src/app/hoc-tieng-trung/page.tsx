@@ -65,6 +65,51 @@ const week = [
   },
 ];
 
+const features = [
+  {
+    icon: 'book' as const,
+    title: 'Giáo trình & SBT HSK 1–4',
+    desc: '68 bài giảng tương tác theo giáo trình chuẩn, kèm audio phòng thu và sách bài tập chấm điểm ngay.',
+    href: firstLesson,
+    action: 'Học giáo trình',
+  },
+  {
+    icon: 'mic' as const,
+    title: 'Luyện nói & Chấm phát âm',
+    desc: 'Thu âm câu mẫu, phân tích độ chuẩn thanh điệu và nhận phản hồi trực tiếp trên trình duyệt.',
+    href: '/speaking',
+    action: 'Luyện nói ngay',
+  },
+  {
+    icon: 'headphones' as const,
+    title: 'Luyện nghe qua Video',
+    desc: 'Nghe tiếng Trung thực tế qua video có phụ đề chữ Hán, Pinyin và dịch nghĩa từng câu.',
+    href: '/listening',
+    action: 'Mở phòng nghe',
+  },
+  {
+    icon: 'pen' as const,
+    title: 'Tập viết & Phiếu A4',
+    desc: 'Luyện viết chữ Hán theo đúng thứ tự nét trên màn hình hoặc tạo phiếu tập viết A4 để in.',
+    href: '/writing',
+    action: 'Tập viết chữ Hán',
+  },
+  {
+    icon: 'layers' as const,
+    title: 'Ôn tập Flashcard & Sổ tay',
+    desc: 'Ôn từ vựng theo từng bài HSK hoặc sổ tay cá nhân bằng thẻ nhớ, trắc nghiệm và phát âm.',
+    href: '/review',
+    action: 'Ôn từ vựng',
+  },
+  {
+    icon: 'exam' as const,
+    title: 'Thi thử HSK Online',
+    desc: 'Làm đề thi mô phỏng đầy đủ kỹ năng Nghe – Đọc – Viết có đồng hồ đếm ngược và lưu kết quả.',
+    href: '/hsk',
+    action: 'Vào phòng thi',
+  },
+];
+
 export default function BeginnerGuide() {
   const dialogue = HSK1_L1_TEXT_SLIDES[0];
   return (
@@ -77,8 +122,9 @@ export default function BeginnerGuide() {
         </Link>
         <nav aria-label="Học tiếng Trung">
           <a href="#lo-trinh">Lộ trình 7 ngày</a>
+          <a href="#tinh-nang">Tính năng</a>
           <Link href="/vocabulary">Từ điển</Link>
-          <Link href="/lessons" className={styles.link}>Khóa học <Icon name="arrow-right" size={16} /></Link>
+          <Link href="/" className={styles.homePill}><Icon name="home" size={15} /> Trang chủ</Link>
         </nav>
       </header>
       <main>
@@ -89,6 +135,7 @@ export default function BeginnerGuide() {
             <p className={styles.lead}>Bắt đầu bằng một lời chào. Nghe cô Vương và Tiểu Ngữ nói chuyện, đọc theo phiên âm rồi thử đáp lại bằng tiếng Trung.</p>
             <div className={styles.actions}>
               <a href="#hoi-thoai" className={styles.primary}><Icon name="headphones" size={20} /> Học thử ngay</a>
+              <Link href="/" className={styles.secondary}><Icon name="home" size={17} /> Vào Trang chủ</Link>
               <a href="#lo-trinh" className={styles.link}>Lộ trình 7 ngày <Icon name="chevron-down" size={16} /></a>
             </div>
           </div>
@@ -134,12 +181,38 @@ export default function BeginnerGuide() {
             ))}
           </ol>
         </section>
+        <section id="tinh-nang" className={styles.features} aria-labelledby="features-title">
+          <div className={styles.featuresHead}>
+            <div>
+              <p className={styles.kicker}>Hệ sinh thái {SITE_NAME}</p>
+              <h2 id="features-title">Khám phá đầy đủ tính năng học tiếng Trung</h2>
+              <p>Không chỉ có bài nhập môn này — vào Trang chủ để mở khóa lộ trình HSK 1–4, luyện 4 kỹ năng Nghe – Nói – Đọc – Viết, từ điển và phòng thi thử.</p>
+            </div>
+            <Link href="/" className={styles.primary}>
+              Vào Trang chủ ngay <Icon name="arrow-right" size={17} />
+            </Link>
+          </div>
+          <div className={styles.featureGrid}>
+            {features.map(({ icon, title, desc, href, action }) => (
+              <Link key={title} href={href} className={styles.featureCard}>
+                <span className={styles.featureIcon} aria-hidden="true">
+                  <Icon name={icon} size={20} />
+                </span>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+                <span className={styles.link}>{action} <Icon name="arrow-right" size={15} /></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <footer className={styles.footer}>
           <div>
             <h2>Học gì sau tuần đầu tiên?</h2>
-            <p>Tiếp tục HSK 1 với chủ đề gia đình, giờ giấc và mua sắm. Nếu đã học qua, bạn có thể chọn cấp độ phù hợp với mình.</p>
+            <p>Tiếp tục HSK 1 với chủ đề gia đình, giờ giấc và mua sắm. Hoặc về Trang chủ để xem toàn bộ khóa học và công cụ luyện tập.</p>
           </div>
           <nav aria-label="Chọn cấp độ HSK">
+            <Link href="/" className={styles.footerHome}><Icon name="home" size={15} /> Trang chủ</Link>
             {[1, 2, 3, 4].map((level) => <Link key={level} href={`/learn?level=${level}&lesson=1`}>HSK {level}</Link>)}
           </nav>
         </footer>

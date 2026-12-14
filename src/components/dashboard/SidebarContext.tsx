@@ -25,6 +25,25 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const pendingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const userToggledRef = useRef(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.innerWidth < 901) return;
+    const controller = new AbortController();
+    fetch('/api/auth/me', { cache: 'no-store', signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!userToggledRef.current && !data?.user) {
+          setIsCollapsed(false);
+        }
+      })
+      .catch(() => {
+        if (!userToggledRef.current) {
+          setIsCollapsed(false);
+        }
+      });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -42,8 +61,15 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
     pendingTimer.current = setTimeout(() => setPendingHref(null), 1800);
   }, []);
 
-  const openSidebar = useCallback(() => setIsCollapsed(false), []);
-  const closeSidebar = useCallback(() => setIsCollapsed(true), []);
+  const openSidebar = useCallback(() => {
+    userToggledRef.current = true;
+    setIsCollapsed(false);
+  }, []);
+
+  const closeSidebar = useCallback(() => {
+    userToggledRef.current = true;
+    setIsCollapsed(true);
+  }, []);
 
   return (
     <SidebarContext.Provider
