@@ -463,6 +463,27 @@ body:has(.lx-shell) {
   border-top: 1px solid rgba(245, 206, 118, 0.12);
 }
 
+.lx-admin-nav {
+  margin-top: 10px;
+}
+
+.lx-admin-links {
+  margin-top: 0;
+  margin-bottom: 0;
+  max-height: min(180px, 32dvh);
+  overflow-y: auto;
+}
+
+.lx-admin-links[hidden] {
+  display: none;
+}
+
+.lx-admin-links .lx-nav-item {
+  gap: 8px;
+  padding: 8px;
+  font-size: 12.5px;
+}
+
 .lx-motto {
   padding: 14px 15px;
   border: 1px solid rgba(245, 206, 118, 0.14);
@@ -2326,7 +2347,7 @@ body:has(.lx-shell) {
     width: min(280px, calc(100vw - 48px));
     height: 100vh;
     height: 100dvh;
-    z-index: 15;
+    z-index: 22;
   }
 
   .lx-toggle-sidebar-btn {
@@ -2336,7 +2357,7 @@ body:has(.lx-shell) {
   .lx-shell:not(.is-sidebar-collapsed)::before {
     position: fixed;
     inset: 0;
-    z-index: 14;
+    z-index: 21;
     background: rgba(25, 16, 12, 0.48);
     pointer-events: none;
     content: '';

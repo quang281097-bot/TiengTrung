@@ -34,6 +34,33 @@ function NavItem({ item, pathname }: { item: NavLink; pathname: string }) {
 
 type CompletedLesson = { courseSlug: string; lessonNumber: number };
 
+function AdminMenu({ pathname }: { pathname: string }) {
+  const active = adminNav.some(item => isActive(pathname, item.href));
+  const [expanded, setExpanded] = useState<boolean | null>(null);
+  const open = expanded ?? active;
+
+  return (
+    <nav className="lx-nav lx-admin-nav" aria-label="Quản Trị hệ thống">
+      <button
+        type="button"
+        className={`lx-nav-item lx-nav-toggle${active ? ' is-active' : ''}`}
+        aria-expanded={open}
+        aria-controls="lx-admin-links"
+        onClick={() => setExpanded(!open)}
+      >
+        <Icon name="settings" />
+        <span>Quản Trị hệ thống</span>
+        <Icon name="chevron-down" size={16} className="lx-nav-chevron" />
+      </button>
+      <ul id="lx-admin-links" className="lx-subnav lx-admin-links" hidden={!open}>
+        {adminNav.map(item => (
+          <li key={item.id}><NavItem pathname={pathname} item={item} /></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 function SidebarInner() {
   const pathname = usePathname() ?? '/';
   const searchParams = useSearchParams();
@@ -136,8 +163,6 @@ function SidebarInner() {
           {primaryNav.map((item) => (
             <NavItem key={item.id} item={item} pathname={pathname} />
           ))}
-          {isAdmin && adminNav.map(item => <NavItem key={item.id} pathname={pathname} item={item} />)}
-
           <button
             type="button"
             className={`lx-nav-item lx-nav-toggle${coursesActive ? ' is-active' : ''}`}
@@ -261,6 +286,7 @@ function SidebarInner() {
           Trung tâm trợ giúp
           <Icon name="external" size={13} />
         </Link>
+        {isAdmin && <AdminMenu pathname={pathname} />}
       </div>
     </aside>
   );
