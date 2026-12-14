@@ -7,6 +7,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import './login.css';
 
 const googleAuthMessages: Record<string, string> = {
+  account_locked: 'Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên để được hỗ trợ.',
   google_not_configured: 'Google OAuth chưa có GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET và GOOGLE_REDIRECT_URI trong cấu hình máy chủ.',
   google_cancelled: 'Bạn đã hủy đăng nhập Google.',
   google_unverified_email: 'Tài khoản Google cần có email đã xác minh.',

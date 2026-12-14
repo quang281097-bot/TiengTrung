@@ -8,8 +8,6 @@ import { pageTitles } from '../../data/homeData';
 import Icon from '../ui/Icon';
 import { useSidebar } from './SidebarContext';
 
-type HeaderUser = { displayName: string; role: 'admin' | 'learner'; avatarUrl: string | null };
-
 function getInitial(name: string) {
   const trimmed = name.trim();
   if (!trimmed) return 'H';
@@ -20,27 +18,10 @@ function getInitial(name: string) {
 export default function TopHeader() {
   const pathname = usePathname() ?? '/';
   const router = useRouter();
-  const { isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation } = useSidebar();
-  const [user, setUser] = useState<HeaderUser | null>(null);
+  const { user, setUser, isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation } = useSidebar();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/auth/me', { cache: 'no-store' })
-      .then((response) => response.json())
-      .then((result) => {
-        if (active) setUser(result.user);
-      })
-      .catch(() => {
-        if (active) setUser(null);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   useEffect(() => {
     const handleAvatarUpdate = (event: Event) => {
@@ -52,7 +33,7 @@ export default function TopHeader() {
 
     window.addEventListener('profile-avatar-updated', handleAvatarUpdate);
     return () => window.removeEventListener('profile-avatar-updated', handleAvatarUpdate);
-  }, []);
+  }, [setUser]);
 
   async function handleLogout() {
     setIsLoggingOut(true);
@@ -167,6 +148,19 @@ export default function TopHeader() {
             </button>
             {userMenuOpen && (
               <div className="lx-user-popover" role="menu" aria-label="Menu tài khoản">
+                {user.role === 'admin' && (
+                  <Link
+                    href="/admin/users"
+                    role="menuitem"
+                    onClick={() => {
+                      setUserMenuOpen(false);
+                      if (pathname !== '/admin/users') beginNavigation('/admin/users');
+                    }}
+                  >
+                    <Icon name="users" size={16} />
+                    <span>Quản lý người dùng</span>
+                  </Link>
+                )}
                 <Link
                   href="/profile"
                   role="menuitem"

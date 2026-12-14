@@ -104,6 +104,7 @@ export const courseLevels: CourseLevel[] = [
 
 /** Tên trang hiển thị trên breadcrumb của thanh trên cùng. */
 export const pageTitles: Record<string, string> = {
+  '/admin/users': 'Quản lý người dùng',
   '/': 'Trang chủ',
   '/dashboard': 'Trang chủ',
   '/profile': 'Tài khoản',

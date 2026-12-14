@@ -1,6 +1,8 @@
 export type IconName =
   | 'search'
   | 'user'
+  | 'users'
+  | 'unlock'
   | 'home'
   | 'book'
   | 'read'
@@ -34,6 +36,8 @@ export type IconName =
   | 'x';
 
 const paths: Record<IconName, JSX.Element> = {
+  users: <><circle cx="9" cy="8" r="3.5" /><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1" /></>,
+  unlock: <><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" /></>,
   search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></>,
   menu: (
     <>

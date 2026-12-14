@@ -8,6 +8,7 @@ import '../../styles/review.css';
 import '../../styles/vocabulary.css';
 
 import { useEffect, type ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 
 import { mobileNav } from '../../data/homeData';
 import FloatingDictionaryChat from '../vocabulary/FloatingDictionaryChat';
@@ -17,6 +18,7 @@ import TopHeader from './TopHeader';
 import { SidebarProvider, useSidebar } from './SidebarContext';
 
 function ShellLayout({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const { isCollapsed, beginNavigation } = useSidebar();
 
   useEffect(() => {
@@ -83,7 +85,7 @@ function ShellLayout({ children }: { children: ReactNode }) {
       </div>
 
       <MobileBottomNav items={mobileNav} />
-      <FloatingDictionaryChat />
+      {!pathname?.startsWith('/admin/') && <FloatingDictionaryChat />}
     </div>
   );
 }

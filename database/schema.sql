@@ -42,6 +42,7 @@ CREATE TABLE nguoi_dung (
   display_name     text NOT NULL,
   avatar_url       text,
   role             text NOT NULL DEFAULT 'learner' CHECK (role IN ('learner', 'admin')),
+  locked_at        timestamptz,               -- NULL khi tài khoản được phép đăng nhập
   -- cache cho header/dashboard
   total_xp         integer  NOT NULL DEFAULT 0 CHECK (total_xp >= 0),
   level            smallint NOT NULL DEFAULT 1,

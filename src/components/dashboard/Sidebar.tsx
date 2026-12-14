@@ -43,7 +43,7 @@ function SidebarInner() {
   const lessonNumber = pathname === '/learn' ? searchParams.get('lesson') : null;
   const [openLessonLevel, setOpenLessonLevel] = useState<string | null>(null);
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(() => new Set());
-  const { isCollapsed, closeSidebar, beginNavigation } = useSidebar();
+  const { user, isCollapsed, closeSidebar, beginNavigation } = useSidebar();
   const coursesActive = pathname === '/lessons' || pathname === '/learn';
   const activeLesson = pathname === '/learn' ? lessonNumber ?? '1' : null;
 
@@ -134,6 +134,10 @@ function SidebarInner() {
           {primaryNav.map((item) => (
             <NavItem key={item.id} item={item} pathname={pathname} />
           ))}
+          {user?.role === 'admin' && (
+            <NavItem pathname={pathname}
+              item={{ id: 'admin-users', label: 'Quản lý người dùng', href: '/admin/users', icon: 'users' }} />
+          )}
 
           <button
             type="button"

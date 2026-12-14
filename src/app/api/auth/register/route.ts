@@ -1,8 +1,7 @@
-import { randomBytes } from 'node:crypto';
 import { NextResponse } from 'next/server';
 
 import { getPool } from '../../../../lib/db';
-import { hashPassword, hashSessionToken, SESSION_COOKIE, sessionCookieOptions } from '../../../../lib/auth';
+import { createSessionToken, hashPassword, SESSION_COOKIE, sessionCookieOptions } from '../../../../lib/auth';
 
 export const runtime = 'nodejs';
 
@@ -80,12 +79,8 @@ export async function POST(request: Request) {
       [userId],
     );
 
-    const token = randomBytes(32).toString('base64url');
-    await client.query(
-      `INSERT INTO phien_dang_nhap (user_id, token_hash, expires_at)
-       VALUES ($1, $2, now() + interval '30 days')`,
-      [userId, hashSessionToken(token)],
-    );
+    const token = await createSessionToken(client, userId);
+    if (!token) throw new Error('Không thể tạo phiên cho tài khoản mới.');
 
     await client.query('COMMIT');
 

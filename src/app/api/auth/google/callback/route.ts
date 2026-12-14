@@ -1,8 +1,8 @@
-import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 
 import {
-  hashSessionToken,
+  createSessionToken,
   SESSION_COOKIE,
   sessionCookieOptions,
 } from '../../../../../lib/auth';
@@ -145,8 +145,8 @@ export async function GET(request: NextRequest) {
       let user = linkedResult.rows[0];
 
       if (!user) {
-        const emailResult = await client.query<AuthenticatedUser & { google_sub: string | null }>(
-          `SELECT id, role, google_sub
+        const emailResult = await client.query<{ locked: boolean }>(
+          `SELECT locked_at IS NOT NULL AS locked
            FROM nguoi_dung
            WHERE lower(email) = lower($1)
            LIMIT 1
@@ -157,7 +157,7 @@ export async function GET(request: NextRequest) {
         if (emailUser) {
           await client.query('ROLLBACK');
           transactionStarted = false;
-          return redirectToLogin(request, 'google_email_in_use');
+          return redirectToLogin(request, emailUser.locked ? 'account_locked' : 'google_email_in_use');
         }
 
         const created = await client.query<AuthenticatedUser>(
@@ -183,12 +183,12 @@ export async function GET(request: NextRequest) {
         );
       }
 
-      const token = randomBytes(32).toString('base64url');
-      await client.query(
-        `INSERT INTO phien_dang_nhap (user_id, token_hash, expires_at)
-         VALUES ($1, $2, now() + interval '30 days')`,
-        [user.id, hashSessionToken(token)],
-      );
+      const token = await createSessionToken(client, user.id);
+      if (!token) {
+        await client.query('ROLLBACK');
+        transactionStarted = false;
+        return redirectToLogin(request, 'account_locked');
+      }
       await client.query('COMMIT');
       transactionStarted = false;
 

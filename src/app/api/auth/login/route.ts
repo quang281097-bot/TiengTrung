@@ -1,8 +1,7 @@
-import { randomBytes } from 'node:crypto';
 import { NextResponse } from 'next/server';
 
 import { getPool } from '../../../../lib/db';
-import { hashSessionToken, SESSION_COOKIE, sessionCookieOptions, verifyPassword } from '../../../../lib/auth';
+import { createSessionToken, SESSION_COOKIE, sessionCookieOptions, verifyPassword } from '../../../../lib/auth';
 
 export const runtime = 'nodejs';
 
@@ -43,12 +42,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Tên đăng nhập hoặc mật khẩu không đúng.' }, { status: 401 });
     }
 
-    const token = randomBytes(32).toString('base64url');
-    await pool.query(
-      `INSERT INTO phien_dang_nhap (user_id, token_hash, expires_at)
-        VALUES ($1, $2, now() + interval '30 days')`,
-      [user.id, hashSessionToken(token)],
-    );
+    const token = await createSessionToken(pool, user.id);
+    if (!token) {
+      return NextResponse.json(
+        { error: 'Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên để được hỗ trợ.' },
+        { status: 403 },
+      );
+    }
 
     const response = NextResponse.json({ role: user.role });
     response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions());
