@@ -25,9 +25,12 @@ export const metadata: Metadata = {
   // Account, admin and other non-public routes stay out of search results.
   robots: { index: false, follow: true },
   icons: {
-    icon: '/logo.png',
-    shortcut: '/logo.png',
-    apple: '/logo.png',
+    icon: [
+      { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
+      { url: '/favicon-192x192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: { url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' },
   },
 };
 
