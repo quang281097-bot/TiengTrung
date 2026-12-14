@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 
 import Hsk1Lesson1Slides from '../../../components/practice/Hsk1Lesson1Slides';
 import Hsk2LessonSlides from '../../../components/practice/Hsk2LessonSlides';
+import Hsk3LessonSlides from '../../../components/practice/Hsk3LessonSlides';
 import PracticeHeader from '../../../components/practice/PracticeHeader';
 import LessonPlayer from '../../../components/practice/LessonPlayer';
 import Icon from '../../../components/ui/Icon';
@@ -24,10 +25,12 @@ import { HSK1_L14_META, HSK1_L14_VOCABULARY } from '../../../data/hsk1Lesson14Da
 import { HSK1_L15_META, HSK1_L15_VOCABULARY } from '../../../data/hsk1Lesson15Data';
 import { loadHsk2Lesson } from '../../../data/hsk2Catalog';
 import type { SupportedHsk2LessonNumber } from '../../../data/hsk2Types';
+import { loadHsk3Lesson } from '../../../data/hsk3Catalog';
+import type { SupportedHsk3LessonNumber } from '../../../data/hsk3Types';
 import { courseLevels } from '../../../data/homeData';
 import { hsk1Lesson } from '../../../data/practiceData';
 
-export const metadata = { title: 'Học ngay · Giáo trình HSK 1 & HSK 2 (3.0) 《新HSK教程》' };
+export const metadata = { title: 'Học ngay · Giáo trình HSK 1, HSK 2 & HSK 3 (3.0) 《新HSK教程》' };
 
 const HSK1_LESSONS_MAP = {
   1: { meta: HSK1_L1_META, vocabCount: HSK1_L1_VOCABULARY.length },
@@ -54,15 +57,23 @@ const formatLessonNumber = (num: number) => String(num).padStart(2, '0');
 export default async function LearnPage({ searchParams }: { searchParams: { level?: string; lesson?: string } }) {
   if (!searchParams.level && !searchParams.lesson) {
     const recentLesson = cookies().get('dodo_recent_lesson')?.value;
-    const match = recentLesson?.match(/^([12])-(\d{1,2})$/);
-    const lesson = match ? Number(match[2]) : 1;
-    const level = match && lesson >= 1 && lesson <= 15 ? Number(match[1]) : 1;
+    const match = recentLesson?.match(/^([123])-(\d{1,2})$/);
+    const parsedLevel = match ? Number(match[1]) : 1;
+    const maxRecentLesson = parsedLevel === 3 ? 18 : 15;
+    const parsedLesson = match ? Number(match[2]) : 1;
+    const isValidRecent = Boolean(match && parsedLesson >= 1 && parsedLesson <= maxRecentLesson);
+    const level = isValidRecent ? parsedLevel : 1;
+    const lesson = isValidRecent ? parsedLesson : 1;
     redirect(`/learn?level=${level}&lesson=${lesson}`);
   }
 
-  const requestedLesson = Number(searchParams.lesson ?? '1');
-  const lessonNumber = Number.isInteger(requestedLesson) && requestedLesson >= 1 && requestedLesson <= 15 ? requestedLesson : 1;
   const requestedLevel = Number(searchParams.level ?? '1');
+  const maxLessonForLevel = requestedLevel === 3 ? 18 : 15;
+  const requestedLesson = Number(searchParams.lesson ?? '1');
+  const lessonNumber =
+    Number.isInteger(requestedLesson) && requestedLesson >= 1 && requestedLesson <= maxLessonForLevel
+      ? requestedLesson
+      : 1;
 
   if (!Number.isInteger(requestedLevel) || requestedLevel < 1 || requestedLevel > 6) {
     return (
@@ -79,7 +90,7 @@ export default async function LearnPage({ searchParams }: { searchParams: { leve
         <PracticeHeader
           eyebrow={`HSK ${requestedLevel} · Khóa học`}
           title={`HSK ${requestedLevel} đang được biên soạn`}
-          description="Khóa học này chưa mở. Hiện tại bạn có thể học trọn bộ HSK 1 và HSK 2."
+          description="Khóa học này chưa mở. Hiện tại bạn có thể học trọn bộ HSK 1, HSK 2 và HSK 3."
         />
         <section className="lx-card lx-stage" aria-live="polite">
           <div className="lx-course-lock-icon" aria-hidden="true"><Icon name="lock" size={22} /></div>
@@ -93,8 +104,29 @@ export default async function LearnPage({ searchParams }: { searchParams: { leve
               Học HSK 2
               <Icon name="arrow-right" size={15} />
             </Link>
+            <Link href="/learn?level=3&lesson=1" className="lx-button lx-button-ghost">
+              Học HSK 3
+              <Icon name="arrow-right" size={15} />
+            </Link>
           </div>
         </section>
+      </>
+    );
+  }
+
+  if (requestedLevel === 3) {
+    const typedHsk3Num = lessonNumber as SupportedHsk3LessonNumber;
+    const hsk3Bundle = await loadHsk3Lesson(typedHsk3Num);
+    const activeMeta = hsk3Bundle.meta;
+    const lessonLabel = formatLessonNumber(activeMeta.lessonNumber);
+    return (
+      <>
+        <PracticeHeader
+          eyebrow={`${activeMeta.course} / Bài ${lessonLabel} (Trang ${activeMeta.pageRange})`}
+          title={`Bài ${lessonLabel}: ${activeMeta.titleZh} · ${activeMeta.titleVi}`}
+          aside={<span className="lx-date">7 Slide · {hsk3Bundle.vocabulary.length} từ mới</span>}
+        />
+        <Hsk3LessonSlides key={hsk3Bundle.lessonNumber} bundle={hsk3Bundle} />
       </>
     );
   }

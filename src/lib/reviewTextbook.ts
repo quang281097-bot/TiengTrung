@@ -1,9 +1,11 @@
 import type { Hsk1VocabEntry } from '../data/hsk1Lesson1Data';
 import { loadHsk2Lesson } from '../data/hsk2Catalog';
 import { SUPPORTED_HSK2_LESSONS } from '../data/hsk2Types';
+import { loadHsk3Lesson } from '../data/hsk3Catalog';
+import { SUPPORTED_HSK3_LESSONS } from '../data/hsk3Types';
 
 function lesson(
-  level: 1 | 2,
+  level: 1 | 2 | 3,
   meta: { lessonNumber: number; titleVi: string },
   vocabulary: Hsk1VocabEntry[],
 ) {
@@ -49,6 +51,10 @@ async function loadReviewLessons() {
     ...SUPPORTED_HSK2_LESSONS.map(async (number) => {
       const { meta, vocabulary } = await loadHsk2Lesson(number);
       return lesson(2, meta, vocabulary);
+    }),
+    ...SUPPORTED_HSK3_LESSONS.map(async (number) => {
+      const { meta, vocabulary } = await loadHsk3Lesson(number);
+      return lesson(3, meta, vocabulary);
     }),
   ]);
 }
