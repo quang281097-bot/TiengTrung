@@ -3,13 +3,10 @@ import {
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -23,7 +20,7 @@ export const HSK2_L13_META: Hsk2LessonMeta = {
   titleVi: 'Chúng tôi thích học giờ tiếng Trung',
 };
 
-export const HSK2_L13_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK2_L13_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
 };
 
@@ -808,7 +805,7 @@ export const HSK2_L13_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK2_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '113',
@@ -819,14 +816,7 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiàoshì, Bái Jiāyuè hé Chén Tiānzhōng zài liáotiānr.',
     contextVi: 'Trong lớp học, Bạch Gia Nguyệt và Trần Thiên Trung đang trò chuyện về quà năm mới tặng cô Vương.',
     contextEn: 'In the classroom, Bai Jiayue and Chen Tianzhong were chatting.',
-    sceneImage: {
-      page: 112,
-      x: 61.5,
-      y: 53.6,
-      w: 22.4,
-      h: 10.8,
-      alt: 'Bó hoa tươi rực rỡ — món quà năm mới các bạn chọn tặng cô Vương (trang 112)',
-    },
+    sceneImage: { page: 112, art: ['new-year', 3], alt: 'Bó hoa tươi rực rỡ — món quà năm mới các bạn chọn tặng cô Vương (trang 112)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -950,14 +940,7 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiàoshì, Wáng Yīfēi zài shàngkè.',
     contextVi: 'Trong lớp học, cô Vương Nhất Phi đang dạy từ mới và sửa lỗi viết chữ Hán cho học sinh.',
     contextEn: 'In the classroom, Wang Yifei was teaching.',
-    sceneImage: {
-      page: 120,
-      x: 13.6,
-      y: 17.0,
-      w: 32.5,
-      h: 13.1,
-      alt: 'Giáo viên viết chữ Hán lên bảng trong giờ học tiếng Trung (trang 120)',
-    },
+    sceneImage: { page: 120, art: ['new-year', 4], alt: 'Giáo viên viết chữ Hán lên bảng trong giờ học tiếng Trung (trang 120)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1095,14 +1078,7 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'We have learned words “咖啡” and “杯子”, guess what “咖啡杯” means.',
       targetChar: '咖啡杯',
     },
-    sceneImage: {
-      page: 117,
-      x: 56.8,
-      y: 9.8,
-      w: 33.2,
-      h: 17.0,
-      alt: 'Quyển vở gấu trúc kẻ ô xinh xắn mà An Ni mua trên mạng (trang 117)',
-    },
+    sceneImage: { page: 117, art: ['new-year', 5], alt: 'Quyển vở gấu trúc kẻ ô xinh xắn mà An Ni mua trên mạng (trang 117)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1241,14 +1217,7 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fángjiān, Bái Jiāyuè zài xiě rìjì.',
     contextVi: 'Trong phòng, Bạch Gia Nguyệt đang viết nhật ký kể về những món quà năm mới ấm áp.',
     contextEn: 'In the room, Bai Jiayue was writing in her diary.',
-    sceneImage: {
-      page: 112,
-      x: 35.9,
-      y: 66.4,
-      w: 22.3,
-      h: 10.8,
-      alt: 'Gia đình sum vầy đón năm mới với chữ Phúc và câu đối đỏ (trang 112)',
-    },
+    sceneImage: { page: 112, art: ['new-year', 6], alt: 'Gia đình sum vầy đón năm mới với chữ Phúc và câu đối đỏ (trang 112)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1300,7 +1269,7 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK2_L13_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK2_L13_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '120',
   previewStartPage: 120,
   audioTrackLabel: '13-7',
@@ -1427,14 +1396,7 @@ export const HSK2_L13_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '倒序词语辨析（上楼/楼上 · 上网/网上）与看图说话',
     titleEn: 'Word-Order Contrast Pairs & Comparative Sentence Guide',
     titleVi: 'Góc mở rộng Bài 13: Phân biệt cặp từ đảo trật tự & Luyện mô tả tranh',
-    easelCrop: {
-      page: 120,
-      x: 12.6,
-      y: 16.3,
-      w: 70.8,
-      h: 36.2,
-      alt: 'Bốn bức tranh luyện tập dùng từ mới và câu so sánh Bài 13 (trang 120)',
-    },
+    easelCrop: { page: 120, art: 'practice13', alt: 'Bốn bức tranh luyện tập dùng từ mới và câu so sánh Bài 13 (trang 120)' },
     tones: [
       {
         tone: 1,

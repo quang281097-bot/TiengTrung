@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L5_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 5,
-  imageFolder: 'hsk2-wb-lesson5',
   titleZh: '第一次去中国朋友家',
   titlePinyin: 'Dì-yī cì qù Zhōngguó péngyou jiā',
   titleEn: 'Visiting a Chinese friend’s home for the first time',
@@ -173,9 +172,9 @@ export const HSK2_WB_L5_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Wǒ yǐjīng zhǔnbèi hǎo sòng de dōngxi le.',
         transcriptVi: 'Tôi đã chuẩn bị xong đồ để mang tặng rồi.',
         options: [
-          { key: 'A', crop: { page: 43, x: 17.5, y: 65.5, w: 21.5, h: 9.2, alt: 'Gia đình dán câu đối đỏ trước cửa' } },
-          { key: 'B', crop: { page: 43, x: 42.3, y: 65.5, w: 21.5, h: 9.2, alt: 'Cả nhà cùng nấu ăn trong bếp' } },
-          { key: 'C', crop: { page: 43, x: 67.0, y: 65.5, w: 21.5, h: 9.2, alt: 'Đôi tay gói hộp quà buộc dây ruy-băng' } },
+          { key: 'A', crop: { page: 43, art: ['workbook05', 1], alt: 'Gia đình dán câu đối đỏ trước cửa' } },
+          { key: 'B', crop: { page: 43, art: ['workbook05', 2], alt: 'Cả nhà cùng nấu ăn trong bếp' } },
+          { key: 'C', crop: { page: 43, art: ['workbook05', 3], alt: 'Đôi tay gói hộp quà buộc dây ruy-băng' } },
         ],
         correctKey: 'C',
       },
@@ -185,9 +184,9 @@ export const HSK2_WB_L5_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Nǐ kuài xiàlái ba, wǒ zài zhèr děng nǐ ne.',
         transcriptVi: 'Bạn mau xuống đi, tôi đang đợi bạn ở đây này.',
         options: [
-          { key: 'A', crop: { page: 43, x: 17.5, y: 81.5, w: 21.5, h: 9.2, alt: 'Hai người nhảy múa vui vẻ trong nhà' } },
-          { key: 'B', crop: { page: 43, x: 42.3, y: 81.5, w: 21.5, h: 9.2, alt: 'Mọi người vẫy tay chào ở sân bay' } },
-          { key: 'C', crop: { page: 43, x: 67.0, y: 81.5, w: 21.5, h: 9.2, alt: 'Người đàn ông đang bước xuống cầu thang ngoài trời' } },
+          { key: 'A', crop: { page: 43, art: ['workbook05', 4], alt: 'Hai người nhảy múa vui vẻ trong nhà' } },
+          { key: 'B', crop: { page: 43, art: ['workbook05', 5], alt: 'Mọi người vẫy tay chào ở sân bay' } },
+          { key: 'C', crop: { page: 43, art: ['workbook05', 6], alt: 'Người đàn ông đang bước xuống cầu thang ngoài trời' } },
         ],
         correctKey: 'C',
       },
@@ -197,19 +196,19 @@ export const HSK2_WB_L5_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Nàbiān yǒu yì jiā nǎichádiàn, wǒmen qù hē bēi nǎichá ba.',
         transcriptVi: 'Bên kia có một tiệm trà sữa, chúng ta qua uống một cốc trà sữa đi.',
         options: [
-          { key: 'A', crop: { page: 44, x: 20.1, y: 9.1, w: 21.6, h: 9.0, alt: 'Hai người ngồi cắm trại đốt lửa ngoài trời' } },
-          { key: 'B', crop: { page: 44, x: 44.9, y: 9.1, w: 21.6, h: 9.0, alt: 'Hai cốc trà sữa trân châu' } },
-          { key: 'C', crop: { page: 44, x: 69.7, y: 9.1, w: 21.6, h: 9.0, alt: 'Bánh pizza' } },
+          { key: 'A', crop: { page: 44, art: ['workbook05', 7], alt: 'Hai người ngồi cắm trại đốt lửa ngoài trời' } },
+          { key: 'B', crop: { page: 44, art: ['workbook05', 8], alt: 'Hai cốc trà sữa trân châu' } },
+          { key: 'C', crop: { page: 44, art: ['workbook05', 9], alt: 'Bánh pizza' } },
         ],
         correctKey: 'B',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 44, x: 24.6, y: 44.5, w: 21.6, h: 9.0, alt: 'Bàn ăn bày nhiều món ngon' }, captionVi: 'Bàn đầy món ăn ngon' },
-      { key: 'B', crop: { page: 44, x: 65.5, y: 44.5, w: 21.6, h: 9.0, alt: 'Hai người đứng đợi xe buýt ở trạm' }, captionVi: 'Đợi xe buýt ở trạm' },
-      { key: 'C', crop: { page: 44, x: 24.6, y: 56.6, w: 21.6, h: 9.0, alt: 'Người phụ nữ ngồi trong xe taxi nhìn ra ngoài' }, captionVi: 'Ngồi đợi trong xe taxi' },
-      { key: 'D', crop: { page: 44, x: 66.0, y: 55.6, w: 20.0, h: 11.2, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 44, art: ['workbook05', 10], alt: 'Bàn ăn bày nhiều món ngon' }, captionVi: 'Bàn đầy món ăn ngon' },
+      { key: 'B', crop: { page: 44, art: ['workbook05', 11], alt: 'Hai người đứng đợi xe buýt ở trạm' }, captionVi: 'Đợi xe buýt ở trạm' },
+      { key: 'C', crop: { page: 44, art: ['workbook05', 12], alt: 'Người phụ nữ ngồi trong xe taxi nhìn ra ngoài' }, captionVi: 'Ngồi đợi trong xe taxi' },
+      { key: 'D', crop: { page: 44, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -335,10 +334,10 @@ export const HSK2_WB_L5_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 046–049) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 46, x: 23.2, y: 25.5, w: 21.6, h: 9.0, alt: 'Người phụ nữ lấy ra một quyển sách từ thùng giấy' }, captionVi: 'Lấy ra một quyển sách' },
-      { key: 'B', crop: { page: 46, x: 64.2, y: 25.5, w: 21.6, h: 9.0, alt: 'Cậu bé cầm một quả táo mang tới' }, captionVi: 'Con trai mang tới quả táo' },
-      { key: 'C', crop: { page: 46, x: 23.2, y: 37.6, w: 21.6, h: 9.0, alt: 'Hai mẹ con kéo vali đi ra khỏi khách sạn' }, captionVi: 'Đi ra khỏi khách sạn' },
-      { key: 'D', crop: { page: 46, x: 66.0, y: 36.8, w: 19.5, h: 10.4, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 46, art: ['workbook05', 13], alt: 'Người phụ nữ lấy ra một quyển sách từ thùng giấy' }, captionVi: 'Lấy ra một quyển sách' },
+      { key: 'B', crop: { page: 46, art: ['workbook05', 14], alt: 'Cậu bé cầm một quả táo mang tới' }, captionVi: 'Con trai mang tới quả táo' },
+      { key: 'C', crop: { page: 46, art: ['workbook05', 15], alt: 'Hai mẹ con kéo vali đi ra khỏi khách sạn' }, captionVi: 'Đi ra khỏi khách sạn' },
+      { key: 'D', crop: { page: 46, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

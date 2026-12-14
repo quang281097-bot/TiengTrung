@@ -3,13 +3,10 @@ import {
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -23,7 +20,7 @@ export const HSK2_L6_META: Hsk2LessonMeta = {
   titleVi: 'Tiểu Tuyết, chúc mừng sinh nhật!',
 };
 
-export const HSK2_L6_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK2_L6_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
 };
 
@@ -768,7 +765,7 @@ export const HSK2_L6_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK2_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '047',
@@ -779,14 +776,7 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Liú Míng hé Wáng Yīxuě zài liáotiānr.',
     contextVi: 'Ở nhà, Lưu Minh và Vương Nhất Tuyết đang trò chuyện.',
     contextEn: 'At home, Liu Ming and Wang Yixue were chatting.',
-    sceneImage: {
-      page: 47,
-      x: 47.8,
-      y: 32.6,
-      w: 42.2,
-      h: 15.1,
-      alt: 'Tiểu Tuyết đang chăm chú vẽ tranh bằng bút màu tại bàn học (trang 047)',
-    },
+    sceneImage: { page: 47, art: ['birthday', 1], alt: 'Tiểu Tuyết đang chăm chú vẽ tranh bằng bút màu tại bàn học (trang 047)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -906,14 +896,7 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài kètīng, Liú Míng yì jiā rén zài liáotiānr.',
     contextVi: 'Trong phòng khách, cả gia đình Lưu Minh đang trò chuyện.',
     contextEn: 'In the living room, Liu Ming and his family were chatting.',
-    sceneImage: {
-      page: 49,
-      x: 48.4,
-      y: 9.4,
-      w: 41.5,
-      h: 26.6,
-      alt: 'Gia đình Lưu Minh quây quần bên bàn ăn chúc mừng sinh nhật Lưu Tiểu Tuyết (trang 049)',
-    },
+    sceneImage: { page: 49, art: ['birthday', 2], alt: 'Gia đình Lưu Minh quây quần bên bàn ăn chúc mừng sinh nhật Lưu Tiểu Tuyết (trang 049)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1054,14 +1037,7 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
         'When celebrating birthdays, Chinese people usually eat noodles, as their length symbolizes longevity.',
       targetChar: '长',
     },
-    sceneImage: {
-      page: 50,
-      x: 25.5,
-      y: 74.8,
-      w: 43.2,
-      h: 15.8,
-      alt: 'Cả nhà vỗ tay hát chúc mừng sinh nhật Lưu Tiểu Tuyết bên bánh kem thắp nến (trang 050)',
-    },
+    sceneImage: { page: 50, art: ['birthday', 3], alt: 'Cả nhà vỗ tay hát chúc mừng sinh nhật Lưu Tiểu Tuyết bên bánh kem thắp nến (trang 050)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1191,14 +1167,7 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fángjiān, Wáng Yīxuě zài xiě rìjì.',
     contextVi: 'Trong phòng, Vương Nhất Tuyết đang viết nhật ký.',
     contextEn: 'In the room, Wang Yixue was writing in her diary.',
-    sceneImage: {
-      page: 52,
-      x: 52.4,
-      y: 51.9,
-      w: 28.4,
-      h: 11.9,
-      alt: 'Gia đình bốn người vui vẻ đi xem phim cùng nhau buổi tối sinh nhật (trang 052)',
-    },
+    sceneImage: { page: 52, art: ['birthday', 4], alt: 'Gia đình bốn người vui vẻ đi xem phim cùng nhau buổi tối sinh nhật (trang 052)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1275,7 +1244,7 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK2_L6_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK2_L6_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '054–055',
   previewStartPage: 54,
   audioTrackLabel: '6-3',
@@ -1393,14 +1362,7 @@ export const HSK2_L6_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '生日特色食物',
     titleEn: 'Special Foods for Birthdays',
     titleVi: 'Món ăn truyền thống ngày sinh nhật Trung Quốc',
-    easelCrop: {
-      page: 54,
-      x: 10.0,
-      y: 53.7,
-      w: 51.5,
-      h: 22.9,
-      alt: 'Tiểu Ngữ bật mí 6-1: Món ăn đặc trưng ngày sinh nhật Trung Quốc — Mì trường thọ và trứng (trang 054)',
-    },
+    easelCrop: { page: 54, art: ['birthday', 5], alt: 'Tiểu Ngữ bật mí 6-1: Món ăn đặc trưng ngày sinh nhật Trung Quốc — Mì trường thọ và trứng (trang 054)' },
     tones: [
       {
         tone: 1,

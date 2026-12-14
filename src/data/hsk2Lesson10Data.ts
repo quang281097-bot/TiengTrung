@@ -3,13 +3,10 @@ import {
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -23,7 +20,7 @@ export const HSK2_L10_META: Hsk2LessonMeta = {
   titleVi: 'Sắp thi rồi',
 };
 
-export const HSK2_L10_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK2_L10_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
 };
 
@@ -770,7 +767,7 @@ export const HSK2_L10_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK2_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '085',
@@ -789,14 +786,7 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'Here, “呢” indicates a tone of reminder or inquiry.',
       targetChar: '呢',
     },
-    sceneImage: {
-      page: 85,
-      x: 59.0,
-      y: 35.2,
-      w: 40.8,
-      h: 23.1,
-      alt: 'Bố Lưu Minh đang giúp bé Lưu Tiểu Minh chuẩn bị cặp sách trong phòng trước ngày khai giảng (trang 085)',
-    },
+    sceneImage: { page: 85, art: ['school', 2], alt: 'Bố Lưu Minh đang giúp bé Lưu Tiểu Minh chuẩn bị cặp sách trong phòng trước ngày khai giảng (trang 085)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -936,14 +926,7 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fángjiān, Wáng Yīxuě hé Liú Xiǎoxuě zài liáo xuéxí.',
     contextVi: 'Trong phòng, Vương Nhất Tuyết và con gái Lưu Tiểu Tuyết đang trò chuyện về chuyện học hành.',
     contextEn: 'In the room, Wang Yixue and Liu Xiaoxue were talking about studying.',
-    sceneImage: {
-      page: 87,
-      x: 56.8,
-      y: 34.1,
-      w: 33.4,
-      h: 12.4,
-      alt: 'Mẹ Vương Nhất Tuyết đứng bên bàn học dặn dò Lưu Tiểu Tuyết ôn bài trước kỳ thi (trang 087)',
-    },
+    sceneImage: { page: 87, art: ['school', 3], alt: 'Mẹ Vương Nhất Tuyết đứng bên bàn học dặn dò Lưu Tiểu Tuyết ôn bài trước kỳ thi (trang 087)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1070,14 +1053,7 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài kètīng, Wáng Yīxuě hé háizimen zài liáotiānr.',
     contextVi: 'Trong phòng khách, Vương Nhất Tuyết và hai con đang trò chuyện sau giờ thi.',
     contextEn: 'In the living room, Wang Yixue was chatting with the children.',
-    sceneImage: {
-      page: 89,
-      x: 16.0,
-      y: 9.6,
-      w: 74.4,
-      h: 23.4,
-      alt: 'Lưu Tiểu Tuyết đi thi về nhà, mẹ Vương Nhất Tuyết đón cặp sách và hỏi thăm kết quả thi (trang 089)',
-    },
+    sceneImage: { page: 89, art: ['school', 4], alt: 'Lưu Tiểu Tuyết đi thi về nhà, mẹ Vương Nhất Tuyết đón cặp sách và hỏi thăm kết quả thi (trang 089)' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1212,14 +1188,7 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fángjiān, Liú Xiǎoxuě zài xiě rìjì.',
     contextVi: 'Trong phòng, Lưu Tiểu Tuyết đang viết nhật ký kể chuyện bố mẹ còn bận rộn hơn cả con cái.',
     contextEn: 'In the room, Liu Xiaoxue was writing in her diary.',
-    sceneImage: {
-      page: 84,
-      x: 61.0,
-      y: 66.7,
-      w: 22.7,
-      h: 10.5,
-      alt: 'Cả nhà cười vui vẻ cùng nhau — minh họa từ mới 笑 trong nhật ký Lưu Tiểu Tuyết (trang 084)',
-    },
+    sceneImage: { page: 84, art: ['school', 5], alt: 'Cả nhà cười vui vẻ cùng nhau — minh họa từ mới 笑 trong nhật ký Lưu Tiểu Tuyết (trang 084)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1289,7 +1258,7 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK2_L10_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK2_L10_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '092',
   previewStartPage: 92,
   audioTrackLabel: '10-7',
@@ -1401,14 +1370,7 @@ export const HSK2_L10_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '“要/快/快要/就要……了”四式对比与看图说话',
     titleEn: 'Upcoming-Action Patterns & Picture Description Guide',
     titleVi: 'Góc mở rộng Bài 10: Phân biệt 4 mẫu “Sắp… rồi” & Luyện mô tả tranh',
-    easelCrop: {
-      page: 92,
-      x: 12.8,
-      y: 14.8,
-      w: 70.8,
-      h: 39.6,
-      alt: 'Bốn bức tranh luyện tập mô tả bằng “还是”, câu vị ngữ chủ vị và “快要/就要……了” (trang 092)',
-    },
+    easelCrop: { page: 92, art: 'practice10', alt: 'Bốn bức tranh luyện tập mô tả bằng “还是”, câu vị ngữ chủ vị và “快要/就要……了” (trang 092)' },
     tones: [
       {
         tone: 1,

@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L7_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 7,
-  imageFolder: 'hsk2-wb-lesson7',
   titleZh: '他篮球打得很好',
   titlePinyin: 'Tā lánqiú dǎ de hěn hǎo',
   titleEn: 'He plays basketball very well',
@@ -173,9 +172,9 @@ export const HSK2_WB_L7_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Tā yóuyǒng yóu de hěn kuài.',
         transcriptVi: 'Anh ấy bơi rất nhanh.',
         options: [
-          { key: 'A', crop: { page: 63, x: 16.3, y: 65.5, w: 21.6, h: 9.0, alt: 'Người đang bơi trong hồ bơi' } },
-          { key: 'B', crop: { page: 63, x: 41.0, y: 65.5, w: 21.6, h: 9.0, alt: 'Gia đình ngồi chơi bên bờ suối' } },
-          { key: 'C', crop: { page: 63, x: 65.5, y: 65.5, w: 21.6, h: 9.0, alt: 'Bé gái cầm lá sen che nắng' } },
+          { key: 'A', crop: { page: 63, art: ['workbook07', 1], alt: 'Người đang bơi trong hồ bơi' } },
+          { key: 'B', crop: { page: 63, art: ['workbook07', 2], alt: 'Gia đình ngồi chơi bên bờ suối' } },
+          { key: 'C', crop: { page: 63, art: ['workbook07', 3], alt: 'Bé gái cầm lá sen che nắng' } },
         ],
         correctKey: 'A',
       },
@@ -185,9 +184,9 @@ export const HSK2_WB_L7_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Tā de àihào shì pǎobù.',
         transcriptVi: 'Sở thích của anh ấy là chạy bộ.',
         options: [
-          { key: 'A', crop: { page: 63, x: 16.3, y: 81.5, w: 21.6, h: 9.0, alt: 'Chàng trai chơi bóng rổ' } },
-          { key: 'B', crop: { page: 63, x: 41.0, y: 81.5, w: 21.6, h: 9.0, alt: 'Ông cụ tập Thái Cực Quyền trong công viên' } },
-          { key: 'C', crop: { page: 63, x: 65.5, y: 81.5, w: 21.6, h: 9.0, alt: 'Người đàn ông đang chạy bộ trên cầu' } },
+          { key: 'A', crop: { page: 63, art: ['workbook07', 4], alt: 'Chàng trai chơi bóng rổ' } },
+          { key: 'B', crop: { page: 63, art: ['workbook07', 5], alt: 'Ông cụ tập Thái Cực Quyền trong công viên' } },
+          { key: 'C', crop: { page: 63, art: ['workbook07', 6], alt: 'Người đàn ông đang chạy bộ trên cầu' } },
         ],
         correctKey: 'C',
       },
@@ -197,19 +196,19 @@ export const HSK2_WB_L7_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Érzi měitiān yì huí jiā jiù yào chīfàn.',
         transcriptVi: 'Con trai ngày nào cứ về đến nhà là đòi ăn cơm ngay.',
         options: [
-          { key: 'A', crop: { page: 64, x: 18.0, y: 9.0, w: 21.6, h: 9.0, alt: 'Hai bố con cùng chơi đồ chơi' } },
-          { key: 'B', crop: { page: 64, x: 42.8, y: 9.0, w: 21.6, h: 9.0, alt: 'Bố hướng dẫn con học bài' } },
-          { key: 'C', crop: { page: 64, x: 67.6, y: 9.0, w: 21.6, h: 9.0, alt: 'Cậu bé cầm bát đũa ăn cơm' } },
+          { key: 'A', crop: { page: 64, art: ['workbook07', 7], alt: 'Hai bố con cùng chơi đồ chơi' } },
+          { key: 'B', crop: { page: 64, art: ['workbook07', 8], alt: 'Bố hướng dẫn con học bài' } },
+          { key: 'C', crop: { page: 64, art: ['workbook07', 9], alt: 'Cậu bé cầm bát đũa ăn cơm' } },
         ],
         correctKey: 'C',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 64, x: 22.6, y: 44.5, w: 21.6, h: 9.0, alt: 'Vẽ tranh bằng bút chì màu trên giấy' }, captionVi: 'Vẽ tranh bằng bút màu' },
-      { key: 'B', crop: { page: 64, x: 63.5, y: 44.3, w: 21.6, h: 9.0, alt: 'Cô gái ngồi đọc sách bên tháp Eiffel ở Pháp' }, captionVi: 'Tháp Eiffel (nước Pháp)' },
-      { key: 'C', crop: { page: 64, x: 22.6, y: 56.5, w: 21.6, h: 9.0, alt: 'Trời mưa rơi trên mái ngói' }, captionVi: 'Trời đang mưa' },
-      { key: 'D', crop: { page: 64, x: 63.5, y: 55.2, w: 20.5, h: 11.4, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 64, art: ['workbook07', 10], alt: 'Vẽ tranh bằng bút chì màu trên giấy' }, captionVi: 'Vẽ tranh bằng bút màu' },
+      { key: 'B', crop: { page: 64, art: ['workbook07', 11], alt: 'Cô gái ngồi đọc sách bên tháp Eiffel ở Pháp' }, captionVi: 'Tháp Eiffel (nước Pháp)' },
+      { key: 'C', crop: { page: 64, art: ['workbook07', 12], alt: 'Trời mưa rơi trên mái ngói' }, captionVi: 'Trời đang mưa' },
+      { key: 'D', crop: { page: 64, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -335,10 +334,10 @@ export const HSK2_WB_L7_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 066–069) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 66, x: 23.2, y: 25.5, w: 21.6, h: 9.0, alt: 'Các em nhỏ vui chơi trong bữa tiệc' }, captionVi: 'Bọn trẻ vui chơi rất vui vẻ' },
-      { key: 'B', crop: { page: 66, x: 63.8, y: 25.5, w: 21.6, h: 9.0, alt: 'Cô gái đeo ba lô cầm máy ảnh đi du lịch' }, captionVi: 'Đi du lịch chụp ảnh' },
-      { key: 'C', crop: { page: 66, x: 23.2, y: 37.8, w: 21.6, h: 9.0, alt: 'Bức thư pháp chữ Trà (茶) viết rất đẹp' }, captionVi: 'Viết thư pháp chữ Hán đẹp' },
-      { key: 'D', crop: { page: 66, x: 64.0, y: 36.8, w: 20.5, h: 10.6, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 66, art: ['workbook07', 13], alt: 'Các em nhỏ vui chơi trong bữa tiệc' }, captionVi: 'Bọn trẻ vui chơi rất vui vẻ' },
+      { key: 'B', crop: { page: 66, art: ['workbook07', 14], alt: 'Cô gái đeo ba lô cầm máy ảnh đi du lịch' }, captionVi: 'Đi du lịch chụp ảnh' },
+      { key: 'C', crop: { page: 66, art: ['workbook07', 15], alt: 'Bức thư pháp chữ Trà (茶) viết rất đẹp' }, captionVi: 'Viết thư pháp chữ Hán đẹp' },
+      { key: 'D', crop: { page: 66, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

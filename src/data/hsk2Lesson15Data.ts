@@ -682,14 +682,7 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
       contextPinyin: 'Zài jiàoshì, tóngxuémen zài kǎoshì.',
       contextVi: 'Trong phòng học, các bạn học sinh đang làm bài thi.',
       contextEn: 'In the classroom, the students were taking an exam.',
-      sceneImage: {
-        page: 131,
-        x: 53.5,
-        y: 33.2,
-        w: 36.5,
-        h: 17.5,
-        alt: 'Cô Vương Nhất Phi coi thi trong lớp học',
-      },
+      sceneImage: { page: 131, art: ['reunion', 6], alt: 'Cô Vương Nhất Phi coi thi trong lớp học' },
       layoutStyle: 'side-by-side',
       turns: [
         {
@@ -803,14 +796,7 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
       contextPinyin: 'Zài kāfēidiàn, Lǐ Wén hé Bái Jiāyuè zài liáotiānr.',
       contextVi: 'Ở quán cà phê, Lý Văn và Bạch Gia Nguyệt đang trò chuyện.',
       contextEn: 'In the café, Li Wen and Bai Jiayue were chatting.',
-      sceneImage: {
-        page: 135,
-        x: 53.5,
-        y: 9.5,
-        w: 36.8,
-        h: 19.8,
-        alt: 'Bạch Gia Nguyệt và Lý Văn trò chuyện tại quán cà phê',
-      },
+      sceneImage: { page: 135, art: ['travel', 1], alt: 'Bạch Gia Nguyệt và Lý Văn trò chuyện tại quán cà phê' },
       layoutStyle: 'side-by-side',
       turns: [
         {
@@ -948,14 +934,7 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
       contextPinyin: 'Zài kāfēidiàn, Lǐ Wén hé Bái Jiāyuè zài liáotiānr.',
       contextVi: 'Trong quán cà phê, Lý Văn và Bạch Gia Nguyệt tiếp tục trò chuyện về chuyện về Bắc Kinh.',
       contextEn: 'In the café, Li Wen and Bai Jiayue were chatting.',
-      sceneImage: {
-        page: 135,
-        x: 53.5,
-        y: 9.5,
-        w: 36.8,
-        h: 19.8,
-        alt: 'Lý Văn và Bạch Gia Nguyệt trò chuyện về vé máy bay và chuyến bay đi Bắc Kinh',
-      },
+      sceneImage: { page: 135, art: ['travel', 2], alt: 'Lý Văn và Bạch Gia Nguyệt trò chuyện về vé máy bay và chuyến bay đi Bắc Kinh' },
       layoutStyle: 'side-by-side',
       turns: [
         {
@@ -1076,14 +1055,7 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
       contextPinyin: 'Zài fángjiān, Lǐ Wén zài xiě rìjì.',
       contextVi: 'Trong phòng, Lý Văn đang viết nhật ký về chuyến bay về Bắc Kinh đón Tết.',
       contextEn: 'In the room, Li Wen was writing in his diary.',
-      sceneImage: {
-        page: 138,
-        x: 13.5,
-        y: 15.2,
-        w: 33.8,
-        h: 13.8,
-        alt: 'Hành khách trên chuyến bay về quê đón Tết',
-      },
+      sceneImage: { page: 138, art: ['travel', 3], alt: 'Hành khách trên chuyến bay về quê đón Tết' },
       layoutStyle: 'side-by-side',
       turns: [
         {
@@ -1243,14 +1215,7 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
       titleZh: '中国240小时过境免签政策',
       titleEn: '240-Hour Visa-Free Transit Policy of China',
       titleVi: 'Chính sách miễn thị thực quá cảnh 240 giờ của Trung Quốc',
-      easelCrop: {
-        page: 139,
-        x: 15.8,
-        y: 13.8,
-        w: 52.0,
-        h: 22.8,
-        alt: 'Trứng phục sinh 15-1: Chính sách miễn thị thực quá cảnh 240 giờ của Trung Quốc',
-      },
+      easelCrop: { page: 139, art: ['travel', 4], alt: 'Trứng phục sinh 15-1: Chính sách miễn thị thực quá cảnh 240 giờ của Trung Quốc' },
       tones: [
         { tone: 1, mark: 'yí cì', hanzi: '一次', meaningVi: 'Một lần (biến điệu 一 → yí trước thanh 4)' },
         { tone: 2, mark: 'yì nián', hanzi: '一年', meaningVi: 'Một năm (biến điệu 一 → yì trước thanh 2)' },

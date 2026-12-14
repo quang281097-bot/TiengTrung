@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L6_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 6,
-  imageFolder: 'hsk2-wb-lesson6',
   titleZh: '小雪，生日快乐！',
   titlePinyin: 'Xiǎoxuě, shēngrì kuàilè!',
   titleEn: 'Happy birthday, Xiaoxue!',
@@ -173,9 +172,9 @@ export const HSK2_WB_L6_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Zhè shì wǒ nǚ’ér huà de huàr.',
         transcriptVi: 'Đây là bức tranh con gái tôi vẽ.',
         options: [
-          { key: 'A', crop: { page: 53, x: 17.6, y: 65.6, w: 21.6, h: 9.0, alt: 'Hai em nhỏ chơi trò chơi điện tử' } },
-          { key: 'B', crop: { page: 53, x: 42.5, y: 65.6, w: 21.6, h: 9.0, alt: 'Bé gái cầm bức tranh ngôi nhà tự vẽ' } },
-          { key: 'C', crop: { page: 53, x: 67.3, y: 65.6, w: 21.6, h: 9.0, alt: 'Các em nhỏ học làm bánh' } },
+          { key: 'A', crop: { page: 53, art: ['workbook06', 1], alt: 'Hai em nhỏ chơi trò chơi điện tử' } },
+          { key: 'B', crop: { page: 53, art: ['workbook06', 2], alt: 'Bé gái cầm bức tranh ngôi nhà tự vẽ' } },
+          { key: 'C', crop: { page: 53, art: ['workbook06', 3], alt: 'Các em nhỏ học làm bánh' } },
         ],
         correctKey: 'B',
       },
@@ -185,9 +184,9 @@ export const HSK2_WB_L6_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Tā gāoxìng de dǎkāi shēngrì lǐwù.',
         transcriptVi: 'Cô ấy vui vẻ mở quà sinh nhật.',
         options: [
-          { key: 'A', crop: { page: 53, x: 17.6, y: 81.6, w: 21.6, h: 9.0, alt: 'Nhân viên giao hàng đưa bưu kiện' } },
-          { key: 'B', crop: { page: 53, x: 42.5, y: 81.6, w: 21.6, h: 9.0, alt: 'Hai người bạn trao quà bên cây thông' } },
-          { key: 'C', crop: { page: 53, x: 67.3, y: 81.6, w: 21.6, h: 9.0, alt: 'Cô gái mỉm cười mở hộp quà' } },
+          { key: 'A', crop: { page: 53, art: ['workbook06', 4], alt: 'Nhân viên giao hàng đưa bưu kiện' } },
+          { key: 'B', crop: { page: 53, art: ['workbook06', 5], alt: 'Hai người bạn trao quà bên cây thông' } },
+          { key: 'C', crop: { page: 53, art: ['workbook06', 6], alt: 'Cô gái mỉm cười mở hộp quà' } },
         ],
         correctKey: 'C',
       },
@@ -197,19 +196,19 @@ export const HSK2_WB_L6_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Dōu jiǔ diǎn le, tā hái zài chuáng shang shuìjiào ne.',
         transcriptVi: 'Đã chín giờ rồi, cô bé vẫn còn đang ngủ trên giường.',
         options: [
-          { key: 'A', crop: { page: 54, x: 20.3, y: 9.4, w: 21.6, h: 9.0, alt: 'Bé gái đang ngủ ôm gấu bông trên giường' } },
-          { key: 'B', crop: { page: 54, x: 45.2, y: 9.4, w: 21.6, h: 9.0, alt: 'Phụ nữ chải tóc trước gương' } },
-          { key: 'C', crop: { page: 54, x: 70.0, y: 9.4, w: 21.6, h: 9.0, alt: 'Người đàn ông nằm xem máy tính bảng trên ghế sofa' } },
+          { key: 'A', crop: { page: 54, art: ['workbook06', 7], alt: 'Bé gái đang ngủ ôm gấu bông trên giường' } },
+          { key: 'B', crop: { page: 54, art: ['workbook06', 8], alt: 'Phụ nữ chải tóc trước gương' } },
+          { key: 'C', crop: { page: 54, art: ['workbook06', 9], alt: 'Người đàn ông nằm xem máy tính bảng trên ghế sofa' } },
         ],
         correctKey: 'A',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 54, x: 24.8, y: 44.8, w: 21.6, h: 9.0, alt: 'Gia đình bế em bé đi ngoài trời lạnh' }, captionVi: 'Bế con đi ngoài trời lạnh' },
-      { key: 'B', crop: { page: 54, x: 65.8, y: 44.6, w: 21.6, h: 9.0, alt: 'Người cầm thử chiếc quần dài' }, captionVi: 'Thử chiếc quần dài' },
-      { key: 'C', crop: { page: 54, x: 24.8, y: 56.8, w: 21.6, h: 9.0, alt: 'Ba cây bút vẽ màu xanh lá, đỏ và đen' }, captionVi: 'Bút vẽ màu xanh, đỏ, đen' },
-      { key: 'D', crop: { page: 54, x: 66.0, y: 55.5, w: 20.5, h: 11.4, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 54, art: ['workbook06', 10], alt: 'Gia đình bế em bé đi ngoài trời lạnh' }, captionVi: 'Bế con đi ngoài trời lạnh' },
+      { key: 'B', crop: { page: 54, art: ['workbook06', 11], alt: 'Người cầm thử chiếc quần dài' }, captionVi: 'Thử chiếc quần dài' },
+      { key: 'C', crop: { page: 54, art: ['workbook06', 12], alt: 'Ba cây bút vẽ màu xanh lá, đỏ và đen' }, captionVi: 'Bút vẽ màu xanh, đỏ, đen' },
+      { key: 'D', crop: { page: 54, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -335,10 +334,10 @@ export const HSK2_WB_L6_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 056–059) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 56, x: 23.8, y: 25.4, w: 21.6, h: 9.0, alt: 'Ba bạn nhỏ vui vẻ chạy đến trường' }, captionVi: 'Trẻ em vui vẻ đi học' },
-      { key: 'B', crop: { page: 56, x: 64.8, y: 25.4, w: 21.6, h: 9.0, alt: 'Cậu bé mở cặp sách lấy sách ra' }, captionVi: 'Mở cặp lấy sách' },
-      { key: 'C', crop: { page: 56, x: 23.8, y: 37.6, w: 21.6, h: 9.0, alt: 'Bàn ăn với nhiều món thịt và canh' }, captionVi: 'Các món thịt trên bàn ăn' },
-      { key: 'D', crop: { page: 56, x: 65.0, y: 36.8, w: 20.5, h: 10.6, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 56, art: ['workbook06', 13], alt: 'Ba bạn nhỏ vui vẻ chạy đến trường' }, captionVi: 'Trẻ em vui vẻ đi học' },
+      { key: 'B', crop: { page: 56, art: ['workbook06', 14], alt: 'Cậu bé mở cặp sách lấy sách ra' }, captionVi: 'Mở cặp lấy sách' },
+      { key: 'C', crop: { page: 56, art: ['workbook06', 15], alt: 'Bàn ăn với nhiều món thịt và canh' }, captionVi: 'Các món thịt trên bàn ăn' },
+      { key: 'D', crop: { page: 56, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

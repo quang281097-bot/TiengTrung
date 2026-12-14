@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L14_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 14,
-  imageFolder: 'hsk2-wb-lesson14',
   titleZh: '一个人过年多没意思啊',
   titlePinyin: 'Yí gè rén guònián duō méi yìsi a',
   titleEn: "It's boring to celebrate the Spring Festival alone",
@@ -172,9 +171,9 @@ export const HSK2_WB_L14_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Jǐ gè xiǎoháir pǎochū jiàoshì lái le.',
         transcriptVi: 'Mấy đứa trẻ chạy ra khỏi lớp học rồi.',
         options: [
-          { key: 'A', crop: { page: 133, x: 16.5, y: 65.2, w: 22.2, h: 9.4, alt: 'Cô giáo hướng dẫn học sinh ngồi học tại bàn' } },
-          { key: 'B', crop: { page: 133, x: 41.2, y: 65.2, w: 22.2, h: 9.4, alt: 'Ba bạn nhỏ đeo cặp chạy ra ngoài hành lang lớp học' } },
-          { key: 'C', crop: { page: 133, x: 66.0, y: 65.2, w: 22.2, h: 9.4, alt: 'Học sinh đeo cặp bước vào trong lớp học' } },
+          { key: 'A', crop: { page: 133, art: ['workbook14', 1], alt: 'Cô giáo hướng dẫn học sinh ngồi học tại bàn' } },
+          { key: 'B', crop: { page: 133, art: ['workbook14', 2], alt: 'Ba bạn nhỏ đeo cặp chạy ra ngoài hành lang lớp học' } },
+          { key: 'C', crop: { page: 133, art: ['workbook14', 3], alt: 'Học sinh đeo cặp bước vào trong lớp học' } },
         ],
         correctKey: 'B',
       },
@@ -184,9 +183,9 @@ export const HSK2_WB_L14_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Nǐ zhànhǎo, wǒ kànkan nǐ xiànzài bǐ wǒ gāo le ma?',
         transcriptVi: 'Đứng ngay ngắn xem nào, để xem bây giờ cậu đã cao hơn tớ chưa?',
         options: [
-          { key: 'A', crop: { page: 133, x: 16.5, y: 81.2, w: 22.2, h: 9.4, alt: 'Hai người cùng xem ảnh trên máy ảnh' } },
-          { key: 'B', crop: { page: 133, x: 41.2, y: 81.2, w: 22.2, h: 9.4, alt: 'Bố tập cho con đi xe đạp ngoài công viên' } },
-          { key: 'C', crop: { page: 133, x: 66.0, y: 81.2, w: 22.2, h: 9.4, alt: 'Hai bạn nhỏ đứng đối diện so chiều cao với nhau' } },
+          { key: 'A', crop: { page: 133, art: ['workbook14', 4], alt: 'Hai người cùng xem ảnh trên máy ảnh' } },
+          { key: 'B', crop: { page: 133, art: ['workbook14', 5], alt: 'Bố tập cho con đi xe đạp ngoài công viên' } },
+          { key: 'C', crop: { page: 133, art: ['workbook14', 6], alt: 'Hai bạn nhỏ đứng đối diện so chiều cao với nhau' } },
         ],
         correctKey: 'C',
       },
@@ -196,19 +195,19 @@ export const HSK2_WB_L14_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Jiùyào guònián le, tāmen cóng shāngchǎng mǎihuí hǎoduō chī de, hē de.',
         transcriptVi: 'Sắp đón Tết rồi, họ mua từ trung tâm thương mại về rất nhiều đồ ăn, thức uống.',
         options: [
-          { key: 'A', crop: { page: 134, x: 18.0, y: 8.8, w: 22.0, h: 9.4, alt: 'Bé gái đang chọn quần áo trong cửa hàng' } },
-          { key: 'B', crop: { page: 134, x: 42.8, y: 8.8, w: 22.0, h: 9.4, alt: 'Xe đẩy siêu thị đầy đồ ăn, hoa quả và thức uống' } },
-          { key: 'C', crop: { page: 134, x: 67.6, y: 8.8, w: 22.0, h: 9.4, alt: 'Nhiều thú nhồi bông bày trên kệ' } },
+          { key: 'A', crop: { page: 134, art: ['workbook14', 7], alt: 'Bé gái đang chọn quần áo trong cửa hàng' } },
+          { key: 'B', crop: { page: 134, art: ['workbook14', 8], alt: 'Xe đẩy siêu thị đầy đồ ăn, hoa quả và thức uống' } },
+          { key: 'C', crop: { page: 134, art: ['workbook14', 9], alt: 'Nhiều thú nhồi bông bày trên kệ' } },
         ],
         correctKey: 'B',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 134, x: 22.8, y: 44.2, w: 22.0, h: 9.4, alt: 'Túi xách màu đỏ và túi màu đen trên kệ' }, captionVi: 'Túi xách màu đỏ và đen' },
-      { key: 'B', crop: { page: 134, x: 63.6, y: 44.0, w: 22.0, h: 9.4, alt: 'Một người đứng ngoài cửa hành lang' }, captionVi: 'Đứng ở cửa hành lang' },
-      { key: 'C', crop: { page: 134, x: 22.8, y: 56.2, w: 22.0, h: 9.4, alt: 'Mẹ và con cùng nhảy múa trong phòng khách' }, captionVi: 'Mẹ và con nhảy múa' },
-      { key: 'D', crop: { page: 134, x: 63.0, y: 55.0, w: 21.0, h: 11.4, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 134, art: ['workbook14', 10], alt: 'Túi xách màu đỏ và túi màu đen trên kệ' }, captionVi: 'Túi xách màu đỏ và đen' },
+      { key: 'B', crop: { page: 134, art: ['workbook14', 11], alt: 'Một người đứng ngoài cửa hành lang' }, captionVi: 'Đứng ở cửa hành lang' },
+      { key: 'C', crop: { page: 134, art: ['workbook14', 12], alt: 'Mẹ và con cùng nhảy múa trong phòng khách' }, captionVi: 'Mẹ và con nhảy múa' },
+      { key: 'D', crop: { page: 134, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -334,10 +333,10 @@ export const HSK2_WB_L14_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 136–139) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 136, x: 24.4, y: 25.5, w: 22.0, h: 9.4, alt: 'Chú mèo con nằm sưởi nắng với đôi mắt to' }, captionVi: 'Chú mèo con' },
-      { key: 'B', crop: { page: 136, x: 65.0, y: 25.5, w: 22.0, h: 9.4, alt: 'Chàng trai ngồi đợi trên ghế, tay cầm bó hoa' }, captionVi: 'Cầm bó hoa ngồi đợi' },
-      { key: 'C', crop: { page: 136, x: 24.4, y: 37.6, w: 22.0, h: 9.4, alt: 'Cô gái vui vẻ chọn quần trong cửa hàng quần áo' }, captionVi: 'Chọn quần ở cửa hàng' },
-      { key: 'D', crop: { page: 136, x: 66.0, y: 36.8, w: 20.0, h: 10.8, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 136, art: ['workbook14', 13], alt: 'Chú mèo con nằm sưởi nắng với đôi mắt to' }, captionVi: 'Chú mèo con' },
+      { key: 'B', crop: { page: 136, art: ['workbook14', 14], alt: 'Chàng trai ngồi đợi trên ghế, tay cầm bó hoa' }, captionVi: 'Cầm bó hoa ngồi đợi' },
+      { key: 'C', crop: { page: 136, art: ['workbook14', 15], alt: 'Cô gái vui vẻ chọn quần trong cửa hàng quần áo' }, captionVi: 'Chọn quần ở cửa hàng' },
+      { key: 'D', crop: { page: 136, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

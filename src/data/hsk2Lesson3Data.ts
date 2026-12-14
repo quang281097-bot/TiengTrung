@@ -3,13 +3,10 @@ import {
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -23,7 +20,7 @@ const HSK2_L3_META: Hsk2LessonMeta = {
   titleVi: 'Tôi muốn đi Tây An du lịch',
 };
 
-const HSK2_L3_SPEAKERS: Record<string, Hsk2Speaker> = {
+const HSK2_L3_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
 };
 
@@ -800,7 +797,7 @@ const HSK2_L3_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-const HSK2_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
+const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '020',
@@ -811,14 +808,7 @@ const HSK2_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiā ménkǒu, Liú Míng kāimén jìn dào jiālǐ.',
     contextVi: 'Ở cửa nhà, Lưu Minh mở cửa bước vào trong nhà.',
     contextEn: 'At the doorway, Liu Ming opened the door and went into the house.',
-    sceneImage: {
-      page: 20,
-      x: 48.2,
-      y: 35.8,
-      w: 35.6,
-      h: 22.8,
-      alt: 'Vương Nhất Tuyết đón Lưu Minh đi làm về muộn ở cửa nhà (trang 020)',
-    },
+    sceneImage: { page: 20, art: ['beijing', 5], alt: 'Vương Nhất Tuyết đón Lưu Minh đi làm về muộn ở cửa nhà (trang 020)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -949,14 +939,7 @@ const HSK2_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài kètīng, Liú Míng hé Wáng Yīxuě zài liáotiānr.',
     contextVi: 'Ở phòng khách, Lưu Minh và Vương Nhất Tuyết đang trò chuyện.',
     contextEn: 'In the living room, Liu Ming and Wang Yixue were chatting.',
-    sceneImage: {
-      page: 22,
-      x: 48.2,
-      y: 10.1,
-      w: 35.6,
-      h: 28.6,
-      alt: 'Lưu Minh và Vương Nhất Tuyết bàn kế hoạch đi du lịch trên ghế sofa phòng khách (trang 022)',
-    },
+    sceneImage: { page: 22, art: ['beijing', 6], alt: 'Lưu Minh và Vương Nhất Tuyết bàn kế hoạch đi du lịch trên ghế sofa phòng khách (trang 022)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1084,14 +1067,7 @@ const HSK2_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: '"对了" is used when you suddenly remember something else or bring up another topic.',
       targetChar: '对了',
     },
-    sceneImage: {
-      page: 23,
-      x: 16.3,
-      y: 65.8,
-      w: 74.1,
-      h: 24.4,
-      alt: 'Toàn cảnh Tháp Chuông Tây An (西安钟楼) rực rỡ lúc chiều tối (trang 023)',
-    },
+    sceneImage: { page: 23, art: ['shopping', 1], alt: 'Toàn cảnh Tháp Chuông Tây An (西安钟楼) rực rỡ lúc chiều tối (trang 023)' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1225,14 +1201,7 @@ const HSK2_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiālǐ, Wáng Yīxuě gěi hǎo péngyou dǎ diànhuà.',
     contextVi: 'Ở nhà, Vương Nhất Tuyết gọi điện thoại tâm sự với bạn thân.',
     contextEn: 'At home, Wang Yixue was calling her best friend.',
-    sceneImage: {
-      page: 26,
-      x: 49.6,
-      y: 45.1,
-      w: 32.5,
-      h: 15.6,
-      alt: 'Minh họa người chồng mệt mỏi sau giờ làm cần nghỉ ngơi (trang 026)',
-    },
+    sceneImage: { page: 26, art: ['shopping', 2], alt: 'Minh họa người chồng mệt mỏi sau giờ làm cần nghỉ ngơi (trang 026)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1294,7 +1263,7 @@ const HSK2_L3_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-const HSK2_L3_CULTURE_BONUS: Hsk2CultureBonus = {
+const HSK2_L3_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '027–028',
   previewStartPage: 27,
   audioTrackLabel: '3-5',
@@ -1390,14 +1359,7 @@ const HSK2_L3_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '西安的旅游景点',
     titleEn: "Tourist Attractions in Xi'an",
     titleVi: 'Các danh lam thắng cảnh nổi tiếng ở Tây An',
-    easelCrop: {
-      page: 27,
-      x: 15.8,
-      y: 45.0,
-      w: 51.3,
-      h: 22.8,
-      alt: 'Video Tiểu Ngữ: Đội quân Đất nung Tần Thủy Hoàng & Các điểm du lịch Tây An (trang 027)',
-    },
+    easelCrop: { page: 27, art: ['shopping', 3], alt: 'Video Tiểu Ngữ: Đội quân Đất nung Tần Thủy Hoàng & Các điểm du lịch Tây An (trang 027)' },
     tones: [
       {
         tone: 1,

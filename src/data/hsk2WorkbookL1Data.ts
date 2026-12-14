@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L1_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 1,
-  imageFolder: 'hsk2-wb-lesson1',
   titleZh: '她请我们吃了北京烤鸭',
   titlePinyin: 'Tā qǐng wǒmen chīle Běijīng Kǎoyā',
   titleEn: 'She treated us to Peking Duck',
@@ -173,9 +172,9 @@ export const HSK2_WB_L1_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Tā shì zuò huǒchē lái de.',
         transcriptVi: 'Anh ấy đi tàu hỏa đến.',
         options: [
-          { key: 'A', crop: { page: 3, x: 16.5, y: 65.0, w: 22.8, h: 9.4, alt: 'Tàu hỏa / tàu cao tốc' } },
-          { key: 'B', crop: { page: 3, x: 41.4, y: 65.0, w: 22.8, h: 9.4, alt: 'Xe taxi' } },
-          { key: 'C', crop: { page: 3, x: 66.2, y: 65.0, w: 22.8, h: 9.4, alt: 'Xe buýt' } },
+          { key: 'A', crop: { page: 3, art: ['workbook01', 1], alt: 'Tàu hỏa / tàu cao tốc' } },
+          { key: 'B', crop: { page: 3, art: ['workbook01', 2], alt: 'Xe taxi' } },
+          { key: 'C', crop: { page: 3, art: ['workbook01', 3], alt: 'Xe buýt' } },
         ],
         correctKey: 'A',
       },
@@ -185,9 +184,9 @@ export const HSK2_WB_L1_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Tāmen shì lái bāngmáng de.',
         transcriptVi: 'Họ đến để giúp đỡ.',
         options: [
-          { key: 'A', crop: { page: 3, x: 16.5, y: 81.2, w: 22.8, h: 9.4, alt: 'Nhóm bạn ăn uống cùng nhau' } },
-          { key: 'B', crop: { page: 3, x: 41.4, y: 81.2, w: 22.8, h: 9.4, alt: 'Tổ chức sinh nhật thổi nến' } },
-          { key: 'C', crop: { page: 3, x: 66.2, y: 81.2, w: 22.8, h: 9.4, alt: 'Hai người cùng giúp nhau dọn nhà' } },
+          { key: 'A', crop: { page: 3, art: ['workbook01', 4], alt: 'Nhóm bạn ăn uống cùng nhau' } },
+          { key: 'B', crop: { page: 3, art: ['workbook01', 5], alt: 'Tổ chức sinh nhật thổi nến' } },
+          { key: 'C', crop: { page: 3, art: ['workbook01', 6], alt: 'Hai người cùng giúp nhau dọn nhà' } },
         ],
         correctKey: 'C',
       },
@@ -197,19 +196,19 @@ export const HSK2_WB_L1_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Wǒ jīntiān qǐng péngyoumen lái wǒ jiā wán.',
         transcriptVi: 'Hôm nay tôi mời các bạn đến nhà tôi chơi.',
         options: [
-          { key: 'A', crop: { page: 4, x: 17.8, y: 9.6, w: 22.2, h: 9.4, alt: 'Nhóm bạn đạp xe ngoài trời' } },
-          { key: 'B', crop: { page: 4, x: 42.5, y: 9.6, w: 22.2, h: 9.4, alt: 'Nhóm bạn tụ tập vui chơi tại nhà' } },
-          { key: 'C', crop: { page: 4, x: 67.2, y: 9.6, w: 22.2, h: 9.4, alt: 'Cắm trại dã ngoại' } },
+          { key: 'A', crop: { page: 4, art: ['workbook01', 7], alt: 'Nhóm bạn đạp xe ngoài trời' } },
+          { key: 'B', crop: { page: 4, art: ['workbook01', 8], alt: 'Nhóm bạn tụ tập vui chơi tại nhà' } },
+          { key: 'C', crop: { page: 4, art: ['workbook01', 9], alt: 'Cắm trại dã ngoại' } },
         ],
         correctKey: 'B',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 4, x: 22.2, y: 44.5, w: 22.2, h: 9.4, alt: 'Gọi đồ tại nhà hàng' }, captionVi: 'Gọi đồ tại quán ăn' },
-      { key: 'B', crop: { page: 4, x: 62.6, y: 44.5, w: 22.2, h: 9.4, alt: 'Chụp ảnh tại Thượng Hải (Tháp Đông Phương Minh Châu)' }, captionVi: 'Chụp ảnh ở Thượng Hải' },
-      { key: 'C', crop: { page: 4, x: 22.2, y: 56.5, w: 22.2, h: 9.4, alt: 'Giới thiệu và bắt tay làm quen' }, captionVi: 'Giới thiệu, bắt tay làm quen' },
-      { key: 'D', crop: { page: 4, x: 63.0, y: 55.6, w: 21.0, h: 11.4, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 4, art: ['workbook01', 10], alt: 'Gọi đồ tại nhà hàng' }, captionVi: 'Gọi đồ tại quán ăn' },
+      { key: 'B', crop: { page: 4, art: ['workbook01', 11], alt: 'Chụp ảnh tại Thượng Hải (Tháp Đông Phương Minh Châu)' }, captionVi: 'Chụp ảnh ở Thượng Hải' },
+      { key: 'C', crop: { page: 4, art: ['workbook01', 12], alt: 'Giới thiệu và bắt tay làm quen' }, captionVi: 'Giới thiệu, bắt tay làm quen' },
+      { key: 'D', crop: { page: 4, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -335,10 +334,10 @@ export const HSK2_WB_L1_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 006–009) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 6, x: 23.0, y: 25.4, w: 22.2, h: 9.4, alt: 'Viết chữ Phúc (福) bằng bút lông' }, captionVi: 'Viết chữ Hán (福)' },
-      { key: 'B', crop: { page: 6, x: 63.8, y: 25.4, w: 22.2, h: 9.4, alt: 'Gia đình kéo hành lý đi du lịch ở sân bay' }, captionVi: 'Đi du lịch' },
-      { key: 'C', crop: { page: 6, x: 23.0, y: 37.6, w: 22.2, h: 9.4, alt: 'Giới thiệu bạn bè mới quen' }, captionVi: 'Giới thiệu bạn mới' },
-      { key: 'D', crop: { page: 6, x: 64.5, y: 37.0, w: 21.0, h: 10.6, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 6, art: ['workbook01', 13], alt: 'Viết chữ Phúc (福) bằng bút lông' }, captionVi: 'Viết chữ Hán (福)' },
+      { key: 'B', crop: { page: 6, art: ['workbook01', 14], alt: 'Gia đình kéo hành lý đi du lịch ở sân bay' }, captionVi: 'Đi du lịch' },
+      { key: 'C', crop: { page: 6, art: ['workbook01', 15], alt: 'Giới thiệu bạn bè mới quen' }, captionVi: 'Giới thiệu bạn mới' },
+      { key: 'D', crop: { page: 6, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

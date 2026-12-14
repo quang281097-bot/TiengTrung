@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L4_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 4,
-  imageFolder: 'hsk2-wb-lesson4',
   titleZh: '你穿红色的很好看',
   titlePinyin: 'Nǐ chuān hóngsè de hěn hǎokàn',
   titleEn: 'You look pretty good in red',
@@ -173,9 +172,9 @@ export const HSK2_WB_L4_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Wǒ gěi nǐ nále diǎnr chī de, hē de.',
         transcriptVi: 'Tôi mang cho bạn một ít đồ ăn và đồ uống.',
         options: [
-          { key: 'A', crop: { page: 33, x: 18.0, y: 65.5, w: 21.5, h: 9.2, alt: 'Ba lô cùng vở, bút và kính mắt' } },
-          { key: 'B', crop: { page: 33, x: 42.8, y: 65.5, w: 21.5, h: 9.2, alt: 'Vali đựng quần áo và giày dép' } },
-          { key: 'C', crop: { page: 33, x: 67.5, y: 65.5, w: 21.5, h: 9.2, alt: 'Tay cầm chai nước cam và hộp đồ ăn cho vào ba lô' } },
+          { key: 'A', crop: { page: 33, art: ['workbook04', 1], alt: 'Ba lô cùng vở, bút và kính mắt' } },
+          { key: 'B', crop: { page: 33, art: ['workbook04', 2], alt: 'Vali đựng quần áo và giày dép' } },
+          { key: 'C', crop: { page: 33, art: ['workbook04', 3], alt: 'Tay cầm chai nước cam và hộp đồ ăn cho vào ba lô' } },
         ],
         correctKey: 'C',
       },
@@ -185,9 +184,9 @@ export const HSK2_WB_L4_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Wǒmen méi qùguo Běijīng, zhè cì xiǎng qù nàr wánwan.',
         transcriptVi: 'Chúng tôi chưa từng đến Bắc Kinh, lần này muốn đến đó chơi một chút.',
         options: [
-          { key: 'A', crop: { page: 33, x: 18.0, y: 81.5, w: 21.5, h: 9.2, alt: 'Tháp đồng hồ Big Ben ở Luân Đôn' } },
-          { key: 'B', crop: { page: 33, x: 42.8, y: 81.5, w: 21.5, h: 9.2, alt: 'Tháp Eiffel ở Paris' } },
-          { key: 'C', crop: { page: 33, x: 67.5, y: 81.5, w: 21.5, h: 9.2, alt: 'Thiên Đàn ở Bắc Kinh' } },
+          { key: 'A', crop: { page: 33, art: ['workbook04', 4], alt: 'Tháp đồng hồ Big Ben ở Luân Đôn' } },
+          { key: 'B', crop: { page: 33, art: ['workbook04', 5], alt: 'Tháp Eiffel ở Paris' } },
+          { key: 'C', crop: { page: 33, art: ['workbook04', 6], alt: 'Thiên Đàn ở Bắc Kinh' } },
         ],
         correctKey: 'C',
       },
@@ -197,19 +196,19 @@ export const HSK2_WB_L4_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Yīnwèi hēisè de kùzi dōu màiwán le, suǒyǐ wǒ jiù mǎile yì tiáo hóngsè de.',
         transcriptVi: 'Vì quần màu đen đã bán hết rồi, nên tôi đã mua một chiếc màu đỏ.',
         options: [
-          { key: 'A', crop: { page: 34, x: 19.0, y: 9.2, w: 21.6, h: 9.0, alt: 'Giá treo nhiều áo sơ mi tối màu' } },
-          { key: 'B', crop: { page: 34, x: 43.8, y: 9.2, w: 21.6, h: 9.0, alt: 'Người mặc quần dài màu đỏ đứng cạnh con mèo' } },
-          { key: 'C', crop: { page: 34, x: 68.5, y: 9.2, w: 21.6, h: 9.0, alt: 'Cô gái mặc áo len màu nâu đỏ' } },
+          { key: 'A', crop: { page: 34, art: ['workbook04', 7], alt: 'Giá treo nhiều áo sơ mi tối màu' } },
+          { key: 'B', crop: { page: 34, art: ['workbook04', 8], alt: 'Người mặc quần dài màu đỏ đứng cạnh con mèo' } },
+          { key: 'C', crop: { page: 34, art: ['workbook04', 9], alt: 'Cô gái mặc áo len màu nâu đỏ' } },
         ],
         correctKey: 'B',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 34, x: 23.6, y: 44.5, w: 21.6, h: 9.0, alt: 'Cửa hàng quần áo' }, captionVi: 'Cửa hàng quần áo' },
-      { key: 'B', crop: { page: 34, x: 64.5, y: 44.4, w: 21.6, h: 9.0, alt: 'Đĩa sủi cảo' }, captionVi: 'Đĩa sủi cảo' },
-      { key: 'C', crop: { page: 34, x: 23.7, y: 56.5, w: 21.6, h: 9.0, alt: 'Ba lô và sách vở trên bàn gỗ' }, captionVi: 'Ba lô / cặp sách' },
-      { key: 'D', crop: { page: 34, x: 65.0, y: 55.4, w: 20.0, h: 11.2, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 34, art: ['workbook04', 10], alt: 'Cửa hàng quần áo' }, captionVi: 'Cửa hàng quần áo' },
+      { key: 'B', crop: { page: 34, art: ['workbook04', 11], alt: 'Đĩa sủi cảo' }, captionVi: 'Đĩa sủi cảo' },
+      { key: 'C', crop: { page: 34, art: ['workbook04', 12], alt: 'Ba lô và sách vở trên bàn gỗ' }, captionVi: 'Ba lô / cặp sách' },
+      { key: 'D', crop: { page: 34, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -335,10 +334,10 @@ export const HSK2_WB_L4_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 036–039) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 36, x: 22.0, y: 25.2, w: 21.8, h: 9.2, alt: 'Hai mẹ con đi chọn quần áo ở trung tâm thương mại' }, captionVi: 'Mua sắm ở trung tâm thương mại' },
-      { key: 'B', crop: { page: 36, x: 63.0, y: 25.0, w: 21.8, h: 9.2, alt: 'Vịt quay Bắc Kinh cùng bánh tráng và đồ ăn kèm' }, captionVi: 'Vịt quay Bắc Kinh' },
-      { key: 'C', crop: { page: 36, x: 22.1, y: 37.3, w: 21.8, h: 9.2, alt: 'Chiếc cốc màu đen lòng vàng' }, captionVi: 'Chiếc cốc có màu sắc đẹp' },
-      { key: 'D', crop: { page: 36, x: 65.0, y: 36.6, w: 19.5, h: 10.4, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 36, art: ['workbook04', 13], alt: 'Hai mẹ con đi chọn quần áo ở trung tâm thương mại' }, captionVi: 'Mua sắm ở trung tâm thương mại' },
+      { key: 'B', crop: { page: 36, art: ['workbook04', 14], alt: 'Vịt quay Bắc Kinh cùng bánh tráng và đồ ăn kèm' }, captionVi: 'Vịt quay Bắc Kinh' },
+      { key: 'C', crop: { page: 36, art: ['workbook04', 15], alt: 'Chiếc cốc màu đen lòng vàng' }, captionVi: 'Chiếc cốc có màu sắc đẹp' },
+      { key: 'D', crop: { page: 36, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

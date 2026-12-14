@@ -4,13 +4,10 @@ import {
   type Hsk1CharacterBreakdown,
   type Hsk1GrammarPoint,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -24,7 +21,7 @@ export const HSK2_L2_META: Hsk2LessonMeta = {
   titleVi: 'Hay là bắt taxi đến Đại học Bắc Kinh đi',
 };
 
-export const HSK2_L2_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK2_L2_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
   fuwuyuan: {
     id: 'fuwuyuan',
@@ -33,14 +30,7 @@ export const HSK2_L2_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Nhân viên lễ tân',
     roleVi: 'Nhân viên quầy lễ tân khách sạn',
     voiceIndex: 0,
-    avatarCrop: {
-      page: 11,
-      x: 16.0,
-      y: 44.4,
-      w: 4.2,
-      h: 3.0,
-      alt: 'Nhân viên lễ tân khách sạn (服务员)',
-    },
+    avatarCrop: { page: 11, art: ['practice-b', 12], alt: 'Nhân viên lễ tân khách sạn (服务员)' },
   },
 };
 
@@ -1119,7 +1109,7 @@ export const HSK2_L2_GRAMMAR_3: Hsk1GrammarPoint = {
   ],
 };
 
-export const HSK2_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK2_L2_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '011',
@@ -1138,14 +1128,7 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'Here, “好” means “easy”.',
       targetChar: '好',
     },
-    sceneImage: {
-      page: 11,
-      x: 51.5,
-      y: 35.0,
-      w: 38.5,
-      h: 12.7,
-      alt: 'Bạch Gia Nguyệt và An Ni hỏi đường nhân viên lễ tân khách sạn (trang 011)',
-    },
+    sceneImage: { page: 11, art: ['airport', 6], alt: 'Bạch Gia Nguyệt và An Ni hỏi đường nhân viên lễ tân khách sạn (trang 011)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1238,14 +1221,7 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Běijīng Dàxué, Bái Jiāyuè hé Ānnī zài cānguān xiàoyuán.',
     contextVi: 'Tại Đại học Bắc Kinh, Bạch Gia Nguyệt và An Ni đang tham quan khuôn viên trường.',
     contextEn: 'At Peking University, Bai Jiayue and Annie were touring the campus.',
-    sceneImage: {
-      page: 13,
-      x: 49.4,
-      y: 9.4,
-      w: 40.8,
-      h: 14.9,
-      alt: 'Toàn cảnh khuôn viên Đại học Bắc Kinh lúc hoàng hôn (trang 013)',
-    },
+    sceneImage: { page: 13, art: ['beijing', 1], alt: 'Toàn cảnh khuôn viên Đại học Bắc Kinh lúc hoàng hôn (trang 013)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1348,14 +1324,7 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: '“天啊” is an exclamation showing surprise or amazement. Here, “到” means “reach”.',
       targetChar: '到',
     },
-    sceneImage: {
-      page: 15,
-      x: 58.6,
-      y: 9.4,
-      w: 31.4,
-      h: 12.4,
-      alt: 'Hội trường Kỷ niệm 100 năm Đại học Bắc Kinh — nơi chiếu phim trong khuôn viên (trang 015)',
-    },
+    sceneImage: { page: 15, art: ['beijing', 2], alt: 'Hội trường Kỷ niệm 100 năm Đại học Bắc Kinh — nơi chiếu phim trong khuôn viên (trang 015)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1443,14 +1412,7 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Běijīng Dàxué ménkǒu, Bái Jiāyuè gěi Chén Tiānzhōng fā xìnxī.',
     contextVi: 'Tại cổng Đại học Bắc Kinh, Bạch Gia Nguyệt gửi tin nhắn kể lại cho Trần Thiên Trung.',
     contextEn: 'At the gate of Peking University, Bai Jiayue was sending a message to Chen Tianzhong.',
-    sceneImage: {
-      page: 16,
-      x: 49.8,
-      y: 54.0,
-      w: 30.8,
-      h: 17.3,
-      alt: 'Cổng Tây truyền thống nổi tiếng của Đại học Bắc Kinh (trang 016)',
-    },
+    sceneImage: { page: 16, art: ['beijing', 3], alt: 'Cổng Tây truyền thống nổi tiếng của Đại học Bắc Kinh (trang 016)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1497,7 +1459,7 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK2_L2_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK2_L2_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '018',
   previewStartPage: 18,
   audioTrackLabel: '2-1',
@@ -1624,14 +1586,7 @@ export const HSK2_L2_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '中国著名学府——北京大学',
     titleEn: 'Peking University — A Prestigious University in China',
     titleVi: 'Ngôi trường danh tiếng Trung Quốc — Đại học Bắc Kinh (北大)',
-    easelCrop: {
-      page: 18,
-      x: 10.0,
-      y: 49.7,
-      w: 51.6,
-      h: 23.0,
-      alt: '小语的彩蛋 2-1：中国著名学府——北京大学（未名湖与博雅塔）',
-    },
+    easelCrop: { page: 18, art: ['beijing', 4], alt: '小语的彩蛋 2-1：中国著名学府——北京大学（未名湖与博雅塔）' },
     tones: [
       {
         tone: 1,

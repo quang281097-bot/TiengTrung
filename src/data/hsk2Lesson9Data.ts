@@ -3,13 +3,10 @@ import {
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -23,7 +20,7 @@ const HSK2_L9_META: Hsk2LessonMeta = {
   titleVi: 'Tôi đi mua một cốc trà sữa',
 };
 
-const HSK2_L9_SPEAKERS: Record<string, Hsk2Speaker> = {
+const HSK2_L9_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
 };
 
@@ -795,7 +792,7 @@ const HSK2_L9_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-const HSK2_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
+const HSK2_L9_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '074–075',
@@ -813,14 +810,7 @@ const HSK2_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'Here, "会" expresses the meaning of possibility.',
       targetChar: '会',
     },
-    sceneImage: {
-      page: 74,
-      x: 49.6,
-      y: 35.6,
-      w: 34.2,
-      h: 14.6,
-      alt: 'Gian hàng quần áo trẻ em nơi Vương Nhất Tuyết và Lưu Minh đi chọn quần cho con trai (trang 074)',
-    },
+    sceneImage: { page: 74, art: ['anniversary', 3], alt: 'Gian hàng quần áo trẻ em nơi Vương Nhất Tuyết và Lưu Minh đi chọn quần cho con trai (trang 074)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -959,14 +949,7 @@ const HSK2_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài shāngdiàn ménkǒu, Wáng Yīxuě hé Liú Míng wǎng wài zǒu.',
     contextVi: 'Ở cửa cửa hàng, Vương Nhất Tuyết và Lưu Minh đang đi ra ngoài.',
     contextEn: 'At the entrance of the store, Wang Yixue and Liu Ming were walking out.',
-    sceneImage: {
-      page: 76,
-      x: 60.6,
-      y: 49.1,
-      w: 23.5,
-      h: 26.5,
-      alt: 'Tách cà phê latte nóng thơm ngon minh họa cho hội thoại mua trà sữa và cà phê (trang 076)',
-    },
+    sceneImage: { page: 76, art: ['anniversary', 4], alt: 'Tách cà phê latte nóng thơm ngon minh họa cho hội thoại mua trà sữa và cà phê (trang 076)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1100,14 +1083,7 @@ const HSK2_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài kāfēidiàn ménkǒu, Wáng Yīxuě hé Liú Míng zài liáotiānr.',
     contextVi: 'Ở trước cửa quán cà phê, Vương Nhất Tuyết và Lưu Minh đang trò chuyện.',
     contextEn: 'At the entrance of a coffee shop, Wang Yixue and Liu Ming were chatting.',
-    sceneImage: {
-      page: 78,
-      x: 53.4,
-      y: 10.0,
-      w: 30.6,
-      h: 20.0,
-      alt: 'Vương Nhất Tuyết và Lưu Minh vui vẻ đi bộ về nhà trên con đường rợp bóng cây (trang 078)',
-    },
+    sceneImage: { page: 78, art: ['anniversary', 5], alt: 'Vương Nhất Tuyết và Lưu Minh vui vẻ đi bộ về nhà trên con đường rợp bóng cây (trang 078)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1238,14 +1214,7 @@ const HSK2_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: '"Verb + 到" indicates that an action has achieved its purpose.',
       targetChar: '到',
     },
-    sceneImage: {
-      page: 80,
-      x: 47.5,
-      y: 30.3,
-      w: 31.3,
-      h: 13.3,
-      alt: 'Vương Nhất Tuyết ngồi viết nhật ký bên bàn học trong phòng vào buổi tối (trang 080)',
-    },
+    sceneImage: { page: 80, art: ['anniversary', 6], alt: 'Vương Nhất Tuyết ngồi viết nhật ký bên bàn học trong phòng vào buổi tối (trang 080)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1307,7 +1276,7 @@ const HSK2_L9_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-const HSK2_L9_CULTURE_BONUS: Hsk2CultureBonus = {
+const HSK2_L9_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '082–083',
   previewStartPage: 82,
   audioTrackLabel: '9-3',
@@ -1415,14 +1384,7 @@ const HSK2_L9_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '新中式茶饮',
     titleEn: 'New Chinese Tea Drink',
     titleVi: 'Trà pha chế phong cách Trung Hoa mới',
-    easelCrop: {
-      page: 82,
-      x: 15.5,
-      y: 45.0,
-      w: 51.3,
-      h: 22.6,
-      alt: 'Video Tiểu Ngữ: Trà pha chế phong cách Trung Hoa mới — 新中式茶饮 (trang 082)',
-    },
+    easelCrop: { page: 82, art: ['school', 1], alt: 'Video Tiểu Ngữ: Trà pha chế phong cách Trung Hoa mới — 新中式茶饮 (trang 082)' },
     tones: [
       {
         tone: 1,

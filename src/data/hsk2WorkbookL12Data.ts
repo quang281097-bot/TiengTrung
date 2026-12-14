@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L12_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 12,
-  imageFolder: 'hsk2-wb-lesson12',
   titleZh: '这里比北京冷多了',
   titlePinyin: 'Zhèlǐ bǐ Běijīng lěngduō le',
   titleEn: "It's much colder here than in Beijing",
@@ -172,9 +171,9 @@ export const HSK2_WB_L12_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Dìdi cóngxiǎo jiù bǐ gēge pǎo de kuài.',
         transcriptVi: 'Em trai từ nhỏ đã chạy nhanh hơn anh trai.',
         options: [
-          { key: 'A', crop: { page: 113, x: 18.8, y: 65.2, w: 21.7, h: 9.0, alt: 'Các bạn nhỏ đạp xe trong công viên mùa thu' } },
-          { key: 'B', crop: { page: 113, x: 43.5, y: 65.2, w: 21.7, h: 9.0, alt: 'Hai em nhỏ đùa nghịch bên hồ bơi' } },
-          { key: 'C', crop: { page: 113, x: 68.2, y: 65.2, w: 21.7, h: 9.0, alt: 'Em trai chạy nhanh phía trước anh trai trên cầu gỗ' } },
+          { key: 'A', crop: { page: 113, art: ['workbook12', 1], alt: 'Các bạn nhỏ đạp xe trong công viên mùa thu' } },
+          { key: 'B', crop: { page: 113, art: ['workbook12', 2], alt: 'Hai em nhỏ đùa nghịch bên hồ bơi' } },
+          { key: 'C', crop: { page: 113, art: ['workbook12', 3], alt: 'Em trai chạy nhanh phía trước anh trai trên cầu gỗ' } },
         ],
         correctKey: 'C',
       },
@@ -184,9 +183,9 @@ export const HSK2_WB_L12_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Dàlóu wàimiàn yǒu yì jiā kāfēidiàn, wǒ qǐng nǐ hē bēi kāfēi ba.',
         transcriptVi: 'Bên ngoài tòa nhà có một quán cà phê, tôi mời bạn uống một tách cà phê nhé.',
         options: [
-          { key: 'A', crop: { page: 113, x: 18.8, y: 81.2, w: 21.7, h: 9.0, alt: 'Hai tách cà phê latte nghệ thuật' } },
-          { key: 'B', crop: { page: 113, x: 43.5, y: 81.2, w: 21.7, h: 9.0, alt: 'Hai ly trà sữa trân châu' } },
-          { key: 'C', crop: { page: 113, x: 68.2, y: 81.2, w: 21.7, h: 9.0, alt: 'Ấm trà và hai tách trà nóng' } },
+          { key: 'A', crop: { page: 113, art: ['workbook12', 4], alt: 'Hai tách cà phê latte nghệ thuật' } },
+          { key: 'B', crop: { page: 113, art: ['workbook12', 5], alt: 'Hai ly trà sữa trân châu' } },
+          { key: 'C', crop: { page: 113, art: ['workbook12', 6], alt: 'Ấm trà và hai tách trà nóng' } },
         ],
         correctKey: 'A',
       },
@@ -196,19 +195,19 @@ export const HSK2_WB_L12_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Gōngsī de shìqing bù duō, nǐ kěyǐ xiūxi yíhuìr.',
         transcriptVi: 'Công việc ở công ty không nhiều, bạn có thể nghỉ ngơi một lát.',
         options: [
-          { key: 'A', crop: { page: 114, x: 18.7, y: 8.9, w: 21.7, h: 9.0, alt: 'Đồng nghiệp họp bàn bên bảng trắng' } },
-          { key: 'B', crop: { page: 114, x: 43.5, y: 8.9, w: 21.7, h: 9.0, alt: 'Nhân viên vươn vai nghỉ ngơi bên cửa sổ văn phòng' } },
-          { key: 'C', crop: { page: 114, x: 68.4, y: 8.9, w: 21.7, h: 9.0, alt: 'Các nhân viên làm việc bên máy tính' } },
+          { key: 'A', crop: { page: 114, art: ['workbook12', 7], alt: 'Đồng nghiệp họp bàn bên bảng trắng' } },
+          { key: 'B', crop: { page: 114, art: ['workbook12', 8], alt: 'Nhân viên vươn vai nghỉ ngơi bên cửa sổ văn phòng' } },
+          { key: 'C', crop: { page: 114, art: ['workbook12', 9], alt: 'Các nhân viên làm việc bên máy tính' } },
         ],
         correctKey: 'B',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 114, x: 23.3, y: 44.5, w: 21.7, h: 8.9, alt: 'Phòng ngủ ấm cúng với chiếc giường êm ái' }, captionVi: 'Phòng ngủ ở nhà' },
-      { key: 'B', crop: { page: 114, x: 64.3, y: 44.4, w: 21.7, h: 9.0, alt: 'Bầu trời âm u nhiều mây phía trên thành phố' }, captionVi: 'Trời âm u sắp mưa' },
-      { key: 'C', crop: { page: 114, x: 23.3, y: 56.5, w: 21.7, h: 9.0, alt: 'Người phụ nữ đứng chờ tại ga tàu điện ngầm' }, captionVi: 'Ga tàu điện ngầm' },
-      { key: 'D', crop: { page: 114, x: 64.3, y: 55.5, w: 20.0, h: 11.0, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 114, art: ['workbook12', 10], alt: 'Phòng ngủ ấm cúng với chiếc giường êm ái' }, captionVi: 'Phòng ngủ ở nhà' },
+      { key: 'B', crop: { page: 114, art: ['workbook12', 11], alt: 'Bầu trời âm u nhiều mây phía trên thành phố' }, captionVi: 'Trời âm u sắp mưa' },
+      { key: 'C', crop: { page: 114, art: ['workbook12', 12], alt: 'Người phụ nữ đứng chờ tại ga tàu điện ngầm' }, captionVi: 'Ga tàu điện ngầm' },
+      { key: 'D', crop: { page: 114, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -334,10 +333,10 @@ export const HSK2_WB_L12_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 116–119) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 116, x: 23.3, y: 25.6, w: 21.7, h: 8.9, alt: 'Bầu trời âm u nhiều mây bên mặt hồ' }, captionVi: 'Trời âm u bên hồ' },
-      { key: 'B', crop: { page: 116, x: 64.1, y: 25.4, w: 21.7, h: 8.9, alt: 'Chú chó nhỏ chạy nhanh phía trước cậu bé' }, captionVi: 'Chó con chạy trước cậu bé' },
-      { key: 'C', crop: { page: 116, x: 23.4, y: 37.6, w: 21.7, h: 8.9, alt: 'Người đàn ông đang lái ô tô' }, captionVi: 'Đang lái xe ô tô' },
-      { key: 'D', crop: { page: 116, x: 64.5, y: 36.8, w: 20.5, h: 10.5, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 116, art: ['workbook12', 13], alt: 'Bầu trời âm u nhiều mây bên mặt hồ' }, captionVi: 'Trời âm u bên hồ' },
+      { key: 'B', crop: { page: 116, art: ['workbook12', 14], alt: 'Chú chó nhỏ chạy nhanh phía trước cậu bé' }, captionVi: 'Chó con chạy trước cậu bé' },
+      { key: 'C', crop: { page: 116, art: ['workbook12', 15], alt: 'Người đàn ông đang lái ô tô' }, captionVi: 'Đang lái xe ô tô' },
+      { key: 'D', crop: { page: 116, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

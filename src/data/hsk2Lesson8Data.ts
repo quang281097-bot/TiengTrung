@@ -3,13 +3,10 @@ import {
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -23,7 +20,7 @@ export const HSK2_L8_META: Hsk2LessonMeta = {
   titleVi: 'Tuy bạn quên rồi, nhưng tôi vẫn nhớ',
 };
 
-export const HSK2_L8_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK2_L8_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
 };
 
@@ -971,7 +968,7 @@ export const HSK2_L8_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK2_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '065',
@@ -982,14 +979,7 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài shāngchǎng, Wáng Yīxuě hé Liú Míng zài gòuwù.',
     contextVi: 'Trong trung tâm thương mại, Vương Nhất Tuyết và Lưu Minh đang mua sắm.',
     contextEn: 'In the mall, Wang Yixue and Liu Ming were shopping.',
-    sceneImage: {
-      page: 65,
-      x: 48.8,
-      y: 32.0,
-      w: 41.0,
-      h: 19.4,
-      alt: 'Vương Nhất Tuyết và Lưu Minh cùng xem đồng hồ đeo tay tại trung tâm thương mại',
-    },
+    sceneImage: { page: 65, art: ['sports', 4], alt: 'Vương Nhất Tuyết và Lưu Minh cùng xem đồng hồ đeo tay tại trung tâm thương mại' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1105,14 +1095,7 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài diànyǐngyuàn wàimiàn, Wáng Yīxuě hé Liú Míng zài liáotiānr.',
     contextVi: 'Bên ngoài rạp chiếu phim, Vương Nhất Tuyết và Lưu Minh đang trò chuyện.',
     contextEn: 'Outside the cinema, Wang Yixue and Liu Ming were chatting.',
-    sceneImage: {
-      page: 67,
-      x: 54.3,
-      y: 9.6,
-      w: 35.7,
-      h: 30.3,
-      alt: 'Vương Nhất Tuyết và Lưu Minh đứng trò chuyện và chọn phim đặt vé trên điện thoại ngoài rạp',
-    },
+    sceneImage: { page: 67, art: ['sports', 5], alt: 'Vương Nhất Tuyết và Lưu Minh đứng trò chuyện và chọn phim đặt vé trên điện thoại ngoài rạp' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1230,14 +1213,7 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fànguǎn, Wáng Yīxuě hé Liú Míng zài diǎn cài.',
     contextVi: 'Trong nhà hàng, Vương Nhất Tuyết và Lưu Minh đang gọi món.',
     contextEn: 'At the restaurant, Wang Yixue and Liu Ming were ordering food.',
-    sceneImage: {
-      page: 69,
-      x: 57.7,
-      y: 9.6,
-      w: 32.2,
-      h: 9.5,
-      alt: 'Tại nhà hàng, Lưu Minh tặng Vương Nhất Tuyết hộp quà sinh nhật đựng đồng hồ đeo tay',
-    },
+    sceneImage: { page: 69, art: ['sports', 6], alt: 'Tại nhà hàng, Lưu Minh tặng Vương Nhất Tuyết hộp quà sinh nhật đựng đồng hồ đeo tay' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1372,14 +1348,7 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'Here, “请” means “to treat someone to a meal or something similar”.',
       targetChar: '请',
     },
-    sceneImage: {
-      page: 70,
-      x: 53.7,
-      y: 54.6,
-      w: 26.4,
-      h: 17.2,
-      alt: 'Vương Nhất Tuyết và Lưu Minh trò chuyện vui vẻ trong nhà hàng nhân ngày sinh nhật',
-    },
+    sceneImage: { page: 70, art: ['anniversary', 1], alt: 'Vương Nhất Tuyết và Lưu Minh trò chuyện vui vẻ trong nhà hàng nhân ngày sinh nhật' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1431,7 +1400,7 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK2_L8_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK2_L8_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '072',
   previewStartPage: 72,
   audioTrackLabel: '8-7',
@@ -1538,14 +1507,7 @@ export const HSK2_L8_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '中国人对数字的喜好',
     titleEn: "Chinese People's Preference for Numbers",
     titleVi: 'Quan niệm và sở thích về các con số của người Trung Quốc',
-    easelCrop: {
-      page: 72,
-      x: 15.0,
-      y: 52.1,
-      w: 51.2,
-      h: 22.5,
-      alt: 'Tiểu Ngữ bật mí 8-1: Quan niệm của người Trung Quốc về các con số may mắn 888 (中国人对数字的喜好)',
-    },
+    easelCrop: { page: 72, art: ['anniversary', 2], alt: 'Tiểu Ngữ bật mí 8-1: Quan niệm của người Trung Quốc về các con số may mắn 888 (中国人对数字的喜好)' },
     tones: [
       {
         tone: 1,

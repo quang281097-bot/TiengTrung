@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L2_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 2,
-  imageFolder: 'hsk2-wb-lesson2',
   titleZh: '还是打车去北大吧',
   titlePinyin: 'Háishi dǎchē qù Běidà ba',
   titleEn: "Let's take a taxi to Peking University instead",
@@ -172,9 +171,9 @@ export const HSK2_WB_L2_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Jiàoshì li yǒu shí duō míng xuésheng.',
         transcriptVi: 'Trong phòng học có hơn mười học sinh.',
         options: [
-          { key: 'A', crop: { page: 13, x: 17.6, y: 65.2, w: 22.4, h: 9.2, alt: 'Phòng học có thầy giáo và hơn mười học sinh' } },
-          { key: 'B', crop: { page: 13, x: 42.5, y: 65.2, w: 22.4, h: 9.2, alt: 'Phòng học trống không có người' } },
-          { key: 'C', crop: { page: 13, x: 67.4, y: 65.2, w: 22.4, h: 9.2, alt: 'Các em nhỏ chạy chơi ngoài sân trường' } },
+          { key: 'A', crop: { page: 13, art: ['workbook02', 1], alt: 'Phòng học có thầy giáo và hơn mười học sinh' } },
+          { key: 'B', crop: { page: 13, art: ['workbook02', 2], alt: 'Phòng học trống không có người' } },
+          { key: 'C', crop: { page: 13, art: ['workbook02', 3], alt: 'Các em nhỏ chạy chơi ngoài sân trường' } },
         ],
         correctKey: 'A',
       },
@@ -184,9 +183,9 @@ export const HSK2_WB_L2_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Wǒmen háishi kāichē qù ba.',
         transcriptVi: 'Chúng ta vẫn nên lái xe đi nhé.',
         options: [
-          { key: 'A', crop: { page: 13, x: 17.6, y: 81.2, w: 22.4, h: 9.2, alt: 'Cô gái vẫy gọi xe taxi màu vàng' } },
-          { key: 'B', crop: { page: 13, x: 42.5, y: 81.2, w: 22.4, h: 9.2, alt: 'Xe buýt hai tầng màu đỏ' } },
-          { key: 'C', crop: { page: 13, x: 67.4, y: 81.2, w: 22.4, h: 9.2, alt: 'Người phụ nữ đang lái ô tô' } },
+          { key: 'A', crop: { page: 13, art: ['workbook02', 4], alt: 'Cô gái vẫy gọi xe taxi màu vàng' } },
+          { key: 'B', crop: { page: 13, art: ['workbook02', 5], alt: 'Xe buýt hai tầng màu đỏ' } },
+          { key: 'C', crop: { page: 13, art: ['workbook02', 6], alt: 'Người phụ nữ đang lái ô tô' } },
         ],
         correctKey: 'C',
       },
@@ -196,19 +195,19 @@ export const HSK2_WB_L2_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Wáng lǎoshī de érzi liù suì duō le.',
         transcriptVi: 'Con trai của thầy Vương hơn sáu tuổi rồi.',
         options: [
-          { key: 'A', crop: { page: 14, x: 20.6, y: 9.1, w: 22.2, h: 9.3, alt: 'Ông cụ chạy bộ trong công viên' } },
-          { key: 'B', crop: { page: 14, x: 45.4, y: 9.1, w: 22.2, h: 9.3, alt: 'Thầy giáo đang giảng bài trên lớp' } },
-          { key: 'C', crop: { page: 14, x: 70.2, y: 9.1, w: 22.2, h: 9.3, alt: 'Cậu bé khoảng 6 tuổi đang vẽ tranh ngoài trời' } },
+          { key: 'A', crop: { page: 14, art: ['workbook02', 7], alt: 'Ông cụ chạy bộ trong công viên' } },
+          { key: 'B', crop: { page: 14, art: ['workbook02', 8], alt: 'Thầy giáo đang giảng bài trên lớp' } },
+          { key: 'C', crop: { page: 14, art: ['workbook02', 9], alt: 'Cậu bé khoảng 6 tuổi đang vẽ tranh ngoài trời' } },
         ],
         correctKey: 'C',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 14, x: 25.0, y: 44.3, w: 22.2, h: 9.4, alt: 'Mua vé xem phim trên mạng bằng điện thoại cùng bắp rang bơ' }, captionVi: 'Mua vé xem phim trên mạng' },
-      { key: 'B', crop: { page: 14, x: 66.0, y: 44.3, w: 22.2, h: 9.4, alt: 'Hai người mở cửa bước lên xe taxi' }, captionVi: 'Bắt xe taxi' },
-      { key: 'C', crop: { page: 14, x: 25.0, y: 56.4, w: 22.2, h: 9.4, alt: 'Thầy giáo ngồi làm việc với máy tính trong phòng học' }, captionVi: 'Thầy giáo ở trong phòng học' },
-      { key: 'D', crop: { page: 14, x: 66.2, y: 55.4, w: 21.0, h: 11.4, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 14, art: ['workbook02', 10], alt: 'Mua vé xem phim trên mạng bằng điện thoại cùng bắp rang bơ' }, captionVi: 'Mua vé xem phim trên mạng' },
+      { key: 'B', crop: { page: 14, art: ['workbook02', 11], alt: 'Hai người mở cửa bước lên xe taxi' }, captionVi: 'Bắt xe taxi' },
+      { key: 'C', crop: { page: 14, art: ['workbook02', 12], alt: 'Thầy giáo ngồi làm việc với máy tính trong phòng học' }, captionVi: 'Thầy giáo ở trong phòng học' },
+      { key: 'D', crop: { page: 14, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -334,10 +333,10 @@ export const HSK2_WB_L2_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 016–019) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 16, x: 22.2, y: 25.5, w: 22.0, h: 9.4, alt: 'Cô gái cầm vé xem phim, bắp rang bơ và nước ngọt ở rạp' }, captionVi: 'Đi xem phim ở rạp' },
-      { key: 'B', crop: { page: 16, x: 62.6, y: 25.5, w: 22.0, h: 9.4, alt: 'Phòng học trống không có học sinh' }, captionVi: 'Phòng học trống' },
-      { key: 'C', crop: { page: 16, x: 22.2, y: 37.6, w: 22.0, h: 9.4, alt: 'Hai mẹ con ăn uống tại nhà hàng' }, captionVi: 'Ăn cơm ở nhà hàng' },
-      { key: 'D', crop: { page: 16, x: 63.5, y: 37.0, w: 21.0, h: 10.6, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 16, art: ['workbook02', 13], alt: 'Cô gái cầm vé xem phim, bắp rang bơ và nước ngọt ở rạp' }, captionVi: 'Đi xem phim ở rạp' },
+      { key: 'B', crop: { page: 16, art: ['workbook02', 14], alt: 'Phòng học trống không có học sinh' }, captionVi: 'Phòng học trống' },
+      { key: 'C', crop: { page: 16, art: ['workbook02', 15], alt: 'Hai mẹ con ăn uống tại nhà hàng' }, captionVi: 'Ăn cơm ở nhà hàng' },
+      { key: 'D', crop: { page: 16, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

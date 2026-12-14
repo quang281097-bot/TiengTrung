@@ -3,13 +3,10 @@ import {
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -23,7 +20,7 @@ const HSK2_L12_META: Hsk2LessonMeta = {
   titleVi: 'Ở đây lạnh hơn Bắc Kinh nhiều lắm',
 };
 
-const HSK2_L12_SPEAKERS: Record<string, Hsk2Speaker> = {
+const HSK2_L12_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
 };
 
@@ -645,7 +642,7 @@ const HSK2_L12_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-const HSK2_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
+const HSK2_L12_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '103',
@@ -656,14 +653,7 @@ const HSK2_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fángjiān, Wáng Yīxuě jiēdào Bái Jiāyuè de diànhuà.',
     contextVi: 'Ở trong phòng, Vương Nhất Tuyết nhận được điện thoại của Bạch Gia Nguyệt.',
     contextEn: 'In the room, Wang Yixue was receiving a call from Bai Jiayue.',
-    sceneImage: {
-      page: 103,
-      x: 54.4,
-      y: 35.3,
-      w: 36.0,
-      h: 31.2,
-      alt: 'Vương Nhất Tuyết ngồi trên ghế sofa nghe điện thoại của Bạch Gia Nguyệt (trang 103)',
-    },
+    sceneImage: { page: 103, art: ['health', 5], alt: 'Vương Nhất Tuyết ngồi trên ghế sofa nghe điện thoại của Bạch Gia Nguyệt (trang 103)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -784,14 +774,7 @@ const HSK2_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài kètīng, Wáng Yīxuě gěi Wáng Yīfēi dǎ diànhuà.',
     contextVi: 'Ở phòng khách, Vương Nhất Tuyết gọi điện thoại cho cô Vương Nhất Phi.',
     contextEn: 'In the living room, Wang Yixue was making a call to Wang Yifei.',
-    sceneImage: {
-      page: 105,
-      x: 59.7,
-      y: 34.4,
-      w: 30.3,
-      h: 9.4,
-      alt: 'Hai chú người tuyết đội mũ len trong khung cảnh tuyết rơi mùa đông (trang 105)',
-    },
+    sceneImage: { page: 105, art: ['health', 6], alt: 'Hai chú người tuyết đội mũ len trong khung cảnh tuyết rơi mùa đông (trang 105)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -922,14 +905,7 @@ const HSK2_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fángjiān, Lǐ Wén gěi Bái Jiāyuè dǎ diànhuà.',
     contextVi: 'Ở trong phòng, Lý Văn gọi điện thoại rủ Bạch Gia Nguyệt đi chạy bộ.',
     contextEn: 'In the room, Li Wen was making a call to Bai Jiayue.',
-    sceneImage: {
-      page: 107,
-      x: 22.5,
-      y: 9.6,
-      w: 67.9,
-      h: 19.6,
-      alt: 'Lý Văn và Bạch Gia Nguyệt vui vẻ chạy bộ cùng nhau trên con đường công viên nắng đẹp (trang 107)',
-    },
+    sceneImage: { page: 107, art: ['new-year', 1], alt: 'Lý Văn và Bạch Gia Nguyệt vui vẻ chạy bộ cùng nhau trên con đường công viên nắng đẹp (trang 107)' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1066,14 +1042,7 @@ const HSK2_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'The term “大晴天” means the weather is very sunny.',
       targetChar: '晴',
     },
-    sceneImage: {
-      page: 109,
-      x: 54.0,
-      y: 9.5,
-      w: 46.0,
-      h: 32.8,
-      alt: 'Lý Văn và Bạch Gia Nguyệt mỉm cười chạy bộ cùng nhau trong ngày nắng đẹp (trang 109)',
-    },
+    sceneImage: { page: 109, art: ['new-year', 2], alt: 'Lý Văn và Bạch Gia Nguyệt mỉm cười chạy bộ cùng nhau trong ngày nắng đẹp (trang 109)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1135,7 +1104,7 @@ const HSK2_L12_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-const HSK2_L12_CULTURE_BONUS: Hsk2CultureBonus = {
+const HSK2_L12_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '110–111',
   previewStartPage: 110,
   audioTrackLabel: '12-1',
@@ -1258,14 +1227,7 @@ const HSK2_L12_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '天气表达与10~12课学习小结',
     titleEn: 'Weather Expressions & Lessons 10–12 Learning Summary',
     titleVi: 'Diễn đạt thời tiết & Tổng kết ngữ pháp Bài 10–12',
-    easelCrop: {
-      page: 110,
-      x: 13.4,
-      y: 14.0,
-      w: 70.9,
-      h: 38.8,
-      alt: 'Tranh luyện tập mô tả thời tiết và câu so sánh Bài 12 (trang 110)',
-    },
+    easelCrop: { page: 110, art: 'practice12', alt: 'Tranh luyện tập mô tả thời tiết và câu so sánh Bài 12 (trang 110)' },
     tones: [
       {
         tone: 1,

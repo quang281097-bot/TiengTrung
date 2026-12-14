@@ -4,12 +4,10 @@ import {
   type Hsk1CharacterBreakdown,
   type Hsk1GrammarPoint,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -978,7 +976,7 @@ const HSK2_L4_GRAMMAR_3: Hsk1GrammarPoint = {
   ],
 };
 
-const HSK2_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
+const HSK2_L4_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '030',
@@ -997,14 +995,7 @@ const HSK2_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'To ask about past experience, use “Verb + 过”; negate with “没 + Verb + 过”.',
       targetChar: '过',
     },
-    sceneImage: {
-      page: 30,
-      x: 48.2,
-      y: 33.4,
-      w: 36.2,
-      h: 11.2,
-      alt: 'Vương Nhất Tuyết và Lưu Tiểu Tuyết trò chuyện ở cổng trung tâm thương mại (Trang 030)',
-    },
+    sceneImage: { page: 30, art: ['shopping', 4], alt: 'Vương Nhất Tuyết và Lưu Tiểu Tuyết trò chuyện ở cổng trung tâm thương mại (Trang 030)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1099,14 +1090,7 @@ const HSK2_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'Connect cause and effect with “因为……，所以……” to make your argument more persuasive!',
       targetChar: '因为',
     },
-    sceneImage: {
-      page: 32,
-      x: 43.0,
-      y: 9.8,
-      w: 41.5,
-      h: 14.6,
-      alt: 'Lưu Tiểu Tuyết chọn trang phục màu trắng và màu đỏ tại cửa hàng (Trang 032)',
-    },
+    sceneImage: { page: 32, art: ['shopping', 5], alt: 'Lưu Tiểu Tuyết chọn trang phục màu trắng và màu đỏ tại cửa hàng (Trang 032)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1205,14 +1189,7 @@ const HSK2_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'No need to repeat “书包” every time—just say “红色的、绿色的、黑色的”!',
       targetChar: '的',
     },
-    sceneImage: {
-      page: 33,
-      x: 53.0,
-      y: 57.3,
-      w: 37.0,
-      h: 19.4,
-      alt: 'Các mẫu cặp sách nhiều màu sắc trưng bày trong trung tâm thương mại (Trang 033)',
-    },
+    sceneImage: { page: 33, art: ['shopping', 6], alt: 'Các mẫu cặp sách nhiều màu sắc trưng bày trong trung tâm thương mại (Trang 033)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1310,14 +1287,7 @@ const HSK2_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'This short diary entry weaves all three grammar points of Lesson 4 together!',
       targetChar: '颜色',
     },
-    sceneImage: {
-      page: 29,
-      x: 53.4,
-      y: 50.8,
-      w: 18.0,
-      h: 11.2,
-      alt: 'Minh họa bảng màu sắc phong phú của Bài 4 (Trang 029)',
-    },
+    sceneImage: { page: 29, art: ['visiting', 1], alt: 'Minh họa bảng màu sắc phong phú của Bài 4 (Trang 029)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1381,7 +1351,7 @@ const HSK2_L4_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-const HSK2_L4_CULTURE_BONUS: Hsk2CultureBonus = {
+const HSK2_L4_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '036',
   previewStartPage: 36,
   audioTrackLabel: '4-3',
@@ -1504,14 +1474,7 @@ const HSK2_L4_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '颜色词与“过 / 一 / 不”变调',
     titleEn: 'Colors & Pronunciation Rules in Lesson 4',
     titleVi: '4 màu sắc trọng tâm & Quy tắc thanh nhẹ / biến điệu',
-    easelCrop: {
-      page: 36,
-      x: 12.6,
-      y: 22.2,
-      w: 71.0,
-      h: 36.4,
-      alt: 'Tranh luyện tập mô tả tình huống Bài 4 (Trang 036)',
-    },
+    easelCrop: { page: 36, art: 'practice4', alt: 'Tranh luyện tập mô tả tình huống Bài 4 (Trang 036)' },
     tones: [
       { tone: 1, mark: 'báisè', hanzi: '白色', meaningVi: 'Màu trắng (白色的裤子)' },
       { tone: 2, mark: 'hóngsè', hanzi: '红色', meaningVi: 'Màu đỏ (穿红色的很好看)' },

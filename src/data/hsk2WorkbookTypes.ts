@@ -1,7 +1,4 @@
-import type { CropRect } from './hsk2Types';
-
-export const HSK2_WB_PAGE_WIDTH = 978;
-export const HSK2_WB_PAGE_HEIGHT = 1417.5;
+import type { Hsk2Picture } from './hsk2Art';
 
 export type Hsk2WbRadicalItem = {
   nameZh: string;
@@ -48,13 +45,13 @@ export type Hsk2WbListenPicChoiceItem = {
   transcriptZh: string;
   transcriptPinyin: string;
   transcriptVi: string;
-  options: { key: 'A' | 'B' | 'C'; crop: CropRect }[];
+  options: { key: 'A' | 'B' | 'C'; crop: Hsk2Picture }[];
   correctKey: 'A' | 'B' | 'C';
 };
 
 export type Hsk2WbSharedPic = {
   key: 'A' | 'B' | 'C' | 'D';
-  crop: CropRect;
+  crop: Hsk2Picture;
   captionVi: string;
 };
 
@@ -156,7 +153,6 @@ export type Hsk2WbWriteCharItem = {
 
 export type Hsk2WorkbookLessonData = {
   lessonNumber: number;
-  imageFolder: string;
   titleZh: string;
   titlePinyin: string;
   titleEn: string;

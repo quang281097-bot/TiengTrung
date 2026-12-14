@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L15_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 15,
-  imageFolder: 'hsk2-wb-lesson15',
   titleZh: '我想再去一次中国',
   titlePinyin: 'Wǒ xiǎng zài qù yí cì Zhōngguó',
   titleEn: 'I want to go to China again',
@@ -173,9 +172,9 @@ export const HSK2_WB_L15_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Nǐ kàn, nàlǐ yǒu yì zhī xiǎoniǎo.',
         transcriptVi: 'Bạn nhìn kìa, đằng kia có một chú chim nhỏ.',
         options: [
-          { key: 'A', crop: { page: 143, x: 16.5, y: 65.5, w: 22.0, h: 9.2, alt: 'Chú chó nhỏ ngồi trên bãi cỏ' } },
-          { key: 'B', crop: { page: 143, x: 41.2, y: 65.5, w: 22.0, h: 9.2, alt: 'Chú mèo vàng nằm trên gối' } },
-          { key: 'C', crop: { page: 143, x: 66.0, y: 65.5, w: 22.0, h: 9.2, alt: 'Chú chim nhỏ đậu trên cành cây' } },
+          { key: 'A', crop: { page: 143, art: ['workbook15', 1], alt: 'Chú chó nhỏ ngồi trên bãi cỏ' } },
+          { key: 'B', crop: { page: 143, art: ['workbook15', 2], alt: 'Chú mèo vàng nằm trên gối' } },
+          { key: 'C', crop: { page: 143, art: ['workbook15', 3], alt: 'Chú chim nhỏ đậu trên cành cây' } },
         ],
         correctKey: 'C',
       },
@@ -185,9 +184,9 @@ export const HSK2_WB_L15_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Qǐng dàjiā zài běnzi shang xiěhǎo xìngmíng.',
         transcriptVi: 'Mời mọi người viết rõ họ tên lên cuốn vở.',
         options: [
-          { key: 'A', crop: { page: 143, x: 16.5, y: 81.4, w: 22.0, h: 9.2, alt: 'Cuốn vở ghi họ tên Trần Thiên Trung (陈天中)' } },
-          { key: 'B', crop: { page: 143, x: 41.2, y: 81.4, w: 22.0, h: 9.2, alt: 'Gia đình cùng viết câu đối Tết chữ Xuân (春)' } },
-          { key: 'C', crop: { page: 143, x: 66.0, y: 81.4, w: 22.0, h: 9.2, alt: 'Em nhỏ đang viết trên bảng đen' } },
+          { key: 'A', crop: { page: 143, art: ['workbook15', 4], alt: 'Cuốn vở ghi họ tên Trần Thiên Trung (陈天中)' } },
+          { key: 'B', crop: { page: 143, art: ['workbook15', 5], alt: 'Gia đình cùng viết câu đối Tết chữ Xuân (春)' } },
+          { key: 'C', crop: { page: 143, art: ['workbook15', 6], alt: 'Em nhỏ đang viết trên bảng đen' } },
         ],
         correctKey: 'A',
       },
@@ -197,19 +196,19 @@ export const HSK2_WB_L15_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Dàole jīchǎng, tā kàn shíjiān hái zǎo, jiù zài kāfēidiàn li zuòzhe.',
         transcriptVi: 'Đến sân bay, anh ấy thấy thời gian còn sớm nên ngồi trong quán cà phê.',
         options: [
-          { key: 'A', crop: { page: 144, x: 18.0, y: 9.0, w: 22.0, h: 9.2, alt: 'Cô gái đang chọn sách trong hiệu sách' } },
-          { key: 'B', crop: { page: 144, x: 42.8, y: 9.0, w: 22.0, h: 9.2, alt: 'Kệ bánh mì trong tiệm bánh' } },
-          { key: 'C', crop: { page: 144, x: 67.6, y: 9.0, w: 22.0, h: 9.2, alt: 'Người đàn ông ngồi uống cà phê và nghe điện thoại trong quán cà phê' } },
+          { key: 'A', crop: { page: 144, art: ['workbook15', 7], alt: 'Cô gái đang chọn sách trong hiệu sách' } },
+          { key: 'B', crop: { page: 144, art: ['workbook15', 8], alt: 'Kệ bánh mì trong tiệm bánh' } },
+          { key: 'C', crop: { page: 144, art: ['workbook15', 9], alt: 'Người đàn ông ngồi uống cà phê và nghe điện thoại trong quán cà phê' } },
         ],
         correctKey: 'C',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 144, x: 22.8, y: 44.2, w: 22.0, h: 9.4, alt: 'Cửa sổ máy bay nhìn ra cánh máy bay trên bầu trời' }, captionVi: 'Ngồi máy bay' },
-      { key: 'B', crop: { page: 144, x: 63.6, y: 44.2, w: 22.0, h: 9.4, alt: 'Cổng trường Đại học Bắc Kinh' }, captionVi: 'Đại học Bắc Kinh' },
-      { key: 'C', crop: { page: 144, x: 22.8, y: 56.2, w: 22.0, h: 9.4, alt: 'Chàng trai ngồi buộc dây giày chuẩn bị ra khỏi cửa' }, captionVi: 'Buộc dây giày chuẩn bị ra ngoài' },
-      { key: 'D', crop: { page: 144, x: 63.0, y: 55.0, w: 21.0, h: 11.4, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 144, art: ['workbook15', 10], alt: 'Cửa sổ máy bay nhìn ra cánh máy bay trên bầu trời' }, captionVi: 'Ngồi máy bay' },
+      { key: 'B', crop: { page: 144, art: ['workbook15', 11], alt: 'Cổng trường Đại học Bắc Kinh' }, captionVi: 'Đại học Bắc Kinh' },
+      { key: 'C', crop: { page: 144, art: ['workbook15', 12], alt: 'Chàng trai ngồi buộc dây giày chuẩn bị ra khỏi cửa' }, captionVi: 'Buộc dây giày chuẩn bị ra ngoài' },
+      { key: 'D', crop: { page: 144, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -335,10 +334,10 @@ export const HSK2_WB_L15_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 146–149) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 146, x: 21.6, y: 25.4, w: 22.0, h: 9.4, alt: 'Người đàn ông đeo ba lô băng qua đường đi làm' }, captionVi: 'Ra ngoài đi làm' },
-      { key: 'B', crop: { page: 146, x: 62.4, y: 25.4, w: 22.0, h: 9.4, alt: 'Hộ chiếu, vé máy bay và mô hình máy bay' }, captionVi: 'Hộ chiếu và vé máy bay (xuất ngoại)' },
-      { key: 'C', crop: { page: 146, x: 21.6, y: 37.4, w: 22.0, h: 9.4, alt: 'Mấy chú chim sẻ đậu trên mặt đất' }, captionVi: 'Những chú chim nhỏ' },
-      { key: 'D', crop: { page: 146, x: 63.0, y: 36.8, w: 21.0, h: 10.8, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 146, art: ['workbook15', 13], alt: 'Người đàn ông đeo ba lô băng qua đường đi làm' }, captionVi: 'Ra ngoài đi làm' },
+      { key: 'B', crop: { page: 146, art: ['workbook15', 14], alt: 'Hộ chiếu, vé máy bay và mô hình máy bay' }, captionVi: 'Hộ chiếu và vé máy bay (xuất ngoại)' },
+      { key: 'C', crop: { page: 146, art: ['workbook15', 15], alt: 'Mấy chú chim sẻ đậu trên mặt đất' }, captionVi: 'Những chú chim nhỏ' },
+      { key: 'D', crop: { page: 146, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L11_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 11,
-  imageFolder: 'hsk2-wb-lesson11',
   titleZh: '我最喜欢吃中国菜',
   titlePinyin: 'Wǒ zuì xǐhuan chī Zhōngguó cài',
   titleEn: 'I like Chinese food the most',
@@ -173,9 +172,9 @@ export const HSK2_WB_L11_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Cóng zuótiān kāishǐ, tā de tóu jiù hěn téng.',
         transcriptVi: 'Bắt đầu từ hôm qua, đầu cô ấy đã rất đau rồi.',
         options: [
-          { key: 'A', crop: { page: 103, x: 16.2, y: 65.5, w: 21.6, h: 8.9, alt: 'Người đàn ông bóp cổ vai đau khi ngồi trong xe ô tô' } },
-          { key: 'B', crop: { page: 103, x: 41.0, y: 65.5, w: 21.6, h: 8.9, alt: 'Cô gái ôm đầu tựa tường vì đau đầu' } },
-          { key: 'C', crop: { page: 103, x: 65.8, y: 65.5, w: 21.6, h: 8.9, alt: 'Cô gái dùng khăn giấy xì mũi bị cảm' } },
+          { key: 'A', crop: { page: 103, art: ['workbook11', 1], alt: 'Người đàn ông bóp cổ vai đau khi ngồi trong xe ô tô' } },
+          { key: 'B', crop: { page: 103, art: ['workbook11', 2], alt: 'Cô gái ôm đầu tựa tường vì đau đầu' } },
+          { key: 'C', crop: { page: 103, art: ['workbook11', 3], alt: 'Cô gái dùng khăn giấy xì mũi bị cảm' } },
         ],
         correctKey: 'B',
       },
@@ -185,9 +184,9 @@ export const HSK2_WB_L11_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Yīnwèi xiàzhe dàxuě, suǒyǐ tā zǒu de hěn màn.',
         transcriptVi: 'Bởi vì tuyết đang rơi rất to, nên anh ấy đi rất chậm.',
         options: [
-          { key: 'A', crop: { page: 103, x: 16.2, y: 81.5, w: 21.6, h: 8.9, alt: 'Người cầm ô đỏ đi dưới trời mưa' } },
-          { key: 'B', crop: { page: 103, x: 41.0, y: 81.5, w: 21.6, h: 8.9, alt: 'Người đi bộ chậm rãi giữa trời tuyết rơi dày' } },
-          { key: 'C', crop: { page: 103, x: 65.8, y: 81.5, w: 21.6, h: 8.9, alt: 'Người mặc áo đỏ đạp xe trong sương mưa' } },
+          { key: 'A', crop: { page: 103, art: ['workbook11', 4], alt: 'Người cầm ô đỏ đi dưới trời mưa' } },
+          { key: 'B', crop: { page: 103, art: ['workbook11', 5], alt: 'Người đi bộ chậm rãi giữa trời tuyết rơi dày' } },
+          { key: 'C', crop: { page: 103, art: ['workbook11', 6], alt: 'Người mặc áo đỏ đạp xe trong sương mưa' } },
         ],
         correctKey: 'B',
       },
@@ -197,19 +196,19 @@ export const HSK2_WB_L11_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Pǎobù, yóuyǒng shénmede wǒ dōu xǐhuan, dàn wǒ zuì xǐhuan tī qiú.',
         transcriptVi: 'Chạy bộ, bơi lội các thứ tôi đều thích, nhưng tôi thích đá bóng nhất.',
         options: [
-          { key: 'A', crop: { page: 104, x: 19.3, y: 9.2, w: 21.8, h: 9.0, alt: 'Cô giáo hướng dẫn hai bé gái vẽ tranh' } },
-          { key: 'B', crop: { page: 104, x: 44.1, y: 9.2, w: 21.8, h: 9.0, alt: 'Cô gái đeo tai nghe nghe nhạc ngoài trời' } },
-          { key: 'C', crop: { page: 104, x: 69.0, y: 9.2, w: 21.8, h: 9.0, alt: 'Chơi đá bóng trên sân cỏ' } },
+          { key: 'A', crop: { page: 104, art: ['workbook11', 7], alt: 'Cô giáo hướng dẫn hai bé gái vẽ tranh' } },
+          { key: 'B', crop: { page: 104, art: ['workbook11', 8], alt: 'Cô gái đeo tai nghe nghe nhạc ngoài trời' } },
+          { key: 'C', crop: { page: 104, art: ['workbook11', 9], alt: 'Chơi đá bóng trên sân cỏ' } },
         ],
         correctKey: 'C',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 104, x: 24.0, y: 44.6, w: 21.6, h: 9.0, alt: 'Nam sinh ngồi trong lớp ôm trán mệt mỏi' }, captionVi: 'Không khỏe, ngồi nghỉ trong lớp' },
-      { key: 'B', crop: { page: 104, x: 64.7, y: 44.6, w: 21.6, h: 9.0, alt: 'Chàng trai chạy bộ ngoài trời mưa' }, captionVi: 'Chạy bộ dưới mưa' },
-      { key: 'C', crop: { page: 104, x: 24.0, y: 56.6, w: 21.6, h: 9.0, alt: 'Hộp đựng các loại thuốc viên trên bàn' }, captionVi: 'Hộp thuốc trên bàn' },
-      { key: 'D', crop: { page: 104, x: 65.5, y: 55.6, w: 19.5, h: 11.4, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 104, art: ['workbook11', 10], alt: 'Nam sinh ngồi trong lớp ôm trán mệt mỏi' }, captionVi: 'Không khỏe, ngồi nghỉ trong lớp' },
+      { key: 'B', crop: { page: 104, art: ['workbook11', 11], alt: 'Chàng trai chạy bộ ngoài trời mưa' }, captionVi: 'Chạy bộ dưới mưa' },
+      { key: 'C', crop: { page: 104, art: ['workbook11', 12], alt: 'Hộp đựng các loại thuốc viên trên bàn' }, captionVi: 'Hộp thuốc trên bàn' },
+      { key: 'D', crop: { page: 104, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -335,10 +334,10 @@ export const HSK2_WB_L11_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 106–109) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 106, x: 25.5, y: 25.8, w: 21.6, h: 9.0, alt: 'Xe ô tô chạy chậm trên con đường phủ đầy tuyết' }, captionVi: 'Xe chạy trên đường tuyết' },
-      { key: 'B', crop: { page: 106, x: 66.0, y: 25.8, w: 21.6, h: 9.0, alt: 'Cô gái ngồi ôm má tỏ vẻ đau đớn trên sofa' }, captionVi: 'Vẫn thấy đau sau khi uống thuốc' },
-      { key: 'C', crop: { page: 106, x: 25.5, y: 37.8, w: 21.6, h: 9.0, alt: 'Chiếc đồng hồ đeo tay mặt đen sang trọng' }, captionVi: 'Đồng hồ đeo tay' },
-      { key: 'D', crop: { page: 106, x: 67.2, y: 37.2, w: 19.5, h: 10.6, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 106, art: ['workbook11', 13], alt: 'Xe ô tô chạy chậm trên con đường phủ đầy tuyết' }, captionVi: 'Xe chạy trên đường tuyết' },
+      { key: 'B', crop: { page: 106, art: ['workbook11', 14], alt: 'Cô gái ngồi ôm má tỏ vẻ đau đớn trên sofa' }, captionVi: 'Vẫn thấy đau sau khi uống thuốc' },
+      { key: 'C', crop: { page: 106, art: ['workbook11', 15], alt: 'Chiếc đồng hồ đeo tay mặt đen sang trọng' }, captionVi: 'Đồng hồ đeo tay' },
+      { key: 'D', crop: { page: 106, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

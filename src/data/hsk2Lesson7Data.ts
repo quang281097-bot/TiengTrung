@@ -4,13 +4,10 @@ import {
   type Hsk1CharacterBreakdown,
   type Hsk1GrammarPoint,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -24,7 +21,7 @@ export const HSK2_L7_META: Hsk2LessonMeta = {
   titleVi: 'Anh ấy chơi bóng rổ rất giỏi',
 };
 
-export const HSK2_L7_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK2_L7_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
 };
 
@@ -885,7 +882,7 @@ const HSK2_L7_GRAMMAR_3: Hsk1GrammarPoint = {
   ],
 };
 
-export const HSK2_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK2_L7_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '057',
@@ -905,14 +902,7 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
         '“一……就……” shows that he rushes out immediately after class ends, and “往外” specifies the direction!',
       targetChar: '往',
     },
-    sceneImage: {
-      page: 57,
-      x: 54.6,
-      y: 35.1,
-      w: 36.0,
-      h: 19.5,
-      alt: 'Một sinh viên đang dẫn bóng chơi bóng rổ trên sân ngoài trời (Trang 057)',
-    },
+    sceneImage: { page: 57, art: ['birthday', 6], alt: 'Một sinh viên đang dẫn bóng chơi bóng rổ trên sân ngoài trời (Trang 057)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -991,14 +981,7 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài xiàoyuán, Ānnī hé Chén Tiānzhōng biān zǒu biān liáo.',
     contextVi: 'Trong khuôn viên trường, An Ni và Trần Thiên Trung vừa đi vừa trò chuyện.',
     contextEn: 'On campus, Annie and Chen Tianzhong were chatting as they walked.',
-    sceneImage: {
-      page: 59,
-      x: 50.0,
-      y: 9.5,
-      w: 39.8,
-      h: 18.5,
-      alt: 'Các cầu thủ đang tranh bóng đá trên sân cỏ xanh (Trang 059)',
-    },
+    sceneImage: { page: 59, art: ['sports', 1], alt: 'Các cầu thủ đang tranh bóng đá trên sân cỏ xanh (Trang 059)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1094,14 +1077,7 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
         '“游泳” is a separable verb, so repeat “游” before “得”: “游泳游得不快”!',
       targetChar: '游',
     },
-    sceneImage: {
-      page: 56,
-      x: 28.7,
-      y: 53.3,
-      w: 36.4,
-      h: 11.3,
-      alt: 'Hai môn thể thao trọng tâm của Bài khóa 3: chạy bộ (跑步) và bơi lội (游泳) (Trang 056)',
-    },
+    sceneImage: { page: 56, art: 'runningSwimming', alt: 'Hai môn thể thao trọng tâm của Bài khóa 3: chạy bộ (跑步) và bơi lội (游泳) (Trang 056)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1199,14 +1175,7 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
         'This short diary entry packs “从……开始”, three complements of state, and “一……就……” into four clean sentences!',
       targetChar: '爱好',
     },
-    sceneImage: {
-      page: 56,
-      x: 9.8,
-      y: 53.3,
-      w: 74.2,
-      h: 11.3,
-      alt: 'Bốn môn thể thao quen thuộc trong Bài 7: bóng rổ, chạy bộ, bơi lội và bóng đá (Trang 056)',
-    },
+    sceneImage: { page: 56, art: 'sportsOverview', alt: 'Bốn môn thể thao quen thuộc trong Bài 7: bóng rổ, chạy bộ, bơi lội và bóng đá (Trang 056)' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -1270,7 +1239,7 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK2_L7_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK2_L7_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '063',
   previewStartPage: 63,
   audioTrackLabel: '7-7',
@@ -1397,14 +1366,7 @@ export const HSK2_L7_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '常用运动动词搭配与“一 / 不 / 得”读音',
     titleEn: 'Sports Collocations & Pronunciation Rules in Lesson 7',
     titleVi: 'Góc mở rộng Bài 07: Động từ đi kèm môn thể thao & Quy tắc biến điệu',
-    easelCrop: {
-      page: 63,
-      x: 18.6,
-      y: 13.7,
-      w: 71.2,
-      h: 35.6,
-      alt: 'Tranh luyện tập mô tả sở thích và hoạt động Bài 7 (Trang 063)',
-    },
+    easelCrop: { page: 63, art: 'practice7', alt: 'Tranh luyện tập mô tả sở thích và hoạt động Bài 7 (Trang 063)' },
     tones: [
       {
         tone: 1,

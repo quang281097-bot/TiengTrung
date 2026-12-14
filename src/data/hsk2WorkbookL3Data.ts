@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L3_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 3,
-  imageFolder: 'hsk2-wb-lesson3',
   titleZh: '我想去西安旅游',
   titlePinyin: 'Wǒ xiǎng qù Xī’ān lǚyóu',
   titleEn: "I want to visit Xi'an",
@@ -173,9 +172,9 @@ export const HSK2_WB_L3_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Bàba huílái hòu hé érzi yìqǐ kàn diànshì.',
         transcriptVi: 'Sau khi bố về thì cùng con trai xem tivi.',
         options: [
-          { key: 'A', crop: { page: 23, x: 17.8, y: 65.3, w: 22.2, h: 9.2, alt: 'Hai bố con chơi xếp khối gỗ trên sàn' } },
-          { key: 'B', crop: { page: 23, x: 42.6, y: 65.3, w: 22.2, h: 9.2, alt: 'Hai bố con cùng nấu ăn trong bếp' } },
-          { key: 'C', crop: { page: 23, x: 67.4, y: 65.3, w: 22.2, h: 9.2, alt: 'Hai bố con ngồi cùng nhau xem tivi' } },
+          { key: 'A', crop: { page: 23, art: ['workbook03', 1], alt: 'Hai bố con chơi xếp khối gỗ trên sàn' } },
+          { key: 'B', crop: { page: 23, art: ['workbook03', 2], alt: 'Hai bố con cùng nấu ăn trong bếp' } },
+          { key: 'C', crop: { page: 23, art: ['workbook03', 3], alt: 'Hai bố con ngồi cùng nhau xem tivi' } },
         ],
         correctKey: 'C',
       },
@@ -185,9 +184,9 @@ export const HSK2_WB_L3_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Píngguǒ dōu xǐ hǎo le, nǐ xiǎng chī jiù zìjǐ ná.',
         transcriptVi: 'Táo đều rửa sạch rồi, bạn muốn ăn thì cứ tự lấy nhé.',
         options: [
-          { key: 'A', crop: { page: 23, x: 17.8, y: 81.3, w: 22.2, h: 9.2, alt: 'Người đàn ông bê thùng táo lên xe' } },
-          { key: 'B', crop: { page: 23, x: 42.6, y: 81.3, w: 22.2, h: 9.2, alt: 'Đĩa táo đỏ đã rửa sạch' } },
-          { key: 'C', crop: { page: 23, x: 67.4, y: 81.3, w: 22.2, h: 9.2, alt: 'Đôi nam nữ chọn mua táo trong siêu thị' } },
+          { key: 'A', crop: { page: 23, art: ['workbook03', 4], alt: 'Người đàn ông bê thùng táo lên xe' } },
+          { key: 'B', crop: { page: 23, art: ['workbook03', 5], alt: 'Đĩa táo đỏ đã rửa sạch' } },
+          { key: 'C', crop: { page: 23, art: ['workbook03', 6], alt: 'Đôi nam nữ chọn mua táo trong siêu thị' } },
         ],
         correctKey: 'B',
       },
@@ -197,19 +196,19 @@ export const HSK2_WB_L3_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Tā jīntiān bù xiǎng chūqù, xiǎng zài jiā xiūxi xiūxi.',
         transcriptVi: 'Hôm nay anh ấy không muốn ra ngoài, muốn ở nhà nghỉ ngơi một chút.',
         options: [
-          { key: 'A', crop: { page: 24, x: 17.8, y: 8.8, w: 22.2, h: 9.3, alt: 'Người đàn ông nằm nghỉ trên ghế sofa ở nhà' } },
-          { key: 'B', crop: { page: 24, x: 42.5, y: 8.8, w: 22.2, h: 9.3, alt: 'Hai người ngủ nghỉ trong xe ô tô' } },
-          { key: 'C', crop: { page: 24, x: 67.3, y: 8.8, w: 22.2, h: 9.3, alt: 'Người đàn ông vươn vai khi cắm trại trên núi' } },
+          { key: 'A', crop: { page: 24, art: ['workbook03', 7], alt: 'Người đàn ông nằm nghỉ trên ghế sofa ở nhà' } },
+          { key: 'B', crop: { page: 24, art: ['workbook03', 8], alt: 'Hai người ngủ nghỉ trong xe ô tô' } },
+          { key: 'C', crop: { page: 24, art: ['workbook03', 9], alt: 'Người đàn ông vươn vai khi cắm trại trên núi' } },
         ],
         correctKey: 'A',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 24, x: 23.0, y: 44.2, w: 22.0, h: 9.4, alt: 'Gia đình chuẩn bị ăn cơm, người bố đứng rửa tay ở bồn bếp' }, captionVi: 'Rửa tay chuẩn bị ăn cơm' },
-      { key: 'B', crop: { page: 24, x: 63.2, y: 44.2, w: 22.2, h: 9.4, alt: 'Cô gái cầm micro hát cùng bạn bè' }, captionVi: 'Đi hát cùng bạn bè' },
-      { key: 'C', crop: { page: 24, x: 22.2, y: 56.3, w: 22.2, h: 9.4, alt: 'Người bố mặc vest dắt con gái đi học' }, captionVi: 'Bố đưa con đi học' },
-      { key: 'D', crop: { page: 24, x: 63.2, y: 55.3, w: 21.0, h: 11.4, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 24, art: ['workbook03', 10], alt: 'Gia đình chuẩn bị ăn cơm, người bố đứng rửa tay ở bồn bếp' }, captionVi: 'Rửa tay chuẩn bị ăn cơm' },
+      { key: 'B', crop: { page: 24, art: ['workbook03', 11], alt: 'Cô gái cầm micro hát cùng bạn bè' }, captionVi: 'Đi hát cùng bạn bè' },
+      { key: 'C', crop: { page: 24, art: ['workbook03', 12], alt: 'Người bố mặc vest dắt con gái đi học' }, captionVi: 'Bố đưa con đi học' },
+      { key: 'D', crop: { page: 24, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -335,10 +334,10 @@ export const HSK2_WB_L3_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 026–029) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 26, x: 23.0, y: 25.0, w: 22.2, h: 9.4, alt: 'Cô gái vươn vai vui vẻ trước máy tính sau khi làm xong việc' }, captionVi: 'Làm xong công việc' },
-      { key: 'B', crop: { page: 26, x: 63.8, y: 25.0, w: 22.2, h: 9.4, alt: 'Đôi tay đang rửa dưới vòi nước bồn rửa mặt' }, captionVi: 'Rửa tay' },
-      { key: 'C', crop: { page: 26, x: 23.0, y: 37.1, w: 22.2, h: 9.4, alt: 'Hai người xem thực đơn chọn món tại nhà hàng' }, captionVi: 'Xem thực đơn chọn món' },
-      { key: 'D', crop: { page: 26, x: 64.5, y: 36.6, w: 21.0, h: 10.6, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 26, art: ['workbook03', 13], alt: 'Cô gái vươn vai vui vẻ trước máy tính sau khi làm xong việc' }, captionVi: 'Làm xong công việc' },
+      { key: 'B', crop: { page: 26, art: ['workbook03', 14], alt: 'Đôi tay đang rửa dưới vòi nước bồn rửa mặt' }, captionVi: 'Rửa tay' },
+      { key: 'C', crop: { page: 26, art: ['workbook03', 15], alt: 'Hai người xem thực đơn chọn món tại nhà hàng' }, captionVi: 'Xem thực đơn chọn món' },
+      { key: 'D', crop: { page: 26, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

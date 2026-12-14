@@ -871,14 +871,7 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
       nameVi: 'Ông nội Lưu',
       roleVi: 'Bố của bác sĩ Lưu Minh, ông nội của Tiểu Tuyết và Tiểu Minh',
       voiceIndex: 1,
-      avatarCrop: {
-        page: 40,
-        x: 10.0,
-        y: 61.3,
-        w: 4.2,
-        h: 2.9,
-        alt: 'Ông nội Lưu (刘爷爷)',
-      },
+      avatarCrop: { page: 40, art: ['practice-b', 11], alt: 'Ông nội Lưu (刘爷爷)' },
     },
     'jiayue-annie': {
       id: 'jiayue-annie',
@@ -887,14 +880,7 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
       nameVi: 'Bạch Gia Nguyệt & An Ni',
       roleVi: 'Hai bạn sinh viên cùng chào hỏi ông bà chủ nhà',
       voiceIndex: 0,
-      avatarCrop: {
-        page: 40,
-        x: 10.0,
-        y: 46.2,
-        w: 8.8,
-        h: 2.9,
-        alt: 'Bạch Gia Nguyệt & An Ni (白家月、安妮)',
-      },
+      avatarCrop: { page: 40, art: 'classmates', alt: 'Bạch Gia Nguyệt & An Ni (白家月、安妮)' },
     },
   },
   objectives: [
@@ -940,14 +926,7 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
           '“来” indicates movement toward the speaker, while “去” indicates movement away from the speaker.',
         targetChar: '下来 / 下去',
       },
-      sceneImage: {
-        page: 38,
-        x: 51.6,
-        y: 31.3,
-        w: 32.2,
-        h: 20.2,
-        alt: 'An Ni đứng dưới sảnh khách sạn gọi điện thoại cho Bạch Gia Nguyệt (课文 1)',
-      },
+      sceneImage: { page: 38, art: ['visiting', 2], alt: 'An Ni đứng dưới sảnh khách sạn gọi điện thoại cho Bạch Gia Nguyệt (课文 1)' },
       layoutStyle: 'side-by-side',
       turns: [
         {
@@ -1099,14 +1078,7 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
       contextPinyin: 'Zài Wáng Yīxuě jiā, Bái Jiāyuè hé Ānnī lái zuòkè.',
       contextVi: 'Tại nhà Vương Nhất Tuyết, Bạch Gia Nguyệt và An Ni đến chơi (làm khách).',
       contextEn: 'Bai Jiayue and Annie were visiting Wang Yixue at home.',
-      sceneImage: {
-        page: 40,
-        x: 53.0,
-        y: 33.4,
-        w: 30.8,
-        h: 19.7,
-        alt: 'Vương Nhất Tuyết đón Bạch Gia Nguyệt, An Ni và giới thiệu ông bà nội của các cháu (课文 2)',
-      },
+      sceneImage: { page: 40, art: ['visiting', 3], alt: 'Vương Nhất Tuyết đón Bạch Gia Nguyệt, An Ni và giới thiệu ông bà nội của các cháu (课文 2)' },
       layoutStyle: 'side-by-side',
       turns: [
         {
@@ -1256,14 +1228,7 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
       contextPinyin: 'Zài Wáng Yīxuě jiā, Bái Jiāyuè hé Ānnī zài chīfàn.',
       contextVi: 'Tại nhà Vương Nhất Tuyết, Bạch Gia Nguyệt và An Ni đang dùng bữa.',
       contextEn: "At Wang Yixue's home, Bai Jiayue and Annie were having a meal.",
-      sceneImage: {
-        page: 42,
-        x: 50.8,
-        y: 34.5,
-        w: 33.0,
-        h: 12.1,
-        alt: 'Gia đình Vương Nhất Tuyết quây quần ăn cơm và uống trà sữa cùng Bạch Gia Nguyệt và An Ni (课文 3)',
-      },
+      sceneImage: { page: 42, art: ['visiting', 4], alt: 'Gia đình Vương Nhất Tuyết quây quần ăn cơm và uống trà sữa cùng Bạch Gia Nguyệt và An Ni (课文 3)' },
       layoutStyle: 'side-by-side',
       turns: [
         {
@@ -1388,14 +1353,7 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
       contextPinyin: 'Zài bīnguǎn, Bái Jiāyuè gěi Lǐ Wén fā xìnxī.',
       contextVi: 'Ở khách sạn, Bạch Gia Nguyệt nhắn tin kể lại cho Lý Văn.',
       contextEn: 'At the hotel, Bai Jiayue was sending a message to Li Wen.',
-      sceneImage: {
-        page: 37,
-        x: 53.9,
-        y: 51.4,
-        w: 17.3,
-        h: 9.1,
-        alt: 'Khách sạn (酒店) — nơi Bạch Gia Nguyệt đi bộ trở về và nhắn tin cho Lý Văn (课文 4)',
-      },
+      sceneImage: { page: 37, art: ['visiting', 5], alt: 'Khách sạn (酒店) — nơi Bạch Gia Nguyệt đi bộ trở về và nhắn tin cho Lý Văn (课文 4)' },
       layoutStyle: 'side-by-side',
       turns: [
         {
@@ -1548,14 +1506,7 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
       titleZh: '中国人打招呼的方式',
       titleEn: 'The Way Chinese People Greet Each Other',
       titleVi: 'Cách chào hỏi & xưng hô của người Trung Quốc',
-      easelCrop: {
-        page: 45,
-        x: 15.8,
-        y: 51.5,
-        w: 51.3,
-        h: 22.8,
-        alt: '小语的彩蛋 5-1：中国人打招呼的方式 (The Way Chinese People Greet Each Other)',
-      },
+      easelCrop: { page: 45, art: ['visiting', 6], alt: '小语的彩蛋 5-1：中国人打招呼的方式 (The Way Chinese People Greet Each Other)' },
       tones: [
         { tone: 1, mark: 'Chào thân mật', hanzi: '快进来！', meaningVi: 'Mau vào đây! (Chủ nhà niềm nở đón khách vào cửa)' },
         { tone: 2, mark: 'Xưng hô trưởng bối', hanzi: '刘爷爷、奶奶好！', meaningVi: 'Cháu chào ông Lưu, bà nội! (Gọi Họ + vai vế để bày tỏ tôn kính)' },

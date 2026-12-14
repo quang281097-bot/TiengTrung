@@ -1,3 +1,4 @@
+import type { Hsk2Picture } from './hsk2Art';
 import type { CropRect, Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
 import type { Hsk1GrammarPoint } from './hsk1Lesson3Data';
 import type { QuizItem } from './practiceData';
@@ -31,14 +32,15 @@ export const HSK2_OFFICIAL_RESOURCES = {
   audioHubUrl: 'https://www.baulchino.com/new-hsk-audios-2026#hsk-2',
 } as const;
 
-export type Hsk2Speaker = {
+// HSK 3 cũng dùng các kiểu này với tọa độ trên trang sách. HSK 2 truyền Hsk2Picture.
+export type Hsk2Speaker<Picture = CropRect> = {
   id: string;
   nameZh: string;
   namePinyin: string;
   nameVi: string;
   roleVi: string;
   voiceIndex: number;
-  avatarCrop?: CropRect;
+  avatarCrop?: Picture;
 };
 
 export type Hsk2Turn = {
@@ -52,7 +54,7 @@ export type Hsk2Turn = {
   highlightNoteVi?: string;
 };
 
-export type Hsk2TextSlide = {
+export type Hsk2TextSlide<Picture = CropRect> = {
   textNumber: 1 | 2 | 3 | 4;
   isNarrative?: boolean;
   pageNumber: string;
@@ -70,7 +72,7 @@ export type Hsk2TextSlide = {
     meaningEn: string;
     targetChar: string;
   };
-  sceneImage: CropRect;
+  sceneImage: Picture;
   layoutStyle: 'side-by-side' | 'top-banner';
   turns: Hsk2Turn[];
   vocabIds: string[];
@@ -92,7 +94,7 @@ export type Hsk2PracticeLine = {
   words: { hanzi: string; pinyin: string; tone: number }[];
 };
 
-export type Hsk2CultureBonus = {
+export type Hsk2CultureBonus<Picture = CropRect> = {
   pageNumber: string;
   previewStartPage?: number;
   audioTrackLabel: string;
@@ -110,7 +112,7 @@ export type Hsk2CultureBonus = {
     titleZh: string;
     titleEn: string;
     titleVi: string;
-    easelCrop: CropRect;
+    easelCrop: Picture;
     tones: { tone: number; mark: string; hanzi: string; meaningVi: string }[];
     sandhiRule: {
       titleVi: string;
@@ -158,12 +160,12 @@ export type Hsk2LessonBundle = {
   pages: number[];
   exercisePage?: number;
   meta: Hsk2LessonMeta;
-  tipAvatarCrop: CropRect;
-  speakers: Record<string, Hsk2Speaker>;
+  tipAvatarCrop: Hsk2Picture;
+  speakers: Record<string, Hsk2Speaker<Hsk2Picture>>;
   objectives: Hsk2Objective[];
-  textSlides: Hsk2TextSlide[];
+  textSlides: Hsk2TextSlide<Hsk2Picture>[];
   vocabulary: Hsk1VocabEntry[];
-  cultureBonus: Hsk2CultureBonus;
+  cultureBonus: Hsk2CultureBonus<Hsk2Picture>;
   quiz: QuizItem[];
   slideMeta: Hsk2SlideMeta[];
 };
@@ -178,20 +180,10 @@ export type Hsk2CatalogEntry = {
   grammarSummaryVi: string;
 };
 
-/**
- * Ảnh chân dung nhân vật chuẩn từ trang VII (-1) & VIII (-2) giáo trình 《新HSK教程 2》
- * (public/lessons/hsk2-common/page-vii.jpg & page-viii.jpg)
- */
-export const HSK2_XIAOYU_AVATAR_CROP: CropRect = {
-  page: -1,
-  x: 15.6,
-  y: 53.8,
-  w: 10.2,
-  h: 7.2,
-  alt: 'Trợ lý AI Tiểu Ngữ (AI小语)',
-};
+// Giữ số trang để tra cứu. Chân dung dùng chung bảng nhân vật của HSK 1.
+export const HSK2_XIAOYU_AVATAR_CROP: Hsk2Picture = { page: -1, art: ['cast', 16], alt: 'Trợ lý AI Tiểu Ngữ (AI小语)' };
 
-export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker<Hsk2Picture>> = {
   'ai-xiaoyu': {
     id: 'ai-xiaoyu',
     nameZh: 'AI小语',
@@ -208,7 +200,7 @@ export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Cô Vương Nhất Phi',
     roleVi: 'Giáo viên tiếng Trung giảng dạy ở nước ngoài',
     voiceIndex: 0,
-    avatarCrop: { page: -1, x: 15.6, y: 71.5, w: 10.2, h: 7.2, alt: 'Cô Vương Nhất Phi (王一飞)' },
+    avatarCrop: { page: -1, art: ['cast', 15], alt: 'Cô Vương Nhất Phi (王一飞)' },
   },
   'bai-jiayue': {
     id: 'bai-jiayue',
@@ -217,7 +209,7 @@ export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Bạch Gia Nguyệt',
     roleVi: 'Sinh viên người Pháp học tiếng Trung',
     voiceIndex: 0,
-    avatarCrop: { page: -1, x: 15.6, y: 81.2, w: 10.2, h: 7.2, alt: 'Bạch Gia Nguyệt (白家月)' },
+    avatarCrop: { page: -1, art: ['cast', 2], alt: 'Bạch Gia Nguyệt (白家月)' },
   },
   annie: {
     id: 'annie',
@@ -226,7 +218,7 @@ export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'An Ni (Annie)',
     roleVi: 'Sinh viên người Canada học tiếng Trung',
     voiceIndex: 0,
-    avatarCrop: { page: -2, x: 9.2, y: 7.6, w: 10.2, h: 7.2, alt: 'An Ni (安妮)' },
+    avatarCrop: { page: -2, art: ['cast', 4], alt: 'An Ni (安妮)' },
   },
   'chen-tianzhong': {
     id: 'chen-tianzhong',
@@ -235,7 +227,7 @@ export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Trần Thiên Trung',
     roleVi: 'Sinh viên người Thái Lan học tiếng Trung',
     voiceIndex: 1,
-    avatarCrop: { page: -2, x: 9.2, y: 17.0, w: 10.2, h: 7.2, alt: 'Trần Thiên Trung (陈天中)' },
+    avatarCrop: { page: -2, art: ['cast', 1], alt: 'Trần Thiên Trung (陈天中)' },
   },
   'li-wen': {
     id: 'li-wen',
@@ -244,7 +236,7 @@ export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Lý Văn',
     roleVi: 'Du học sinh Trung Quốc ngành Y',
     voiceIndex: 1,
-    avatarCrop: { page: -2, x: 9.2, y: 26.2, w: 10.2, h: 7.2, alt: 'Lý Văn (李文)' },
+    avatarCrop: { page: -2, art: ['cast', 3], alt: 'Lý Văn (李文)' },
   },
   'wang-yixue': {
     id: 'wang-yixue',
@@ -253,7 +245,7 @@ export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Vương Nhất Tuyết',
     roleVi: 'Chị họ của cô Vương Nhất Phi ở Bắc Kinh',
     voiceIndex: 0,
-    avatarCrop: { page: -2, x: 9.2, y: 46.8, w: 10.2, h: 7.2, alt: 'Vương Nhất Tuyết (王一雪)' },
+    avatarCrop: { page: -2, art: ['cast', 5], alt: 'Vương Nhất Tuyết (王一雪)' },
   },
   'liu-ming': {
     id: 'liu-ming',
@@ -262,7 +254,7 @@ export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Lưu Minh',
     roleVi: 'Bác sĩ ở Bắc Kinh, chồng chị Vương Nhất Tuyết',
     voiceIndex: 1,
-    avatarCrop: { page: -2, x: 9.2, y: 56.1, w: 10.2, h: 7.2, alt: 'Bác sĩ Lưu Minh (刘明)' },
+    avatarCrop: { page: -2, art: ['cast', 6], alt: 'Bác sĩ Lưu Minh (刘明)' },
   },
   'liu-xiaoxue': {
     id: 'liu-xiaoxue',
@@ -271,7 +263,7 @@ export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Lưu Tiểu Tuyết',
     roleVi: 'Con gái 13 tuổi của Lưu Minh và Vương Nhất Tuyết',
     voiceIndex: 0,
-    avatarCrop: { page: -2, x: 9.2, y: 63.7, w: 10.2, h: 7.2, alt: 'Lưu Tiểu Tuyết (刘小雪)' },
+    avatarCrop: { page: -2, art: ['cast', 8], alt: 'Lưu Tiểu Tuyết (刘小雪)' },
   },
   'liu-xiaoming': {
     id: 'liu-xiaoming',
@@ -280,7 +272,7 @@ export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Lưu Tiểu Minh',
     roleVi: 'Con trai 6 tuổi của Lưu Minh và Vương Nhất Tuyết',
     voiceIndex: 1,
-    avatarCrop: { page: -2, x: 9.2, y: 71.4, w: 10.2, h: 7.2, alt: 'Lưu Tiểu Minh (刘小明)' },
+    avatarCrop: { page: -2, art: ['cast', 9], alt: 'Lưu Tiểu Minh (刘小明)' },
   },
   'yang-tongle': {
     id: 'yang-tongle',
@@ -289,7 +281,7 @@ export const HSK2_SHARED_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Dương Đồng Lạc',
     roleVi: 'Đồng nghiệp của Vương Nhất Tuyết, bạn trai cô Vương Nhất Phi',
     voiceIndex: 1,
-    avatarCrop: { page: -2, x: 9.2, y: 79.8, w: 10.2, h: 7.2, alt: 'Dương Đồng Lạc (杨同乐)' },
+    avatarCrop: { page: -2, art: ['cast', 7], alt: 'Dương Đồng Lạc (杨同乐)' },
   },
   narrator: {
     id: 'narrator',

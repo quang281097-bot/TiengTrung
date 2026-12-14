@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L13_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 13,
-  imageFolder: 'hsk2-wb-lesson13',
   titleZh: '我们爱上中文课',
   titlePinyin: 'Wǒmen ài shàng Zhōngwén kè',
   titleEn: 'We love attending Chinese class',
@@ -172,9 +171,9 @@ export const HSK2_WB_L13_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Wǒ hěn xǐhuan péngyou sòng gěi wǒ de huā.',
         transcriptVi: 'Tôi rất thích bó hoa mà bạn tặng cho tôi.',
         options: [
-          { key: 'A', crop: { page: 123, x: 17.2, y: 65.5, w: 21.8, h: 9.0, alt: 'Bó hoa tươi nhiều màu sắc' } },
-          { key: 'B', crop: { page: 123, x: 41.8, y: 65.5, w: 21.8, h: 9.0, alt: 'Ly cà phê trên bàn gỗ' } },
-          { key: 'C', crop: { page: 123, x: 66.5, y: 65.5, w: 21.8, h: 9.0, alt: 'Hộp quà thắt nơ đỏ' } },
+          { key: 'A', crop: { page: 123, art: ['workbook13', 1], alt: 'Bó hoa tươi nhiều màu sắc' } },
+          { key: 'B', crop: { page: 123, art: ['workbook13', 2], alt: 'Ly cà phê trên bàn gỗ' } },
+          { key: 'C', crop: { page: 123, art: ['workbook13', 3], alt: 'Hộp quà thắt nơ đỏ' } },
         ],
         correctKey: 'A',
       },
@@ -184,9 +183,9 @@ export const HSK2_WB_L13_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Suīrán gēge bǐ dìdi dà liǎng suì, dànshì dìdi gèzi bǐ gēge gāo yìxiē.',
         transcriptVi: 'Tuy anh trai lớn hơn em trai hai tuổi, nhưng em trai lại cao hơn anh trai một chút.',
         options: [
-          { key: 'A', crop: { page: 123, x: 17.2, y: 81.4, w: 21.8, h: 9.0, alt: 'Hai anh em trai đứng cạnh nhau, một cậu cao hơn cậu kia' } },
-          { key: 'B', crop: { page: 123, x: 41.8, y: 81.4, w: 21.8, h: 9.0, alt: 'Hai chị em gái ngồi chơi trên giường' } },
-          { key: 'C', crop: { page: 123, x: 66.5, y: 81.4, w: 21.8, h: 9.0, alt: 'Hai bé trai ngồi chơi đồ chơi trên sàn' } },
+          { key: 'A', crop: { page: 123, art: ['workbook13', 4], alt: 'Hai anh em trai đứng cạnh nhau, một cậu cao hơn cậu kia' } },
+          { key: 'B', crop: { page: 123, art: ['workbook13', 5], alt: 'Hai chị em gái ngồi chơi trên giường' } },
+          { key: 'C', crop: { page: 123, art: ['workbook13', 6], alt: 'Hai bé trai ngồi chơi đồ chơi trên sàn' } },
         ],
         correctKey: 'A',
       },
@@ -196,19 +195,19 @@ export const HSK2_WB_L13_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Dàlóu lǐmiàn jiù yǒu xǐshǒujiān, nǐ qù ba, wǒ zài zhèr děng nǐ.',
         transcriptVi: 'Bên trong tòa nhà có nhà vệ sinh đấy, bạn đi đi, tôi đợi bạn ở đây.',
         options: [
-          { key: 'A', crop: { page: 124, x: 18.0, y: 8.9, w: 21.7, h: 9.0, alt: 'Thang máy trong tòa nhà' } },
-          { key: 'B', crop: { page: 124, x: 42.8, y: 8.9, w: 21.7, h: 9.0, alt: 'Biển hiệu nhà vệ sinh nam nữ' } },
-          { key: 'C', crop: { page: 124, x: 67.7, y: 8.9, w: 21.7, h: 9.0, alt: 'Phòng tập thể dục với máy chạy bộ' } },
+          { key: 'A', crop: { page: 124, art: ['workbook13', 7], alt: 'Thang máy trong tòa nhà' } },
+          { key: 'B', crop: { page: 124, art: ['workbook13', 8], alt: 'Biển hiệu nhà vệ sinh nam nữ' } },
+          { key: 'C', crop: { page: 124, art: ['workbook13', 9], alt: 'Phòng tập thể dục với máy chạy bộ' } },
         ],
         correctKey: 'B',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 124, x: 22.5, y: 44.3, w: 21.7, h: 9.0, alt: 'Trạm xe buýt và xe buýt màu vàng' }, captionVi: 'Trạm xe buýt' },
-      { key: 'B', crop: { page: 124, x: 63.5, y: 44.3, w: 21.7, h: 9.0, alt: 'Biển chỉ dẫn nhà vệ sinh trong tòa nhà' }, captionVi: 'Biển chỉ dẫn nhà vệ sinh' },
-      { key: 'C', crop: { page: 124, x: 22.5, y: 56.4, w: 21.7, h: 9.0, alt: 'Cô gái đang vẽ bông hoa trên khung tranh' }, captionVi: 'Vẽ tranh hoa' },
-      { key: 'D', crop: { page: 124, x: 63.8, y: 55.5, w: 20.0, h: 11.0, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 124, art: ['workbook13', 10], alt: 'Trạm xe buýt và xe buýt màu vàng' }, captionVi: 'Trạm xe buýt' },
+      { key: 'B', crop: { page: 124, art: ['workbook13', 11], alt: 'Biển chỉ dẫn nhà vệ sinh trong tòa nhà' }, captionVi: 'Biển chỉ dẫn nhà vệ sinh' },
+      { key: 'C', crop: { page: 124, art: ['workbook13', 12], alt: 'Cô gái đang vẽ bông hoa trên khung tranh' }, captionVi: 'Vẽ tranh hoa' },
+      { key: 'D', crop: { page: 124, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -334,10 +333,10 @@ export const HSK2_WB_L13_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 126–129) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 126, x: 23.8, y: 25.4, w: 21.7, h: 9.0, alt: 'Lối vào nhà vệ sinh nam bên trái, nữ bên phải' }, captionVi: 'Nhà vệ sinh nam nữ' },
-      { key: 'B', crop: { page: 126, x: 64.7, y: 25.3, w: 21.7, h: 9.0, alt: 'Lẵng hoa tươi đặt trên bàn' }, captionVi: 'Hoa đẹp trên bàn' },
-      { key: 'C', crop: { page: 126, x: 23.8, y: 37.5, w: 21.7, h: 9.0, alt: 'Các học sinh đang ngồi nghe giảng trong lớp học' }, captionVi: 'Học sinh ngồi trong lớp' },
-      { key: 'D', crop: { page: 126, x: 65.0, y: 36.8, w: 20.5, h: 10.5, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 126, art: ['workbook13', 13], alt: 'Lối vào nhà vệ sinh nam bên trái, nữ bên phải' }, captionVi: 'Nhà vệ sinh nam nữ' },
+      { key: 'B', crop: { page: 126, art: ['workbook13', 14], alt: 'Lẵng hoa tươi đặt trên bàn' }, captionVi: 'Hoa đẹp trên bàn' },
+      { key: 'C', crop: { page: 126, art: ['workbook13', 15], alt: 'Các học sinh đang ngồi nghe giảng trong lớp học' }, captionVi: 'Học sinh ngồi trong lớp' },
+      { key: 'D', crop: { page: 126, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

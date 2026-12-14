@@ -3,13 +3,10 @@ import {
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -23,7 +20,7 @@ export const HSK2_L14_META: Hsk2LessonMeta = {
   titleVi: 'Một mình đón Tết buồn chán biết bao',
 };
 
-export const HSK2_L14_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK2_L14_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
 };
 
@@ -802,7 +799,7 @@ export const HSK2_L14_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK2_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '122',
@@ -813,14 +810,7 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài huíjiā lùshang, Lǐ Wén hé Wáng Yīfēi biān zǒu biān liáo.',
     contextVi: 'Trên đường về nhà, Lý Văn và Vương Nhất Phi vừa đi vừa trò chuyện.',
     contextEn: 'On their way home, Li Wen and Wang Yifei were walking and chatting.',
-    sceneImage: {
-      page: 122,
-      x: 48.2,
-      y: 35.6,
-      w: 35.5,
-      h: 29.8,
-      alt: 'Dương Đồng Lạc mặc đồ đen, tay cầm túi đen đứng đợi dưới lầu nhà cô Vương Nhất Phi (trang 122)',
-    },
+    sceneImage: { page: 122, art: ['reunion', 1], alt: 'Dương Đồng Lạc mặc đồ đen, tay cầm túi đen đứng đợi dưới lầu nhà cô Vương Nhất Phi (trang 122)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -930,14 +920,7 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài lóu xià, Wáng Yīfēi jiàndào Yáng Tónglè.',
     contextVi: 'Ở dưới lầu, Vương Nhất Phi gặp Dương Đồng Lạc và giới thiệu anh với Lý Văn.',
     contextEn: 'Downstairs, Wang Yifei met Yang Tongle.',
-    sceneImage: {
-      page: 124,
-      x: 45.0,
-      y: 10.0,
-      w: 38.9,
-      h: 17.9,
-      alt: 'Vương Nhất Phi vui mừng gặp Dương Đồng Lạc dưới lầu cùng với Lý Văn đứng bên cạnh (trang 124)',
-    },
+    sceneImage: { page: 124, art: ['reunion', 2], alt: 'Vương Nhất Phi vui mừng gặp Dương Đồng Lạc dưới lầu cùng với Lý Văn đứng bên cạnh (trang 124)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1072,14 +1055,7 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Wáng Yīfēi jiā lǐ, Wáng Yīfēi hé Yáng Tónglè zài kètīng liáotiānr.',
     contextVi: 'Ở nhà Vương Nhất Phi, Vương Nhất Phi và Dương Đồng Lạc đang trò chuyện trong phòng khách.',
     contextEn: "At Wang Yifei's home, Wang Yifei and Yang Tongle were chatting in the living room.",
-    sceneImage: {
-      page: 126,
-      x: 49.7,
-      y: 9.8,
-      w: 34.2,
-      h: 17.1,
-      alt: 'Vương Nhất Phi và Dương Đồng Lạc đứng trò chuyện trong phòng khách rộng rãi (trang 126)',
-    },
+    sceneImage: { page: 126, art: ['reunion', 3], alt: 'Vương Nhất Phi và Dương Đồng Lạc đứng trò chuyện trong phòng khách rộng rãi (trang 126)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1219,14 +1195,7 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: '“喜欢上” means to start liking something and continue to like it.',
       targetChar: '上',
     },
-    sceneImage: {
-      page: 121,
-      x: 16.1,
-      y: 53.2,
-      w: 36.1,
-      h: 10.6,
-      alt: 'Minh họa từ mới 跳舞 (múa) và 眼睛 (đôi mắt) trong phần Khởi động Bài 14 (trang 121)',
-    },
+    sceneImage: { page: 121, art: 'danceEyes', alt: 'Minh họa từ mới 跳舞 (múa) và 眼睛 (đôi mắt) trong phần Khởi động Bài 14 (trang 121)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1286,7 +1255,7 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK2_L14_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK2_L14_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '129',
   previewStartPage: 129,
   audioTrackLabel: '14-7',
@@ -1395,14 +1364,7 @@ export const HSK2_L14_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '存现句、程度副词“多”与复合趋向补语综合图解',
     titleEn: 'Existential Sentences, Degree Adverb “多” & Compound Complements Guide',
     titleVi: 'Góc mở rộng Bài 14: Tổng hợp 4 mẫu câu trọng tâm & Luyện mô tả tranh',
-    easelCrop: {
-      page: 129,
-      x: 18.2,
-      y: 19.3,
-      w: 71.4,
-      h: 38.9,
-      alt: 'Bốn bức tranh luyện mô tả bằng 站起来, 多高兴啊, 画着 và 前面站着 (trang 129)',
-    },
+    easelCrop: { page: 129, art: 'practice14', alt: 'Bốn bức tranh luyện mô tả bằng 站起来, 多高兴啊, 画着 và 前面站着 (trang 129)' },
     tones: [
       {
         tone: 1,

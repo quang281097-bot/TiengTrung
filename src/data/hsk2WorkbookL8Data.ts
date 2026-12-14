@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L8_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 8,
-  imageFolder: 'hsk2-wb-lesson8',
   titleZh: '虽然你忘了，但是我记得',
   titlePinyin: 'Suīrán nǐ wàng le, dànshì wǒ jìde',
   titleEn: 'Even though you forgot, I remembered',
@@ -173,9 +172,9 @@ export const HSK2_WB_L8_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Wǒmen yí dào fànguǎn jiù kāishǐ diǎncài.',
         transcriptVi: 'Chúng tôi vừa đến quán ăn là bắt đầu gọi món ngay.',
         options: [
-          { key: 'A', crop: { page: 73, x: 15.8, y: 65.6, w: 21.6, h: 9.0, alt: 'Nhóm bạn cùng nhau nấu ăn trong bếp' } },
-          { key: 'B', crop: { page: 73, x: 40.5, y: 65.6, w: 21.6, h: 9.0, alt: 'Khách gọi món với nhân viên phục vụ tại nhà hàng' } },
-          { key: 'C', crop: { page: 73, x: 65.2, y: 65.6, w: 21.6, h: 9.0, alt: 'Người phụ nữ bày món ăn lên bàn ở nhà' } },
+          { key: 'A', crop: { page: 73, art: ['workbook08', 1], alt: 'Nhóm bạn cùng nhau nấu ăn trong bếp' } },
+          { key: 'B', crop: { page: 73, art: ['workbook08', 2], alt: 'Khách gọi món với nhân viên phục vụ tại nhà hàng' } },
+          { key: 'C', crop: { page: 73, art: ['workbook08', 3], alt: 'Người phụ nữ bày món ăn lên bàn ở nhà' } },
         ],
         correctKey: 'B',
       },
@@ -185,9 +184,9 @@ export const HSK2_WB_L8_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Wǒ jīntiān kànle yí gè hěn yǒuyìsi de diànyǐng.',
         transcriptVi: 'Hôm nay tôi đã xem một bộ phim rất thú vị.',
         options: [
-          { key: 'A', crop: { page: 73, x: 15.8, y: 81.6, w: 21.6, h: 9.0, alt: 'Hai mẹ con chụp ảnh selfie trên ghế sofa' } },
-          { key: 'B', crop: { page: 73, x: 40.5, y: 81.6, w: 21.6, h: 9.0, alt: 'Mọi người cùng viết thư pháp bên bàn' } },
-          { key: 'C', crop: { page: 73, x: 65.2, y: 81.6, w: 21.6, h: 9.0, alt: 'Khán giả cười vui vẻ trong rạp chiếu phim' } },
+          { key: 'A', crop: { page: 73, art: ['workbook08', 4], alt: 'Hai mẹ con chụp ảnh selfie trên ghế sofa' } },
+          { key: 'B', crop: { page: 73, art: ['workbook08', 5], alt: 'Mọi người cùng viết thư pháp bên bàn' } },
+          { key: 'C', crop: { page: 73, art: ['workbook08', 6], alt: 'Khán giả cười vui vẻ trong rạp chiếu phim' } },
         ],
         correctKey: 'C',
       },
@@ -197,19 +196,19 @@ export const HSK2_WB_L8_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Zhàngfu xǐhuan zuòcài, qīzi yě huì guòlái bāngmáng.',
         transcriptVi: 'Người chồng thích nấu ăn, người vợ cũng sẽ qua giúp đỡ.',
         options: [
-          { key: 'A', crop: { page: 74, x: 19.3, y: 9.1, w: 21.5, h: 9.0, alt: 'Tiếp viên phục vụ hành khách trên máy bay' } },
-          { key: 'B', crop: { page: 74, x: 44.0, y: 9.1, w: 21.5, h: 9.0, alt: 'Hai người trò chuyện trong văn phòng' } },
-          { key: 'C', crop: { page: 74, x: 68.8, y: 9.1, w: 21.5, h: 9.0, alt: 'Hai vợ chồng cùng nhau nấu ăn trong bếp' } },
+          { key: 'A', crop: { page: 74, art: ['workbook08', 7], alt: 'Tiếp viên phục vụ hành khách trên máy bay' } },
+          { key: 'B', crop: { page: 74, art: ['workbook08', 8], alt: 'Hai người trò chuyện trong văn phòng' } },
+          { key: 'C', crop: { page: 74, art: ['workbook08', 9], alt: 'Hai vợ chồng cùng nhau nấu ăn trong bếp' } },
         ],
         correctKey: 'C',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 74, x: 23.6, y: 44.4, w: 21.6, h: 9.0, alt: 'Cầm hai chiếc đồng hồ đeo tay chọn mua' }, captionVi: 'Xem hai chiếc đồng hồ đeo tay' },
-      { key: 'B', crop: { page: 74, x: 64.5, y: 44.4, w: 21.6, h: 9.0, alt: 'Một cuốn sách đang mở trên bàn gỗ' }, captionVi: 'Cuốn sách đang mở' },
-      { key: 'C', crop: { page: 74, x: 23.6, y: 56.5, w: 21.6, h: 9.0, alt: 'Cô gái vẫy gọi xe taxi vào buổi tối' }, captionVi: 'Vẫy gọi xe taxi buổi tối' },
-      { key: 'D', crop: { page: 74, x: 64.5, y: 55.4, w: 20.5, h: 11.2, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 74, art: ['workbook08', 10], alt: 'Cầm hai chiếc đồng hồ đeo tay chọn mua' }, captionVi: 'Xem hai chiếc đồng hồ đeo tay' },
+      { key: 'B', crop: { page: 74, art: ['workbook08', 11], alt: 'Một cuốn sách đang mở trên bàn gỗ' }, captionVi: 'Cuốn sách đang mở' },
+      { key: 'C', crop: { page: 74, art: ['workbook08', 12], alt: 'Cô gái vẫy gọi xe taxi vào buổi tối' }, captionVi: 'Vẫy gọi xe taxi buổi tối' },
+      { key: 'D', crop: { page: 74, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -335,10 +334,10 @@ export const HSK2_WB_L8_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 076–079) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 76, x: 22.6, y: 25.4, w: 21.6, h: 9.0, alt: 'Biển báo giao thông rẽ trái' }, captionVi: 'Biển báo rẽ trái' },
-      { key: 'B', crop: { page: 76, x: 63.4, y: 25.4, w: 21.6, h: 9.0, alt: 'Chỉ tay vào đồng hồ đeo tay xem giờ' }, captionVi: 'Xem đồng hồ đeo tay' },
-      { key: 'C', crop: { page: 76, x: 22.6, y: 37.5, w: 21.6, h: 9.0, alt: 'Bàn ăn với nhiều món và một con cá' }, captionVi: 'Bàn đồ ăn có món cá' },
-      { key: 'D', crop: { page: 76, x: 64.5, y: 36.8, w: 20.5, h: 10.6, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 76, art: ['workbook08', 13], alt: 'Biển báo giao thông rẽ trái' }, captionVi: 'Biển báo rẽ trái' },
+      { key: 'B', crop: { page: 76, art: ['workbook08', 14], alt: 'Chỉ tay vào đồng hồ đeo tay xem giờ' }, captionVi: 'Xem đồng hồ đeo tay' },
+      { key: 'C', crop: { page: 76, art: ['workbook08', 15], alt: 'Bàn ăn với nhiều món và một con cá' }, captionVi: 'Bàn đồ ăn có món cá' },
+      { key: 'D', crop: { page: 76, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

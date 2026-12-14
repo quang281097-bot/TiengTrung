@@ -3,46 +3,11 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-import type { CropRect } from '../../data/hsk2Types';
-import {
-  HSK2_WB_PAGE_HEIGHT,
-  HSK2_WB_PAGE_WIDTH,
-  type Hsk2WorkbookLessonData,
-} from '../../data/hsk2WorkbookTypes';
+import type { Hsk2WorkbookLessonData } from '../../data/hsk2WorkbookTypes';
 import type { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import Hsk2ImageCrop from './Hsk2ImageCrop';
 import SpeakButton from './SpeakButton';
-
-function Hsk2WbCrop({
-  folder,
-  crop,
-  className = '',
-}: {
-  folder: string;
-  crop: CropRect;
-  className?: string;
-}) {
-  const aspect = (crop.w * HSK2_WB_PAGE_WIDTH) / (crop.h * HSK2_WB_PAGE_HEIGHT);
-  const src = `/lessons/${folder}/page-${String(crop.page).padStart(3, '0')}.webp`;
-  return (
-    <div
-      className={`tb-crop tb-ex-crop${className ? ` ${className}` : ''}`}
-      style={{ aspectRatio: `${aspect}` }}
-    >
-      <img
-        src={src}
-        alt={crop.alt}
-        loading="lazy"
-        style={{
-          width: `${(100 / crop.w) * 100}%`,
-          height: `${(100 / crop.h) * 100}%`,
-          left: `${(-crop.x / crop.w) * 100}%`,
-          top: `${(-crop.y / crop.h) * 100}%`,
-        }}
-      />
-    </div>
-  );
-}
 
 function Hsk2WbAudioBar({
   src,
@@ -516,7 +481,7 @@ export default function Hsk2WorkbookWidget({
                         onClick={() => setListenPicks((prev) => ({ ...prev, [q.num]: opt.key }))}
                       >
                         <div className="tb-wb-pic-thumb">
-                          <Hsk2WbCrop folder={data.imageFolder} crop={opt.crop} />
+                          <Hsk2ImageCrop className="tb-ex-crop" crop={opt.crop} />
                         </div>
                         <span className="tb-wb-pic-choice-letter">{opt.key}</span>
                       </button>
@@ -557,7 +522,7 @@ export default function Hsk2WorkbookWidget({
               <div key={pic.key} className="tb-wb-shared-pic-card">
                 <span className="tb-wb-shared-pic-badge">{pic.key}</span>
                 <div className="tb-wb-pic-thumb">
-                  <Hsk2WbCrop folder={data.imageFolder} crop={pic.crop} />
+                  <Hsk2ImageCrop className="tb-ex-crop" crop={pic.crop} />
                 </div>
               </div>
             ))}
@@ -758,7 +723,7 @@ export default function Hsk2WorkbookWidget({
               <div key={pic.key} className="tb-wb-shared-pic-card">
                 <span className="tb-wb-shared-pic-badge">{pic.key}</span>
                 <div className="tb-wb-pic-thumb">
-                  <Hsk2WbCrop folder={data.imageFolder} crop={pic.crop} />
+                  <Hsk2ImageCrop className="tb-ex-crop" crop={pic.crop} />
                 </div>
               </div>
             ))}

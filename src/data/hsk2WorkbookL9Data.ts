@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L9_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 9,
-  imageFolder: 'hsk2-wb-lesson9',
   titleZh: '我去买杯奶茶',
   titlePinyin: 'Wǒ qù mǎi bēi nǎichá',
   titleEn: "I'm going to buy a cup of bubble tea",
@@ -172,9 +171,9 @@ export const HSK2_WB_L9_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Nàge nánháir de gèzi hěn gāo.',
         transcriptVi: 'Vóc dáng của cậu con trai kia rất cao.',
         options: [
-          { key: 'A', crop: { page: 83, x: 15.5, y: 65.6, w: 21.6, h: 9.0, alt: 'Cô gái đứng ngoài công viên' } },
-          { key: 'B', crop: { page: 83, x: 40.0, y: 65.6, w: 21.6, h: 9.0, alt: 'Chàng trai có vóc dáng cao lớn đứng ngoài sân' } },
-          { key: 'C', crop: { page: 83, x: 64.5, y: 65.6, w: 21.6, h: 9.0, alt: 'Cô gái ngồi mở hộp quà trên bàn' } },
+          { key: 'A', crop: { page: 83, art: ['workbook09', 1], alt: 'Cô gái đứng ngoài công viên' } },
+          { key: 'B', crop: { page: 83, art: ['workbook09', 2], alt: 'Chàng trai có vóc dáng cao lớn đứng ngoài sân' } },
+          { key: 'C', crop: { page: 83, art: ['workbook09', 3], alt: 'Cô gái ngồi mở hộp quà trên bàn' } },
         ],
         correctKey: 'B',
       },
@@ -184,9 +183,9 @@ export const HSK2_WB_L9_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Gōngsī lí jiā bù yuǎn, wǒ měitiān zǒulù qù shàngbān.',
         transcriptVi: 'Công ty cách nhà không xa, ngày nào tôi cũng đi bộ đi làm.',
         options: [
-          { key: 'A', crop: { page: 83, x: 15.5, y: 81.6, w: 21.6, h: 9.0, alt: 'Người đàn ông lái xe ô tô' } },
-          { key: 'B', crop: { page: 83, x: 40.0, y: 81.6, w: 21.6, h: 9.0, alt: 'Khoang tàu điện ngầm' } },
-          { key: 'C', crop: { page: 83, x: 64.5, y: 81.6, w: 21.6, h: 9.0, alt: 'Mọi người đi bộ qua đường đi làm' } },
+          { key: 'A', crop: { page: 83, art: ['workbook09', 4], alt: 'Người đàn ông lái xe ô tô' } },
+          { key: 'B', crop: { page: 83, art: ['workbook09', 5], alt: 'Khoang tàu điện ngầm' } },
+          { key: 'C', crop: { page: 83, art: ['workbook09', 6], alt: 'Mọi người đi bộ qua đường đi làm' } },
         ],
         correctKey: 'C',
       },
@@ -196,19 +195,19 @@ export const HSK2_WB_L9_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Hēisè de kùzi méiyǒu báisè de hǎokàn.',
         transcriptVi: 'Quần màu đen không đẹp bằng quần màu trắng.',
         options: [
-          { key: 'A', crop: { page: 84, x: 20.1, y: 9.8, w: 21.5, h: 9.0, alt: 'Cô gái mặc váy trắng trên cánh đồng hoa' } },
-          { key: 'B', crop: { page: 84, x: 44.6, y: 9.8, w: 21.5, h: 9.0, alt: 'Chiếc quần dài màu trắng treo trên móc' } },
-          { key: 'C', crop: { page: 84, x: 69.2, y: 9.8, w: 21.5, h: 9.0, alt: 'Người đàn ông đứng cạnh giá treo áo sơ mi trắng' } },
+          { key: 'A', crop: { page: 84, art: ['workbook09', 7], alt: 'Cô gái mặc váy trắng trên cánh đồng hoa' } },
+          { key: 'B', crop: { page: 84, art: ['workbook09', 8], alt: 'Chiếc quần dài màu trắng treo trên móc' } },
+          { key: 'C', crop: { page: 84, art: ['workbook09', 9], alt: 'Người đàn ông đứng cạnh giá treo áo sơ mi trắng' } },
         ],
         correctKey: 'B',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 84, x: 24.7, y: 44.8, w: 21.5, h: 9.0, alt: 'Hai bố con đứng cạnh nhau, con trai cao hơn bố' }, captionVi: 'Con trai cao hơn bố' },
-      { key: 'B', crop: { page: 84, x: 65.2, y: 44.8, w: 21.5, h: 9.0, alt: 'Cô gái ngồi dùng laptop trên sofa có chú mèo nằm bên cạnh' }, captionVi: 'Chú mèo nằm cạnh chủ trên sofa' },
-      { key: 'C', crop: { page: 84, x: 24.7, y: 56.8, w: 21.5, h: 9.0, alt: 'Rửa quả táo đỏ dưới vòi nước' }, captionVi: 'Rửa táo dưới vòi nước' },
-      { key: 'D', crop: { page: 84, x: 65.0, y: 55.6, w: 20.5, h: 11.2, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 84, art: ['workbook09', 10], alt: 'Hai bố con đứng cạnh nhau, con trai cao hơn bố' }, captionVi: 'Con trai cao hơn bố' },
+      { key: 'B', crop: { page: 84, art: ['workbook09', 11], alt: 'Cô gái ngồi dùng laptop trên sofa có chú mèo nằm bên cạnh' }, captionVi: 'Chú mèo nằm cạnh chủ trên sofa' },
+      { key: 'C', crop: { page: 84, art: ['workbook09', 12], alt: 'Rửa quả táo đỏ dưới vòi nước' }, captionVi: 'Rửa táo dưới vòi nước' },
+      { key: 'D', crop: { page: 84, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -334,10 +333,10 @@ export const HSK2_WB_L9_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 086–089) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 86, x: 23.9, y: 25.1, w: 21.7, h: 9.0, alt: 'Nhóm học sinh đeo cặp cùng nhau đi bộ đến trường' }, captionVi: 'Học sinh cùng đi bộ đến trường' },
-      { key: 'B', crop: { page: 86, x: 64.9, y: 25.1, w: 21.7, h: 9.0, alt: 'Chàng trai ngồi đọc sách cùng cốc cà phê trước quán cà phê' }, captionVi: 'Đọc sách trước quán cà phê' },
-      { key: 'C', crop: { page: 86, x: 23.9, y: 37.2, w: 21.7, h: 9.0, alt: 'Quán ăn / nhà hàng hiện đại cạnh trung tâm thương mại' }, captionVi: 'Quán ăn bên cạnh trung tâm thương mại' },
-      { key: 'D', crop: { page: 86, x: 66.0, y: 36.6, w: 20.5, h: 10.6, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 86, art: ['workbook09', 13], alt: 'Nhóm học sinh đeo cặp cùng nhau đi bộ đến trường' }, captionVi: 'Học sinh cùng đi bộ đến trường' },
+      { key: 'B', crop: { page: 86, art: ['workbook09', 14], alt: 'Chàng trai ngồi đọc sách cùng cốc cà phê trước quán cà phê' }, captionVi: 'Đọc sách trước quán cà phê' },
+      { key: 'C', crop: { page: 86, art: ['workbook09', 15], alt: 'Quán ăn / nhà hàng hiện đại cạnh trung tâm thương mại' }, captionVi: 'Quán ăn bên cạnh trung tâm thương mại' },
+      { key: 'D', crop: { page: 86, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',

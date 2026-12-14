@@ -3,13 +3,10 @@ import {
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -23,7 +20,7 @@ export const HSK2_L1_META: Hsk2LessonMeta = {
   titleVi: 'Chị ấy đã mời chúng tôi ăn vịt quay Bắc Kinh',
 };
 
-export const HSK2_L1_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK2_L1_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
   'bai-jiayue-annie': {
     id: 'bai-jiayue-annie',
@@ -32,7 +29,7 @@ export const HSK2_L1_SPEAKERS: Record<string, Hsk2Speaker> = {
     nameVi: 'Bạch Gia Nguyệt & An Ni',
     roleVi: 'Hai sinh viên nước ngoài đến Bắc Kinh du lịch',
     voiceIndex: 0,
-    avatarCrop: HSK2_SHARED_SPEAKERS['bai-jiayue'].avatarCrop,
+    avatarCrop: { page: -1, art: 'classmates', alt: 'Bạch Gia Nguyệt & An Ni (白家月、安妮)' },
   },
 };
 
@@ -972,7 +969,7 @@ export const HSK2_L1_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK2_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '002',
@@ -983,14 +980,7 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jīchǎng, Wáng Yīxuě jiēdàole Bái Jiāyuè hé Ānnī.',
     contextVi: 'Tại sân bay, Vương Nhất Tuyết đã đón được Bạch Gia Nguyệt và An Ni.',
     contextEn: 'At the airport, Wang Yixue picked up Bai Jiayue and Annie.',
-    sceneImage: {
-      page: 2,
-      x: 48.4,
-      y: 35.7,
-      w: 35.8,
-      h: 28.3,
-      alt: 'Tại sân bay, Vương Nhất Tuyết vẫy tay đón Bạch Gia Nguyệt và An Ni',
-    },
+    sceneImage: { page: 2, art: ['airport', 1], alt: 'Tại sân bay, Vương Nhất Tuyết vẫy tay đón Bạch Gia Nguyệt và An Ni' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1107,14 +1097,7 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Wáng Yīxuě de chē lǐ, Bái Jiāyuè, Ānnī hé Wáng Yīxuě zài liáotiānr.',
     contextVi: 'Trong xe của Vương Nhất Tuyết, Bạch Gia Nguyệt, An Ni và Vương Nhất Tuyết đang trò chuyện.',
     contextEn: "In Wang Yixue's car, Bai Jiayue, Annie, and Wang Yixue were chatting.",
-    sceneImage: {
-      page: 4,
-      x: 51.4,
-      y: 10.2,
-      w: 32.5,
-      h: 14.8,
-      alt: 'Vương Nhất Tuyết lái xe chở Bạch Gia Nguyệt và An Ni từ sân bay',
-    },
+    sceneImage: { page: 4, art: ['airport', 2], alt: 'Vương Nhất Tuyết lái xe chở Bạch Gia Nguyệt và An Ni từ sân bay' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1232,14 +1215,7 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài Wáng Yīxuě de chē shàng, Bái Jiāyuè jiēle gè diànhuà.',
     contextVi: 'Trên xe của Vương Nhất Tuyết, Bạch Gia Nguyệt nhận được một cuộc điện thoại.',
     contextEn: "In Wang Yixue's car, Bai Jiayue was receiving a phone call.",
-    sceneImage: {
-      page: 5,
-      x: 53.0,
-      y: 61.1,
-      w: 37.0,
-      h: 15.0,
-      alt: 'Trên xe của Vương Nhất Tuyết, Bạch Gia Nguyệt nghe điện thoại của Trần Thiên Trung',
-    },
+    sceneImage: { page: 5, art: ['airport', 3], alt: 'Trên xe của Vương Nhất Tuyết, Bạch Gia Nguyệt nghe điện thoại của Trần Thiên Trung' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1359,14 +1335,7 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiǔdiàn, Bái Jiāyuè gěi Wáng Yīfēi fā xìnxī.',
     contextVi: 'Ở khách sạn, Bạch Gia Nguyệt gửi tin nhắn cho cô Vương Nhất Phi.',
     contextEn: 'At the hotel, Bai Jiayue was sending a message to Wang Yifei.',
-    sceneImage: {
-      page: 7,
-      x: 52.6,
-      y: 30.3,
-      w: 33.8,
-      h: 20.6,
-      alt: 'Món Vịt quay Bắc Kinh (北京烤鸭) kèm bánh tráng, dưa leo và nước chấm',
-    },
+    sceneImage: { page: 7, art: ['airport', 4], alt: 'Món Vịt quay Bắc Kinh (北京烤鸭) kèm bánh tráng, dưa leo và nước chấm' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1416,7 +1385,7 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK2_L1_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK2_L1_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '009',
   previewStartPage: 9,
   audioTrackLabel: '1-7',
@@ -1514,14 +1483,7 @@ export const HSK2_L1_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '北京烤鸭的吃法',
     titleEn: 'The Proper Way to Enjoy Peking Duck',
     titleVi: 'Cách thưởng thức Vịt quay Bắc Kinh chuẩn vị',
-    easelCrop: {
-      page: 9,
-      x: 16.2,
-      y: 50.0,
-      w: 51.2,
-      h: 22.6,
-      alt: 'Tiểu Ngữ bật mí 1-1: Cách ăn Vịt quay Bắc Kinh (北京烤鸭的吃法)',
-    },
+    easelCrop: { page: 9, art: ['airport', 5], alt: 'Tiểu Ngữ bật mí 1-1: Cách ăn Vịt quay Bắc Kinh (北京烤鸭的吃法)' },
     tones: [
       {
         tone: 1,

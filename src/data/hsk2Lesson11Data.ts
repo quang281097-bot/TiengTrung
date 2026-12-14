@@ -3,13 +3,10 @@ import {
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
   type Hsk1VocabEntry,
-  type Hsk2CultureBonus,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
   type Hsk2Objective,
   type Hsk2SlideMeta,
-  type Hsk2Speaker,
-  type Hsk2TextSlide,
   type QuizItem,
 } from './hsk2Types';
 
@@ -23,7 +20,7 @@ export const HSK2_L11_META: Hsk2LessonMeta = {
   titleVi: 'Tôi thích ăn món Trung Quốc nhất',
 };
 
-export const HSK2_L11_SPEAKERS: Record<string, Hsk2Speaker> = {
+export const HSK2_L11_SPEAKERS: Hsk2LessonBundle['speakers'] = {
   ...HSK2_SHARED_SPEAKERS,
 };
 
@@ -679,7 +676,7 @@ export const HSK2_L11_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK2_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
+export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
   {
     textNumber: 1,
     pageNumber: '094',
@@ -690,14 +687,7 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài jiàoshì, Wáng Yīfēi hé Bái Jiāyuè zài liáotiānr.',
     contextVi: 'Trong phòng học, cô Vương Nhất Phi và Bạch Gia Nguyệt đang trò chuyện.',
     contextEn: 'In the classroom, Wang Yifei and Bai Jiayue were chatting.',
-    sceneImage: {
-      page: 94,
-      x: 67.2,
-      y: 34.0,
-      w: 18.8,
-      h: 11.4,
-      alt: 'Bạch Gia Nguyệt ôm đầu vì bị đau đầu trong phòng học',
-    },
+    sceneImage: { page: 94, art: ['school', 6], alt: 'Bạch Gia Nguyệt ôm đầu vì bị đau đầu trong phòng học' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -823,14 +813,7 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'The meaning of “没什么事” is “there is nothing important”.',
       targetChar: '没什么事',
     },
-    sceneImage: {
-      page: 96,
-      x: 16.5,
-      y: 10.0,
-      w: 67.4,
-      h: 16.2,
-      alt: 'Trên xe của cô Vương Nhất Phi, Bạch Gia Nguyệt nghe điện thoại của Lý Văn',
-    },
+    sceneImage: { page: 96, art: ['health', 1], alt: 'Trên xe của cô Vương Nhất Phi, Bạch Gia Nguyệt nghe điện thoại của Lý Văn' },
     layoutStyle: 'top-banner',
     turns: [
       {
@@ -971,14 +954,7 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
       meaningEn: 'Here, “开” means to write out (a prescription).',
       targetChar: '开',
     },
-    sceneImage: {
-      page: 98,
-      x: 49.4,
-      y: 10.1,
-      w: 34.8,
-      h: 13.1,
-      alt: 'Lý Văn ngồi trò chuyện thăm hỏi Bạch Gia Nguyệt trong phòng',
-    },
+    sceneImage: { page: 98, art: ['health', 2], alt: 'Lý Văn ngồi trò chuyện thăm hỏi Bạch Gia Nguyệt trong phòng' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1122,14 +1098,7 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
     contextPinyin: 'Zài fángjiān, Bái Jiāyuè zài xiě rìjì.',
     contextVi: 'Trong phòng, Bạch Gia Nguyệt đang viết nhật ký kể lại một ngày đi khám bệnh.',
     contextEn: 'In the room, Bai Jiayue was writing in her diary.',
-    sceneImage: {
-      page: 100,
-      x: 50.5,
-      y: 58.6,
-      w: 32.3,
-      h: 11.4,
-      alt: 'Mua thuốc tại hiệu thuốc (药店) — minh họa từ mới duy nhất trong Bài khóa 4 (trang 100)',
-    },
+    sceneImage: { page: 100, art: ['health', 3], alt: 'Mua thuốc tại hiệu thuốc (药店) — minh họa từ mới duy nhất trong Bài khóa 4 (trang 100)' },
     layoutStyle: 'side-by-side',
     turns: [
       {
@@ -1186,7 +1155,7 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2TextSlide[] = [
   },
 ];
 
-export const HSK2_L11_CULTURE_BONUS: Hsk2CultureBonus = {
+export const HSK2_L11_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   pageNumber: '101',
   previewStartPage: 101,
   audioTrackLabel: '11-7',
@@ -1297,14 +1266,7 @@ export const HSK2_L11_CULTURE_BONUS: Hsk2CultureBonus = {
     titleZh: '中国人喝热水的习惯',
     titleEn: 'The Habit of Drinking Warm Water Among Chinese People',
     titleVi: 'Thói quen uống nước ấm của người Trung Quốc',
-    easelCrop: {
-      page: 101,
-      x: 16.0,
-      y: 50.2,
-      w: 51.4,
-      h: 22.6,
-      alt: 'Tiểu Ngữ bật mí 11-1: Thói quen uống nước ấm của người Trung Quốc (中国人喝热水的习惯)',
-    },
+    easelCrop: { page: 101, art: ['health', 4], alt: 'Tiểu Ngữ bật mí 11-1: Thói quen uống nước ấm của người Trung Quốc (中国人喝热水的习惯)' },
     tones: [
       {
         tone: 1,

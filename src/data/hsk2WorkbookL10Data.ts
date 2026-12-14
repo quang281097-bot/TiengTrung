@@ -2,7 +2,6 @@ import type { Hsk2WorkbookLessonData } from './hsk2WorkbookTypes';
 
 export const HSK2_WB_L10_DATA: Hsk2WorkbookLessonData = {
   lessonNumber: 10,
-  imageFolder: 'hsk2-wb-lesson10',
   titleZh: '就要考试了',
   titlePinyin: 'Jiù yào kǎoshì le',
   titleEn: 'The exam is coming',
@@ -173,9 +172,9 @@ export const HSK2_WB_L10_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Xiǎomāo zài mén hòumiàn, nǐ kànjiàn le ma?',
         transcriptVi: 'Con mèo nhỏ ở sau cửa, bạn có thấy không?',
         options: [
-          { key: 'A', crop: { page: 93, x: 17.8, y: 65.4, w: 21.8, h: 9.1, alt: 'Mèo trắng nằm trên giường cùng em bé' } },
-          { key: 'B', crop: { page: 93, x: 42.7, y: 65.4, w: 21.8, h: 9.1, alt: 'Cô gái nhìn mèo con dưới gầm giường' } },
-          { key: 'C', crop: { page: 93, x: 67.6, y: 65.4, w: 21.8, h: 9.1, alt: 'Con mèo ngồi phía sau cánh cửa' } },
+          { key: 'A', crop: { page: 93, art: ['workbook10', 1], alt: 'Mèo trắng nằm trên giường cùng em bé' } },
+          { key: 'B', crop: { page: 93, art: ['workbook10', 2], alt: 'Cô gái nhìn mèo con dưới gầm giường' } },
+          { key: 'C', crop: { page: 93, art: ['workbook10', 3], alt: 'Con mèo ngồi phía sau cánh cửa' } },
         ],
         correctKey: 'C',
       },
@@ -185,9 +184,9 @@ export const HSK2_WB_L10_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Xuéshengmen zài jiàoshì li kǎoshì, nǐ xiànzài bié jìnqù.',
         transcriptVi: 'Các học sinh đang thi trong lớp học, bây giờ bạn đừng vào.',
         options: [
-          { key: 'A', crop: { page: 93, x: 17.8, y: 81.5, w: 21.8, h: 9.1, alt: 'Nhóm sinh viên cùng xem máy tính' } },
-          { key: 'B', crop: { page: 93, x: 42.7, y: 81.5, w: 21.8, h: 9.1, alt: 'Các bạn nam chơi điện thoại hò reo trong ký túc xá' } },
-          { key: 'C', crop: { page: 93, x: 67.6, y: 81.5, w: 21.8, h: 9.1, alt: 'Các học sinh đang làm bài thi trong lớp học' } },
+          { key: 'A', crop: { page: 93, art: ['workbook10', 4], alt: 'Nhóm sinh viên cùng xem máy tính' } },
+          { key: 'B', crop: { page: 93, art: ['workbook10', 5], alt: 'Các bạn nam chơi điện thoại hò reo trong ký túc xá' } },
+          { key: 'C', crop: { page: 93, art: ['workbook10', 6], alt: 'Các học sinh đang làm bài thi trong lớp học' } },
         ],
         correctKey: 'C',
       },
@@ -197,19 +196,19 @@ export const HSK2_WB_L10_DATA: Hsk2WorkbookLessonData = {
         transcriptPinyin: 'Zhè cì kǎoshì, tā shì dì-yī míng.',
         transcriptVi: 'Kỳ thi lần này, cậu ấy đứng thứ nhất.',
         options: [
-          { key: 'A', crop: { page: 94, x: 19.3, y: 9.2, w: 21.8, h: 9.0, alt: 'Bố kèm con gái học bài với vẻ lo lắng' } },
-          { key: 'B', crop: { page: 94, x: 44.1, y: 9.2, w: 21.8, h: 9.0, alt: 'Cậu bé vui mừng giơ cao bài thi điểm cao cùng bạn bè' } },
-          { key: 'C', crop: { page: 94, x: 69.0, y: 9.2, w: 21.8, h: 9.0, alt: 'Cô gái mệt mỏi xoa mắt bên bàn học' } },
+          { key: 'A', crop: { page: 94, art: ['workbook10', 7], alt: 'Bố kèm con gái học bài với vẻ lo lắng' } },
+          { key: 'B', crop: { page: 94, art: ['workbook10', 8], alt: 'Cậu bé vui mừng giơ cao bài thi điểm cao cùng bạn bè' } },
+          { key: 'C', crop: { page: 94, art: ['workbook10', 9], alt: 'Cô gái mệt mỏi xoa mắt bên bàn học' } },
         ],
         correctKey: 'B',
       },
     ],
 
     part2Pictures: [
-      { key: 'A', crop: { page: 94, x: 23.8, y: 44.6, w: 21.8, h: 9.0, alt: 'Xửng bánh bao nóng hổi' }, captionVi: 'Bánh bao hấp' },
-      { key: 'B', crop: { page: 94, x: 64.6, y: 44.6, w: 21.8, h: 9.0, alt: 'Tay cầm bút viết vào sổ tay' }, captionVi: 'Viết vào sổ tay' },
-      { key: 'C', crop: { page: 94, x: 23.8, y: 56.6, w: 21.8, h: 9.0, alt: 'Cô gái ngủ trên ghế phụ xe ô tô' }, captionVi: 'Ngủ trên ô tô' },
-      { key: 'D', crop: { page: 94, x: 65.5, y: 55.6, w: 19.5, h: 11.4, alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
+      { key: 'A', crop: { page: 94, art: ['workbook10', 10], alt: 'Xửng bánh bao nóng hổi' }, captionVi: 'Bánh bao hấp' },
+      { key: 'B', crop: { page: 94, art: ['workbook10', 11], alt: 'Tay cầm bút viết vào sổ tay' }, captionVi: 'Viết vào sổ tay' },
+      { key: 'C', crop: { page: 94, art: ['workbook10', 12], alt: 'Cô gái ngủ trên ghế phụ xe ô tô' }, captionVi: 'Ngủ trên ô tô' },
+      { key: 'D', crop: { page: 94, art: ['travel', 5], alt: 'Đá bóng (Ví dụ)' }, captionVi: 'Đá bóng (Ví dụ)' },
     ],
     part2Example: {
       line1Zh: '男：你喜欢什么运动？',
@@ -335,10 +334,10 @@ export const HSK2_WB_L10_DATA: Hsk2WorkbookLessonData = {
   /* ===================== 模拟测练 · 二、阅读 (Trang 096–099) ===================== */
   reading: {
     part1Pictures: [
-      { key: 'A', crop: { page: 96, x: 24.2, y: 25.6, w: 21.8, h: 9.0, alt: 'Quyển sổ tay lò xo mở trên bàn' }, captionVi: 'Quyển vở / sổ tay' },
-      { key: 'B', crop: { page: 96, x: 64.6, y: 25.6, w: 21.8, h: 9.0, alt: 'Bé gái khoe bài thi đạt loại Giỏi (优)' }, captionVi: 'Thi đạt điểm giỏi (优)' },
-      { key: 'C', crop: { page: 96, x: 24.2, y: 37.8, w: 21.8, h: 9.0, alt: 'Cậu bé chọn mua cặp sách mới trong cửa hàng' }, captionVi: 'Mua cặp sách mới' },
-      { key: 'D', crop: { page: 96, x: 66.0, y: 37.2, w: 19.5, h: 10.6, alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
+      { key: 'A', crop: { page: 96, art: ['workbook10', 13], alt: 'Quyển sổ tay lò xo mở trên bàn' }, captionVi: 'Quyển vở / sổ tay' },
+      { key: 'B', crop: { page: 96, art: ['workbook10', 14], alt: 'Bé gái khoe bài thi đạt loại Giỏi (优)' }, captionVi: 'Thi đạt điểm giỏi (优)' },
+      { key: 'C', crop: { page: 96, art: ['workbook10', 15], alt: 'Cậu bé chọn mua cặp sách mới trong cửa hàng' }, captionVi: 'Mua cặp sách mới' },
+      { key: 'D', crop: { page: 96, art: ['travel', 6], alt: 'Chơi bóng rổ (Ví dụ)' }, captionVi: 'Chơi bóng rổ (Ví dụ)' },
     ],
     part1Example: {
       sentenceZh: '每个星期六，我都去打篮球。',
