@@ -17,6 +17,22 @@
           "咳得很厉害"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "外面风刮得＿＿，别开窗。",
+          "choices": [
+            "厉害",
+            "经过",
+            "过来"
+          ],
+          "answer": 0,
+          "parts": [
+            "他",
+            "昨晚",
+            "咳嗽得",
+            "很厉害。"
+          ],
+          "meaningVi": "Tối qua anh ấy ho rất dữ."
+        },
         "drill": {
           "prompt": "昨天夜里我头疼得＿＿。",
           "answer": "厉害",
@@ -128,6 +144,22 @@
           "有什么好客气的"
         ],
         "lineIndex": 6,
+        "practice": {
+          "prompt": "一场小比赛，有什么＿＿紧张的？",
+          "choices": [
+            "很",
+            "好",
+            "最"
+          ],
+          "answer": 1,
+          "parts": [
+            "这么简单的事，",
+            "有什么",
+            "好担心",
+            "的？"
+          ],
+          "meaningVi": "Chuyện đơn giản thế này có gì mà lo?"
+        },
         "drill": {
           "prompt": "都是朋友，有什么好＿＿的？",
           "answer": "客气",
@@ -249,6 +281,23 @@
           "偶尔"
         ],
         "lineIndex": 0,
+        "practice": {
+          "prompt": "他很少喝茶，只是＿＿喝一杯。",
+          "choices": [
+            "偶尔",
+            "经常",
+            "一直"
+          ],
+          "answer": 0,
+          "parts": [
+            "我们",
+            "平时",
+            "在家做饭，",
+            "偶尔",
+            "也出去吃。"
+          ],
+          "meaningVi": "Bình thường chúng tôi nấu ăn ở nhà, thỉnh thoảng cũng ra ngoài ăn."
+        },
         "drill": {
           "prompt": "我平时骑车，＿＿坐地铁。",
           "answer": "偶尔",
@@ -393,6 +442,22 @@
           "好给出"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "请把字写大一点儿，我＿＿看清楚。",
+          "choices": [
+            "却",
+            "好",
+            "反而"
+          ],
+          "answer": 1,
+          "parts": [
+            "把时间",
+            "告诉我，",
+            "我",
+            "好提前安排。"
+          ],
+          "meaningVi": "Hãy cho tôi biết thời gian để tôi tiện sắp xếp trước."
+        },
         "drill": {
           "prompt": "把地址发给我，我＿＿去接你。",
           "answer": "好",

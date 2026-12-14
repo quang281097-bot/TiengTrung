@@ -160,7 +160,6 @@ import {
 } from '../../data/hsk1Lesson15Data';
 import {
   HSK1_OFFICIAL_AUDIO_TRACKS,
-  getOfficialLessonTracks,
 } from '../../data/hsk1OfficialAudio';
 import { getHsk1LessonExtras } from '../../data/hsk1TextbookExtras';
 import { getHsk1WorkbookFullLesson } from '../../data/hsk1WorkbookFullCatalog';
@@ -183,6 +182,7 @@ import Hsk1WorkbookL1Widget from './Hsk1WorkbookL1Widget';
 import Hsk1WorkbookL2L3Widget from './Hsk1WorkbookL2L3Widget';
 import QuizQuestion from './QuizQuestion';
 import SpeakButton from './SpeakButton';
+import LessonVocabulary, { initialFilters, PassageWords } from './LessonVocabulary';
 import Toggle from './Toggle';
 import VoiceNotice from './VoiceNotice';
 
@@ -1006,6 +1006,7 @@ export default function Hsk1Lesson1Slides({
   const [showPinyin, setShowPinyin] = useState(true);
   const [showMeaning, setShowMeaning] = useState(true);
   const [speechRate, setSpeechRate] = useState(0.88);
+  const [vocabFilters, setVocabFilters] = useState(initialFilters);
   const [selectedWord, setSelectedWord] = useState<Hsk1VocabEntry | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [isSignedIn, setIsSignedIn] = useState(false);
@@ -1109,6 +1110,7 @@ export default function Hsk1Lesson1Slides({
     stop();
     stopOfficialAudio();
     setSlideIndex(0);
+    setVocabFilters(initialFilters);
     setIsCompletionView(false);
     setSelectedWord(null);
     setQuizAnswers({});
@@ -1352,6 +1354,7 @@ export default function Hsk1Lesson1Slides({
   };
 
   const playVocabList = (words: Hsk1VocabEntry[], key: string) => {
+    stopOfficialAudio();
     if (speech.activeKey === key) {
       stop();
       return;
@@ -1467,8 +1470,6 @@ export default function Hsk1Lesson1Slides({
     const slideWords = textSlide.vocabIds
       .map((id) => vocabById.get(id))
       .filter((v): v is Hsk1VocabEntry => Boolean(v));
-    const regularWords = slideWords.filter((w) => !w.isProperNoun);
-    const properNouns = slideWords.filter((w) => w.isProperNoun);
 
     return (
       <div className="tb-page-sheet">
@@ -1719,7 +1720,7 @@ export default function Hsk1Lesson1Slides({
               })}
             </ul>
 
-            {textSlide.textNumber === 1 && renderNewWordsBox(textSlide, regularWords, properNouns)}
+            {textSlide.textNumber === 1 && renderNewWordsBox(textSlide, slideWords)}
 
             {textSlide.textNumber === 2 && showMeaning && renderTranslationBox(textSlide)}
           </div>
@@ -1735,7 +1736,7 @@ export default function Hsk1Lesson1Slides({
             {textSlide.textNumber === 1 && showMeaning && renderTranslationBox(textSlide)}
 
             {(textSlide.textNumber === 2 || textSlide.textNumber === 3) &&
-              renderNewWordsBox(textSlide, regularWords, properNouns)}
+              renderNewWordsBox(textSlide, slideWords)}
 
             {textSlide.textNumber === 3 && showMeaning && renderTranslationBox(textSlide)}
           </div>
@@ -1779,125 +1780,18 @@ export default function Hsk1Lesson1Slides({
     );
   };
 
-  /** Hộp Từ mới (生词 New Words) chuẩn thiết kế sách giáo trình — click vào từ mở ngay Slide Phân tích từ vựng */
-  const renderNewWordsBox = (
-    textSlide: UnifiedTextSlide,
-    regularWords: Hsk1VocabEntry[],
-    properNouns: Hsk1VocabEntry[],
-  ) => {
-    const allWords = [...regularWords, ...properNouns];
-    const audioKey = `newwords-l${bundle.lessonNumber}-${textSlide.textNumber}`;
-
-    return (
-      <section className="tb-newwords-box" aria-label={`Từ mới Bài khóa ${textSlide.textNumber}`}>
-        <header className="tb-newwords-header">
-          <strong className="tb-newwords-zh" lang="zh-CN">
-            生词
-          </strong>
-          <span className="tb-newwords-en">New Words</span>
-          <button
-            type="button"
-            className={`tb-audio-track-pill is-compact${activeTrackId === textSlide.newWordsAudioLabel && isTrackPlaying ? ' is-playing' : ''}`}
-            onClick={() => toggleOfficialTrack(textSlide.newWordsAudioLabel)}
-            title={`Phát file Audio gốc ${textSlide.newWordsAudioLabel}.mp3 của mục Từ mới`}
-          >
-            <Icon
-              name={activeTrackId === textSlide.newWordsAudioLabel && isTrackPlaying ? 'stop' : 'volume'}
-              size={13}
-            />
-            <span>🎧 {textSlide.newWordsAudioLabel}.mp3</span>
-          </button>
-          <button
-            type="button"
-            className={`tb-audio-track-pill is-compact${speech.activeKey === audioKey ? ' is-playing' : ''}`}
-            onClick={() => {
-              stopOfficialAudio();
-              playVocabList(allWords, audioKey);
-            }}
-          >
-            <Icon name={speech.activeKey === audioKey ? 'stop' : 'play'} size={12} />
-            <span>Đọc lần lượt</span>
-          </button>
-        </header>
-
-        <div className="tb-newwords-body">
-          {renderOfficialTrackPlayer(textSlide.newWordsAudioLabel, true)}
-          <ul className="tb-newwords-list">
-            {regularWords.map((word) => (
-              <li key={word.id} className="tb-newword-row">
-                <span className="tb-newword-num">{word.numberLabel}</span>
-                <button
-                  type="button"
-                  className="tb-newword-hanzi"
-                  lang="zh-CN"
-                  onClick={() => openWordDetailSlide(word)}
-                  title={`Click để mở slide phân tích bộ thủ & cách viết từ “${word.hanzi}”`}
-                >
-                  {word.hanzi}
-                </button>
-                {showPinyin && <span className="tb-newword-pinyin">{word.pinyin}</span>}
-                <span className="tb-newword-pos" title={`${word.partOfSpeechVi} (${word.posAbbr})`}>
-                  {word.partOfSpeechVi}
-                </span>
-                {showMeaning && <span className="tb-newword-meaning">{word.meaningVi}</span>}
-                <SpeakButton
-                  speech={speech}
-                  text={word.hanzi}
-                  pinyin={word.pinyin}
-                  rate={speechRate}
-                  speakKey={`nw-l${bundle.lessonNumber}-${word.id}`}
-                  label={`Nghe từ ${word.hanzi}`}
-                  small
-                />
-              </li>
-            ))}
-          </ul>
-
-          {properNouns.length > 0 && (
-            <div className="tb-proper-nouns-block">
-              <p className="tb-proper-heading">
-                <strong lang="zh-CN">专有名词</strong> <span>Proper Nouns · Danh từ riêng</span>
-              </p>
-              <ul className="tb-newwords-list">
-                {properNouns.map((word) => (
-                  <li key={word.id} className="tb-newword-row">
-                    <span className="tb-newword-num">{word.numberLabel}</span>
-                    <button
-                      type="button"
-                      className="tb-newword-hanzi"
-                      lang="zh-CN"
-                      onClick={() => openWordDetailSlide(word)}
-                      title={`Click để mở slide phân tích từ “${word.hanzi}”`}
-                    >
-                      {word.hanzi}
-                    </button>
-                    {showPinyin && <span className="tb-newword-pinyin">{word.pinyin}</span>}
-                    <span className="tb-newword-pos">{word.partOfSpeechVi}</span>
-                    {showMeaning && <span className="tb-newword-meaning">{word.meaningVi}</span>}
-                    <SpeakButton
-                      speech={speech}
-                      text={word.hanzi}
-                      pinyin={word.pinyin}
-                      rate={speechRate}
-                      speakKey={`nw-l${bundle.lessonNumber}-${word.id}`}
-                      label={`Nghe từ ${word.hanzi}`}
-                      small
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <p className="tb-newwords-click-hint">
-            💡 Bấm vào chữ Hán bất kỳ để mở <strong>Slide phân tích bộ thủ, nét viết &amp; mẹo nhớ</strong>.
-          </p>
-        </div>
-      </section>
-    );
+  const wordAccess = {
+    level: 1 as const, speech, rate: speechRate, pinyin: showPinyin, meaning: showMeaning,
+    open: openWordDetailSlide, stopTrack: stopOfficialAudio,
   };
 
-  /** Khung giấy màu cam ấm hiển thị bản dịch tiếng Việt & tiếng Anh của đoạn hội thoại */
+  const renderNewWordsBox = (textSlide: UnifiedTextSlide, words: Hsk1VocabEntry[]) => {
+    const key = 'hsk1-vocab-' + meta.lessonNumber + '-' + textSlide.textNumber;
+    return <PassageWords access={wordAccess} words={words}
+      track={renderOfficialTrackPlayer(textSlide.newWordsAudioLabel, true)}
+      playing={speech.activeKey === key} play={() => playVocabList(words, key)} />;
+  };
+
   const renderTranslationBox = (textSlide: UnifiedTextSlide) => (
     <aside className="tb-translation-box" aria-label="Bản dịch hội thoại">
       <div className="tb-translation-label">Bản dịch tiếng Việt (kèm đối chiếu sách gốc)</div>
@@ -2077,164 +1971,13 @@ export default function Hsk1Lesson1Slides({
     );
   };
 
-  /** Slide 4: Bảng Từ vựng tổng hợp (Chữ Hán, Loại từ vựng, Pinyin, Nghĩa tiếng Việt, Loa + Click mở Slide chi tiết) */
-  const renderVocabTableSlide = () => (
-    <div className="tb-page-sheet">
-      <div className="tb-vocab-slide-header">
-        <div>
-          <span className="tb-section-kicker">Tổng hợp từ mới Bài {meta.lessonNumber} · 《新HSK教程 1》</span>
-          <h3 className="tb-vocab-slide-title">
-            Bảng Từ vựng Bài {meta.lessonNumber}: {meta.titleZh} ({vocabulary.length} từ vựng &amp; danh từ riêng)
-          </h3>
-        </div>
-        <div className="tb-vocab-header-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-          <button
-            type="button"
-            className={`lx-button${speech.activeKey === `all-vocab-l${meta.lessonNumber}` ? ' lx-button-soft' : ''}`}
-            onClick={() => playVocabList(vocabulary, `all-vocab-l${meta.lessonNumber}`)}
-          >
-            <Icon name={speech.activeKey === `all-vocab-l${meta.lessonNumber}` ? 'stop' : 'volume'} size={15} />
-            {speech.activeKey === `all-vocab-l${meta.lessonNumber}`
-              ? 'Dừng phát'
-              : `Nghe toàn bộ ${vocabulary.length} từ`}
-          </button>
-          <button
-            type="button"
-            className="lx-button lx-button-ghost"
-            onClick={() => void handleAddAllToFlashcard()}
-            disabled={isSavingFlashcards}
-          >
-            <Icon name="layers" size={15} />
-            {isSavingFlashcards ? 'Đang tạo Flashcard…' : 'Thêm tất cả vào Flashcard'}
-          </button>
-          <button
-            type="button"
-            className="lx-button lx-button-ghost"
-            onClick={() => {
-              const chars = Array.from(
-                new Set(
-                  vocabulary.flatMap((word) => Array.from(word.hanzi).filter((char) => /[\u3400-\u9fff\uF900-\uFAFF]/.test(char))),
-                ),
-              ).join('');
-              router.push(`/writing?chars=${encodeURIComponent(chars)}`);
-            }}
-          >
-            <Icon name="pen" size={15} />
-            In phiếu A4 luyện chữ
-          </button>
-        </div>
-      </div>
-
-      <div className="tb-vocab-official-tracks">
-        {getOfficialLessonTracks(bundle.lessonNumber)
-          .filter((t) => t.category === 'newwords')
-          .map((t) => (
-            <div key={t.trackId}>{renderOfficialTrackPlayer(t.trackId, true)}</div>
-          ))}
-      </div>
-
-      <div className="lx-vocab-table-wrap tb-vocab-table-card">
-        <table className="lx-vocab-table tb-vocab-full-table">
-          <thead>
-            <tr>
-              <th scope="col">STT</th>
-              <th scope="col">Chữ Hán</th>
-              <th scope="col">Loại từ</th>
-              <th scope="col">Pinyin</th>
-              <th scope="col">Nghĩa tiếng Việt</th>
-              <th scope="col">Nghe</th>
-              <th scope="col">Thao tác</th>
-            </tr>
-          </thead>
-          <tbody>
-            {vocabulary.map((word) => (
-              <tr
-                key={word.id}
-                className="tb-vocab-tr-clickable"
-                onClick={() => openWordDetailSlide(word)}
-              >
-                <td>
-                  <span className="tb-table-num">
-                    {word.numberLabel} <small>Bài khóa {word.textIndex}</small>
-                  </span>
-                </td>
-                <td>
-                  <button
-                    type="button"
-                    className="lx-vocab-word-link tb-table-hanzi-btn"
-                    lang="zh-CN"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openWordDetailSlide(word);
-                    }}
-                    title={`Click xem phân tích nét viết từ “${word.hanzi}”`}
-                  >
-                    {word.hanzi}
-                  </button>
-                </td>
-                <td>
-                  <span className="lx-vocab-part-of-speech">
-                    {word.partOfSpeechVi}
-                  </span>
-                </td>
-                <td className="lx-word-pinyin">
-                  {showPinyin ? word.pinyin : <span className="tb-hidden-pill">Đã ẩn Pinyin</span>}
-                </td>
-                <td className="lx-word-meaning">
-                  {showMeaning ? (
-                    <div>
-                      <strong>{word.meaningVi}</strong>
-                      <small className="tb-table-en"> · {word.meaningEn}</small>
-                    </div>
-                  ) : (
-                    <span className="tb-hidden-pill">Đã ẩn nghĩa</span>
-                  )}
-                </td>
-                <td onClick={(e) => e.stopPropagation()}>
-                  <SpeakButton
-                    speech={speech}
-                    text={word.hanzi}
-                    pinyin={word.pinyin}
-                    rate={speechRate}
-                    speakKey={`tbl-l${meta.lessonNumber}-${word.id}`}
-                    label={`Nghe từ ${word.hanzi}`}
-                    small
-                  />
-                </td>
-                <td onClick={(e) => e.stopPropagation()}>
-                  <div className="tb-table-actions">
-                    <button
-                      type="button"
-                      className="tb-open-detail-pill"
-                      onClick={() => openWordDetailSlide(word)}
-                    >
-                      Nét viết →
-                    </button>
-                    <button
-                      type="button"
-                      className="tb-open-lookup-pill"
-                      onClick={() =>
-                        openQuickDictionaryLookup(word.hanzi, {
-                          hanzi: word.hanzi,
-                          pinyin: word.pinyin,
-                          meaningVi: word.meaningVi,
-                          partOfSpeech: word.partOfSpeechVi,
-                          hskLevel: 1,
-                        })
-                      }
-                      title={`Tra từ trực tiếp “${word.hanzi}”`}
-                    >
-                      Tra từ
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
+  const renderVocabTableSlide = () => {
+    const key = 'hsk1-vocab-' + meta.lessonNumber;
+    return <LessonVocabulary access={wordAccess} words={vocabulary} number={meta.lessonNumber}
+      sections={textSlides} track={renderOfficialTrackPlayer} filters={vocabFilters} onChange={setVocabFilters}
+      playing={speech.activeKey === key} play={() => playVocabList(vocabulary, key)}
+      save={handleAddAllToFlashcard} saving={isSavingFlashcards} />;
+  };
 
   /** Slide 5: 跟读绕口令 (Shadow the Tongue Twister) & 小语的彩蛋 / 学习小结 */
   const renderPinyinBonusSlide = () => {

@@ -1,9 +1,12 @@
-.root {
+.root, .vocabulary {
   --ink: #312820;
   --quiet: #756657;
   --line: #eadfce;
   --accent: var(--primary-deep, #8d271c);
   --teal: #17665d;
+}
+.root {
+  container: lesson / inline-size;
   color: var(--ink);
   font-size: 16px;
   /* Giữ khung đồng nhất khi nội dung từng tab ngắn hơn vùng học. */
@@ -16,7 +19,7 @@
 .root * { box-sizing: border-box; }
 .root button { cursor: pointer; }
 .root button:disabled { cursor: default; }
-.header, .actions, .footer, .speaker, .track strong { display: flex; align-items: center; gap: 10px; }
+.header, .actions, .footer, .track strong { display: flex; align-items: center; gap: 10px; }
 .header, .footer { justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 .header { padding: 5px 0 20px; }
 .header h1, .card h2, .grammar h3, .card p, .header p { margin: 0; }
@@ -47,21 +50,17 @@
 .chinese, .question > p:first-of-type { font-size: 21px; line-height: 1.8; }
 .term { display: inline; color: var(--teal); font: inherit; background: none; border: 0; padding: 0; text-decoration: underline dotted; text-underline-offset: 5px; }
 .term:hover { background: #eaf6f1; }
-.speaker { color: var(--accent); font-size: 16px; margin-bottom: 6px; }
-.speaker > div { width: 36px; }
 .pinyin { font: 500 16px/1.65 var(--font-pinyin, sans-serif); color: var(--teal); overflow-wrap: anywhere; }
 .words { list-style: none; padding: 0; margin: 0; }
 .words li { align-items: center; padding: 10px 0; }
 .words li:last-child { border: none; }
-.words li > a { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: baseline; font: inherit; color: inherit; text-align: left; text-decoration: none; min-width: 0; flex: 1; }
+.words li > :is(a, .wordEntry) { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: baseline; font: inherit; color: inherit; text-align: left; text-decoration: none; min-width: 0; flex: 1; }
 .words li strong { font-size: 20px; }
-.words li > a:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.words li > :is(a, .wordEntry):hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .words li span:last-child:not(.pinyin) { color: var(--quiet); width: 100%; line-height: 1.5; }
 .summary, .grammar { padding: 18px; margin-top: 18px; line-height: 1.65; border-radius: 14px; background: #f0f7f4; }
 .grammar { background: #fdf6eb; }
 .grammar h3 { font-size: 21px; margin: 6px 0; }
-.groups .grammar { margin: 0; height: 100%; }
-.grammar > button { margin-top: 16px; }
 .question { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
 .question legend { font-weight: 600; color: var(--accent); }
 .question button { display: block; width: 100%; text-align: left; background: white; border: 1px solid var(--line); margin: 8px 0; padding: 10px; border-radius: 10px; color: inherit; font: inherit; }
@@ -96,9 +95,6 @@
 .root [hidden] { display: none; }
 .card .hint { font-size: 15px; line-height: 1.55; color: var(--quiet); margin: -6px 0 14px; }
 .card .translation { display: block; line-height: 1.65; margin-top: 6px; color: #53493f; }
-.line[data-speaker] { padding: 16px; margin: 14px 0; border: 1px solid #efddc7; border-radius: 4px 18px 18px; background: #fffaf3; }
-.line[data-speaker=other] { border-color: #d5e8e2; background: #f5faf8; border-radius: 18px 4px 18px 18px; }
-.line[data-speaker=other] .speaker { color: var(--teal); }
 .line > div { flex: 1; }
 .card mark { background: #ffdf99; color: #6c250d; border-radius: 2px; }
 .inlineNote { border-left: 3px solid #d58a2f; padding: 12px 14px; margin-top: 14px; background: #fff2d7; border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.65; }
@@ -173,16 +169,102 @@
   .photos img { height: auto; aspect-ratio: 1.3; margin-bottom: 6px; }
   .photos .blank { margin: 0; gap: 4px; }
   .blank select { font-size: 16px; padding: 8px 3px; min-width: 0; }
-  .line[data-speaker] { padding: 12px; }
   .line { gap: 4px; }
   .fill { padding-left: 22px; font-size: 18px; }
   .guide { gap: 8px; }
   .steps { grid-template-columns: 1fr; }
   .grid { max-width: 226px; }
-  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4px; }
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 4px; }
   .tabs button { font-size: clamp(12px, 3.35vw, 14px); }
   .tabs button[aria-current] { background: #fff2d7; border-radius: 8px 8px 0 0; }
-  body:has(.root) :global(.lx-dictionary-chat-launcher) { width: 42px; min-width: 42px; height: 42px; padding: 0; }
-  body:has(.root) :global(.lx-dictionary-chat-launcher) span { display: none; }
+  body:has(.root, .vocabulary) :global(.lx-dictionary-chat-launcher) { width: 40px; min-width: 40px; height: 40px; padding: 0; }
+  body:has(.root, .vocabulary) :global(.lx-dictionary-chat-launcher) span { display: none; }
   body:has(.guide) :global(.lx-dictionary-chat-launcher[aria-expanded=false]) { display: none; }
+}
+
+.vocabulary, .vocabulary * { box-sizing: border-box; }
+.vocabulary {
+  width: 100%;
+  font-size: 16px;
+  color: var(--ink);
+  container: vocab / inline-size;
+}
+.vocabulary button { cursor: pointer; }
+.wordHeading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-bottom: 14px; }
+.wordHeading h2, .wordHeading h3 { margin: 0; }
+.wordHeading :global(.lx-button) { padding: 7px 12px; font-size: 14px; min-height: 36px; border: 1px solid var(--line); box-shadow: none; color: var(--teal); }
+.wordGroup { min-width: 0; }
+.wordGroup h3 { margin: 4px 0 10px; font-size: 18px; line-height: 1.45; }
+.vocabulary .wordEntry { padding: 0; background: transparent; border: none; }
+.vocabulary .wordEntry small { font-size: 13px; color: var(--quiet); font-weight: 400; }
+.wordTools { display: flex; gap: 5px; align-items: center; flex: none; }
+.wordTools button:first-child { display: grid; place-items: center; background: none; border: none; color: var(--teal); border-radius: 50%; width: 32px; height: 32px; }
+.wordTools button:first-child:hover { background: #e9f6f2; }
+.card .empty { margin-top: 20px; }
+.vocabulary :global(.tb-official-info) { min-width: 0; overflow-wrap: anywhere; }
+.vocabulary :global(.tb-official-slider) { min-width: 0; }
+@container vocab (max-width: 760px) {
+  .vocabulary .groups { grid-template-columns: minmax(0, 1fr); }
+  .vocabulary .actions select { flex-grow: 1; }
+}
+@container vocab (max-width: 380px) {
+  .vocabulary :global(.tb-official-title) { display: none; }
+  .wordTools { gap: 2px; }
+  .vocabulary .actions > :global(.lx-button) { width: 100%; font-size: 14px; padding-inline: 6px; }
+  .vocabulary .actions input, .vocabulary .actions select { width: 100%; font-size: 15px; }
+}
+
+.turn, .grammarPanel { scroll-margin-top: 92px; }
+.turn:focus, .grammarPanel:focus { outline: none; }
+.turn:has(:global(.tb-speech-item)) { margin-top: 18px; }
+.turn :global(.tb-speech-bubble) { border-width: 1px; }
+.turn :global(.tb-speech-bubble)::before { border-width: 1px; }
+.turn [data-first=true] :global(.tb-speech-bubble),
+.turn [data-first=true] :global(.tb-speech-bubble)::before { border-color: #b63d31; }
+.turn :global(.tb-bubble-hanzi) { font-size: clamp(21px, 1.8vw, 26px); line-height: 1.55; }
+.turn :global(.tb-bubble-pinyin), .turn :global(.tb-bubble-meaning-vi) { font-size: 15px; line-height: 1.55; }
+.turn :global(.tb-bubble-hanzi) .term { font-family: inherit; font-size: inherit; font-weight: inherit; }
+.portraits { display: flex; align-items: center; }
+.portraits > div:not(:only-child) { width: 40px; height: 40px; }
+.portraits > div + div { margin-left: -8px; }
+.face, .announce { width: 100%; height: 100%; overflow: hidden; position: relative; border-radius: 50%; }
+.face > div { position: absolute; width: 330%; }
+.announce { color: var(--accent); background: #fff4dd; display: grid; place-items: center; }
+.grammarPanel { margin-top: 20px; }
+.grammarColumns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 24px; }
+.grammarColumns .grammar { margin-top: 0; min-width: 0; }
+.practice { min-width: 0; line-height: 1.6; }
+.practice .wordHeading strong { color: var(--teal); font-size: 15px; }
+.task { padding: 0; margin: 0; border: 0; min-width: 0; }
+.task + .task { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+.task legend { float: left; font-weight: 600; padding: 0; width: 100%; margin-bottom: 6px; }
+.task > p { clear: both; }
+.task p[lang] { font-size: 22px; line-height: 1.7; }
+.pieces { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.pieces button { padding: 6px 13px; min-height: 42px; border: 1px solid #e4d3bb; border-radius: 10px; font: inherit; font-size: 20px; background: white; color: var(--ink); }
+.pieces button:enabled:hover { color: var(--teal); border-color: currentColor; }
+.pieces button:disabled:not([data-status]) { opacity: .42; }
+.pieces.assembled { padding: 12px; border-radius: 12px; min-height: 66px; align-items: center; border: 1px dashed #c4a27b; background: #fffbf5; color: var(--quiet); }
+.assembled button { color: var(--teal); background: #edf9f5; border-color: #bdd7ce; }
+.assembled.pieces button:disabled { opacity: 1; }
+.task [data-status=yes] { color: #156754; }
+.task [data-status=no] { color: #942519; }
+.pieces button[data-status=yes] { background: #edfaf5; border-color: currentColor; }
+.pieces button[data-status=no] { background: #fff2ef; border-color: currentColor; }
+.task :disabled.returnLink { opacity: .5; }
+.task .actions { margin-top: 12px; }
+@container lesson (max-width: 850px) {
+  .grammarColumns, .columns, .groups { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 580px) {
+  .vocabulary.card { padding-inline: 12px; }
+  :global(.lx-stage-body) > .vocabulary { border: none; padding: 0; background: transparent; }
+  .wordHeading :global(.lx-button) { font-size: 13px; padding: 6px 9px; }
+  .footer { padding-bottom: 76px; }
+  .footer :global(.lx-button) { min-width: 0; max-width: 62%; font-size: 14px; padding-inline: 10px; }
+  .grammarColumns .grammar { padding: 12px; }
+  .wordHeading h2 { font-size: 20px; }
+  .turn :global(.tb-bubble-pinyin), .turn :global(.tb-bubble-meaning-vi) { font-size: 14px; }
+  .portraits > div:not(:only-child) { width: 32px; height: 32px; }
+  .pieces button { font-size: 19px; padding-inline: 10px; }
 }

@@ -17,6 +17,22 @@
           "在内容方面"
         ],
         "lineIndex": 0,
+        "practice": {
+          "prompt": "他在音乐＿＿很有天分。",
+          "choices": [
+            "当时",
+            "之间",
+            "方面"
+          ],
+          "answer": 2,
+          "parts": [
+            "她",
+            "在",
+            "学习汉字方面",
+            "有自己的方法。"
+          ],
+          "meaningVi": "Cô ấy có cách riêng trong việc học chữ Hán."
+        },
         "drill": {
           "prompt": "她在管理＿＿很有经验。",
           "answer": "方面",
@@ -148,6 +164,22 @@
           "就要"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "＿＿已经答应了别人，就应该做到。",
+          "choices": [
+            "既然",
+            "尽管",
+            "即使"
+          ],
+          "answer": 0,
+          "parts": [
+            "既然",
+            "你来了，",
+            "就",
+            "一起吃饭吧。"
+          ],
+          "meaningVi": "Bạn đã đến rồi thì ăn cơm cùng nhé."
+        },
         "drill": {
           "prompt": "＿＿大家都同意了，就开始吧。",
           "answer": "既然",
@@ -258,6 +290,23 @@
           "拿和客户交流来说"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "拿学汉语＿＿，每天练习很重要。",
+          "choices": [
+            "听说",
+            "再说",
+            "来说"
+          ],
+          "answer": 2,
+          "parts": [
+            "拿",
+            "这本书",
+            "来说，",
+            "里面的例子",
+            "就很有意思。"
+          ],
+          "meaningVi": "Lấy cuốn sách này làm ví dụ, các ví dụ trong đó rất thú vị."
+        },
         "drill": {
           "prompt": "拿今天的会议＿＿，准备工作就用了两天。",
           "answer": "来说",
@@ -377,6 +426,22 @@
           "使自己的发展受到影响"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "老师的鼓励＿＿我有了信心。",
+          "choices": [
+            "使",
+            "被",
+            "把"
+          ],
+          "answer": 0,
+          "parts": [
+            "这个消息",
+            "使",
+            "大家",
+            "非常高兴。"
+          ],
+          "meaningVi": "Tin này khiến mọi người rất vui."
+        },
         "drill": {
           "prompt": "这次调查＿＿我们更了解顾客的想法。",
           "answer": "使",

@@ -17,6 +17,21 @@
           "就是了"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "怕忘记的话，记在手机上＿＿。",
+          "choices": [
+            "也许",
+            "就是了",
+            "刚才"
+          ],
+          "answer": 1,
+          "parts": [
+            "你累了，",
+            "休息一会儿",
+            "就是了。"
+          ],
+          "meaningVi": "Mệt thì bạn cứ nghỉ một lát là được."
+        },
         "drill": {
           "prompt": "不知道怎么走，问问他＿＿。",
           "answer": "就是了",
@@ -115,6 +130,22 @@
           "不过"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "这家店的菜很好吃，＿＿价格有点儿高。",
+          "choices": [
+            "于是",
+            "所以",
+            "不过"
+          ],
+          "answer": 2,
+          "parts": [
+            "我想去，",
+            "不过",
+            "今天",
+            "没有时间。"
+          ],
+          "meaningVi": "Tôi muốn đi, nhưng hôm nay không có thời gian."
+        },
         "drill": {
           "prompt": "房间很大，＿＿离学校有点儿远。",
           "answer": "不过",
@@ -220,6 +251,22 @@
           "并告诉"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "请仔细阅读说明，＿＿在这里签名。",
+          "choices": [
+            "却",
+            "并",
+            "而是"
+          ],
+          "answer": 1,
+          "parts": [
+            "她",
+            "收到了邮件，",
+            "并",
+            "马上回复了。"
+          ],
+          "meaningVi": "Cô ấy nhận được thư và trả lời ngay."
+        },
         "drill": {
           "prompt": "请填写表格，＿＿留下电话号码。",
           "answer": "并",
@@ -335,6 +382,22 @@
           "所以"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "＿＿大雾，航班被取消了。",
+          "choices": [
+            "为了",
+            "尽管",
+            "由于"
+          ],
+          "answer": 2,
+          "parts": [
+            "由于",
+            "路上堵车，",
+            "我们",
+            "迟到了。"
+          ],
+          "meaningVi": "Do đường tắc nên chúng tôi đến muộn."
+        },
         "drill": {
           "prompt": "＿＿房租太高，我们决定搬家。",
           "answer": "由于",

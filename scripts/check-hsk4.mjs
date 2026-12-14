@@ -7,7 +7,26 @@ const validText = (value, field) => assert.ok(typeof value === 'string' && value
 const writing = 'public/lessons/hsk4-writing';
 const shapes = JSON.parse(readFileSync(join(writing, 'components.json'), 'utf8'));
 const covered = new Set();
-const extra = { lines: 0, prompts: 0, photos: 0, blanks: 0, writing: 0 };
+const extra = { lines: 0, prompts: 0, photos: 0, blanks: 0, writing: 0, grammarExercises: 0 };
+const questions = new Set();
+function checkGrammar(practice, label) {
+  const { prompt, choices, answer, parts, meaningVi } = practice;
+  assert.equal(prompt.split('＿＿').length, 2, label);
+  assert.equal(choices.length, 3, label);
+  assert.equal(new Set(choices).size, choices.length, label);
+  choices.forEach(choice => validText(choice, label));
+  assert.ok(Number.isInteger(answer) && choices[answer], label);
+  assert.ok(parts.length >= 3 && parts.length <= 7, label);
+  parts.forEach(piece => validText(piece, label));
+  validText(meaningVi, label);
+  for (const sentence of [prompt.replace('＿＿', choices[answer]), parts.join('')]) {
+    assert.match(sentence, /[。？！]$/, label);
+    assert.ok(!questions.has(sentence), label);
+    questions.add(sentence);
+    extra.grammarExercises++;
+  }
+}
+
 function checkOptions({ choices, answers }, length) {
   assert.equal(choices.length, length);
   assert.equal(new Set(choices).size, length);
@@ -76,6 +95,7 @@ for (let lesson = 1; lesson <= 20; lesson++) {
     assert.match(part.grammar.drill.prompt, /＿＿/, label);
     validText(part.grammar.drill.answer, label);
     validText(part.grammar.drill.meaningVi, label);
+    checkGrammar(part.grammar.practice, label);
     assert.ok(markers.length && markers.every(m => m && part.lines[lineIndex]?.hanzi.includes(m)), label);
     for (const line of part.lines) {
       validText(line.meaningVi, label);

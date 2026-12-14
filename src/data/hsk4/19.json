@@ -18,6 +18,23 @@
           "就是"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "他每天不是在图书馆，＿＿在实验室。",
+          "choices": [
+            "而且",
+            "于是",
+            "就是"
+          ],
+          "answer": 2,
+          "parts": [
+            "周末",
+            "她",
+            "不是看书，",
+            "就是",
+            "画画。"
+          ],
+          "meaningVi": "Cuối tuần cô ấy đọc sách hoặc vẽ tranh."
+        },
         "drill": {
           "prompt": "周末他不是去剧院，＿＿去书店。",
           "answer": "就是",
@@ -128,6 +145,22 @@
           "一点儿是一点儿"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "能学一点儿＿＿一点儿，别怕慢。",
+          "choices": [
+            "是",
+            "把",
+            "被"
+          ],
+          "answer": 0,
+          "parts": [
+            "时间不多，",
+            "能做",
+            "一件",
+            "是一件。"
+          ],
+          "meaningVi": "Thời gian không còn nhiều, làm được việc nào hay việc ấy."
+        },
         "drill": {
           "prompt": "时间不多了，能看一页＿＿一页。",
           "answer": "是",
@@ -274,6 +307,22 @@
           "一遍"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "请把这段话从头到尾再读一＿＿。",
+          "choices": [
+            "本",
+            "张",
+            "遍"
+          ],
+          "answer": 2,
+          "parts": [
+            "他",
+            "把这段录音",
+            "听了",
+            "三遍。"
+          ],
+          "meaningVi": "Anh ấy nghe đoạn ghi âm này ba lần."
+        },
         "drill": {
           "prompt": "他把这首歌唱了三＿＿。",
           "answer": "遍",
@@ -399,6 +448,22 @@
           "两天"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "他把这辆自行车骑了整整两个＿＿。",
+          "choices": [
+            "月",
+            "次",
+            "遍"
+          ],
+          "answer": 0,
+          "parts": [
+            "妹妹",
+            "把这本书",
+            "看了",
+            "一个星期。"
+          ],
+          "meaningVi": "Em gái tôi đọc cuốn sách này suốt một tuần."
+        },
         "drill": {
           "prompt": "她把这本小说看了两＿＿。",
           "answer": "天",

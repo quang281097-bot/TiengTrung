@@ -18,6 +18,22 @@
           "买不了"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "箱子太重了，我一个人搬＿＿。",
+          "choices": [
+            "得了",
+            "得起",
+            "不了"
+          ],
+          "answer": 2,
+          "parts": [
+            "这么多字，",
+            "我",
+            "一天",
+            "写不了。"
+          ],
+          "meaningVi": "Nhiều chữ thế này, một ngày tôi viết không xuể."
+        },
         "drill": {
           "prompt": "这么多菜，我一个人吃＿＿。",
           "answer": "不了",
@@ -133,6 +149,22 @@
           "再说"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "我不想出去，外面太冷了，＿＿我还有作业。",
+          "choices": [
+            "再说",
+            "否则",
+            "反而"
+          ],
+          "answer": 0,
+          "parts": [
+            "这件衣服",
+            "太贵了，",
+            "再说，",
+            "颜色也不合适。"
+          ],
+          "meaningVi": "Chiếc áo này đắt quá, hơn nữa màu cũng không hợp."
+        },
         "drill": {
           "prompt": "现在太晚了，＿＿外面还下着雨。",
           "answer": "再说",
@@ -249,6 +281,22 @@
           "又能"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "这个办法＿＿简单又有效。",
+          "choices": [
+            "虽然",
+            "只有",
+            "既"
+          ],
+          "answer": 2,
+          "parts": [
+            "她",
+            "既喜欢游泳，",
+            "也喜欢",
+            "打网球。"
+          ],
+          "meaningVi": "Cô ấy thích cả bơi lẫn chơi quần vợt."
+        },
         "drill": {
           "prompt": "坐地铁＿＿方便又便宜。",
           "answer": "既",
@@ -363,6 +411,23 @@
           "没来得及"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "电影马上就开始了，现在回家取票肯定＿＿了。",
+          "choices": [
+            "来不及",
+            "来得及",
+            "等得及"
+          ],
+          "answer": 0,
+          "parts": [
+            "离上课",
+            "还有半个小时，",
+            "我们",
+            "来得及",
+            "吃早饭。"
+          ],
+          "meaningVi": "Còn nửa tiếng nữa mới vào học, chúng ta kịp ăn sáng."
+        },
         "drill": {
           "prompt": "快点儿，还＿＿赶上末班车。",
           "answer": "来得及",

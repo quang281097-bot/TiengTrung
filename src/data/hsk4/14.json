@@ -17,6 +17,22 @@
           "究竟"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "你＿＿是去还是不去？",
+          "choices": [
+            "毕竟",
+            "究竟",
+            "尽管"
+          ],
+          "answer": 1,
+          "parts": [
+            "他",
+            "究竟",
+            "为什么",
+            "没来？"
+          ],
+          "meaningVi": "Rốt cuộc vì sao anh ấy không đến?"
+        },
         "drill": {
           "prompt": "这两件衣服，你＿＿更喜欢哪一件？",
           "answer": "究竟",
@@ -138,6 +154,22 @@
           "然后"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "我们首先要了解情况，＿＿再做决定。",
+          "choices": [
+            "然而",
+            "虽然",
+            "然后"
+          ],
+          "answer": 2,
+          "parts": [
+            "首先",
+            "要保证安全，",
+            "其次",
+            "要注意速度。"
+          ],
+          "meaningVi": "Trước hết phải bảo đảm an toàn, sau đó cần chú ý tốc độ."
+        },
         "drill": {
           "prompt": "首先看质量，＿＿再比较价格。",
           "answer": "然后",
@@ -290,6 +322,23 @@
           "加上"
         ],
         "lineIndex": 6,
+        "practice": {
+          "prompt": "今天是周末，＿＿天气好，公园里人特别多。",
+          "choices": [
+            "反而",
+            "加上",
+            "否则"
+          ],
+          "answer": 1,
+          "parts": [
+            "他",
+            "经验丰富，",
+            "加上",
+            "准备得很充分，",
+            "所以很有信心。"
+          ],
+          "meaningVi": "Anh ấy có nhiều kinh nghiệm, lại chuẩn bị rất kỹ nên rất tự tin."
+        },
         "drill": {
           "prompt": "今天打折，＿＿有优惠券，这双鞋很便宜。",
           "answer": "加上",
@@ -419,6 +468,22 @@
           "对于"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "＿＿这个问题，你有什么看法？",
+          "choices": [
+            "为了",
+            "把",
+            "对于"
+          ],
+          "answer": 2,
+          "parts": [
+            "对于",
+            "这次旅行，",
+            "孩子们",
+            "都很期待。"
+          ],
+          "meaningVi": "Bọn trẻ đều rất mong đợi chuyến đi này."
+        },
         "drill": {
           "prompt": "＿＿这次购物，我很满意。",
           "answer": "对于",

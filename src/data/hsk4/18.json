@@ -17,6 +17,22 @@
           "一小段"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "她买了一＿＿袋苹果。",
+          "choices": [
+            "大",
+            "很",
+            "太"
+          ],
+          "answer": 0,
+          "parts": [
+            "他",
+            "一口气",
+            "吃了",
+            "两大碗面。"
+          ],
+          "meaningVi": "Anh ấy ăn liền hai bát mì lớn."
+        },
         "drill": {
           "prompt": "他喝了一＿＿杯水。",
           "answer": "大",
@@ -144,6 +160,22 @@
           "放到了"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "桌上的蛋糕＿＿小猫吃掉了。",
+          "choices": [
+            "把",
+            "让",
+            "从"
+          ],
+          "answer": 1,
+          "parts": [
+            "我的手机",
+            "叫",
+            "弟弟",
+            "拿走了。"
+          ],
+          "meaningVi": "Điện thoại của tôi bị em trai lấy đi rồi."
+        },
         "drill": {
           "prompt": "我的自行车＿＿弟弟骑走了。",
           "answer": "让",
@@ -280,6 +312,22 @@
           "到底"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "这件事＿＿是谁告诉你的？",
+          "choices": [
+            "到底",
+            "到处",
+            "到达"
+          ],
+          "answer": 0,
+          "parts": [
+            "你",
+            "到底",
+            "想买",
+            "哪一部手机？"
+          ],
+          "meaningVi": "Rốt cuộc bạn muốn mua chiếc điện thoại nào?"
+        },
         "drill": {
           "prompt": "这个程序＿＿怎么用？",
           "answer": "到底",
@@ -384,6 +432,22 @@
           "然而"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "这家店离我家很近，＿＿我一次也没去过。",
+          "choices": [
+            "所以",
+            "然而",
+            "于是"
+          ],
+          "answer": 1,
+          "parts": [
+            "我们",
+            "准备了很久，",
+            "然而",
+            "结果并不理想。"
+          ],
+          "meaningVi": "Chúng tôi đã chuẩn bị rất lâu, tuy vậy kết quả vẫn chưa như ý."
+        },
         "drill": {
           "prompt": "手机很方便，＿＿用得太久对眼睛不好。",
           "answer": "然而",

@@ -17,6 +17,22 @@
           "说什么也得"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "这是最后一次机会，我说什么也＿＿试试。",
+          "choices": [
+            "被",
+            "把",
+            "得"
+          ],
+          "answer": 2,
+          "parts": [
+            "今天",
+            "我",
+            "怎么也得",
+            "把报告写完。"
+          ],
+          "meaningVi": "Hôm nay dù thế nào tôi cũng phải viết xong báo cáo."
+        },
         "drill": {
           "prompt": "外面这么冷，今天说什么也＿＿穿厚一点儿。",
           "answer": "得",
@@ -137,6 +153,22 @@
           "有的是"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "别担心没地方住，这里＿＿空房间。",
+          "choices": [
+            "有的是",
+            "有一点儿",
+            "一点儿也"
+          ],
+          "answer": 0,
+          "parts": [
+            "只要肯努力，",
+            "以后",
+            "有的是",
+            "机会。"
+          ],
+          "meaningVi": "Chỉ cần chịu cố gắng thì sau này sẽ có rất nhiều cơ hội."
+        },
         "drill": {
           "prompt": "别着急，我们＿＿时间。",
           "answer": "有的是",
@@ -247,6 +279,23 @@
           "而哈尔滨"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "哥哥喜欢安静，＿＿弟弟喜欢热闹。",
+          "choices": [
+            "于是",
+            "所以",
+            "而"
+          ],
+          "answer": 2,
+          "parts": [
+            "我",
+            "爱喝茶，",
+            "而",
+            "她",
+            "更喜欢咖啡。"
+          ],
+          "meaningVi": "Tôi thích uống trà, còn cô ấy thích cà phê hơn."
+        },
         "drill": {
           "prompt": "南方已经暖和了，＿＿北方还在下雪。",
           "answer": "而",
@@ -366,6 +415,22 @@
           "再次"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "第一次没成功，他决定＿＿挑战自己。",
+          "choices": [
+            "再次",
+            "从来",
+            "正在"
+          ],
+          "answer": 0,
+          "parts": [
+            "我们",
+            "再次",
+            "向大家",
+            "表示感谢。"
+          ],
+          "meaningVi": "Chúng tôi một lần nữa gửi lời cảm ơn đến mọi người."
+        },
         "drill": {
           "prompt": "离开十年后，他＿＿回到了家乡。",
           "answer": "再次",

@@ -17,6 +17,22 @@
           "不怎么"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "我平时＿＿看电视，周末才看一会儿。",
+          "choices": [
+            "不怎么",
+            "没在",
+            "不太多"
+          ],
+          "answer": 0,
+          "parts": [
+            "这几天",
+            "我",
+            "不怎么",
+            "想吃饭。"
+          ],
+          "meaningVi": "Mấy hôm nay tôi không muốn ăn cơm lắm."
+        },
         "drill": {
           "prompt": "妈妈平时＿＿喝咖啡。",
           "answer": "不怎么",
@@ -137,6 +153,22 @@
           "不是不知道"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "这件事很重要，我们不能＿＿重视。",
+          "choices": [
+            "把",
+            "不",
+            "被"
+          ],
+          "answer": 1,
+          "parts": [
+            "我",
+            "不得不",
+            "改变",
+            "原来的计划。"
+          ],
+          "meaningVi": "Tôi buộc phải thay đổi kế hoạch ban đầu."
+        },
         "drill": {
           "prompt": "我不是＿＿想回家，只是没有时间。",
           "answer": "不",
@@ -270,6 +302,22 @@
           "都会"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "＿＿你选哪一个，我都同意。",
+          "choices": [
+            "无论",
+            "虽然",
+            "为了"
+          ],
+          "answer": 0,
+          "parts": [
+            "无论",
+            "路有多远，",
+            "他",
+            "都愿意去。"
+          ],
+          "meaningVi": "Dù đường xa đến đâu anh ấy cũng sẵn lòng đi."
+        },
         "drill": {
           "prompt": "＿＿发生什么，家人都会支持你。",
           "answer": "无论",
@@ -400,6 +448,22 @@
           "而不好好吃饭"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "她为了实现梦想＿＿努力学习。",
+          "choices": [
+            "却",
+            "而",
+            "否则"
+          ],
+          "answer": 1,
+          "parts": [
+            "他们",
+            "为了",
+            "共同的目标",
+            "而奋斗。"
+          ],
+          "meaningVi": "Họ phấn đấu vì mục tiêu chung."
+        },
         "drill": {
           "prompt": "他为了照顾父母＿＿留在家乡。",
           "answer": "而",

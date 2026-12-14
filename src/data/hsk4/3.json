@@ -18,6 +18,22 @@
           "不过"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "这套房子小＿＿小，不过很舒服。",
+          "choices": [
+            "是",
+            "有",
+            "把"
+          ],
+          "answer": 0,
+          "parts": [
+            "这道题",
+            "难是难，",
+            "不过",
+            "我想试试。"
+          ],
+          "meaningVi": "Bài này khó thì khó thật, nhưng tôi muốn thử."
+        },
         "drill": {
           "prompt": "这件衣服好看＿＿好看，就是太贵了。",
           "answer": "是",
@@ -124,6 +140,23 @@
           "还会"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "她＿＿会唱歌，而且会作曲。",
+          "choices": [
+            "尽管",
+            "不仅",
+            "为了"
+          ],
+          "answer": 1,
+          "parts": [
+            "这个软件",
+            "不光",
+            "能查词，",
+            "还能",
+            "练习发音。"
+          ],
+          "meaningVi": "Phần mềm này vừa tra từ được vừa giúp luyện phát âm."
+        },
         "drill": {
           "prompt": "这款手机＿＿能拍照，还能翻译。",
           "answer": "不仅",
@@ -244,6 +277,22 @@
           "甚至"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "他什么都能修，＿＿连收音机也能修好。",
+          "choices": [
+            "甚至",
+            "即使",
+            "否则"
+          ],
+          "answer": 0,
+          "parts": [
+            "他",
+            "紧张得",
+            "甚至",
+            "说不出话来。"
+          ],
+          "meaningVi": "Anh ấy căng thẳng đến mức nói không nên lời."
+        },
         "drill": {
           "prompt": "他忙得＿＿忘了吃午饭。",
           "answer": "甚至",
@@ -353,6 +402,22 @@
           "于是"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "末班车已经开走了，＿＿我们决定走回家。",
+          "choices": [
+            "为了",
+            "于是",
+            "尽管"
+          ],
+          "answer": 1,
+          "parts": [
+            "天突然下起雨来，",
+            "于是",
+            "我们",
+            "进了一家咖啡馆。"
+          ],
+          "meaningVi": "Trời đột nhiên đổ mưa, thế là chúng tôi vào một quán cà phê."
+        },
         "drill": {
           "prompt": "手机没电了，＿＿我向朋友借了充电器。",
           "answer": "于是",

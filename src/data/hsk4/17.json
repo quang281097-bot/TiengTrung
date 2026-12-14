@@ -17,6 +17,22 @@
           "您走您的吧"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "你吃＿＿吧，我还不饿。",
+          "choices": [
+            "你们",
+            "你的",
+            "你的话"
+          ],
+          "answer": 1,
+          "parts": [
+            "你",
+            "看你的书吧，",
+            "不用",
+            "管我。"
+          ],
+          "meaningVi": "Bạn cứ đọc sách của bạn đi, không cần bận tâm đến tôi."
+        },
         "drill": {
           "prompt": "你忙＿＿吧，不用等我。",
           "answer": "你的",
@@ -117,6 +133,22 @@
           "一来一回"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "两个人一前＿＿后地走着。",
+          "choices": [
+            "一边",
+            "又是",
+            "一"
+          ],
+          "answer": 2,
+          "parts": [
+            "小船",
+            "在水面上",
+            "一起一落",
+            "地摇着。"
+          ],
+          "meaningVi": "Chiếc thuyền nhỏ dập dềnh trên mặt nước."
+        },
         "drill": {
           "prompt": "他一边跑，肩膀一上＿＿下地动。",
           "answer": "一",
@@ -235,6 +267,22 @@
           "取得"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "他每天主动帮助同学，老师＿＿他乐于助人。",
+          "choices": [
+            "道歉",
+            "表扬",
+            "反对"
+          ],
+          "answer": 1,
+          "parts": [
+            "老师",
+            "批评",
+            "他",
+            "上课玩手机。"
+          ],
+          "meaningVi": "Giáo viên phê bình cậu ấy vì dùng điện thoại trong giờ học."
+        },
         "drill": {
           "prompt": "教练＿＿他做对了所有动作。",
           "answer": "表扬",
@@ -361,6 +409,22 @@
           "更是"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "连小孩子都会做，我＿＿应该会了。",
+          "choices": [
+            "才",
+            "再也",
+            "更"
+          ],
+          "answer": 2,
+          "parts": [
+            "连",
+            "他都觉得冷，",
+            "我",
+            "更受不了了。"
+          ],
+          "meaningVi": "Đến anh ấy còn thấy lạnh thì tôi càng không chịu nổi."
+        },
         "drill": {
           "prompt": "连爷爷都学会了，我＿＿应该试试。",
           "answer": "更",

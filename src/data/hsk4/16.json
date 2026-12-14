@@ -17,6 +17,22 @@
           "把机票和酒店取消了"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "我已经把车票退＿＿。",
+          "choices": [
+            "的",
+            "吗",
+            "了"
+          ],
+          "answer": 2,
+          "parts": [
+            "弟弟",
+            "把",
+            "我的杯子",
+            "打破了。"
+          ],
+          "meaningVi": "Em trai làm vỡ cốc của tôi."
+        },
         "drill": {
           "prompt": "她把明天的会议取消＿＿。",
           "answer": "了",
@@ -132,6 +148,22 @@
           "并且"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "他按时完成了工作，＿＿主动帮助了同事。",
+          "choices": [
+            "并且",
+            "否则",
+            "反而"
+          ],
+          "answer": 0,
+          "parts": [
+            "她",
+            "会说汉语，",
+            "并且",
+            "会写汉字。"
+          ],
+          "meaningVi": "Cô ấy biết nói tiếng Trung và còn biết viết chữ Hán."
+        },
         "drill": {
           "prompt": "他改变了计划，＿＿通知了所有人。",
           "answer": "并且",
@@ -254,6 +286,22 @@
           "说不定"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "电话没人接，他＿＿正在开会呢，谁也不确定。",
+          "choices": [
+            "说起来",
+            "说到底",
+            "说不定"
+          ],
+          "answer": 2,
+          "parts": [
+            "别着急，",
+            "他",
+            "说不定",
+            "马上就到了。"
+          ],
+          "meaningVi": "Đừng sốt ruột, biết đâu anh ấy sắp đến rồi."
+        },
         "drill": {
           "prompt": "带上伞吧，下午＿＿会下雨。",
           "answer": "说不定",
@@ -368,6 +416,22 @@
           "却突然"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "我以为他会生气，他＿＿笑了起来。",
+          "choices": [
+            "却",
+            "于是",
+            "所以"
+          ],
+          "answer": 0,
+          "parts": [
+            "他",
+            "年纪不大，",
+            "经验",
+            "却很丰富。"
+          ],
+          "meaningVi": "Anh ấy còn trẻ nhưng lại rất giàu kinh nghiệm."
+        },
         "drill": {
           "prompt": "我本来想早点儿走，最后＿＿迟到了。",
           "answer": "却",

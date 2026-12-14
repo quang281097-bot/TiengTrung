@@ -17,6 +17,22 @@
           "难道"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "＿＿你连自己的名字都忘了吗？",
+          "choices": [
+            "只要",
+            "难道",
+            "尽管"
+          ],
+          "answer": 1,
+          "parts": [
+            "难道",
+            "这件事",
+            "不重要",
+            "吗？"
+          ],
+          "meaningVi": "Lẽ nào chuyện này không quan trọng sao?"
+        },
         "drill": {
           "prompt": "＿＿你不想去看看长城吗？",
           "answer": "难道",
@@ -161,6 +177,22 @@
           "谁说不是呢"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "这么简单的道理，＿＿不明白呢？",
+          "choices": [
+            "哪儿",
+            "几",
+            "谁"
+          ],
+          "answer": 2,
+          "parts": [
+            "我",
+            "怎么会",
+            "忘记",
+            "你的生日呢？"
+          ],
+          "meaningVi": "Sao tôi có thể quên sinh nhật bạn được?"
+        },
         "drill": {
           "prompt": "这么美的风景，＿＿不喜欢呢？",
           "answer": "谁",
@@ -323,6 +355,22 @@
           "累就累点儿吧"
         ],
         "lineIndex": 7,
+        "practice": {
+          "prompt": "贵＿＿贵点儿吧，质量好就行。",
+          "choices": [
+            "把",
+            "就",
+            "让"
+          ],
+          "answer": 1,
+          "parts": [
+            "慢",
+            "就",
+            "慢点儿吧，",
+            "安全最重要。"
+          ],
+          "meaningVi": "Chậm một chút cũng được, an toàn là quan trọng nhất."
+        },
         "drill": {
           "prompt": "远＿＿远点儿吧，我们可以坐火车。",
           "answer": "就",
@@ -459,6 +507,23 @@
           "否则"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "要是你不认识路，就跟着我走，＿＿很容易迷路。",
+          "choices": [
+            "因此",
+            "于是",
+            "否则"
+          ],
+          "answer": 2,
+          "parts": [
+            "要是",
+            "你想参加比赛，",
+            "就得今天报名，",
+            "否则",
+            "就来不及了。"
+          ],
+          "meaningVi": "Nếu muốn dự thi, bạn phải đăng ký hôm nay, nếu không sẽ không kịp."
+        },
         "drill": {
           "prompt": "要是想赶上飞机，就得早点儿出门，＿＿会迟到。",
           "answer": "否则",

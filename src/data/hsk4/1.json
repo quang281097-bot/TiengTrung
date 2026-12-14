@@ -17,6 +17,22 @@
           "任何"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "没有＿＿人知道这个秘密。",
+          "choices": [
+            "每",
+            "一切都",
+            "任何"
+          ],
+          "answer": 2,
+          "parts": [
+            "我们",
+            "不能放弃",
+            "任何",
+            "一次机会。"
+          ],
+          "meaningVi": "Chúng ta không thể bỏ lỡ bất kỳ cơ hội nào."
+        },
         "drill": {
           "prompt": "有＿＿问题都可以问我。",
           "answer": "任何",
@@ -122,6 +138,22 @@
           "就能"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "＿＿你有空，就来我家坐坐吧。",
+          "choices": [
+            "要是",
+            "虽然",
+            "为了"
+          ],
+          "answer": 0,
+          "parts": [
+            "要是",
+            "你不懂，",
+            "就",
+            "问老师吧。"
+          ],
+          "meaningVi": "Nếu bạn chưa hiểu thì cứ hỏi giáo viên nhé."
+        },
         "drill": {
           "prompt": "＿＿明天不下雨，我们就去爬山。",
           "answer": "要是",
@@ -247,6 +279,22 @@
           "随着"
         ],
         "lineIndex": 0,
+        "practice": {
+          "prompt": "＿＿年龄的增长，他越来越懂事了。",
+          "choices": [
+            "为了",
+            "通过",
+            "随着"
+          ],
+          "answer": 2,
+          "parts": [
+            "随着",
+            "气温的下降，",
+            "河水",
+            "开始结冰了。"
+          ],
+          "meaningVi": "Khi nhiệt độ giảm xuống, nước sông bắt đầu đóng băng."
+        },
         "drill": {
           "prompt": "＿＿天气变暖，公园里的人越来越多了。",
           "answer": "随着",
@@ -367,6 +415,23 @@
           "另一方面"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "他一方面想出国，＿＿又舍不得家人。",
+          "choices": [
+            "另一方面",
+            "一共",
+            "一连"
+          ],
+          "answer": 0,
+          "parts": [
+            "运动",
+            "一方面",
+            "能锻炼身体，",
+            "另一方面",
+            "还能减轻压力。"
+          ],
+          "meaningVi": "Vận động vừa rèn luyện cơ thể vừa giúp giảm căng thẳng."
+        },
         "drill": {
           "prompt": "学中文一方面是为了工作，＿＿是为了旅行。",
           "answer": "另一方面",

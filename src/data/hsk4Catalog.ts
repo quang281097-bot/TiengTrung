@@ -16,6 +16,13 @@ export type Hsk4Section = {
     usage: string;
     markers: string[];
     lineIndex: number;
+    practice: {
+      prompt: string;
+      choices: string[];
+      answer: number;
+      parts: string[];
+      meaningVi: string;
+    };
     drill: { prompt: string; answer: string; meaningVi: string };
   };
   summaryVi: string;

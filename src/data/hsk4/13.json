@@ -17,6 +17,22 @@
           "怎么也没想到"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "这个字我怎么想＿＿想不起来。",
+          "choices": [
+            "才",
+            "再",
+            "也"
+          ],
+          "answer": 2,
+          "parts": [
+            "门",
+            "怎么推",
+            "都",
+            "推不开。"
+          ],
+          "meaningVi": "Cánh cửa đẩy thế nào cũng không mở được."
+        },
         "drill": {
           "prompt": "钥匙怎么找＿＿找不到。",
           "answer": "也",
@@ -160,6 +176,22 @@
           "一年比一年"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "孩子们一个＿＿一个高。",
+          "choices": [
+            "比",
+            "跟",
+            "从"
+          ],
+          "answer": 0,
+          "parts": [
+            "他的发音",
+            "一天",
+            "比",
+            "一天好。"
+          ],
+          "meaningVi": "Phát âm của anh ấy mỗi ngày một tốt hơn."
+        },
         "drill": {
           "prompt": "月饼一年＿＿一年贵。",
           "answer": "比",
@@ -295,6 +327,22 @@
           "大约七点"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "从这里走到车站要十分钟＿＿。",
+          "choices": [
+            "大约",
+            "差不多",
+            "左右"
+          ],
+          "answer": 2,
+          "parts": [
+            "这间教室",
+            "大约",
+            "能坐",
+            "三十个人。"
+          ],
+          "meaningVi": "Phòng học này chứa được khoảng ba mươi người."
+        },
         "drill": {
           "prompt": "我们晚上八点＿＿到家。",
           "answer": "左右",
@@ -424,6 +472,22 @@
           "作为"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "＿＿一名医生，他很关心病人。",
+          "choices": [
+            "作为",
+            "因为",
+            "即使"
+          ],
+          "answer": 0,
+          "parts": [
+            "作为",
+            "班长，",
+            "我",
+            "应该帮助同学。"
+          ],
+          "meaningVi": "Với tư cách lớp trưởng, tôi nên giúp các bạn trong lớp."
+        },
         "drill": {
           "prompt": "＿＿哥哥，我应该照顾妹妹。",
           "answer": "作为",

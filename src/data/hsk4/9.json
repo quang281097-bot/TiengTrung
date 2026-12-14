@@ -18,6 +18,22 @@
           "也懂"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "不用看地图，我＿＿能找到那家店。",
+          "choices": [
+            "也",
+            "才",
+            "再"
+          ],
+          "answer": 0,
+          "parts": [
+            "你",
+            "不提醒我，",
+            "我",
+            "也记得。"
+          ],
+          "meaningVi": "Bạn không nhắc thì tôi cũng nhớ."
+        },
         "drill": {
           "prompt": "你不说，我＿＿知道你在想什么。",
           "answer": "也",
@@ -139,6 +155,22 @@
           "但是"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "＿＿雨下得很大，可是他还是去了。",
+          "choices": [
+            "由于",
+            "尽管",
+            "既然"
+          ],
+          "answer": 1,
+          "parts": [
+            "尽管",
+            "工作很忙，",
+            "但是",
+            "她每天都读书。"
+          ],
+          "meaningVi": "Mặc dù công việc rất bận, cô ấy vẫn đọc sách mỗi ngày."
+        },
         "drill": {
           "prompt": "＿＿住得很远，我们还是常常见面。",
           "answer": "尽管",
@@ -250,6 +282,21 @@
           "从此"
         ],
         "lineIndex": 1,
+        "practice": {
+          "prompt": "他第一次去了北京，从＿＿就爱上了这座城市。",
+          "choices": [
+            "此",
+            "哪",
+            "何"
+          ],
+          "answer": 0,
+          "parts": [
+            "比赛",
+            "到此",
+            "结束。"
+          ],
+          "meaningVi": "Cuộc thi kết thúc tại đây."
+        },
         "drill": {
           "prompt": "他们在大学认识，从＿＿成了好朋友。",
           "answer": "此",
@@ -369,6 +416,22 @@
           "从来都"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "我＿＿没去过那个地方，一次也没有。",
+          "choices": [
+            "正在",
+            "从来",
+            "刚才"
+          ],
+          "answer": 1,
+          "parts": [
+            "她",
+            "从来",
+            "不在教室里",
+            "吃东西。"
+          ],
+          "meaningVi": "Cô ấy chưa bao giờ ăn trong lớp học."
+        },
         "drill": {
           "prompt": "我＿＿没忘记过你的生日。",
           "answer": "从来",

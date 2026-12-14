@@ -18,6 +18,22 @@
           "都行"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "＿＿遇到什么困难，他都不放弃。",
+          "choices": [
+            "既然",
+            "不管",
+            "为了"
+          ],
+          "answer": 1,
+          "parts": [
+            "不管",
+            "天气怎么样，",
+            "我",
+            "都要去跑步。"
+          ],
+          "meaningVi": "Dù thời tiết thế nào tôi cũng sẽ đi chạy."
+        },
         "drill": {
           "prompt": "＿＿你去哪儿，我都支持你。",
           "answer": "不管",
@@ -150,6 +166,22 @@
           "否则"
         ],
         "lineIndex": 2,
+        "practice": {
+          "prompt": "出门前记得带钥匙，＿＿你就进不了门了。",
+          "choices": [
+            "因此",
+            "于是",
+            "否则"
+          ],
+          "answer": 2,
+          "parts": [
+            "请",
+            "快一点儿，",
+            "否则",
+            "我们会迟到。"
+          ],
+          "meaningVi": "Xin nhanh lên, nếu không chúng ta sẽ đến muộn."
+        },
         "drill": {
           "prompt": "早点儿休息，＿＿明天会很累。",
           "answer": "否则",
@@ -265,6 +297,22 @@
           "跟一直加班相比"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "跟坐飞机＿＿，坐火车更便宜。",
+          "choices": [
+            "相同",
+            "相比",
+            "相见"
+          ],
+          "answer": 1,
+          "parts": [
+            "跟以前",
+            "相比，",
+            "他的汉语",
+            "进步了很多。"
+          ],
+          "meaningVi": "So với trước đây, tiếng Trung của anh ấy tiến bộ rất nhiều."
+        },
         "drill": {
           "prompt": "跟去年＿＿，我现在轻松多了。",
           "answer": "相比",
@@ -379,6 +427,22 @@
           "有山有水"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "大家有说＿＿笑地走进教室。",
+          "choices": [
+            "又",
+            "也",
+            "有"
+          ],
+          "answer": 2,
+          "parts": [
+            "她",
+            "把这个故事",
+            "讲得",
+            "有声有色。"
+          ],
+          "meaningVi": "Cô ấy kể câu chuyện này rất sinh động."
+        },
         "drill": {
           "prompt": "孩子们一路上有说＿＿笑。",
           "answer": "有",

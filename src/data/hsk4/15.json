@@ -17,6 +17,22 @@
           "再也没见过"
         ],
         "lineIndex": 0,
+        "practice": {
+          "prompt": "从那以后，他＿＿来过这里。",
+          "choices": [
+            "再也没",
+            "马上就",
+            "正在"
+          ],
+          "answer": 0,
+          "parts": [
+            "我",
+            "以后",
+            "再也不",
+            "迟到了。"
+          ],
+          "meaningVi": "Từ nay tôi sẽ không đi muộn nữa."
+        },
         "drill": {
           "prompt": "那次面试后，我＿＿见过他。",
           "answer": "再也没",
@@ -137,6 +153,22 @@
           "由部门负责人"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "这项工作＿＿小李负责。",
+          "choices": [
+            "把",
+            "由",
+            "对"
+          ],
+          "answer": 1,
+          "parts": [
+            "这场比赛",
+            "由",
+            "我们学校",
+            "举办。"
+          ],
+          "meaningVi": "Trường chúng tôi tổ chức cuộc thi này."
+        },
         "drill": {
           "prompt": "今天的会议＿＿王经理主持。",
           "answer": "由",
@@ -270,6 +302,22 @@
           "把自我介绍练一练"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "他把这张照片看＿＿看，又放回了桌上。",
+          "choices": [
+            "了",
+            "着",
+            "过"
+          ],
+          "answer": 0,
+          "parts": [
+            "她",
+            "把头发",
+            "理了理，",
+            "走进了教室。"
+          ],
+          "meaningVi": "Cô ấy chỉnh lại tóc rồi bước vào lớp."
+        },
         "drill": {
           "prompt": "面试前，她把简历看＿＿看。",
           "answer": "了",
@@ -374,6 +422,22 @@
           "不如"
         ],
         "lineIndex": 4,
+        "practice": {
+          "prompt": "这条路＿＿那条路那么宽。",
+          "choices": [
+            "比",
+            "不如",
+            "跟"
+          ],
+          "answer": 1,
+          "parts": [
+            "坐公共汽车",
+            "不如",
+            "坐地铁",
+            "快。"
+          ],
+          "meaningVi": "Đi xe buýt không nhanh bằng đi tàu điện ngầm."
+        },
         "drill": {
           "prompt": "这次考试＿＿上次难。",
           "answer": "不如",

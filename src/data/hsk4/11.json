@@ -18,6 +18,22 @@
           "也坚持"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "＿＿只有一个听众，我也会认真地唱。",
+          "choices": [
+            "既然",
+            "即使",
+            "由于"
+          ],
+          "answer": 1,
+          "parts": [
+            "即使",
+            "明天下雨，",
+            "比赛",
+            "也会举行。"
+          ],
+          "meaningVi": "Dù ngày mai trời mưa, cuộc thi vẫn sẽ diễn ra."
+        },
         "drill": {
           "prompt": "＿＿工作再忙，我也要坚持学习。",
           "answer": "即使",
@@ -140,6 +156,22 @@
           "也可以"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "就是再困难，我＿＿不会放弃。",
+          "choices": [
+            "才",
+            "再",
+            "也"
+          ],
+          "answer": 2,
+          "parts": [
+            "就是",
+            "你不说，",
+            "我",
+            "也知道原因。"
+          ],
+          "meaningVi": "Cho dù bạn không nói thì tôi cũng biết lý do."
+        },
         "drill": {
           "prompt": "就是下大雨，我＿＿要去上课。",
           "answer": "也",
@@ -277,6 +309,23 @@
           "而是"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "我不是不想去，＿＿实在走不开。",
+          "choices": [
+            "因此",
+            "而是",
+            "于是"
+          ],
+          "answer": 1,
+          "parts": [
+            "他",
+            "需要的",
+            "不是钱，",
+            "而是",
+            "时间。"
+          ],
+          "meaningVi": "Thứ anh ấy cần là thời gian chứ không phải tiền."
+        },
         "drill": {
           "prompt": "我想学的不是钢琴，＿＿吉他。",
           "answer": "而是",
@@ -401,6 +450,22 @@
           "就是说"
         ],
         "lineIndex": 0,
+        "practice": {
+          "prompt": "他每天读十页，＿＿，十天能读一百页。",
+          "choices": [
+            "再说",
+            "听说",
+            "就是说"
+          ],
+          "answer": 2,
+          "parts": [
+            "今天是周五，",
+            "就是说，",
+            "明天",
+            "是周六。"
+          ],
+          "meaningVi": "Hôm nay là thứ Sáu, tức là ngày mai là thứ Bảy."
+        },
         "drill": {
           "prompt": "每周上两次课，＿＿，四周上八次。",
           "answer": "就是说",

@@ -17,6 +17,22 @@
           "至少"
         ],
         "lineIndex": 0,
+        "practice": {
+          "prompt": "这段路步行＿＿要半个小时，可能更久。",
+          "choices": [
+            "从来",
+            "至少",
+            "终于"
+          ],
+          "answer": 1,
+          "parts": [
+            "你",
+            "每天",
+            "至少",
+            "要睡七个小时。"
+          ],
+          "meaningVi": "Mỗi ngày bạn cần ngủ ít nhất bảy tiếng."
+        },
         "drill": {
           "prompt": "周末聚餐，＿＿有十个人来。",
           "answer": "至少",
@@ -150,6 +166,22 @@
           "不够辣"
         ],
         "lineIndex": 5,
+        "practice": {
+          "prompt": "钱不＿＿，还差二十块。",
+          "choices": [
+            "很",
+            "多么",
+            "够"
+          ],
+          "answer": 2,
+          "parts": [
+            "这张桌子",
+            "够大，",
+            "坐得下",
+            "六个人。"
+          ],
+          "meaningVi": "Chiếc bàn này đủ lớn cho sáu người ngồi."
+        },
         "drill": {
           "prompt": "这碗汤还不＿＿热。",
           "answer": "够",
@@ -261,6 +293,22 @@
           "各付各的"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "下课以后，大家各回＿＿家。",
+          "choices": [
+            "一共",
+            "各的",
+            "全都"
+          ],
+          "answer": 1,
+          "parts": [
+            "他们",
+            "坐在沙发上，",
+            "各看",
+            "各的书。"
+          ],
+          "meaningVi": "Họ ngồi trên ghế sô pha, ai đọc sách người nấy."
+        },
         "drill": {
           "prompt": "他们坐在一起，＿＿吃各的。",
           "answer": "各",
@@ -391,6 +439,22 @@
           "再坐"
         ],
         "lineIndex": 3,
+        "practice": {
+          "prompt": "＿＿雨停了，咱们再走吧。",
+          "choices": [
+            "把",
+            "为了",
+            "等"
+          ],
+          "answer": 2,
+          "parts": [
+            "等",
+            "我写完作业，",
+            "我们",
+            "再去打球。"
+          ],
+          "meaningVi": "Đợi tôi làm xong bài tập rồi chúng ta đi chơi bóng."
+        },
         "drill": {
           "prompt": "＿＿客人都到了，我们再点菜。",
           "answer": "等",
