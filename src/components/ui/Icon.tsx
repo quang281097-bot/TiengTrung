@@ -1,4 +1,7 @@
 export type IconName =
+  | 'gamepad'
+  | 'muted'
+  | 'star'
   | 'search'
   | 'user'
   | 'users'
@@ -37,6 +40,14 @@ export type IconName =
   | 'x';
 
 const paths: Record<IconName, JSX.Element> = {
+  gamepad: (
+    <>
+      <path d="M8 5h8c3 0 4.3 2 5 5l1 6a3 3 0 0 1-5.2 2.4L14.5 16h-5l-2.3 2.4A3 3 0 0 1 2 16l1-6c.7-3 2-5 5-5Z" />
+      <path d="M6 10.5h4m-2-2v4m7-1h.1m2.4-2h.1" strokeLinecap="round" strokeWidth="2" />
+    </>
+  ),
+  muted: <path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6" />,
+  star: <path d="m12 2 3 6.4 7 1-5 4.9 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-4.9 7-1Z" />,
   users: <><circle cx="9" cy="8" r="3.5" /><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1" /></>,
   unlock: <><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" /></>,
   search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></>,

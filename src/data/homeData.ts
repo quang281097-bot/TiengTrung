@@ -42,9 +42,12 @@ export const learner = {
 
 export const todayLabel = 'Thứ Hai, 23/11/2026';
 
+const gameNav: NavLink = { id: 'game', label: 'Game', href: '/game', icon: 'gamepad' };
+
 export const primaryNav: NavLink[] = [
   { id: 'home', label: 'Trang chủ', href: '/', icon: 'home' },
   { id: 'learn', label: 'Học ngay', href: '/learn', icon: 'play' },
+  gameNav,
 ];
 
 export const courseLevels: CourseLevel[] = [
@@ -154,6 +157,7 @@ export const skillNav: NavLink[] = [
 export const mobileNav: NavLink[] = [
   { id: 'home', label: 'Trang chủ', href: '/', icon: 'home' },
   { id: 'learn', label: 'Học ngay', href: '/learn', icon: 'play' },
+  gameNav,
   { id: 'review', label: 'Ôn tập', href: '/review', icon: 'layers' },
   { id: 'dictionary', label: 'Từ điển', href: '/vocabulary', icon: 'book' },
   { id: 'listening', label: 'Nghe', href: '/listening', icon: 'headphones' },
