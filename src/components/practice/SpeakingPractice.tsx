@@ -15,22 +15,32 @@ export default function SpeakingPractice({
   topic,
   sentences,
   tones,
+  passageMode = false,
 }: {
   topic: string;
   sentences: SpeakingSentence[];
   tones: ToneItem[];
+  passageMode?: boolean;
 }) {
   const speech = useChineseSpeech();
   const { stop } = speech;
 
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(passageMode ? -1 : 0);
   const [slow, setSlow] = useState(false);
   const [toneIndex, setToneIndex] = useState<number | null>(null);
-  const sentence = sentences[index];
+  const whole = index === -1;
+  const paragraph = useMemo(() => ({
+    id: 'whole',
+    hanzi: sentences.map(s => s.hanzi).join(''),
+    syllables: sentences.map(s => s.syllables).join(' '),
+    meaning: sentences.map(s => s.meaning).join(' ').trim(),
+    tip: '',
+  }), [sentences]);
+  const sentence = whole ? paragraph : sentences[index];
   const tokens = useMemo(() => toRuby(sentence.hanzi, sentence.syllables), [sentence]);
-  const toneTargets = useMemo(() => getToneTargets(sentence.hanzi, sentence.syllables), [sentence]);
+  const toneTargets = useMemo(() => whole ? [] : getToneTargets(sentence.hanzi, sentence.syllables), [sentence, whole]);
   const toneTarget = toneIndex === null ? undefined : toneTargets[toneIndex];
-  const mic = usePronunciationRecording(`${sentence.id}:${toneIndex}`);
+  const mic = usePronunciationRecording(`${sentence.id}:${toneIndex}`, whole);
   const { phase, comparison, audioUrl, message, support } = mic;
   const modelText = toneTarget?.hanzi ?? sentence.hanzi;
   const modelPinyin = toneTarget?.pinyin ?? sentence.syllables;
@@ -51,7 +61,7 @@ export default function SpeakingPractice({
   function handleMic() {
     if (recording) return mic.finish();
     stop();
-    void mic.start(modelText, toneTarget?.tone, !toneTarget, modelPinyin);
+    void mic.start(modelText, toneTarget?.tone, !toneTarget && !whole, modelPinyin);
   }
 
   return (
@@ -60,12 +70,18 @@ export default function SpeakingPractice({
         <article className="lx-card lx-speak-card">
           <div className="lx-card-head">
             <p className="lx-recent-crumb">{topic}</p>
-            <div className="lx-pager">
+            {passageMode && (
+              <button type="button" className="lx-button lx-button-ghost lx-button-sm"
+                disabled={busy} onClick={() => selectSentence(whole ? 0 : -1)}>
+                {whole ? 'Luyện từng câu' : 'Đọc cả đoạn'}
+              </button>
+            )}
+            {!whole && <div className="lx-pager">
               <button
                 type="button"
                 className="lx-icon-button"
                 onClick={() => selectSentence(index - 1)}
-                disabled={index === 0}
+                disabled={busy || index === 0}
                 aria-label="Câu trước"
               >
                 <Icon name="chevron-left" size={18} />
@@ -77,12 +93,12 @@ export default function SpeakingPractice({
                 type="button"
                 className="lx-icon-button"
                 onClick={() => selectSentence(index + 1)}
-                disabled={index === sentences.length - 1}
+                disabled={busy || index === sentences.length - 1}
                 aria-label="Câu tiếp theo"
               >
                 <Icon name="chevron-right" size={18} />
               </button>
-            </div>
+            </div>}
           </div>
 
           <p className="lx-ruby" lang="zh-CN">
@@ -104,9 +120,9 @@ export default function SpeakingPractice({
               ),
             )}
           </p>
-          <p className="lx-speak-meaning">{sentence.meaning}</p>
+          {sentence.meaning && <p className="lx-speak-meaning">{sentence.meaning}</p>}
 
-          <ToneExercise targets={toneTargets} selected={toneIndex} onSelect={(next) => {
+          <ToneExercise targets={toneTargets} selected={toneIndex} disabled={busy} onSelect={(next) => {
             stop();
             setToneIndex(next);
           }} />
@@ -118,12 +134,13 @@ export default function SpeakingPractice({
               onClick={() =>
                 speech.activeKey === modelKey
                   ? stop()
-                  : speech.speak(modelText, { key: modelKey, rate: slow ? 0.6 : 0.9, pinyin: modelPinyin })
+                  : speech.speak(whole ? sentences.map(s => ({ text: s.hanzi, pinyin: s.syllables })) : modelText,
+                    { key: modelKey, rate: slow ? 0.6 : 0.9, pinyin: modelPinyin })
               }
               disabled={!speech.supported || busy}
             >
               <Icon name={speech.activeKey === modelKey ? 'stop' : 'volume'} size={15} />
-              {toneTarget ? 'Nghe âm tiết' : 'Nghe mẫu'}
+              {speech.activeKey === modelKey ? 'Dừng nghe' : whole ? 'Nghe cả đoạn' : toneTarget ? 'Nghe âm tiết' : 'Nghe mẫu'}
             </button>
             <label className="lx-check">
               <input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />
@@ -151,6 +168,8 @@ export default function SpeakingPractice({
           <p className="lx-notice" role="note">
             {support?.record === false
               ? 'Micro cần quyền truy cập và trang HTTPS hoặc localhost.'
+              : whole
+                ? 'Thu tối đa 5 phút và nghe lại trên thiết bị này. Chọn từng câu để nhận phản hồi phát âm.'
               : toneTarget
                 ? toneExerciseHint(toneTarget)
                 : 'Mô hình chấm phát âm trên thiết bị. Lần đầu cần tải dữ liệu khoảng 76 MB.'}
@@ -172,7 +191,7 @@ export default function SpeakingPractice({
             </div>
           )}
 
-          {phase === 'done' && index < sentences.length - 1 && (
+          {phase === 'done' && !whole && index < sentences.length - 1 && (
             <button type="button" className="lx-button lx-speak-next" onClick={() => selectSentence(index + 1)}>
               Câu tiếp theo
               <Icon name="arrow-right" size={15} />
@@ -180,7 +199,7 @@ export default function SpeakingPractice({
           )}
         </article>
 
-        <section className="lx-card lx-tip">
+        {sentence.tip && <section className="lx-card lx-tip">
           <span className="lx-tip-icon" aria-hidden="true">
             <Icon name="bulb" size={18} />
           </span>
@@ -188,7 +207,7 @@ export default function SpeakingPractice({
             <h2 className="lx-card-title">Mẹo phát âm</h2>
             <p>{sentence.tip}</p>
           </div>
-        </section>
+        </section>}
       </div>
 
       <aside className="lx-stack">
@@ -199,21 +218,22 @@ export default function SpeakingPractice({
               <li key={s.id}>
                 <button
                   type="button"
-                  className={`lx-sentence-item${i === index ? ' is-current' : ''}`}
+                  className={`lx-sentence-item${i === index || (whole && speech.activeKey === modelKey && i === speech.activeIndex) ? ' is-current' : ''}`}
+                  disabled={busy}
                   onClick={() => selectSentence(i)}
                   aria-current={i === index ? 'true' : undefined}
                 >
                   <span className="lx-sentence-hanzi" lang="zh-CN">
                     {s.hanzi}
                   </span>
-                  <span className="lx-sentence-vi">{s.meaning}</span>
+                  {s.meaning && <span className="lx-sentence-vi">{s.meaning}</span>}
                 </button>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="lx-card lx-side-card">
+        {tones.length > 0 && <section className="lx-card lx-side-card">
           <h2 className="lx-card-title">Bốn thanh điệu</h2>
           <p className="lx-card-meta">Bấm vào từng thanh để nghe.</p>
           <ul className="lx-tones">
@@ -240,7 +260,7 @@ export default function SpeakingPractice({
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
       </aside>
     </div>
   );

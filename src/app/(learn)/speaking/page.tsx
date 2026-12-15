@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import PracticeHeader from '../../../components/practice/PracticeHeader';
 import SpeakingPractice from '../../../components/practice/SpeakingPractice';
 import { speakingSentences, speakingTopic, tones } from '../../../data/practiceData';
@@ -12,7 +13,7 @@ export default function SpeakingPage() {
         eyebrow="Luyện nói"
         title="Nói theo câu mẫu, nhận phản hồi ngay"
         description="Nghe câu mẫu, thu giọng của bạn rồi nghe lại để luyện từng âm tiết."
-        aside={<span className="lx-date">{speakingSentences.length} câu · HSK 2</span>}
+        aside={<Link className="lx-button lx-button-soft" href="/listening?mode=passages">Luyện nói theo đoạn văn</Link>}
       />
 
       <SpeakingPractice topic={speakingTopic} sentences={speakingSentences} tones={tones} />

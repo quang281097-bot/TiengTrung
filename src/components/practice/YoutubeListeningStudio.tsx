@@ -16,6 +16,7 @@ import {
 } from '../../lib/youtubeListening';
 import Icon from '../ui/Icon';
 import ListeningPractice from './ListeningPractice';
+import ListeningPassages from './ListeningPassages';
 
 type PlayMode = 'continuous' | 'pause_each' | 'loop_one';
 
@@ -106,17 +107,19 @@ type RecentVideoItem = {
 
 export default function YoutubeListeningStudio({
   initialVideoParam,
+  openPassages = false,
   classicTracks,
   classicTips,
 }: {
   initialVideoParam?: string;
+  openPassages?: boolean;
   classicTracks: ListeningTrack[];
   classicTips: string[];
 }) {
   const defaultLesson = CURATED_YOUTUBE_LESSONS.Id6UkrKkhsE;
   const speech = useChineseSpeech();
 
-  const [activeTab, setActiveTab] = useState<'youtube' | 'classic'>('youtube');
+  const [activeTab, setActiveTab] = useState<'youtube' | 'classic' | 'passages'>(openPassages ? 'passages' : 'youtube');
   const [urlInput, setUrlInput] = useState('https://www.youtube.com/watch?v=Id6UkrKkhsE');
   const [lesson, setLesson] = useState<YoutubeListeningLesson>(defaultLesson);
   const [isLoading, setIsLoading] = useState(false);
@@ -603,7 +606,6 @@ export default function YoutubeListeningStudio({
 
   return (
     <div className="yt-studio-wrap">
-      {/* Chuyển chế độ: Luyện nghe qua Link YouTube vs Hội thoại HSK trắc nghiệm */}
       <div className="yt-mode-tabs" role="tablist" aria-label="Chọn chế độ luyện nghe">
         <button
           type="button"
@@ -613,7 +615,7 @@ export default function YoutubeListeningStudio({
           onClick={() => setActiveTab('youtube')}
         >
           <Icon name="play" size={15} />
-          Luyện nghe qua Link YouTube
+          Nghe qua YouTube
         </button>
         <button
           type="button"
@@ -630,9 +632,24 @@ export default function YoutubeListeningStudio({
           <Icon name="headphones" size={15} />
           Hội thoại HSK &amp; Trắc nghiệm ({classicTracks.length} bài)
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'passages'}
+          className={`yt-mode-tab${activeTab === 'passages' ? ' is-active' : ''}`}
+          onClick={() => {
+            speech.stop();
+            setActiveTab('passages');
+          }}
+        >
+          <Icon name="mic" size={15} />
+          Đoạn văn luyện nói
+        </button>
       </div>
 
-      {activeTab === 'classic' ? (
+      {activeTab === 'passages' ? (
+        <ListeningPassages />
+      ) : activeTab === 'classic' ? (
         <ListeningPractice tracks={classicTracks} tips={classicTips} />
       ) : (
         <>

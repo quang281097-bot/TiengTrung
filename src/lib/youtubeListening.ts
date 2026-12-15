@@ -312,16 +312,7 @@ function refineChineseSegments(rawSegments: string[]): string[] {
   return merged;
 }
 
-/**
- * Tách từ tiếng Trung theo ngữ cảnh cả câu và sinh Pinyin chuẩn dấu thanh (xử lý từ đa âm 多音字 và thanh nhẹ 轻声).
- */
-export function tokenizeChineseSentence(rawHanzi: string): {
-  tokens: ListeningWordToken[];
-  sentencePinyin: string;
-} {
-  const hanzi = rawHanzi.trim();
-  if (!hanzi) return { tokens: [], sentencePinyin: '' };
-
+export function listeningSyllables(hanzi: string) {
   // Tính Pinyin theo từng cụm chữ Hán liên tiếp để giữ ngữ cảnh từ đa âm và khớp 1-1 từng ký tự Hán
   const charPinyinMap = new Map<number, string>();
   let match: RegExpExecArray | null;
@@ -353,7 +344,20 @@ export function tokenizeChineseSentence(rawHanzi: string): {
       }
     }
   }
+  return charPinyinMap;
+}
 
+/**
+ * Tách từ tiếng Trung theo ngữ cảnh cả câu và sinh Pinyin chuẩn dấu thanh (xử lý từ đa âm 多音字 và thanh nhẹ 轻声).
+ */
+export function tokenizeChineseSentence(rawHanzi: string): {
+  tokens: ListeningWordToken[];
+  sentencePinyin: string;
+} {
+  const hanzi = rawHanzi.trim();
+  if (!hanzi) return { tokens: [], sentencePinyin: '' };
+
+  const charPinyinMap = listeningSyllables(hanzi);
   const segmenter = getChineseSegmenter();
   const rawSegments: string[] = segmenter
     ? Array.from(segmenter.segment(hanzi), (s) => s.segment)

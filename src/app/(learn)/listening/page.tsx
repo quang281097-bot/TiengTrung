@@ -9,21 +9,21 @@ export const metadata = publicMetadata('/listening');
 export default function ListeningPage({
   searchParams,
 }: {
-  searchParams?: { v?: string; url?: string };
+  searchParams?: { v?: string; url?: string; mode?: string };
 }) {
   const initialVideo = searchParams?.v || searchParams?.url || undefined;
 
   return (
     <>
       <PracticeHeader
-        eyebrow="Luyện nghe tương tác · YouTube & HSK"
-        title="Dán link YouTube, luyện nghe từng câu"
-        description="Tự động tách phụ đề Chữ Hán, Pinyin và nghĩa tiếng Việt bên dưới video. Click trực tiếp vào từ vựng bất kỳ để tra nghĩa, nghe từng câu và tùy chỉnh tốc độ chậm – vừa – nhanh."
-        aside={<span className="lx-date">0.5x – 1.5x · Tra từ trực tiếp</span>}
+        eyebrow="Luyện nghe tương tác"
+        title="Nghe tiếng Trung và luyện nói theo mẫu"
+        description="Dán liên kết YouTube để luyện nghe với phụ đề, làm trắc nghiệm HSK hoặc chọn đoạn văn ngắn để nghe và thu âm giọng đọc."
       />
 
       <YoutubeListeningStudio
         initialVideoParam={initialVideo}
+        openPassages={!initialVideo && searchParams?.mode === 'passages'}
         classicTracks={listeningTracks}
         classicTips={listeningTips}
       />

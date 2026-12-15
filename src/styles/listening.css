@@ -732,6 +732,23 @@
 }
 
 @media (max-width: 640px) {
+  .yt-mode-tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: stretch;
+    gap: 3px;
+  }
+
+  .yt-mode-tab {
+    text-align: left;
+    padding: 10px;
+    min-height: 42px;
+  }
+
+  .yt-mode-tab svg {
+    flex-shrink: 0;
+  }
+
   .yt-url-form {
     flex-direction: column;
   }

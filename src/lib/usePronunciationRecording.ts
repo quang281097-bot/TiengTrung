@@ -113,7 +113,7 @@ async function assessRecording(audio: Blob, text: string, pinyin: string | undef
 
 type Phase = 'idle' | 'opening' | 'recording' | 'processing' | 'done';
 
-export function usePronunciationRecording(sessionKey: string) {
+export function usePronunciationRecording(sessionKey: string, playbackOnly = false) {
   const [phase, setPhase] = useState<Phase>('idle');
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [comparison, setComparison] = useState<(ReturnType<typeof compareTranscript> & {
@@ -207,7 +207,7 @@ export function usePronunciationRecording(sessionKey: string) {
       };
     });
 
-    const Recognition = tone || assess ? undefined : getRecognition();
+    const Recognition = playbackOnly || tone || assess ? undefined : getRecognition();
     let recognition: Recognition | undefined;
     let receipt: Transcription = { transcript: '' };
     let settleRecognition!: () => void;
@@ -278,7 +278,7 @@ export function usePronunciationRecording(sessionKey: string) {
       }
     }
 
-    const recordingTimer = setTimeout(finish, (tone ? 8 : RECORDING_LIMIT_SECONDS) * 1000);
+    const recordingTimer = setTimeout(finish, (playbackOnly ? 300 : tone ? 8 : RECORDING_LIMIT_SECONDS) * 1000);
     signal.addEventListener('abort', () => {
       clearTimeout(recordingTimer);
       clearTimeout(recognitionTimer);

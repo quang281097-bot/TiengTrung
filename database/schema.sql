@@ -330,6 +330,7 @@ CREATE TABLE bo_bai_luyen_noi (
   title      text NOT NULL,                   -- 'Giới thiệu bản thân & thói quen hằng ngày'
   topic_id   integer REFERENCES chu_de (id),
   hsk_level  smallint,
+  is_published boolean NOT NULL DEFAULT true,
   position   smallint NOT NULL DEFAULT 0
 );
 
