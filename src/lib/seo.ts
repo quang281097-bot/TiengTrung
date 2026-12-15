@@ -3,35 +3,88 @@ import type { Metadata } from 'next';
 export const SITE_URL = 'https://dodotiengtrung.com';
 export const SITE_NAME = 'DoDo Tiếng Trung';
 export const SITE_DESCRIPTION =
-  'Học tiếng Trung online theo giáo trình HSK 1 đến HSK 4 cùng DoDo Tiếng Trung. Luyện nghe, nói, đọc, viết, tra từ điển và ôn từ vựng bằng flashcard.';
+  'Web học tiếng Trung online miễn phí theo giáo trình HSK 3.0 (HSK 1 đến HSK 4). Hỗ trợ học HSK, luyện nghe tiếng Trung, luyện đọc tiếng Trung, luyện nói, luyện viết, tra từ điển và luyện thi HSK.';
+
+export const SITE_KEYWORDS = [
+  'các web học tiếng trung',
+  'web học tiếng trung',
+  'học tiếng trung online',
+  'học tiếng trung miễn phí',
+  'tự học tiếng trung tại nhà',
+  'học tiếng trung từ con số 0',
+  'học hsk',
+  'giáo trình hsk 3.0',
+  'giáo trình hsk3.0',
+  'giáo trình chuẩn hsk 1',
+  'giáo trình chuẩn hsk 2',
+  'giáo trình chuẩn hsk 3',
+  'giáo trình chuẩn hsk 4',
+  'luyện nghe tiếng trung',
+  'luyện đọc tiếng trung',
+  'luyện nói tiếng trung',
+  'luyện thi hsk',
+  'thi thử hsk online miễn phí',
+  'DoDo Tiếng Trung',
+];
+
+export const publicPageKeywords: Partial<Record<keyof typeof publicPages, string[]>> = {
+  '/': ['web học tiếng trung miễn phí', 'học hsk 1 online', 'học hsk 2 online', 'học hsk 3 online', 'học hsk 4 online'],
+  '/hoc-tieng-trung': ['học tiếng trung cho người mới bắt đầu', 'học pinyin tiếng trung', 'tự học tiếng trung từ con số 0'],
+  '/lessons': ['sách bài tập hsk 1', 'sách bài tập hsk 2', 'sách bài tập hsk 3', 'học hsk 1 online', 'học hsk 2 online', 'học hsk 3 online'],
+  '/lessons?level=4': ['học hsk 4 online', 'giáo trình chuẩn hsk 4', 'từ vựng hsk 4'],
+  '/vocabulary': ['từ điển trung việt', 'học từ vựng hsk', 'từ vựng hsk 1', 'từ vựng hsk 2', 'từ vựng hsk 3', 'từ vựng hsk 4'],
+  '/listening': ['luyện nghe tiếng trung qua video', 'luyện nghe hsk', 'nghe tiếng trung có phụ đề'],
+  '/speaking': ['luyện phát âm tiếng trung', 'luyện nói tiếng trung online', 'chấm điểm phát âm tiếng trung'],
+  '/practice': ['luyện đọc tiếng trung theo cấp độ hsk', 'đọc hiểu tiếng trung có pinyin'],
+  '/writing': ['tập viết chữ hán', 'tạo phiếu tập viết chữ hán a4', 'luyện viết chữ hán online'],
+  '/review': ['flashcard tiếng trung', 'ôn từ vựng hsk', 'học từ vựng hsk'],
+  '/dialogues': ['hội thoại tiếng trung giao tiếp', 'giao tiếp tiếng trung hàng ngày'],
+  '/hsk': ['đề thi thử hsk 5 online', 'thi thử hsk online miễn phí', 'luyện thi hsk 5'],
+};
 
 // Only public destinations belong in the sitemap. Each entry also owns its canonical URL.
 export const publicPages = {
-  '/': [`Học tiếng Trung online từ HSK 1 đến HSK 4 | ${SITE_NAME}`, SITE_DESCRIPTION],
+  '/': [`Học tiếng Trung online & Giáo trình HSK 3.0 | ${SITE_NAME}`, SITE_DESCRIPTION],
   '/hoc-tieng-trung': [
-    'Học tiếng Trung cho người mới bắt đầu',
-    'Tự học tiếng Trung tại nhà với lộ trình 7 ngày. Nghe hội thoại HSK 1, đọc Pinyin, tập chào hỏi và giới thiệu tên bằng tiếng Trung ngay trên trang.',
+    'Học tiếng Trung cho người mới bắt đầu theo giáo trình HSK 3.0',
+    'Tự học tiếng Trung tại nhà với lộ trình 7 ngày theo giáo trình HSK 3.0. Luyện nghe tiếng Trung, luyện đọc Pinyin, chào hỏi và giới thiệu tên ngay trên web.',
   ],
-  '/lessons': ['Lộ trình học tiếng Trung theo chủ đề', 'Khám phá các chủ đề tiếng Trung từ câu chào hỏi đầu tiên đến hội thoại trong đời sống.'],
-  '/lessons?level=4': ['Khóa học HSK 4', 'Học 20 bài trong hai tập giáo trình HSK 4 với từ vựng, bài nghe, ngữ pháp và câu hỏi đọc hiểu.'],
-  '/vocabulary': ['Từ điển Trung Việt', 'Tra chữ Hán, phiên âm Pinyin, nghĩa tiếng Việt và cách phát âm từ vựng tiếng Trung.'],
-  '/listening': ['Luyện nghe tiếng Trung qua video', 'Luyện nghe tiếng Trung với video YouTube và phụ đề. Nghe lại từng đoạn để nhận ra từ mới trong câu.'],
-  '/speaking': ['Luyện nói tiếng Trung theo câu mẫu', 'Nghe câu mẫu, thu âm và nghe lại giọng nói của bạn để luyện phát âm và thanh điệu tiếng Trung.'],
-  '/practice': ['Luyện đọc tiếng Trung theo cấp độ HSK', 'Đọc đoạn văn và hội thoại tiếng Trung theo cấp độ HSK với phiên âm Pinyin, bản dịch và âm thanh.'],
+  '/lessons': [
+    'Giáo trình HSK 3.0 & Lộ trình học HSK từ HSK 1 đến HSK 4',
+    'Học HSK bài bản theo bộ giáo trình HSK 3.0 (HSK3.0) mới nhất với đầy đủ bài khóa, từ vựng, ngữ pháp, audio phòng thu và sách bài tập.',
+  ],
+  '/lessons?level=4': [
+    'Khóa học HSK 4 · Giáo trình HSK 3.0',
+    'Học 20 bài giáo trình HSK 4 (HSK 3.0) với từ vựng, luyện nghe tiếng Trung, ngữ pháp và luyện đọc hiểu.',
+  ],
+  '/vocabulary': ['Từ điển Trung Việt & Tra từ vựng HSK', 'Tra chữ Hán, phiên âm Pinyin, nghĩa tiếng Việt và cách phát âm từ vựng tiếng Trung theo cấp độ HSK.'],
+  '/listening': [
+    'Luyện nghe tiếng Trung qua video & audio HSK',
+    'Luyện nghe tiếng Trung online qua video YouTube có phụ đề chữ Hán, Pinyin và dịch tiếng Việt. Nghe lại từng câu để nhớ từ mới nhanh hơn.',
+  ],
+  '/speaking': ['Luyện nói tiếng Trung & Chấm phát âm theo câu mẫu', 'Nghe câu mẫu, thu âm và chấm điểm phát âm thanh điệu tiếng Trung trực tiếp trên trình duyệt.'],
+  '/practice': [
+    'Luyện đọc tiếng Trung theo cấp độ HSK',
+    'Luyện đọc tiếng Trung qua đoạn văn và hội thoại từ HSK 1 đến HSK 5 kèm phiên âm Pinyin, bản dịch tiếng Việt và âm thanh.',
+  ],
   '/writing': ['Luyện viết chữ Hán và tạo phiếu tập viết A4', 'Tập viết chữ Hán theo từng nét trên màn hình hoặc tạo phiếu tập viết khổ A4 để in.'],
-  '/review': ['Ôn từ vựng HSK bằng flashcard', 'Ôn từ vựng tiếng Trung theo sổ tay HSK với thẻ ghi nhớ, trắc nghiệm, luyện phát âm và luyện viết chữ Hán.'],
-  '/dialogues': ['Hội thoại tiếng Trung theo tình huống', 'Học các mẫu hội thoại ngắn bằng tiếng Trung khi đi chợ, gọi món và hỏi đường.'],
-  '/hsk': ['Thi thử HSK 5 online', 'Luyện nghe, đọc và viết với đề thi thử HSK 5, đồng hồ đếm ngược và kết quả sau khi nộp bài.'],
+  '/review': ['Ôn từ vựng HSK bằng flashcard', 'Ôn từ vựng tiếng Trung theo sổ tay giáo trình HSK 3.0 với flashcard, trắc nghiệm, luyện phát âm và luyện viết chữ Hán.'],
+  '/dialogues': ['Hội thoại tiếng Trung theo tình huống', 'Học các mẫu hội thoại giao tiếp tiếng Trung ngắn khi đi chợ, gọi món và hỏi đường.'],
+  '/hsk': [
+    'Luyện thi HSK & Thi thử HSK 5 online',
+    'Luyện thi HSK với bộ đề thi thử HSK 5 online đầy đủ Nghe, Đọc, Viết, đồng hồ đếm ngược và chấm điểm ngay sau khi nộp bài.',
+  ],
 } as const;
 
 export const DEFAULT_OG_IMAGE = '/lessons/hsk1-lesson1/office-greeting.webp';
 
-export function pageMetadata(path: string, title: string, description: string): Metadata {
+export function pageMetadata(path: string, title: string, description: string, extraKeywords: string[] = []): Metadata {
   const url = new URL(path, SITE_URL).href;
   const fullTitle = path === '/' ? title : `${title} | ${SITE_NAME}`;
   return {
     title: { absolute: fullTitle },
     description,
+    keywords: Array.from(new Set([...SITE_KEYWORDS, ...extraKeywords])),
     alternates: { canonical: url },
     robots: { index: true, follow: true },
     openGraph: {
@@ -54,5 +107,5 @@ export function pageMetadata(path: string, title: string, description: string): 
 
 export function publicMetadata(path: keyof typeof publicPages) {
   const [title, description] = publicPages[path];
-  return pageMetadata(path, title, description);
+  return pageMetadata(path, title, description, publicPageKeywords[path] ?? []);
 }

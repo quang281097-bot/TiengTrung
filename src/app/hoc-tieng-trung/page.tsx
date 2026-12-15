@@ -68,10 +68,24 @@ const week = [
 const features = [
   {
     icon: 'book' as const,
-    title: 'Giáo trình & SBT HSK 1–4',
-    desc: '68 bài giảng tương tác theo giáo trình chuẩn, kèm audio phòng thu và sách bài tập chấm điểm ngay.',
+    title: 'Giáo trình HSK 3.0 (HSK 1–4)',
+    desc: 'Học HSK bài bản với 68 bài giảng tương tác theo giáo trình HSK 3.0 (HSK3.0), kèm audio phòng thu và sách bài tập.',
     href: firstLesson,
     action: 'Học giáo trình',
+  },
+  {
+    icon: 'headphones' as const,
+    title: 'Luyện nghe tiếng Trung',
+    desc: 'Luyện nghe tiếng Trung qua video thực tế có phụ đề chữ Hán, Pinyin và dịch nghĩa từng câu.',
+    href: '/listening',
+    action: 'Mở phòng nghe',
+  },
+  {
+    icon: 'read' as const,
+    title: 'Luyện đọc tiếng Trung',
+    desc: 'Luyện đọc tiếng Trung theo từng cấp độ HSK với đoạn văn, hội thoại, phiên âm Pinyin và âm thanh đọc mẫu.',
+    href: '/practice',
+    action: 'Luyện đọc ngay',
   },
   {
     icon: 'mic' as const,
@@ -81,13 +95,6 @@ const features = [
     action: 'Luyện nói ngay',
   },
   {
-    icon: 'headphones' as const,
-    title: 'Luyện nghe qua Video',
-    desc: 'Nghe tiếng Trung thực tế qua video có phụ đề chữ Hán, Pinyin và dịch nghĩa từng câu.',
-    href: '/listening',
-    action: 'Mở phòng nghe',
-  },
-  {
     icon: 'pen' as const,
     title: 'Tập viết & Phiếu A4',
     desc: 'Luyện viết chữ Hán theo đúng thứ tự nét trên màn hình hoặc tạo phiếu tập viết A4 để in.',
@@ -95,16 +102,9 @@ const features = [
     action: 'Tập viết chữ Hán',
   },
   {
-    icon: 'layers' as const,
-    title: 'Ôn tập Flashcard & Sổ tay',
-    desc: 'Ôn từ vựng theo từng bài HSK hoặc sổ tay cá nhân bằng thẻ nhớ, trắc nghiệm và phát âm.',
-    href: '/review',
-    action: 'Ôn từ vựng',
-  },
-  {
     icon: 'exam' as const,
-    title: 'Thi thử HSK Online',
-    desc: 'Làm đề thi mô phỏng đầy đủ kỹ năng Nghe – Đọc – Viết có đồng hồ đếm ngược và lưu kết quả.',
+    title: 'Luyện thi HSK Online',
+    desc: 'Luyện thi HSK và làm đề thi thử mô phỏng đầy đủ kỹ năng Nghe – Đọc – Viết có đồng hồ đếm ngược.',
     href: '/hsk',
     action: 'Vào phòng thi',
   },

@@ -20,6 +20,7 @@
 
 .world {
   position: absolute;
+  isolation: isolate;
   inset: 0;
   background: no-repeat center / cover;
   animation: arrive .42s ease-out;
@@ -241,6 +242,6 @@
 }
 @keyframes reward { from { opacity: 0; transform: translateY(12px) scale(.9); } }
 @media (prefers-reduced-motion: reduce) {
-  .stage *, .stage *::before { animation: none; transition: none; }
+  .world, .world *, .world *::before, .earned { animation: none; transition: none; }
   .question { display: none; }
 }

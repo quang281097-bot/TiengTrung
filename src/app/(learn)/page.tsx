@@ -1,5 +1,5 @@
 import HomeDashboard from '../../components/dashboard/HomeDashboard';
-import { publicMetadata, SITE_NAME, SITE_URL } from '../../lib/seo';
+import { publicMetadata, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_URL } from '../../lib/seo';
 
 export const metadata = publicMetadata('/');
 const structuredData = {
@@ -22,6 +22,8 @@ const structuredData = {
       name: SITE_NAME,
       alternateName: 'DoDo',
       url: `${SITE_URL}/`,
+      description: SITE_DESCRIPTION,
+      keywords: SITE_KEYWORDS.join(', '),
       inLanguage: 'vi',
       publisher: { '@id': `${SITE_URL}/#organization` },
       potentialAction: {

@@ -1,7 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 
-import { actions, type Action, type Moment } from './story';
+import { actions, type Action, type BusTrip, type Moment } from './story';
+import ride from './BusRide.module.css';
 import styles from './World.module.css';
+
+export const rideDuration = 7200;
+
+function BusRide({ trip, moving }: { trip: BusTrip; moving: boolean }) {
+  return (
+    <div className={ride.route} data-moving={moving}
+      style={{ '--duration': `${rideDuration}ms` } as CSSProperties}>
+      <div className={ride.street} style={{ backgroundImage: `url('/game/${trip.street}.webp')` }} />
+      <div className={ride.bus}>
+        <div className={ride.backWheel} />
+        <div className={ride.frontWheel} />
+        <div className={ride.passenger} />
+        <div className={ride.door} />
+        <span className={ride.sign} lang="zh-CN">{trip.sign}</span>
+      </div>
+      <div className={ride.walker} />
+    </div>
+  );
+}
 
 export function Item({ action, className = '' }: { action: Action; className?: string }) {
   const tile = actions[action].tile;
@@ -143,31 +163,34 @@ type WorldProps = {
   intro: boolean;
   asleep: boolean;
   success: boolean;
+  travelling: boolean;
   mistakes: number;
 };
 
-export default function World({ moment, intro, asleep, success, mistakes }: WorldProps) {
-  const { action, place, time } = moment;
+export default function World({ moment, intro, asleep, success, travelling, mistakes }: WorldProps) {
+  const { action, time, trip } = moment;
+  const arrived = success && !travelling;
+  const place = trip && !arrived ? trip.from : moment.place;
   const sequence = sequences[action];
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (!success) return;
+    if (!arrived) return;
     const timers = sequence.slice(1).map(([at], i) => window.setTimeout(() => setIndex(i + 1), at));
     return () => timers.forEach(window.clearTimeout);
-  }, [sequence, success]);
+  }, [sequence, arrived]);
 
   const frame: Frame = asleep ? [0, 'asleep', 21, 57] : sequence[index];
   const [at, pose] = frame;
   const night = action === 'sleep';
   const evening = action === 'eat' || action === 'cook';
-  const chatting = action === 'chat';
+  const chatting = action === 'chat' || (action === 'shop' && !arrived);
   const cooking = action === 'cook' && at >= 780;
   const ringing = !intro && (action === 'wake' || (action === 'alarm' && at < 650));
 
   return (
     <div className={styles.stage} aria-hidden="true">
-      <div className={styles.world} data-place={place} data-night={night} data-evening={evening}>
+      <div key={place} className={styles.world} data-place={place} data-night={night} data-evening={evening}>
         {place === 'bedroom' && <Bedroom action={action} at={at} sleeping={pose === 'asleep'} ringing={ringing} />}
         {chatting && <Character frame={[0, 'friend', 64, 87]} />}
         {chatting && at > 0 && <Item action="chat" className={styles.conversation} />}
@@ -178,6 +201,7 @@ export default function World({ moment, intro, asleep, success, mistakes }: Worl
         {action === 'change' && at === 1150 && <span className={styles.sparkle}>✦</span>}
         {place === 'bedroom' && !night && <div className={styles.motes}><i /><i /><i /><i /></div>}
       </div>
+      {trip && !arrived && <BusRide trip={trip} moving={travelling} />}
       <div className={styles.time}>
         {night ? <span>☾</span> : <Item action="wake" />}
         {time}

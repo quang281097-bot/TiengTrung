@@ -5,13 +5,13 @@ import { useCallback, useEffect, useState } from 'react';
 import Icon from '../../components/ui/Icon';
 import { actions, chapters, morningRetry, shuffleChoices, type Action, type Phrase } from './story';
 import { useGameSound } from './useGameSound';
-import World, { Item } from './World';
+import World, { Item, rideDuration } from './World';
 import styles from './LifeGame.module.css';
 
 const shortcuts = ['A', 'B', 'C', 'D'];
 const wordCount = chapters.reduce((total, chapter) => total + chapter.moments.length, 0);
 
-type Phase = 'intro' | 'alarm' | 'playing' | 'reward' | 'review';
+type Phase = 'intro' | 'alarm' | 'playing' | 'travelling' | 'reward' | 'review';
 
 function Dialogue({ phrase, highlight, onReplay, speaking, translated }: {
   phrase: Phrase;
@@ -78,13 +78,15 @@ export default function LifeGame() {
   const moment = chapter.moments[step];
   const answer = actions[moment.action];
   const intro = phase === 'intro';
-  const success = phase === 'reward' || phase === 'review';
+  const travelling = phase === 'travelling';
+  const success = travelling || phase === 'reward' || phase === 'review';
   const reviewing = phase === 'review';
   const finalChapter = chapterIndex === chapters.length - 1;
   const completed = step + (success ? 1 : 0);
   const earned = chapters.slice(0, chapterIndex).reduce((total, entry) => total + entry.moments.length, completed);
   const specialRetry = moment.action === 'wake' && wrong === 'sleep';
-  const line = success ? moment.result : specialRetry ? morningRetry : moment.prompt;
+  const feedback = travelling && moment.trip ? moment.trip.line : moment.result;
+  const line = success ? feedback : specialRetry ? morningRetry : moment.prompt;
   const showHint = hint || mistakes >= 2;
 
   const startTurn = useCallback((chapterNumber: number, index: number) => {
@@ -115,6 +117,12 @@ export default function LifeGame() {
     else setPhase('review');
   }, [chapter, chapterIndex, step, startTurn]);
 
+  useEffect(() => {
+    if (!travelling) return;
+    const timer = window.setTimeout(() => setAnimationDone(true), rideDuration);
+    return () => window.clearTimeout(timer);
+  }, [travelling]);
+
   // Let the animation and the spoken example finish. A stalled audio request
   // must not keep the player on a completed turn indefinitely.
   useEffect(() => {
@@ -131,8 +139,15 @@ export default function LifeGame() {
   }, [phase, advance, stop]);
 
   useEffect(() => {
-    if (phase === 'reward' && animationDone && !activeKey) advance();
-  }, [phase, animationDone, activeKey, advance]);
+    if (!animationDone) return;
+    if (phase === 'travelling') {
+      setAnimationDone(false);
+      setPhase('reward');
+      say(moment.result);
+    } else if (phase === 'reward' && !activeKey) {
+      advance();
+    }
+  }, [phase, animationDone, activeKey, advance, moment, say]);
 
   function startGame() {
     chime('alarm');
@@ -149,9 +164,9 @@ export default function LifeGame() {
       return;
     }
     setWrong(null);
-    setPhase('reward');
+    setPhase(moment.trip ? 'travelling' : 'reward');
     chime('reward');
-    say(answer, moment.result);
+    say(answer, moment.trip?.line ?? moment.result);
   }, [phase, moment, answer, chime, say]);
 
   useEffect(() => {
@@ -189,7 +204,7 @@ export default function LifeGame() {
         {!intro && <span className={styles.score} aria-live="polite"><Icon name="star" size={21} />{earned * 10} XP</span>}
         <button className={styles.tool} type="button" aria-pressed={!muted}
           title={muted ? 'Bật âm thanh' : 'Tắt âm thanh'} aria-label={muted ? 'Bật âm thanh' : 'Tắt âm thanh'}
-          onClick={() => toggleSound(phase === 'playing' ? line : undefined)}>
+          onClick={() => toggleSound(phase === 'playing' || travelling ? line : undefined)}>
           <Icon name={muted ? 'muted' : 'volume'} size={20} strokeWidth={2.2} />
         </button>
       </header>
@@ -208,7 +223,7 @@ export default function LifeGame() {
         <div className={styles.scene}>
           <div className={styles.frame}>
             <World key={moment.action} moment={moment} intro={intro} asleep={intro || phase === 'alarm'}
-              success={success} mistakes={mistakes} />
+              success={success} travelling={travelling} mistakes={mistakes} />
           </div>
           {phase === 'alarm' && <div className={styles.waiting} />}
           {!intro && phase !== 'alarm' && (
@@ -244,7 +259,7 @@ export default function LifeGame() {
         ) : (
           <section className={styles.panel} aria-label="Điều khiển nhân vật">
             <div className={styles.instructions}>
-              <h2>Chọn hành động phù hợp để điều khiển nhân vật.</h2>
+              <h2>{travelling ? moment.trip?.route : 'Chọn hành động phù hợp để điều khiển nhân vật.'}</h2>
               <button type="button" className={styles.hint} disabled={phase !== 'playing' || showHint}
                 onClick={() => setHint(true)}>
                 <Icon name="bulb" size={18} />Gợi ý

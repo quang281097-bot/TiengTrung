@@ -31,10 +31,19 @@ export const actions = {
 export type Action = keyof typeof actions;
 export type Place = 'bedroom' | 'bathroom' | 'kitchen' | 'office' | 'cafe' | 'market';
 
+export type BusTrip = {
+  from: 'kitchen' | 'cafe';
+  street: 'city' | 'market-street';
+  route: string;
+  sign: string;
+  line: Phrase;
+};
+
 export type Moment = {
   action: Action;
   time: string;
   place: Place;
+  trip?: BusTrip;
   prompt: Phrase;
   result: Phrase;
   alternatives: [Action, Action, Action];
@@ -118,8 +127,15 @@ export const chapters: Chapter[] = [
     moments: [
       {
         action: 'work', time: '08:00', place: 'office', alternatives: ['chat', 'sleep', 'shop'],
+        trip: {
+          from: 'kitchen',
+          street: 'city',
+          route: 'Nhà → Công ty',
+          sign: '公司',
+          line: phrase('我坐公交车去上班。', 'Wǒ zuò gōngjiāochē qù shàngbān.', 'Tôi đi xe buýt đến công ty.'),
+        },
         prompt: phrase('该上班了！', 'Gāi shàngbān le!', 'Đến giờ đi làm rồi!'),
-        result: phrase('我每天八点上班。', 'Wǒ měitiān bā diǎn shàngbān.', 'Tôi đi làm lúc tám giờ mỗi ngày.'),
+        result: phrase('我到公司了！', 'Wǒ dào gōngsī le!', 'Tôi đến công ty rồi!'),
         clue: 'Đã tám giờ, máy tính và tài liệu ở văn phòng đang đợi Nhất Tuyết.',
       },
       {
@@ -136,6 +152,13 @@ export const chapters: Chapter[] = [
       },
       {
         action: 'shop', time: '17:30', place: 'market', alternatives: ['cook', 'breakfast', 'change'],
+        trip: {
+          from: 'cafe',
+          street: 'market-street',
+          route: 'Quán cà phê → Chợ',
+          sign: '市场',
+          line: phrase('我坐公交车去市场。', 'Wǒ zuò gōngjiāochē qù shìchǎng.', 'Tôi đi xe buýt ra chợ.'),
+        },
         prompt: phrase('去市场买菜吧！', 'Qù shìchǎng mǎi cài ba!', 'Ra chợ mua thức ăn nhé!'),
         result: phrase('我买了很多蔬菜。', 'Wǒ mǎi le hěn duō shūcài.', 'Tôi đã mua nhiều rau.'),
         clue: 'Cần mua nguyên liệu ở quầy rau trước khi về nhà nấu bữa tối.',
