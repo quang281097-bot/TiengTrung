@@ -1817,7 +1817,7 @@ export const HSK3_L12_CULTURE_BONUS: Hsk3CultureBonus = {
   xiaoyuTip: {
     hanzi: '两人一组，围绕六个问题讨论现在住的城市：住了多久、习不习惯、有几个季节、最喜欢哪个季节等。',
     pinyin: 'Liǎng rén yì zǔ, wéirào liù gè wèntí tǎolùn xiànzài zhù de chéngshì.',
-    vi: 'Hoạt động đôi (trang 112–113): Hỏi đáp theo cặp về thành phố đang sinh sống và tổng kết ngữ pháp Bài 10–12 (Learning Summary trang 113–114).',
+    vi: 'Hoạt động đôi (trang 112–113): Hỏi đáp theo cặp về thành phố đang sinh sống và tổng kết ngữ pháp Bài 10–12 (trang 113–114).',
     en: 'Pair Work (pp. 112–113): Discuss the city you live in using the 6 guiding questions and review Lessons 10–12 in the Learning Summary.',
   },
   bonusContent: {

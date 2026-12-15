@@ -2138,7 +2138,7 @@ export const HSK3_L18_QUIZ: QuizItem[] = [
   },
   {
     id: 'hsk3-l18-q2',
-    prompt: 'Chọn từ thích hợp điền vào chỗ trống (综合练习 trang 171): “快12点了，你是不是想睡觉了？— 我一定要______到12点，新的一年以后再睡觉。”',
+    prompt: 'Chọn từ thích hợp điền vào chỗ trống (综合练习 trang 171): “快12点了，你是不是想睡觉了？— 我一定要______到12点，新的一年开始以后再睡觉。”',
     options: ['完成 (wánchéng)', '坚持 (jiānchí)', '发生 (fāshēng)', '大概 (dàgài)'],
     answer: 1,
   },

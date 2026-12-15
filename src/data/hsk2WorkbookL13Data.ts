@@ -89,7 +89,7 @@ export const HSK2_WB_L13_DATA: Hsk2WorkbookLessonData = {
     thinkQuestionZh: '“上网”中的“网”、“名字”中的“名”和“红色”中的“红”是什么意思？',
     thinkQuestionEn: 'What do “网” in “上网”, “名” in “名字”, and “红” in “红色” mean?',
     thinkQuestionVi: 'Chữ “网” trong “上网”, “名” trong “名字” và “红” trong “红色” có nghĩa là gì?',
-    thinkHintVi: '“网” = mạng (Internet); “名” = tên gọi; “红” = màu đỏ.',
+    thinkHintVi: '“网” = mạng; “名” = tên gọi; “红” = màu đỏ.',
     combos: [
       {
         leftZh: '上网',
@@ -98,7 +98,7 @@ export const HSK2_WB_L13_DATA: Hsk2WorkbookLessonData = {
         rightPinyin: 'míngzi',
         resultZh: '网名',
         resultPinyin: 'wǎngmíng',
-        resultVi: 'tên mạng / nickname',
+        resultVi: 'biệt danh trên mạng',
       },
       {
         leftZh: '红色',

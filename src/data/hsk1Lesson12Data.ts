@@ -1502,7 +1502,7 @@ export const HSK1_L12_TONGUE_TWISTER = {
     en: 'Classroom Activity (Role-Play, p. 093): Work in pairs — one plays the doctor and the other plays the patient who comes to see the doctor.',
   },
   bonusContent: {
-    videoLabel: '学习小结 · 10~12课我的学习情况 (Lessons 10–12 Summary)',
+    videoLabel: '学习小结 · 10~12课我的学习情况',
     titleZh: '学习小结（第10～12课）',
     titleEn: 'Learning Summary (Lessons 10–12)',
     titleVi: 'Tổng kết trọng tâm Bài 10–12 & Văn hóa “喝些热水” (Trang 093–094)',

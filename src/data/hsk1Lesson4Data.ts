@@ -1244,11 +1244,11 @@ export const HSK1_L4_TONGUE_TWISTER = {
     en: "Xiaoyu's Example for Classroom Activity: Pair work asking about personal and family information.",
   },
   bonusContent: {
-    videoLabel: '4-1 · 年龄的问法 How to Ask about Age',
+    videoLabel: '4-1 · 年龄的问法',
     titleZh: '年龄的问法',
     titleEn: 'How to Ask about Age',
     titleVi: 'Văn hóa hỏi tuổi trong tiếng Trung theo từng lứa tuổi',
-    easelCrop: diagram(26, { kind: 'bonus', lesson: 4 }, '小语的彩蛋 4-1: 年龄的问法 How to Ask about Age'),
+    easelCrop: diagram(26, { kind: 'bonus', lesson: 4 }, '小语的彩蛋 4-1: 年龄的问法'),
     tones: [
       { tone: 1, mark: '< 10 tuổi: 几岁？', hanzi: '您儿子几岁？', meaningVi: 'Hỏi các bé dưới 10 tuổi (jǐ suì)' },
       { tone: 2, mark: 'Đồng trang lứa: 多大？', hanzi: '你今年多大？', meaningVi: 'Hỏi bạn bè / người trên 10 tuổi (duō dà)' },

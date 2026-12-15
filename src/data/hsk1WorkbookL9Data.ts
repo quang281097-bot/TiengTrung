@@ -184,13 +184,13 @@ export const HSK1_WB_L9_DATA: Hsk1WorkbookFullLessonData = {
         {
           col1Zh: '先撇后捺',
           col2Text: 'Phẩy trước, mác sau · Ví dụ: 人 (rén)',
-          meaningVi: 'Left-falling stroke preceding right-falling stroke',
+          meaningVi: 'Nét phẩy trước, nét mác sau',
           speakText: '先撇后捺，人',
         },
         {
           col1Zh: '从上到下',
           col2Text: 'Từ trên xuống dưới · Ví dụ: 文 (wén)',
-          meaningVi: 'From top to bottom',
+          meaningVi: 'Từ trên xuống dưới',
           speakText: '从上到下，文',
         },
       ],

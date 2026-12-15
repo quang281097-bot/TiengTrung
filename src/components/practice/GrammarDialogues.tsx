@@ -35,7 +35,7 @@ export default function GrammarDialogues({
         <div>
           <span className="tb-red-square" aria-hidden="true" />
           <strong lang="zh-CN">完成对话。</strong>{' '}
-          <span lang="en">Complete the dialogues.</span>
+          <span>Hoàn thành hội thoại</span>
         </div>
         <small>Giáo trình · tr. {page}</small>
       </div>

@@ -1005,13 +1005,13 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
           titleEn: 'Simple Complement of Direction (1)',
           titleVi: 'Bổ ngữ xu hướng đơn (1): Động từ + 来 / 去',
           explanationZh:
-            '简单趋向补语的基本结构是“动词+来/去”。其中，“来”表示动作朝着说话人的方向进行，“去”表示动作背离说话人的方向进行，最常用的动词有“上、下、进、出（chū, get out）、回、过”。',
+            '简单趋向补语的基本结构是“动词+来/去”。其中，“来”表示动作朝着说话人的方向进行，“去”表示动作背离说话人的方向进行，最常用的动词有“上、下、进、出（chū）、回、过”。',
           explanationEn:
             'The basic structure of simple complements of direction is “Verb + 来/去”. Here, “来” indicates that the action is moving toward the speaker, while “去” indicates that the action is moving away from the speaker. The most commonly used verbs include “上”, “下”, “进”, “出”, “回”, and “过”.',
           explanationVi:
             'Cấu trúc cơ bản của bổ ngữ xu hướng đơn là “Động từ + 来 / 去”. Trong đó, “来” biểu thị hành động tiến về phía người nói, còn “去” biểu thị hành động đi ra xa người nói. Các động từ hay dùng nhất gồm: 上 (lên), 下 (xuống), 进 (vào), 出 (ra), 回 (về), 过 (qua).',
           extraNoteZh:
-            '另外，“叫、开、买、拿、请、送、要、找、走”等动词也可以用在这个结构中。“起来（qǐlái, get up）”是一种比较特殊的用法，它表示起床或动作向上的趋向。',
+            '另外，“叫、开、买、拿、请、送、要、找、走”等动词也可以用在这个结构中。“起来（qǐlái）”是一种比较特殊的用法，它表示起床或动作向上的趋向。',
           extraNoteVi:
             'Ngoài ra, các động từ như “叫、开、买、拿、请、送、要、找、走” cũng kết hợp được với “来/去”. Riêng “起来 (qǐlái)” là cách dùng đặc biệt chỉ việc thức dậy (rời giường) hoặc xu hướng động tác hướng lên trên.',
           dialoguePractice: {
@@ -1202,7 +1202,7 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
               {
                 turns: [
                   { zh: '小李没来吃饭吗？', pinyin: 'Xiǎo Lǐ méi lái chīfàn ma?', vi: 'Tiểu Lý không đến ăn cơm à?' },
-                  { zh: '他吃完了，已经_公司_了。', pinyin: 'Tā chīwán le, yǐjīng ___ gōngsī ___ le.', vi: 'Anh ấy ăn xong rồi, đã ___ công ty ___ rồi.' },
+                  { zh: '他吃完了，已经_公司_了。', pinyin: 'Tā chīwán le, yǐjīng ___ gōngsī ___ le.', vi: 'Anh ấy ăn xong và đã ___ công ty ___ rồi.' },
                 ],
                 cue: '回',
                 accepted: [['回'], ['去', '来']],

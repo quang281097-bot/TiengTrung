@@ -113,15 +113,15 @@ function ActivityTable({ breakfast }: { breakfast: boolean }) {
 }
 
 const bonusCards = {
-  2: ['世界各国的中文名称', 'The Chinese Names of Countries Around the World', picture(9, 'words15', 20, '')],
+  2: ['世界各国的中文名称', 'Tên các nước bằng tiếng Trung', picture(9, 'words15', 20, '')],
   3: ['四 · 十', 'sì · shí', picture(16, 'cast', 16, '')],
-  4: ['年龄的问法', 'How to Ask about Age', picture(26, 'words03', 2, '')],
-  5: ['中国美食——饺子', 'Chinese Food—Jiaozi', picture(34, 'words15', 19, '')],
-  7: ['学汉字', 'Learning Chinese Characters', picture(53, 'words15', 18, '')],
+  4: ['年龄的问法', 'Cách hỏi tuổi', picture(26, 'words03', 2, '')],
+  5: ['中国美食——饺子', 'Ẩm thực Trung Quốc – Sủi cảo', picture(34, 'words15', 19, '')],
+  7: ['学汉字', 'Học chữ Hán', picture(53, 'words15', 18, '')],
   9: ['学习小结', '7~9课我的学习情况', picture(68, 'cast', 16, '')],
-  10: ['认识人民币', 'Getting to Know Renminbi', null],
-  13: ['中国茶', 'Chinese Tea', picture(102, 'words15', 17, '')],
-  15: ['北京欢迎你', 'Beijing Welcomes You', picture(119, 'travel', 6, '')],
+  10: ['认识人民币', 'Tìm hiểu đồng Nhân dân tệ', null],
+  13: ['中国茶', 'Trà Trung Quốc', picture(102, 'words15', 17, '')],
+  15: ['北京欢迎你', 'Bắc Kinh chào đón bạn', picture(119, 'travel', 6, '')],
 } as const;
 
 function ActivityExample({ lesson }: { lesson: number }) {
@@ -154,10 +154,10 @@ function LearningGraphic({ graphic }: { graphic: Hsk1Graphic }) {
     case 'bonus': {
       const card = bonusCards[graphic.lesson as keyof typeof bonusCards];
       if (!card) return <ActivityExample lesson={graphic.lesson} />;
-      const [zh, en, crop] = card;
+      const [zh, subtitle, crop] = card;
       return (
         <div className="hsk1-art-poster">
-          <div><strong>{zh}</strong><span lang="en">{en}</span></div>
+          <div><strong>{zh}</strong><span lang={graphic.lesson === 9 ? 'zh-CN' : graphic.lesson === 3 ? 'zh-Latn' : 'vi'}>{subtitle}</span></div>
           {crop ? <Hsk1ImageCrop crop={crop} /> : <b>¥</b>}
         </div>
       );

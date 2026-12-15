@@ -1510,11 +1510,11 @@ export const HSK1_L15_TONGUE_TWISTER = {
     en: 'Classroom Role-Play (p. 119): Three students play Li Wen, Chen Tianzhong, and Bai Jiayue. Li Wen invites them to his home to cook Chinese food together.',
   },
   bonusContent: {
-    videoLabel: '15-1 · 北京欢迎你 Beijing Welcomes You · 学习小结（13～15课）',
+    videoLabel: '15-1 · 北京欢迎你 · 学习小结（13～15课）',
     titleZh: '北京欢迎你 · 学习小结（13～15课）',
     titleEn: 'Beijing Welcomes You · Learning Summary (Lessons 13–15)',
     titleVi: 'Bắc Kinh chào đón bạn (北京欢迎你) & Tổng kết Bài 13–15',
-    easelCrop: diagram(119, { kind: 'bonus', lesson: 15 }, '小语的彩蛋 15-1: 北京欢迎你 Beijing Welcomes You'),
+    easelCrop: diagram(119, { kind: 'bonus', lesson: 15 }, '小语的彩蛋 15-1: 北京欢迎你'),
     tones: [
       {
         tone: 1,

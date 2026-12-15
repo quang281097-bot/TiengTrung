@@ -16,6 +16,8 @@ import {
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import type { ComprehensiveLesson } from '../../data/comprehensiveTypes';
+import ComprehensiveExercises, { type ComprehensiveAttempts } from './ComprehensiveExercises';
 import GrammarDialogues, { type DialogueAttempts } from './GrammarDialogues';
 import Hsk2ImageCrop from './Hsk2ImageCrop';
 import Hsk2WorkbookWidget from './Hsk2WorkbookWidget';
@@ -39,10 +41,12 @@ const formatLessonNum = (num: number): string => String(num).padStart(2, '0');
 export default function Hsk2LessonSlides({
   bundle,
   warmup,
+  comprehensive,
   courseSlug = 'hsk-2',
 }: {
   bundle: Hsk2LessonBundle;
   warmup: WarmupData;
+  comprehensive: ComprehensiveLesson;
   courseSlug?: string;
 }) {
   const { meta, speakers, objectives, textSlides, vocabulary, cultureBonus, quiz, slideMeta, tipAvatarCrop } = bundle;
@@ -63,6 +67,7 @@ export default function Hsk2LessonSlides({
   const [selectedWord, setSelectedWord] = useState<Hsk1VocabEntry | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [passageAnswers, setPassageAnswers] = useState<LessonPassageAnswers>({});
+  const [comprehensiveAttempts, setComprehensiveAttempts] = useState<ComprehensiveAttempts>({});
   const [dialogueAttempts, setDialogueAttempts] = useState<DialogueAttempts>({});
   const [isSignedIn, setIsSignedIn] = useState(false);
   const [isLessonCompleted, setIsLessonCompleted] = useState(false);
@@ -157,6 +162,7 @@ export default function Hsk2LessonSlides({
     setQuizAnswers({});
     setPassageAnswers({});
     setDialogueAttempts({});
+    setComprehensiveAttempts({});
     try {
       const savedRaw = localStorage.getItem(`dodo_hsk2_visited_l${lessonNumber}`);
       const parsed = savedRaw ? (JSON.parse(savedRaw) as number[]) : null;
@@ -959,7 +965,6 @@ export default function Hsk2LessonSlides({
               {cultureBonus.lines.map((line) => (
                 <div key={line.id}>
                   <p className="tb-trans-vi">• {line.vi}</p>
-                  <p className="tb-trans-en">{line.en}</p>
                 </div>
               ))}
             </div>
@@ -972,17 +977,15 @@ export default function Hsk2LessonSlides({
             <span className="tb-xiaoyu-tip-tag" lang="zh-CN">
               小语的例子
             </span>
-            <small>Xiaoyu&apos;s Example</small>
+            <small>Ví dụ của Tiểu Ngữ</small>
           </div>
           <div className="tb-xiaoyu-tip-content">
             <p className="tb-xiaoyu-tip-zh" lang="zh-CN">
               {cultureBonus.xiaoyuTip.hanzi}
             </p>
             {showPinyin && <p className="tb-xiaoyu-tip-pinyin">{cultureBonus.xiaoyuTip.pinyin}</p>}
-            {showMeaning ? (
+            {showMeaning && (
               <p className="tb-xiaoyu-tip-vi">{cultureBonus.xiaoyuTip.vi}</p>
-            ) : (
-              <p className="tb-xiaoyu-tip-en">{cultureBonus.xiaoyuTip.en}</p>
             )}
           </div>
           <SpeakButton
@@ -1094,6 +1097,15 @@ export default function Hsk2LessonSlides({
 
     return (
       <div className="tb-page-sheet">
+        <ComprehensiveExercises
+          level={2}
+          lesson={lessonNumber}
+          data={comprehensive}
+          attempts={comprehensiveAttempts}
+          onChange={setComprehensiveAttempts}
+          showMeaning={showMeaning}
+        />
+
         {workbookLesson && (
           <Hsk2WorkbookWidget
             key={workbookLesson.lessonNumber}
@@ -1107,17 +1119,17 @@ export default function Hsk2LessonSlides({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">
-              综合练习
+              课后测验
             </span>
             <span className="tb-ribbon-en">
-              Comprehensive Exercises · Kiểm tra nhanh Bài {formatLessonNum(meta.lessonNumber)}
+              Kiểm tra nhanh Bài {formatLessonNum(meta.lessonNumber)}
             </span>
           </div>
         </div>
 
         <div className="tb-quiz-intro-bar" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 16 }}>
           <p style={{ margin: 0 }}>
-            Trả lời <strong>{quiz.length} câu hỏi</strong> trọng tâm bám sát mục <em>综合练习</em> và 3 điểm ngữ pháp <em>小语讲堂</em> của Bài {meta.lessonNumber}.
+            Trả lời <strong>{quiz.length} câu hỏi</strong> ôn tập từ vựng và ngữ pháp của Bài {meta.lessonNumber}.
           </p>
           <span className="tb-slide-badge">
             Đúng: {correctCount}/{quiz.length} · Đã làm: {answeredCount}/{quiz.length}

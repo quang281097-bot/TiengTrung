@@ -318,7 +318,7 @@ export const HSK1_EXTRAS_L9_TO_L11: Record<number, Hsk1LessonTextbookExtras> = {
       pageNumber: 68,
       modeZh: '角色扮演',
       modeEn: 'Role-Play',
-      modeVi: 'Đóng vai (Role-Play)',
+      modeVi: 'Đóng vai',
       instructionZh: '两人一组，一个人扮演白家月，另一个人扮演陈天中，仿照本课三篇课文的内容对话。',
       instructionEn:
         'Work in pairs. One student plays Bai Jiayue, and the other plays Chen Tianzhong. Refer to the three texts in this lesson and create a dialogue.',
@@ -744,7 +744,7 @@ export const HSK1_EXTRAS_L9_TO_L11: Record<number, Hsk1LessonTextbookExtras> = {
       pageNumber: 77,
       modeZh: '角色扮演',
       modeEn: 'Role-Play',
-      modeVi: 'Đóng vai (Role-Play)',
+      modeVi: 'Đóng vai',
       instructionZh: '三人一组，一个人扮演售货员，两个人扮演顾客，仿照本课三篇课文的内容对话。',
       instructionEn:
         'Work in groups of three. One student plays the shop assistant and the other two play the customers. Refer to the three texts in this lesson and create a dialogue.',
@@ -1085,7 +1085,7 @@ export const HSK1_EXTRAS_L9_TO_L11: Record<number, Hsk1LessonTextbookExtras> = {
       pageNumber: 85,
       modeZh: '双人活动',
       modeEn: 'Pair Work',
-      modeVi: 'Hoạt động theo cặp (Pair Work)',
+      modeVi: 'Hoạt động theo cặp',
       instructionZh: '两人一组，互相问答做不做某事。',
       instructionEn: 'Work in pairs and take turns asking and answering whether you are going to do something.',
       instructionVi: 'Làm việc theo cặp, lần lượt hỏi và trả lời xem đối phương có làm một việc gì đó hay không.',

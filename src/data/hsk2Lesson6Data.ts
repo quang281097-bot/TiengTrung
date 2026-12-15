@@ -1314,7 +1314,7 @@ export const HSK2_L6_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   previewStartPage: 54,
   audioTrackLabel: '6-3',
   sectionTitleZh: '课堂活动 & 学习小结（4~6课）',
-  sectionTitleVi: 'Hoạt động mừng sinh nhật (Role-Play) & Ôn tập Bài 4–6',
+  sectionTitleVi: 'Đóng vai mừng sinh nhật & Ôn tập Bài 4–6',
   lines: [
     {
       id: 'hsk2-l6-cb-1',

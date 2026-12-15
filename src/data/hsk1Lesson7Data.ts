@@ -1549,11 +1549,11 @@ export const HSK1_L7_TONGUE_TWISTER = {
     en: "You can write numbers—how about trying to write Chinese characters? Head over to “Xiaoyu's Bonus Content” to give it a try!",
   },
   bonusContent: {
-    videoLabel: '7-1 · 学汉字 Learning Chinese Characters',
+    videoLabel: '7-1 · 学汉字',
     titleZh: '学汉字',
     titleEn: 'Learning Chinese Characters',
     titleVi: 'Học viết chữ Hán (学汉字) & Bảng nhớ nhanh cách nói giờ',
-    easelCrop: diagram(53, { kind: 'bonus', lesson: 7 }, '小语的彩蛋 7-1: 学汉字 Learning Chinese Characters'),
+    easelCrop: diagram(53, { kind: 'bonus', lesson: 7 }, '小语的彩蛋 7-1: 学汉字'),
     tones: [
       { tone: 1, mark: 'Giờ chẵn: 数字 + 点', hanzi: '九点', meaningVi: '9:00 (2 giờ luôn dùng 两点, không dùng 二点)' },
       { tone: 2, mark: 'Dưới 10 phút: 点零 + 数字', hanzi: '二十二点零五', meaningVi: '22:05 (bắt buộc đọc 零 líng)' },

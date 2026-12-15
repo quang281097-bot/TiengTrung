@@ -140,7 +140,7 @@ export default function Hsk1WorkbookL2L3Widget({
           Sách bài tập chuẩn · 新HSK教程 1 学练手册 (Trang {wb.pageRange})
         </span>
         <h3 className="tb-vocab-slide-title">
-          Bài tập Bài {lessonNumber}: <span lang="zh-CN">{wb.titleZh}</span> ({wb.titleEn})
+          Bài tập Bài {lessonNumber}: <span lang="zh-CN">{wb.titleZh}</span>
         </h3>
         <p className="tb-vocab-slide-desc">
           Trọn bộ bài tập từ sách bài tập chuẩn gồm phần{' '}
@@ -157,7 +157,7 @@ export default function Hsk1WorkbookL2L3Widget({
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">一、语音</span>
             <span className="tb-ribbon-en">
-              Pronunciation · Ngữ âm (Track {pronunciation.trackLabel} · Trang {pronunciation.pageRange})
+              Ngữ âm (Bản nghe {pronunciation.trackLabel} · Trang {pronunciation.pageRange})
             </span>
           </div>
         </div>
@@ -174,33 +174,24 @@ export default function Hsk1WorkbookL2L3Widget({
             <span className="tb-grammar-num">1</span>
             <div>
               <h4>
-                <strong lang="zh-CN">{pronunciation.part1InitialsFinals.titleZh}</strong>{' '}
-                <span>{pronunciation.part1InitialsFinals.titleEn}</span>
+                <strong lang="zh-CN">{pronunciation.part1InitialsFinals.titleZh}</strong>
               </h4>
               {showMeaning && <p className="tb-ex-vi">{pronunciation.part1InitialsFinals.titleVi}</p>}
             </div>
           </header>
 
           <p className="tb-wb-desc-zh" lang="zh-CN">{pronunciation.part1InitialsFinals.descZh}</p>
-          <p className="tb-ex-vi">
-            {showMeaning
-              ? pronunciation.part1InitialsFinals.descVi
-              : pronunciation.part1InitialsFinals.descEn}
-          </p>
+          {showMeaning && <p className="tb-ex-vi">{pronunciation.part1InitialsFinals.descVi}</p>}
 
           <p className="tb-ex-instruction" style={{ marginTop: 12 }}>
             <span className="tb-red-square" aria-hidden="true" />
             <strong lang="zh-CN">{pronunciation.part1InitialsFinals.instructionZh}</strong>{' '}
-            <span>
-              {showMeaning
-                ? pronunciation.part1InitialsFinals.instructionVi
-                : pronunciation.part1InitialsFinals.instructionEn}
-            </span>
+            {showMeaning && <span>{pronunciation.part1InitialsFinals.instructionVi}</span>}
           </p>
 
           <div className="tb-wb-if-grid">
             <div className="tb-wb-if-box">
-              <div className="tb-wb-if-head">声母 · Initials (Thanh mẫu)</div>
+              <div className="tb-wb-if-head">声母 · Thanh mẫu</div>
               <div className="tb-wb-if-rows">
                 {pronunciation.part1InitialsFinals.initialRows.map((row, rIdx) => (
                   <div key={rIdx} className="tb-wb-chip-row">
@@ -223,7 +214,7 @@ export default function Hsk1WorkbookL2L3Widget({
             </div>
 
             <div className="tb-wb-if-box">
-              <div className="tb-wb-if-head">韵母 · Finals (Vận mẫu)</div>
+              <div className="tb-wb-if-head">韵母 · Vận mẫu</div>
               <div className="tb-wb-if-rows">
                 {pronunciation.part1InitialsFinals.finalRows.map((row, rIdx) => (
                   <div key={rIdx} className="tb-wb-chip-row">
@@ -250,11 +241,7 @@ export default function Hsk1WorkbookL2L3Widget({
           <p className="tb-ex-instruction" style={{ marginTop: 14 }}>
             <span className="tb-red-square" aria-hidden="true" />
             <strong lang="zh-CN">{pronunciation.part1InitialsFinals.drillInstructionZh}</strong>{' '}
-            <span>
-              {showMeaning
-                ? pronunciation.part1InitialsFinals.drillInstructionVi
-                : pronunciation.part1InitialsFinals.drillInstructionEn}
-            </span>
+            {showMeaning && <span>{pronunciation.part1InitialsFinals.drillInstructionVi}</span>}
           </p>
 
           <div className="tb-wb-drill-table">
@@ -288,11 +275,7 @@ export default function Hsk1WorkbookL2L3Widget({
           <p className="tb-ex-instruction" style={{ marginTop: 16 }}>
             <span className="tb-red-square" aria-hidden="true" />
             <strong lang="zh-CN">{pronunciation.part1InitialsFinals.pictureInstructionZh}</strong>{' '}
-            <span>
-              {showMeaning
-                ? pronunciation.part1InitialsFinals.pictureInstructionVi
-                : pronunciation.part1InitialsFinals.pictureInstructionEn}
-            </span>
+            {showMeaning && <span>{pronunciation.part1InitialsFinals.pictureInstructionVi}</span>}
           </p>
 
           <div className="tb-wb-pic-grid-4">
@@ -323,8 +306,7 @@ export default function Hsk1WorkbookL2L3Widget({
             <span className="tb-grammar-num">2</span>
             <div>
               <h4>
-                <strong lang="zh-CN">{pronunciation.part2SpellingRules.titleZh}</strong>{' '}
-                <span>{pronunciation.part2SpellingRules.titleEn}</span>
+                <strong lang="zh-CN">{pronunciation.part2SpellingRules.titleZh}</strong>
               </h4>
               {showMeaning && <p className="tb-ex-vi">{pronunciation.part2SpellingRules.titleVi}</p>}
             </div>
@@ -335,15 +317,14 @@ export default function Hsk1WorkbookL2L3Widget({
               <div key={rule.id} className="tb-wb-subrule-block">
                 <h5 className="tb-wb-subrule-title">
                   <span className="tb-wb-subrule-num">{rule.numberLabel}</span>{' '}
-                  <strong lang="zh-CN">{rule.titleZh}</strong>{' '}
-                  <span>{rule.titleEn}</span>
+                  <strong lang="zh-CN">{rule.titleZh}</strong>
                 </h5>
                 {showMeaning && <p className="tb-ex-vi" style={{ marginTop: 2 }}>{rule.titleVi}</p>}
 
                 <div className="tb-wb-rules" style={{ marginTop: 8 }}>
                   <div className="tb-wb-rule-item">
                     <p lang="zh-CN">{rule.descZh}</p>
-                    <p className="tb-ex-vi">{showMeaning ? rule.descVi : rule.descEn}</p>
+                    {showMeaning && <p className="tb-ex-vi">{rule.descVi}</p>}
                   </div>
                 </div>
 
@@ -352,7 +333,7 @@ export default function Hsk1WorkbookL2L3Widget({
                     <p className="tb-ex-instruction" style={{ marginTop: 10 }}>
                       <span className="tb-red-square" aria-hidden="true" />
                       <strong lang="zh-CN">{rule.drillInstructionZh}</strong>{' '}
-                      <span>{showMeaning ? rule.drillInstructionVi : rule.drillInstructionEn}</span>
+                      {showMeaning && <span>{rule.drillInstructionVi}</span>}
                     </p>
                     <div className="tb-wb-drill-table">
                       {rule.drillRows.map((row, rIdx) => (
@@ -384,7 +365,7 @@ export default function Hsk1WorkbookL2L3Widget({
                     <p className="tb-ex-instruction" style={{ marginTop: 12 }}>
                       <span className="tb-red-square" aria-hidden="true" />
                       <strong lang="zh-CN">{rule.pictureInstructionZh}</strong>{' '}
-                      <span>{showMeaning ? rule.pictureInstructionVi : rule.pictureInstructionEn}</span>
+                      {showMeaning && <span>{rule.pictureInstructionVi}</span>}
                     </p>
                     <div className="tb-wb-pic-grid-4">
                       {rule.pictures.map((card) => (
@@ -422,7 +403,7 @@ export default function Hsk1WorkbookL2L3Widget({
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">二、听读练</span>
             <span className="tb-ribbon-en">
-              Listen, Read, and Practice · Nghe, đọc &amp; luyện tập (Track {practice.trackLabel} · Trang {practice.pageRange})
+              Nghe, đọc &amp; luyện tập (Bản nghe {practice.trackLabel} · Trang {practice.pageRange})
             </span>
           </div>
         </div>
@@ -439,8 +420,7 @@ export default function Hsk1WorkbookL2L3Widget({
             <span className="tb-grammar-num">1</span>
             <div>
               <h4>
-                <strong lang="zh-CN">{practice.ex1WriteInitials.titleZh}</strong>{' '}
-                <span>{practice.ex1WriteInitials.titleEn}</span>
+                <strong lang="zh-CN">{practice.ex1WriteInitials.titleZh}</strong>
               </h4>
               {showMeaning && <p className="tb-ex-vi">{practice.ex1WriteInitials.titleVi}</p>}
             </div>
@@ -521,8 +501,7 @@ export default function Hsk1WorkbookL2L3Widget({
             <span className="tb-grammar-num">2</span>
             <div>
               <h4>
-                <strong lang="zh-CN">{practice.ex2WriteFinals.titleZh}</strong>{' '}
-                <span>{practice.ex2WriteFinals.titleEn}</span>
+                <strong lang="zh-CN">{practice.ex2WriteFinals.titleZh}</strong>
               </h4>
               {showMeaning && <p className="tb-ex-vi">{practice.ex2WriteFinals.titleVi}</p>}
             </div>
@@ -604,8 +583,7 @@ export default function Hsk1WorkbookL2L3Widget({
             <span className="tb-grammar-num">3</span>
             <div>
               <h4>
-                <strong lang="zh-CN">{practice.ex3MarkTones.titleZh}</strong>{' '}
-                <span>{practice.ex3MarkTones.titleEn}</span>
+                <strong lang="zh-CN">{practice.ex3MarkTones.titleZh}</strong>
               </h4>
               {showMeaning && <p className="tb-ex-vi">{practice.ex3MarkTones.titleVi}</p>}
             </div>
@@ -699,8 +677,7 @@ export default function Hsk1WorkbookL2L3Widget({
             <span className="tb-grammar-num">4</span>
             <div>
               <h4>
-                <strong lang="zh-CN">{practice.ex4PictureDialogue.titleZh}</strong>{' '}
-                <span>{practice.ex4PictureDialogue.titleEn}</span>
+                <strong lang="zh-CN">{practice.ex4PictureDialogue.titleZh}</strong>
               </h4>
               {showMeaning && <p className="tb-ex-vi">{practice.ex4PictureDialogue.titleVi}</p>}
             </div>

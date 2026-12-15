@@ -1558,7 +1558,7 @@ export default function Hsk1Lesson1Slides({
               跟读绕口令
             </span>
             <span className="tb-ribbon-en">
-              Shadow the Tongue Twister · 🔊 {tongueTwister.audioTrackLabel}
+              Đọc theo bài luyện âm · 🔊 {tongueTwister.audioTrackLabel}
             </span>
           </div>
 
@@ -1632,7 +1632,6 @@ export default function Hsk1Lesson1Slides({
               {tongueTwister.lines.map((line) => (
                 <div key={line.id}>
                   <p className="tb-trans-vi">• {line.vi}</p>
-                  <p className="tb-trans-en">{line.en}</p>
                 </div>
               ))}
             </div>
@@ -1646,17 +1645,15 @@ export default function Hsk1Lesson1Slides({
             <span className="tb-xiaoyu-tip-tag" lang="zh-CN">
               {bundle.lessonNumber === 3 ? '小语的例子' : '小语助力'}
             </span>
-            <small>{bundle.lessonNumber === 3 ? "Xiaoyu's Example" : "Xiaoyu's Tip"}</small>
+            <small>{bundle.lessonNumber === 3 ? "Ví dụ của Tiểu Ngữ" : "Mẹo của Tiểu Ngữ"}</small>
           </div>
           <div className="tb-xiaoyu-tip-content">
             <p className="tb-xiaoyu-tip-zh" lang="zh-CN">
               {tongueTwister.xiaoyuTip.hanzi}
             </p>
             {showPinyin && <p className="tb-xiaoyu-tip-pinyin">{tongueTwister.xiaoyuTip.pinyin}</p>}
-            {showMeaning ? (
+            {showMeaning && (
               <p className="tb-xiaoyu-tip-vi">{tongueTwister.xiaoyuTip.vi}</p>
-            ) : (
-              <p className="tb-xiaoyu-tip-en">{tongueTwister.xiaoyuTip.en}</p>
             )}
           </div>
           <SpeakButton
@@ -1684,7 +1681,6 @@ export default function Hsk1Lesson1Slides({
               <div className="tb-greeting-board" role="img" aria-label={bonus.greeting.alt}>
                 <div>
                   <strong lang="zh-CN">{bonus.titleZh}</strong>
-                  <span lang="en">{bonus.titleEn}</span>
                 </div>
                 <div className="tb-greeting-chalk">
                   <strong lang="zh-CN">{bonus.greeting.hanzi}</strong>
@@ -1966,7 +1962,7 @@ export default function Hsk1Lesson1Slides({
           <>
             <div className="tb-vocab-slide-header">
               <div>
-                <span className="tb-section-kicker">Thực hành cuối bài · Lesson {meta.lessonNumber}</span>
+                <span className="tb-section-kicker">Thực hành cuối bài · Bài {meta.lessonNumber}</span>
                 <h3 className="tb-vocab-slide-title">
                   Kiểm tra nhanh kiến thức Bài {meta.lessonNumber}: {meta.titleZh} ({meta.titleVi})
                 </h3>

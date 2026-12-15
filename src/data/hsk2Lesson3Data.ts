@@ -1331,7 +1331,7 @@ const HSK2_L3_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   previewStartPage: 27,
   audioTrackLabel: '3-5',
   sectionTitleZh: '课堂活动 & 学习小结（1~3课）',
-  sectionTitleVi: 'Hoạt động lớp học (Pair Work) & Ôn tập Bài 1–3',
+  sectionTitleVi: 'Hoạt động theo cặp & Ôn tập Bài 1–3',
   lines: [
     {
       id: 'hsk2-l3-cb-1',
@@ -1418,7 +1418,7 @@ const HSK2_L3_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
     en: "Pair Work & Lessons 1–3 Summary: Ask each other about travel plans using '想好', '为什么', and verb reduplication, and review all 9 grammar points from Lessons 1–3 on page 028.",
   },
   bonusContent: {
-    videoLabel: "3-1 · 西安的旅游景点 (Tourist Attractions in Xi'an)",
+    videoLabel: "3-1 · 西安的旅游景点",
     titleZh: '西安的旅游景点',
     titleEn: "Tourist Attractions in Xi'an",
     titleVi: 'Các danh lam thắng cảnh nổi tiếng ở Tây An',

@@ -1595,11 +1595,11 @@ export const HSK1_L13_TONGUE_TWISTER = {
     en: 'Classroom Role-Play: Work in groups of three. One student plays the waiter/waitress and the other two play the customers ordering food/drinks in a café.',
   },
   bonusContent: {
-    videoLabel: '13-1 · 中国茶 Chinese Tea',
+    videoLabel: '13-1 · 中国茶',
     titleZh: '中国茶',
     titleEn: 'Chinese Tea',
-    titleVi: 'Văn hóa Trà Trung Hoa (中国茶 · Chinese Tea)',
-    easelCrop: diagram(102, { kind: 'bonus', lesson: 13 }, '小语的彩蛋 13-1: 中国茶 Chinese Tea'),
+    titleVi: 'Văn hóa Trà Trung Hoa (中国茶)',
+    easelCrop: diagram(102, { kind: 'bonus', lesson: 13 }, '小语的彩蛋 13-1: 中国茶'),
     tones: [
       { tone: 1, mark: 'Gọi đồ uống lịch sự', hanzi: '请给我一杯茶', meaningVi: 'Xin cho tôi một tách trà (câu hai tân ngữ với 给)' },
       { tone: 2, mark: 'Xin phép & đồng ý', hanzi: '我可以坐这儿吗', meaningVi: 'Tôi có thể ngồi đây không? (động từ năng nguyện 可以)' },

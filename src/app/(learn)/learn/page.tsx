@@ -28,9 +28,11 @@ import { HSK1_L14_META, HSK1_L14_VOCABULARY } from '../../../data/hsk1Lesson14Da
 import { HSK1_L15_META, HSK1_L15_VOCABULARY } from '../../../data/hsk1Lesson15Data';
 import { HSK2_CATALOG, loadHsk2Lesson } from '../../../data/hsk2Catalog';
 import type { SupportedHsk2LessonNumber } from '../../../data/hsk2Types';
+import { hsk2Comprehensive } from '../../../data/hsk2Comprehensive';
 import { hsk2Warmups } from '../../../data/hsk2Warmups';
 import { HSK3_CATALOG, loadHsk3Lesson } from '../../../data/hsk3Catalog';
 import type { SupportedHsk3LessonNumber } from '../../../data/hsk3Types';
+import { hsk3Comprehensive } from '../../../data/hsk3Comprehensive';
 import { hsk3Warmups } from '../../../data/hsk3Warmups';
 import { activeCourseLevels, courseLevels } from '../../../data/homeData';
 import { hsk1Lesson } from '../../../data/practiceData';
@@ -184,7 +186,8 @@ async function LessonContent({ requestedLevel, lessonNumber }: { requestedLevel:
           title={`Bài ${lessonLabel}: ${activeMeta.titleZh} · ${activeMeta.titleVi}`}
           aside={<span className="lx-date">7 Slide · {hsk3Bundle.vocabulary.length} từ mới</span>}
         />
-        <Hsk3LessonSlides key={hsk3Bundle.lessonNumber} bundle={hsk3Bundle} warmup={hsk3Warmups[typedHsk3Num]} />
+        <Hsk3LessonSlides key={hsk3Bundle.lessonNumber} bundle={hsk3Bundle} warmup={hsk3Warmups[typedHsk3Num]}
+          comprehensive={hsk3Comprehensive[typedHsk3Num]} />
       </>
     );
   }
@@ -201,7 +204,8 @@ async function LessonContent({ requestedLevel, lessonNumber }: { requestedLevel:
           title={`Bài ${lessonLabel}: ${activeMeta.titleZh} · ${activeMeta.titleVi}`}
           aside={<span className="lx-date">7 Slide · {hsk2Bundle.vocabulary.length} từ mới</span>}
         />
-        <Hsk2LessonSlides key={hsk2Bundle.lessonNumber} bundle={hsk2Bundle} warmup={hsk2Warmups[typedHsk2Num]} />
+        <Hsk2LessonSlides key={hsk2Bundle.lessonNumber} bundle={hsk2Bundle} warmup={hsk2Warmups[typedHsk2Num]}
+          comprehensive={hsk2Comprehensive[typedHsk2Num]} />
       </>
     );
   }

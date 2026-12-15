@@ -174,7 +174,7 @@ export const HSK1_WB_L15_DATA: Hsk1WorkbookFullLessonData = {
           speakText: '姐',
         },
       ],
-      drillTitleZh: '2. 抄写字词 Character and Word Writing',
+      drillTitleZh: '2. 抄写字词',
       drillTitleVi: '2. Tập chép chữ Hán và từ ngữ (Trang 113)',
       drills: [
         { display: '喝', pinyin: 'hē', meaningVi: 'uống', speakText: '喝' },

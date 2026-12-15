@@ -164,7 +164,7 @@ export default function LessonWarmup({ exercises, stopTrack, speech, showPinyin,
       <div className="tb-section-ribbon-row">
         <div className="tb-section-ribbon">
           <span className="tb-ribbon-zh" lang="zh-CN">热身</span>
-          <span className="tb-ribbon-en">Khởi động · Warm-Up</span>
+          <span className="tb-ribbon-en">Khởi động</span>
         </div>
       </div>
       {exercises.map((exercise, i) => 'words' in exercise

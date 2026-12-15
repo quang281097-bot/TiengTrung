@@ -1412,7 +1412,7 @@ export const HSK2_L14_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   xiaoyuTip: {
     hanzi: 'A：你帮我看看，这个房子怎么样？ B：不错，房子很大，还有两个洗手间。',
     pinyin: 'A: Nǐ bāng wǒ kànkan, zhège fángzi zěnmeyàng? B: Búcuò, fángzi hěn dà, hái yǒu liǎng gè xǐshǒujiān.',
-    vi: 'Hoạt động đôi — Pair Work (trang 129): Hai người một nhóm đóng vai đi xem nhà giúp bạn, mô tả ưu điểm và nhược điểm của căn nhà (rộng hay nhỏ, có xa trường không, phía trước có gì, hàng xóm ra sao), vận dụng tối đa từ mới và 3 điểm ngữ pháp Bài 14.',
+    vi: 'Hoạt động theo cặp (trang 129): Hai người một nhóm đóng vai đi xem nhà giúp bạn, mô tả ưu điểm và nhược điểm của căn nhà (rộng hay nhỏ, có xa trường không, phía trước có gì, hàng xóm ra sao), vận dụng tối đa từ mới và 3 điểm ngữ pháp Bài 14.',
     en: 'Pair Work (p. 129): Role-play a scenario where you help a friend look at a house, explaining its advantages and disadvantages using the vocabulary and grammar learned in Lesson 14.',
   },
   bonusContent: {

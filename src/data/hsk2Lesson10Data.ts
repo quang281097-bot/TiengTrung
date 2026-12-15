@@ -1419,7 +1419,7 @@ export const HSK2_L10_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   xiaoyuTip: {
     hanzi: 'A：开学快一个月了，你学会什么了？ B：学会了60多个词，还写了20多个汉字。',
     pinyin: 'A: Kāixué kuài yí gè yuè le, nǐ xuéhuì shénme le? B: Xuéhuìle liùshí duō gè cí, hái xiěle èrshí duō gè Hànzì.',
-    vi: 'Hoạt động đôi — Pair Work (trang 092): Hai người một nhóm thảo luận tình hình học tiếng Trung, hỏi nhau đã học được những gì, học có tốt không, có câu nào làm sai không (有没有做错的题), vận dụng tối đa từ mới và 3 mẫu ngữ pháp Bài 10.',
+    vi: 'Hoạt động theo cặp (trang 092): Hai người một nhóm thảo luận tình hình học tiếng Trung, hỏi nhau đã học được những gì, học có tốt không, có câu nào làm sai không (有没有做错的题), vận dụng tối đa từ mới và 3 mẫu ngữ pháp Bài 10.',
     en: 'Pair Work (p. 092): Discuss your learning progress by asking each other what you have learned, how you are doing, and if you made any mistakes in your work.',
   },
   bonusContent: {

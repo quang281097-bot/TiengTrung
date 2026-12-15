@@ -1663,7 +1663,7 @@ export const HSK1_L11_TONGUE_TWISTER = {
     en: 'Classroom Activity (Pair Work, p. 085): Work in pairs and take turns asking and answering whether you are going to do something.',
   },
   bonusContent: {
-    videoLabel: '课堂活动 · 双人活动 Pair Work（小语的例子）',
+    videoLabel: '课堂活动 · 双人活动（小语的例子）',
     titleZh: '双人活动：互相问答做不做某事',
     titleEn: 'Pair Work & Core Grammar Patterns (Lesson 11)',
     titleVi: 'Luyện hội thoại đôi (小语的例子) & Hệ thống 3 mẫu câu trọng tâm Bài 11',

@@ -1216,13 +1216,13 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
             {
               turns: [
                 { zh: '你觉得这条白色的裤子长不长？', pinyin: 'Nǐ juéde zhè tiáo báisè de kùzi cháng bu cháng?', vi: 'Bạn thấy chiếc quần trắng này có dài không?' },
-                { zh: '_那条黑色的_，还是买那条吧。', pinyin: '___ nà tiáo hēisè de ___, háishi mǎi nà tiáo ba.', vi: '___ chiếc đen ___, mua chiếc kia đi.' },
+                { zh: '_那条黑色的_，还是买那条吧。', pinyin: '___ nà tiáo hēisè de ___, háishi mǎi nà tiáo ba.', vi: '___ chiếc quần đen thì chiếc này ___, mua chiếc kia đi.' },
               ],
               accepted: [['比'], ['长一点儿', '长一些', '长一点']],
             },
             {
               turns: [
-                { zh: '今天的苹果_昨天的_。', pinyin: 'Jīntiān de píngguǒ ___ zuótiān de ___.', vi: 'Táo hôm nay ___ táo hôm qua ___.' },
+                { zh: '今天的苹果_昨天的_。', pinyin: 'Jīntiān de píngguǒ ___ zuótiān de ___.', vi: '___ táo hôm qua, táo hôm nay ___.' },
                 { zh: '便宜的也很好吃。', pinyin: 'Piányi de yě hěn hǎochī.', vi: 'Loại rẻ cũng ngon lắm.' },
               ],
               accepted: [['比'], ['便宜一些', '便宜一点儿', '便宜一点', '便宜了点儿']],
@@ -1444,7 +1444,7 @@ export const HSK2_L13_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   xiaoyuTip: {
     hanzi: 'A：就要过新年了，我送你一个小礼物。 B：这么好啊，你还给我准备了礼物。',
     pinyin: 'A: Jiù yào guò xīnnián le, wǒ sòng nǐ yí gè xiǎo lǐwù. B: Zhème hǎo a, nǐ hái gěi wǒ zhǔnbèile lǐwù.',
-    vi: 'Hoạt động đôi — Pair Work (trang 120): Năm mới sắp đến rồi, hai người một nhóm đóng vai tặng quà năm mới cho nhau và mời đối phương tới nhà tụ họp, cố gắng vận dụng từ mới và cả 3 mẫu ngữ pháp Bài 13.',
+    vi: 'Hoạt động theo cặp (trang 120): Năm mới sắp đến rồi, hai người một nhóm đóng vai tặng quà năm mới cho nhau và mời đối phương tới nhà tụ họp, cố gắng vận dụng từ mới và cả 3 mẫu ngữ pháp Bài 13.',
     en: 'Pair Work (p. 120): The New Year is approaching. Work in pairs and exchange gifts, invite your partner to a party at your home, and try to use the vocabulary and grammar learned in this lesson.',
   },
   bonusContent: {

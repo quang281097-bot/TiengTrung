@@ -115,7 +115,7 @@ export const HSK1_WB_L10_DATA: Hsk1WorkbookFullLessonData = {
           speakText: '月',
         },
       ],
-      drillTitleZh: '抄写字词 Character and Word Writing',
+      drillTitleZh: '抄写字词',
       drillTitleVi: 'Tập chép chữ Hán và từ vựng (Trang 68)',
       drills: [
         { display: '日 · 星期日', pinyin: 'rì · xīngqīrì', meaningVi: 'ngày · Chủ nhật', speakText: '星期日' },

@@ -147,7 +147,7 @@ export default function Hsk2WorkbookWidget({
           Sách bài tập chuẩn · 新HSK教程 2 学练手册 (Trang {data.pageRange})
         </span>
         <h3 className="tb-vocab-slide-title">
-          Bài tập Sách bài tập Bài {data.lessonNumber}: <span lang="zh-CN">{data.titleZh}</span> ({data.titleEn})
+          Sách bài tập · Bài {data.lessonNumber}: <span lang="zh-CN">{data.titleZh}</span>
         </h3>
         <p className="tb-vocab-slide-desc">
           Trọn bộ 10 trang bài tập chuẩn HSK 2 (3.0) gồm <strong>小语讲堂</strong> (Chữ Hán &amp; Mở rộng từ vựng) và{' '}
@@ -162,7 +162,7 @@ export default function Hsk2WorkbookWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">小语讲堂</span>
-            <span className="tb-ribbon-en">Xiaoyu&apos;s Classroom · Chữ Hán &amp; Mở rộng từ vựng</span>
+            <span className="tb-ribbon-en">Chữ Hán &amp; Mở rộng từ vựng</span>
           </div>
         </div>
 
@@ -172,7 +172,7 @@ export default function Hsk2WorkbookWidget({
             <span className="tb-grammar-num">一</span>
             <div>
               <h4>
-                <strong lang="zh-CN">汉字</strong> <span>Chinese Characters · Bộ thủ &amp; Tập viết</span>
+                <strong lang="zh-CN">汉字</strong> <span>Bộ thủ &amp; Tập viết</span>
               </h4>
               {showMeaning && (
                 <p className="tb-ex-vi">1. Học bộ thủ và nhận đọc chữ ví dụ · 2. Tập viết chữ Hán, từ ngữ và câu</p>
@@ -267,7 +267,7 @@ export default function Hsk2WorkbookWidget({
             <span className="tb-grammar-num">二</span>
             <div>
               <h4>
-                <strong lang="zh-CN">字词拓展</strong> <span>Familiar Words &amp; New Expressions · Mở rộng từ vựng</span>
+                <strong lang="zh-CN">字词拓展</strong> <span>Mở rộng từ vựng</span>
               </h4>
             </div>
             {expSubmitted && (
@@ -279,7 +279,7 @@ export default function Hsk2WorkbookWidget({
 
           <p className="tb-ex-instruction">
             <span className="tb-red-square" aria-hidden="true" />
-            <strong lang="zh-CN">1. 读一读。</strong> <span>Read the following · Đọc các từ đã biết:</span>
+            <strong lang="zh-CN">1. 读一读。</strong> <span>Đọc các từ đã biết:</span>
           </p>
           <div className="tb-wb-chip-row" style={{ marginBottom: 12 }}>
             {wordExpansion.readWords.map((w) => (
@@ -300,13 +300,13 @@ export default function Hsk2WorkbookWidget({
           <div className="tb-wb-rules" style={{ marginBottom: 12 }}>
             <div className="tb-wb-rule-item">
               <p lang="zh-CN"><strong>2. 想一想：</strong>{wordExpansion.thinkQuestionZh}</p>
-              <p className="tb-ex-vi">{showMeaning ? wordExpansion.thinkQuestionVi : wordExpansion.thinkQuestionEn}</p>
+              {showMeaning && <p className="tb-ex-vi">{wordExpansion.thinkQuestionVi}</p>}
             </div>
           </div>
 
           <p className="tb-ex-instruction">
             <span className="tb-red-square" aria-hidden="true" />
-            <strong lang="zh-CN">3. 学一学。</strong> <span>Learn the new expressions · Ghép thành từ mới:</span>
+            <strong lang="zh-CN">3. 学一学。</strong> <span>Ghép thành từ mới:</span>
           </p>
           <div className="tb-wb-combo-grid">
             {wordExpansion.combos.map((c) => (
@@ -333,7 +333,7 @@ export default function Hsk2WorkbookWidget({
           <p className="tb-ex-instruction" style={{ marginTop: 14 }}>
             <span className="tb-red-square" aria-hidden="true" />
             <strong lang="zh-CN">5. 做一做。</strong>{' '}
-            <span>Complete the sentences using the new expressions above · Điền từ mới vào chỗ trống:</span>
+            <span>Điền từ mới vào chỗ trống:</span>
           </p>
 
           <div className="tb-wb-fill-list">
@@ -414,7 +414,7 @@ export default function Hsk2WorkbookWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">模拟测练 · 一、听力</span>
-            <span className="tb-ribbon-en">Simulated Practice · Listening (Câu 1–10)</span>
+            <span className="tb-ribbon-en">Luyện nghe (Câu 1–10)</span>
           </div>
           {listenSubmitted && (
             <span className="tb-ex-status-pill">
@@ -436,7 +436,7 @@ export default function Hsk2WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第一部分 · 第1—3题：听一句话，选择正确图片。</strong>{' '}
-                <span>Listen to each sentence and choose A / B / C</span>
+                <span>Nghe từng câu và chọn A / B / C</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{listening.part1Example.sentenceZh}</span> ({listening.part1Example.sentenceVi})</p>
             </div>
@@ -504,7 +504,7 @@ export default function Hsk2WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第二部分 · 第4—6题：听对话，选择最匹配的图片。</strong>{' '}
-                <span>Listen to each dialogue and choose A / B / C / D</span>
+                <span>Nghe từng hội thoại và chọn A / B / C / D</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: {listening.part2Example.line1Zh} / {listening.part2Example.line2Zh}</p>
             </div>
@@ -582,7 +582,7 @@ export default function Hsk2WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第三部分 · 第7—10题：听对话，选择正确答案。</strong>{' '}
-                <span>Listen and choose A / B / C</span>
+                <span>Nghe và chọn A / B / C</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: {listening.part3Example.summaryVi}</p>
             </div>
@@ -672,7 +672,7 @@ export default function Hsk2WorkbookWidget({
               className="lx-button lx-button-ghost"
               onClick={() => setShowTranscript((v) => !v)}
             >
-              {showTranscript ? 'Ẩn kịch bản nghe' : 'Xem kịch bản nghe (Transcript)'}
+              {showTranscript ? 'Ẩn kịch bản nghe' : 'Xem kịch bản nghe'}
             </button>
           </div>
         </article>
@@ -685,7 +685,7 @@ export default function Hsk2WorkbookWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">模拟测练 · 二、阅读</span>
-            <span className="tb-ribbon-en">Simulated Practice · Reading (Câu 11–24)</span>
+            <span className="tb-ribbon-en">Luyện đọc (Câu 11–24)</span>
           </div>
           {readSubmitted && (
             <span className="tb-ex-status-pill">
@@ -701,7 +701,7 @@ export default function Hsk2WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第一部分 · 第11—13题：选择与句子最匹配的图片。</strong>{' '}
-                <span>Match each sentence to picture A / B / C / D</span>
+                <span>Ghép mỗi câu với tranh A / B / C / D</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part1Example.sentenceZh}</span> ({reading.part1Example.sentenceVi})</p>
             </div>
@@ -764,7 +764,7 @@ export default function Hsk2WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第二部分 · 第14—17题：选词填空。</strong>{' '}
-                <span>Choose the correct word A–E to fill each blank</span>
+                <span>Chọn từ A–E để điền vào mỗi chỗ trống</span>
               </h4>
             </div>
           </header>
@@ -831,7 +831,7 @@ export default function Hsk2WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第三部分 · 第18—21题：匹配句子。</strong>{' '}
-                <span>Match each sentence with the right response A–E</span>
+                <span>Ghép mỗi câu với lời đáp phù hợp trong nhóm A–E</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part3Example.zh}</span> ({reading.part3Example.vi})</p>
             </div>
@@ -895,7 +895,7 @@ export default function Hsk2WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第四部分 · 第22—24题：选择正确答案。</strong>{' '}
-                <span>Read each passage and choose A / B / C</span>
+                <span>Đọc từng đoạn và chọn A / B / C</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part4Example.passageZh}</span> {reading.part4Example.questionZh}</p>
             </div>
@@ -984,7 +984,7 @@ export default function Hsk2WorkbookWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">模拟测练 · 三、书写</span>
-            <span className="tb-ribbon-en">Simulated Practice · Writing (Câu 25–30)</span>
+            <span className="tb-ribbon-en">Luyện viết (Câu 25–30)</span>
           </div>
           {writeSubmitted && (
             <span className="tb-ex-status-pill">
@@ -1000,7 +1000,7 @@ export default function Hsk2WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第一部分 · 第25—27题：根据部件组字。</strong>{' '}
-                <span>Choose the radical A–D to form the right character</span>
+                <span>Chọn bộ thủ A–D để ghép thành chữ Hán đúng</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: {writing.part1Example.givenDisplay} ({writing.part1Example.pinyin})</p>
             </div>
@@ -1061,7 +1061,7 @@ export default function Hsk2WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第二部分 · 第28—30题：根据拼音写汉字。</strong>{' '}
-                <span>Type the Chinese character for each Pinyin</span>
+                <span>Nhập chữ Hán tương ứng với từng âm Pinyin</span>
               </h4>
             </div>
           </header>

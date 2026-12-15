@@ -79,7 +79,7 @@ export const HSK1_EXTRAS_L6_TO_L8: Record<number, Hsk1LessonTextbookExtras> = {
             promptPinyin: 'Bái Jiāyuè (    ) xiǎng qù chāoshì.',
             promptVi: 'Bạch Gia Nguyệt muốn đi siêu thị vào lúc (    ).',
             options: [
-              { key: 'A', textZh: '现在（now）', textPinyin: 'xiànzài', textVi: 'bây giờ' },
+              { key: 'A', textZh: '现在', textPinyin: 'xiànzài', textVi: 'bây giờ' },
               { key: 'B', textZh: '今天', textPinyin: 'jīntiān', textVi: 'hôm nay' },
               { key: 'C', textZh: '明天', textPinyin: 'míngtiān', textVi: 'ngày mai' },
             ],
@@ -93,7 +93,7 @@ export const HSK1_EXTRAS_L6_TO_L8: Record<number, Hsk1LessonTextbookExtras> = {
             promptPinyin: 'Bái Jiāyuè xiǎng mǎi (    ).',
             promptVi: 'Bạch Gia Nguyệt muốn mua (    ).',
             options: [
-              { key: 'A', textZh: '菜（vegetable）', textPinyin: 'cài', textVi: 'rau củ' },
+              { key: 'A', textZh: '菜', textPinyin: 'cài', textVi: 'rau củ' },
               { key: 'B', textZh: '牛奶', textPinyin: 'niúnǎi', textVi: 'sữa bò' },
               { key: 'C', textZh: '面条儿和牛奶', textPinyin: 'miàntiáor hé niúnǎi', textVi: 'mì sợi và sữa bò' },
             ],
@@ -115,8 +115,8 @@ export const HSK1_EXTRAS_L6_TO_L8: Record<number, Hsk1LessonTextbookExtras> = {
             promptPinyin: 'Wáng Yīxuě yì jiā rén xiǎng qù Xī’ān Fàndiàn (    ).',
             promptVi: 'Cả nhà Vương Nhất Tuyết muốn đến Nhà hàng Tây An để (    ).',
             options: [
-              { key: 'A', textZh: '吃早饭（breakfast）', textPinyin: 'chī zǎofàn', textVi: 'ăn sáng' },
-              { key: 'B', textZh: '吃午饭（lunch）', textPinyin: 'chī wǔfàn', textVi: 'ăn trưa' },
+              { key: 'A', textZh: '吃早饭', textPinyin: 'chī zǎofàn', textVi: 'ăn sáng' },
+              { key: 'B', textZh: '吃午饭', textPinyin: 'chī wǔfàn', textVi: 'ăn trưa' },
               { key: 'C', textZh: '吃晚饭', textPinyin: 'chī wǎnfàn', textVi: 'ăn tối' },
             ],
             correctKey: 'C',
@@ -833,7 +833,7 @@ export const HSK1_EXTRAS_L6_TO_L8: Record<number, Hsk1LessonTextbookExtras> = {
             promptPinyin: 'Dà yīyuàn li (    ).',
             promptVi: 'Trong bệnh viện lớn (    ).',
             options: [
-              { key: 'A', textZh: '人很少（few）', textPinyin: 'rén hěn shǎo', textVi: 'rất ít người' },
+              { key: 'A', textZh: '人很少', textPinyin: 'rén hěn shǎo', textVi: 'rất ít người' },
               { key: 'B', textZh: '病人多', textPinyin: 'bìngrén duō', textVi: 'nhiều bệnh nhân' },
               { key: 'C', textZh: '医生不忙', textPinyin: 'yīshēng bù máng', textVi: 'bác sĩ không bận' },
             ],

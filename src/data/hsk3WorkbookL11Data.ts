@@ -424,7 +424,7 @@ export const HSK3_WB_L11_DATA: Hsk3WorkbookLessonData = {
         num: 13,
         zh: '请问，我把笔记本送到哪儿？',
         pinyin: 'Qǐngwèn, wǒ bǎ bǐjìběn sòngdào nǎr?',
-        vi: 'Xin hỏi, tôi mang sổ ghi chép (hoặc laptop) gửi đến đâu?',
+        vi: 'Xin hỏi, tôi mang sổ ghi chép (hoặc máy tính xách tay) gửi đến đâu?',
         correctKey: 'F',
       },
       {
@@ -657,7 +657,7 @@ export const HSK3_WB_L11_DATA: Hsk3WorkbookLessonData = {
         num: 30,
         givenWord: '笔记本（电脑）',
         givenWordPinyin: 'bǐjìběn (diànnǎo)',
-        givenWordVi: 'máy tính xách tay (laptop)',
+        givenWordVi: 'máy tính xách tay',
         crop: { page: 102, art: ['workbook11-12', 6], alt: 'Chiếc máy tính xách tay đặt trên bàn phòng họp' },
         sampleSentenceZh: '会议室的桌子上放着一台笔记本电脑。',
         sampleSentencePinyin: 'Huìyìshì de zhuōzi shàng fàngzhe yì tái bǐjìběn diànnǎo.',

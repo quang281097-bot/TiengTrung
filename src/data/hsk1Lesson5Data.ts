@@ -1393,11 +1393,11 @@ export const HSK1_L5_TONGUE_TWISTER = {
     en: "Xiaoyu's Example for Classroom Activity: Group game asking whether classmates can do the actions on word cards.",
   },
   bonusContent: {
-    videoLabel: '5-1 · 中国美食——饺子 Chinese Food—Jiaozi',
+    videoLabel: '5-1 · 中国美食——饺子',
     titleZh: '中国美食——饺子',
     titleEn: 'Chinese Food—Jiaozi',
     titleVi: 'Ẩm thực truyền thống Trung Hoa — Sủi cảo (饺子)',
-    easelCrop: diagram(34, { kind: 'bonus', lesson: 5 }, '小语的彩蛋 5-1: 中国美食——饺子 Chinese Food—Jiaozi'),
+    easelCrop: diagram(34, { kind: 'bonus', lesson: 5 }, '小语的彩蛋 5-1: 中国美食——饺子'),
     tones: [
       { tone: 1, mark: 'Tháng 1 → 12: 数字 + 月', hanzi: '九月八号', meaningVi: 'Tháng 9 ngày 8 (Tháng trước, Ngày sau)' },
       { tone: 2, mark: 'Thứ Hai → Bảy: 星期一..六', hanzi: '星期一', meaningVi: 'Thứ Hai là 星期一 (bắt đầu từ số 1)' },

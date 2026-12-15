@@ -24,6 +24,76 @@ require.extensions['.css'] = mod => { mod.exports = {}; };
 
 const PassageQuiz = require('../src/components/practice/PassageQuiz').default;
 const GrammarDialogues = require('../src/components/practice/GrammarDialogues').default;
+const ComprehensiveExercises = require('../src/components/practice/ComprehensiveExercises').default;
+
+test('Slide 7 covers each textbook word bank and picture in print order', () => {
+  const pages = {
+    2: [[8,8], [17,17], [26,26], [35,36], [44,44], [53,53], [62,63], [71,71],
+      [81,81], [91,92], [100,100], [109,110], [119,120], [128,129], [137,138]],
+    3: [[8,9], [17,18], [25,26], [36,37], [44,46], [53,54], [64,65], [74,75], [82,83],
+      [93,94], [102,103], [111,112], [122,123], [131,132], [140,141], [151,153], [161,162], [170,171]],
+  };
+  let questions = 0, photos = 0, gaps = 0;
+  for (const level of [2, 3]) {
+    const lessons = require(`../src/data/hsk${level}Comprehensive`)[`hsk${level}Comprehensive`];
+    assert.equal(Object.keys(lessons).length, pages[level].length);
+    for (const [i, [start, end]] of pages[level].entries()) {
+      const lesson = i + 1, id = `HSK${level} L${lesson}`;
+      const data = lessons[lesson];
+      assert.equal(data.startPage, start, id);
+      assert.equal(data.banks.length, level === 2 ? 1 : 2, id);
+      assert.equal(data.pictures.length, level === 2 ? 4 : 3, id);
+      assert.equal(data.pictures.at(-1).crop[0], end, id);
+      const attempts = { pictures: { fields: {}, checked: true } };
+      for (const [bank, { words, rows }] of data.banks.entries()) {
+        assert.equal(new Set(words).size, 5, id);
+        assert.equal(rows.length, 5, id);
+        assert.deepEqual(rows.map(q => q.answer).sort(), [...words].sort(), id);
+        const fields = {};
+        for (const [j, row] of rows.entries()) {
+          assert.equal(row.text.split('_').length, 2, id);
+          fields[j] = row.answer;
+          questions++;
+        }
+        attempts[bank] = { fields, checked: true };
+      }
+      for (const [row, { crop, alt, text, samples }] of data.pictures.entries()) {
+        const [p, x, y, w, h] = crop;
+        assert.ok(p >= start && p <= end && x >= 0 && y >= 0 && w > 0 && h > 0 && x+w <= 1240 && y+h <= 1752, id);
+        const jpg = `public/lessons/hsk${level}-lesson${lesson}/page-${String(p).padStart(3, '0')}.jpg`;
+        assert.ok(fs.existsSync(jpg), jpg);
+        assert.ok(alt && text.includes('_') && samples.length, id);
+        if (level === 3) assert.match(text, /^A：.+\nB：/, id);
+        for (const variant of samples) {
+          assert.equal(variant.length, text.split('_').length - 1, id);
+          assert.ok(variant.every(group => group.length && group.every(value => value.trim())), id);
+        }
+        samples[0].forEach(([sample], slot) => {
+          attempts.pictures.fields[`${row}-${slot}`] = ' ' + sample + '。';
+          gaps++;
+        });
+        photos++;
+      }
+      const render = (state) => renderToStaticMarkup(React.createElement(ComprehensiveExercises, {
+        level, lesson, data, attempts: state, showMeaning: true,
+      }));
+      const initial = render({});
+      assert.equal(initial.match(/<select/g).length, data.banks.length * 5, id);
+      assert.equal(initial.match(/role="img"/g).length, data.pictures.length, id);
+      assert.equal(initial.match(/<input/g).length, Object.keys(attempts.pictures.fields).length, id);
+      assert.doesNotMatch(initial, /data-match|Khớp mẫu|Chưa đúng|Gợi ý đáp án|Comprehensive Exercises/, id);
+      const graded = render(attempts);
+      assert.equal(graded.match(/Đúng 5\/5/g).length, data.banks.length, id);
+      assert.ok(graded.includes(`Khớp mẫu ${data.pictures.length}/${data.pictures.length}`), id);
+      attempts[0].fields[0] = attempts[0].fields[1];
+      attempts.pictures.fields['0-0'] = '错错错';
+      const retry = render(attempts);
+      assert.match(retry, /Đúng 4\/5/, id);
+      assert.match(retry, /Chưa khớp mẫu/, id);
+    }
+  }
+  assert.deepEqual([questions, photos, gaps], [255, 114, 259]);
+});
 
 test('Complete the dialogues follows the HSK2 and HSK3 textbook pages and keeps answers private', () => {
   const pages = {
@@ -71,7 +141,8 @@ test('Complete the dialogues follows the HSK2 and HSK3 textbook pages and keeps 
         const count = Object.keys(fields).length;
         assert.equal(initial.match(/<input/g)?.length, count, id);
         assert.equal(initial.match(/value=""/g)?.length, count, id);
-        assert.match(initial, /Complete the dialogues\./, id);
+        assert.match(initial, /Hoàn thành hội thoại/, id);
+        assert.doesNotMatch(initial, /Complete the dialogues/, id);
         assert.doesNotMatch(initial, /data-match=|Gợi ý đáp án|Khớp mẫu/, id);
         assert.doesNotMatch(render(undefined, false), /tb-ex-py|tb-ex-vi/, id);
         const graded = render({ fields, checked: true });

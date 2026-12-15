@@ -29,7 +29,7 @@ function BadLuckActivity() {
   const examples = ['买的水果被我忘在超市了。', '图书馆借的书被我丢了。'];
   return (
     <table className="hsk3-bad-luck">
-      <thead><tr><th /><th>倒霉（dǎoméi, have bad luck）的事</th></tr></thead>
+      <thead><tr><th /><th>倒霉（dǎoméi）的事</th></tr></thead>
       <tbody>
         {Array.from({ length: 6 }, (_, i) => (
           <tr key={i}><th scope="row">{i + 1}</th><td>{examples[i]}</td></tr>

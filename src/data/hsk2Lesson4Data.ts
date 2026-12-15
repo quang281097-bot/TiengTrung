@@ -948,7 +948,7 @@ const HSK2_L4_GRAMMAR_2: TextbookGrammarPoint = {
     'Cấu trúc “因为……，所以……” tạo thành câu phức biểu thị quan hệ nguyên nhân – kết quả. Giống như tiếng Việt (“bởi vì..., cho nên...”), trong tiếng Trung “因为” và “所以” có thể đi thành cặp đầy đủ hoặc chỉ dùng một trong hai vế.',
   extraNoteZh: '提示：主语相同时可放在“因为”前或“因为”后，如“因为我生病了，今天没去上班”。',
   extraNoteVi:
-    'Mẹo ghi nhớ: Khác với tiếng Anh (không dùng cùng lúc because + so), tiếng Trung rất ưa dùng đầy đủ cả cặp “因为……，所以……” để câu mạch lạc, rõ ý.',
+    'Dùng cả cặp “因为……，所以……” để nêu rõ nguyên nhân và kết quả.',
   dialoguePractice: {
     page: '033',
     items: [

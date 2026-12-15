@@ -121,7 +121,7 @@ export const HSK1_WB_L11_DATA: Hsk1WorkbookFullLessonData = {
           speakText: '日',
         },
       ],
-      drillTitleZh: '抄写字词 Character and Word Writing',
+      drillTitleZh: '抄写字词',
       drillTitleVi: 'Tập chép chữ Hán và từ vựng (Trang 77)',
       drills: [
         { display: '买 · 买卖', pinyin: 'mǎi · mǎimài', meaningVi: 'mua · mua bán', speakText: '买卖' },

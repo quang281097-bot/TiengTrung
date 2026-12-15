@@ -123,7 +123,7 @@ export default function Hsk3WorkbookWidget({
           Sách bài tập chuẩn · 新HSK教程 3 学练手册 (Trang {data.pageRange})
         </span>
         <h3 className="tb-vocab-slide-title">
-          Sách bài tập Bài {data.lessonNumber}: <span lang="zh-CN">{data.titleZh}</span> ({data.titleEn})
+          Sách bài tập Bài {data.lessonNumber}: <span lang="zh-CN">{data.titleZh}</span>
         </h3>
         <p className="tb-vocab-slide-desc">
           Trọn bộ bài tập HSK 3 (3.0) gồm <strong>小语讲堂</strong> (Chữ gần giống, Chữ đa âm &amp; Hệ thống từ vựng) và{' '}
@@ -138,7 +138,7 @@ export default function Hsk3WorkbookWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">小语讲堂</span>
-            <span className="tb-ribbon-en">Xiaoyu&apos;s Classroom · Chữ Hán &amp; Hệ thống từ vựng</span>
+            <span className="tb-ribbon-en">Chữ Hán &amp; Hệ thống từ vựng</span>
           </div>
         </div>
 
@@ -149,7 +149,7 @@ export default function Hsk3WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">汉字 · 形近字与多音字</strong>{' '}
-                <span>Similar-Looking &amp; Polyphonic Characters</span>
+                <span>Chữ gần giống nhau và chữ nhiều âm đọc</span>
               </h4>
               {showMeaning && <p className="tb-ex-vi">{similarPair.diffHintVi}</p>}
             </div>
@@ -248,7 +248,7 @@ export default function Hsk3WorkbookWidget({
             <span className="tb-grammar-num">二</span>
             <div>
               <h4>
-                <strong lang="zh-CN">词语汇聚</strong> <span>Word Bank · Hệ thống từ vựng theo chủ đề</span>
+                <strong lang="zh-CN">词语汇聚</strong> <span>Hệ thống từ vựng theo chủ đề</span>
               </h4>
             </div>
           </header>
@@ -305,7 +305,7 @@ export default function Hsk3WorkbookWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">模拟测练 · 一、听力</span>
-            <span className="tb-ribbon-en">Simulated Practice · Listening (Câu 1–10)</span>
+            <span className="tb-ribbon-en">Luyện nghe (Câu 1–10)</span>
           </div>
           {listenSubmitted && (
             <span className="tb-ex-status-pill">Nghe: {listenCorrect}/{listenTotal} đúng</span>
@@ -321,7 +321,7 @@ export default function Hsk3WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第一部分 · 第1—3题：听对话，选择最匹配的图片。</strong>{' '}
-                <span>Listen and match picture A–D</span>
+                <span>Nghe và ghép với tranh A–D</span>
               </h4>
             </div>
           </header>
@@ -392,15 +392,15 @@ export default function Hsk3WorkbookWidget({
 
         {/* Listening Part II (Q4–6) & Part III (Q7–10) */}
         {[
-          { badge: 'II', titleZh: '第二部分 · 第4—6题：听对话，选择正确答案。', titleEn: 'Short Dialogues', items: listening.part2 },
-          { badge: 'III', titleZh: '第三部分 · 第7—10题：听一段话，选择正确答案。', titleEn: 'Short Passages', items: listening.part3 },
+          { badge: 'II', titleZh: '第二部分 · 第4—6题：听对话，选择正确答案。', titleVi: 'Hội thoại ngắn', items: listening.part2 },
+          { badge: 'III', titleZh: '第三部分 · 第7—10题：听一段话，选择正确答案。', titleVi: 'Đoạn văn ngắn', items: listening.part3 },
         ].map((sec, sIdx) => (
           <article key={sec.badge} className="tb-wb-card">
             <header className="tb-wb-card-head">
               <span className="tb-grammar-num">{sec.badge}</span>
               <div>
                 <h4>
-                  <strong lang="zh-CN">{sec.titleZh}</strong> <span>{sec.titleEn}</span>
+                  <strong lang="zh-CN">{sec.titleZh}</strong> <span>{sec.titleVi}</span>
                 </h4>
               </div>
             </header>
@@ -490,7 +490,7 @@ export default function Hsk3WorkbookWidget({
                   className="lx-button lx-button-ghost"
                   onClick={() => setShowTranscript((v) => !v)}
                 >
-                  {showTranscript ? 'Ẩn kịch bản nghe' : 'Xem kịch bản nghe (Transcript)'}
+                  {showTranscript ? 'Ẩn kịch bản nghe' : 'Xem kịch bản nghe'}
                 </button>
               </div>
             )}
@@ -505,7 +505,7 @@ export default function Hsk3WorkbookWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">模拟测练 · 二、阅读</span>
-            <span className="tb-ribbon-en">Simulated Practice · Reading (Câu 11–24)</span>
+            <span className="tb-ribbon-en">Luyện đọc (Câu 11–24)</span>
           </div>
           {readSubmitted && (
             <span className="tb-ex-status-pill">Đọc: {readCorrect}/{readTotal} đúng</span>
@@ -519,7 +519,7 @@ export default function Hsk3WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第一部分 · 第11—15题：匹配句子。</strong>{' '}
-                <span>Match each sentence with A–F</span>
+                <span>Ghép mỗi câu với một câu trong nhóm A–F</span>
               </h4>
             </div>
           </header>
@@ -582,7 +582,7 @@ export default function Hsk3WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第二部分 · 第16—20题：选词填空。</strong>{' '}
-                <span>Choose word A–F to fill each blank</span>
+                <span>Chọn từ A–F để điền vào mỗi chỗ trống</span>
               </h4>
             </div>
           </header>
@@ -649,7 +649,7 @@ export default function Hsk3WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第三部分 · 第21—24题：选择正确答案。</strong>{' '}
-                <span>Read each passage and choose A / B / C</span>
+                <span>Đọc từng đoạn và chọn A / B / C</span>
               </h4>
             </div>
           </header>
@@ -737,7 +737,7 @@ export default function Hsk3WorkbookWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">模拟测练 · 三、书写</span>
-            <span className="tb-ribbon-en">Simulated Practice · Writing (Câu 25–30)</span>
+            <span className="tb-ribbon-en">Luyện viết (Câu 25–30)</span>
           </div>
           {writeSubmitted && (
             <span className="tb-ex-status-pill">
@@ -753,7 +753,7 @@ export default function Hsk3WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第一部分 · 第25—27题：根据拼音写汉字。</strong>{' '}
-                <span>Write the Chinese character for each Pinyin</span>
+                <span>Viết chữ Hán tương ứng với từng âm Pinyin</span>
               </h4>
             </div>
           </header>
@@ -802,7 +802,7 @@ export default function Hsk3WorkbookWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第二部分 · 第28—30题：看图，用词造句。</strong>{' '}
-                <span>Look at each picture and make a sentence with the given word</span>
+                <span>Nhìn từng tranh và đặt câu với từ cho sẵn</span>
               </h4>
             </div>
           </header>

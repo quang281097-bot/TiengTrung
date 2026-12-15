@@ -127,13 +127,13 @@ export function WarmUpMatchWidget({
   const wordById = new Map(section.words.map((w) => [w.id, w]));
 
   return (
-    <section className="tb-warmup-section" aria-label="Khởi động (热身 Warm-Up)">
+    <section className="tb-warmup-section" aria-label="Khởi động (热身)">
       <div className="tb-section-ribbon-row">
         <div className="tb-section-ribbon">
           <span className="tb-ribbon-zh" lang="zh-CN">
             热身
           </span>
-          <span className="tb-ribbon-en">Warm-Up · Khởi động nối ảnh với từ vựng</span>
+          <span className="tb-ribbon-en">Khởi động · Nối ảnh với từ vựng</span>
         </div>
         <span className="tb-ex-status-pill">
           {submitted
@@ -145,7 +145,7 @@ export function WarmUpMatchWidget({
       <p className="tb-ex-instruction">
         <span className="tb-red-square" aria-hidden="true" />
         <strong lang="zh-CN">{section.instructionZh}</strong>{' '}
-        <span>{showMeaning ? section.instructionVi : section.instructionEn}</span>
+        {showMeaning && <span>{section.instructionVi}</span>}
         <span className="tb-ex-guide-chip">
           Chọn 1 ô bên <strong>Cột ảnh</strong> và 1 ô bên <strong>Cột từ vựng</strong> để nối cặp, sau đó bấm <strong>Kiểm tra đáp án</strong>.
         </span>
@@ -986,7 +986,7 @@ export function ClassroomActivityWidget({
           <span className="tb-ribbon-zh" lang="zh-CN">
             课堂活动
           </span>
-          <span className="tb-ribbon-en">Classroom Activity · Hoạt động lớp học (Trang {String(activity.pageNumber).padStart(3, '0')})</span>
+          <span className="tb-ribbon-en">Hoạt động lớp học (Trang {String(activity.pageNumber).padStart(3, '0')})</span>
         </div>
         <span className="tb-ex-status-pill" lang="zh-CN">
           {activity.modeZh} · {activity.modeVi}
@@ -998,9 +998,7 @@ export function ClassroomActivityWidget({
           <span className="tb-red-square" aria-hidden="true" />
           <strong lang="zh-CN">{activity.instructionZh}</strong>
         </p>
-        <p className="tb-ex-vi" style={{ marginTop: 4 }}>
-          {showMeaning ? activity.instructionVi : activity.instructionEn}
-        </p>
+        {showMeaning && <p className="tb-ex-vi" style={{ marginTop: 4 }}>{activity.instructionVi}</p>}
 
         {activity.imageCrop && (
           <div className="tb-ca-photo">
@@ -1098,7 +1096,7 @@ export function LearningSummaryWidget({
             学习小结
           </span>
           <span className="tb-ribbon-en">
-            Learning Summary · Tổng kết {summary.lessonRangeVi} (Trang {summary.pageRange})
+            Tổng kết {summary.lessonRangeVi} (Trang {summary.pageRange})
           </span>
         </div>
         <span className="tb-ex-status-pill">
@@ -1127,8 +1125,7 @@ export function LearningSummaryWidget({
                   <td>
                     <div className="tb-ls-item-row">
                       <div>
-                        <strong lang="zh-CN">{item.titleZh}</strong>{' '}
-                        <span className="tb-ls-en">{item.titleEn}</span>
+                        <strong lang="zh-CN">{item.titleZh}</strong>
                         {showMeaning && <p className="tb-ls-vi">{item.titleVi}</p>}
                         <p className="tb-ls-example">
                           <span lang="zh-CN">例：{item.exampleZh}</span>
@@ -1177,7 +1174,7 @@ export function LearningSummaryWidget({
         <label>
           <span className="tb-red-square" aria-hidden="true" />
           <strong lang="zh-CN">我需要努力的</strong>{' '}
-          <span>Points I Need to Improve · Ghi chú điểm cần ôn lại thêm:</span>
+          <span>Ghi chú điểm cần ôn lại thêm:</span>
           <textarea
             rows={2}
             value={note}

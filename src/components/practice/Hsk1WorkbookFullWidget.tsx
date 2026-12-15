@@ -124,7 +124,7 @@ export default function Hsk1WorkbookFullWidget({
           Sách bài tập chuẩn · 新HSK教程 1 学练手册 (Trang {data.pageRange})
         </span>
         <h3 className="tb-vocab-slide-title">
-          Sách bài tập Bài {data.lessonNumber}: <span lang="zh-CN">{data.titleZh}</span> ({data.titleEn})
+          Sách bài tập Bài {data.lessonNumber}: <span lang="zh-CN">{data.titleZh}</span>
         </h3>
         <p className="tb-vocab-slide-desc">
           Trọn bộ bài tập từ sách bài tập chuẩn gồm phần <strong>小语讲堂</strong> (Ngữ âm / Chữ Hán / Nghe đọc luyện) và{' '}
@@ -139,7 +139,7 @@ export default function Hsk1WorkbookFullWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">小语讲堂</span>
-            <span className="tb-ribbon-en">Xiaoyu&apos;s Classroom · Ngữ âm, Chữ Hán &amp; Luyện đọc</span>
+            <span className="tb-ribbon-en">Ngữ âm, Chữ Hán &amp; Luyện đọc</span>
           </div>
         </div>
 
@@ -158,7 +158,7 @@ export default function Hsk1WorkbookFullWidget({
               <span className="tb-grammar-num">{block.badge}</span>
               <div>
                 <h4>
-                  <strong lang="zh-CN">{block.titleZh}</strong> <span>{block.titleEn}</span>
+                  <strong lang="zh-CN">{block.titleZh}</strong>
                 </h4>
                 {showMeaning && <p className="tb-ex-vi">{block.titleVi}</p>}
               </div>
@@ -345,7 +345,7 @@ export default function Hsk1WorkbookFullWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">模拟测练 · 一、听力</span>
-            <span className="tb-ribbon-en">Simulated Practice · Listening (Câu 1–10 · Track {listeningAudio.trackLabel})</span>
+            <span className="tb-ribbon-en">Luyện nghe (Câu 1–10 · Bản nghe {listeningAudio.trackLabel})</span>
           </div>
           {listenSubmitted && (
             <span className="tb-ex-status-pill">
@@ -367,7 +367,7 @@ export default function Hsk1WorkbookFullWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第一部分 · 第1—3题：听短语/句子，选择正确图片。</strong>{' '}
-                <span>Listen and choose A / B / C</span>
+                <span>Nghe và chọn A / B / C</span>
               </h4>
             </div>
           </header>
@@ -434,7 +434,7 @@ export default function Hsk1WorkbookFullWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第二部分 · 第4—5题：听问题，选择正确回答。</strong>{' '}
-                <span>Listen to each question and choose A / B / C</span>
+                <span>Nghe từng câu hỏi và chọn A / B / C</span>
               </h4>
             </div>
           </header>
@@ -502,7 +502,7 @@ export default function Hsk1WorkbookFullWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第三部分 · 第6—8题：听对话，选择最匹配的图片。</strong>{' '}
-                <span>Listen to each dialogue and choose A / B / C / D</span>
+                <span>Nghe từng hội thoại và chọn A / B / C / D</span>
               </h4>
             </div>
           </header>
@@ -578,7 +578,7 @@ export default function Hsk1WorkbookFullWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第四部分 · 第9—10题：听句子和问题，选择正确答案。</strong>{' '}
-                <span>Listen to sentence &amp; question, choose A / B / C</span>
+                <span>Nghe câu nói và câu hỏi, chọn A / B / C</span>
               </h4>
             </div>
           </header>
@@ -666,7 +666,7 @@ export default function Hsk1WorkbookFullWidget({
               className="lx-button lx-button-ghost"
               onClick={() => setShowTranscript((v) => !v)}
             >
-              {showTranscript ? 'Ẩn kịch bản nghe' : 'Xem kịch bản nghe (Transcript)'}
+              {showTranscript ? 'Ẩn kịch bản nghe' : 'Xem kịch bản nghe'}
             </button>
           </div>
         </article>
@@ -679,7 +679,7 @@ export default function Hsk1WorkbookFullWidget({
         <div className="tb-section-ribbon-row">
           <div className="tb-section-ribbon">
             <span className="tb-ribbon-zh" lang="zh-CN">模拟测练 · 二、阅读</span>
-            <span className="tb-ribbon-en">Simulated Practice · Reading (Câu 11–20)</span>
+            <span className="tb-ribbon-en">Luyện đọc (Câu 11–20)</span>
           </div>
           {readSubmitted && (
             <span className="tb-ex-status-pill">
@@ -695,7 +695,7 @@ export default function Hsk1WorkbookFullWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第一部分 · 第11—13题：选择与句子最匹配的图片。</strong>{' '}
-                <span>Match each sentence to picture A / B / C / D</span>
+                <span>Ghép mỗi câu với tranh A / B / C / D</span>
               </h4>
             </div>
           </header>
@@ -757,7 +757,7 @@ export default function Hsk1WorkbookFullWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第二部分 · 第14—16题：匹配句子。</strong>{' '}
-                <span>Match each sentence with the right response A–D</span>
+                <span>Ghép mỗi câu với lời đáp phù hợp trong nhóm A–D</span>
               </h4>
             </div>
           </header>
@@ -820,7 +820,7 @@ export default function Hsk1WorkbookFullWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第三部分 · 第17—18题：选词填空。</strong>{' '}
-                <span>Choose the correct word A–C to fill each blank</span>
+                <span>Chọn từ A–C để điền vào mỗi chỗ trống</span>
               </h4>
             </div>
           </header>
@@ -887,7 +887,7 @@ export default function Hsk1WorkbookFullWidget({
             <div>
               <h4>
                 <strong lang="zh-CN">第四部分 · 第19—20题：选择正确答案。</strong>{' '}
-                <span>Read and choose A / B / C</span>
+                <span>Đọc và chọn A / B / C</span>
               </h4>
             </div>
           </header>

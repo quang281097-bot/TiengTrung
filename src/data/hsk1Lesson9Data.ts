@@ -1540,7 +1540,7 @@ export const HSK1_L9_TONGUE_TWISTER = {
     en: 'Classroom Activity (Role-Play, p. 068): Work in pairs as Bai Jiayue and Chen Tianzhong to create a dialogue modeled on the three texts in Lesson 9.',
   },
   bonusContent: {
-    videoLabel: '学习小结 · 7~9课我的学习情况 (Lessons 7–9 Summary)',
+    videoLabel: '学习小结 · 7~9课我的学习情况',
     titleZh: '学习小结（第7～9课）',
     titleEn: 'Learning Summary (Lessons 7–9)',
     titleVi: 'Tổng kết ngữ pháp trọng tâm Bài 7–9 (Trang 068–069)',

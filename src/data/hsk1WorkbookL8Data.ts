@@ -228,7 +228,7 @@ export const HSK1_WB_L8_DATA: Hsk1WorkbookFullLessonData = {
         {
           col1Zh: '先横后竖',
           col2Text: 'Ngang trước, sổ sau · Ví dụ: 十 (shí)',
-          meaningVi: 'Horizontal preceding vertical',
+          meaningVi: 'Nét ngang trước, nét sổ sau',
           speakText: '先横后竖，十',
         },
       ],

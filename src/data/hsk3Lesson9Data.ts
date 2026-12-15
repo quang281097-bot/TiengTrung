@@ -267,7 +267,7 @@ export const HSK3_L9_VOCABULARY: Hsk1VocabEntry[] = [
     pinyin: 'wǎngqiú',
     posAbbr: 'n.',
     partOfSpeechVi: 'Danh từ',
-    meaningVi: 'quần vợt (tennis)',
+    meaningVi: 'quần vợt',
     meaningEn: 'tennis',
     exampleHanzi: '我想参加网球比赛。',
     examplePinyin: 'Wǒ xiǎng cānjiā wǎngqiú bǐsài.',

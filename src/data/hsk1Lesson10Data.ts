@@ -1584,11 +1584,11 @@ export const HSK1_L10_TONGUE_TWISTER = {
     en: 'Classroom Role-Play: Work in groups of three (one shop assistant and two customers) to create a shopping dialogue based on the three texts.',
   },
   bonusContent: {
-    videoLabel: '10-1 · 认识人民币 Getting to Know Renminbi',
+    videoLabel: '10-1 · 认识人民币',
     titleZh: '认识人民币',
     titleEn: 'Getting to Know Renminbi',
     titleVi: 'Làm quen với tiền Nhân dân tệ (人民币 · ¥ RMB)',
-    easelCrop: diagram(77, { kind: 'bonus', lesson: 10 }, '小语的彩蛋 10-1: 认识人民币 Getting to Know Renminbi'),
+    easelCrop: diagram(77, { kind: 'bonus', lesson: 10 }, '小语的彩蛋 10-1: 认识人民币'),
     tones: [
       { tone: 1, mark: 'Đơn vị lớn nhất: 元 / 块', hanzi: '一百元', meaningVi: '100 tệ (元 văn viết = 块 khẩu ngữ)' },
       { tone: 2, mark: 'Đơn vị hào (1/10 tệ): 角 / 毛', hanzi: '两毛', meaningVi: '2 hào = 0,2 tệ (角 văn viết = 毛 khẩu ngữ)' },

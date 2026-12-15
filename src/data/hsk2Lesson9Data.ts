@@ -914,7 +914,7 @@ const HSK2_L9_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
             },
             {
               turns: [
-                { zh: '今天_昨天那么_吗？', pinyin: 'Jīntiān ___ zuótiān nàme ___ ma?', vi: 'Hôm nay ___ như hôm qua ___ không?' },
+                { zh: '今天_昨天那么_吗？', pinyin: 'Jīntiān ___ zuótiān nàme ___ ma?', vi: 'Hôm nay ___ ___ bằng hôm qua không?' },
                 { zh: '没有，我觉得昨天更热。', pinyin: 'Méiyǒu, wǒ juéde zuótiān gèng rè.', vi: 'Không, tôi thấy hôm qua nóng hơn.' },
               ],
               accepted: [['有'], ['热']],
@@ -1346,7 +1346,7 @@ const HSK2_L9_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
   previewStartPage: 82,
   audioTrackLabel: '9-3',
   sectionTitleZh: '课堂活动 & 学习小结（7~9课）',
-  sectionTitleVi: 'Hoạt động lớp học (Pair Work) & Ôn tập Bài 7–9',
+  sectionTitleVi: 'Hoạt động theo cặp & Ôn tập Bài 7–9',
   lines: [
     {
       id: 'hsk2-l9-cb-1',
@@ -1445,7 +1445,7 @@ const HSK2_L9_CULTURE_BONUS: Hsk2LessonBundle['cultureBonus'] = {
     en: "Pair Work & Lessons 7–9 Summary: Discuss travel methods and compare their pros and cons using Lesson 9 grammar, then review all 9 grammar points from Lessons 7–9 on page 083.",
   },
   bonusContent: {
-    videoLabel: '9-1 · 新中式茶饮 (New Chinese Tea Drink)',
+    videoLabel: '9-1 · 新中式茶饮',
     titleZh: '新中式茶饮',
     titleEn: 'New Chinese Tea Drink',
     titleVi: 'Trà pha chế phong cách Trung Hoa mới',

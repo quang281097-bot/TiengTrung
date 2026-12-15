@@ -1590,7 +1590,7 @@ export const HSK1_L8_TONGUE_TWISTER = {
     en: "Xiaoyu's Example for Pair Work: Use the given words to ask and answer about locations and activities.",
   },
   bonusContent: {
-    videoLabel: 'Bài 8 · 课堂活动 Classroom Activity — 双人活动 Pair Work',
+    videoLabel: 'Bài 8 · 课堂活动 · 双人活动',
     titleZh: '双人活动：问答方位与处所',
     titleEn: 'Pair Work: Asking About Locations & Positions',
     titleVi: 'Thực hành đôi — Mô tả vị trí & nơi diễn ra hành động',

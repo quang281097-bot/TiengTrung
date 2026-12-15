@@ -158,31 +158,31 @@ export const HSK1_WB_L14_DATA: Hsk1WorkbookFullLessonData = {
       tableHeaders: ['结构类型 (Kiểu kết cấu)', '例字 (Chữ mẫu)'],
       tableRows: [
         {
-          col1Zh: '上下结构 · Top–Bottom Structure',
+          col1Zh: '上下结构',
           col2Text: '分 (fēn)',
           meaningVi: 'Kết cấu trên–dưới · phút, chia',
           speakText: '分',
         },
         {
-          col1Zh: '上中下结构 · Top–Middle–Bottom Structure',
+          col1Zh: '上中下结构',
           col2Text: '爱 (ài)',
           meaningVi: 'Kết cấu trên–giữa–dưới · yêu, thích',
           speakText: '爱',
         },
         {
-          col1Zh: '半包围结构 · Semi-Enclosed Structure',
+          col1Zh: '半包围结构',
           col2Text: '同 (tóng)',
           meaningVi: 'Kết cấu bán bao vây · cùng, giống',
           speakText: '同',
         },
         {
-          col1Zh: '全包围结构 · Fully Enclosed Structure',
+          col1Zh: '全包围结构',
           col2Text: '国 (guó)',
           meaningVi: 'Kết cấu bao vây toàn bộ · đất nước, quốc gia',
           speakText: '国',
         },
       ],
-      drillTitleZh: '2. 抄写字词 Character and Word Writing',
+      drillTitleZh: '2. 抄写字词',
       drillTitleVi: '2. Tập chép chữ Hán và từ ngữ (Trang 104)',
       drills: [
         { display: '苹', pinyin: 'píng', meaningVi: 'bình (trong quả táo)', speakText: '苹' },

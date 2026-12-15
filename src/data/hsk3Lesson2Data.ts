@@ -740,7 +740,7 @@ export const CHAR_DETAILS_HSK3_L2: Record<string, Hsk1CharacterBreakdown> = {
       '5. Chấm phải của 卜 (丶)',
     ],
     writingOrderVi: 'Viết 夕 bên trái (1–3), sau đó viết 卜 bên phải (4–5).',
-    memoryTipVi: 'Bán (卖) ra bên ngoài (外) cửa hàng → 外卖 (đồ ăn giao tận nơi / takeout).',
+    memoryTipVi: 'Bán (卖) ra bên ngoài (外) cửa hàng → 外卖 (đồ ăn giao tận nơi).',
   },
   卖: {
     character: '卖',
@@ -1302,7 +1302,7 @@ export const HSK3_L2_VOCABULARY: Hsk1VocabEntry[] = [
     pinyin: 'wàimài',
     posAbbr: 'n./v.',
     partOfSpeechVi: 'Danh từ / Động từ',
-    meaningVi: 'đồ ăn giao tận nơi (takeout); bán mang đi',
+    meaningVi: 'đồ ăn giao tận nơi; bán mang đi',
     meaningEn: 'takeout; offer a takeout service',
     exampleHanzi: '现在很多饭馆都能送外卖，想吃什么就点什么。',
     examplePinyin: 'Xiànzài hěn duō fànguǎn dōu néng sòng wàimài, xiǎng chī shénme jiù diǎn shénme.',

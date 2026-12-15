@@ -1334,7 +1334,7 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         explanationVi:
           'Cặp liên từ “虽然……，但是……” (tuy / mặc dù…, nhưng…) tạo thành câu phức chuyển ngoặt diễn đạt hai vế mang nghĩa tương phản. Người nói có thể dùng đủ cả cặp, hoặc chỉ dùng một trong hai từ (“虽然……” hoặc “……，但是……”).',
         extraNoteVi:
-          'Mẹo nhớ: tiếng Anh không dùng đồng thời “Although … but …”, nhưng tiếng Trung (giống tiếng Việt “Tuy … nhưng …”) hoàn toàn dùng song song cả 虽然 và 但是 trong cùng một câu!',
+          'Cặp “虽然……但是……” trong tiếng Trung tương ứng với “Tuy… nhưng…” trong tiếng Việt.',
         dialoguePractice: {
           page: '070',
           items: [

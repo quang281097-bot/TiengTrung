@@ -913,7 +913,6 @@ export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
                 { zh: '听说你们已经结婚了？', pinyin: 'Tīngshuō nǐmen yǐjīng jiéhūn le?', vi: 'Nghe nói hai bạn kết hôn rồi à?' },
                 { zh: '我们是前年结的，已经_。', pinyin: 'Wǒmen shì qiánnián jié de, yǐjīng ___.', vi: 'Chúng tôi cưới năm kia, đã ___.' },
               ],
-              cue: '前年 · qiánnián · năm kia',
               accepted: [['结婚两年了', '两年了', '结婚两年多了', '有两年了']],
             },
             {

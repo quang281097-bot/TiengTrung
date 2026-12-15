@@ -270,7 +270,7 @@ export const CHAR_DETAILS_HSK3_L11: Record<string, Hsk1CharacterBreakdown> = {
       '10. Sổ cong móc (乚)',
     ],
     writingOrderVi: 'Viết bộ 竹 phía trên (1–6), sau đó viết chữ 毛 phía dưới (7–10).',
-    memoryTipVi: '笔记本电脑 (bǐjìběn diànnǎo): máy tính xách tay (laptop).',
+    memoryTipVi: '笔记本电脑 (bǐjìběn diànnǎo): máy tính xách tay.',
   },
   记: {
     character: '记',
@@ -284,7 +284,7 @@ export const CHAR_DETAILS_HSK3_L11: Record<string, Hsk1CharacterBreakdown> = {
     strokes: 5,
     strokeNamesVi: ['1. Chấm (丶)', '2. Ngang gập hất (㇊)', '3. Ngang gập (𠃍)', '4. Ngang (一)', '5. Sổ cong móc (乚)'],
     writingOrderVi: 'Viết bộ 讠 (1–2), sau đó viết chữ 己 (3–5).',
-    memoryTipVi: '笔记本 (sổ ghi chép / viết tắt của laptop).',
+    memoryTipVi: '笔记本 (sổ ghi chép / cách gọi tắt của máy tính xách tay).',
   },
   本: {
     character: '本',
@@ -1137,7 +1137,7 @@ export const HSK3_L11_VOCABULARY: Hsk1VocabEntry[] = [
     pinyin: 'bǐjìběn (diànnǎo)',
     posAbbr: 'n.',
     partOfSpeechVi: 'Danh từ',
-    meaningVi: 'máy tính xách tay (laptop)',
+    meaningVi: 'máy tính xách tay',
     meaningEn: 'laptop',
     exampleHanzi: '我们用会议室的电脑还是自己的笔记本电脑？',
     examplePinyin: 'Wǒmen yòng huìyìshì de diànnǎo háishi zìjǐ de bǐjìběn diànnǎo?',

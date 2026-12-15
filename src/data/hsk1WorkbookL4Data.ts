@@ -100,37 +100,37 @@ export const HSK1_WB_L4_DATA: Hsk1WorkbookFullLessonData = {
       tableRows: [
         {
           col1Zh: '东西 (dōngxī)',
-          col2Text: '方位，东边和西边 (directions, east and west)',
+          col2Text: '方位，东边和西边',
           meaningVi: 'phương hướng: phía đông và phía tây',
           speakText: '东西',
         },
         {
           col1Zh: '东西 (dōngxi)',
-          col2Text: '事物 (objects)',
+          col2Text: '事物',
           meaningVi: 'đồ vật, vật dụng',
           speakText: '东西',
         },
         {
           col1Zh: '买卖 (mǎi mài)',
-          col2Text: '买和卖 (buying and selling)',
+          col2Text: '买和卖',
           meaningVi: 'mua và bán',
           speakText: '买卖',
         },
         {
           col1Zh: '买卖 (mǎimai)',
-          col2Text: '生意 (business)',
+          col2Text: '生意',
           meaningVi: 'việc buôn bán, kinh doanh',
           speakText: '买卖',
         },
         {
           col1Zh: '孙子 (Sūnzǐ)',
-          col2Text: '人名，中国古代军事家 (an ancient Chinese military strategist)',
+          col2Text: '人名，中国古代军事家',
           meaningVi: 'Tôn Tử (nhà quân sự cổ đại Trung Quốc)',
           speakText: '孙子',
         },
         {
           col1Zh: '孙子 (sūnzi)',
-          col2Text: '儿子的儿子 (grandson)',
+          col2Text: '儿子的儿子',
           meaningVi: 'cháu trai (con của con trai)',
           speakText: '孙子',
         },

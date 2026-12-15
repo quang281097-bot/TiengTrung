@@ -443,7 +443,7 @@ export const CHAR_DETAILS_HSK2_L2: Record<string, Hsk1CharacterBreakdown> = {
   网: {
     character: '网',
     pinyin: 'wǎng',
-    meaningVi: 'mạng (Internet), lưới',
+    meaningVi: 'mạng, lưới',
     radical: '冂',
     radicalNameVi: 'Bộ Quynh (冂)',
     radicalMeaningVi: 'Khung viền bao bên ngoài',
@@ -896,7 +896,7 @@ export const HSK2_L2_VOCABULARY: Hsk1VocabEntry[] = [
     pinyin: 'wǎngshang',
     posAbbr: 'n.',
     partOfSpeechVi: 'Danh từ',
-    meaningVi: 'trên mạng (Internet)',
+    meaningVi: 'trên mạng',
     meaningEn: 'online',
     exampleHanzi: '是网上说的。',
     examplePinyin: 'Shì wǎngshang shuō de.',

@@ -1704,7 +1704,7 @@ export const HSK1_L6_TONGUE_TWISTER = {
     en: "Classroom Activity (Fill in the Table, p. 042 — Xiaoyu's Example): Work in pairs to choose breakfast dishes for Monday, Tuesday, and Saturday, then share your answers.",
   },
   bonusContent: {
-    videoLabel: '4~6课 · 课堂活动与学习小结 Classroom Activity & Unit Review',
+    videoLabel: '4~6课 · 课堂活动与学习小结',
     titleZh: '课堂活动与4~6课学习小结',
     titleEn: 'Classroom Activity & Lessons 4–6 Learning Summary',
     titleVi: 'Hoạt động lớp học & Tổng kết trọng tâm Bài 4–6',

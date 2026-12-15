@@ -1354,7 +1354,7 @@ export const HSK1_L14_TEXT_SLIDES = [
           'In this volume, words such as “上课”, “下课”, “上班”, “下班”, “说话”, “读书”, “睡觉”, “看病”, and “生病” belong to a special type of verbal structure. These words can be either combined or separated: When combined, they function as single words; when elements are inserted between their components, they become phrases. Therefore, they are referred to as separable words. When separable words are split, the types of elements that can be inserted are limited.',
         explanationVi:
           'Các từ như 上课, 下课, 上班, 下班, 说话, 读书, 睡觉, 看病, 生病 là từ ly hợp (离合词): hợp liền là một động từ, nhưng khi thêm “了 (2)”, số lượng từ hoặc định ngữ bổ nghĩa thì phải tách đôi và chèn thành phần phụ vào GIỮA (ví dụ: 上了中文课, 睡了一觉, 说了很多话 — không đặt tân ngữ trực tiếp phía sau từ ly hợp).',
-        extraNoteZh: '合（combined form） ↔ 分（separated form）',
+        extraNoteZh: '合 ↔ 分',
         extraNoteVi:
           'Mẹo nhớ: Trợ từ “了” và các định ngữ (一, 中文, 大, 很多...) được chèn ngay giữa phần động từ và phần tân ngữ của từ ly hợp!',
         examples: [
@@ -1676,7 +1676,7 @@ export const HSK1_L14_TONGUE_TWISTER = {
     en: "Xiaoyu's Example for Pair Work: Work in pairs and talk about what you did last Saturday or Sunday using aspect particle “了 (2)” and separable words.",
   },
   bonusContent: {
-    videoLabel: 'Bài 14 · 课堂活动 Classroom Activity — 双人活动 Pair Work',
+    videoLabel: 'Bài 14 · 课堂活动 · 双人活动',
     titleZh: '双人活动：说一说上星期六或星期日你都做了什么',
     titleEn: 'Pair Work: Talk About What You Did Last Weekend',
     titleVi: 'Thực hành đôi — Kể lại những việc bạn đã làm cuối tuần trước',
