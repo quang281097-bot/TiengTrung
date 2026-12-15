@@ -1504,13 +1504,13 @@ export const HSK3_L2_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '他们在做什么？', vi: 'Họ đang làm gì?', options: ['在家做饭', '在超市买菜', '在饭馆吃饭'], answer: 2 },
-        { prompt: '白家月想吃什么中国菜？', vi: 'Gia Nguyệt muốn ăn món Trung Quốc nào?', options: ['饺子', '烤鸭', '面条'], answer: 0 },
+        { prompt: '他们正在（ ）。', pinyin: 'Tāmen zhèngzài ( ).', vi: 'Họ đang ( ).', options: [['在家做饭', 'zài jiā zuòfàn'], ['在超市买菜', 'zài chāoshì mǎi cài'], ['在饭馆吃饭', 'zài fànguǎn chīfàn']], answer: 2 },
+        { prompt: '白家月想吃的中国菜是（ ）。', pinyin: 'Bái Jiāyuè xiǎng chīde Zhōngguó cài shì ( ).', vi: 'Món Trung Quốc Bạch Gia Nguyệt muốn ăn là ( ).', options: [['饺子', 'jiǎozi'], ['烤鸭', 'kǎoyā'], ['面条', 'miàntiáo']], answer: 0 },
       ],
       reading: [
-        { prompt: '白家月现在觉得怎么样？', vi: 'Gia Nguyệt đang cảm thấy thế nào?', options: ['又冷又累', '很饱', '又饿又渴'], answer: 2 },
-        { prompt: '白家月想喝什么？', vi: 'Gia Nguyệt muốn uống gì?', options: ['咖啡', '奶茶', '绿茶'], answer: 2 },
-        { prompt: '王一雪要点什么？', vi: 'Nhất Tuyết đồng ý gọi gì?', options: ['绿茶和饺子', '咖啡和蛋糕', '牛奶和面包'], answer: 0 },
+        { prompt: '白家月现在觉得怎么样？', pinyin: 'Bái Jiāyuè xiànzài juéde zěnmeyàng?', vi: 'Gia Nguyệt đang cảm thấy thế nào?', options: [['又冷又累', 'yòu lěng yòu lèi'], ['很饱', 'hěn bǎo'], ['又饿又渴', 'yòu è yòu kě']], answer: 2 },
+        { prompt: '白家月想喝什么？', pinyin: 'Bái Jiāyuè xiǎng hē shénme?', vi: 'Gia Nguyệt muốn uống gì?', options: [['咖啡', 'kāfēi'], ['奶茶', 'nǎichá'], ['绿茶', 'lǜchá']], answer: 2 },
+        { prompt: '王一雪要点什么？', pinyin: 'Wáng Yīxuě yào diǎn shénme?', vi: 'Nhất Tuyết đồng ý gọi gì?', options: [['绿茶和饺子', 'lǜchá hé jiǎozi'], ['咖啡和蛋糕', 'kāfēi hé dàngāo'], ['牛奶和面包', 'niú nǎi hé miànbāo']], answer: 0 },
       ],
     },
   },
@@ -1625,13 +1625,13 @@ export const HSK3_L2_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪让服务员拿什么？', vi: 'Nhất Tuyết nhờ nhân viên lấy gì?', options: ['茶和杯子', '刀和叉子', '勺子、筷子和碗'], answer: 2 },
-        { prompt: '这家饭馆的服务怎么样？', vi: 'Quán này phục vụ thế nào?', options: ['很慢', '很热情', '不太好'], answer: 1 },
+        { prompt: '王一雪请服务员拿（ ）。', pinyin: 'Wáng Yīxuě qǐng fúwùyuán ná ( ).', vi: 'Vương Nhất Tuyết nhờ nhân viên phục vụ lấy ( ).', options: [['茶和杯子', 'chá hé bēi zi'], ['刀和叉子', 'dāo hé chā zi'], ['勺子、筷子和碗', 'sháozi, kuàizi hé wǎn']], answer: 2 },
+        { prompt: '这家饭馆的服务（ ）。', pinyin: 'Zhè jiā fànguǎn de fúwù ( ).', vi: 'Cách phục vụ của nhà hàng này ( ).', options: [['很慢', 'hěn màn'], ['很热情', 'hěn rèqíng'], ['不太好', 'bú tài hǎo']], answer: 1 },
       ],
       reading: [
-        { prompt: '王一雪觉得这家饭馆怎么样？', vi: 'Nhất Tuyết nhận xét quán này thế nào?', options: ['很贵但好吃', '又便宜又好吃', '很便宜但不好吃'], answer: 1 },
-        { prompt: '白家月觉得这家饭馆的菜怎么样？', vi: 'Gia Nguyệt thấy các món thế nào?', options: ['只有一个好吃', '哪个都好吃', '都不好吃'], answer: 1 },
-        { prompt: '服务员为什么送了一些水果？', vi: 'Vì sao nhân viên tặng trái cây?', options: ['王一雪经常来', '今天是她的生日', '他们等了很久'], answer: 0 },
+        { prompt: '王一雪觉得这家饭馆怎么样？', pinyin: 'Wáng Yīxuě juéde zhè jiā fànguǎn zěnmeyàng?', vi: 'Nhất Tuyết nhận xét quán này thế nào?', options: [['很贵但好吃', 'hěn guì dàn hǎochī'], ['又便宜又好吃', 'yòu piányi yòu hǎochī'], ['很便宜但不好吃', 'hěn piányi dàn bù hǎochī']], answer: 1 },
+        { prompt: '白家月觉得这家饭馆的菜怎么样？', pinyin: 'Bái Jiāyuè juéde zhè jiā fànguǎn de cài zěnmeyàng?', vi: 'Gia Nguyệt thấy các món thế nào?', options: [['只有一个好吃', 'zhǐyǒu yí ge hǎochī'], ['哪个都好吃', 'nǎge dōu hǎochī'], ['都不好吃', 'dōu bù hǎochī']], answer: 1 },
+        { prompt: '服务员为什么送了一些水果？', pinyin: 'Fúwùyuán wèishénme sòng le yìxiē shuǐguǒ?', vi: 'Vì sao nhân viên tặng trái cây?', options: [['王一雪经常来', 'Wáng Yīxuě jīngcháng lái'], ['今天是她的生日', 'jīntiān shì tā de shēngrì'], ['他们等了很久', 'tāmen děng le hěn jiǔ']], answer: 0 },
       ],
     },
   },
@@ -1748,13 +1748,13 @@ export const HSK3_L2_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '在这家饭馆，白家月喜欢吃什么？', vi: 'Gia Nguyệt thích ăn gì ở quán này?', options: ['牛肉面', '鸡肉饭', '鱼和米饭'], answer: 1 },
-        { prompt: '王一雪为什么说“不用拿菜单”？', vi: 'Vì sao Nhất Tuyết nói không cần cầm thực đơn?', options: ['她记住了菜单', '饭馆没有菜单', '手机上可以看'], answer: 2 },
+        { prompt: '在这家饭馆，白家月喜欢吃（ ）。', pinyin: 'Zài zhè jiā fànguǎn, Bái Jiāyuè xǐhuan chī ( ).', vi: 'Ở nhà hàng này, Bạch Gia Nguyệt thích ăn ( ).', options: [['牛肉面', 'niú ròu miàn'], ['鸡肉饭', 'jīròufàn'], ['鱼和米饭', 'yú hé mǐ fàn']], answer: 1 },
+        { prompt: '王一雪说不用拿菜单，因为（ ）。', pinyin: 'Wáng Yīxuě shuō búyòng ná càidān, yīnwèi ( ).', vi: 'Vương Nhất Tuyết nói không cần lấy thực đơn vì ( ).', options: [['她记住了菜单', 'tā jìzhù le càidān'], ['饭馆没有菜单', 'fànguǎn méiyǒu càidān'], ['手机上可以看', 'shǒujī shàng kěyǐ kàn']], answer: 2 },
       ],
       reading: [
-        { prompt: '白家月为什么要再来吃一次？', vi: 'Vì sao Gia Nguyệt muốn quay lại ăn?', options: ['离家很近', '鸡肉饭太好吃了', '有人请客'], answer: 1 },
-        { prompt: '这家饭馆可以怎么点菜？', vi: 'Có thể gọi món bằng cách nào?', options: ['只能到店里点', '在手机上点', '发邮件点'], answer: 1 },
-        { prompt: '听说很多饭馆都能送外卖，白家月觉得怎么样？', vi: 'Biết nhiều quán giao đồ ăn, Gia Nguyệt thấy sao?', options: ['有点儿贵', '太方便了', '不太方便'], answer: 1 },
+        { prompt: '白家月为什么要再来吃一次？', pinyin: 'Bái Jiāyuè wèishénme yào zài lái chī yí cì?', vi: 'Vì sao Gia Nguyệt muốn quay lại ăn?', options: [['离家很近', 'lí jiā hěn jìn'], ['鸡肉饭太好吃了', 'jīròufàn tài hǎochī le'], ['有人请客', 'yǒu rén qǐngkè']], answer: 1 },
+        { prompt: '这家饭馆可以怎么点菜？', pinyin: 'Zhè jiā fànguǎn kěyǐ zěnme diǎn cài?', vi: 'Có thể gọi món bằng cách nào?', options: [['只能到店里点', 'zhǐ néng dào diàn lǐ diǎn'], ['在手机上点', 'zài shǒujī shàng diǎn'], ['发邮件点', 'fā yóujiàn diǎn']], answer: 1 },
+        { prompt: '听说很多饭馆都能送外卖，白家月觉得怎么样？', pinyin: 'Tīngshuō hěn duō fànguǎn dōu néng sòng wàimài, Bái Jiāyuè juéde zěnmeyàng?', vi: 'Biết nhiều quán giao đồ ăn, Gia Nguyệt thấy sao?', options: [['有点儿贵', 'yǒudiǎnr guì'], ['太方便了', 'tài fāngbiàn le'], ['不太方便', 'bú tài fāngbiàn']], answer: 1 },
       ],
     },
   },
@@ -1818,13 +1818,13 @@ export const HSK3_L2_TEXT_SLIDES: Hsk3TextSlide[] = [
     vocabIds: ['hsk3-l2-v25', 'hsk3-l2-v26', 'hsk3-l2-v27', 'hsk3-l2-v28'],
     activities: {
       listening: [
-        { prompt: '快要考试的时候，李文怎么吃饭？', vi: 'Gần đến kỳ thi, Lý Văn ăn uống thế nào?', options: ['吃方便面', '天天出去吃', '自己做很多菜'], answer: 0 },
-        { prompt: '回到中国了，李文为什么很高兴？', vi: 'Vì sao Lý Văn vui khi về Trung Quốc?', options: ['不用考试了', '能学做饭了', '每天能吃妈妈做的饭'], answer: 2 },
+        { prompt: '快要考试的时候，李文常常（ ）。', pinyin: 'Kuàiyào kǎoshì de shíhou, Lǐ Wén chángcháng ( ).', vi: 'Lúc sắp thi, Lý Văn thường ( ).', options: [['吃方便面', 'chī fāngbiànmiàn'], ['出去吃饭', 'chūqù chīfàn'], ['自己做饭', 'zìjǐ zuòfàn']], answer: 0 },
+        { prompt: '回到中国后，李文很高兴，因为他（ ）。', pinyin: 'Huídào Zhōngguó hòu, Lǐ Wén hěn gāoxìng, yīnwèi tā ( ).', vi: 'Về Trung Quốc, Lý Văn rất vui vì anh ấy ( ).', options: [['不用考试了', 'búyòng kǎoshì le'], ['能学做饭了', 'néng xué zuòfàn le'], ['每天能吃妈妈做的饭', 'měitiān néng chī māma zuò de fàn']], answer: 2 },
       ],
       reading: [
-        { prompt: '李文在国外经常做饭吗？', vi: 'Ở nước ngoài, Lý Văn có hay nấu ăn không?', options: ['很少做', '每天做'], answer: 0 },
-        { prompt: '李文为什么好几天只吃方便面？', vi: 'Vì sao Lý Văn chỉ ăn mì gói suốt mấy ngày?', options: ['忙着考试，没时间出去吃', '特别爱吃方便面', '不喜欢外面的菜'], answer: 0 },
-        { prompt: '回到中国后什么事让他非常高兴？', vi: 'Điều gì khiến Lý Văn rất vui khi về nước?', options: ['能天天去饭馆', '能给妈妈做饭', '能吃到妈妈做的菜'], answer: 2 },
+        { prompt: '李文在国外经常做饭吗？', pinyin: 'Lǐ Wén zài guówài jīngcháng zuòfàn ma?', vi: 'Ở nước ngoài, Lý Văn có hay nấu ăn không?', options: [['很少做', 'hěn shǎo zuò'], ['每天做', 'měitiān zuò']], answer: 0 },
+        { prompt: '李文为什么好几天只吃方便面？', pinyin: 'Lǐ Wén wèishénme hǎojǐ tiān zhǐ chī fāngbiànmiàn?', vi: 'Vì sao Lý Văn chỉ ăn mì gói suốt mấy ngày?', options: [['忙着考试，没时间出去吃', 'máng zhe kǎoshì, méi shíjiān chūqù chī'], ['特别爱吃方便面', 'tèbié ài chī fāngbiànmiàn'], ['不喜欢外面的菜', 'bù xǐhuan wàimiàn de cài']], answer: 0 },
+        { prompt: '回到中国后什么事让他非常高兴？', pinyin: 'Huídào Zhōngguó hòu shénme shì ràng tā fēicháng gāoxìng?', vi: 'Điều gì khiến Lý Văn rất vui khi về nước?', options: [['能天天去饭馆', 'néng tiān tiān qù fànguǎn'], ['能给妈妈做饭', 'néng gěi māma zuòfàn'], ['能吃到妈妈做的菜', 'néng chīdào māma zuò de cài']], answer: 2 },
       ],
     },
   },

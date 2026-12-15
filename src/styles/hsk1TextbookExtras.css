@@ -76,20 +76,6 @@
   color: #b91c1c;
 }
 
-.tb-ex-sample-answer {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 8px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  font-size: 13px;
-  color: #14532d;
-}
-
 /* ---------- 1. Warm-Up 2-Column Matching ---------- */
 .tb-warmup-section {
   margin: 14px 0 18px;
@@ -378,7 +364,23 @@
   transition: all 0.14s ease;
 }
 
-.tb-ex-choice-btn:hover {
+.tb-listening-q-card .tb-ex-choice-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.tb-listening-q-card .tb-ex-opt-key {
+  flex-shrink: 0;
+}
+
+.tb-ex-choice-btn:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.tb-ex-choice-btn:enabled:hover {
   border-color: #c2410c;
   background: #fff7ed;
 }
@@ -665,16 +667,6 @@
   background: #dcfce7;
 }
 
-.tb-pic-hints {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 2px;
-}
-
 .tb-pic-hint-chip {
   padding: 2px 8px;
   border-radius: 6px;
@@ -713,46 +705,6 @@
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid #e2e8f0;
-}
-
-.tb-ca-example-box {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-}
-
-.tb-ca-example-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 8px;
-  font-size: 13px;
-  color: #9a3412;
-}
-
-.tb-ca-example-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.tb-ca-example-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: #ffffff;
-}
-
-.tb-ca-zh {
-  margin: 0;
-  font-size: 15px;
-  color: #0f172a;
 }
 
 .tb-ca-prompts {

@@ -903,12 +903,12 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '书包在哪儿？', vi: 'Cặp sách ở đâu?', options: ['桌子上', '床上', '门后面'], answer: 2 },
-        { prompt: '笔在哪儿？', vi: 'Bút ở đâu?', options: ['床上', '桌子上', '门后面'], answer: 1 },
+        { prompt: '书包在（ ）。', pinyin: 'Shūbāo zài ( ).', vi: 'Cặp sách ở ( ).', options: [['桌子上', 'zhuōzi shàng'], ['床上', 'chuáng shàng'], ['门后面', 'mén hòumiàn']], answer: 2 },
+        { prompt: '笔在（ ）。', pinyin: 'Bǐ zài ( ).', vi: 'Bút ở ( ).', options: [['床上', 'chuáng shàng'], ['桌子上', 'zhuōzi shàng'], ['门后面', 'mén hòumiàn']], answer: 1 },
       ],
       reading: [
-        { prompt: '刘小明什么时候开学？', vi: 'Khi nào Lưu Tiểu Minh khai giảng?', options: ['今天', '明天', '下星期'], answer: 1 },
-        { prompt: '刘小明准备好了吗？为什么？', vi: 'Lưu Tiểu Minh đã chuẩn bị xong chưa? Vì sao?', options: ['没准备好，找不到笔', '准备好了，爸爸帮了他', '准备好了，他自己找到了书包'], answer: 1 },
+        { prompt: '刘小明什么时候开学？', pinyin: 'Liú Xiǎomíng shénme shíhou kāixué?', vi: 'Khi nào Lưu Tiểu Minh khai giảng?', options: [['今天', 'jīntiān'], ['明天', 'míngtiān'], ['下星期', 'xià xīngqī']], answer: 1 },
+        { prompt: '刘小明准备好了吗？为什么？', pinyin: 'Liú Xiǎomíng zhǔnbèihǎo le ma? Wèishénme?', vi: 'Lưu Tiểu Minh đã chuẩn bị xong chưa? Vì sao?', options: [['没准备好，找不到笔', 'méi zhǔnbèihǎo, zhǎo bu dào bǐ'], ['准备好了，爸爸帮了他', 'zhǔnbèihǎo le, bàba bāng le tā'], ['准备好了，他自己找到了书包', 'zhǔnbèihǎo le, tā zìjǐ zhǎodào le shūbāo']], answer: 1 },
       ],
     },
   },
@@ -1026,12 +1026,12 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '刘小雪在做什么？', vi: 'Lưu Tiểu Tuyết đang làm gì?', options: ['看书', '看电视', '吃饭'], answer: 0 },
-        { prompt: '做错的题在哪儿？', vi: 'Các câu làm sai ở đâu?', options: ['黑板上', '本子上', '书上'], answer: 1 },
+        { prompt: '刘小雪正在（ ）。', pinyin: 'Liú Xiǎoxuě zhèngzài ( ).', vi: 'Tiểu Tuyết đang ( ).', options: [['看书', 'kàn shū'], ['看电视', 'kàn diànshì'], ['吃饭', 'chīfàn']], answer: 0 },
+        { prompt: '做错的题在（ ）。', pinyin: 'Zuòcuò de tí zài ( ).', vi: 'Các câu làm sai ở ( ).', options: [['黑板上', 'hēibǎn shàng'], ['本子上', 'běnzi shàng'], ['书上', 'shū shàng']], answer: 1 },
       ],
       reading: [
-        { prompt: '刘小雪明天要做什么？', vi: 'Ngày mai Lưu Tiểu Tuyết phải làm gì?', options: ['考试', '去旅游', '开学'], answer: 0 },
-        { prompt: '这些词的意思刘小雪都懂了吗？', vi: 'Nghĩa của những từ này cô bé đã hiểu hết chưa?', options: ['都没懂', '只懂一个', '都懂了'], answer: 2 },
+        { prompt: '刘小雪明天要做什么？', pinyin: 'Liú Xiǎoxuě míngtiān yào zuò shénme?', vi: 'Ngày mai Lưu Tiểu Tuyết phải làm gì?', options: [['考试', 'kǎoshì'], ['去旅游', 'qù lǚyóu'], ['开学', 'kāixué']], answer: 0 },
+        { prompt: '这些词的意思刘小雪都懂了吗？', pinyin: 'Zhèxiē cí de yìsi Liú Xiǎoxuě dōu dǒng le ma?', vi: 'Nghĩa của những từ này cô bé đã hiểu hết chưa?', options: [['都没懂', 'dōu méi dǒng'], ['只懂一个', 'zhǐ dǒng yí ge'], ['都懂了', 'dōu dǒng le']], answer: 2 },
       ],
     },
   },
@@ -1156,12 +1156,12 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '刘小雪考试考得怎么样？', vi: 'Lưu Tiểu Tuyết thi thế nào?', options: ['比上次差', '跟上次一样', '比上次好'], answer: 2 },
-        { prompt: '王一雪正在做什么？', vi: 'Vương Nhất Tuyết đang làm gì?', options: ['洗手', '做菜', '买奶茶'], answer: 1 },
+        { prompt: '刘小雪觉得这次考试考得（ ）。', pinyin: 'Liú Xiǎoxuě juéde zhè cì kǎoshì kǎo de ( ).', vi: 'Tiểu Tuyết thấy lần thi này mình làm bài ( ).', options: [['比上次差', 'bǐ shàngcì chà'], ['跟上次一样', 'gēn shàngcì yíyàng'], ['比上次好', 'bǐ shàngcì hǎo']], answer: 2 },
+        { prompt: '王一雪正在（ ）。', pinyin: 'Wáng Yīxuě zhèngzài ( ).', vi: 'Nhất Tuyết đang ( ).', options: [['洗手', 'xǐshǒu'], ['做菜', 'zuò cài'], ['买奶茶', 'mǎi nǎichá']], answer: 1 },
       ],
       reading: [
-        { prompt: '王一雪叫刘小雪做什么？', vi: 'Vương Nhất Tuyết bảo Lưu Tiểu Tuyết làm gì?', options: ['去买奶茶', '叫弟弟一起去洗手', '去写作业'], answer: 1 },
-        { prompt: '孩子们洗完手了吗？', vi: 'Bọn trẻ đã rửa tay xong chưa?', options: ['弟弟洗完了，姐姐还没洗完', '都洗完了', '都没洗完'], answer: 0 },
+        { prompt: '王一雪叫刘小雪做什么？', pinyin: 'Wáng Yīxuě jiào Liú Xiǎoxuě zuò shénme?', vi: 'Vương Nhất Tuyết bảo Lưu Tiểu Tuyết làm gì?', options: [['去买奶茶', 'qù mǎi nǎichá'], ['叫弟弟一起去洗手', 'jiào dìdi yìqǐ qù xǐshǒu'], ['去写作业', 'qù xiě zuòyè']], answer: 1 },
+        { prompt: '孩子们洗完手了吗？', pinyin: 'Háizimen xǐwán shǒu le ma?', vi: 'Bọn trẻ đã rửa tay xong chưa?', options: [['弟弟洗完了，姐姐还没洗完', 'dìdi xǐwán le, jiějie hái méi xǐwán'], ['都洗完了', 'dōu xǐwán le'], ['都没洗完', 'dōu méi xǐwán']], answer: 0 },
       ],
     },
   },
@@ -1231,12 +1231,12 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['hsk2-l10-v14'],
     activities: {
       listening: [
-        { prompt: '刘小雪考试前，爸爸帮她准备考试。', vi: 'Trước kỳ thi, bố giúp Tiểu Tuyết ôn bài.', options: ['对', '错'], answer: 1 },
-        { prompt: '刘小雪和弟弟上学，爸爸、妈妈比他们还忙。', vi: 'Khi hai chị em đi học, bố mẹ còn bận hơn cả hai.', options: ['对', '错'], answer: 0 },
+        { prompt: '考试前，（ ）让刘小雪看做错的题。', pinyin: 'Kǎoshì qián, ( ) ràng Liú Xiǎoxuě kàn zuòcuò de tí.', vi: 'Trước kỳ thi, ( ) nhắc Tiểu Tuyết xem lại những câu làm sai.', options: [['爸爸', 'bàba'], ['妈妈', 'māma'], ['弟弟', 'dìdi']], answer: 1 },
+        { prompt: '孩子们上学以后，爸爸妈妈比他们（ ）。', pinyin: 'Háizimen shàngxué yǐhòu, bàba māma bǐ tāmen ( ).', vi: 'Khi các con đi học, bố mẹ ( ) các con.', options: [['还忙', 'hái máng'], ['更有时间', 'gèng yǒu shíjiān'], ['起得晚', 'qǐ de wǎn']], answer: 0 },
       ],
       reading: [
-        { prompt: '爸爸为什么帮弟弟准备书包、本子和笔？', vi: 'Vì sao bố giúp em trai chuẩn bị cặp, vở và bút?', options: ['要去旅行', '快要开学了', '书包坏了'], answer: 1 },
-        { prompt: '爸爸、妈妈为什么笑了？', vi: 'Vì sao bố mẹ bật cười?', options: ['孩子们都考了第一名', '弟弟找到了书包', '孩子上学，他们比孩子还忙'], answer: 2 },
+        { prompt: '爸爸为什么帮弟弟准备书包、本子和笔？', pinyin: 'Bàba wèishénme bāng dìdi zhǔnbèi shūbāo, běnzi hé bǐ?', vi: 'Vì sao bố giúp em trai chuẩn bị cặp, vở và bút?', options: [['要去旅行', 'yào qù lǚxíng'], ['快要开学了', 'kuàiyào kāixué le'], ['书包坏了', 'shūbāo huài le']], answer: 1 },
+        { prompt: '爸爸、妈妈为什么笑了？', pinyin: 'Bàba, māma wèishénme xiào le?', vi: 'Vì sao bố mẹ bật cười?', options: [['孩子们都考了第一名', 'háizimen dōu kǎo le dì yī míng'], ['弟弟找到了书包', 'dìdi zhǎodào le shūbāo'], ['孩子上学，他们比孩子还忙', 'háizi shàngxué, tāmen bǐ háizi hái máng']], answer: 2 },
       ],
     },
   },

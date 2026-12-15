@@ -42,13 +42,13 @@ function Comprehension({ question }: { question: Hsk4Section['comprehension'] })
         <legend lang="zh-CN">{question.prompt}</legend>
         {question.options.map((option, index) => (
           <button type="button" key={option} disabled={pick !== undefined} lang="zh-CN"
-            data-status={pick === undefined ? undefined : index === question.answer ? 'yes' : index === pick ? 'no' : undefined}
+            data-status={index === pick ? (pick === question.answer ? 'yes' : 'no') : undefined}
             onClick={() => setPick(index)}>
             {String.fromCharCode(65 + index)}. {option}
           </button>
         ))}
         {pick !== undefined && <div role="status">
-          {pick === question.answer ? 'Chính xác!' : `Đáp án đúng là ${question.options[question.answer]}.`}
+          {pick === question.answer ? 'Chính xác!' : 'Chưa đúng.'}
           <button type="button" onClick={() => setPick(undefined)}>Thử lại</button>
         </div>}
       </fieldset>
@@ -341,11 +341,6 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
             <div className={styles.drill}>
               <strong>Điền mẫu câu bổ sung</strong>
               <p lang="zh-CN">{section.grammar.drill.prompt}</p>
-              <details key={tab}>
-                <summary>Gợi ý đáp án</summary>
-                <p lang="zh-CN">{section.grammar.drill.prompt.replace('＿＿', section.grammar.drill.answer)}</p>
-                {meaning && <p>{section.grammar.drill.meaningVi}</p>}
-              </details>
             </div>
           </div>
           <Hsk4GrammarPractice grammar={section.grammar} meaning={meaning} attempt={attempts[tab] ?? { order: [] }}
@@ -374,10 +369,10 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
             <p lang="zh-CN">{q.prompt}</p>
             {q.choices.map((w) => <button type="button" key={w.hanzi} disabled={Boolean(answers[i])}
               onClick={() => setAnswers((a) => ({ ...a, [i]: w.hanzi }))}
-              data-status={answers[i] ? w === q.word ? 'yes' : answers[i] === w.hanzi ? 'no' : undefined : undefined}>
+              data-status={answers[i] === w.hanzi ? (w === q.word ? 'yes' : 'no') : undefined}>
               {q.byMeaning ? w.meaningVi : w.hanzi}
             </button>)}
-            {answers[i] && <p role="status">{answers[i] === q.word.hanzi ? 'Đúng' : 'Cần ôn lại'} · {q.word.hanzi} ({q.word.pinyin}) – {q.word.meaningVi}</p>}
+            {answers[i] && <p role="status">{answers[i] === q.word.hanzi ? 'Đúng' : 'Cần ôn lại'}</p>}
           </fieldset>
         ))}</div>
         {finished && <p role="status">Bạn trả lời đúng {score}/{questions.length} câu.</p>}

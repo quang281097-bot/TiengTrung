@@ -662,13 +662,13 @@ export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '小雪的自行车是什么时候买的？', vi: 'Xe đạp của Tiểu Tuyết được mua khi nào?', options: ['她六岁的时候', '去年', '她八岁的时候'], answer: 2 },
-        { prompt: '他们怎么去商场？', vi: 'Họ đến trung tâm thương mại bằng cách nào?', options: ['走路', '坐车', '骑车'], answer: 0 },
+        { prompt: '小雪的自行车是（ ）买的。', pinyin: 'Xiǎoxuě de zìxíngchē shì ( ) mǎi de.', vi: 'Xe đạp của Tiểu Tuyết được mua ( ).', options: [['她六岁的时候', 'tā liù suì de shíhou'], ['去年', 'qù nián'], ['她八岁的时候', 'tā bā suì de shíhou']], answer: 2 },
+        { prompt: '他们决定（ ）去商场。', pinyin: 'Tāmen juédìng ( ) qù shāngchǎng.', vi: 'Họ quyết định ( ) đến trung tâm thương mại.', options: [['走路', 'zǒulù'], ['坐车', 'zuò chē'], ['骑车', 'qí chē']], answer: 0 },
       ],
       reading: [
-        { prompt: '他们为什么想给小雪买新自行车？', vi: 'Vì sao họ muốn mua xe đạp mới cho Tiểu Tuyết?', options: ['车丢了', '旧车太矮了', '她没有自行车'], answer: 1 },
-        { prompt: '他们为什么想带小雪一起去？', vi: 'Vì sao muốn đưa Tiểu Tuyết đi cùng?', options: ['让她买礼物', '让她试车', '让她带路'], answer: 1 },
-        { prompt: '王一雪还想买什么？', vi: 'Nhất Tuyết còn muốn mua gì?', options: ['电视', '衣服', '水果'], answer: 1 },
+        { prompt: '他们为什么想给小雪买新自行车？', pinyin: 'Tāmen wèishénme xiǎng gěi Xiǎoxuě mǎi xīn zìxíngchē?', vi: 'Vì sao họ muốn mua xe đạp mới cho Tiểu Tuyết?', options: [['车丢了', 'chē diū le'], ['旧车太矮了', 'jiù chē tài ǎi le'], ['她没有自行车', 'tā méiyǒu zìxíngchē']], answer: 1 },
+        { prompt: '他们为什么想带小雪一起去？', pinyin: 'Tāmen wèishénme xiǎng dài Xiǎoxuě yìqǐ qù?', vi: 'Vì sao muốn đưa Tiểu Tuyết đi cùng?', options: [['让她买礼物', 'ràng tā mǎi lǐwù'], ['让她试车', 'ràng tā shì chē'], ['让她带路', 'ràng tā dài lù']], answer: 1 },
+        { prompt: '王一雪还想买什么？', pinyin: 'Wáng Yīxuě hái xiǎng mǎi shénme?', vi: 'Nhất Tuyết còn muốn mua gì?', options: [['电视', 'diànshì'], ['衣服', 'yīfu'], ['水果', 'shuǐguǒ']], answer: 1 },
       ],
     },
   },
@@ -775,13 +775,13 @@ export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '课文里说，下面哪个更贵？', vi: 'Theo bài, món nào đắt hơn?', options: ['短裤', '裙子', '价格一样'], answer: 1 },
-        { prompt: '王一雪后来是怎么决定的？', vi: 'Cuối cùng Nhất Tuyết quyết định thế nào?', options: ['马上买短裤', '两件都买', '多看看再决定'], answer: 2 },
+        { prompt: '比起短裤，裙子的价格（ ）。', pinyin: 'Bǐ qǐ duǎnkù, qúnzi de jià gé ( ).', vi: 'So với quần đùi, giá của chiếc váy ( ).', options: [['更低', 'gèng dī'], ['更高', 'gèng gāo'], ['一样', 'yíyàng']], answer: 1 },
+        { prompt: '王一雪最后打算（ ）。', pinyin: 'Wáng Yīxuě zuìhòu dǎsuàn ( ).', vi: 'Cuối cùng Vương Nhất Tuyết định ( ).', options: [['马上买短裤', 'mǎshàng mǎi duǎnkù'], ['两件都买', 'liǎng jiàn dōu mǎi'], ['多看看再决定', 'duō kànkan zài juédìng']], answer: 2 },
       ],
       reading: [
-        { prompt: '刘明觉得短裤怎么样？', vi: 'Lưu Minh thấy quần đùi thế nào?', options: ['太大了', '太小了', '大小合适'], answer: 2 },
-        { prompt: '王一雪为什么不想买裙子？', vi: 'Vì sao Nhất Tuyết còn do dự khi mua váy?', options: ['裙子太短', '裙子更贵', '颜色不好看'], answer: 1 },
-        { prompt: '裙子比短裤贵多少？', vi: 'Váy đắt hơn quần bao nhiêu?', options: ['八十元', '四十元', '一百元'], answer: 0 },
+        { prompt: '刘明觉得短裤怎么样？', pinyin: 'Liú Míng juéde duǎnkù zěnmeyàng?', vi: 'Lưu Minh thấy quần đùi thế nào?', options: [['太大了', 'tài dà le'], ['太小了', 'tài xiǎo le'], ['大小合适', 'dàxiǎo héshì']], answer: 2 },
+        { prompt: '王一雪为什么不想买裙子？', pinyin: 'Wáng Yīxuě wèishénme bù xiǎng mǎi qúnzi?', vi: 'Vì sao Nhất Tuyết còn do dự khi mua váy?', options: [['裙子太短', 'qúnzi tài duǎn'], ['裙子更贵', 'qúnzi gèng guì'], ['颜色不好看', 'yánsè bù hǎokàn']], answer: 1 },
+        { prompt: '裙子比短裤贵多少？', pinyin: 'Qúnzi bǐ duǎnkù guì duōshao?', vi: 'Váy đắt hơn quần bao nhiêu?', options: [['八十元', 'bā shí yuán'], ['四十元', 'sì shí yuán'], ['一百元', 'yì bǎi yuán']], answer: 0 },
       ],
     },
   },
@@ -889,13 +889,13 @@ export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪在买什么？', vi: 'Nhất Tuyết đang mua gì?', options: ['苹果和香蕉', '西瓜和苹果', '西瓜和香蕉'], answer: 2 },
-        { prompt: '这些水果一共花了多少钱？', vi: 'Cuối cùng cô ấy trả bao nhiêu tiền?', options: ['五十五块', '五十八块五', '五十块'], answer: 0 },
+        { prompt: '王一雪买了（ ）。', pinyin: 'Wáng Yīxuě mǎi le ( ).', vi: 'Vương Nhất Tuyết đã mua ( ).', options: [['苹果和香蕉', 'píngguǒ hé xiāngjiāo'], ['西瓜和苹果', 'xīguā hé píngguǒ'], ['西瓜和香蕉', 'xīguā hé xiāngjiāo']], answer: 2 },
+        { prompt: '这些水果一共（ ）。', pinyin: 'Zhèxiē shuǐguǒ yígòng ( ).', vi: 'Chỗ hoa quả này hết tất cả ( ).', options: [['五十五块', 'wǔshíwǔ kuài'], ['五十八块五', 'wǔshíbā kuài wǔ'], ['五十块', 'wǔ shí kuài']], answer: 0 },
       ],
       reading: [
-        { prompt: '西瓜多少钱一斤？', vi: 'Dưa hấu giá bao nhiêu một cân Trung Quốc (500 g)?', options: ['两块五', '五块', '十块'], answer: 0 },
-        { prompt: '王一雪买了什么水果？', vi: 'Nhất Tuyết mua những loại quả nào?', options: ['一个西瓜和两斤香蕉', '两个西瓜和一斤香蕉', '一个西瓜和两斤苹果'], answer: 0 },
-        { prompt: '店员给王一雪便宜了多少钱？', vi: 'Người bán đã giảm bao nhiêu?', options: ['五块', '三块五', '两块五'], answer: 1 },
+        { prompt: '西瓜多少钱一斤？', pinyin: 'Xīguā duōshao qián yì jīn?', vi: 'Dưa hấu giá bao nhiêu một cân Trung Quốc (500 g)?', options: [['两块五', 'liǎng kuài wǔ'], ['五块', 'wǔ kuài'], ['十块', 'shí kuài']], answer: 0 },
+        { prompt: '王一雪买了什么水果？', pinyin: 'Wáng Yīxuě mǎi le shénme shuǐguǒ?', vi: 'Nhất Tuyết mua những loại quả nào?', options: [['一个西瓜和两斤香蕉', 'yí ge xīguā hé liǎng jīn xiāngjiāo'], ['两个西瓜和一斤香蕉', 'liǎng ge xīguā hé yì jīn xiāngjiāo'], ['一个西瓜和两斤苹果', 'yí ge xīguā hé liǎng jīn píngguǒ']], answer: 0 },
+        { prompt: '店员给王一雪便宜了多少钱？', pinyin: 'Diànyuán gěi Wáng Yīxuě piányi le duōshao qián?', vi: 'Người bán đã giảm bao nhiêu?', options: [['五块', 'wǔ kuài'], ['三块五', 'sān kuài wǔ'], ['两块五', 'liǎng kuài wǔ']], answer: 1 },
       ],
     },
   },
@@ -970,13 +970,13 @@ export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '刘明发现了什么新问题？', vi: 'Lưu Minh phát hiện vấn đề mới gì?', options: ['电视坏了', '房子太小', '电视有点儿小'], answer: 2 },
-        { prompt: '刘明选电视的时候发现了什么？', vi: 'Chọn tivi mới, Lưu Minh nhận ra điều gì?', options: ['新电视用着很方便', '都很贵', '都太小'], answer: 0 },
+        { prompt: '刘明发现家里的（ ）。', pinyin: 'Liú Míng fāxiàn jiālǐ de ( ).', vi: 'Lưu Minh nhận ra ( ) ở nhà.', options: [['电视坏了', 'diànshì huài le'], ['空调太旧了', 'kōngtiáo tài jiù le'], ['电视有点儿小', 'diànshì yǒudiǎnr xiǎo']], answer: 2 },
+        { prompt: '选电视时，刘明发现（ ）。', pinyin: 'Xuǎn diànshì shí, Liú Míng fāxiàn ( ).', vi: 'Lúc chọn tivi, Lưu Minh nhận thấy ( ).', options: [['新电视用着很方便', 'xīn diànshì yòngzhe hěn fāngbiàn'], ['新电视都很贵', 'xīn diànshì dōu hěn guì'], ['新电视都太小', 'xīn diànshì dōu tài xiǎo']], answer: 0 },
       ],
       reading: [
-        { prompt: '刘明家的电视是什么时候买的？', vi: 'Tivi cũ được mua khi nào?', options: ['结婚的时候', '搬家以后', '上个月'], answer: 0 },
-        { prompt: '刘明想在哪儿买新电视？', vi: 'Lưu Minh muốn mua tivi ở đâu?', options: ['商场', '网上', '超市'], answer: 1 },
-        { prompt: '刘明为什么觉得新电视用着很方便？', vi: 'Vì sao anh thấy tivi mới tiện lợi?', options: ['都不用电', '有的叫一声就能开机', '可以放进口袋'], answer: 1 },
+        { prompt: '刘明家的电视是什么时候买的？', pinyin: 'Liú Míng jiā de diànshì shì shénme shíhou mǎi de?', vi: 'Tivi cũ được mua khi nào?', options: [['结婚的时候', 'jiéhūn de shíhou'], ['搬家以后', 'bānjiā yǐhòu'], ['上个月', 'shàng ge yuè']], answer: 0 },
+        { prompt: '刘明想在哪儿买新电视？', pinyin: 'Liú Míng xiǎng zài nǎr mǎi xīn diànshì?', vi: 'Lưu Minh muốn mua tivi ở đâu?', options: [['商场', 'shāngchǎng'], ['网上', 'wǎngshang'], ['超市', 'chāoshì']], answer: 1 },
+        { prompt: '刘明为什么觉得新电视用着很方便？', pinyin: 'Liú Míng wèishénme juéde xīn diànshì yòngzhe hěn fāngbiàn?', vi: 'Vì sao anh thấy tivi mới tiện lợi?', options: [['都不用电', 'dōu búyòng diàn'], ['有的叫一声就能开机', 'yǒude jiào yì shēng jiù néng kāijī'], ['可以放进口袋', 'kěyǐ fàng jìn kǒu dài']], answer: 1 },
       ],
     },
   },

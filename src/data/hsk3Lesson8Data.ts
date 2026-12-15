@@ -681,13 +681,13 @@ export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '陈天中为什么每天运动？', vi: 'Vì sao Thiên Trung tập thể dục hằng ngày?', options: ['要参加比赛', '想当老师', '不想再胖下去'], answer: 2 },
-        { prompt: '李文要教陈天中做什么？', vi: 'Lý Văn định dạy Thiên Trung làm gì?', options: ['游泳', '打网球', '打羽毛球'], answer: 2 },
+        { prompt: '陈天中每天运动，因为他（ ）。', pinyin: 'Chén Tiānzhōng měitiān yùndòng, yīnwèi tā ( ).', vi: 'Trần Thiên Trung vận động mỗi ngày vì anh ấy ( ).', options: [['要参加比赛', 'yào cānjiā bǐsài'], ['想当老师', 'xiǎng dāng lǎoshī'], ['不想再胖下去', 'bù xiǎng zài pàng xiàqù']], answer: 2 },
+        { prompt: '李文要教陈天中（ ）。', pinyin: 'Lǐ Wén yào jiāo Chén Tiānzhōng ( ).', vi: 'Lý Văn sẽ dạy Trần Thiên Trung ( ).', options: [['游泳', 'yóuyǒng'], ['打网球', 'dǎ wǎngqiú'], ['打羽毛球', 'dǎ yǔmáoqiú']], answer: 2 },
       ],
       reading: [
-        { prompt: '陈天中每天下午去体育馆做什么？', vi: 'Chiều nào Thiên Trung cũng đến nhà thi đấu làm gì?', options: ['打篮球', '游泳半小时', '跑步一小时'], answer: 2 },
-        { prompt: '李文下课以后经常做什么？', vi: 'Sau giờ học Lý Văn thường làm gì?', options: ['打羽毛球', '学游泳', '踢足球'], answer: 0 },
-        { prompt: '陈天中羽毛球打得怎么样？', vi: 'Thiên Trung chơi cầu lông thế nào?', options: ['打得不怎么样', '水平很高', '从没打过'], answer: 0 },
+        { prompt: '陈天中每天下午去体育馆做什么？', pinyin: 'Chén Tiānzhōng měitiān xiàwǔ qù tǐyùguǎn zuò shénme?', vi: 'Chiều nào Thiên Trung cũng đến nhà thi đấu làm gì?', options: [['打篮球', 'dǎ lánqiú'], ['游泳半小时', 'yóuyǒng bàn xiǎoshí'], ['跑步一小时', 'pǎobù yì xiǎoshí']], answer: 2 },
+        { prompt: '李文下课以后经常做什么？', pinyin: 'Lǐ Wén xiàkè yǐhòu jīngcháng zuò shénme?', vi: 'Sau giờ học Lý Văn thường làm gì?', options: [['打羽毛球', 'dǎ yǔmáoqiú'], ['学游泳', 'xué yóuyǒng'], ['踢足球', 'tī zúqiú']], answer: 0 },
+        { prompt: '陈天中羽毛球打得怎么样？', pinyin: 'Chén Tiānzhōng yǔmáoqiú dǎ de zěnmeyàng?', vi: 'Thiên Trung chơi cầu lông thế nào?', options: [['打得不怎么样', 'dǎ de bù zěnmeyàng'], ['水平很高', 'shuǐpíng hěn gāo'], ['从没打过', 'cóng méi dǎ guò']], answer: 0 },
       ],
     },
   },
@@ -793,13 +793,13 @@ export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '陈天中怎么了？', vi: 'Thiên Trung bị sao?', options: ['腿疼', '牙疼', '耳朵不舒服'], answer: 2 },
-        { prompt: '如果下午还发烧，应该怎么办？', vi: 'Nếu chiều vẫn sốt thì nên làm gì?', options: ['去看医生', '去游泳', '去打球'], answer: 0 },
+        { prompt: '陈天中（ ）。', pinyin: 'Chén Tiānzhōng ( ).', vi: 'Trần Thiên Trung ( ).', options: [['腿疼', 'tuǐ téng'], ['牙疼', 'yá téng'], ['耳朵不舒服', 'ěrduo bù shūfu']], answer: 2 },
+        { prompt: '如果下午还发烧，就应该（ ）。', pinyin: 'Rúguǒ xiàwǔ hái fāshāo, jiù yīnggāi ( ).', vi: 'Nếu chiều vẫn còn sốt thì nên ( ).', options: [['去看医生', 'qù kàn yīshēng'], ['去游泳', 'qù yóuyǒng'], ['去打球', 'qù dǎ qiú']], answer: 0 },
       ],
       reading: [
-        { prompt: '陈天中是什么时候开始不舒服的？', vi: 'Thiên Trung bắt đầu thấy khó chịu từ lúc nào?', options: ['今天早上', '上星期', '昨天游泳以后'], answer: 2 },
-        { prompt: '安妮想怎么帮助他？', vi: 'An Ni muốn giúp cậu ấy thế nào?', options: ['送他去医院', '帮他买饭', '替他请假'], answer: 0 },
-        { prompt: '陈天中想不想去医院？他想做什么？', vi: 'Cậu ấy có muốn đi viện ngay không? Cậu muốn làm gì?', options: ['想，想马上去检查', '不想，想先睡一觉', '不想，想去运动'], answer: 1 },
+        { prompt: '陈天中是什么时候开始不舒服的？', pinyin: 'Chén Tiānzhōng shì shénme shíhou kāishǐ bù shūfu de?', vi: 'Thiên Trung bắt đầu thấy khó chịu từ lúc nào?', options: [['今天早上', 'jīntiān zǎoshang'], ['上星期', 'shàng xīngqī'], ['昨天游泳以后', 'zuótiān yóuyǒng yǐhòu']], answer: 2 },
+        { prompt: '安妮想怎么帮助他？', pinyin: 'Ānnī xiǎng zěnme bāngzhù tā?', vi: 'An Ni muốn giúp cậu ấy thế nào?', options: [['送他去医院', 'sòng tā qù yīyuàn'], ['帮他买饭', 'bāng tā mǎi fàn'], ['替他请假', 'tì tā qǐngjià']], answer: 0 },
+        { prompt: '陈天中想不想去医院？他想做什么？', pinyin: 'Chén Tiānzhōng xiǎng bu xiǎng qù yīyuàn? Tā xiǎng zuò shénme?', vi: 'Cậu ấy có muốn đi viện ngay không? Cậu muốn làm gì?', options: [['想，想马上去检查', 'xiǎng, xiǎng mǎshàng qù jiǎnchá'], ['不想，想先睡一觉', 'bù xiǎng, xiǎng xiān shuì yí jiào'], ['不想，想去运动', 'bù xiǎng, xiǎng qù yùndòng']], answer: 1 },
       ],
     },
   },
@@ -908,13 +908,13 @@ export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '陈天中上次来医院是什么时候？', vi: 'Lần trước Thiên Trung đến bệnh viện là khi nào?', options: ['两个星期前', '两个月前', '差不多两年前'], answer: 2 },
-        { prompt: '陈天中为什么觉得开心多了？', vi: 'Vì sao Thiên Trung thấy vui hơn?', options: ['有人来看他', '今天出院了', '腿不疼了'], answer: 0 },
+        { prompt: '陈天中上次来医院是（ ）。', pinyin: 'Chén Tiānzhōng shàngcì lái yīyuàn shì ( ).', vi: 'Lần trước Trần Thiên Trung đến bệnh viện là ( ).', options: [['两个星期前', 'liǎng ge xīngqī qián'], ['两个月前', 'liǎng ge yuè qián'], ['差不多两年前', 'chàbuduō liǎng nián qián']], answer: 2 },
+        { prompt: '陈天中开心多了，因为（ ）。', pinyin: 'Chén Tiānzhōng kāixīn duō le, yīnwèi ( ).', vi: 'Trần Thiên Trung vui hơn nhiều vì ( ).', options: [['有人来看他', 'yǒu rén lái kàn tā'], ['今天出院了', 'jīntiān chūyuàn le'], ['腿不疼了', 'tuǐ bù téng le']], answer: 0 },
       ],
       reading: [
-        { prompt: '陈天中为什么住院了？', vi: 'Vì sao cậu ấy nhập viện?', options: ['耳朵疼', '腿疼了几个星期，要做检查', '发高烧'], answer: 1 },
-        { prompt: '安妮觉得陈天中为什么腿疼？', vi: 'An Ni nghĩ vì sao cậu ấy đau chân?', options: ['运动太多', '睡得太少', '从来不运动'], answer: 0 },
-        { prompt: '医生是怎么说陈天中的腿的？', vi: 'Bác sĩ nói gì về chân của Thiên Trung?', options: ['检查完才能确定原因', '肯定没问题', '不用再检查了'], answer: 0 },
+        { prompt: '陈天中为什么住院了？', pinyin: 'Chén Tiānzhōng wèishénme zhùyuàn le?', vi: 'Vì sao cậu ấy nhập viện?', options: [['耳朵疼', 'ěrduo téng'], ['腿疼了几个星期，要做检查', 'tuǐ téng le jǐ ge xīngqī, yào zuò jiǎnchá'], ['发高烧', 'fā gāo shāo']], answer: 1 },
+        { prompt: '安妮觉得陈天中为什么腿疼？', pinyin: 'Ānnī juéde Chén Tiānzhōng wèishénme tuǐ téng?', vi: 'An Ni nghĩ vì sao cậu ấy đau chân?', options: [['运动太多', 'yùndòng tài duō'], ['睡得太少', 'shuì de tài shǎo'], ['从来不运动', 'cónglái bú yùndòng']], answer: 0 },
+        { prompt: '医生是怎么说陈天中的腿的？', pinyin: 'Yīshēng shì zěnme shuō Chén Tiānzhōng de tuǐ de?', vi: 'Bác sĩ nói gì về chân của Thiên Trung?', options: [['检查完才能确定原因', 'jiǎnchá wán cái néng què dìng yuán yīn'], ['肯定没问题', 'kěn dìng méi wèntí'], ['不用再检查了', 'búyòng zài jiǎnchá le']], answer: 0 },
       ],
     },
   },
@@ -981,13 +981,13 @@ export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '陈天中现在怎么样了？', vi: 'Thiên Trung hiện thế nào?', options: ['出院了', '刚住院', '还在做检查'], answer: 0 },
-        { prompt: '医生说什么最重要？', vi: 'Bác sĩ nói điều gì quan trọng nhất?', options: ['多跑步', '多休息', '多游泳'], answer: 1 },
+        { prompt: '现在陈天中（ ）。', pinyin: 'Xiànzài Chén Tiānzhōng ( ).', vi: 'Hiện tại Trần Thiên Trung ( ).', options: [['出院了', 'chūyuàn le'], ['刚住院', 'gāng zhùyuàn'], ['还在做检查', 'hái zài zuò jiǎnchá']], answer: 0 },
+        { prompt: '医生说，最重要的是（ ）。', pinyin: 'Yīshēng shuō, zuì zhòngyào de shì ( ).', vi: 'Bác sĩ nói điều quan trọng nhất là ( ).', options: [['多跑步', 'duō pǎobù'], ['多休息', 'duō xiūxi'], ['多游泳', 'duō yóuyǒng']], answer: 1 },
       ],
       reading: [
-        { prompt: '陈天中出院前，医生做什么了？', vi: 'Trước khi cậu xuất viện, bác sĩ làm gì?', options: ['让他继续住院', '教他跑步', '开药并说明吃法'], answer: 2 },
-        { prompt: '医生给陈天中开的药应该怎么吃？', vi: 'Theo bài, bác sĩ dặn Thiên Trung uống thuốc thế nào?', options: ['一种睡前吃，其他的每天饭后吃三次', '全部睡前吃', '全部早饭前吃'], answer: 0 },
-        { prompt: '陈天中回家以后应该注意什么？', vi: 'Về nhà, Thiên Trung cần chú ý điều gì?', options: ['按时吃药，多休息', '每天多运动', '不用再吃药'], answer: 0 },
+        { prompt: '陈天中出院前，医生做什么了？', pinyin: 'Chén Tiānzhōng chūyuàn qián, yīshēng zuò shénme le?', vi: 'Trước khi cậu xuất viện, bác sĩ làm gì?', options: [['让他继续住院', 'ràng tā jìxù zhùyuàn'], ['教他跑步', 'jiāo tā pǎobù'], ['开药并说明吃法', 'kāi yào bìng shuō míng chī fǎ']], answer: 2 },
+        { prompt: '医生给陈天中开的药应该怎么吃？', pinyin: 'Yīshēng gěi Chén Tiānzhōng kāi de yào yīnggāi zěnme chī?', vi: 'Theo bài, bác sĩ dặn Thiên Trung uống thuốc thế nào?', options: [['一种睡前吃，其他的每天饭后吃三次', 'yì zhǒng shuìqián chī, qítā de měitiān fànhòu chī sān cì'], ['全部睡前吃', 'quán bù shuìqián chī'], ['全部早饭前吃', 'quán bù zǎofàn qián chī']], answer: 0 },
+        { prompt: '陈天中回家以后应该注意什么？', pinyin: 'Chén Tiānzhōng huíjiā yǐhòu yīnggāi zhùyì shénme?', vi: 'Về nhà, Thiên Trung cần chú ý điều gì?', options: [['按时吃药，多休息', 'àn shí chīyào, duō xiūxi'], ['每天多运动', 'měitiān duō yùndòng'], ['不用再吃药', 'búyòng zài chīyào']], answer: 0 },
       ],
     },
   },

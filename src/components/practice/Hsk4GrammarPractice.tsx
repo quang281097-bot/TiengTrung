@@ -3,7 +3,7 @@
 import type { Hsk4Section } from '../../data/hsk4Catalog';
 import styles from './Hsk4Lesson.module.css';
 
-export type GrammarAttempt = { choice?: number; order: number[]; checked?: boolean; reveal?: boolean };
+export type GrammarAttempt = { choice?: number; order: number[]; checked?: boolean };
 
 // Thứ tự cố định khi quay lại bài khóa. Các cụm trùng chữ vẫn chọn được độc lập.
 function shuffled(parts: string[]) {
@@ -24,14 +24,14 @@ export default function Hsk4GrammarPractice({ grammar, attempt, update, meaning 
   meaning: boolean;
 }) {
   const { prompt, choices, answer, parts, meaningVi } = grammar.practice;
-  const { choice, order, checked, reveal } = attempt;
+  const { choice, order, checked } = attempt;
   const sentence = parts.join('');
   const correct = order.map(i => parts[i]).join('') === sentence;
   const done = checked && correct;
   const score = Number(choice === answer) + Number(Boolean(done));
 
   function setOrder(next: number[]) {
-    update({ ...attempt, order: next, checked: false, reveal: false });
+    update({ ...attempt, order: next, checked: false });
   }
 
   return <section className={styles.practice} aria-label="Bài tập ngữ pháp">
@@ -50,7 +50,7 @@ export default function Hsk4GrammarPractice({ grammar, attempt, update, meaning 
           onClick={() => update({ ...attempt, choice: i })}>{text}</button>)}
       </div>
       {choice !== undefined && <div role="status" data-status={choice === answer ? 'yes' : 'no'}>
-        {choice === answer ? 'Chính xác!' : `Chưa đúng. Thử lại theo mẫu “${grammar.form}”.`}
+        {choice === answer ? 'Chính xác!' : 'Chưa đúng. Hãy thử lại.'}
       </div>}
     </fieldset>
     <fieldset className={styles.task}>
@@ -68,13 +68,10 @@ export default function Hsk4GrammarPractice({ grammar, attempt, update, meaning 
       {checked && <div role="status" data-status={correct ? 'yes' : 'no'}>
         {correct ? 'Chính xác!' : 'Thứ tự chưa khớp câu mẫu. Chọn lại một cụm trong câu để bỏ ra.'}
       </div>}
-      {reveal && <p lang="zh-CN">{sentence}</p>}
       {!done && <div className={styles.actions}>
         <button type="button" className="lx-button" disabled={order.length !== parts.length}
           onClick={() => update({ ...attempt, checked: true })}>Kiểm tra</button>
         <button type="button" className={styles.returnLink} disabled={!order.length} onClick={() => setOrder([])}>Xếp lại</button>
-        {checked && !reveal && <button type="button" className={styles.returnLink}
-          onClick={() => update({ ...attempt, reveal: true })}>Xem câu mẫu</button>}
       </div>}
     </fieldset>
     {(choice !== undefined || order.length > 0) && <button type="button" className={styles.returnLink}

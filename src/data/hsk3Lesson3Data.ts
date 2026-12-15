@@ -1580,13 +1580,13 @@ export const HSK3_L3_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪和刘明想做什么？', vi: 'Nhất Tuyết và Lưu Minh muốn làm gì?', options: ['换房子', '换学校', '卖车'], answer: 0 },
-        { prompt: '王一雪为什么不喜欢这个房子？', vi: 'Vì sao Nhất Tuyết không thích căn nhà này?', options: ['离地铁太远', '不喜欢住一层', '空调太旧'], answer: 1 },
+        { prompt: '王一雪和刘明想（ ）。', pinyin: 'Wáng Yīxuě hé Liú Míng xiǎng ( ).', vi: 'Vương Nhất Tuyết và Lưu Minh muốn ( ).', options: [['换房子', 'huàn fángzi'], ['换学校', 'huàn xuéxiào'], ['卖车', 'mài chē']], answer: 0 },
+        { prompt: '王一雪不喜欢这个房子，因为（ ）。', pinyin: 'Wáng Yīxuě bù xǐhuan zhège fángzi, yīnwèi ( ).', vi: 'Vương Nhất Tuyết không thích căn nhà này vì ( ).', options: [['离地铁太远', 'lí dìtiě tài yuǎn'], ['她不喜欢住一层', 'tā bù xǐhuan zhù yì céng'], ['空调太旧', 'kōngtiáo tài jiù']], answer: 1 },
       ],
       reading: [
-        { prompt: '他们为什么要换房子？', vi: 'Vì sao họ muốn đổi nhà?', options: ['想离小雪的学校近点儿', '房子太小', '要去别的城市工作'], answer: 0 },
-        { prompt: '王一雪觉得新小区怎么样？', vi: 'Nhất Tuyết thấy khu mới thế nào?', options: ['环境不好', '离地铁很远', '环境好，离地铁近'], answer: 2 },
-        { prompt: '刘明为什么喜欢这个房子？', vi: 'Vì sao Lưu Minh thích căn nhà này?', options: ['有个小花园', '在高层', '没有洗衣机'], answer: 0 },
+        { prompt: '他们为什么要换房子？', pinyin: 'Tāmen wèishénme yào huàn fángzi?', vi: 'Vì sao họ muốn đổi nhà?', options: [['想离小雪的学校近点儿', 'xiǎng lí Xiǎoxuě de xuéxiào jìn diǎnr'], ['房子太小', 'fángzi tài xiǎo'], ['要去别的城市工作', 'yào qù biéde chéngshì gōngzuò']], answer: 0 },
+        { prompt: '王一雪觉得新小区怎么样？', pinyin: 'Wáng Yīxuě juéde xīn xiǎoqū zěnmeyàng?', vi: 'Nhất Tuyết thấy khu mới thế nào?', options: [['环境不好', 'huánjìng bù hǎo'], ['离地铁很远', 'lí dìtiě hěn yuǎn'], ['环境好，离地铁近', 'huánjìng hǎo, lí dìtiě jìn']], answer: 2 },
+        { prompt: '刘明为什么喜欢这个房子？', pinyin: 'Liú Míng wèishénme xǐhuan zhège fángzi?', vi: 'Vì sao Lưu Minh thích căn nhà này?', options: [['有个小花园', 'yǒu ge xiǎo huāyuán'], ['在高层', 'zài gāo céng'], ['没有洗衣机', 'méiyǒu xǐyījī']], answer: 0 },
       ],
     },
   },
@@ -1703,13 +1703,13 @@ export const HSK3_L3_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '灯为什么开着？', vi: 'Vì sao đèn vẫn sáng?', options: ['灯坏了', '家里还有人', '刘明可能忘关了'], answer: 2 },
-        { prompt: '现在新家是什么样的？', vi: 'Nhà mới hiện thế nào?', options: ['已经全收拾好了', '还没有灯', '卫生间还没打扫好'], answer: 2 },
+        { prompt: '灯还开着，可能是因为（ ）。', pinyin: 'Dēng hái kāizhe, kěnéng shì yīnwèi ( ).', vi: 'Đèn vẫn sáng, có thể là vì ( ).', options: [['灯坏了', 'dēng huài le'], ['家里还有人', 'jiālǐ háiyǒu rén'], ['刘明忘关了', 'Liú Míng wàng guān le']], answer: 2 },
+        { prompt: '现在，他们的新家（ ）。', pinyin: 'Xiànzài, tāmen de xīnjiā ( ).', vi: 'Hiện giờ, nhà mới của họ ( ).', options: [['已经全收拾好了', 'yǐjīng quán shōu shí hǎo le'], ['还没有灯', 'hái méiyǒu dēng'], ['卫生间还没打扫好', 'wèishēngjiān hái méi dǎsǎo hǎo']], answer: 2 },
       ],
       reading: [
-        { prompt: '他们家的冰箱怎么了？', vi: 'Tủ lạnh nhà họ bị sao?', options: ['不能用', '太小了', '还没买'], answer: 0 },
-        { prompt: '为什么不能洗衣服？', vi: 'Vì sao chưa giặt đồ được?', options: ['洗衣机坏了', '卫生间还没打扫好', '没有洗衣机'], answer: 1 },
-        { prompt: '你觉得星期天他们能不能搬家？为什么？', vi: 'Liệu Chủ nhật họ có chuyển nhà được không? Vì sao?', options: ['一定能，都准备好了', '不一定，还有事没做好', '不能，房子还没买'], answer: 1 },
+        { prompt: '他们家的冰箱怎么了？', pinyin: 'Tāmen jiā de bīngxiāng zěnme le?', vi: 'Tủ lạnh nhà họ bị sao?', options: [['不能用', 'bù néng yòng'], ['太小了', 'tài xiǎo le'], ['还没买', 'hái méi mǎi']], answer: 0 },
+        { prompt: '为什么不能洗衣服？', pinyin: 'Wèishénme bù néng xǐ yīfu?', vi: 'Vì sao chưa giặt đồ được?', options: [['洗衣机坏了', 'xǐyījī huài le'], ['卫生间还没打扫好', 'wèishēngjiān hái méi dǎsǎo hǎo'], ['没有洗衣机', 'méiyǒu xǐyījī']], answer: 1 },
+        { prompt: '你觉得星期天他们能不能搬家？为什么？', pinyin: 'Nǐ juéde xīngqītiān tāmen néng bu néng bānjiā? Wèishénme?', vi: 'Liệu Chủ nhật họ có chuyển nhà được không? Vì sao?', options: [['一定能，都准备好了', 'yídìng néng, dōu zhǔnbèihǎo le'], ['不一定，还有事没做好', 'bù yídìng, háiyǒu shì méi zuòhǎo'], ['不能，房子还没买', 'bù néng, fángzi hái méi mǎi']], answer: 1 },
       ],
     },
   },
@@ -1834,13 +1834,13 @@ export const HSK3_L3_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪和刘明为什么这个月花了不少钱？', vi: 'Vì sao tháng này họ tiêu khá nhiều tiền?', options: ['出去旅游了', '买了一辆车', '买了很多搬家用的东西'], answer: 2 },
-        { prompt: '王一雪想去中国银行做什么？', vi: 'Nhất Tuyết muốn đến Ngân hàng Trung Quốc làm gì?', options: ['换钱', '找工作', '办信用卡'], answer: 2 },
+        { prompt: '这个月他们花了不少钱，因为他们（ ）。', pinyin: 'Zhège yuè tāmen huā le bùshǎo qián, yīnwèi tāmen ( ).', vi: 'Tháng này họ tiêu khá nhiều tiền vì họ ( ).', options: [['出去旅游了', 'chūqù lǚyóu le'], ['买了一辆车', 'mǎi le yí liàng chē'], ['买了很多搬家用的东西', 'mǎi le hěn duō bānjiā yòng de dōngxi']], answer: 2 },
+        { prompt: '王一雪想去中国银行（ ）。', pinyin: 'Wáng Yīxuě xiǎng qù Zhōngguó Yínháng ( ).', vi: 'Vương Nhất Tuyết muốn đến Ngân hàng Trung Quốc để ( ).', options: [['换钱', 'huàn qián'], ['找工作', 'zhǎo gōngzuò'], ['办信用卡', 'bàn xìnyòngkǎ']], answer: 2 },
       ],
       reading: [
-        { prompt: '王一雪为什么想办信用卡？', vi: 'Vì sao Nhất Tuyết muốn làm thẻ tín dụng?', options: ['以后不用还钱', '可以免费搬家', '能慢慢还钱，买东西也便宜'], answer: 2 },
-        { prompt: '王一雪想什么时候去银行？', vi: 'Nhất Tuyết muốn đi ngân hàng khi nào?', options: ['明天上午', '今天下午', '今天晚上'], answer: 1 },
-        { prompt: '刘明为什么今天不能去银行？', vi: 'Vì sao hôm nay Lưu Minh không đi được?', options: ['要搬家', '要去接小雪', '要去医院'], answer: 2 },
+        { prompt: '王一雪为什么想办信用卡？', pinyin: 'Wáng Yīxuě wèishénme xiǎng bàn xìnyòngkǎ?', vi: 'Vì sao Nhất Tuyết muốn làm thẻ tín dụng?', options: [['以后不用还钱', 'yǐhòu búyòng huán qián'], ['可以免费搬家', 'kěyǐ miǎn fèi bānjiā'], ['能慢慢还钱，买东西也便宜', 'néng mànmàn huán qián, mǎi dōngxi yě piányi']], answer: 2 },
+        { prompt: '王一雪想什么时候去银行？', pinyin: 'Wáng Yīxuě xiǎng shénme shíhou qù yínháng?', vi: 'Nhất Tuyết muốn đi ngân hàng khi nào?', options: [['明天上午', 'míngtiān shàngwǔ'], ['今天下午', 'jīntiān xiàwǔ'], ['今天晚上', 'jīntiān wǎnshang']], answer: 1 },
+        { prompt: '刘明为什么今天不能去银行？', pinyin: 'Liú Míng wèishénme jīntiān bù néng qù yínháng?', vi: 'Vì sao hôm nay Lưu Minh không đi được?', options: [['要搬家', 'yào bānjiā'], ['要去接小雪', 'yào qù jiē Xiǎoxuě'], ['要去医院', 'yào qù yīyuàn']], answer: 2 },
       ],
     },
   },
@@ -1881,13 +1881,13 @@ export const HSK3_L3_TEXT_SLIDES: Hsk3TextSlide[] = [
     vocabIds: ['hsk3-l3-v24', 'hsk3-l3-v25', 'hsk3-l3-v26'],
     activities: {
       listening: [
-        { prompt: '刘明想什么时候搬家？', vi: 'Lưu Minh muốn chuyển nhà khi nào?', options: ['下个星期', '这个星期', '下个月'], answer: 1 },
-        { prompt: '王一雪想什么时候搬家？', vi: 'Nhất Tuyết muốn chuyển nhà khi nào?', options: ['明天', '这个星期', '下个月'], answer: 2 },
+        { prompt: '刘明想（ ）搬家。', pinyin: 'Liú Míng xiǎng ( ) bānjiā.', vi: 'Lưu Minh muốn chuyển nhà vào ( ).', options: [['下个星期', 'xià ge xīngqī'], ['这个星期', 'zhège xīngqī'], ['下个月', 'xià ge yuè']], answer: 1 },
+        { prompt: '王一雪想（ ）搬家。', pinyin: 'Wáng Yīxuě xiǎng ( ) bānjiā.', vi: 'Vương Nhất Tuyết muốn chuyển nhà vào ( ).', options: [['明天', 'míngtiān'], ['这个星期', 'zhège xīngqī'], ['下个月', 'xià ge yuè']], answer: 2 },
       ],
       reading: [
-        { prompt: '刘明明天去买什么？', vi: 'Ngày mai Lưu Minh đi mua gì?', options: ['冰箱', '洗衣机', '纸箱'], answer: 2 },
-        { prompt: '王一雪打算下周做什么？', vi: 'Tuần sau Nhất Tuyết định làm gì?', options: ['打扫新家', '买房子', '去银行'], answer: 0 },
-        { prompt: '刘明打算找谁搬家？王一雪呢？', vi: 'Mỗi người định nhờ ai chuyển nhà?', options: ['都找朋友', '都找搬家公司', '刘明找朋友，王一雪找搬家公司'], answer: 2 },
+        { prompt: '刘明明天去买什么？', pinyin: 'Liú Míng míngtiān qù mǎi shénme?', vi: 'Ngày mai Lưu Minh đi mua gì?', options: [['冰箱', 'bīngxiāng'], ['洗衣机', 'xǐyījī'], ['纸箱', 'zhǐxiāng']], answer: 2 },
+        { prompt: '王一雪打算下周做什么？', pinyin: 'Wáng Yīxuě dǎsuàn xiàzhōu zuò shénme?', vi: 'Tuần sau Nhất Tuyết định làm gì?', options: [['打扫新家', 'dǎsǎo xīnjiā'], ['买房子', 'mǎi fángzi'], ['去银行', 'qù yínháng']], answer: 0 },
+        { prompt: '刘明打算找谁搬家？王一雪呢？', pinyin: 'Liú Míng dǎsuàn zhǎo shéi bānjiā? Wáng Yīxuě ne?', vi: 'Mỗi người định nhờ ai chuyển nhà?', options: [['都找朋友', 'dōu zhǎo péngyou'], ['都找搬家公司', 'dōu zhǎo bānjiā gōngsī'], ['刘明找朋友，王一雪找搬家公司', 'Liú Míng zhǎo péngyou, Wáng Yīxuě zhǎo bānjiā gōngsī']], answer: 2 },
       ],
     },
   },

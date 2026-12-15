@@ -1,6 +1,5 @@
 'use client';
 
-import AnswerHint from './AnswerHint';
 import type { QuizItem } from '../../data/practiceData';
 import Icon from '../ui/Icon';
 
@@ -11,7 +10,7 @@ export default function QuizQuestion({
   onSelect,
   lang,
   translation,
-  answerHint = false,
+  showCorrectAnswer = true,
 }: {
   index: number;
   question: Omit<QuizItem, 'id'>;
@@ -19,7 +18,7 @@ export default function QuizQuestion({
   onSelect: (option: number) => void;
   lang?: string;
   translation?: string;
-  answerHint?: boolean;
+  showCorrectAnswer?: boolean;
 }) {
   const answered = selected !== undefined;
   const correct = selected === question.answer;
@@ -39,7 +38,7 @@ export default function QuizQuestion({
 
       <div className="lx-options">
         {question.options.map((option, i) => {
-          const showCorrect = answered && i === question.answer && (!answerHint || correct);
+          const showCorrect = answered && i === question.answer && (showCorrectAnswer || correct);
           let state = '';
           if (answered) {
             if (showCorrect) state = ' is-correct';
@@ -68,16 +67,10 @@ export default function QuizQuestion({
 
       {answered && (
         <p className={`lx-feedback${correct ? ' is-correct' : ' is-wrong'}`} role="status">
-          {correct ? 'Chính xác!' : answerHint ? 'Chưa đúng.' : (
+          {correct ? 'Chính xác!' : !showCorrectAnswer ? 'Chưa đúng.' : (
             <>Chưa đúng. Đáp án là “<span lang={lang}>{normalizeOption(question.options[question.answer])}</span>”.</>
           )}
         </p>
-      )}
-      {answerHint && (
-        <AnswerHint key={answered ? 'review' : 'practice'}>
-          <strong>{String.fromCharCode(65 + question.answer)}. </strong>
-          <span lang={lang}>{normalizeOption(question.options[question.answer])}</span>
-        </AnswerHint>
       )}
     </fieldset>
   );

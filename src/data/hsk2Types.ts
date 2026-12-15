@@ -54,16 +54,26 @@ export type Hsk2Turn = {
   highlightNoteVi?: string;
 };
 
-export type PassageQuestion = {
+type PassageOption = [hanzi: string, pinyin: string];
+
+type PassagePrompt = {
   prompt: string;
+  pinyin: string;
   vi: string;
-} & (
-  | { options: [string, string]; answer: 0 | 1 }
-  | { options: [string, string, string]; answer: 0 | 1 | 2 }
-);
+};
+
+type ListeningQuestion = PassagePrompt & {
+  options: [PassageOption, PassageOption, PassageOption];
+  answer: 0 | 1 | 2;
+};
+
+export type PassageQuestion = ListeningQuestion | (PassagePrompt & {
+  options: [PassageOption, PassageOption];
+  answer: 0 | 1;
+});
 
 export type PassageActivities = {
-  listening: [PassageQuestion, PassageQuestion];
+  listening: [ListeningQuestion, ListeningQuestion];
   reading: PassageQuestion[];
   discussion?: { zh: string; vi: string };
 };

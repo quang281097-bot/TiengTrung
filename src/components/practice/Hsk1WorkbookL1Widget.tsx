@@ -1,6 +1,5 @@
 'use client';
 
-import AnswerHint from './AnswerHint';
 import { useId, useRef, useState } from 'react';
 
 import { HSK1_WB_L1_DATA } from '../../data/hsk1WorkbookL1Data';
@@ -539,7 +538,6 @@ export default function Hsk1WorkbookL1Widget({
                       {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
-                  <AnswerHint key={initSubmitted ? 'review' : 'practice'}>{item.answerInitial} ({item.fullPinyin})</AnswerHint>
                 </div>
               );
             })}
@@ -623,7 +621,6 @@ export default function Hsk1WorkbookL1Widget({
                       {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
-                  <AnswerHint key={finSubmitted ? 'review' : 'practice'}>{item.answerFinal} ({item.fullPinyin})</AnswerHint>
                 </div>
               );
             })}
@@ -715,7 +712,6 @@ export default function Hsk1WorkbookL1Widget({
                       {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
-                  <AnswerHint key={toneSubmitted ? 'review' : 'practice'}>Thanh {item.correctTone} ({item.toneOptions[item.correctTone - 1]})</AnswerHint>
                 </div>
               );
             })}
@@ -794,7 +790,6 @@ export default function Hsk1WorkbookL1Widget({
                       {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
-                  <AnswerHint key={picSubmitted ? 'review' : 'practice'}><strong>{pic.correctDialogueNum}</strong> · {pic.explanationVi}</AnswerHint>
                 </div>
               );
             })}

@@ -1353,13 +1353,13 @@ export const HSK3_L12_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '这条街的环境怎么样？', vi: 'Khung cảnh con phố này thế nào?', options: ['树叶都落了', '路上都是雪', '树都开花了'], answer: 2 },
-        { prompt: '她们今天为什么不去公园？', vi: 'Vì sao hôm nay hai người không đi công viên?', options: ['公园没开门', '下雨了', '王老师没时间'], answer: 2 },
+        { prompt: '这条街上，（ ）。', pinyin: 'Zhè tiáo jiē shàng, ( ).', vi: 'Trên con phố này, ( ).', options: [['树叶都落了', 'shù yè dōu luò le'], ['路上都是雪', 'lùshang dōu shì xuě'], ['树都开花了', 'shù dōu kāihuā le']], answer: 2 },
+        { prompt: '她们今天不去公园，因为（ ）。', pinyin: 'Tāmen jīntiān bú qù gōngyuán, yīnwèi ( ).', vi: 'Hôm nay họ không đi công viên vì ( ).', options: [['公园没开门', 'gōngyuán méi kāimén'], ['下雨了', 'xià yǔ le'], ['王老师没时间', 'Wáng lǎoshī méi shíjiān']], answer: 2 },
       ],
       reading: [
-        { prompt: '上周王一飞去公园做什么了？', vi: 'Tuần trước Nhất Phi tới công viên làm gì?', options: ['爬山', '跑步', '坐船'], answer: 2 },
-        { prompt: '白家月今天想做什么？', vi: 'Hôm nay Gia Nguyệt muốn làm gì?', options: ['去商场买衣服', '在家看书', '去公园坐船'], answer: 2 },
-        { prompt: '她们可能什么时候去公园？', vi: 'Họ có thể đi công viên khi nào?', options: ['今天晚上', '明天或后天', '下个月'], answer: 1 },
+        { prompt: '上周王一飞去公园做什么了？', pinyin: 'Shàngzhōu Wáng Yīfēi qù gōngyuán zuò shénme le?', vi: 'Tuần trước Nhất Phi tới công viên làm gì?', options: [['爬山', 'páshān'], ['跑步', 'pǎobù'], ['坐船', 'zuòchuán']], answer: 2 },
+        { prompt: '白家月今天想做什么？', pinyin: 'Bái Jiāyuè jīntiān xiǎng zuò shénme?', vi: 'Hôm nay Gia Nguyệt muốn làm gì?', options: [['去商场买衣服', 'qù shāngchǎng mǎi yīfu'], ['在家看书', 'zài jiā kàn shū'], ['去公园坐船', 'qù gōngyuán zuòchuán']], answer: 2 },
+        { prompt: '她们可能什么时候去公园？', pinyin: 'Tāmen kěnéng shénme shíhou qù gōngyuán?', vi: 'Họ có thể đi công viên khi nào?', options: [['今天晚上', 'jīntiān wǎnshang'], ['明天或后天', 'míngtiān huò hòutiān'], ['下个月', 'xià ge yuè']], answer: 1 },
       ],
     },
   },
@@ -1490,13 +1490,13 @@ export const HSK3_L12_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '新闻里说今天会是什么天气？', vi: 'Bản tin dự báo thời tiết hôm nay thế nào?', options: ['下雪', '一直晴天', '下雨'], answer: 2 },
-        { prompt: '这个季节的天气是什么样的？', vi: 'Thời tiết mùa này ra sao?', options: ['变化很快', '每天一样', '从来不下雨'], answer: 0 },
+        { prompt: '新闻里说今天会（ ）。', pinyin: 'Xīnwén lǐ shuō jīntiān huì ( ).', vi: 'Bản tin nói hôm nay trời sẽ ( ).', options: [['下雪', 'xiàxuě'], ['一直晴朗', 'yìzhí qíng lǎng'], ['下雨', 'xià yǔ']], answer: 2 },
+        { prompt: '这个季节的天气（ ）。', pinyin: 'Zhège jìjié de tiānqì ( ).', vi: 'Thời tiết mùa này ( ).', options: [['变化很快', 'biànhuà hěn kuài'], ['每天一样', 'měitiān yíyàng'], ['从来不下雨', 'cónglái bú xià yǔ']], answer: 0 },
       ],
       reading: [
-        { prompt: '白家月今天带雨伞了吗？', vi: 'Hôm nay Gia Nguyệt có mang ô không?', options: ['带了', '没带'], answer: 1 },
-        { prompt: '王一飞可以借给白家月什么？', vi: 'Nhất Phi có thể cho Gia Nguyệt mượn gì?', options: ['书包', '自行车', '雨伞'], answer: 2 },
-        { prompt: '她们现在要做什么？为什么？', vi: 'Giờ họ phải làm gì? Vì sao?', options: ['回家，天黑了', '去公园，天晴了', '快走，已经下雨了'], answer: 2 },
+        { prompt: '白家月今天带雨伞了吗？', pinyin: 'Bái Jiāyuè jīntiān dài yǔsǎn le ma?', vi: 'Hôm nay Gia Nguyệt có mang ô không?', options: [['带了', 'dài le'], ['没带', 'méi dài']], answer: 1 },
+        { prompt: '王一飞可以借给白家月什么？', pinyin: 'Wáng Yīfēi kěyǐ jiè gěi Bái Jiāyuè shénme?', vi: 'Nhất Phi có thể cho Gia Nguyệt mượn gì?', options: [['书包', 'shūbāo'], ['自行车', 'zìxíngchē'], ['雨伞', 'yǔsǎn']], answer: 2 },
+        { prompt: '她们现在要做什么？为什么？', pinyin: 'Tāmen xiànzài yào zuò shénme? Wèishénme?', vi: 'Giờ họ phải làm gì? Vì sao?', options: [['回家，天黑了', 'huíjiā, tiān hēi le'], ['去公园，天晴了', 'qù gōngyuán, tiān qíng le'], ['快走，已经下雨了', 'kuài zǒu, yǐjīng xià yǔ le']], answer: 2 },
       ],
     },
   },
@@ -1611,13 +1611,13 @@ export const HSK3_L12_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一飞来这里多长时间了？', vi: 'Nhất Phi đến đây bao lâu rồi?', options: ['一年多', '一个月', '半年'], answer: 0 },
-        { prompt: '白家月是怎么知道今年很多地方都下雪少的？', vi: 'Gia Nguyệt biết nhiều nơi ít tuyết nhờ đâu?', options: ['看新闻', '听朋友说', '去过很多地方'], answer: 0 },
+        { prompt: '王一飞来这里已经（ ）了。', pinyin: 'Wáng Yīfēi lái zhèlǐ yǐjīng ( ) le.', vi: 'Vương Nhất Phi đã đến đây được ( ).', options: [['一年多', 'yì nián duō'], ['一个月', 'yí ge yuè'], ['半年', 'bàn nián']], answer: 0 },
+        { prompt: '白家月是通过（ ）知道今年很多地方下雪少的。', pinyin: 'Bái Jiāyuè shì tōng guò ( ) zhīdào jīnnián hěn duō dìfang xiàxuě shǎo de.', vi: 'Bạch Gia Nguyệt biết năm nay nhiều nơi ít tuyết nhờ ( ).', options: [['看新闻', 'kàn xīnwén'], ['听朋友介绍', 'tīng péngyou jièshào'], ['看照片', 'kàn zhàopiàn']], answer: 0 },
       ],
       reading: [
-        { prompt: '王一飞对什么还不太习惯？', vi: 'Điều gì Nhất Phi vẫn chưa quen?', options: ['天气', '工作', '饮食'], answer: 0 },
-        { prompt: '白家月为什么喜欢冬天？', vi: 'Vì sao Gia Nguyệt thích mùa đông?', options: ['天气很暖和', '可以去游泳', '下雪时特别漂亮'], answer: 2 },
-        { prompt: '新闻里说过什么？', vi: 'Bản tin đã nói gì?', options: ['北京天天下雪', '今年各地的雪都多了', '很多地方今年雪少了'], answer: 2 },
+        { prompt: '王一飞对什么还不太习惯？', pinyin: 'Wáng Yīfēi duì shénme hái bú tài xíguàn?', vi: 'Điều gì Nhất Phi vẫn chưa quen?', options: [['天气', 'tiānqì'], ['工作', 'gōngzuò'], ['饮食', 'yǐn shí']], answer: 0 },
+        { prompt: '白家月为什么喜欢冬天？', pinyin: 'Bái Jiāyuè wèishénme xǐhuan dōngtiān?', vi: 'Vì sao Gia Nguyệt thích mùa đông?', options: [['天气很暖和', 'tiānqì hěn nuǎn huo'], ['可以去游泳', 'kěyǐ qù yóuyǒng'], ['下雪时特别漂亮', 'xiàxuě shí tèbié piàoliang']], answer: 2 },
+        { prompt: '新闻里说过什么？', pinyin: 'Xīnwén lǐ shuōguo shénme?', vi: 'Bản tin đã nói gì?', options: [['北京天天下雪', 'Běijīng tiān tiān xiàxuě'], ['今年各地的雪都多了', 'jīnnián gè dì de xuě dōu duō le'], ['很多地方今年雪少了', 'hěn duō dìfang jīnnián xuě shǎo le']], answer: 2 },
       ],
     },
   },
@@ -1727,13 +1727,13 @@ export const HSK3_L12_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一飞喜欢哪个城市的四季？', vi: 'Nhất Phi thích bốn mùa ở thành phố nào?', options: ['北京', '上海', '南京'], answer: 0 },
-        { prompt: '王一飞觉得北京哪个季节最舒服？', vi: 'Cô ấy thấy mùa nào ở Bắc Kinh dễ chịu nhất?', options: ['春天', '夏天', '冬天'], answer: 0 },
+        { prompt: '王一飞喜欢（ ）的四季。', pinyin: 'Wáng Yīfēi xǐhuan ( ) de sìjì.', vi: 'Vương Nhất Phi thích bốn mùa ở ( ).', options: [['北京', 'Běijīng'], ['上海', 'Shànghǎi'], ['南京', 'Nánjīng']], answer: 0 },
+        { prompt: '王一飞觉得北京的（ ）最舒服。', pinyin: 'Wáng Yīfēi juéde Běijīng de ( ) zuì shūfu.', vi: 'Vương Nhất Phi thấy ( ) ở Bắc Kinh dễ chịu nhất.', options: [['春天', 'chūntiān'], ['夏天', 'xiàtiān'], ['冬天', 'dōngtiān']], answer: 0 },
       ],
       reading: [
-        { prompt: '北京的夏天是什么样的？', vi: 'Mùa hè ở Bắc Kinh thế nào?', options: ['白天晚上都很冷', '白天热，晚上凉快', '天天下雪'], answer: 1 },
-        { prompt: '北京的秋天是什么样的？', vi: 'Mùa thu ở Bắc Kinh thế nào?', options: ['树上开满花', '树叶变红变黄', '天天下大雪'], answer: 1 },
-        { prompt: '王一飞为什么最不喜欢冬天？', vi: 'Vì sao mùa đông là mùa Nhất Phi ít thích nhất?', options: ['经常下大雨', '白天太热', '又冷又有大风'], answer: 2 },
+        { prompt: '北京的夏天是什么样的？', pinyin: 'Běijīng de xiàtiān shì shénme yàng de?', vi: 'Mùa hè ở Bắc Kinh thế nào?', options: [['白天晚上都很冷', 'báitiān wǎnshang dōu hěn lěng'], ['白天热，晚上凉快', 'báitiān rè, wǎnshang liángkuai'], ['天天下雪', 'tiān tiān xiàxuě']], answer: 1 },
+        { prompt: '北京的秋天是什么样的？', pinyin: 'Běijīng de qiūtiān shì shénme yàng de?', vi: 'Mùa thu ở Bắc Kinh thế nào?', options: [['树上开满花', 'shùshang kāi mǎn huā'], ['树叶变红变黄', 'shù yè biàn hóng biàn huáng'], ['天天下大雪', 'tiān tiān xià dà xuě']], answer: 1 },
+        { prompt: '王一飞为什么最不喜欢冬天？', pinyin: 'Wáng Yīfēi wèishénme zuì bù xǐhuan dōngtiān?', vi: 'Vì sao mùa đông là mùa Nhất Phi ít thích nhất?', options: [['经常下大雨', 'jīngcháng xià dà yǔ'], ['白天太热', 'báitiān tài rè'], ['又冷又有大风', 'yòu lěng yòu yǒu dà fēng']], answer: 2 },
       ],
     },
   },

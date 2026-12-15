@@ -681,13 +681,13 @@ export const HSK3_L9_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '李文昨天忘了做什么了？', vi: 'Hôm qua Lý Văn quên làm gì?', options: ['给家月打电话', '还家月校园卡', '去练球'], answer: 1 },
-        { prompt: '运动会的时候，李文要做什么？', vi: 'Khi diễn ra hội thao, Lý Văn sẽ làm gì?', options: ['参加游泳比赛', '回家休息', '看家月的比赛'], answer: 2 },
+        { prompt: '李文昨天忘了（ ）。', pinyin: 'Lǐ Wén zuótiān wàng le ( ).', vi: 'Hôm qua Lý Văn quên ( ).', options: [['给家月打电话', 'gěi Jiāyuè dǎ diànhuà'], ['还家月校园卡', 'huán Jiāyuè xiàoyuánkǎ'], ['去练球', 'qù liànqiú']], answer: 1 },
+        { prompt: '运动会的时候，李文要（ ）。', pinyin: 'Yùndònghuì de shíhou, Lǐ Wén yào ( ).', vi: 'Trong hội thao, Lý Văn sẽ ( ).', options: [['参加游泳比赛', 'cānjiā yóuyǒng bǐsài'], ['回家休息', 'huíjiā xiūxi'], ['看家月的比赛', 'kān Jiāyuè de bǐsài']], answer: 2 },
       ],
       reading: [
-        { prompt: '李文为什么来得很快？', vi: 'Vì sao Lý Văn đến nhanh vậy?', options: ['接了电话就跑过来', '一直在门口等', '坐车来的'], answer: 0 },
-        { prompt: '李文每天在做什么？', vi: 'Lý Văn làm gì mỗi ngày?', options: ['练习唱歌', '参加比赛', '练球'], answer: 2 },
-        { prompt: '白家月最近在做什么？', vi: 'Gần đây Gia Nguyệt đang làm gì?', options: ['练足球', '练网球', '练游泳'], answer: 1 },
+        { prompt: '李文为什么来得很快？', pinyin: 'Lǐ Wén wèishénme lái de hěn kuài?', vi: 'Vì sao Lý Văn đến nhanh vậy?', options: [['接了电话就跑过来', 'jiē le diànhuà jiù pǎo guòlái'], ['一直在门口等', 'yìzhí zài ménkǒu děng'], ['坐车来的', 'zuò chē lái de']], answer: 0 },
+        { prompt: '李文每天在做什么？', pinyin: 'Lǐ Wén měitiān zài zuò shénme?', vi: 'Lý Văn làm gì mỗi ngày?', options: [['练习唱歌', 'liànxí chànggē'], ['参加比赛', 'cānjiā bǐsài'], ['练球', 'liànqiú']], answer: 2 },
+        { prompt: '白家月最近在做什么？', pinyin: 'Bái Jiāyuè zuìjìn zài zuò shénme?', vi: 'Gần đây Gia Nguyệt đang làm gì?', options: [['练足球', 'liàn zúqiú'], ['练网球', 'liàn wǎngqiú'], ['练游泳', 'liàn yóuyǒng']], answer: 1 },
       ],
     },
   },
@@ -794,13 +794,13 @@ export const HSK3_L9_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '李文和白家月在说什么？', vi: 'Hai người đang nói về việc gì?', options: ['看足球比赛', '准备考试', '打羽毛球'], answer: 2 },
-        { prompt: '大家为什么一起打球？', vi: 'Vì sao mọi người cùng chơi cầu lông?', options: ['参加比赛', '锻炼身体', '提高成绩'], answer: 1 },
+        { prompt: '李文和白家月在聊（ ）的事。', pinyin: 'Lǐ Wén hé Bái Jiāyuè zài liáo ( ) de shì.', vi: 'Lý Văn và Bạch Gia Nguyệt đang nói về việc ( ).', options: [['看足球比赛', 'kàn zúqiú bǐsài'], ['准备考试', 'zhǔnbèi kǎoshì'], ['打羽毛球', 'dǎ yǔmáoqiú']], answer: 2 },
+        { prompt: '大家一起打球是为了（ ）。', pinyin: 'Dàjiā yìqǐ dǎ qiú shì wèile ( ).', vi: 'Mọi người cùng chơi bóng để ( ).', options: [['参加比赛', 'cānjiā bǐsài'], ['锻炼身体', 'duànliàn shēntǐ'], ['提高成绩', 'tígāo chéngjì']], answer: 1 },
       ],
       reading: [
-        { prompt: '李文叫白家月一起做什么？', vi: 'Lý Văn rủ Gia Nguyệt cùng làm gì?', options: ['打网球', '打羽毛球', '跑步'], answer: 1 },
-        { prompt: '白家月为什么不想去？', vi: 'Vì sao Gia Nguyệt không muốn đi?', options: ['很久没打，怕接不住球', '没带校园卡', '身体不舒服'], answer: 0 },
-        { prompt: '白家月想先做什么？', vi: 'Gia Nguyệt muốn làm gì trước?', options: ['自己练练', '先参加比赛', '先去买球'], answer: 0 },
+        { prompt: '李文叫白家月一起做什么？', pinyin: 'Lǐ Wén jiào Bái Jiāyuè yìqǐ zuò shénme?', vi: 'Lý Văn rủ Gia Nguyệt cùng làm gì?', options: [['打网球', 'dǎ wǎngqiú'], ['打羽毛球', 'dǎ yǔmáoqiú'], ['跑步', 'pǎobù']], answer: 1 },
+        { prompt: '白家月为什么不想去？', pinyin: 'Bái Jiāyuè wèishénme bù xiǎng qù?', vi: 'Vì sao Gia Nguyệt không muốn đi?', options: [['很久没打，怕接不住球', 'hěn jiǔ méi dǎ, pà jiē bú zhù qiú'], ['没带校园卡', 'méi dài xiàoyuánkǎ'], ['身体不舒服', 'shēntǐ bù shūfu']], answer: 0 },
+        { prompt: '白家月想先做什么？', pinyin: 'Bái Jiāyuè xiǎng xiān zuò shénme?', vi: 'Gia Nguyệt muốn làm gì trước?', options: [['自己练练', 'zìjǐ liànlian'], ['先参加比赛', 'xiān cānjiā bǐsài'], ['先去买球', 'xiān qù mǎi qiú']], answer: 0 },
       ],
     },
   },
@@ -892,13 +892,13 @@ export const HSK3_L9_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '他们在做什么？', vi: 'Họ đang làm gì?', options: ['看足球比赛', '踢足球', '打篮球'], answer: 0 },
-        { prompt: '白家月为什么着急？', vi: 'Vì sao Gia Nguyệt sốt ruột?', options: ['比赛还没开始', '球一直踢不进去', '电视坏了'], answer: 1 },
+        { prompt: '他们正在（ ）。', pinyin: 'Tāmen zhèngzài ( ).', vi: 'Họ đang ( ).', options: [['看足球比赛', 'kàn zúqiú bǐsài'], ['踢足球', 'tī zúqiú'], ['打篮球', 'dǎ lánqiú']], answer: 0 },
+        { prompt: '白家月很着急，因为（ ）。', pinyin: 'Bái Jiāyuè hěn zháojí, yīnwèi ( ).', vi: 'Bạch Gia Nguyệt sốt ruột vì ( ).', options: [['比赛还没开始', 'bǐsài hái méi kāishǐ'], ['球一直踢不进去', 'qiú yìzhí tī bú jìnqù'], ['电视坏了', 'diànshì huài le']], answer: 1 },
       ],
       reading: [
-        { prompt: '李文要去冰箱里拿什么？', vi: 'Lý Văn đi lấy gì trong tủ lạnh?', options: ['水果和牛奶', '啤酒和饮料', '冰水和蛋糕'], answer: 1 },
-        { prompt: '今天的足球比赛踢得怎么样？', vi: 'Trận bóng hôm nay diễn ra thế nào?', options: ['进了很多球', '总是进不了球', '比赛取消了'], answer: 1 },
-        { prompt: '球员们受到什么影响了？', vi: 'Các cầu thủ chịu ảnh hưởng gì?', options: ['主力没上场，新球员很紧张', '下大雨看不清', '比赛时间变短了'], answer: 0 },
+        { prompt: '李文要去冰箱里拿什么？', pinyin: 'Lǐ Wén yào qù bīngxiāng lǐ ná shénme?', vi: 'Lý Văn đi lấy gì trong tủ lạnh?', options: [['水果和牛奶', 'shuǐguǒ hé niú nǎi'], ['啤酒和饮料', 'píjiǔ hé yǐnliào'], ['冰水和蛋糕', 'bīng shuǐ hé dàngāo']], answer: 1 },
+        { prompt: '今天的足球比赛踢得怎么样？', pinyin: 'Jīntiān de zúqiú bǐsài tī de zěnmeyàng?', vi: 'Trận bóng hôm nay diễn ra thế nào?', options: [['进了很多球', 'jìn le hěn duō qiú'], ['总是进不了球', 'zǒngshì jìn bù le qiú'], ['比赛取消了', 'bǐsài qǔ xiāo le']], answer: 1 },
+        { prompt: '球员们受到什么影响了？', pinyin: 'Qiúyuán men shòudào shénme yǐngxiǎng le?', vi: 'Các cầu thủ chịu ảnh hưởng gì?', options: [['主力没上场，新球员很紧张', 'zhǔ lì méi shàng chǎng, xīn qiúyuán hěn jǐnzhāng'], ['下大雨看不清', 'xià dà yǔ kàn bù qīng'], ['比赛时间变短了', 'bǐsài shíjiān biàn duǎn le']], answer: 0 },
       ],
     },
   },
@@ -947,13 +947,13 @@ export const HSK3_L9_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '李文在说什么体育比赛？', vi: 'Lý Văn đang nói về giải đấu nào?', options: ['奥运会', '世界杯', '学校运动会'], answer: 0 },
-        { prompt: '刘长春参加了哪个比赛？', vi: 'Lưu Trường Xuân tham gia nội dung nào?', options: ['一百米短跑', '一千米长跑', '游泳'], answer: 0 },
+        { prompt: '李文说的体育比赛是（ ）。', pinyin: 'Lǐ Wén shuō de tǐyù bǐsài shì ( ).', vi: 'Sự kiện thể thao Lý Văn nói đến là ( ).', options: [['奥运会', 'Àoyùnhuì'], ['世界杯', 'Shìjièbēi'], ['学校运动会', 'xuéxiào yùndònghuì']], answer: 0 },
+        { prompt: '刘长春参加了（ ）比赛。', pinyin: 'Liú Chángchūn cānjiā le ( ) bǐsài.', vi: 'Lưu Trường Xuân đã tham gia thi ( ).', options: [['一百米短跑', 'yì bǎi mǐ duǎnpǎo'], ['一千米长跑', 'yì qiān mǐ cháng pǎo'], ['游泳', 'yóuyǒng']], answer: 0 },
       ],
       reading: [
-        { prompt: '奥运会是一个什么样的体育比赛？', vi: 'Theo bài, Olympic là giải đấu thế nào?', options: ['一个学校的比赛', '只有中国人参加的比赛', '世界上影响最大的体育比赛'], answer: 2 },
-        { prompt: '1932年，中国运动员的比赛成绩怎么样？', vi: 'Năm 1932, vận động viên Trung Quốc đạt kết quả thế nào?', options: ['得了第一名', '没取得好成绩', '没有参加比赛'], answer: 1 },
-        { prompt: '刘长春的影响是什么？', vi: 'Lưu Trường Xuân có ảnh hưởng gì?', options: ['改变了比赛时间', '让世界认识了中国', '让大家开始游泳'], answer: 1 },
+        { prompt: '奥运会是一个什么样的体育比赛？', pinyin: 'Àoyùnhuì shì yí ge shénme yàng de tǐyù bǐsài?', vi: 'Theo bài, Olympic là giải đấu thế nào?', options: [['一个学校的比赛', 'yí ge xuéxiào de bǐsài'], ['只有中国人参加的比赛', 'zhǐyǒu Zhōngguó rén cānjiā de bǐsài'], ['世界上影响最大的体育比赛', 'shìjiè shàng yǐngxiǎng zuì dà de tǐyù bǐsài']], answer: 2 },
+        { prompt: '1932年，中国运动员的比赛成绩怎么样？', pinyin: 'Yī jiǔ sān èr nián, Zhōngguó yùndòngyuán de bǐsài chéngjì zěnmeyàng?', vi: 'Năm 1932, vận động viên Trung Quốc đạt kết quả thế nào?', options: [['得了第一名', 'dé le dì yī míng'], ['没取得好成绩', 'méi qǔ de hǎo chéngjì'], ['没有参加比赛', 'méiyǒu cānjiā bǐsài']], answer: 1 },
+        { prompt: '刘长春的影响是什么？', pinyin: 'Liú Chángchūn de yǐngxiǎng shì shénme?', vi: 'Lưu Trường Xuân có ảnh hưởng gì?', options: [['改变了比赛时间', 'gǎi biàn le bǐsài shíjiān'], ['让世界认识了中国', 'ràng shìjiè rènshi le Zhōngguó'], ['让大家开始游泳', 'ràng dàjiā kāishǐ yóuyǒng']], answer: 1 },
       ],
     },
   },

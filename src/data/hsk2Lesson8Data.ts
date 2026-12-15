@@ -1072,12 +1072,12 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪和刘明在看什么？', vi: 'Vương Nhất Tuyết và Lưu Minh đang xem gì?', options: ['手机', '手表', '电脑'], answer: 1 },
-        { prompt: '王一雪和刘明看的东西多少钱？', vi: 'Món đồ họ xem giá bao nhiêu tiền?', options: ['八百八十元', '八千元', '八千八百元'], answer: 2 },
+        { prompt: '王一雪和刘明在看（ ）。', pinyin: 'Wáng Yīxuě hé Liú Míng zài kàn ( ).', vi: 'Nhất Tuyết và Lưu Minh đang xem ( ).', options: [['手机', 'shǒujī'], ['手表', 'shǒubiǎo'], ['电脑', 'diànnǎo']], answer: 1 },
+        { prompt: '这块手表要（ ）。', pinyin: 'Zhè kuài shǒubiǎo yào ( ).', vi: 'Chiếc đồng hồ này có giá ( ).', options: [['八百八十元', 'bā bǎi bā shí yuán'], ['八千元', 'bā qiān yuán'], ['八千八百元', 'bā qiān bā bǎi yuán']], answer: 2 },
       ],
       reading: [
-        { prompt: '王一雪和刘明觉得哪块手表好看？', vi: 'Vương Nhất Tuyết và Lưu Minh thấy chiếc đồng hồ nào đẹp?', options: ['右边的', '都不好看', '左边的'], answer: 2 },
-        { prompt: '王一雪和刘明觉得手表贵不贵？', vi: 'Hai người thấy đồng hồ có đắt không?', options: ['很便宜', '很贵'], answer: 1 },
+        { prompt: '王一雪和刘明觉得哪块手表好看？', pinyin: 'Wáng Yīxuě hé Liú Míng juéde nǎ kuài shǒubiǎo hǎokàn?', vi: 'Vương Nhất Tuyết và Lưu Minh thấy chiếc đồng hồ nào đẹp?', options: [['右边的', 'yòubian de'], ['都不好看', 'dōu bù hǎokàn'], ['左边的', 'zuǒbian de']], answer: 2 },
+        { prompt: '王一雪和刘明觉得手表贵不贵？', pinyin: 'Wáng Yīxuě hé Liú Míng juéde shǒubiǎo guì bu guì?', vi: 'Hai người thấy đồng hồ có đắt không?', options: [['很便宜', 'hěn piányi'], ['很贵', 'hěn guì']], answer: 1 },
       ],
     },
   },
@@ -1186,12 +1186,12 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪和刘明要去做什么？', vi: 'Vương Nhất Tuyết và Lưu Minh sắp đi làm gì?', options: ['买衣服', '看电影', '去旅游'], answer: 1 },
-        { prompt: '王一雪要在哪儿买票？', vi: 'Vương Nhất Tuyết muốn mua vé ở đâu?', options: ['网上', '电影院', '商场门口'], answer: 0 },
+        { prompt: '王一雪和刘明打算（ ）。', pinyin: 'Wáng Yīxuě hé Liú Míng dǎsuàn ( ).', vi: 'Nhất Tuyết và Lưu Minh định ( ).', options: [['买衣服', 'mǎi yīfu'], ['看电影', 'kàn diànyǐng'], ['去旅游', 'qù lǚyóu']], answer: 1 },
+        { prompt: '王一雪想在（ ）买票。', pinyin: 'Wáng Yīxuě xiǎng zài ( ) mǎipiào.', vi: 'Nhất Tuyết muốn mua vé ở ( ).', options: [['网上', 'wǎngshang'], ['电影院', 'diànyǐngyuàn'], ['商场门口', 'shāngchǎng ménkǒu']], answer: 0 },
       ],
       reading: [
-        { prompt: '王一雪喜欢看什么电影？', vi: 'Vương Nhất Tuyết thích xem phim gì?', options: ['爱情片', '动作片', '动画片'], answer: 0 },
-        { prompt: '王一雪为什么要到网上买票？', vi: 'Vì sao chị ấy muốn lên mạng mua vé?', options: ['这里没票了', '网上的票更多', '网上更便宜'], answer: 2 },
+        { prompt: '王一雪喜欢看什么电影？', pinyin: 'Wáng Yīxuě xǐhuan kàn shénme diànyǐng?', vi: 'Vương Nhất Tuyết thích xem phim gì?', options: [['爱情片', 'àiqíngpiàn'], ['动作片', 'dòng zuò piàn'], ['动画片', 'dòng huà piàn']], answer: 0 },
+        { prompt: '王一雪为什么要到网上买票？', pinyin: 'Wáng Yīxuě wèishénme yào dào wǎngshang mǎipiào?', vi: 'Vì sao chị ấy muốn lên mạng mua vé?', options: [['这里没票了', 'zhèlǐ méi piào le'], ['网上的票更多', 'wǎngshang de piào gèng duō'], ['网上更便宜', 'wǎngshang gèng piányi']], answer: 2 },
       ],
     },
   },
@@ -1308,12 +1308,12 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '今天是几月几号？', vi: 'Hôm nay là ngày mấy tháng mấy?', options: ['七月二十八号', '八月十七号', '八月二十七号'], answer: 2 },
-        { prompt: '刘明给王一雪买了什么礼物？', vi: 'Lưu Minh đã mua quà gì cho Vương Nhất Tuyết?', options: ['手表', '手机', '书包'], answer: 0 },
+        { prompt: '今天是（ ）。', pinyin: 'Jīntiān shì ( ).', vi: 'Hôm nay là ( ).', options: [['七月二十八号', 'qī yuè èrshí bā hào'], ['八月十七号', 'bā yuè shí qī hào'], ['八月二十七号', 'bā yuè èrshí qī hào']], answer: 2 },
+        { prompt: '刘明送给王一雪的礼物是（ ）。', pinyin: 'Liú Míng sòng gěi Wáng Yīxuě de lǐwù shì ( ).', vi: 'Món quà Lưu Minh tặng Nhất Tuyết là ( ).', options: [['手表', 'shǒubiǎo'], ['手机', 'shǒujī'], ['书包', 'shūbāo']], answer: 0 },
       ],
       reading: [
-        { prompt: '刘明为什么点很多菜？', vi: 'Vì sao Lưu Minh gọi nhiều món ăn?', options: ['朋友要来', '今天是王一雪的生日', '今天菜很便宜'], answer: 1 },
-        { prompt: '王一雪记得今天是自己的生日吗？', vi: 'Vương Nhất Tuyết có nhớ hôm nay là sinh nhật mình không?', options: ['忘了', '一直记得'], answer: 0 },
+        { prompt: '刘明为什么点很多菜？', pinyin: 'Liú Míng wèishénme diǎn hěn duō cài?', vi: 'Vì sao Lưu Minh gọi nhiều món ăn?', options: [['朋友要来', 'péngyou yào lái'], ['今天是王一雪的生日', 'jīntiān shì Wáng Yīxuě de shēngrì'], ['今天菜很便宜', 'jīntiān cài hěn piányi']], answer: 1 },
+        { prompt: '王一雪记得今天是自己的生日吗？', pinyin: 'Wáng Yīxuě jìde jīntiān shì zìjǐ de shēngrì ma?', vi: 'Vương Nhất Tuyết có nhớ hôm nay là sinh nhật mình không?', options: [['忘了', 'wàng le'], ['一直记得', 'yìzhí jìde']], answer: 0 },
       ],
     },
   },
@@ -1373,12 +1373,12 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['hsk2-l8-v12', 'hsk2-l8-v13', 'hsk2-l8-v14'],
     activities: {
       listening: [
-        { prompt: '丈夫忘了妻子的生日。', vi: 'Người chồng quên sinh nhật của vợ.', options: ['对', '错'], answer: 1 },
-        { prompt: '妻子给丈夫买了一块手表。', vi: 'Người vợ mua tặng chồng một chiếc đồng hồ.', options: ['对', '错'], answer: 1 },
+        { prompt: '（ ）忘了今天是妻子的生日。', pinyin: '( ) wàng le jīntiān shì qīzi de shēngrì.', vi: '( ) quên hôm nay là sinh nhật của người vợ.', options: [['丈夫', 'zhàngfu'], ['妻子自己', 'qīzi zìjǐ'], ['夫妻俩都', 'fūqī liǎ dōu']], answer: 1 },
+        { prompt: '丈夫给妻子买了（ ）。', pinyin: 'Zhàngfu gěi qīzi mǎi le ( ).', vi: 'Người chồng mua cho vợ ( ).', options: [['一件衣服', 'yí jiàn yīfu'], ['一块手表', 'yí kuài shǒubiǎo'], ['一部手机', 'yí bù shǒujī']], answer: 1 },
       ],
       reading: [
-        { prompt: '妻子忘了什么？', vi: 'Người vợ đã quên điều gì?', options: ['自己的生日', '丈夫的生日', '电影的时间'], answer: 0 },
-        { prompt: '丈夫没请妻子做什么？', vi: 'Người chồng không mời vợ làm gì?', options: ['去看电影', '去饭馆吃饭', '去唱歌'], answer: 2 },
+        { prompt: '妻子忘了什么？', pinyin: 'Qīzi wàng le shénme?', vi: 'Người vợ đã quên điều gì?', options: [['自己的生日', 'zìjǐ de shēngrì'], ['丈夫的生日', 'zhàngfu de shēngrì'], ['电影的时间', 'diànyǐng de shíjiān']], answer: 0 },
+        { prompt: '丈夫没请妻子做什么？', pinyin: 'Zhàngfu méi qǐng qīzi zuò shénme?', vi: 'Người chồng không mời vợ làm gì?', options: [['去看电影', 'qù kàn diànyǐng'], ['去饭馆吃饭', 'qù fànguǎn chīfàn'], ['去唱歌', 'qù chànggē']], answer: 2 },
       ],
     },
   },

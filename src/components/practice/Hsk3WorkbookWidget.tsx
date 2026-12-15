@@ -1,6 +1,5 @@
 'use client';
 
-import AnswerHint from './AnswerHint';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Hsk3WorkbookLessonData } from '../../data/hsk3WorkbookTypes';
@@ -374,7 +373,6 @@ export default function Hsk3WorkbookWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                   {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       {q.lines.map((l, idx) => (
@@ -448,7 +446,6 @@ export default function Hsk3WorkbookWidget({
                         </button>
                       ))}
                     </div>
-                    <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                     {showTranscript && (
                       <div className="tb-wb-transcript-box">
                         {q.lines.map((l, idx) => (
@@ -572,7 +569,6 @@ export default function Hsk3WorkbookWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -640,15 +636,6 @@ export default function Hsk3WorkbookWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}>
-                    <strong>{q.correctKey}</strong>
-                    {q.lines.map((line, index) => (
-                      <div key={index}>
-                        {showPinyin && <div className="tb-ex-py">{line.pinyin}</div>}
-                        {showMeaning && <div className="tb-ex-vi">{line.vi}</div>}
-                      </div>
-                    ))}
-                  </AnswerHint>
                 </div>
               );
             })}
@@ -716,7 +703,6 @@ export default function Hsk3WorkbookWidget({
                       </button>
                     ))}
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -803,11 +789,6 @@ export default function Hsk3WorkbookWidget({
                       {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
-                  <AnswerHint key={writeSubmitted ? 'review' : 'practice'}>
-                    <strong lang="zh-CN">{q.answerChar}</strong>
-                    {showPinyin && <p className="tb-ex-py">{q.fullPinyin}</p>}
-                    {showMeaning && <p className="tb-ex-vi">{q.meaningVi}</p>}
-                  </AnswerHint>
                 </div>
               );
             })}
@@ -848,15 +829,6 @@ export default function Hsk3WorkbookWidget({
                     aria-label={`Đặt câu câu ${q.num} với từ ${q.givenWord}`}
                     onChange={(e) => setWriteSentenceInputs((prev) => ({ ...prev, [q.num]: e.target.value }))}
                   />
-                  <AnswerHint key={writeSubmitted ? 'review' : 'practice'}>
-                    <div className="tb-wb-transcript-box">
-                      <p lang="zh-CN" style={{ margin: 0 }}>
-                        {q.sampleSentenceZh}
-                      </p>
-                      {showPinyin && <p className="tb-ex-py" style={{ margin: '2px 0 0' }}>{q.sampleSentencePinyin}</p>}
-                      {showMeaning && <p className="tb-ex-vi" style={{ margin: '2px 0 0' }}>{q.sampleSentenceVi}</p>}
-                    </div>
-                  </AnswerHint>
                 </div>
               </div>
             ))}

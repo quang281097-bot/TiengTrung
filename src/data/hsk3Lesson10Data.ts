@@ -1607,13 +1607,13 @@ export const HSK3_L10_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '同学让刘小雪做什么？', vi: 'Bạn cùng lớp nhờ Tiểu Tuyết làm gì?', options: ['帮忙写作业', '借一本书', '介绍学习方法'], answer: 2 },
-        { prompt: '同学听了刘小雪的学习方法后，有什么打算？', vi: 'Nghe xong, bạn ấy định làm gì?', options: ['不再记笔记', '认真记笔记', '少做作业'], answer: 1 },
+        { prompt: '同学请刘小雪（ ）。', pinyin: 'Tóngxué qǐng Liú Xiǎoxuě ( ).', vi: 'Bạn cùng lớp nhờ Lưu Tiểu Tuyết ( ).', options: [['帮忙写作业', 'bāngmáng xiě zuòyè'], ['借一本书', 'jiè yì běn shū'], ['介绍学习方法', 'jièshào xuéxí fāngfǎ']], answer: 2 },
+        { prompt: '听了刘小雪的介绍，同学打算（ ）。', pinyin: 'Tīng le Liú Xiǎoxuě de jièshào, tóngxué dǎsuàn ( ).', vi: 'Sau khi nghe Lưu Tiểu Tuyết chia sẻ, bạn cùng lớp dự định ( ).', options: [['不再记笔记', 'bú zài jì bǐjì'], ['认真记笔记', 'rènzhēn jì bǐjì'], ['少做作业', 'shǎo zuò zuòyè']], answer: 1 },
       ],
       reading: [
-        { prompt: '刘小雪的数学为什么越来越好？', vi: 'Vì sao Tiểu Tuyết học toán ngày càng tốt?', options: ['只看答案', '每天去办公室', '认真听课、记笔记'], answer: 2 },
-        { prompt: '刘小雪觉得老师写在黑板上的题重要吗？', vi: 'Tiểu Tuyết thấy bài thầy cô viết lên bảng có quan trọng không?', options: ['不重要', '都很重要'], answer: 1 },
-        { prompt: '刘小雪的同学打算怎么做？为什么？', vi: 'Bạn ấy định thử cách nào? Vì sao?', options: ['不写作业，早点睡觉', '换座位，看清黑板', '试着记笔记，提高成绩'], answer: 2 },
+        { prompt: '刘小雪的数学为什么越来越好？', pinyin: 'Liú Xiǎoxuě de shùxué wèishénme yuèláiyuè hǎo?', vi: 'Vì sao Tiểu Tuyết học toán ngày càng tốt?', options: [['只看答案', 'zhǐ kàn dá’àn'], ['每天去办公室', 'měitiān qù bàngōngshì'], ['认真听课、记笔记', 'rènzhēn tīngkè, jì bǐjì']], answer: 2 },
+        { prompt: '刘小雪觉得老师写在黑板上的题重要吗？', pinyin: 'Liú Xiǎoxuě juéde lǎoshī xiě zài hēibǎn shàng de tí zhòngyào ma?', vi: 'Tiểu Tuyết thấy bài thầy cô viết lên bảng có quan trọng không?', options: [['不重要', 'bú zhòngyào'], ['都很重要', 'dōu hěn zhòngyào']], answer: 1 },
+        { prompt: '刘小雪的同学打算怎么做？为什么？', pinyin: 'Liú Xiǎoxuě de tóngxué dǎsuàn zěnme zuò? Wèishénme?', vi: 'Bạn ấy định thử cách nào? Vì sao?', options: [['不写作业，早点睡觉', 'bù xiě zuòyè, zǎo diǎn shuìjiào'], ['换座位，看清黑板', 'huàn zuò wèi, kàn qīng hēibǎn'], ['试着记笔记，提高成绩', 'shì zhe jì bǐjì, tígāo chéngjì']], answer: 2 },
       ],
     },
   },
@@ -1738,13 +1738,13 @@ export const HSK3_L10_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '刘小雪觉得昨天的考试怎么样？', vi: 'Tiểu Tuyết thấy kỳ thi hôm qua thế nào?', options: ['数学特别简单', '历史有点儿难', '外语太难了'], answer: 1 },
-        { prompt: '关于那几个外语题，可以知道什么？', vi: 'Họ định làm gì với mấy câu ngoại ngữ đó?', options: ['已经做完了', '去问老师', '不打算做了'], answer: 1 },
+        { prompt: '说到昨天的考试，刘小雪觉得（ ）。', pinyin: 'Shuō dào zuótiān de kǎoshì, Liú Xiǎoxuě juéde ( ).', vi: 'Về bài thi hôm qua, Lưu Tiểu Tuyết thấy ( ).', options: [['数学特别简单', 'shùxué tèbié jiǎndān'], ['历史有点儿难', 'lìshǐ yǒudiǎnr nán'], ['外语太难了', 'wàiyǔ tài nán le']], answer: 1 },
+        { prompt: '那几道外语题，他们打算（ ）。', pinyin: 'Nà jǐ dào wàiyǔ tí, tāmen dǎsuàn ( ).', vi: 'Với mấy câu ngoại ngữ đó, họ định ( ).', options: [['自己做完', 'zìjǐ zuòwán'], ['去问老师', 'qù wèn lǎoshī'], ['先不做', 'xiān bú zuò']], answer: 1 },
       ],
       reading: [
-        { prompt: '明天还有什么考试？', vi: 'Ngày mai còn thi môn gì?', options: ['历史', '外语', '数学'], answer: 1 },
-        { prompt: '同学要问刘小雪什么问题？', vi: 'Bạn cùng lớp hỏi Tiểu Tuyết về điều gì?', options: ['历史考试', '数学笔记', '外语作业'], answer: 2 },
-        { prompt: '刘小雪和同学为什么一起去办公室？', vi: 'Vì sao cả hai cùng đến văn phòng?', options: ['几个题都不会，想问李老师', '要去还书', '要去请假'], answer: 0 },
+        { prompt: '明天还有什么考试？', pinyin: 'Míngtiān háiyǒu shénme kǎoshì?', vi: 'Ngày mai còn thi môn gì?', options: [['历史', 'lìshǐ'], ['外语', 'wàiyǔ'], ['数学', 'shùxué']], answer: 1 },
+        { prompt: '同学要问刘小雪什么问题？', pinyin: 'Tóngxué yào wèn Liú Xiǎoxuě shénme wèntí?', vi: 'Bạn cùng lớp hỏi Tiểu Tuyết về điều gì?', options: [['历史考试', 'lìshǐ kǎoshì'], ['数学笔记', 'shùxué bǐjì'], ['外语作业', 'wàiyǔ zuòyè']], answer: 2 },
+        { prompt: '刘小雪和同学为什么一起去办公室？', pinyin: 'Liú Xiǎoxuě hé tóngxué wèishénme yìqǐ qù bàngōngshì?', vi: 'Vì sao cả hai cùng đến văn phòng?', options: [['几个题都不会，想问李老师', 'jǐ ge tí dōu bú huì, xiǎng wèn Lǐ lǎoshī'], ['要去还书', 'yào qù huán shū'], ['要去请假', 'yào qù qǐngjià']], answer: 0 },
       ],
     },
   },
@@ -1866,13 +1866,13 @@ export const HSK3_L10_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '他们的问题在书上第几页？', vi: 'Câu hỏi của họ ở trang mấy?', options: ['第五页', '第十页', '第三页'], answer: 0 },
-        { prompt: '李老师讲完，刘小雪和同学听懂了吗？', vi: 'Sau khi cô Lý giảng, cả hai đã hiểu chưa?', options: ['都没懂', '都明白了', '只有小雪懂了'], answer: 1 },
+        { prompt: '他们的问题在书的（ ）。', pinyin: 'Tāmen de wèntí zài shū de ( ).', vi: 'Câu hỏi của họ nằm ở ( ) của sách.', options: [['第五页', 'dì wǔ yè'], ['第十页', 'dì shí yè'], ['第三页', 'dì sān yè']], answer: 0 },
+        { prompt: '李老师讲完以后，刘小雪和同学（ ）。', pinyin: 'Lǐ lǎoshī jiǎng wán yǐhòu, Liú Xiǎoxuě hé tóngxué ( ).', vi: 'Sau khi giáo viên Lý giảng xong, Lưu Tiểu Tuyết và bạn cùng lớp ( ).', options: [['都没听懂', 'dōu méi tīng dǒng'], ['都明白了', 'dōu míngbai le'], ['还想再听一遍', 'hái xiǎng zài tīng yí biàn']], answer: 1 },
       ],
       reading: [
-        { prompt: '刘小雪的同学听明白了吗？', vi: 'Bạn cùng lớp của Tiểu Tuyết đã hiểu chưa?', options: ['听懂了', '没听懂'], answer: 0 },
-        { prompt: '李老师上课的时候讲过这几句话吗？', vi: 'Cô Lý đã giảng những câu này trên lớp chưa?', options: ['讲过', '没讲过'], answer: 0 },
-        { prompt: '李老师为什么给他们一本书？', vi: 'Vì sao cô Lý đưa cho hai bạn một cuốn sách?', options: ['送给他们当礼物', '让他们回家做练习', '让他们交给别的老师'], answer: 1 },
+        { prompt: '刘小雪的同学听明白了吗？', pinyin: 'Liú Xiǎoxuě de tóngxué tīng míngbai le ma?', vi: 'Bạn cùng lớp của Tiểu Tuyết đã hiểu chưa?', options: [['听懂了', 'tīng dǒng le'], ['没听懂', 'méi tīng dǒng']], answer: 0 },
+        { prompt: '李老师上课的时候讲过这几句话吗？', pinyin: 'Lǐ lǎoshī shàngkè de shíhou jiǎngguo zhè jǐ jù huà ma?', vi: 'Cô Lý đã giảng những câu này trên lớp chưa?', options: [['讲过', 'jiǎngguo'], ['没讲过', 'méi jiǎngguo']], answer: 0 },
+        { prompt: '李老师为什么给他们一本书？', pinyin: 'Lǐ lǎoshī wèishénme gěi tāmen yì běn shū?', vi: 'Vì sao cô Lý đưa cho hai bạn một cuốn sách?', options: [['送给他们当礼物', 'sòng gěi tāmen dāng lǐwù'], ['让他们回家做练习', 'ràng tāmen huíjiā zuò liànxí'], ['让他们交给别的老师', 'ràng tāmen jiāo gěi biéde lǎoshī']], answer: 1 },
       ],
     },
   },
@@ -1928,8 +1928,8 @@ export const HSK3_L10_TEXT_SLIDES: Hsk3TextSlide[] = [
     vocabIds: ['hsk3-l10-v25', 'hsk3-l10-v26', 'hsk3-l10-v27', 'hsk3-l10-v28'],
     activities: {
       listening: [
-        { prompt: '刘小雪现在读几年级？', vi: 'Tiểu Tuyết đang học lớp mấy?', options: ['小学六年级', '初中二年级', '高中一年级'], answer: 1 },
-        { prompt: '在白家月的影响下，刘小雪喜欢做什么了？', vi: 'Nhờ ảnh hưởng của Gia Nguyệt, Tiểu Tuyết thích làm gì?', options: ['拍照', '画画', '唱歌'], answer: 0 },
+        { prompt: '刘小雪现在读（ ）。', pinyin: 'Liú Xiǎoxuě xiànzài dú ( ).', vi: 'Lưu Tiểu Tuyết hiện học ( ).', options: [['小学六年级', 'xiǎoxué liù niánjí'], ['初中二年级', 'chūzhōng èr niánjí'], ['高中一年级', 'gāozhōng yī niánjí']], answer: 1 },
+        { prompt: '受白家月的影响，刘小雪喜欢上了（ ）。', pinyin: 'Shòu Bái Jiāyuè de yǐngxiǎng, Liú Xiǎoxuě xǐhuan shàng le ( ).', vi: 'Do ảnh hưởng của Bạch Gia Nguyệt, Lưu Tiểu Tuyết bắt đầu thích ( ).', options: [['拍照', 'pāizhào'], ['画画', 'huàhuà'], ['唱歌', 'chànggē']], answer: 0 },
       ],
       reading: [
       ],

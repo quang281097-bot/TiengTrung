@@ -710,13 +710,13 @@ export const HSK3_L4_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一飞和杨同乐在说什么？', vi: 'Nhất Phi và Đồng Lạc đang bàn chuyện gì?', options: ['晚饭吃什么', '周末买什么', '假期做什么'], answer: 2 },
-        { prompt: '杨同乐觉得草原怎么样？', vi: 'Đồng Lạc thấy thảo nguyên thế nào?', options: ['太冷了', '没意思', '很有意思'], answer: 2 },
+        { prompt: '王一飞和杨同乐在商量（ ）。', pinyin: 'Wáng Yīfēi hé Yáng Tónglè zài shāng liáng ( ).', vi: 'Vương Nhất Phi và Dương Đồng Lạc đang bàn xem ( ).', options: [['晚饭吃什么', 'wǎnfàn chī shénme'], ['周末买什么', 'zhōumò mǎi shénme'], ['假期做什么', 'jiàqī zuò shénme']], answer: 2 },
+        { prompt: '杨同乐觉得草原（ ）。', pinyin: 'Yáng Tónglè juéde cǎoyuán ( ).', vi: 'Dương Đồng Lạc thấy thảo nguyên ( ).', options: [['太冷了', 'tài lěng le'], ['没意思', 'méi yìsi'], ['很有意思', 'hěn yǒuyìsi']], answer: 2 },
       ],
       reading: [
-        { prompt: '王一飞为什么不想去海边？', vi: 'Vì sao Nhất Phi không muốn đi biển?', options: ['现在有点儿冷', '离家太远', '不喜欢海'], answer: 0 },
-        { prompt: '王一飞为什么觉得去草原好？', vi: 'Vì sao Nhất Phi thích ý tưởng đi thảo nguyên?', options: ['想去游泳', '好久没骑马了', '想学开车'], answer: 1 },
-        { prompt: '他们在草原上可以做什么？', vi: 'Họ có thể làm gì trên thảo nguyên?', options: ['游泳、吃鱼', '坐船、看海', '骑马、吃羊肉、看月亮'], answer: 2 },
+        { prompt: '王一飞为什么不想去海边？', pinyin: 'Wáng Yīfēi wèishénme bù xiǎng qù hǎibiān?', vi: 'Vì sao Nhất Phi không muốn đi biển?', options: [['现在有点儿冷', 'xiànzài yǒudiǎnr lěng'], ['离家太远', 'lí jiā tài yuǎn'], ['不喜欢海', 'bù xǐhuan hǎi']], answer: 0 },
+        { prompt: '王一飞为什么觉得去草原好？', pinyin: 'Wáng Yīfēi wèishénme juéde qù cǎoyuán hǎo?', vi: 'Vì sao Nhất Phi thích ý tưởng đi thảo nguyên?', options: [['想去游泳', 'xiǎng qù yóuyǒng'], ['好久没骑马了', 'hǎojiǔ méi qímǎ le'], ['想学开车', 'xiǎng xué kāichē']], answer: 1 },
+        { prompt: '他们在草原上可以做什么？', pinyin: 'Tāmen zài cǎoyuán shàng kěyǐ zuò shénme?', vi: 'Họ có thể làm gì trên thảo nguyên?', options: [['游泳、吃鱼', 'yóuyǒng, chī yú'], ['坐船、看海', 'zuòchuán, kàn hǎi'], ['骑马、吃羊肉、看月亮', 'qímǎ, chī yángròu, kàn yuèliang']], answer: 2 },
       ],
     },
   },
@@ -840,13 +840,13 @@ export const HSK3_L4_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一飞觉得这次出去玩要带什么东西？', vi: 'Nhất Phi nghĩ nên mang gì theo?', options: ['很多衣服', '新买的相机', '旧手机'], answer: 1 },
-        { prompt: '杨同乐现在去做什么？', vi: 'Đồng Lạc giờ đi làm gì?', options: ['买机票', '选宾馆', '准备行李'], answer: 2 },
+        { prompt: '王一飞觉得这次出去玩要带（ ）。', pinyin: 'Wáng Yīfēi juéde zhè cì chūqù wán yào dài ( ).', vi: 'Vương Nhất Phi thấy chuyến đi này cần mang theo ( ).', options: [['很多衣服', 'hěn duō yīfu'], ['新买的相机', 'xīn mǎi de xiàngjī'], ['旧手机', 'jiù shǒujī']], answer: 1 },
+        { prompt: '杨同乐现在要去（ ）。', pinyin: 'Yáng Tónglè xiànzài yào qù ( ).', vi: 'Bây giờ Dương Đồng Lạc sẽ đi ( ).', options: [['买机票', 'mǎi jīpiào'], ['选宾馆', 'xuǎn bīnguǎn'], ['准备行李', 'zhǔnbèi xíngli']], answer: 2 },
       ],
       reading: [
-        { prompt: '他们什么时候坐飞机出去玩？', vi: 'Họ bay khi nào?', options: ['星期六上午十点一刻', '星期六下午三点', '星期天上午十点'], answer: 0 },
-        { prompt: '王一飞选的宾馆怎么样？', vi: 'Khách sạn Nhất Phi chọn có gì đặc biệt?', options: ['出门就能看见牛羊', '就在海边', '在机场里'], answer: 0 },
-        { prompt: '杨同乐说一定不会忘带什么？', vi: 'Đồng Lạc nói chắc chắn sẽ nhớ mang gì?', options: ['相机', '电脑', '雨伞'], answer: 0 },
+        { prompt: '他们什么时候坐飞机出去玩？', pinyin: 'Tāmen shénme shíhou zuò fēijī chūqù wán?', vi: 'Họ bay khi nào?', options: [['星期六上午十点一刻', 'xīngqīliù shàngwǔ shí diǎn yí kè'], ['星期六下午三点', 'xīngqīliù xiàwǔ sān diǎn'], ['星期天上午十点', 'xīngqītiān shàngwǔ shí diǎn']], answer: 0 },
+        { prompt: '王一飞选的宾馆怎么样？', pinyin: 'Wáng Yīfēi xuǎn de bīnguǎn zěnmeyàng?', vi: 'Khách sạn Nhất Phi chọn có gì đặc biệt?', options: [['出门就能看见牛羊', 'chūmén jiù néng kànjiàn niú yáng'], ['就在海边', 'jiù zài hǎibiān'], ['在机场里', 'zài jīchǎng lǐ']], answer: 0 },
+        { prompt: '杨同乐说一定不会忘带什么？', pinyin: 'Yáng Tónglè shuō yídìng bú huì wàng dài shénme?', vi: 'Đồng Lạc nói chắc chắn sẽ nhớ mang gì?', options: [['相机', 'xiàngjī'], ['电脑', 'diànnǎo'], ['雨伞', 'yǔsǎn']], answer: 0 },
       ],
     },
   },
@@ -974,13 +974,13 @@ export const HSK3_L4_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '小李是谁？', vi: 'Tiểu Lý là ai?', options: ['宾馆的经理', '他们的司机', '同乐的同学'], answer: 1 },
-        { prompt: '他们到宾馆后先做什么？', vi: 'Đến khách sạn họ làm gì trước?', options: ['休息', '吃晚饭', '骑马'], answer: 0 },
+        { prompt: '小李是（ ）。', pinyin: 'Xiǎo Lǐ shì ( ).', vi: 'Tiểu Lý là ( ).', options: [['宾馆的经理', 'bīnguǎn de jīnglǐ'], ['他们的司机', 'tāmen de sījī'], ['同乐的同学', 'Tónglè de tóngxué']], answer: 1 },
+        { prompt: '他们到宾馆后先（ ）。', pinyin: 'Tāmen dào bīnguǎn hòu xiān ( ).', vi: 'Đến khách sạn, việc đầu tiên họ làm là ( ).', options: [['休息', 'xiūxi'], ['吃晚饭', 'chī wǎnfàn'], ['骑马', 'qímǎ']], answer: 0 },
       ],
       reading: [
-        { prompt: '他们为什么到晚了？', vi: 'Vì sao họ đến muộn?', options: ['飞机晚点了', '走错路了', '起床晚了'], answer: 0 },
-        { prompt: '他们有几个行李箱？', vi: 'Họ có mấy chiếc va li?', options: ['两个', '三个', '一个'], answer: 2 },
-        { prompt: '宾馆离机场远吗？', vi: 'Khách sạn có xa sân bay không?', options: ['不远，半小时就到', '很远，要三个小时'], answer: 0 },
+        { prompt: '他们为什么到晚了？', pinyin: 'Tāmen wèishénme dào wǎn le?', vi: 'Vì sao họ đến muộn?', options: [['飞机晚点了', 'fēijī wǎndiǎn le'], ['走错路了', 'zǒucuò lù le'], ['起床晚了', 'qǐchuáng wǎn le']], answer: 0 },
+        { prompt: '他们有几个行李箱？', pinyin: 'Tāmen yǒu jǐ ge xínglixiāng?', vi: 'Họ có mấy chiếc va li?', options: [['两个', 'liǎng ge'], ['三个', 'sān ge'], ['一个', 'yí ge']], answer: 2 },
+        { prompt: '宾馆离机场远吗？', pinyin: 'Bīnguǎn lí jīchǎng yuǎn ma?', vi: 'Khách sạn có xa sân bay không?', options: [['不远，半小时就到', 'bù yuǎn, bàn xiǎoshí jiù dào'], ['很远，要三个小时', 'hěn yuǎn, yào sān ge xiǎoshí']], answer: 0 },
       ],
     },
   },
@@ -1038,13 +1038,13 @@ export const HSK3_L4_TEXT_SLIDES: Hsk3TextSlide[] = [
     vocabIds: ['hsk3-l4-v25', 'hsk3-l4-v26', 'hsk3-l4-v27'],
     activities: {
       listening: [
-        { prompt: '飞机晚点后，司机做什么了？', vi: 'Chuyến bay trễ, tài xế đã làm gì?', options: ['先回宾馆了', '去吃晚饭了', '一直在机场等'], answer: 2 },
-        { prompt: '他们是什么时候到的？', vi: 'Họ đến lúc nào?', options: ['早上', '中午', '晚上'], answer: 2 },
+        { prompt: '飞机晚点了，司机（ ）。', pinyin: 'Fēijī wǎndiǎn le, sījī ( ).', vi: 'Máy bay đến muộn, tài xế ( ).', options: [['先回宾馆了', 'xiān huí bīnguǎn le'], ['去吃晚饭了', 'qù chī wǎnfàn le'], ['一直在机场等', 'yìzhí zài jīchǎng děng']], answer: 2 },
+        { prompt: '他们是（ ）到的。', pinyin: 'Tāmen shì ( ) dào de.', vi: 'Họ đến vào ( ).', options: [['早上', 'zǎoshang'], ['中午', 'zhōng wǔ'], ['晚上', 'wǎnshang']], answer: 2 },
       ],
       reading: [
-        { prompt: '他们是怎么去宾馆的？', vi: 'Họ đi đến khách sạn bằng cách nào?', options: ['坐小李的车', '坐地铁', '坐公交车'], answer: 0 },
-        { prompt: '王一飞为什么觉得小李很热情？', vi: 'Vì sao Nhất Phi thấy Tiểu Lý nhiệt tình?', options: ['送了机票', '请他们骑马', '介绍了很多东西，还准备了水果'], answer: 2 },
-        { prompt: '宾馆的房间怎么样？', vi: 'Phòng khách sạn thế nào?', options: ['又大又干净', '很小但干净', '很大但不干净'], answer: 0 },
+        { prompt: '他们是怎么去宾馆的？', pinyin: 'Tāmen shì zěnme qù bīnguǎn de?', vi: 'Họ đi đến khách sạn bằng cách nào?', options: [['坐小李的车', 'zuò Xiǎo Lǐ de chē'], ['坐地铁', 'zuò dìtiě'], ['坐公交车', 'zuò gōngjiāochē']], answer: 0 },
+        { prompt: '王一飞为什么觉得小李很热情？', pinyin: 'Wáng Yīfēi wèishénme juéde Xiǎo Lǐ hěn rèqíng?', vi: 'Vì sao Nhất Phi thấy Tiểu Lý nhiệt tình?', options: [['送了机票', 'sòng le jīpiào'], ['请他们骑马', 'qǐng tāmen qímǎ'], ['介绍了很多东西，还准备了水果', 'jièshào le hěn duō dōngxi, hái zhǔnbèi le shuǐguǒ']], answer: 2 },
+        { prompt: '宾馆的房间怎么样？', pinyin: 'Bīnguǎn de fángjiān zěnmeyàng?', vi: 'Phòng khách sạn thế nào?', options: [['又大又干净', 'yòu dà yòu gānjìng'], ['很小但干净', 'hěn xiǎo dàn gānjìng'], ['很大但不干净', 'hěn dà dàn bù gānjìng']], answer: 0 },
       ],
     },
   },

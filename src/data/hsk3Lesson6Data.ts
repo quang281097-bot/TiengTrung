@@ -694,13 +694,13 @@ export const HSK3_L6_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '李文和白家月打算怎么去上海？', vi: 'Hai người định đến Thượng Hải bằng gì?', options: ['坐飞机', '开车', '坐高铁'], answer: 2 },
-        { prompt: '李文觉得高铁怎么样？', vi: 'Lý Văn thấy tàu cao tốc thế nào?', options: ['很慢', '又快又舒服', '不方便'], answer: 1 },
+        { prompt: '李文和白家月打算（ ）去上海。', pinyin: 'Lǐ Wén hé Bái Jiāyuè dǎsuàn ( ) qù Shànghǎi.', vi: 'Lý Văn và Bạch Gia Nguyệt định ( ) đến Thượng Hải.', options: [['坐飞机', 'zuò fēijī'], ['开车', 'kāichē'], ['坐高铁', 'zuò gāotiě']], answer: 2 },
+        { prompt: '李文觉得高铁（ ）。', pinyin: 'Lǐ Wén juéde gāotiě ( ).', vi: 'Lý Văn thấy tàu cao tốc ( ).', options: [['很慢', 'hěn màn'], ['又快又舒服', 'yòu kuài yòu shūfu'], ['不方便', 'bù fāngbiàn']], answer: 1 },
       ],
       reading: [
-        { prompt: '李文和白家月打算去哪个城市？', vi: 'Họ định đến thành phố nào?', options: ['南京', '上海', '西安'], answer: 1 },
-        { prompt: '白家月为什么想坐高铁？', vi: 'Vì sao Gia Nguyệt muốn đi tàu cao tốc?', options: ['机票卖完了', '汽车太慢了', '以前没坐过'], answer: 2 },
-        { prompt: '他们打算怎么买高铁票？', vi: 'Họ định mua vé bằng cách nào?', options: ['去车站买', '打电话买', '用手机软件'], answer: 2 },
+        { prompt: '李文和白家月打算去哪个城市？', pinyin: 'Lǐ Wén hé Bái Jiāyuè dǎsuàn qù nǎge chéngshì?', vi: 'Họ định đến thành phố nào?', options: [['南京', 'Nánjīng'], ['上海', 'Shànghǎi'], ['西安', 'Xī’ān']], answer: 1 },
+        { prompt: '白家月为什么想坐高铁？', pinyin: 'Bái Jiāyuè wèishénme xiǎng zuò gāotiě?', vi: 'Vì sao Gia Nguyệt muốn đi tàu cao tốc?', options: [['机票卖完了', 'jīpiào mài wán le'], ['汽车太慢了', 'qì chē tài màn le'], ['以前没坐过', 'yǐqián méi zuòguo']], answer: 2 },
+        { prompt: '他们打算怎么买高铁票？', pinyin: 'Tāmen dǎsuàn zěnme mǎi gāotiěpiào?', vi: 'Họ định mua vé bằng cách nào?', options: [['去车站买', 'qù chēzhàn mǎi'], ['打电话买', 'dǎ diànhuà mǎi'], ['用手机软件', 'yòng shǒujī ruǎn jiàn']], answer: 2 },
       ],
     },
   },
@@ -812,13 +812,13 @@ export const HSK3_L6_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '李文和白家月现在在哪儿？', vi: 'Lý Văn và Gia Nguyệt hiện ở đâu?', options: ['在高铁上', '在地铁站', '在刘明的车上'], answer: 2 },
-        { prompt: '如果没走错，他们什么时候到？', vi: 'Nếu không đi nhầm, khi nào họ đã tới nơi?', options: ['一个小时前', '二十分钟前', '五分钟前'], answer: 1 },
+        { prompt: '李文和白家月现在（ ）。', pinyin: 'Lǐ Wén hé Bái Jiāyuè xiànzài ( ).', vi: 'Lý Văn và Bạch Gia Nguyệt hiện ( ).', options: [['在高铁上', 'zài gāotiě shàng'], ['在地铁站', 'zài dìtiězhàn'], ['在刘明的车上', 'zài Liú Míng de chē shàng']], answer: 2 },
+        { prompt: '如果没走错路，他们（ ）就到了。', pinyin: 'Rúguǒ méi zǒucuò lù, tāmen ( ) jiù dào le.', vi: 'Nếu không đi nhầm đường, họ đã đến nơi từ ( ).', options: [['一个小时前', 'yí ge xiǎoshí qián'], ['二十分钟前', 'èrshí fēnzhōng qián'], ['五分钟前', 'wǔ fēnzhōng qián']], answer: 1 },
       ],
       reading: [
-        { prompt: '刘明为什么说“应该不会迟到”？', vi: 'Vì sao Lưu Minh nghĩ họ sẽ không muộn?', options: ['快到车站了，还有一个小时', '高铁晚点了', '这条路没有车'], answer: 0 },
-        { prompt: '白家月觉得这条路有什么问题？', vi: 'Gia Nguyệt thấy đường này có vấn đề gì?', options: ['路太窄', '没有路灯', '车和红绿灯都多'], answer: 2 },
-        { prompt: '刘明为什么今天走了这条路？', vi: 'Vì sao hôm nay Lưu Minh đi đường này?', options: ['这条路最近', '别的路不能走', '一着急走错了'], answer: 2 },
+        { prompt: '刘明为什么说“应该不会迟到”？', pinyin: 'Liú Míng wèishénme shuō “yīnggāi bú huì chídào”?', vi: 'Vì sao Lưu Minh nghĩ họ sẽ không muộn?', options: [['快到车站了，还有一个小时', 'kuài dào chēzhàn le, háiyǒu yí ge xiǎoshí'], ['高铁晚点了', 'gāotiě wǎndiǎn le'], ['这条路没有车', 'zhè tiáo lù méiyǒu chē']], answer: 0 },
+        { prompt: '白家月觉得这条路有什么问题？', pinyin: 'Bái Jiāyuè juéde zhè tiáo lù yǒu shénme wèntí?', vi: 'Gia Nguyệt thấy đường này có vấn đề gì?', options: [['路太窄', 'lù tài zhǎi'], ['没有路灯', 'méiyǒu lù dēng'], ['车和红绿灯都多', 'chē hé hóng-lǜdēng dōu duō']], answer: 2 },
+        { prompt: '刘明为什么今天走了这条路？', pinyin: 'Liú Míng wèishénme jīntiān zǒu le zhè tiáo lù?', vi: 'Vì sao hôm nay Lưu Minh đi đường này?', options: [['这条路最近', 'zhè tiáo lù zuìjìn'], ['别的路不能走', 'biéde lù bù néng zǒu'], ['一着急走错了', 'yī zháojí zǒucuò le']], answer: 2 },
       ],
     },
   },
@@ -939,13 +939,13 @@ export const HSK3_L6_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '常用的东西李文放在哪里？', vi: 'Lý Văn để đồ thường dùng ở đâu?', options: ['行李箱里', '包里', '车上'], answer: 1 },
-        { prompt: '他们在哪里检票进站？', vi: 'Họ soát vé ở đâu?', options: ['一层检票口', '三层服务台', '二层检票口'], answer: 2 },
+        { prompt: '李文把常用的东西放在（ ）。', pinyin: 'Lǐ Wén bǎ cháng yòng de dōngxi fàng zài ( ).', vi: 'Lý Văn để những đồ thường dùng ở ( ).', options: [['行李箱里', 'xínglixiāng lǐ'], ['包里', 'bāo lǐ'], ['车上', 'chē shàng']], answer: 1 },
+        { prompt: '他们在（ ）检票进站。', pinyin: 'Tāmen zài ( ) jiǎnpiào jìnzhàn.', vi: 'Họ soát vé vào ga tại ( ).', options: [['一层检票口', 'yì céng jiǎnpiàokǒu'], ['三层服务台', 'sān céng fúwùtái'], ['二层检票口', 'èr céng jiǎnpiàokǒu']], answer: 2 },
       ],
       reading: [
-        { prompt: '白家月为什么要用充电宝？', vi: 'Vì sao Gia Nguyệt cần pin dự phòng?', options: ['手机没电了', '电脑没电了', '耳机没电了'], answer: 2 },
-        { prompt: '他们怎么检票进站？', vi: 'Họ soát vé vào ga bằng cách nào?', options: ['用纸票', '打电话', '刷护照'], answer: 2 },
-        { prompt: '他们怎么去检票口？', vi: 'Họ lên cửa soát vé bằng cách nào?', options: ['走楼梯', '坐车', '坐电梯'], answer: 2 },
+        { prompt: '白家月为什么要用充电宝？', pinyin: 'Bái Jiāyuè wèishénme yào yòng chōngdiànbǎo?', vi: 'Vì sao Gia Nguyệt cần pin dự phòng?', options: [['手机没电了', 'shǒujī méi diàn le'], ['电脑没电了', 'diànnǎo méi diàn le'], ['耳机没电了', 'ěrjī méi diàn le']], answer: 2 },
+        { prompt: '他们怎么检票进站？', pinyin: 'Tāmen zěnme jiǎnpiào jìnzhàn?', vi: 'Họ soát vé vào ga bằng cách nào?', options: [['用纸票', 'yòng zhǐ piào'], ['打电话', 'dǎ diànhuà'], ['刷护照', 'shuā hùzhào']], answer: 2 },
+        { prompt: '他们怎么去检票口？', pinyin: 'Tāmen zěnme qù jiǎnpiàokǒu?', vi: 'Họ lên cửa soát vé bằng cách nào?', options: [['走楼梯', 'zǒu lóutī'], ['坐车', 'zuò chē'], ['坐电梯', 'zuò diàntī']], answer: 2 },
       ],
     },
   },
@@ -1008,13 +1008,13 @@ export const HSK3_L6_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '白家月觉得坐高铁怎么样？', vi: 'Gia Nguyệt cảm thấy đi tàu cao tốc thế nào?', options: ['太吵了', '很舒服', '很累'], answer: 1 },
-        { prompt: '喜欢坐高铁的人多不多？', vi: 'Có nhiều người thích đi tàu cao tốc không?', options: ['越来越少', '一直很少', '越来越多'], answer: 2 },
+        { prompt: '白家月觉得坐高铁（ ）。', pinyin: 'Bái Jiāyuè juéde zuò gāotiě ( ).', vi: 'Bạch Gia Nguyệt thấy đi tàu cao tốc ( ).', options: [['太吵了', 'tài chǎo le'], ['很舒服', 'hěn shūfu'], ['很累', 'hěn lèi']], answer: 1 },
+        { prompt: '喜欢坐高铁的人（ ）。', pinyin: 'Xǐhuan zuò gāotiě de rén ( ).', vi: 'Số người thích đi tàu cao tốc ( ).', options: [['越来越少', 'yuèláiyuè shǎo'], ['一直很少', 'yìzhí hěn shǎo'], ['越来越多', 'yuèláiyuè duō']], answer: 2 },
       ],
       reading: [
-        { prompt: '白家月是怎么去上海的？', vi: 'Gia Nguyệt đến Thượng Hải bằng gì?', options: ['坐飞机', '坐高铁', '坐汽车'], answer: 1 },
-        { prompt: '高铁上怎么点外卖？', vi: 'Gọi đồ ăn trên tàu cao tốc thế nào?', options: ['下车自己去买', '只能上车前买', '选好车站和吃的，等人送来'], answer: 2 },
-        { prompt: '白家月想带谁坐高铁？', vi: 'Gia Nguyệt muốn đưa ai đi tàu cao tốc?', options: ['爸爸妈妈', '老师', '同学'], answer: 0 },
+        { prompt: '白家月是怎么去上海的？', pinyin: 'Bái Jiāyuè shì zěnme qù Shànghǎi de?', vi: 'Gia Nguyệt đến Thượng Hải bằng gì?', options: [['坐飞机', 'zuò fēijī'], ['坐高铁', 'zuò gāotiě'], ['坐汽车', 'zuò qì chē']], answer: 1 },
+        { prompt: '高铁上怎么点外卖？', pinyin: 'Gāotiě shàng zěnme diǎn wàimài?', vi: 'Gọi đồ ăn trên tàu cao tốc thế nào?', options: [['下车自己去买', 'xiàchē zìjǐ qù mǎi'], ['只能上车前买', 'zhǐ néng shàng chē qián mǎi'], ['选好车站和吃的，等人送来', 'xuǎnhǎo chēzhàn hé chīde, děng rén sòng lái']], answer: 2 },
+        { prompt: '白家月想带谁坐高铁？', pinyin: 'Bái Jiāyuè xiǎng dài shéi zuò gāotiě?', vi: 'Gia Nguyệt muốn đưa ai đi tàu cao tốc?', options: [['爸爸妈妈', 'bàba māma'], ['老师', 'lǎoshī'], ['同学', 'tóngxué']], answer: 0 },
       ],
     },
   },

@@ -2,95 +2,63 @@
 
 import type { PassageActivities } from '../../data/hsk2Types';
 import Icon from '../ui/Icon';
-import QuizQuestion from './QuizQuestion';
+import TextbookChoiceExercise, { type ChoiceProgress } from './TextbookChoiceExercise';
 import styles from './PassageQuiz.module.css';
 
-type Part = 'listening' | 'reading';
-type Answers = Partial<Record<Part, Record<number, number>>>;
+type Answers = Partial<Record<'listening' | 'reading', ChoiceProgress>>;
 export type LessonPassageAnswers = Record<number, Answers>;
 
 export default function PassageQuiz({
-  activities, answers = {}, onChange, narrative, showMeaning, playing, onPlay,
+  activities, answers = {}, onChange, narrative, showPinyin, showMeaning, audioTrackLabel, playing, onPlay,
 }: {
   activities: PassageActivities;
   answers?: Answers;
   onChange: (answers: Answers) => void;
   narrative: boolean;
+  showPinyin: boolean;
   showMeaning: boolean;
+  audioTrackLabel: string;
   playing: boolean;
   onPlay: () => void;
 }) {
-  const { discussion } = activities;
-  const trueFalse = activities.listening[0].options[0] === '对';
-  const listeningHint = trueFalse
-    ? 'Nghe hai lần rồi chọn đúng (对) hoặc sai (错).'
-    : 'Nghe hai lần rồi chọn đáp án đúng cho mỗi câu.';
-  const readingHint = narrative
-    ? 'Đọc to bài khóa rồi chọn đáp án đúng.'
-    : 'Phân vai đọc hội thoại rồi chọn đáp án đúng.';
-
-  function renderPart(part: Part) {
-    const questions = activities[part];
-    if (!questions.length) return null;
-
-    const listening = part === 'listening';
-    const title = listening ? 'Nghe hiểu' : 'Đọc hiểu';
-    const choices = answers[part] ?? {};
-    const count = Object.keys(choices).length;
-    const score = questions.filter((q, i) => choices[i] === q.answer).length;
-
-    return (
-      <section className={styles.part} aria-label={title}>
-        <div className={styles.header}>
-          <h3>
-            <Icon name={listening ? 'headphones' : 'book'} size={20} />
-            {title}
-          </h3>
-          <span className={styles.score} role="status">
-            {count === questions.length
-              ? `Đúng ${score}/${questions.length} câu`
-              : `Đã chọn ${count}/${questions.length} câu`}
-          </span>
-          <div className={styles.actions}>
-            {listening && (
-              <button type="button" onClick={onPlay}>
-                <Icon name={playing ? 'stop' : 'volume'} size={16} />
-                {playing ? 'Tạm dừng' : 'Nghe lại'}
-              </button>
-            )}
-            <button type="button" disabled={!count} aria-label={`Làm lại phần ${title.toLowerCase()}`}
-              onClick={() => onChange({ ...answers, [part]: {} })}>
-              <Icon name="rotate" size={16} />
-              Làm lại
-            </button>
-          </div>
-        </div>
-        <p className={styles.hint}>{listening ? listeningHint : readingHint}</p>
-        {questions.map((question, index) => (
-          <QuizQuestion
-            answerHint
-            key={question.prompt}
-            index={index}
-            question={question}
-            lang="zh-CN"
-            translation={showMeaning ? question.vi : undefined}
-            selected={choices[index]}
-            onSelect={choice => onChange({ ...answers, [part]: { ...choices, [index]: choice } })}
-          />
-        ))}
-      </section>
-    );
-  }
+  const { listening, reading, discussion } = activities;
 
   return (
     <div className={styles.quiz}>
-      {renderPart('listening')}
-      {renderPart('reading')}
+      <TextbookChoiceExercise
+        title="Nghe hiểu"
+        instructionZh={narrative ? '听两遍课文，选择正确答案。' : '听两遍对话，选择正确答案。'}
+        instructionVi={narrative
+          ? 'Nghe bài khóa hai lần và chọn đáp án đúng.'
+          : 'Nghe hội thoại hai lần và chọn đáp án đúng.'}
+        questions={listening}
+        showPinyin={showPinyin}
+        showMeaning={showMeaning}
+        audioTrackLabel={audioTrackLabel}
+        playing={playing}
+        onPlay={onPlay}
+        progress={answers.listening}
+        onChange={progress => onChange({ ...answers, listening: progress })}
+      />
+      {reading.length > 0 && (
+        <TextbookChoiceExercise
+          title="Đọc hiểu"
+          instructionZh={narrative ? '朗读课文，选择正确答案。' : '分角色朗读对话，选择正确答案。'}
+          instructionVi={narrative
+            ? 'Đọc to bài khóa rồi chọn đáp án đúng.'
+            : 'Phân vai đọc hội thoại rồi chọn đáp án đúng.'}
+          questions={reading}
+          showPinyin={showPinyin}
+          showMeaning={showMeaning}
+          progress={answers.reading}
+          onChange={progress => onChange({ ...answers, reading: progress })}
+        />
+      )}
       {discussion && (
-        <section className={styles.part} aria-label="Thảo luận">
+        <section className={styles.discussion} aria-label="Thảo luận">
           <h3><Icon name="chat" size={20} />Thảo luận</h3>
           <strong lang="zh-CN">{discussion.zh}</strong>
-          {showMeaning && <p className={styles.hint}>{discussion.vi}</p>}
+          {showMeaning && <p>{discussion.vi}</p>}
         </section>
       )}
     </div>

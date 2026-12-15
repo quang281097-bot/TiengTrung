@@ -680,13 +680,13 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '白家月下午要帮李文做什么？', vi: 'Chiều nay Gia Nguyệt giúp Lý Văn làm gì?', options: ['买词典', '还词典', '找校园卡'], answer: 1 },
-        { prompt: '白家月是怎么知道《名人的故事》这本书的？', vi: 'Vì sao Gia Nguyệt biết cuốn Chuyện danh nhân?', options: ['她有一本', '老师介绍过', '她写了这本书'], answer: 0 },
+        { prompt: '下午白家月要帮李文（ ）。', pinyin: 'Xiàwǔ Bái Jiāyuè yào bāng Lǐ Wén ( ).', vi: 'Chiều nay Bạch Gia Nguyệt sẽ giúp Lý Văn ( ).', options: [['买词典', 'mǎi cídiǎn'], ['还词典', 'huán cídiǎn'], ['找校园卡', 'zhǎo xiàoyuánkǎ']], answer: 1 },
+        { prompt: '白家月知道《名人的故事》，因为（ ）。', pinyin: 'Bái Jiāyuè zhīdào 《míngrén de gùshi》, yīnwèi ( ).', vi: 'Bạch Gia Nguyệt biết cuốn “Chuyện danh nhân” vì ( ).', options: [['她有一本', 'tā yǒu yì běn'], ['老师介绍过', 'lǎoshī jièshào guò'], ['她写了这本书', 'tā xiě le zhè běn shū']], answer: 0 },
       ],
       reading: [
-        { prompt: '李文请白家月帮他借什么书？', vi: 'Lý Văn nhờ mượn sách gì?', options: ['《名人的故事》', '《中国历史》', '《我的学校》'], answer: 0 },
-        { prompt: '李文为什么没借到这本书？', vi: 'Vì sao Lý Văn chưa mượn được?', options: ['图书馆没开门', '他忘了书名', '被别人借走了'], answer: 2 },
-        { prompt: '李文把书名写在哪儿了？', vi: 'Lý Văn viết tên sách ở đâu?', options: ['纸上', '手机上', '黑板上'], answer: 0 },
+        { prompt: '李文请白家月帮他借什么书？', pinyin: 'Lǐ Wén qǐng Bái Jiāyuè bāng tā jiè shénme shū?', vi: 'Lý Văn nhờ mượn sách gì?', options: [['《名人的故事》', '《míngrén de gùshi》'], ['《中国历史》', '《Zhōngguó lìshǐ》'], ['《我的学校》', '《wǒ de xuéxiào》']], answer: 0 },
+        { prompt: '李文为什么没借到这本书？', pinyin: 'Lǐ Wén wèishénme méi jiè dào zhè běn shū?', vi: 'Vì sao Lý Văn chưa mượn được?', options: [['图书馆没开门', 'túshūguǎn méi kāimén'], ['他忘了书名', 'tā wàng le shūmíng'], ['被别人借走了', 'bèi biérén jièzǒu le']], answer: 2 },
+        { prompt: '李文把书名写在哪儿了？', pinyin: 'Lǐ Wén bǎ shūmíng xiě zài nǎr le?', vi: 'Lý Văn viết tên sách ở đâu?', options: [['纸上', 'zhǐ shàng'], ['手机上', 'shǒujī shàng'], ['黑板上', 'hēibǎn shàng']], answer: 0 },
       ],
     },
   },
@@ -810,13 +810,13 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '下课以后白家月要做什么？', vi: 'Tan học Gia Nguyệt định làm gì trước?', options: ['去图书馆', '去吃饭', '回家睡觉'], answer: 0 },
-        { prompt: '安妮觉得进不去图书馆可以怎么做？', vi: 'An Ni gợi ý làm gì nếu không vào được thư viện?', options: ['去书店买书', '上网找电子书', '借别人的卡'], answer: 1 },
+        { prompt: '下课以后，白家月要（ ）。', pinyin: 'Xiàkè yǐhòu, Bái Jiāyuè yào ( ).', vi: 'Tan học, Bạch Gia Nguyệt sẽ ( ).', options: [['去图书馆', 'qù túshūguǎn'], ['去吃饭', 'qù chīfàn'], ['回家睡觉', 'huíjiā shuìjiào']], answer: 0 },
+        { prompt: '安妮觉得，进不去图书馆可以（ ）。', pinyin: 'Ānnī juéde, jìn bú qù túshūguǎn kěyǐ ( ).', vi: 'An Ni thấy nếu không vào được thư viện thì có thể ( ).', options: [['去书店买书', 'qù shū diàn mǎi shū'], ['上网找电子书', 'shàngwǎng zhǎo diànzǐshū'], ['借别人的卡', 'jiè biérén de kǎ']], answer: 1 },
       ],
       reading: [
-        { prompt: '下课以后安妮要做什么？', vi: 'Tan học An Ni định làm gì?', options: ['看中文报纸', '游泳', '还词典'], answer: 0 },
-        { prompt: '白家月为什么不能进图书馆？', vi: 'Vì sao Gia Nguyệt không vào được thư viện?', options: ['校园卡不见了', '图书馆关门了', '忘带护照'], answer: 0 },
-        { prompt: '白家月觉得校园卡可能在哪儿？', vi: 'Gia Nguyệt nghĩ thẻ có thể ở đâu?', options: ['家里', '游泳馆', '图书馆'], answer: 0 },
+        { prompt: '下课以后安妮要做什么？', pinyin: 'Xiàkè yǐhòu Ānnī yào zuò shénme?', vi: 'Tan học An Ni định làm gì?', options: [['看中文报纸', 'kàn Zhōngwén bàozhǐ'], ['游泳', 'yóuyǒng'], ['还词典', 'huán cídiǎn']], answer: 0 },
+        { prompt: '白家月为什么不能进图书馆？', pinyin: 'Bái Jiāyuè wèishénme bù néng jìn túshūguǎn?', vi: 'Vì sao Gia Nguyệt không vào được thư viện?', options: [['校园卡不见了', 'xiàoyuánkǎ bújiàn le'], ['图书馆关门了', 'túshūguǎn guānmén le'], ['忘带护照', 'wàng dài hùzhào']], answer: 0 },
+        { prompt: '白家月觉得校园卡可能在哪儿？', pinyin: 'Bái Jiāyuè juéde xiàoyuánkǎ kěnéng zài nǎr?', vi: 'Gia Nguyệt nghĩ thẻ có thể ở đâu?', options: [['家里', 'jiālǐ'], ['游泳馆', 'yóuyǒng guǎn'], ['图书馆', 'túshūguǎn']], answer: 0 },
       ],
     },
   },
@@ -931,13 +931,13 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '李文和白家月在说什么？', vi: 'Lý Văn và Gia Nguyệt nói chuyện gì?', options: ['学校的晚会', '学校的比赛', '图书馆的活动'], answer: 0 },
-        { prompt: '李文想怎么表演节目？', vi: 'Lý Văn muốn biểu diễn thế nào?', options: ['一个人跳舞', '和老师讲故事', '找人一起唱歌'], answer: 2 },
+        { prompt: '李文和白家月在说（ ）。', pinyin: 'Lǐ Wén hé Bái Jiāyuè zài shuō ( ).', vi: 'Lý Văn và Bạch Gia Nguyệt đang nói về ( ).', options: [['学校的晚会', 'xuéxiào de wǎnhuì'], ['学校的比赛', 'xuéxiào de bǐsài'], ['图书馆的活动', 'túshūguǎn de huó dòng']], answer: 0 },
+        { prompt: '表演节目的时候，李文想（ ）。', pinyin: 'Biǎoyǎn jiémù dì shíhou, Lǐ Wén xiǎng ( ).', vi: 'Khi biểu diễn, Lý Văn muốn ( ).', options: [['一个人跳舞', 'yí ge rén tiàowǔ'], ['和老师讲故事', 'hé lǎoshī jiǎng gùshi'], ['找人一起唱歌', 'zhǎo rén yìqǐ chànggē']], answer: 2 },
       ],
       reading: [
-        { prompt: '白家月要在晚会上做什么？', vi: 'Gia Nguyệt sẽ làm gì ở đêm hội?', options: ['给大家拍照', '和几个女生表演节目', '介绍校长'], answer: 1 },
-        { prompt: '李文为什么紧张？', vi: 'Vì sao Lý Văn hồi hộp?', options: ['忘了歌词', '要在很多人面前表演', '第一次来学校'], answer: 1 },
-        { prompt: '听说李文有点儿紧张，白家月是怎么说的？', vi: 'Gia Nguyệt động viên Lý Văn thế nào?', options: ['别参加了', '你要相信自己', '换一个节目吧'], answer: 1 },
+        { prompt: '白家月要在晚会上做什么？', pinyin: 'Bái Jiāyuè yào zài wǎnhuì shàng zuò shénme?', vi: 'Gia Nguyệt sẽ làm gì ở đêm hội?', options: [['给大家拍照', 'gěi dàjiā pāizhào'], ['和几个女生表演节目', 'hé jǐ ge nǚshēng biǎoyǎn jiémù'], ['介绍校长', 'jièshào xiàozhǎng']], answer: 1 },
+        { prompt: '李文为什么紧张？', pinyin: 'Lǐ Wén wèishénme jǐnzhāng?', vi: 'Vì sao Lý Văn hồi hộp?', options: [['忘了歌词', 'wàng le gē cí'], ['要在很多人面前表演', 'yào zài hěn duō rén miànqián biǎoyǎn'], ['第一次来学校', 'dì yī cì lái xuéxiào']], answer: 1 },
+        { prompt: '听说李文有点儿紧张，白家月是怎么说的？', pinyin: 'Tīngshuō Lǐ Wén yǒudiǎnr jǐnzhāng, Bái Jiāyuè shì zěnme shuō de?', vi: 'Gia Nguyệt động viên Lý Văn thế nào?', options: [['别参加了', 'bié cānjiā le'], ['你要相信自己', 'nǐ yào xiāngxìn zìjǐ'], ['换一个节目吧', 'huàn yí ge jiémù ba']], answer: 1 },
       ],
     },
   },
@@ -1010,13 +1010,13 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '昨天的晚会谁表演节目了？', vi: 'Ai đã biểu diễn trong đêm hội hôm qua?', options: ['只有留学生', '只有老师', '每个班的同学'], answer: 2 },
-        { prompt: '白家月为什么累坏了？', vi: 'Vì sao Gia Nguyệt mệt lả?', options: ['又唱又跳了一晚上', '一直在准备考试', '跑步跑了很久'], answer: 0 },
+        { prompt: '昨天的晚会上，（ ）表演了节目。', pinyin: 'Zuótiān de wǎnhuì shàng, ( ) biǎoyǎn le jiémù.', vi: 'Trong đêm liên hoan hôm qua, ( ) đã biểu diễn.', options: [['只有留学生', 'zhǐyǒu liúxuéshēng'], ['只有老师', 'zhǐyǒu lǎoshī'], ['每个班的同学', 'měi ge bān de tóngxué']], answer: 2 },
+        { prompt: '白家月累坏了，因为她（ ）。', pinyin: 'Bái Jiāyuè lèihuài le, yīnwèi tā ( ).', vi: 'Bạch Gia Nguyệt mệt lả vì cô ấy ( ).', options: [['又唱又跳了一晚上', 'yòu chàng yòu tiào le yì wǎnshang'], ['一直在准备考试', 'yìzhí zài zhǔnbèi kǎoshì'], ['跑步跑了很久', 'pǎobù pǎo le hěn jiǔ']], answer: 0 },
       ],
       reading: [
-        { prompt: '晚会是什么时候开始的？什么时候结束的？', vi: 'Đêm hội bắt đầu và kết thúc lúc nào?', options: ['七点开始，九点结束', '八点开始，快十二点结束', '八点开始，十点结束'], answer: 1 },
-        { prompt: '白家月最喜欢哪个节目？为什么？', vi: 'Gia Nguyệt thích tiết mục nào nhất? Vì sao?', options: ['老师唱歌，声音很好听', '同学讲故事，很有意思', '留学生跳舞，老师和校长也一起跳'], answer: 2 },
-        { prompt: '过几天白家月打算做什么？', vi: 'Vài hôm nữa Gia Nguyệt định làm gì?', options: ['再办一次晚会', '参加舞蹈比赛', '上学校网站再看一遍晚会'], answer: 2 },
+        { prompt: '晚会是什么时候开始的？什么时候结束的？', pinyin: 'Wǎnhuì shì shénme shíhou kāishǐ de? Shénme shíhou jiéshù de?', vi: 'Đêm hội bắt đầu và kết thúc lúc nào?', options: [['七点开始，九点结束', 'qī diǎn kāishǐ, jiǔ diǎn jiéshù'], ['八点开始，快十二点结束', 'bā diǎn kāishǐ, kuài shí’èr diǎn jiéshù'], ['八点开始，十点结束', 'bā diǎn kāishǐ, shí diǎn jiéshù']], answer: 1 },
+        { prompt: '白家月最喜欢哪个节目？为什么？', pinyin: 'Bái Jiāyuè zuì xǐhuan nǎge jiémù? Wèishénme?', vi: 'Gia Nguyệt thích tiết mục nào nhất? Vì sao?', options: [['老师唱歌，声音很好听', 'lǎoshī chànggē, shēngyīn hěn hǎo tīng'], ['同学讲故事，很有意思', 'tóngxué jiǎng gùshi, hěn yǒuyìsi'], ['留学生跳舞，老师和校长也一起跳', 'liúxuéshēng tiàowǔ, lǎoshī hé xiàozhǎng yě yìqǐ tiào']], answer: 2 },
+        { prompt: '过几天白家月打算做什么？', pinyin: 'Guò jǐ tiān Bái Jiāyuè dǎsuàn zuò shénme?', vi: 'Vài hôm nữa Gia Nguyệt định làm gì?', options: [['再办一次晚会', 'zài bàn yí cì wǎnhuì'], ['参加舞蹈比赛', 'cānjiā wǔ dǎo bǐsài'], ['上学校网站再看一遍晚会', 'shàngxué xiào wǎngzhàn zài kàn yí biàn wǎnhuì']], answer: 2 },
       ],
     },
   },

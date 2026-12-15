@@ -148,7 +148,6 @@
 .practice .practiceNote { margin: -8px 0 14px; color: var(--quiet); font-size: 14px; }
 .drill { background: #fff; border-radius: 12px; padding: 12px 14px; margin-top: 15px; }
 .drill p[lang] { font-size: 18px; padding: 4px 0; }
-.drill summary { color: var(--teal); font-weight: 600; cursor: pointer; }
 .returnLink { font: inherit; font-weight: 650; padding: 6px 0; color: var(--teal); border: 0; background: none; }
 .returnLink:hover { text-decoration: underline; }
 
@@ -163,7 +162,6 @@
 .exercise .actions { margin-top: 18px; color: var(--quiet); font-size: 15px; }
 .exercise button:disabled, .controls button:disabled { opacity: .55; }
 .exercise textarea { width: 100%; display: block; padding: 10px 12px; font: inherit; border: 1px solid #d8c8b3; border-radius: 10px; margin: 12px 0; resize: vertical; background: white; color: inherit; }
-.exercise summary { color: var(--teal); font-weight: 600; cursor: pointer; margin: 8px 0; }
 .photos { display: grid; gap: clamp(10px, 1.6vw, 20px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .photos:has(> div:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .photos > div { border: 1px solid var(--line); padding: 12px; border-radius: 14px; }

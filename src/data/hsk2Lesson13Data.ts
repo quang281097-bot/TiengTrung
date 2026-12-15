@@ -917,12 +917,12 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '同学们想送给王老师什么？', vi: 'Các bạn muốn tặng cô Vương gì?', options: ['花', '书', '咖啡杯'], answer: 0 },
-        { prompt: '同学们今天要去哪儿看看？', vi: 'Hôm nay các bạn định đi đâu xem thử?', options: ['书店', '花店', '学校'], answer: 1 },
+        { prompt: '同学们想送给王老师（ ）。', pinyin: 'Tóngxuémen xiǎng sòng gěi Wáng lǎoshī ( ).', vi: 'Các bạn muốn tặng cô Vương ( ).', options: [['花', 'huā'], ['书', 'shū'], ['咖啡杯', 'kāfēibēi']], answer: 0 },
+        { prompt: '他们今天要去（ ）看看。', pinyin: 'Tāmen jīntiān yào qù ( ) kànkan.', vi: 'Hôm nay họ định đến ( ) xem thử.', options: [['书店', 'shū diàn'], ['花店', 'huādiàn'], ['学校', 'xuéxiào']], answer: 1 },
       ],
       reading: [
-        { prompt: '同学们为什么爱上中文课？', vi: 'Vì sao các bạn thích học giờ tiếng Trung?', options: ['没有作业', '每天都能看电影', '王老师教得很好'], answer: 2 },
-        { prompt: '陈天中希望花店现在还有什么？', vi: 'Trần Thiên Trung hy vọng tiệm hoa vẫn còn gì?', options: ['漂亮的花', '好看的本子', '咖啡杯'], answer: 0 },
+        { prompt: '同学们为什么爱上中文课？', pinyin: 'Tóngxuémen wèishénme ài shàng Zhōngwén kè?', vi: 'Vì sao các bạn thích học giờ tiếng Trung?', options: [['没有作业', 'méiyǒu zuòyè'], ['每天都能看电影', 'měitiān dōu néng kàn diànyǐng'], ['王老师教得很好', 'Wáng lǎoshī jiāo de hěn hǎo']], answer: 2 },
+        { prompt: '陈天中希望花店现在还有什么？', pinyin: 'Chén Tiānzhōng xīwàng huādiàn xiànzài háiyǒu shénme?', vi: 'Trần Thiên Trung hy vọng tiệm hoa vẫn còn gì?', options: [['漂亮的花', 'piàoliang de huā'], ['好看的本子', 'hǎokàn de běnzi'], ['咖啡杯', 'kāfēibēi']], answer: 0 },
       ],
     },
   },
@@ -1043,12 +1043,12 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '今天的词比昨天多多少？', vi: 'Hôm nay có nhiều hơn hôm qua bao nhiêu từ mới?', options: ['五个', '二十个', '十个'], answer: 2 },
-        { prompt: '同学们写错了哪个字？', vi: 'Các bạn viết sai chữ nào?', options: ['问', '日', '间'], answer: 2 },
+        { prompt: '今天的词比昨天多了（ ）。', pinyin: 'Jīntiān de cí bǐ zuótiān duō le ( ).', vi: 'Hôm nay nhiều hơn hôm qua ( ) từ.', options: [['五个', 'wǔ ge'], ['二十个', 'èrshí ge'], ['十个', 'shí ge']], answer: 2 },
+        { prompt: '同学们把“（ ）”字写错了。', pinyin: 'Tóngxuémen bǎ “( )” zì xiěcuò le.', vi: 'Các bạn đã viết sai chữ “( )”.', options: [['问', 'wèn'], ['日', 'rì'], ['间', 'jiān']], answer: 2 },
       ],
       reading: [
-        { prompt: '王老师让同学们在哪儿写字？', vi: 'Cô Vương bảo các bạn viết chữ ở đâu?', options: ['本子上', '黑板上', '书上'], answer: 0 },
-        { prompt: '“间”比“问”多几笔？', vi: 'Chữ “间” nhiều hơn chữ “问” mấy nét?', options: ['两笔', '三笔', '一笔'], answer: 2 },
+        { prompt: '王老师让同学们在哪儿写字？', pinyin: 'Wáng lǎoshī ràng tóngxuémen zài nǎr xiě zì?', vi: 'Cô Vương bảo các bạn viết chữ ở đâu?', options: [['本子上', 'běnzi shàng'], ['黑板上', 'hēibǎn shàng'], ['书上', 'shū shàng']], answer: 0 },
+        { prompt: '“间”比“问”多几笔？', pinyin: '“jiān” bǐ “wèn” duō jǐ bǐ?', vi: 'Chữ “间” nhiều hơn chữ “问” mấy nét?', options: [['两笔', 'liǎng bǐ'], ['三笔', 'sān bǐ'], ['一笔', 'yì bǐ']], answer: 2 },
       ],
     },
   },
@@ -1185,12 +1185,12 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '这个本子是在哪儿买的？', vi: 'Quyển vở này mua ở đâu?', options: ['书店', '学校', '网上'], answer: 2 },
-        { prompt: '安妮让白家月送给她什么礼物？', vi: 'An Ni muốn Bạch Gia Nguyệt tặng quà gì?', options: ['本子', '花', '咖啡杯'], answer: 2 },
+        { prompt: '这个本子是在（ ）买的。', pinyin: 'Zhège běnzi shì zài ( ) mǎi de.', vi: 'Quyển vở này được mua ở ( ).', options: [['书店', 'shū diàn'], ['学校', 'xuéxiào'], ['网上', 'wǎngshang']], answer: 2 },
+        { prompt: '安妮想要的礼物是（ ）。', pinyin: 'Ānnī xiǎng yào de lǐwù shì ( ).', vi: 'Món quà An Ni muốn nhận là ( ).', options: [['本子', 'běnzi'], ['花', 'huā'], ['咖啡杯', 'kāfēibēi']], answer: 2 },
       ],
       reading: [
-        { prompt: '白家月觉得这个本子怎么样？', vi: 'Bạch Gia Nguyệt thấy quyển vở thế nào?', options: ['很漂亮', '不好看', '太小了'], answer: 0 },
-        { prompt: '白家月和安妮都有新年礼物了吗？', vi: 'Cả hai bạn đều có quà năm mới chưa?', options: ['都没有', '都有了', '只有安妮有'], answer: 1 },
+        { prompt: '白家月觉得这个本子怎么样？', pinyin: 'Bái Jiāyuè juéde zhège běnzi zěnmeyàng?', vi: 'Bạch Gia Nguyệt thấy quyển vở thế nào?', options: [['很漂亮', 'hěn piàoliang'], ['不好看', 'bù hǎokàn'], ['太小了', 'tài xiǎo le']], answer: 0 },
+        { prompt: '白家月和安妮都有新年礼物了吗？', pinyin: 'Bái Jiāyuè hé Ānnī dōu yǒu xīnnián lǐwù le ma?', vi: 'Cả hai bạn đều có quà năm mới chưa?', options: [['都没有', 'dōu méiyǒu'], ['都有了', 'dōu yǒu le'], ['只有安妮有', 'zhǐyǒu Ānnī yǒu']], answer: 1 },
       ],
     },
   },
@@ -1242,12 +1242,12 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['hsk2-l13-v12', 'hsk2-l13-v13'],
     activities: {
       listening: [
-        { prompt: '安妮送了白家月一个新年礼物。', vi: 'An Ni tặng Gia Nguyệt một món quà năm mới.', options: ['对', '错'], answer: 0 },
-        { prompt: '白家月送了王老师漂亮的花。', vi: 'Gia Nguyệt cùng các bạn tặng cô Vương những bông hoa đẹp.', options: ['对', '错'], answer: 0 },
+        { prompt: '安妮送给白家月（ ）。', pinyin: 'Ānnī sòng gěi Bái Jiāyuè ( ).', vi: 'An Ni tặng Gia Nguyệt ( ).', options: [['一个咖啡杯', 'yí ge kāfēibēi'], ['一张电影票', 'yì zhāng diànyǐngpiào'], ['一个新本子', 'yí ge xīn běnzi']], answer: 2 },
+        { prompt: '同学们送给王老师（ ）。', pinyin: 'Tóngxuémen sòng gěi Wáng lǎoshī ( ).', vi: 'Các bạn tặng cô Vương ( ).', options: [['一本书', 'yì běn shū'], ['漂亮的花', 'piàoliang de huā'], ['一件衣服', 'yí jiàn yīfu']], answer: 1 },
       ],
       reading: [
-        { prompt: '这个新本子贵不贵？', vi: 'Quyển vở mới này có đắt không?', options: ['比白家月的便宜', '跟白家月的一样贵', '比白家月的本子贵一点儿'], answer: 2 },
-        { prompt: '同学们为什么送王老师花？', vi: 'Vì sao các bạn tặng hoa cho cô Vương?', options: ['今天是她的生日', '她要回国了', '新年就要到了'], answer: 2 },
+        { prompt: '这个新本子贵不贵？', pinyin: 'Zhège xīn běnzi guì bu guì?', vi: 'Quyển vở mới này có đắt không?', options: [['比白家月的便宜', 'bǐ Bái Jiāyuè de piányi'], ['跟白家月的一样贵', 'gēn Bái Jiāyuè de yíyàng guì'], ['比白家月的本子贵一点儿', 'bǐ Bái Jiāyuè de běnzi guì yìdiǎnr']], answer: 2 },
+        { prompt: '同学们为什么送王老师花？', pinyin: 'Tóngxuémen wèishénme sòng Wáng lǎoshī huā?', vi: 'Vì sao các bạn tặng hoa cho cô Vương?', options: [['今天是她的生日', 'jīntiān shì tā de shēngrì'], ['她要回国了', 'tā yào huíguó le'], ['新年就要到了', 'xīnnián jiùyào dào le']], answer: 2 },
       ],
     },
   },

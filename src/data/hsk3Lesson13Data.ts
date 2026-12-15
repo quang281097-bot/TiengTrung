@@ -718,13 +718,13 @@ export const HSK3_L13_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '关于这家饭馆，可以知道什么？', vi: 'Có thể biết gì về nhà hàng này?', options: ['只做北京菜', '只卖面条', '做南方菜'], answer: 2 },
-        { prompt: '南方菜和北方菜有什么不一样？', vi: 'Món miền Nam và miền Bắc khác nhau ở đâu?', options: ['做法不同', '价格不同', '吃饭时间不同'], answer: 0 },
+        { prompt: '这家饭馆（ ）。', pinyin: 'Zhè jiā fànguǎn ( ).', vi: 'Nhà hàng này ( ).', options: [['只做北京菜', 'zhǐ zuò Běijīng cài'], ['只卖面条', 'zhǐ mài miàntiáo'], ['做南方菜', 'zuò nánfāng cài']], answer: 2 },
+        { prompt: '南方菜和北方菜的（ ）。', pinyin: 'Nánfāng cài hé běifāng cài de ( ).', vi: 'Món miền Nam và món miền Bắc có ( ).', options: [['做法不同', 'zuòfǎ bù tóng'], ['价格不同', 'jià gé bù tóng'], ['味道一样', 'wèi dào yíyàng']], answer: 0 },
       ],
       reading: [
-        { prompt: '这家饭馆什么菜做得很特别？', vi: 'Món gì ở đây được chế biến đặc biệt?', options: ['鸡肉', '鱼', '面条'], answer: 1 },
-        { prompt: '王一雪为什么要请同事去她家？', vi: 'Vì sao Nhất Tuyết mời đồng nghiệp về nhà?', options: ['儿子过生日', '自己过生日', '庆祝搬家'], answer: 0 },
-        { prompt: '王一雪打算给大家做什么菜？', vi: 'Cô ấy định nấu món vùng nào?', options: ['上海菜', '北京菜', '外国菜'], answer: 1 },
+        { prompt: '这家饭馆什么菜做得很特别？', pinyin: 'Zhè jiā fànguǎn shénme cài zuò de hěn tèbié?', vi: 'Món gì ở đây được chế biến đặc biệt?', options: [['鸡肉', 'jīròu'], ['鱼', 'yú'], ['面条', 'miàntiáo']], answer: 1 },
+        { prompt: '王一雪为什么要请同事去她家？', pinyin: 'Wáng Yīxuě wèishénme yào qǐng tóngshì qù tā jiā?', vi: 'Vì sao Nhất Tuyết mời đồng nghiệp về nhà?', options: [['儿子过生日', 'érzi guò shēngrì'], ['自己过生日', 'zìjǐ guò shēngrì'], ['庆祝搬家', 'qìng zhù bānjiā']], answer: 0 },
+        { prompt: '王一雪打算给大家做什么菜？', pinyin: 'Wáng Yīxuě dǎsuàn gěi dàjiā zuò shénme cài?', vi: 'Cô ấy định nấu món vùng nào?', options: [['上海菜', 'Shànghǎi cài'], ['北京菜', 'Běijīng cài'], ['外国菜', 'wàiguó cài']], answer: 1 },
       ],
     },
   },
@@ -842,13 +842,13 @@ export const HSK3_L13_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪和刘明在做什么？', vi: 'Nhất Tuyết và Lưu Minh đang làm gì?', options: ['打扫办公室', '去邻居家', '准备请客'], answer: 2 },
-        { prompt: '王一雪为什么很担心？', vi: 'Vì sao Nhất Tuyết lo lắng?', options: ['客人都迟到了', '冰箱坏了', '第一次请新邻居来做客'], answer: 2 },
+        { prompt: '王一雪和刘明正在（ ）。', pinyin: 'Wáng Yīxuě hé Liú Míng zhèngzài ( ).', vi: 'Vương Nhất Tuyết và Lưu Minh đang ( ).', options: [['打扫办公室', 'dǎsǎo bàngōngshì'], ['去邻居家', 'qù línjū jiā'], ['准备请客', 'zhǔnbèi qǐngkè']], answer: 2 },
+        { prompt: '王一雪很担心，因为（ ）。', pinyin: 'Wáng Yīxuě hěn dānxīn, yīnwèi ( ).', vi: 'Vương Nhất Tuyết rất lo vì ( ).', options: [['客人都迟到了', 'kèrén dōu chídào le'], ['冰箱坏了', 'bīngxiāng huài le'], ['这是第一次请新邻居来做客', 'zhè shì dì yī cì qǐng xīn línjū lái zuòkè']], answer: 2 },
       ],
       reading: [
-        { prompt: '王一雪刚才把什么拿出来了？', vi: 'Nhất Tuyết vừa lấy gì ra?', options: ['蛋糕', '饮料', '水果'], answer: 1 },
-        { prompt: '刘明把饮料和酒放在哪儿了？', vi: 'Lưu Minh để đồ uống và rượu ở đâu?', options: ['桌子上', '冰箱里', '门后面'], answer: 1 },
-        { prompt: '刘明觉得音乐的声音合适吗？', vi: 'Lưu Minh thấy âm lượng nhạc có hợp lý không?', options: ['太小了', '正合适', '太大了'], answer: 2 },
+        { prompt: '王一雪刚才把什么拿出来了？', pinyin: 'Wáng Yīxuě gāngcái bǎ shénme ná chūlái le?', vi: 'Nhất Tuyết vừa lấy gì ra?', options: [['蛋糕', 'dàngāo'], ['饮料', 'yǐnliào'], ['水果', 'shuǐguǒ']], answer: 1 },
+        { prompt: '刘明把饮料和酒放在哪儿了？', pinyin: 'Liú Míng bǎ yǐnliào hé jiǔ fàng zài nǎr le?', vi: 'Lưu Minh để đồ uống và rượu ở đâu?', options: [['桌子上', 'zhuōzi shàng'], ['冰箱里', 'bīngxiāng lǐ'], ['门后面', 'mén hòumiàn']], answer: 1 },
+        { prompt: '刘明觉得音乐的声音合适吗？', pinyin: 'Liú Míng juéde yīnyuè de shēngyīn héshì ma?', vi: 'Lưu Minh thấy âm lượng nhạc có hợp lý không?', options: [['太小了', 'tài xiǎo le'], ['正合适', 'zhèng héshì'], ['太大了', 'tài dà le']], answer: 2 },
       ],
     },
   },
@@ -970,13 +970,13 @@ export const HSK3_L13_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '朋友们为什么来王一雪家？', vi: 'Vì sao bạn bè đến nhà Nhất Tuyết?', options: ['她女儿过生日', '一起过新年', '她儿子过生日'], answer: 2 },
-        { prompt: '王一雪和朋友现在准备做什么？', vi: 'Nhất Tuyết và bạn bè chuẩn bị làm gì?', options: ['吃蛋糕', '画画', '跳舞'], answer: 0 },
+        { prompt: '朋友们来王一雪家，是因为（ ）。', pinyin: 'Péngyoumen lái Wáng Yīxuě jiā, shì yīnwèi ( ).', vi: 'Bạn bè đến nhà Vương Nhất Tuyết vì ( ).', options: [['她女儿过生日', 'tā nǚ’ér guò shēngrì'], ['大家要一起过新年', 'dàjiā yào yìqǐ guò xīnnián'], ['她儿子过生日', 'tā érzi guò shēngrì']], answer: 2 },
+        { prompt: '王一雪和朋友现在准备（ ）。', pinyin: 'Wáng Yīxuě hé péngyou xiànzài zhǔnbèi ( ).', vi: 'Vương Nhất Tuyết và các bạn đang chuẩn bị ( ).', options: [['吃蛋糕', 'chī dàngāo'], ['画画', 'huàhuà'], ['跳舞', 'tiàowǔ']], answer: 0 },
       ],
       reading: [
-        { prompt: '杨同乐送给刘小明什么礼物？', vi: 'Đồng Lạc tặng Tiểu Minh gì?', options: ['书包和本子', '画板和画笔', '相机和照片'], answer: 1 },
-        { prompt: '刘小明收到礼物后说了什么？', vi: 'Nhận quà xong Tiểu Minh nói gì?', options: ['我已经有了。', '我不喜欢画画。', '谢谢您，我可以打开吗？'], answer: 2 },
-        { prompt: '刘小明以后想做什么？', vi: 'Sau này Tiểu Minh muốn làm nghề gì?', options: ['医生', '画家', '老师'], answer: 1 },
+        { prompt: '杨同乐送给刘小明什么礼物？', pinyin: 'Yáng Tónglè sòng gěi Liú Xiǎomíng shénme lǐwù?', vi: 'Đồng Lạc tặng Tiểu Minh gì?', options: [['书包和本子', 'shūbāo hé běnzi'], ['画板和画笔', 'huàbǎn hé huàbǐ'], ['相机和照片', 'xiàngjī hé zhàopiàn']], answer: 1 },
+        { prompt: '刘小明收到礼物后说了什么？', pinyin: 'Liú Xiǎomíng shōudào lǐwù hòu shuō le shénme?', vi: 'Nhận quà xong Tiểu Minh nói gì?', options: [['我已经有了。', 'wǒ yǐjīng yǒu le.'], ['我不喜欢画画。', 'wǒ bù xǐhuan huàhuà.'], ['谢谢您，我可以打开吗？', 'xièxie nín, wǒ kěyǐ dǎkāi ma?']], answer: 2 },
+        { prompt: '刘小明以后想做什么？', pinyin: 'Liú Xiǎomíng yǐhòu xiǎng zuò shénme?', vi: 'Sau này Tiểu Minh muốn làm nghề gì?', options: [['医生', 'yīshēng'], ['画家', 'huàjiā'], ['老师', 'lǎoshī']], answer: 1 },
       ],
     },
   },
@@ -1058,13 +1058,13 @@ export const HSK3_L13_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪家的新邻居是什么人？', vi: 'Hàng xóm mới của Nhất Tuyết là ai?', options: ['两个美国学生', '一对英国夫妻', '一家北京人'], answer: 1 },
-        { prompt: '王一雪请邻居来家里做什么？', vi: 'Cô ấy mời hàng xóm sang nhà làm gì?', options: ['学习画画', '尝尝中国菜', '一起学英语'], answer: 1 },
+        { prompt: '王一雪家的新邻居是（ ）。', pinyin: 'Wáng Yīxuě jiā de xīn línjū shì ( ).', vi: 'Hàng xóm mới của Vương Nhất Tuyết là ( ).', options: [['两个美国学生', 'liǎng ge Měiguó xuésheng'], ['一对英国夫妻', 'yí duì Yīngguó fūqī'], ['一家北京人', 'yì jiā Běijīng rén']], answer: 1 },
+        { prompt: '王一雪请邻居来家里（ ）。', pinyin: 'Wáng Yīxuě qǐng línjū lái jiālǐ ( ).', vi: 'Vương Nhất Tuyết mời hàng xóm đến nhà để ( ).', options: [['学习画画', 'xuéxí huàhuà'], ['尝尝中国菜', 'chángchang Zhōngguó cài'], ['一起学英语', 'yìqǐ xué Yīngyǔ']], answer: 1 },
       ],
       reading: [
-        { prompt: '上周王一雪去邻居家做什么了？', vi: 'Tuần trước Nhất Tuyết làm gì ở nhà hàng xóm?', options: ['教孩子画画', '喝红茶、聊天儿', '一起做北京菜'], answer: 1 },
-        { prompt: '邻居家的世界地图有什么特别的？', vi: 'Bản đồ thế giới của họ có gì đặc biệt?', options: ['只有中国是红色的', '红点表示去过的地方', '没有地名'], answer: 1 },
-        { prompt: '她的邻居为什么学习中文？', vi: 'Vì sao họ học tiếng Trung?', options: ['打算当中文老师', '为了参加考试', '觉得东方文化很特别'], answer: 2 },
+        { prompt: '上周王一雪去邻居家做什么了？', pinyin: 'Shàngzhōu Wáng Yīxuě qù línjū jiā zuò shénme le?', vi: 'Tuần trước Nhất Tuyết làm gì ở nhà hàng xóm?', options: [['教孩子画画', 'jiāo háizi huàhuà'], ['喝红茶、聊天儿', 'hē hóngchá, liáotiānr'], ['一起做北京菜', 'yìqǐ zuò Běijīng cài']], answer: 1 },
+        { prompt: '邻居家的世界地图有什么特别的？', pinyin: 'Línjū jiā de shìjiè dìtú yǒu shénme tèbié de?', vi: 'Bản đồ thế giới của họ có gì đặc biệt?', options: [['只有中国是红色的', 'zhǐyǒu Zhōngguó shì hóngsè de'], ['红点表示去过的地方', 'hóngdiǎn biǎo shì qùguo de dìfang'], ['没有地名', 'méiyǒu dìmíng']], answer: 1 },
+        { prompt: '她的邻居为什么学习中文？', pinyin: 'Tā de línjū wèishénme xuéxí Zhōngwén?', vi: 'Vì sao họ học tiếng Trung?', options: [['打算当中文老师', 'dǎsuàn dāng Zhōngwén lǎoshī'], ['为了参加考试', 'wèile cānjiā kǎoshì'], ['觉得东方文化很特别', 'juéde dōngfāng wénhuà hěn tèbié']], answer: 2 },
       ],
     },
   },

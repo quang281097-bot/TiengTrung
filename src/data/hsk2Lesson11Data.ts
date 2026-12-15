@@ -782,12 +782,12 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '白家月现在在哪儿？', vi: 'Bạch Gia Nguyệt hiện đang ở đâu?', options: ['在医院', '在家', '在教室'], answer: 2 },
-        { prompt: '王一飞现在去做什么？', vi: 'Cô Vương Nhất Phi đi làm gì bây giờ?', options: ['去开车', '去买药', '去上课'], answer: 0 },
+        { prompt: '下课以后，白家月还（ ）。', pinyin: 'Xiàkè yǐhòu, Bái Jiāyuè hái ( ).', vi: 'Tan học rồi, Gia Nguyệt vẫn ( ).', options: [['在医院', 'zài yīyuàn'], ['在家', 'zài jiā'], ['在教室', 'zài jiàoshì']], answer: 2 },
+        { prompt: '王一飞现在要（ ）。', pinyin: 'Wáng Yīfēi xiànzài yào ( ).', vi: 'Bây giờ Nhất Phi định ( ).', options: [['去开车', 'qù kāichē'], ['去买药', 'qù mǎi yào'], ['去上课', 'qù shàngkè']], answer: 0 },
       ],
       reading: [
-        { prompt: '白家月为什么不回家？', vi: 'Vì sao Bạch Gia Nguyệt không về nhà?', options: ['要上课', '头疼，不太舒服', '在等李文'], answer: 1 },
-        { prompt: '白家月现在能不能动？为什么？', vi: 'Hiện tại bạn ấy có cử động được không? Vì sao?', options: ['不能，一动就疼', '能，已经好了', '不能，脚疼'], answer: 0 },
+        { prompt: '白家月为什么不回家？', pinyin: 'Bái Jiāyuè wèishénme bù huíjiā?', vi: 'Vì sao Bạch Gia Nguyệt không về nhà?', options: [['要上课', 'yào shàngkè'], ['头疼，不太舒服', 'tóu téng, bú tài shūfu'], ['在等李文', 'zài děng Lǐ Wén']], answer: 1 },
+        { prompt: '白家月现在能不能动？为什么？', pinyin: 'Bái Jiāyuè xiànzài néng bu néng dòng? Wèishénme?', vi: 'Hiện tại bạn ấy có cử động được không? Vì sao?', options: [['不能，一动就疼', 'bù néng, yí dòng jiù téng'], ['能，已经好了', 'néng, yǐjīng hǎo le'], ['不能，脚疼', 'bù néng, jiǎo téng']], answer: 0 },
       ],
     },
   },
@@ -919,12 +919,12 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一飞在做什么？', vi: 'Cô Vương Nhất Phi đang làm gì?', options: ['开车', '买药', '上课'], answer: 0 },
-        { prompt: '今天天气怎么样？', vi: 'Thời tiết hôm nay thế nào?', options: ['下大雨', '晴天', '下大雪'], answer: 2 },
+        { prompt: '王一飞正在（ ）。', pinyin: 'Wáng Yīfēi zhèngzài ( ).', vi: 'Nhất Phi đang ( ).', options: [['开车', 'kāichē'], ['买药', 'mǎi yào'], ['上课', 'shàngkè']], answer: 0 },
+        { prompt: '外面（ ）。', pinyin: 'Wàimiàn ( ).', vi: 'Thời tiết bên ngoài ( ).', options: [['下大雨', 'xià dà yǔ'], ['晴天', 'qíngtiān'], ['下大雪', 'xià dà xuě']], answer: 2 },
       ],
       reading: [
-        { prompt: '王一飞为什么要开慢一点儿？', vi: 'Vì sao cô Vương Nhất Phi phải lái chậm một chút?', options: ['车多，还下着雪', '车坏了', '找不到医院'], answer: 0 },
-        { prompt: '李文一会儿要做什么？', vi: 'Lát nữa Lý Văn định làm gì?', options: ['去看白家月', '去买车', '去上课'], answer: 0 },
+        { prompt: '王一飞为什么要开慢一点儿？', pinyin: 'Wáng Yīfēi wèishénme yào kāi màn yìdiǎnr?', vi: 'Vì sao cô Vương Nhất Phi phải lái chậm một chút?', options: [['车多，还下着雪', 'chē duō, hái xiàzhe xuě'], ['车坏了', 'chē huài le'], ['找不到医院', 'zhǎo bu dào yīyuàn']], answer: 0 },
+        { prompt: '李文一会儿要做什么？', pinyin: 'Lǐ Wén yíhuìr yào zuò shénme?', vi: 'Lát nữa Lý Văn định làm gì?', options: [['去看白家月', 'qù kàn Bái Jiāyuè'], ['去买车', 'qù mǎi chē'], ['去上课', 'qù shàngkè']], answer: 0 },
       ],
     },
   },
@@ -1066,12 +1066,12 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '白家月现在怎么样了？', vi: 'Bạch Gia Nguyệt hiện giờ thế nào rồi?', options: ['头更疼了', '腿疼了', '头没那么疼了'], answer: 2 },
-        { prompt: '王一飞现在要做什么？', vi: 'Cô Vương Nhất Phi định làm gì?', options: ['去上课', '去买药', '做中国菜'], answer: 2 },
+        { prompt: '吃完药，白家月（ ）。', pinyin: 'Chīwán yào, Bái Jiāyuè ( ).', vi: 'Uống thuốc xong, Gia Nguyệt ( ).', options: [['头更疼了', 'tóu gèng téng le'], ['腿疼了', 'tuǐ téng le'], ['头没那么疼了', 'tóu méi nàme téng le']], answer: 2 },
+        { prompt: '王一飞打算（ ）。', pinyin: 'Wáng Yīfēi dǎsuàn ( ).', vi: 'Nhất Phi định ( ).', options: [['去上课', 'qù shàngkè'], ['去买药', 'qù mǎi yào'], ['做中国菜', 'zuò Zhōngguó cài']], answer: 2 },
       ],
       reading: [
-        { prompt: '白家月为什么头不那么疼了？', vi: 'Vì sao đầu Bạch Gia Nguyệt đỡ đau hơn rồi?', options: ['睡了一天', '吃了中国菜', '吃了医生开的药'], answer: 2 },
-        { prompt: '李文让白家月做什么？', vi: 'Lý Văn khuyên Bạch Gia Nguyệt làm gì?', options: ['回学校', '好好吃饭', '去买药'], answer: 1 },
+        { prompt: '白家月为什么头不那么疼了？', pinyin: 'Bái Jiāyuè wèishénme tóu bú nàme téng le?', vi: 'Vì sao đầu Bạch Gia Nguyệt đỡ đau hơn rồi?', options: [['睡了一天', 'shuì le yì tiān'], ['吃了中国菜', 'chī le Zhōngguó cài'], ['吃了医生开的药', 'chī le yīshēng kāi de yào']], answer: 2 },
+        { prompt: '李文让白家月做什么？', pinyin: 'Lǐ Wén ràng Bái Jiāyuè zuò shénme?', vi: 'Lý Văn khuyên Bạch Gia Nguyệt làm gì?', options: [['回学校', 'huí xuéxiào'], ['好好吃饭', 'hǎohāo chīfàn'], ['去买药', 'qù mǎi yào']], answer: 1 },
       ],
     },
   },
@@ -1128,12 +1128,12 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['hsk2-l11-v13'],
     activities: {
       listening: [
-        { prompt: '这几天天气不好，所以白家月生病了。', vi: 'Mấy hôm nay thời tiết xấu nên Gia Nguyệt bị ốm.', options: ['对', '错'], answer: 1 },
-        { prompt: '因为头疼，所以白家月自己去了医院。', vi: 'Vì đau đầu nên Gia Nguyệt tự đi đến bệnh viện.', options: ['对', '错'], answer: 1 },
+        { prompt: '这几天，白家月经常（ ）。', pinyin: 'Zhè jǐ tiān, Bái Jiāyuè jīngcháng ( ).', vi: 'Mấy hôm nay Gia Nguyệt thường xuyên ( ).', options: [['腿疼', 'tuǐ téng'], ['头疼', 'tóu téng'], ['发烧', 'fāshāo']], answer: 1 },
+        { prompt: '今天下课后，（ ）送白家月去了医院。', pinyin: 'Jīntiān xiàkè hòu, ( ) sòng Bái Jiāyuè qù le yīyuàn.', vi: 'Hôm nay sau giờ học, ( ) đưa Gia Nguyệt đến bệnh viện.', options: [['李文', 'Lǐ Wén'], ['王老师', 'Wáng lǎoshī'], ['安妮', 'Ānnī']], answer: 1 },
       ],
       reading: [
-        { prompt: '白家月是在哪儿买的药？', vi: 'Gia Nguyệt mua thuốc ở đâu?', options: ['学校', '药店', '超市'], answer: 1 },
-        { prompt: '现在白家月要做什么？', vi: 'Bây giờ Gia Nguyệt định làm gì?', options: ['睡觉', '做饭', '去上课'], answer: 0 },
+        { prompt: '白家月是在哪儿买的药？', pinyin: 'Bái Jiāyuè shì zài nǎr mǎi de yào?', vi: 'Gia Nguyệt mua thuốc ở đâu?', options: [['学校', 'xuéxiào'], ['药店', 'yàodiàn'], ['超市', 'chāoshì']], answer: 1 },
+        { prompt: '现在白家月要做什么？', pinyin: 'Xiànzài Bái Jiāyuè yào zuò shénme?', vi: 'Bây giờ Gia Nguyệt định làm gì?', options: [['睡觉', 'shuìjiào'], ['做饭', 'zuòfàn'], ['去上课', 'qù shàngkè']], answer: 0 },
       ],
     },
   },

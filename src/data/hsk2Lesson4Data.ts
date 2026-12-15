@@ -1057,12 +1057,12 @@ const HSK2_L4_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     grammarPoints: [HSK2_L4_GRAMMAR_1],
     activities: {
       listening: [
-        { prompt: '王一雪和刘小雪要去哪儿看看？', vi: 'Hai mẹ con muốn đi đâu xem?', options: ['商场', '学校', '饭店'], answer: 0 },
-        { prompt: '刘小雪为什么要进去看看？', vi: 'Vì sao Tiểu Tuyết muốn vào xem?', options: ['想买条裤子', '想买个苹果', '想吃饭'], answer: 0 },
+        { prompt: '王一雪和刘小雪要去（ ）看看。', pinyin: 'Wáng Yīxuě hé Liú Xiǎoxuě yào qù ( ) kànkan.', vi: 'Nhất Tuyết và Tiểu Tuyết muốn vào ( ) xem thử.', options: [['商场', 'shāngchǎng'], ['学校', 'xuéxiào'], ['饭店', 'fàn diàn']], answer: 0 },
+        { prompt: '刘小雪要进去看看，因为她（ ）。', pinyin: 'Liú Xiǎoxuě yào jìnqù kànkan, yīnwèi tā ( ).', vi: 'Tiểu Tuyết muốn vào xem vì em ( ).', options: [['想买条裤子', 'xiǎng mǎi tiáo kùzi'], ['想买个苹果', 'xiǎng mǎi ge píngguǒ'], ['想吃饭', 'xiǎng chīfàn']], answer: 0 },
       ],
       reading: [
-        { prompt: '这家商场是新开的吗？', vi: 'Trung tâm thương mại này có phải mới mở không?', options: ['开了很多年了', '是新开的'], answer: 1 },
-        { prompt: '王一雪和刘小雪来过这家商场吗？', vi: 'Vương Nhất Tuyết và Lưu Tiểu Tuyết từng đến đây chưa?', options: ['没来过', '来过'], answer: 0 },
+        { prompt: '这家商场是新开的吗？', pinyin: 'Zhè jiā shāngchǎng shì xīn kāi de ma?', vi: 'Trung tâm thương mại này có phải mới mở không?', options: [['开了很多年了', 'kāi le hěn duō nián le'], ['是新开的', 'shì xīn kāi de']], answer: 1 },
+        { prompt: '王一雪和刘小雪来过这家商场吗？', pinyin: 'Wáng Yīxuě hé Liú Xiǎoxuě láiguo zhè jiā shāngchǎng ma?', vi: 'Vương Nhất Tuyết và Lưu Tiểu Tuyết từng đến đây chưa?', options: [['没来过', 'méi láiguo'], ['来过', 'láiguo']], answer: 0 },
       ],
     },
   },
@@ -1150,12 +1150,12 @@ const HSK2_L4_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     grammarPoints: [HSK2_L4_GRAMMAR_2],
     activities: {
       listening: [
-        { prompt: '刘小雪想买什么？', vi: 'Tiểu Tuyết muốn mua gì?', options: ['红色的裤子', '黑色的裤子', '白色的裤子'], answer: 2 },
-        { prompt: '王一雪让刘小雪试试什么？', vi: 'Mẹ bảo Tiểu Tuyết thử gì?', options: ['白色的裤子', '绿色的裤子', '红色的裤子'], answer: 2 },
+        { prompt: '刘小雪想买（ ）。', pinyin: 'Liú Xiǎoxuě xiǎng mǎi ( ).', vi: 'Tiểu Tuyết muốn mua ( ).', options: [['红色的裤子', 'hóngsè de kùzi'], ['黑色的裤子', 'hēisè de kùzi'], ['白色的裤子', 'báisè de kùzi']], answer: 2 },
+        { prompt: '妈妈让刘小雪试试（ ）。', pinyin: 'Māma ràng Liú Xiǎoxuě shìshi ( ).', vi: 'Mẹ bảo Tiểu Tuyết thử ( ).', options: [['白色的裤子', 'báisè de kùzi'], ['绿色的裤子', 'lǜsè de kùzi'], ['红色的裤子', 'hóngsè de kùzi']], answer: 2 },
       ],
       reading: [
-        { prompt: '王一雪觉得白色的裤子好看吗？', vi: 'Vương Nhất Tuyết thấy quần trắng có đẹp không?', options: ['很好看', '不太好看'], answer: 1 },
-        { prompt: '刘小雪穿过红色的裤子吗？', vi: 'Lưu Tiểu Tuyết từng mặc quần đỏ chưa?', options: ['没穿过', '穿过'], answer: 0 },
+        { prompt: '王一雪觉得白色的裤子好看吗？', pinyin: 'Wáng Yīxuě juéde báisè de kùzi hǎokàn ma?', vi: 'Vương Nhất Tuyết thấy quần trắng có đẹp không?', options: [['很好看', 'hěn hǎokàn'], ['不太好看', 'bú tài hǎokàn']], answer: 1 },
+        { prompt: '刘小雪穿过红色的裤子吗？', pinyin: 'Liú Xiǎoxuě chuānguo hóngsè de kùzi ma?', vi: 'Lưu Tiểu Tuyết từng mặc quần đỏ chưa?', options: [['没穿过', 'méi chuānguo'], ['穿过', 'chuānguo']], answer: 0 },
       ],
     },
   },
@@ -1241,12 +1241,12 @@ const HSK2_L4_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     grammarPoints: [HSK2_L4_GRAMMAR_3],
     activities: {
       listening: [
-        { prompt: '刘小雪想买什么？', vi: 'Tiểu Tuyết muốn mua gì?', options: ['手表', '书包', '手机'], answer: 1 },
-        { prompt: '王一雪和刘小雪觉得哪个好看？', vi: 'Hai mẹ con thấy cái nào đẹp?', options: ['红色的', '绿色的', '黑色的'], answer: 1 },
+        { prompt: '刘小雪想买一个新（ ）。', pinyin: 'Liú Xiǎoxuě xiǎng mǎi yí ge xīn ( ).', vi: 'Tiểu Tuyết muốn mua một chiếc ( ) mới.', options: [['手表', 'shǒubiǎo'], ['书包', 'shūbāo'], ['手机', 'shǒujī']], answer: 1 },
+        { prompt: '她们都觉得（ ）更好看。', pinyin: 'Tāmen dōu juéde ( ) gèng hǎokàn.', vi: 'Hai mẹ con đều thấy chiếc ( ) đẹp hơn.', options: [['红色的', 'hóngsè de'], ['绿色的', 'lǜsè de'], ['黑色的', 'hēisè de']], answer: 1 },
       ],
       reading: [
-        { prompt: '商场里的书包怎么样？', vi: 'Cặp sách trong trung tâm thương mại thế nào?', options: ['又多又漂亮', '很少', '都不好看'], answer: 0 },
-        { prompt: '刘小雪想买哪个书包？', vi: 'Tiểu Tuyết muốn mua chiếc nào?', options: ['黑色的', '红色的', '绿色的'], answer: 2 },
+        { prompt: '商场里的书包怎么样？', pinyin: 'Shāngchǎng lǐ de shūbāo zěnmeyàng?', vi: 'Cặp sách trong trung tâm thương mại thế nào?', options: [['又多又漂亮', 'yòu duō yòu piàoliang'], ['很少', 'hěn shǎo'], ['都不好看', 'dōu bù hǎokàn']], answer: 0 },
+        { prompt: '刘小雪想买哪个书包？', pinyin: 'Liú Xiǎoxuě xiǎng mǎi nǎge shūbāo?', vi: 'Tiểu Tuyết muốn mua chiếc nào?', options: [['黑色的', 'hēisè de'], ['红色的', 'hóngsè de'], ['绿色的', 'lǜsè de']], answer: 2 },
       ],
     },
   },
@@ -1316,12 +1316,12 @@ const HSK2_L4_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['l4-v16'],
     activities: {
       listening: [
-        { prompt: '商场里的东西不便宜。', vi: 'Đồ trong trung tâm thương mại không rẻ', options: ['对', '错'], answer: 1 },
-        { prompt: '刘小雪穿红色的裤子很好看。', vi: 'Lưu Tiểu Tuyết mặc quần đỏ rất đẹp', options: ['对', '错'], answer: 0 },
+        { prompt: '这几天商场里的东西（ ）。', pinyin: 'Zhè jǐ tiān shāngchǎng lǐ de dōngxi ( ).', vi: 'Mấy hôm nay đồ ở trung tâm thương mại ( ).', options: [['很便宜', 'hěn piányi'], ['很贵', 'hěn guì'], ['不多', 'bù duō']], answer: 0 },
+        { prompt: '刘小雪觉得自己穿红色的裤子（ ）。', pinyin: 'Liú Xiǎoxuě juéde zìjǐ chuān hóngsè de kùzi ( ).', vi: 'Tiểu Tuyết thấy mình mặc quần đỏ ( ).', options: [['不好看', 'bù hǎokàn'], ['很好看', 'hěn hǎokàn'], ['太热了', 'tài rè le']], answer: 1 },
       ],
       reading: [
-        { prompt: '刘小雪和妈妈去了哪里？', vi: 'Hai mẹ con đã đi đâu?', options: ['商场', '超市', '书店'], answer: 0 },
-        { prompt: '商场里衣服的颜色怎么样？', vi: 'Màu sắc quần áo trong đó thế nào?', options: ['只有一种', '很多', '只有两种'], answer: 1 },
+        { prompt: '刘小雪和妈妈去了哪里？', pinyin: 'Liú Xiǎoxuě hé māma qù le nǎlǐ?', vi: 'Hai mẹ con đã đi đâu?', options: [['商场', 'shāngchǎng'], ['超市', 'chāoshì'], ['书店', 'shū diàn']], answer: 0 },
+        { prompt: '商场里衣服的颜色怎么样？', pinyin: 'Shāngchǎng lǐ yīfu de yánsè zěnmeyàng?', vi: 'Màu sắc quần áo trong đó thế nào?', options: [['只有一种', 'zhǐyǒu yì zhǒng'], ['很多', 'hěn duō'], ['只有两种', 'zhǐyǒu liǎng zhǒng']], answer: 1 },
       ],
     },
   },

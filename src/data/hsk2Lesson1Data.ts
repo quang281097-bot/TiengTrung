@@ -1074,12 +1074,12 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '谁来接白家月了？', vi: 'Ai đã đến đón Bạch Gia Nguyệt?', options: ['王一飞', '王一雪', '李文'], answer: 1 },
-        { prompt: '王一飞给谁打电话了？', vi: 'Vương Nhất Phi đã gọi điện cho ai?', options: ['王一雪', '安妮', '白家月'], answer: 0 },
+        { prompt: '（ ）来接白家月了。', pinyin: '( ) lái jiē Bái Jiāyuè le.', vi: '( ) đã đến đón Bạch Gia Nguyệt.', options: [['王一飞', 'Wáng Yīfēi'], ['王一雪', 'Wáng Yīxuě'], ['李文', 'Lǐ Wén']], answer: 1 },
+        { prompt: '王一飞给（ ）打电话了。', pinyin: 'Wáng Yīfēi gěi ( ) dǎ diànhuà le.', vi: 'Vương Nhất Phi đã gọi điện cho ( ).', options: [['王一雪', 'Wáng Yīxuě'], ['安妮', 'Ānnī'], ['白家月', 'Bái Jiāyuè']], answer: 0 },
       ],
       reading: [
-        { prompt: '来北京前，白家月认识王一雪吗？', vi: 'Trước khi đến Bắc Kinh, Bạch Gia Nguyệt có quen Vương Nhất Tuyết không?', options: ['认识', '不认识'], answer: 1 },
-        { prompt: '王一雪在做什么？', vi: 'Vương Nhất Tuyết đang làm gì?', options: ['在学校上课', '在机场接学生', '在家做饭'], answer: 1 },
+        { prompt: '来北京前，白家月认识王一雪吗？', pinyin: 'Lái Běijīng qián, Bái Jiāyuè rènshi Wáng Yīxuě ma?', vi: 'Trước khi đến Bắc Kinh, Bạch Gia Nguyệt có quen Vương Nhất Tuyết không?', options: [['认识', 'rènshi'], ['不认识', 'bú rènshi']], answer: 1 },
+        { prompt: '王一雪在做什么？', pinyin: 'Wáng Yīxuě zài zuò shénme?', vi: 'Vương Nhất Tuyết đang làm gì?', options: [['在学校上课', 'zài xuéxiào shàngkè'], ['在机场接学生', 'zài jīchǎng jiē xuésheng'], ['在家做饭', 'zài jiā zuòfàn']], answer: 1 },
       ],
     },
   },
@@ -1188,12 +1188,12 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '白家月是第几次来北京？', vi: 'Bạch Gia Nguyệt đến Bắc Kinh lần thứ mấy?', options: ['第二次', '第三次', '第一次'], answer: 2 },
-        { prompt: '白家月和安妮是来北京做什么的？', vi: 'Hai bạn đến Bắc Kinh làm gì?', options: ['旅游', '工作', '学中文'], answer: 0 },
+        { prompt: '这是白家月（ ）来北京。', pinyin: 'Zhè shì Bái Jiāyuè ( ) lái Běijīng.', vi: 'Đây là ( ) Gia Nguyệt đến Bắc Kinh.', options: [['第二次', 'dì èr cì'], ['第三次', 'dì sān cì'], ['第一次', 'dì yī cì']], answer: 2 },
+        { prompt: '白家月和安妮来北京是为了（ ）。', pinyin: 'Bái Jiāyuè hé Ānnī lái Běijīng shì wèile ( ).', vi: 'Gia Nguyệt và An Ni đến Bắc Kinh để ( ).', options: [['旅游', 'lǚyóu'], ['工作', 'gōngzuò'], ['学中文', 'xué Zhōngwén']], answer: 0 },
       ],
       reading: [
-        { prompt: '王一雪这几天忙不忙？', vi: 'Mấy hôm nay Vương Nhất Tuyết có bận không?', options: ['很忙', '不忙'], answer: 1 },
-        { prompt: '白家月有事可以找谁？', vi: 'Bạch Gia Nguyệt có việc thì có thể tìm ai?', options: ['李文', '王一雪', '陈天中'], answer: 1 },
+        { prompt: '王一雪这几天忙不忙？', pinyin: 'Wáng Yīxuě zhè jǐ tiān máng bu máng?', vi: 'Mấy hôm nay Vương Nhất Tuyết có bận không?', options: [['很忙', 'hěn máng'], ['不忙', 'bù máng']], answer: 1 },
+        { prompt: '白家月有事可以找谁？', pinyin: 'Bái Jiāyuè yǒu shì kěyǐ zhǎo shéi?', vi: 'Bạch Gia Nguyệt có việc thì có thể tìm ai?', options: [['李文', 'Lǐ Wén'], ['王一雪', 'Wáng Yīxuě'], ['陈天中', 'Chén Tiānzhōng']], answer: 1 },
       ],
     },
   },
@@ -1303,12 +1303,12 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '陈天中为什么给白家月打电话？', vi: 'Vì sao Trần Thiên Trung gọi cho Bạch Gia Nguyệt?', options: ['想请她帮忙', '想去接她', '想请她吃饭'], answer: 0 },
-        { prompt: '白家月是什么时候到北京的？', vi: 'Bạch Gia Nguyệt đến Bắc Kinh khi nào?', options: ['昨天晚上', '今天早上', '今天下午'], answer: 1 },
+        { prompt: '陈天中给白家月打电话，是因为（ ）。', pinyin: 'Chén Tiānzhōng gěi Bái Jiāyuè dǎ diànhuà, shì yīnwèi ( ).', vi: 'Thiên Trung gọi điện cho Gia Nguyệt vì ( ).', options: [['想请她帮忙', 'xiǎng qǐng tā bāngmáng'], ['想去接她', 'xiǎng qù jiē tā'], ['想请她吃饭', 'xiǎng qǐng tā chīfàn']], answer: 0 },
+        { prompt: '白家月是（ ）到北京的。', pinyin: 'Bái Jiāyuè shì ( ) dào Běijīng de.', vi: 'Gia Nguyệt đến Bắc Kinh vào ( ).', options: [['昨天晚上', 'zuótiān wǎnshang'], ['今天早上', 'jīntiān zǎoshang'], ['今天下午', 'jīntiān xiàwǔ']], answer: 1 },
       ],
       reading: [
-        { prompt: '白家月现在在哪儿？', vi: 'Bạch Gia Nguyệt hiện đang ở đâu?', options: ['学校', '北京', '上海'], answer: 1 },
-        { prompt: '白家月让陈天中找谁帮忙？为什么？', vi: 'Bạch Gia Nguyệt bảo Trần Thiên Trung nhờ ai giúp? Vì sao?', options: ['李文，他还在学校', '安妮，她在学校', '王一雪，她是老师'], answer: 0 },
+        { prompt: '白家月现在在哪儿？', pinyin: 'Bái Jiāyuè xiànzài zài nǎr?', vi: 'Bạch Gia Nguyệt hiện đang ở đâu?', options: [['学校', 'xuéxiào'], ['北京', 'Běijīng'], ['上海', 'Shànghǎi']], answer: 1 },
+        { prompt: '白家月让陈天中找谁帮忙？为什么？', pinyin: 'Bái Jiāyuè ràng Chén Tiānzhōng zhǎo shéi bāngmáng? Wèishénme?', vi: 'Bạch Gia Nguyệt bảo Trần Thiên Trung nhờ ai giúp? Vì sao?', options: [['李文，他还在学校', 'Lǐ Wén, tā hái zài xuéxiào'], ['安妮，她在学校', 'Ānnī, tā zài xuéxiào'], ['王一雪，她是老师', 'Wáng Yīxuě, tā shì lǎoshī']], answer: 0 },
       ],
     },
   },
@@ -1358,12 +1358,12 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['hsk2-l1-v11', 'hsk2-l1-v12', 'hsk2-l1-v13', 'hsk2-l1-v14', 'hsk2-l1-pn1'],
     activities: {
       listening: [
-        { prompt: '王老师到北京了，是她姐姐来接的她。', vi: 'Cô Vương đến Bắc Kinh và được chị gái đón.', options: ['对', '错'], answer: 1 },
-        { prompt: '白家月现在要去饭店吃北京烤鸭。', vi: 'Gia Nguyệt sắp đi ăn vịt quay Bắc Kinh ở nhà hàng.', options: ['对', '错'], answer: 1 },
+        { prompt: '到北京以后，白家月和安妮见到了（ ）。', pinyin: 'Dào Běijīng yǐhòu, Bái Jiāyuè hé Ānnī jiàndào le ( ).', vi: 'Đến Bắc Kinh, Gia Nguyệt và An Ni đã gặp ( ).', options: [['王老师', 'Wáng lǎoshī'], ['陈天中', 'Chén Tiānzhōng'], ['王老师的姐姐', 'Wáng lǎoshī de jiějie']], answer: 2 },
+        { prompt: '白家月和安妮（ ）北京烤鸭。', pinyin: 'Bái Jiāyuè hé Ānnī ( ) Běijīng kǎoyā.', vi: 'Gia Nguyệt và An Ni ( ) vịt quay Bắc Kinh.', options: [['还没吃', 'hái méi chī'], ['不想吃', 'bù xiǎng chī'], ['已经吃了', 'yǐjīng chī le']], answer: 2 },
       ],
       reading: [
-        { prompt: '王老师的姐姐请白家月吃了什么？', vi: 'Chị gái cô Vương đã mời Gia Nguyệt ăn gì?', options: ['面条儿', '鱼', '北京烤鸭'], answer: 2 },
-        { prompt: '白家月为什么不懂王老师姐姐的意思？', vi: 'Vì sao Gia Nguyệt không hiểu ý chị gái cô Vương?', options: ['她没听见', '她的中文不太好', '她太忙了'], answer: 1 },
+        { prompt: '王老师的姐姐请白家月吃了什么？', pinyin: 'Wáng lǎoshī de jiějie qǐng Bái Jiāyuè chī le shénme?', vi: 'Chị gái cô Vương đã mời Gia Nguyệt ăn gì?', options: [['面条儿', 'miàntiáor'], ['鱼', 'yú'], ['北京烤鸭', 'Běijīng kǎoyā']], answer: 2 },
+        { prompt: '白家月为什么不懂王老师姐姐的意思？', pinyin: 'Bái Jiāyuè wèishénme bù dǒng Wáng lǎoshī jiějie de yìsi?', vi: 'Vì sao Gia Nguyệt không hiểu ý chị gái cô Vương?', options: [['她没听见', 'tā méi tīng jiàn'], ['她的中文不太好', 'tā de Zhōngwén bú tài hǎo'], ['她太忙了', 'tā tài máng le']], answer: 1 },
       ],
     },
   },

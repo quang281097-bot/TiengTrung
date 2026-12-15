@@ -751,12 +751,12 @@ const HSK2_L12_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '白家月今天什么时候有课？', vi: 'Hôm nay Bạch Gia Nguyệt có tiết lúc nào?', options: ['上午', '下午', '晚上'], answer: 1 },
-        { prompt: '北京天气怎么样？', vi: 'Thời tiết Bắc Kinh thế nào?', options: ['很热', '下大雪', '有点儿冷'], answer: 2 },
+        { prompt: '白家月今天（ ）有课。', pinyin: 'Bái Jiāyuè jīntiān ( ) yǒu kè.', vi: 'Hôm nay Gia Nguyệt có tiết vào ( ).', options: [['上午', 'shàngwǔ'], ['下午', 'xiàwǔ'], ['晚上', 'wǎnshang']], answer: 1 },
+        { prompt: '这几天北京（ ）。', pinyin: 'Zhè jǐ tiān Běijīng ( ).', vi: 'Mấy hôm nay Bắc Kinh ( ).', options: [['很热', 'hěn rè'], ['下大雪', 'xià dà xuě'], ['有点儿冷', 'yǒudiǎnr lěng']], answer: 2 },
       ],
       reading: [
-        { prompt: '白家月为什么打电话？', vi: 'Vì sao Bạch Gia Nguyệt gọi điện thoại?', options: ['想请假', '想跟王一雪说说话', '想请她吃饭'], answer: 1 },
-        { prompt: '白家月那里的天气怎么样？', vi: 'Thời tiết chỗ Bạch Gia Nguyệt thế nào?', options: ['比北京冷，正在下雪', '比北京热', '正在下雨'], answer: 0 },
+        { prompt: '白家月为什么打电话？', pinyin: 'Bái Jiāyuè wèishénme dǎ diànhuà?', vi: 'Vì sao Bạch Gia Nguyệt gọi điện thoại?', options: [['想请假', 'xiǎng qǐngjià'], ['想跟王一雪说说话', 'xiǎng gēn Wáng Yīxuě shuōshuo huà'], ['想请她吃饭', 'xiǎng qǐng tā chīfàn']], answer: 1 },
+        { prompt: '白家月那里的天气怎么样？', pinyin: 'Bái Jiāyuè nàlǐ de tiānqì zěnmeyàng?', vi: 'Thời tiết chỗ Bạch Gia Nguyệt thế nào?', options: [['比北京冷，正在下雪', 'bǐ Běijīng lěng, zhèngzài xiàxuě'], ['比北京热', 'bǐ Běijīng rè'], ['正在下雨', 'zhèngzài xià yǔ']], answer: 0 },
       ],
     },
   },
@@ -878,12 +878,12 @@ const HSK2_L12_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一飞那里的天气怎么样？', vi: 'Thời tiết chỗ Vương Nhất Phi thế nào?', options: ['下雨', '晴天', '下雪'], answer: 2 },
-        { prompt: '王一飞现在要去做什么？', vi: 'Bây giờ Vương Nhất Phi định đi làm gì?', options: ['买衣服', '去学校', '买吃的'], answer: 2 },
+        { prompt: '王一飞那边今天（ ）了。', pinyin: 'Wáng Yīfēi nàbiān jīntiān ( ) le.', vi: 'Hôm nay chỗ Nhất Phi có ( ).', options: [['下雨', 'xià yǔ'], ['晴天', 'qíngtiān'], ['下雪', 'xiàxuě']], answer: 2 },
+        { prompt: '王一飞现在要出去（ ）。', pinyin: 'Wáng Yīfēi xiànzài yào chūqù ( ).', vi: 'Bây giờ Nhất Phi định ra ngoài ( ).', options: [['买衣服', 'mǎi yīfu'], ['去学校', 'qù xuéxiào'], ['买吃的', 'mǎi chīde']], answer: 2 },
       ],
       reading: [
-        { prompt: '王一飞这几天怎么给学生们上课？', vi: 'Mấy hôm nay Vương Nhất Phi dạy học cho sinh viên bằng cách nào?', options: ['在教室里', '在网上', '在学生家'], answer: 1 },
-        { prompt: '王一雪为什么让王一飞多买点儿吃的？', vi: 'Vì sao Vương Nhất Tuyết bảo Vương Nhất Phi mua nhiều đồ ăn một chút?', options: ['朋友要来', '天气不好，可以少出去', '商店明天不开门'], answer: 1 },
+        { prompt: '王一飞这几天怎么给学生们上课？', pinyin: 'Wáng Yīfēi zhè jǐ tiān zěnme gěi xuésheng men shàngkè?', vi: 'Mấy hôm nay Vương Nhất Phi dạy học cho sinh viên bằng cách nào?', options: [['在教室里', 'zài jiàoshì lǐ'], ['在网上', 'zài wǎngshang'], ['在学生家', 'zài xuésheng jiā']], answer: 1 },
+        { prompt: '王一雪为什么让王一飞多买点儿吃的？', pinyin: 'Wáng Yīxuě wèishénme ràng Wáng Yīfēi duō mǎi diǎnr chīde?', vi: 'Vì sao Vương Nhất Tuyết bảo Vương Nhất Phi mua nhiều đồ ăn một chút?', options: [['朋友要来', 'péngyou yào lái'], ['天气不好，可以少出去', 'tiānqì bù hǎo, kěyǐ shǎo chūqù'], ['商店明天不开门', 'shāngdiàn míngtiān bù kāimén']], answer: 1 },
       ],
     },
   },
@@ -1003,12 +1003,12 @@ const HSK2_L12_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '李文找白家月做什么？', vi: 'Lý Văn tìm Bạch Gia Nguyệt để làm gì?', options: ['一起去跑步', '一起去上课', '一起去吃饭'], answer: 0 },
-        { prompt: '李文怎么去找白家月？', vi: 'Lý Văn đến tìm Bạch Gia Nguyệt bằng gì?', options: ['坐公交车', '开车', '坐地铁'], answer: 2 },
+        { prompt: '李文找白家月，是想跟她（ ）。', pinyin: 'Lǐ Wén zhǎo Bái Jiāyuè, shì xiǎng gēn tā ( ).', vi: 'Lý Văn tìm Gia Nguyệt vì muốn cùng cô ấy ( ).', options: [['一起去跑步', 'yìqǐ qù pǎobù'], ['一起去上课', 'yìqǐ qù shàngkè'], ['一起去吃饭', 'yìqǐ qù chīfàn']], answer: 0 },
+        { prompt: '李文要（ ）去找白家月。', pinyin: 'Lǐ Wén yào ( ) qù zhǎo Bái Jiāyuè.', vi: 'Lý Văn sẽ ( ) đến gặp Gia Nguyệt.', options: [['坐公交车', 'zuò gōngjiāochē'], ['开车', 'kāichē'], ['坐地铁', 'zuò dìtiě']], answer: 2 },
       ],
       reading: [
-        { prompt: '李文是从什么时候开始跑步的？', vi: 'Lý Văn bắt đầu chạy bộ từ khi nào?', options: ['上个月', '从小', '昨天'], answer: 1 },
-        { prompt: '李文和白家月在哪儿见？', vi: 'Lý Văn và Bạch Gia Nguyệt hẹn gặp nhau ở đâu?', options: ['楼下', '学校门口', '地铁站'], answer: 0 },
+        { prompt: '李文是从什么时候开始跑步的？', pinyin: 'Lǐ Wén shì cóng shénme shíhou kāishǐ pǎobù de?', vi: 'Lý Văn bắt đầu chạy bộ từ khi nào?', options: [['上个月', 'shàng ge yuè'], ['从小', 'cóngxiǎo'], ['昨天', 'zuótiān']], answer: 1 },
+        { prompt: '李文和白家月在哪儿见？', pinyin: 'Lǐ Wén hé Bái Jiāyuè zài nǎr jiàn?', vi: 'Lý Văn và Bạch Gia Nguyệt hẹn gặp nhau ở đâu?', options: [['楼下', 'lóu xià'], ['学校门口', 'xuéxiào ménkǒu'], ['地铁站', 'dìtiězhàn']], answer: 0 },
       ],
     },
   },
@@ -1077,12 +1077,12 @@ const HSK2_L12_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['zhan', 'xiaoshihou', 'hao'],
     activities: {
       listening: [
-        { prompt: '今天是个晴天，白家月去外面跑步了。', vi: 'Hôm nay trời nắng, Bạch Gia Nguyệt đã ra ngoài chạy bộ.', options: ['对', '错'], answer: 0 },
-        { prompt: '白家月很喜欢跟李文一起跑步。', vi: 'Bạch Gia Nguyệt rất thích chạy bộ cùng Lý Văn.', options: ['对', '错'], answer: 0 },
+        { prompt: '今天是个（ ），白家月出去跑步了。', pinyin: 'Jīntiān shì ge ( ), Bái Jiāyuè chūqù pǎobù le.', vi: 'Hôm nay là một ( ) nên Gia Nguyệt ra ngoài chạy bộ.', options: [['大晴天', 'dà qíngtiān'], ['阴天', 'yīntiān'], ['下雨天', 'xià yǔ tiān']], answer: 0 },
+        { prompt: '跟李文一起跑步，白家月觉得（ ）。', pinyin: 'Gēn Lǐ Wén yìqǐ pǎobù, Bái Jiāyuè juéde ( ).', vi: 'Chạy bộ cùng Lý Văn, Gia Nguyệt cảm thấy ( ).', options: [['很生气', 'hěn shēngqì'], ['很难过', 'hěn nánguò'], ['很高兴', 'hěn gāoxìng']], answer: 2 },
       ],
       reading: [
-        { prompt: '这几天白家月是怎么去学校的？', vi: 'Mấy hôm nay Bạch Gia Nguyệt đi học bằng cách nào?', options: ['走路', '打车', '坐地铁'], answer: 2 },
-        { prompt: '李文让白家月跟他去做什么？', vi: 'Lý Văn bảo Bạch Gia Nguyệt cùng đi làm gì?', options: ['跑步', '游泳', '踢足球'], answer: 0 },
+        { prompt: '这几天白家月是怎么去学校的？', pinyin: 'Zhè jǐ tiān Bái Jiāyuè shì zěnme qù xuéxiào de?', vi: 'Mấy hôm nay Bạch Gia Nguyệt đi học bằng cách nào?', options: [['走路', 'zǒulù'], ['打车', 'dǎchē'], ['坐地铁', 'zuò dìtiě']], answer: 2 },
+        { prompt: '李文让白家月跟他去做什么？', pinyin: 'Lǐ Wén ràng Bái Jiāyuè gēn tā qù zuò shénme?', vi: 'Lý Văn bảo Bạch Gia Nguyệt cùng đi làm gì?', options: [['跑步', 'pǎobù'], ['游泳', 'yóuyǒng'], ['踢足球', 'tī zúqiú']], answer: 0 },
       ],
     },
   },

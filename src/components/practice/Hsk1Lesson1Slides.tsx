@@ -1,6 +1,5 @@
 'use client';
 
-import AnswerHint from './AnswerHint';
 import type { Hsk1Picture } from '../../data/hsk1Art';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -1084,7 +1083,6 @@ export default function Hsk1Lesson1Slides({
                   lessonNumber={bundle.lessonNumber}
                   showPinyin={showPinyin}
                   showMeaning={showMeaning}
-                  speech={speech}
                 />
               )}
             </article>
@@ -1358,13 +1356,6 @@ export default function Hsk1Lesson1Slides({
                 <div>
                   <strong lang="zh-CN">{act.zh}</strong>{' '}
                   {showMeaning && <span>{act.vi}</span>}
-                  {act.suggestedAnswers && (
-                    <AnswerHint key={act.zh}>
-                      {act.suggestedAnswers.map((answer, i) => (
-                        <div key={i}>({i + 1}) <span lang="zh-CN">{answer}</span></div>
-                      ))}
-                    </AnswerHint>
-                  )}
                 </div>
               </div>
             ))}
@@ -1790,10 +1781,8 @@ export default function Hsk1Lesson1Slides({
         {lessonExtras?.classroomActivity && (
           <ClassroomActivityWidget
             activity={lessonExtras.classroomActivity}
-            lessonNumber={bundle.lessonNumber}
             showPinyin={showPinyin}
             showMeaning={showMeaning}
-            speech={speech}
           />
         )}
 
@@ -1947,7 +1936,6 @@ export default function Hsk1Lesson1Slides({
             lessonNumber={bundle.lessonNumber}
             showPinyin={showPinyin}
             showMeaning={showMeaning}
-            speech={speech}
           />
         )}
 
@@ -1991,7 +1979,7 @@ export default function Hsk1Lesson1Slides({
             <div className="lx-quiz-list">
               {quiz.map((question, idx) => (
                 <QuizQuestion
-                  answerHint
+                  showCorrectAnswer={false}
                   key={question.id}
                   index={idx}
                   question={question}
@@ -2107,12 +2095,9 @@ export default function Hsk1Lesson1Slides({
                       })}
                     </div>
                     {result && (
-                      <>
-                        <p className={result.correct ? 'tb-exercise-feedback is-correct' : 'tb-exercise-feedback is-wrong'}>
-                          {result.correct ? 'Chính xác!' : 'Chưa đúng.'}
-                        </p>
-                        <AnswerHint><span lang="zh-CN">{result.correctOptionZh}</span></AnswerHint>
-                      </>
+                      <p className={result.correct ? 'tb-exercise-feedback is-correct' : 'tb-exercise-feedback is-wrong'}>
+                        {result.correct ? 'Chính xác!' : 'Chưa đúng.'}
+                      </p>
                     )}
                   </fieldset>
                 );
@@ -2143,7 +2128,6 @@ export default function Hsk1Lesson1Slides({
                 {addedExercises.filter((item) => !item.isPublished).map((item) => (
                   <li key={item.id}>
                     <span>{item.promptVi}</span>
-                    <AnswerHint><span lang="zh-CN">{item.optionsZh[item.correctOptionIndex ?? -1] ?? 'Chưa chọn'}</span></AnswerHint>
                   </li>
                 ))}
               </ul>

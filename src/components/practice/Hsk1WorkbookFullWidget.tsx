@@ -1,6 +1,5 @@
 'use client';
 
-import AnswerHint from './AnswerHint';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Hsk1WorkbookFullLessonData } from '../../data/hsk1WorkbookFullTypes';
@@ -174,7 +173,7 @@ export default function Hsk1WorkbookFullWidget({
                   <thead>
                     <tr>
                       <th>{block.tableHeaders?.[0] ?? '词语 / 例字'}</th>
-                      <th>{block.tableHeaders?.[1] ?? '拼音 / 说明'}</th>
+                      {!block.answerColumn && <th>{block.tableHeaders?.[1] ?? '拼音 / 说明'}</th>}
                       <th>Nghe</th>
                     </tr>
                   </thead>
@@ -187,14 +186,7 @@ export default function Hsk1WorkbookFullWidget({
                             <small className="tb-wb-meaning-inline"> ({row.meaningVi})</small>
                           )}
                         </td>
-                        <td>
-                          {block.answerColumn ? (
-                            <AnswerHint>
-                              {row.col2Text}
-                              {showMeaning && row.meaningVi && <div className="tb-wb-meaning-inline">{row.meaningVi}</div>}
-                            </AnswerHint>
-                          ) : row.col2Text}
-                        </td>
+                        {!block.answerColumn && <td>{row.col2Text}</td>}
                         <td>
                           <SpeakButton
                             speech={speech}
@@ -317,7 +309,6 @@ export default function Hsk1WorkbookFullWidget({
                             );
                           })}
                         </div>
-                        <AnswerHint key={pairSubmitted ? 'review' : 'practice'}>{pair.correctOption} · {pair.correctOption === 'A' ? pair.optionA : pair.optionB}</AnswerHint>
                       </div>
                     );
                   })}
@@ -421,7 +412,6 @@ export default function Hsk1WorkbookFullWidget({
                       </button>
                     ))}
                   </div>
-                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                   {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       <p lang="zh-CN" style={{ margin: 0 }}>
@@ -491,7 +481,6 @@ export default function Hsk1WorkbookFullWidget({
                       </button>
                     ))}
                   </div>
-                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                   {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       <p lang="zh-CN" style={{ margin: 0 }}>
@@ -565,7 +554,6 @@ export default function Hsk1WorkbookFullWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                   {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       {q.lines.map((l, idx) => (
@@ -636,7 +624,6 @@ export default function Hsk1WorkbookFullWidget({
                       </button>
                     ))}
                   </div>
-                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                   {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       <p lang="zh-CN" style={{ margin: 0 }}>
@@ -757,7 +744,6 @@ export default function Hsk1WorkbookFullWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -821,7 +807,6 @@ export default function Hsk1WorkbookFullWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -889,15 +874,6 @@ export default function Hsk1WorkbookFullWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}>
-                    <strong>{q.correctKey}</strong>
-                    {q.lines.map((line, index) => (
-                      <div key={index}>
-                        {showPinyin && <div className="tb-ex-py">{line.pinyin}</div>}
-                        {showMeaning && <div className="tb-ex-vi">{line.vi}</div>}
-                      </div>
-                    ))}
-                  </AnswerHint>
                 </div>
               );
             })}
@@ -965,7 +941,6 @@ export default function Hsk1WorkbookFullWidget({
                       </button>
                     ))}
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}

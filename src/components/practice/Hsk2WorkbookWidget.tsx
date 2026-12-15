@@ -1,6 +1,5 @@
 'use client';
 
-import AnswerHint from './AnswerHint';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -302,7 +301,6 @@ export default function Hsk2WorkbookWidget({
             <div className="tb-wb-rule-item">
               <p lang="zh-CN"><strong>2. 想一想：</strong>{wordExpansion.thinkQuestionZh}</p>
               <p className="tb-ex-vi">{showMeaning ? wordExpansion.thinkQuestionVi : wordExpansion.thinkQuestionEn}</p>
-              {showMeaning && <AnswerHint>{wordExpansion.thinkHintVi}</AnswerHint>}
             </div>
           </div>
 
@@ -382,11 +380,6 @@ export default function Hsk2WorkbookWidget({
                       {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
-                  <AnswerHint key={expSubmitted ? 'review' : 'practice'}>
-                    <strong lang="zh-CN">{item.answer}</strong>
-                    {showPinyin && <p className="tb-ex-py">{item.fullPinyin}</p>}
-                    {showMeaning && <p className="tb-ex-vi">{item.meaningVi}</p>}
-                  </AnswerHint>
                 </div>
               );
             })}
@@ -446,7 +439,6 @@ export default function Hsk2WorkbookWidget({
                 <span>Listen to each sentence and choose A / B / C</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{listening.part1Example.sentenceZh}</span> ({listening.part1Example.sentenceVi})</p>
-              <AnswerHint><strong>{listening.part1Example.answerKey}</strong></AnswerHint>
             </div>
           </header>
 
@@ -490,7 +482,6 @@ export default function Hsk2WorkbookWidget({
                       </button>
                     ))}
                   </div>
-                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                   {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       <p lang="zh-CN" style={{ margin: 0 }}>
@@ -516,7 +507,6 @@ export default function Hsk2WorkbookWidget({
                 <span>Listen to each dialogue and choose A / B / C / D</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: {listening.part2Example.line1Zh} / {listening.part2Example.line2Zh}</p>
-              <AnswerHint><strong>{listening.part2Example.answerKey}</strong></AnswerHint>
             </div>
           </header>
 
@@ -567,7 +557,6 @@ export default function Hsk2WorkbookWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                   {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       <p style={{ margin: 0 }} lang="zh-CN">
@@ -596,7 +585,6 @@ export default function Hsk2WorkbookWidget({
                 <span>Listen and choose A / B / C</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: {listening.part3Example.summaryVi}</p>
-              <AnswerHint><strong>{listening.part3Example.answerLabel}</strong></AnswerHint>
             </div>
           </header>
 
@@ -642,7 +630,6 @@ export default function Hsk2WorkbookWidget({
                       </button>
                     ))}
                   </div>
-                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                   {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       {q.dialogue.map((d, dIdx) => (
@@ -717,7 +704,6 @@ export default function Hsk2WorkbookWidget({
                 <span>Match each sentence to picture A / B / C / D</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part1Example.sentenceZh}</span> ({reading.part1Example.sentenceVi})</p>
-              <AnswerHint><strong>{reading.part1Example.answerKey}</strong></AnswerHint>
             </div>
           </header>
 
@@ -765,7 +751,6 @@ export default function Hsk2WorkbookWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -781,7 +766,6 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第二部分 · 第14—17题：选词填空。</strong>{' '}
                 <span>Choose the correct word A–E to fill each blank</span>
               </h4>
-              <AnswerHint><p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part2Example.zh}</span> ({reading.part2Example.vi})</p></AnswerHint>
             </div>
           </header>
 
@@ -834,15 +818,6 @@ export default function Hsk2WorkbookWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}>
-                    <strong>{q.correctKey}</strong>
-                    {q.lines.map((line, index) => (
-                      <div key={index}>
-                        {showPinyin && <div className="tb-ex-py">{line.pinyin}</div>}
-                        {showMeaning && <div className="tb-ex-vi">{line.vi}</div>}
-                      </div>
-                    ))}
-                  </AnswerHint>
                 </div>
               );
             })}
@@ -859,7 +834,6 @@ export default function Hsk2WorkbookWidget({
                 <span>Match each sentence with the right response A–E</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part3Example.zh}</span> ({reading.part3Example.vi})</p>
-              <AnswerHint><strong>{reading.part3Example.answerKey}</strong></AnswerHint>
             </div>
           </header>
 
@@ -908,7 +882,6 @@ export default function Hsk2WorkbookWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -925,7 +898,6 @@ export default function Hsk2WorkbookWidget({
                 <span>Read each passage and choose A / B / C</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part4Example.passageZh}</span> {reading.part4Example.questionZh}</p>
-              <AnswerHint><strong>{reading.part4Example.answerLabel}</strong></AnswerHint>
             </div>
           </header>
 
@@ -978,7 +950,6 @@ export default function Hsk2WorkbookWidget({
                       </button>
                     ))}
                   </div>
-                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -1032,7 +1003,6 @@ export default function Hsk2WorkbookWidget({
                 <span>Choose the radical A–D to form the right character</span>
               </h4>
               <p className="tb-ex-vi">Ví dụ: {writing.part1Example.givenDisplay} ({writing.part1Example.pinyin})</p>
-              <AnswerHint><strong>{writing.part1Example.answerKey}</strong> ({writing.part1Example.completedWord})</AnswerHint>
             </div>
           </header>
 
@@ -1078,7 +1048,6 @@ export default function Hsk2WorkbookWidget({
                       ))}
                     </div>
                   </div>
-                  <AnswerHint key={writeSubmitted ? 'review' : 'practice'}><strong>{q.correctKey} · <span lang="zh-CN">{q.completedWord}</span></strong>{showMeaning && <span> ({q.meaningVi})</span>}</AnswerHint>
                 </div>
               );
             })}
@@ -1094,7 +1063,6 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第二部分 · 第28—30题：根据拼音写汉字。</strong>{' '}
                 <span>Type the Chinese character for each Pinyin</span>
               </h4>
-              <AnswerHint><p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{writing.part2Example.zh}</span> ({writing.part2Example.vi})</p></AnswerHint>
             </div>
           </header>
 
@@ -1129,11 +1097,6 @@ export default function Hsk2WorkbookWidget({
                       {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
-                  <AnswerHint key={writeSubmitted ? 'review' : 'practice'}>
-                    <strong lang="zh-CN">{q.answerChar}</strong>
-                    {showPinyin && <p className="tb-ex-py">{q.fullPinyin}</p>}
-                    {showMeaning && <p className="tb-ex-vi">{q.meaningVi}</p>}
-                  </AnswerHint>
                 </div>
               );
             })}

@@ -29,8 +29,8 @@ function Match({ exercise, title, paragraph, children }: {
         <option disabled value="">{i + 1} · …</option>
         {choices.map((word, k) => <option key={word} value={k}>{letter(k)}{!paragraph && ' · ' + word}</option>)}
       </select>
-      {graded && <strong>{correct ? '✓' : '✗ ' + choices[answers[i]]}</strong>}
-      {paragraph && picks[i] !== undefined && (!graded || correct) && <span>{choices[picks[i]]}</span>}
+      {graded && <strong>{correct ? '✓' : '✗'}</strong>}
+      {paragraph && picks[i] !== undefined && <span>{choices[picks[i]]}</span>}
     </span>;
   }
 
@@ -89,7 +89,7 @@ export function Warmup({ lesson, meaning }: { lesson: Hsk4Lesson; meaning: boole
   </article>;
 }
 
-function Sentence({ n, index, prompt, example }: { n: number; index: number; prompt: string; example: string }) {
+function Sentence({ n, index, prompt }: { n: number; index: number; prompt: string }) {
   const [value, setValue] = useState('');
   return <div>
     <Photo n={n} index={index} prompt={prompt} />
@@ -97,12 +97,11 @@ function Sentence({ n, index, prompt, example }: { n: number; index: number; pro
     <textarea lang="zh-CN" value={value} aria-label={`Đặt câu với ${prompt}`} rows={2}
       onChange={(event) => setValue(event.target.value)} placeholder="Viết câu của bạn…" />
     {value.trim() && <p role="status">{value.includes(prompt) ? 'Đã dùng từ gợi ý.' : `Nhớ dùng từ ${prompt} trong câu.`}</p>}
-    <details><summary>Xem câu tham khảo</summary><p lang="zh-CN">{example}</p></details>
   </div>;
 }
 
 export function Comprehensive({ lesson }: { lesson: Hsk4Lesson }) {
-  const { banks, paragraph, pictures, examples, pages, editorNote } = lesson.comprehensive;
+  const { banks, paragraph, pictures, pages, editorNote } = lesson.comprehensive;
   return <article className={styles.card}>
     <span className={styles.kicker}>综合练习 · Giáo trình HSK {lesson.volume} · Trang {pages.join('–')}</span>
     <h2>Luyện tập tổng hợp</h2>
@@ -124,7 +123,7 @@ export function Comprehensive({ lesson }: { lesson: Hsk4Lesson }) {
     <section className={styles.exercise}>
       <h3>3. Nhìn tranh và đặt câu với từ gợi ý</h3>
       <div className={styles.photos}>
-        {pictures.map((prompt, i) => <Sentence key={prompt} n={lesson.lessonNumber} index={i} prompt={prompt} example={examples[i]} />)}
+        {pictures.map((prompt, i) => <Sentence key={prompt} n={lesson.lessonNumber} index={i} prompt={prompt} />)}
       </div>
     </section>
   </article>;

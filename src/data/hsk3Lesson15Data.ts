@@ -674,13 +674,13 @@ export const HSK3_L15_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '杨同乐和王一雪在说什么？', vi: 'Đồng Lạc và Nhất Tuyết đang nói về điều gì?', options: ['去哪里旅游', '孩子们的学校', '蓝天小区怎么样'], answer: 2 },
-        { prompt: '杨同乐为什么对蓝天小区感兴趣？', vi: 'Vì sao Đồng Lạc quan tâm khu Lam Thiên?', options: ['他想开超市', '他想买房子', '他在找工作'], answer: 1 },
+        { prompt: '杨同乐和王一雪在谈（ ）。', pinyin: 'Yáng Tónglè hé Wáng Yīxuě zài tán ( ).', vi: 'Dương Đồng Lạc và Vương Nhất Tuyết đang bàn về ( ).', options: [['去哪里旅游', 'qù nǎlǐ lǚyóu'], ['孩子们的学校', 'háizimen de xuéxiào'], ['蓝天小区怎么样', 'Lántiān Xiǎoqū zěnmeyàng']], answer: 2 },
+        { prompt: '杨同乐对蓝天小区感兴趣，因为（ ）。', pinyin: 'Yáng Tónglè duì Lántiān Xiǎoqū gǎn xìngqù, yīnwèi ( ).', vi: 'Dương Đồng Lạc quan tâm đến khu dân cư Lam Thiên vì ( ).', options: [['他想开超市', 'tā xiǎng kāi chāoshì'], ['他想买房子', 'tā xiǎng mǎi fángzi'], ['他在找工作', 'tā zài zhǎo gōngzuò']], answer: 1 },
       ],
       reading: [
-        { prompt: '蓝天小区附近买东西方便吗？', vi: 'Mua sắm gần khu này có tiện không?', options: ['不方便，附近没商店', '方便，过马路就是超市'], answer: 1 },
-        { prompt: '蓝天小区的孩子们放学后都在哪里玩？', vi: 'Trẻ em chơi ở đâu sau giờ học?', options: ['超市门口', '小区的树下', '学校里'], answer: 1 },
-        { prompt: '蓝天小区为老人做什么了？', vi: 'Khu dân cư đã làm gì cho người cao tuổi?', options: ['请他们去旅游', '根据他们的需要做了很多改变', '给他们买了新房'], answer: 1 },
+        { prompt: '蓝天小区附近买东西方便吗？', pinyin: 'Lántiān Xiǎoqū fùjìn mǎi dōngxi fāngbiàn ma?', vi: 'Mua sắm gần khu này có tiện không?', options: [['不方便，附近没商店', 'bù fāngbiàn, fùjìn méi shāngdiàn'], ['方便，过马路就是超市', 'fāngbiàn, guò mǎlù jiùshì chāoshì']], answer: 1 },
+        { prompt: '蓝天小区的孩子们放学后都在哪里玩？', pinyin: 'Lántiān Xiǎoqū de háizimen fàngxué hòu dōu zài nǎlǐ wán?', vi: 'Trẻ em chơi ở đâu sau giờ học?', options: [['超市门口', 'chāoshì ménkǒu'], ['小区的树下', 'xiǎoqū de shù xià'], ['学校里', 'xuéxiào lǐ']], answer: 1 },
+        { prompt: '蓝天小区为老人做什么了？', pinyin: 'Lántiān Xiǎoqū wèi lǎorén zuò shénme le?', vi: 'Khu dân cư đã làm gì cho người cao tuổi?', options: [['请他们去旅游', 'qǐng tāmen qù lǚyóu'], ['根据他们的需要做了很多改变', 'gēnjù tāmen de xūyào zuò le hěn duō gǎi biàn'], ['给他们买了新房', 'gěi tāmen mǎi le xīn fáng']], answer: 1 },
       ],
     },
   },
@@ -804,13 +804,13 @@ export const HSK3_L15_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪和杨同乐在聊什么？', vi: 'Nhất Tuyết và Đồng Lạc đang bàn chuyện gì?', options: ['去南京旅游', '到北京上学', '去上海工作'], answer: 0 },
-        { prompt: '南京是一个什么样的城市？', vi: 'Nam Kinh là thành phố thế nào?', options: ['历史悠久，游客很多', '刚建好', '没有景点'], answer: 0 },
+        { prompt: '王一雪和杨同乐在聊（ ）的事。', pinyin: 'Wáng Yīxuě hé Yáng Tónglè zài liáo ( ) de shì.', vi: 'Vương Nhất Tuyết và Dương Đồng Lạc đang nói về việc ( ).', options: [['去南京旅游', 'qù Nánjīng lǚyóu'], ['到北京上学', 'dào Běijīng shàngxué'], ['去上海工作', 'qù Shànghǎi gōngzuò']], answer: 0 },
+        { prompt: '他们说南京（ ）。', pinyin: 'Tāmen shuō Nánjīng ( ).', vi: 'Họ nói Nam Kinh ( ).', options: [['历史悠久，游客很多', 'lìshǐ yōu jiǔ, yóukè hěn duō'], ['刚建好', 'gāng jiàn hǎo'], ['没有景点', 'méiyǒu jǐngdiǎn']], answer: 0 },
       ],
       reading: [
-        { prompt: '王一雪了解南京吗？', vi: 'Nhất Tuyết có hiểu rõ Nam Kinh không?', options: ['不太了解', '非常了解'], answer: 0 },
-        { prompt: '杨同乐为什么了解南京？', vi: 'Vì sao Đồng Lạc hiểu rõ Nam Kinh?', options: ['在南京上过大学', '出生在南京', '每年都去旅游'], answer: 0 },
-        { prompt: '王一雪为什么请杨同乐吃晚饭？', vi: 'Vì sao Nhất Tuyết mời Đồng Lạc ăn tối?', options: ['想边吃边了解南京', '给他过生日', '庆祝搬家'], answer: 0 },
+        { prompt: '王一雪了解南京吗？', pinyin: 'Wáng Yīxuě liǎojiě Nánjīng ma?', vi: 'Nhất Tuyết có hiểu rõ Nam Kinh không?', options: [['不太了解', 'bú tài liǎojiě'], ['非常了解', 'fēicháng liǎojiě']], answer: 0 },
+        { prompt: '杨同乐为什么了解南京？', pinyin: 'Yáng Tónglè wèishénme liǎojiě Nánjīng?', vi: 'Vì sao Đồng Lạc hiểu rõ Nam Kinh?', options: [['在南京上过大学', 'zài Nánjīng shàng guò dàxué'], ['出生在南京', 'chūshēng zài Nánjīng'], ['每年都去旅游', 'měinián dōu qù lǚyóu']], answer: 0 },
+        { prompt: '王一雪为什么请杨同乐吃晚饭？', pinyin: 'Wáng Yīxuě wèishénme qǐng Yáng Tónglè chī wǎnfàn?', vi: 'Vì sao Nhất Tuyết mời Đồng Lạc ăn tối?', options: [['想边吃边了解南京', 'xiǎng biān chī biān liǎojiě Nánjīng'], ['给他过生日', 'gěi tā guò shēngrì'], ['庆祝搬家', 'qìng zhù bānjiā']], answer: 0 },
       ],
     },
   },
@@ -922,13 +922,13 @@ export const HSK3_L15_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪和刘小明在聊什么？', vi: 'Nhất Tuyết và Tiểu Minh đang trò chuyện về gì?', options: ['长江的长度', '黄河的名字和历史', '北京的天气'], answer: 1 },
-        { prompt: '刘小明对黄河了解多少？', vi: 'Tiểu Minh hiểu biết về Hoàng Hà đến đâu?', options: ['一点儿也不了解', '了解一些', '什么都知道'], answer: 1 },
+        { prompt: '王一雪和刘小明在聊（ ）。', pinyin: 'Wáng Yīxuě hé Liú Xiǎomíng zài liáo ( ).', vi: 'Vương Nhất Tuyết và Lưu Tiểu Minh đang nói về ( ).', options: [['长江的长度', 'Cháng Jiāng de cháng dù'], ['黄河的名字和历史', 'Huáng Hé de míngzi hé lìshǐ'], ['北京的天气', 'Běijīng de tiānqì']], answer: 1 },
+        { prompt: '关于黄河，刘小明（ ）。', pinyin: 'Guānyú Huáng Hé, Liú Xiǎomíng ( ).', vi: 'Về Hoàng Hà, Lưu Tiểu Minh ( ).', options: [['一点儿也不了解', 'yìdiǎnr yě bù liǎojiě'], ['了解一些', 'liǎojiě yìxiē'], ['什么都知道', 'shénme dōu zhīdào']], answer: 1 },
       ],
       reading: [
-        { prompt: '黄河的名字为什么跟“黄”这个颜色有关系？', vi: 'Vì sao tên Hoàng Hà gắn với màu vàng?', options: ['河边都是黄花', '秋天的树叶是黄色的', '河水看起来是黄色的'], answer: 2 },
-        { prompt: '黄河是中国最长的河吗？', vi: 'Hoàng Hà có phải sông dài nhất Trung Quốc không?', options: ['不是', '是'], answer: 0 },
-        { prompt: '在中国人看来，黄河像什么一样？为什么？', vi: 'Người Trung Quốc ví Hoàng Hà với điều gì? Vì sao?', options: ['像老师，教他们写字', '像朋友，陪他们玩', '像妈妈，养了他们几千年'], answer: 2 },
+        { prompt: '黄河的名字为什么跟“黄”这个颜色有关系？', pinyin: 'Huáng Hé de míngzi wèishénme gēn “huáng” zhège yánsè yǒuguān xì?', vi: 'Vì sao tên Hoàng Hà gắn với màu vàng?', options: [['河边都是黄花', 'hébiān dōu shì huáng huā'], ['秋天的树叶是黄色的', 'qiūtiān de shù yè shì huángsè de'], ['河水看起来是黄色的', 'héshuǐ kàn qǐlái shì huángsè de']], answer: 2 },
+        { prompt: '黄河是中国最长的河吗？', pinyin: 'Huáng Hé shì Zhōngguó zuì cháng de hé ma?', vi: 'Hoàng Hà có phải sông dài nhất Trung Quốc không?', options: [['不是', 'búshì'], ['是', 'shì']], answer: 0 },
+        { prompt: '在中国人看来，黄河像什么一样？为什么？', pinyin: 'Zài Zhōngguó rén kànlái, Huáng Hé xiàng shénme yíyàng? Wèishénme?', vi: 'Người Trung Quốc ví Hoàng Hà với điều gì? Vì sao?', options: [['像老师，教他们写字', 'xiàng lǎoshī, jiāo tāmen xiě zì'], ['像朋友，陪他们玩', 'xiàng péngyou, péi tāmen wán'], ['像妈妈，养了他们几千年', 'xiàng māma, yǎng le tāmen jǐ qiān nián']], answer: 2 },
       ],
     },
   },
@@ -1017,13 +1017,13 @@ export const HSK3_L15_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪小时候住的地方是什么样的？', vi: 'Hồi nhỏ Nhất Tuyết sống ở nơi thế nào?', options: ['家住在河边', '家在山上', '家在海边'], answer: 0 },
-        { prompt: '遇到不开心的事情，王一雪怎么办？', vi: 'Khi có chuyện buồn, Nhất Tuyết làm gì?', options: ['在家睡觉', '去河边坐坐', '去商场买东西'], answer: 1 },
+        { prompt: '王一雪小时候住在（ ）。', pinyin: 'Wáng Yīxuě xiǎoshíhou zhù zài ( ).', vi: 'Hồi nhỏ, Vương Nhất Tuyết sống ở ( ).', options: [['河边', 'hébiān'], ['山上', 'shān shàng'], ['海边', 'hǎibiān']], answer: 0 },
+        { prompt: '遇到不开心的事情，王一雪会（ ）。', pinyin: 'Yùdào bù kāixīn de shìqing, Wáng Yīxuě huì ( ).', vi: 'Khi gặp chuyện không vui, Vương Nhất Tuyết sẽ ( ).', options: [['在家睡觉', 'zài jiā shuìjiào'], ['去河边坐坐', 'qù hébiān zuò zuò'], ['去商场买东西', 'qù shāngchǎng mǎi dōngxi']], answer: 1 },
       ],
       reading: [
-        { prompt: '王一雪小时候住的地方环境怎么样？', vi: 'Môi trường nơi cô ấy sống hồi nhỏ thế nào?', options: ['没有树也没有草', '有大树、草地和鲜花', '只有很高的楼'], answer: 1 },
-        { prompt: '小时候，王一雪一到夏天就做什么？', vi: 'Hồi nhỏ cứ đến hè cô ấy làm gì?', options: ['去滑雪', '去河里游泳', '去山上骑马'], answer: 1 },
-        { prompt: '长大以后，王一雪会去河边做什么？', vi: 'Lớn lên cô thường làm gì bên sông?', options: ['洗衣服、做饭', '听鸟叫、看河水、跟朋友聊天', '每天去钓鱼'], answer: 1 },
+        { prompt: '王一雪小时候住的地方环境怎么样？', pinyin: 'Wáng Yīxuě xiǎoshíhou zhù de dìfang huánjìng zěnmeyàng?', vi: 'Môi trường nơi cô ấy sống hồi nhỏ thế nào?', options: [['没有树也没有草', 'méiyǒu shù yě méiyǒu cǎo'], ['有大树、草地和鲜花', 'yǒu dàshù, cǎodì hé xiānhuā'], ['只有很高的楼', 'zhǐyǒu hěn gāo de lóu']], answer: 1 },
+        { prompt: '小时候，王一雪一到夏天就做什么？', pinyin: 'Xiǎoshíhou, Wáng Yīxuě yí dào xiàtiān jiù zuò shénme?', vi: 'Hồi nhỏ cứ đến hè cô ấy làm gì?', options: [['去滑雪', 'qù huá xuě'], ['去河里游泳', 'qù hé lǐ yóuyǒng'], ['去山上骑马', 'qù shān shàng qímǎ']], answer: 1 },
+        { prompt: '长大以后，王一雪会去河边做什么？', pinyin: 'Zhǎngdà yǐhòu, Wáng Yīxuě huì qù hébiān zuò shénme?', vi: 'Lớn lên cô thường làm gì bên sông?', options: [['洗衣服、做饭', 'xǐ yīfu, zuòfàn'], ['听鸟叫、看河水、跟朋友聊天', 'tīng niǎo jiào, kàn héshuǐ, gēn péngyou liáo tiān'], ['每天去钓鱼', 'měitiān qù diào yú']], answer: 1 },
       ],
     },
   },

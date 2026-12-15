@@ -1607,13 +1607,13 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪和杨同乐在说什么？', vi: 'Nhất Tuyết và Đồng Lạc đang nói về việc gì?', options: ['下午的会议', '晚上的活动', '出差的安排'], answer: 0 },
-        { prompt: '杨同乐为什么要给大家发邮件？', vi: 'Vì sao Đồng Lạc gửi email cho mọi người?', options: ['介绍新同事', '告诉大家怎么用电脑', '通知开会时间和地点'], answer: 2 },
+        { prompt: '王一雪和杨同乐在谈（ ）。', pinyin: 'Wáng Yīxuě hé Yáng Tónglè zài tán ( ).', vi: 'Vương Nhất Tuyết và Dương Đồng Lạc đang nói về ( ).', options: [['下午的会议', 'xiàwǔ de huìyì'], ['晚上的活动', 'wǎnshang de huó dòng'], ['出差的安排', 'chū chāi de ān pái']], answer: 0 },
+        { prompt: '杨同乐给大家发邮件，是为了（ ）。', pinyin: 'Yáng Tónglè gěi dàjiā fā yóujiàn, shì wèile ( ).', vi: 'Dương Đồng Lạc gửi email cho mọi người để ( ).', options: [['介绍新同事', 'jièshào xīn tóngshì'], ['告诉大家怎么用电脑', 'gàosu dàjiā zěnme yòng diànnǎo'], ['通知开会时间和地点', 'tōng zhī kāihuì shíjiān hé dìdiǎn']], answer: 2 },
       ],
       reading: [
-        { prompt: '今天为什么不开会了？', vi: 'Vì sao hôm nay không họp?', options: ['会议室太小', '电脑坏了', '经理不在'], answer: 2 },
-        { prompt: '会议换到了什么时间和地点？', vi: 'Cuộc họp chuyển sang lúc nào và ở đâu?', options: ['后天上午十点，第一会议室', '明天上午十点，第二会议室', '后天下午两点，办公室'], answer: 0 },
-        { prompt: '王一雪需要杨同乐帮忙做什么？', vi: 'Nhất Tuyết cần Đồng Lạc giúp gì?', options: ['准备午饭', '发一封邮件', '把电脑接好'], answer: 2 },
+        { prompt: '今天为什么不开会了？', pinyin: 'Jīntiān wèishénme bù kāihuì le?', vi: 'Vì sao hôm nay không họp?', options: [['会议室太小', 'huìyìshì tài xiǎo'], ['电脑坏了', 'diànnǎo huài le'], ['经理不在', 'jīnglǐ bú zài']], answer: 2 },
+        { prompt: '会议换到了什么时间和地点？', pinyin: 'Huìyì huàndào le shénme shíjiān hé dìdiǎn?', vi: 'Cuộc họp chuyển sang lúc nào và ở đâu?', options: [['后天上午十点，第一会议室', 'hòutiān shàngwǔ shí diǎn, dì yī huìyìshì'], ['明天上午十点，第二会议室', 'míngtiān shàngwǔ shí diǎn, dì èr huìyìshì'], ['后天下午两点，办公室', 'hòutiān xiàwǔ liǎng diǎn, bàngōngshì']], answer: 0 },
+        { prompt: '王一雪需要杨同乐帮忙做什么？', pinyin: 'Wáng Yīxuě xūyào Yáng Tónglè bāngmáng zuò shénme?', vi: 'Nhất Tuyết cần Đồng Lạc giúp gì?', options: [['准备午饭', 'zhǔnbèi wǔfàn'], ['发一封邮件', 'fā yì fēng yóujiàn'], ['把电脑接好', 'bǎ diànnǎo jiēhǎo']], answer: 2 },
       ],
     },
   },
@@ -1743,13 +1743,13 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '杨同乐在帮助王一雪做什么？', vi: 'Đồng Lạc đang giúp Nhất Tuyết làm gì?', options: ['买新电脑', '准备邮件', '解决电脑的问题'], answer: 2 },
-        { prompt: '杨同乐解决这个问题了吗？', vi: 'Đồng Lạc đã giải quyết được chưa?', options: ['已经解决了', '还没开始检查', '没有，要找别人来帮忙'], answer: 2 },
+        { prompt: '杨同乐正在帮王一雪（ ）。', pinyin: 'Yáng Tónglè zhèngzài bāng Wáng Yīxuě ( ).', vi: 'Dương Đồng Lạc đang giúp Vương Nhất Tuyết ( ).', options: [['买新电脑', 'mǎi xīn diànnǎo'], ['准备邮件', 'zhǔnbèi yóujiàn'], ['解决电脑的问题', 'jiějué diànnǎo de wèntí']], answer: 2 },
+        { prompt: '为了修好电脑，杨同乐还得（ ）。', pinyin: 'Wèile xiū hǎo diànnǎo, Yáng Tónglè hái děi ( ).', vi: 'Để sửa được máy tính, Dương Đồng Lạc còn phải ( ).', options: [['买一台新电脑', 'mǎi yì tái xīn diànnǎo'], ['给大家发邮件', 'gěi dàjiā fā yóujiàn'], ['找别人来帮忙', 'zhǎo biérén lái bāngmáng']], answer: 2 },
       ],
       reading: [
-        { prompt: '开机以后，电脑有什么问题？', vi: 'Bật máy lên thì có vấn đề gì?', options: ['声音太大', '什么都看不见', '电脑马上关机了'], answer: 1 },
-        { prompt: '杨同乐检查以后，电脑怎么样了？', vi: 'Sau khi Đồng Lạc kiểm tra lần đầu, máy thế nào?', options: ['看得见但没有声音', '还是看不见', '一切都好了'], answer: 0 },
-        { prompt: '听见声音以后，又出现了什么问题？', vi: 'Khi nghe được âm thanh thì lại có vấn đề gì?', options: ['声音太小', '声音太大', '又看不见了'], answer: 0 },
+        { prompt: '开机以后，电脑有什么问题？', pinyin: 'Kāijī yǐhòu, diànnǎo yǒu shénme wèntí?', vi: 'Bật máy lên thì có vấn đề gì?', options: [['声音太大', 'shēngyīn tài dà'], ['什么都看不见', 'shénme dōu kàn bu jiàn'], ['电脑马上关机了', 'diànnǎo mǎshàng guānjī le']], answer: 1 },
+        { prompt: '杨同乐检查以后，电脑怎么样了？', pinyin: 'Yáng Tónglè jiǎnchá yǐhòu, diànnǎo zěnmeyàng le?', vi: 'Sau khi Đồng Lạc kiểm tra lần đầu, máy thế nào?', options: [['看得见但没有声音', 'kàn de jiàn dàn méiyǒu shēngyīn'], ['还是看不见', 'háishi kàn bu jiàn'], ['一切都好了', 'yí qiè dōu hǎo le']], answer: 0 },
+        { prompt: '听见声音以后，又出现了什么问题？', pinyin: 'Tīng jiàn shēngyīn yǐhòu, yòu chū xiàn le shénme wèntí?', vi: 'Khi nghe được âm thanh thì lại có vấn đề gì?', options: [['声音太小', 'shēngyīn tài xiǎo'], ['声音太大', 'shēngyīn tài dà'], ['又看不见了', 'yòu kàn bu jiàn le']], answer: 0 },
       ],
     },
   },
@@ -1871,13 +1871,13 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪这几天为什么特别忙？', vi: 'Mấy ngày nay sao Nhất Tuyết bận thế?', options: ['每天都要出差', '要买新电脑', '好几个同事休假了'], answer: 2 },
-        { prompt: '杨同乐吃完饭要做什么？', vi: 'Ăn xong Đồng Lạc sẽ làm gì?', options: ['回家休息', '去找老张', '帮王一雪做完工作'], answer: 2 },
+        { prompt: '王一雪这几天特别忙，因为（ ）。', pinyin: 'Wáng Yīxuě zhè jǐ tiān tèbié máng, yīnwèi ( ).', vi: 'Mấy hôm nay Vương Nhất Tuyết rất bận vì ( ).', options: [['每天都要出差', 'měitiān dōu yào chū chāi'], ['要买新电脑', 'yào mǎi xīn diànnǎo'], ['好几个同事休假了', 'hǎojǐ ge tóngshì xiūjià le']], answer: 2 },
+        { prompt: '吃完饭，杨同乐要（ ）。', pinyin: 'Chīwán fàn, Yáng Tónglè yào ( ).', vi: 'Ăn xong, Dương Đồng Lạc sẽ ( ).', options: [['回家休息', 'huíjiā xiūxi'], ['去找老张', 'qù zhǎo Lǎo Zhāng'], ['帮王一雪做完工作', 'bāng Wáng Yīxuě zuòwán gōngzuò']], answer: 2 },
       ],
       reading: [
-        { prompt: '老张今天为什么没来上班？', vi: 'Vì sao hôm nay anh Trương không đi làm?', options: ['去开会了', '出差了', '家里有事请假了'], answer: 2 },
-        { prompt: '王一雪为什么没时间吃饭？', vi: 'Vì sao Nhất Tuyết không có thời gian ăn?', options: ['要去接孩子', '怕开会前做不完工作', '经理在等她'], answer: 1 },
-        { prompt: '明天公司开会吗？', vi: 'Ngày mai công ty có họp không?', options: ['不开，下周才开', '开，明天上午开'], answer: 0 },
+        { prompt: '老张今天为什么没来上班？', pinyin: 'Lǎo Zhāng jīntiān wèishénme méi lái shàngbān?', vi: 'Vì sao hôm nay anh Trương không đi làm?', options: [['去开会了', 'qù kāihuì le'], ['出差了', 'chū chāi le'], ['家里有事请假了', 'jiālǐ yǒu shì qǐngjià le']], answer: 2 },
+        { prompt: '王一雪为什么没时间吃饭？', pinyin: 'Wáng Yīxuě wèishénme méi shíjiān chīfàn?', vi: 'Vì sao Nhất Tuyết không có thời gian ăn?', options: [['要去接孩子', 'yào qù jiē háizi'], ['怕开会前做不完工作', 'pà kāihuì qián zuò bù wán gōngzuò'], ['经理在等她', 'jīnglǐ zài děng tā']], answer: 1 },
+        { prompt: '明天公司开会吗？', pinyin: 'Míngtiān gōngsī kāihuì ma?', vi: 'Ngày mai công ty có họp không?', options: [['不开，下周才开', 'bù kāi, xiàzhōu cái kāi'], ['开，明天上午开', 'kāi, míngtiān shàngwǔ kāi']], answer: 0 },
       ],
     },
   },
@@ -1967,13 +1967,13 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪最近在想什么问题？', vi: 'Gần đây Nhất Tuyết đang cân nhắc điều gì?', options: ['要不要换房子', '要不要去国外学习', '要不要去上海工作'], answer: 2 },
-        { prompt: '王一雪为什么不想去上海工作？', vi: 'Vì sao Nhất Tuyết không muốn đến Thượng Hải làm việc?', options: ['不喜欢上海', '不想离开家人', '工作机会太少'], answer: 1 },
+        { prompt: '王一雪最近在考虑（ ）。', pinyin: 'Wáng Yīxuě zuìjìn zài kǎolǜ ( ).', vi: 'Gần đây Vương Nhất Tuyết đang cân nhắc ( ).', options: [['要不要换房子', 'yào bu yào huàn fángzi'], ['要不要去国外学习', 'yào bu yào qù guówài xuéxí'], ['要不要去上海工作', 'yào bu yào qù Shànghǎi gōngzuò']], answer: 2 },
+        { prompt: '王一雪不想去上海工作，因为她（ ）。', pinyin: 'Wáng Yīxuě bù xiǎng qù Shànghǎi gōngzuò, yīnwèi tā ( ).', vi: 'Vương Nhất Tuyết không muốn đến Thượng Hải làm việc vì cô ấy ( ).', options: [['不喜欢上海', 'bù xǐhuan Shànghǎi'], ['不想离开家人', 'bù xiǎng líkāi jiārén'], ['觉得工作机会太少', 'juéde gōngzuò jīhuì tài shǎo']], answer: 1 },
       ],
       reading: [
-        { prompt: '上海的同事告诉王一雪什么了？', vi: 'Đồng nghiệp ở Thượng Hải kể gì với cô ấy?', options: ['公司要搬到北京', '不少同事去上海工作了', '大家都要放假了'], answer: 1 },
-        { prompt: '王一雪觉得去上海工作有什么好处？', vi: 'Đi Thượng Hải làm việc có lợi gì?', options: ['可以天天陪孩子', '离家更近', '可能有更好的机会'], answer: 2 },
-        { prompt: '对王一雪来说，工作和生活哪个更重要？', vi: 'Với Nhất Tuyết, công việc hay cuộc sống quan trọng hơn?', options: ['不愿为了工作离开家人', '只考虑工作', '愿意为工作离开家人'], answer: 0 },
+        { prompt: '上海的同事告诉王一雪什么了？', pinyin: 'Shànghǎi de tóngshì gàosu Wáng Yīxuě shénme le?', vi: 'Đồng nghiệp ở Thượng Hải kể gì với cô ấy?', options: [['公司要搬到北京', 'gōngsī yào bāndào Běijīng'], ['不少同事去上海工作了', 'bùshǎo tóngshì qù Shànghǎi gōngzuò le'], ['大家都要放假了', 'dàjiā dōu yào fàngjià le']], answer: 1 },
+        { prompt: '王一雪觉得去上海工作有什么好处？', pinyin: 'Wáng Yīxuě juéde qù Shànghǎi gōngzuò yǒu shénme hǎo chù?', vi: 'Đi Thượng Hải làm việc có lợi gì?', options: [['可以天天陪孩子', 'kěyǐ tiān tiān péi háizi'], ['离家更近', 'lí jiā gèng jìn'], ['可能有更好的机会', 'kěnéng yǒu gèng hǎo de jīhuì']], answer: 2 },
+        { prompt: '对王一雪来说，工作和生活哪个更重要？', pinyin: 'Duì Wáng Yīxuě láishuō, gōngzuò hé shēnghuó nǎge gèng zhòngyào?', vi: 'Với Nhất Tuyết, công việc hay cuộc sống quan trọng hơn?', options: [['不愿为了工作离开家人', 'bú yuàn wèile gōngzuò líkāi jiārén'], ['只考虑工作', 'zhǐ kǎolǜ gōngzuò'], ['愿意为工作离开家人', 'yuànyì wèi gōngzuò líkāi jiārén']], answer: 0 },
       ],
     },
   },

@@ -1602,13 +1602,13 @@ export const HSK3_L18_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '白家月为什么很开心？', vi: 'Vì sao Gia Nguyệt vui?', options: ['马上毕业了', '父母要来看她', '可以在中国过春节'], answer: 2 },
-        { prompt: '中国人一般怎么过春节？', vi: 'Người Trung Quốc thường đón Tết thế nào?', options: ['一个人过', '都去国外旅游', '和家人一起过'], answer: 2 },
+        { prompt: '白家月很开心，因为她（ ）。', pinyin: 'Bái Jiāyuè hěn kāixīn, yīnwèi tā ( ).', vi: 'Bạch Gia Nguyệt rất vui vì cô ấy ( ).', options: [['马上毕业了', 'mǎshàng bìyè le'], ['要回国了', 'yào huíguó le'], ['可以在中国过春节', 'kěyǐ zài Zhōngguó guò Chūnjié']], answer: 2 },
+        { prompt: '春节的时候，中国人一般（ ）。', pinyin: 'Chūnjié de shíhou, Zhōngguó rén yìbān ( ).', vi: 'Vào dịp Tết, người Trung Quốc thường ( ).', options: [['一个人过', 'yí ge rén guò'], ['都去国外旅游', 'dōu qù guówài lǚyóu'], ['和家人一起过', 'hé jiārén yìqǐ guò']], answer: 2 },
       ],
       reading: [
-        { prompt: '李文为什么很高兴？', vi: 'Vì sao Lý Văn rất vui?', options: ['第一次出国', '第一次请外国朋友来家过年', '第一次放假'], answer: 1 },
-        { prompt: '李文和家人春节的时候会做什么？', vi: 'Gia đình Lý Văn làm gì vào dịp Tết?', options: ['吃蛋糕、看电影', '包饺子、看春晚', '去爬山、拍照'], answer: 1 },
-        { prompt: '春节大概放几天假？', vi: 'Tết được nghỉ khoảng mấy ngày?', options: ['两三天', '十五天', '七八天'], answer: 2 },
+        { prompt: '李文为什么很高兴？', pinyin: 'Lǐ Wén wèishénme hěn gāoxìng?', vi: 'Vì sao Lý Văn rất vui?', options: [['第一次出国', 'dì yī cì chūguó'], ['第一次请外国朋友来家过年', 'dì yī cì qǐng wàiguó péngyou lái jiā guònián'], ['第一次放假', 'dì yī cì fàngjià']], answer: 1 },
+        { prompt: '李文和家人春节的时候会做什么？', pinyin: 'Lǐ Wén hé jiārén Chūnjié de shíhou huì zuò shénme?', vi: 'Gia đình Lý Văn làm gì vào dịp Tết?', options: [['吃蛋糕、看电影', 'chī dàngāo, kàn diànyǐng'], ['包饺子、看春晚', 'bāo jiǎozi, kàn chūn wǎn'], ['去爬山、拍照', 'qù páshān, pāizhào']], answer: 1 },
+        { prompt: '春节大概放几天假？', pinyin: 'Chūnjié dàgài fàng jǐ tiān jiǎ?', vi: 'Tết được nghỉ khoảng mấy ngày?', options: [['两三天', 'liǎng sān tiān'], ['十五天', 'shí wǔ tiān'], ['七八天', 'qī bā tiān']], answer: 2 },
       ],
     },
   },
@@ -1730,13 +1730,13 @@ export const HSK3_L18_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '白家月为什么去李文家？', vi: 'Vì sao Gia Nguyệt đến nhà Lý Văn?', options: ['给李文过生日', '一起复习', '一起过年'], answer: 2 },
-        { prompt: '李文家今天晚上吃什么？', vi: 'Nhà Lý Văn tối nay ăn gì?', options: ['饺子', '面条', '烤鸭'], answer: 0 },
+        { prompt: '白家月去李文家是为了（ ）。', pinyin: 'Bái Jiāyuè qù Lǐ Wén jiā shì wèile ( ).', vi: 'Bạch Gia Nguyệt đến nhà Lý Văn để ( ).', options: [['给李文过生日', 'gěi Lǐ Wén guò shēngrì'], ['一起复习', 'yìqǐ fùxí'], ['一起过年', 'yìqǐ guònián']], answer: 2 },
+        { prompt: '今天晚上李文家吃（ ）。', pinyin: 'Jīntiān wǎnshang Lǐ Wén jiā chī ( ).', vi: 'Tối nay nhà Lý Văn ăn ( ).', options: [['饺子', 'jiǎozi'], ['面条', 'miàntiáo'], ['烤鸭', 'kǎoyā']], answer: 0 },
       ],
       reading: [
-        { prompt: '白家月送礼物的时候说什么了？', vi: 'Khi tặng quà, Gia Nguyệt nói gì?', options: ['过年好！这是我准备的礼物，请收下。', '生日快乐！', '一路平安！'], answer: 0 },
-        { prompt: '李文的家人是怎么欢迎白家月的？', vi: 'Gia đình Lý Văn đón tiếp cô ấy thế nào?', options: ['请她喝东西、坐下看电视', '让她先去买菜', '请她去饭馆'], answer: 0 },
-        { prompt: '白家月想跟李文的家人一起做什么？', vi: 'Cô ấy muốn cùng gia đình Lý Văn làm gì?', options: ['看照片', '包饺子', '出去买礼物'], answer: 1 },
+        { prompt: '白家月送礼物的时候说什么了？', pinyin: 'Bái Jiāyuè sòng lǐwù de shíhou shuō shénme le?', vi: 'Khi tặng quà, Gia Nguyệt nói gì?', options: [['过年好！这是我准备的礼物，请收下。', 'guònián hǎo! Zhè shì wǒ zhǔnbèi de lǐwù, qǐng shōuxià.'], ['生日快乐！', 'shēngrì kuàilè!'], ['一路平安！', 'yí lù píng ān!']], answer: 0 },
+        { prompt: '李文的家人是怎么欢迎白家月的？', pinyin: 'Lǐ Wén de jiārén shì zěnme huānyíng Bái Jiāyuè de?', vi: 'Gia đình Lý Văn đón tiếp cô ấy thế nào?', options: [['请她喝东西、坐下看电视', 'qǐng tā hē dōngxi, zuòxia kàn diànshì'], ['让她先去买菜', 'ràng tā xiān qù mǎi cài'], ['请她去饭馆', 'qǐng tā qù fànguǎn']], answer: 0 },
+        { prompt: '白家月想跟李文的家人一起做什么？', pinyin: 'Bái Jiāyuè xiǎng gēn Lǐ Wén de jiārén yìqǐ zuò shénme?', vi: 'Cô ấy muốn cùng gia đình Lý Văn làm gì?', options: [['看照片', 'kàn zhàopiàn'], ['包饺子', 'bāo jiǎozi'], ['出去买礼物', 'chūqù mǎi lǐwù']], answer: 1 },
       ],
     },
   },
@@ -1857,13 +1857,13 @@ export const HSK3_L18_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '白家月和李文妈妈在做什么？', vi: 'Gia Nguyệt và mẹ Lý Văn đang làm gì?', options: ['看电视', '包饺子', '看照片'], answer: 2 },
-        { prompt: '李文什么时候毕业？', vi: 'Khi nào Lý Văn tốt nghiệp?', options: ['明天', '一个学期以后', '三年以后'], answer: 1 },
+        { prompt: '白家月和李文的妈妈正在（ ）。', pinyin: 'Bái Jiāyuè hé Lǐ Wén de māma zhèngzài ( ).', vi: 'Bạch Gia Nguyệt và mẹ Lý Văn đang ( ).', options: [['看电视', 'kàn diànshì'], ['包饺子', 'bāo jiǎozi'], ['看照片', 'kàn zhàopiàn']], answer: 2 },
+        { prompt: '李文（ ）毕业。', pinyin: 'Lǐ Wén ( ) bìyè.', vi: 'Lý Văn sẽ tốt nghiệp ( ).', options: [['明天', 'míngtiān'], ['一个学期以后', 'yí ge xuéqī yǐhòu'], ['三年以后', 'sān nián yǐhòu']], answer: 1 },
       ],
       reading: [
-        { prompt: '李文第一次出国留学，是从哪儿出发的？', vi: 'Lần đầu đi du học, Lý Văn xuất phát từ đâu?', options: ['上海', '北京', '南京'], answer: 1 },
-        { prompt: '李文全家的照片是什么时候照的？', vi: 'Ảnh cả gia đình được chụp khi nào?', options: ['今年春节', '上个星期', '三四年前，李文出国时'], answer: 2 },
-        { prompt: '李文刚离开家的时候，张阿姨怎么样？', vi: 'Khi Lý Văn vừa xa nhà, dì Trương cảm thấy thế nào?', options: ['马上就习惯了', '很不习惯，常常想他', '一点儿也不想他'], answer: 1 },
+        { prompt: '李文第一次出国留学，是从哪儿出发的？', pinyin: 'Lǐ Wén dì yī cì chūguó liúxué, shì cóng nǎr chūfā de?', vi: 'Lần đầu đi du học, Lý Văn xuất phát từ đâu?', options: [['上海', 'Shànghǎi'], ['北京', 'Běijīng'], ['南京', 'Nánjīng']], answer: 1 },
+        { prompt: '李文全家的照片是什么时候照的？', pinyin: 'Lǐ Wén quánjiā de zhàopiàn shì shénme shíhou zhào de?', vi: 'Ảnh cả gia đình được chụp khi nào?', options: [['今年春节', 'jīnnián Chūnjié'], ['上个星期', 'shàng ge xīngqī'], ['三四年前，李文出国时', 'sān sì nián qián, Lǐ Wén chūguó shí']], answer: 2 },
+        { prompt: '李文刚离开家的时候，张阿姨怎么样？', pinyin: 'Lǐ Wén gāng líkāi jiā de shíhou, Zhāng āyí zěnmeyàng?', vi: 'Khi Lý Văn vừa xa nhà, dì Trương cảm thấy thế nào?', options: [['马上就习惯了', 'mǎshàng jiù xíguàn le'], ['很不习惯，常常想他', 'hěn bù xíguàn, chángcháng xiǎng tā'], ['一点儿也不想他', 'yìdiǎnr yě bù xiǎng tā']], answer: 1 },
       ],
     },
   },
@@ -1951,13 +1951,13 @@ export const HSK3_L18_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '白家月这次来中国，让她最高兴的事是什么？', vi: 'Điều vui nhất trong chuyến đi Trung Quốc của Gia Nguyệt là gì?', options: ['参观北京大学', '坐高铁', '认识李文的父母'], answer: 2 },
-        { prompt: '在李文身上，白家月学到什么了？', vi: 'Gia Nguyệt học được gì từ Lý Văn?', options: ['只要运气好就行', '必须出国才有机会', '坚持努力就能完成目标'], answer: 2 },
+        { prompt: '这次来中国，让白家月最高兴的是（ ）。', pinyin: 'Zhè cì lái Zhōngguó, ràng Bái Jiāyuè zuì gāoxìng de shì ( ).', vi: 'Điều làm Bạch Gia Nguyệt vui nhất khi đến Trung Quốc lần này là ( ).', options: [['参观北京大学', 'cān guān Běijīng Dàxué'], ['坐高铁', 'zuò gāotiě'], ['认识李文的父母', 'rènshi Lǐ Wén de fùmǔ']], answer: 2 },
+        { prompt: '白家月从李文身上学到，（ ）。', pinyin: 'Bái Jiāyuè cóng Lǐ Wén shēnshàng xué dào, ( ).', vi: 'Bạch Gia Nguyệt học được từ Lý Văn rằng ( ).', options: [['只要运气好就行', 'zhǐyào yùnqi hǎo jiù xíng'], ['必须出国才有机会', 'bìxū chūguó cái yǒu jīhuì'], ['坚持努力就能完成目标', 'jiānchí nǔlì jiù néng wánchéng mùbiāo']], answer: 2 },
       ],
       reading: [
-        { prompt: '李文的父母给白家月看什么了？', vi: 'Bố mẹ Lý Văn cho Gia Nguyệt xem gì?', options: ['毕业证书', '李文出生时的照片', '旅行视频'], answer: 1 },
-        { prompt: '白家月从李文的父母那里了解到什么了？', vi: 'Qua bố mẹ Lý Văn, cô ấy biết thêm điều gì?', options: ['北京的历史', '李文过去的故事', '春节的来历'], answer: 1 },
-        { prompt: '李文为什么能得到出国留学的机会？', vi: 'Vì sao Lý Văn có cơ hội du học?', options: ['父母在国外工作', '高三时成绩特别好', '参加了体育比赛'], answer: 1 },
+        { prompt: '李文的父母给白家月看什么了？', pinyin: 'Lǐ Wén de fùmǔ gěi Bái Jiāyuè kàn shénme le?', vi: 'Bố mẹ Lý Văn cho Gia Nguyệt xem gì?', options: [['毕业证书', 'bìyè zhèng shū'], ['李文出生时的照片', 'Lǐ Wén chūshēng shí de zhàopiàn'], ['旅行视频', 'lǚxíng shìpín']], answer: 1 },
+        { prompt: '白家月从李文的父母那里了解到什么了？', pinyin: 'Bái Jiāyuè cóng Lǐ Wén de fùmǔ nàlǐ liǎojiě dào shénme le?', vi: 'Qua bố mẹ Lý Văn, cô ấy biết thêm điều gì?', options: [['北京的历史', 'Běijīng de lìshǐ'], ['李文过去的故事', 'Lǐ Wén guòqù de gùshi'], ['春节的来历', 'Chūnjié de lái lì']], answer: 1 },
+        { prompt: '李文为什么能得到出国留学的机会？', pinyin: 'Lǐ Wén wèishénme néng dédào chūguó liúxué de jīhuì?', vi: 'Vì sao Lý Văn có cơ hội du học?', options: [['父母在国外工作', 'fùmǔ zài guówài gōngzuò'], ['高三时成绩特别好', 'gāosān shí chéngjì tèbié hǎo'], ['参加了体育比赛', 'cānjiā le tǐyù bǐsài']], answer: 1 },
       ],
     },
   },

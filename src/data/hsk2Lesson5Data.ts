@@ -1055,12 +1055,12 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
       ],
       activities: {
         listening: [
-          { prompt: '白家月要去哪儿？', vi: 'Bạch Gia Nguyệt sắp đi đâu?', options: ['王一雪家', '刘明的公司', '饭店'], answer: 0 },
-          { prompt: '王一雪让她们什么时候到？', vi: 'Vương Nhất Tuyết dặn các bạn ấy khi nào đến?', options: ['十一点前', '十二点后', '下午两点'], answer: 0 },
+          { prompt: '白家月要去（ ）。', pinyin: 'Bái Jiāyuè yào qù ( ).', vi: 'Gia Nguyệt sắp đến ( ).', options: [['王一雪家', 'Wáng Yīxuě jiā'], ['刘明的公司', 'Liú Míng de gōngsī'], ['饭店', 'fàn diàn']], answer: 0 },
+          { prompt: '王一雪让她们（ ）到。', pinyin: 'Wáng Yīxuě ràng tāmen ( ) dào.', vi: 'Nhất Tuyết dặn hai bạn đến ( ).', options: [['十一点前', 'shíyī diǎn qián'], ['十二点后', 'shí’èr diǎn hòu'], ['下午两点', 'xiàwǔ liǎng diǎn']], answer: 0 },
         ],
         reading: [
-          { prompt: '安妮在等谁？', vi: 'An Ni đang đợi ai?', options: ['白家月', '王一飞', '刘明'], answer: 0 },
-          { prompt: '安妮为什么让白家月快点儿？', vi: 'Vì sao An Ni giục Bạch Gia Nguyệt nhanh lên?', options: ['要去上课', '不想第一次去就迟到', '要去机场'], answer: 1 },
+          { prompt: '安妮在等谁？', pinyin: 'Ānnī zài děng shéi?', vi: 'An Ni đang đợi ai?', options: [['白家月', 'Bái Jiāyuè'], ['王一飞', 'Wáng Yīfēi'], ['刘明', 'Liú Míng']], answer: 0 },
+          { prompt: '安妮为什么让白家月快点儿？', pinyin: 'Ānnī wèishénme ràng Bái Jiāyuè kuài diǎnr?', vi: 'Vì sao An Ni giục Bạch Gia Nguyệt nhanh lên?', options: [['要去上课', 'yào qù shàngkè'], ['不想第一次去就迟到', 'bù xiǎng dì yī cì qù jiù chídào'], ['要去机场', 'yào qù jīchǎng']], answer: 1 },
         ],
       },
     },
@@ -1201,12 +1201,12 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
       ],
       activities: {
         listening: [
-          { prompt: '王一雪给白家月和安妮介绍谁了？', vi: 'Vương Nhất Tuyết giới thiệu ai với Gia Nguyệt và An Ni?', options: ['孩子们的老师', '孩子们的爷爷奶奶', '她的同学'], answer: 1 },
-          { prompt: '王一雪觉得白家月和安妮怎么样？', vi: 'Vương Nhất Tuyết thấy hai bạn ấy thế nào?', options: ['不高兴', '很客气', '很忙'], answer: 1 },
+          { prompt: '王一雪给白家月和安妮介绍了（ ）。', pinyin: 'Wáng Yīxuě gěi Bái Jiāyuè hé Ānnī jièshào le ( ).', vi: 'Nhất Tuyết giới thiệu ( ) với Gia Nguyệt và An Ni.', options: [['孩子们的老师', 'háizimen de lǎoshī'], ['孩子们的爷爷奶奶', 'háizimen de yéye nǎinai'], ['她的同学', 'tā de tóngxué']], answer: 1 },
+          { prompt: '王一雪觉得她们（ ）。', pinyin: 'Wáng Yīxuě juéde tāmen ( ).', vi: 'Nhất Tuyết thấy hai bạn ( ).', options: [['不高兴', 'bù gāoxìng'], ['很客气', 'hěn kèqi'], ['很忙', 'hěn máng']], answer: 1 },
         ],
         reading: [
-          { prompt: '白家月和安妮准备什么了？', vi: 'Gia Nguyệt và An Ni đã chuẩn bị gì?', options: ['礼物', '午饭', '电影票'], answer: 0 },
-          { prompt: '刘爷爷觉得白家月和安妮怎么样？', vi: 'Ông nội Lưu thấy hai bạn ấy thế nào?', options: ['来得太晚了', '太客气了', '不太客气'], answer: 1 },
+          { prompt: '白家月和安妮准备什么了？', pinyin: 'Bái Jiāyuè hé Ānnī zhǔnbèi shénme le?', vi: 'Gia Nguyệt và An Ni đã chuẩn bị gì?', options: [['礼物', 'lǐwù'], ['午饭', 'wǔfàn'], ['电影票', 'diànyǐngpiào']], answer: 0 },
+          { prompt: '刘爷爷觉得白家月和安妮怎么样？', pinyin: 'Liú yéye juéde Bái Jiāyuè hé Ānnī zěnmeyàng?', vi: 'Ông nội Lưu thấy hai bạn ấy thế nào?', options: [['来得太晚了', 'lái de tài wǎn le'], ['太客气了', 'tài kèqi le'], ['不太客气', 'bú tài kèqi']], answer: 1 },
         ],
       },
     },
@@ -1321,12 +1321,12 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
       ],
       activities: {
         listening: [
-          { prompt: '今天的菜是谁做的？', vi: 'Các món hôm nay là do ai nấu?', options: ['刘爷爷', '王一雪', '白家月'], answer: 1 },
-          { prompt: '爷爷买什么了？', vi: 'Ông nội đã mua gì?', options: ['咖啡', '奶茶', '牛奶'], answer: 1 },
+          { prompt: '今天的菜是（ ）做的。', pinyin: 'Jīntiān de cài shì ( ) zuò de.', vi: 'Các món hôm nay do ( ) nấu.', options: [['刘爷爷', 'Liú yéye'], ['王一雪', 'Wáng Yīxuě'], ['白家月', 'Bái Jiāyuè']], answer: 1 },
+          { prompt: '爷爷买了（ ）。', pinyin: 'Yéye mǎi le ( ).', vi: 'Ông nội đã mua ( ).', options: [['咖啡', 'kāfēi'], ['奶茶', 'nǎichá'], ['牛奶', 'niú nǎi']], answer: 1 },
         ],
         reading: [
-          { prompt: '奶茶是在哪儿买的？', vi: 'Trà sữa được mua ở đâu?', options: ['学校里', '酒店里', '前边的商场'], answer: 2 },
-          { prompt: '吃完饭，白家月她们要做什么？', vi: 'Ăn cơm xong, Gia Nguyệt và mọi người định làm gì?', options: ['一起做饭', '去机场', '去商场看看'], answer: 2 },
+          { prompt: '奶茶是在哪儿买的？', pinyin: 'Nǎichá shì zài nǎr mǎi de?', vi: 'Trà sữa được mua ở đâu?', options: [['学校里', 'xuéxiào lǐ'], ['酒店里', 'jiǔdiàn lǐ'], ['前边的商场', 'qiánbian de shāngchǎng']], answer: 2 },
+          { prompt: '吃完饭，白家月她们要做什么？', pinyin: 'Chīwán fàn, Bái Jiāyuè tāmen yào zuò shénme?', vi: 'Ăn cơm xong, Gia Nguyệt và mọi người định làm gì?', options: [['一起做饭', 'yìqǐ zuòfàn'], ['去机场', 'qù jīchǎng'], ['去商场看看', 'qù shāngchǎng kànkan']], answer: 2 },
         ],
       },
     },
@@ -1384,12 +1384,12 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
       vocabIds: ['hsk2-l5-zou', 'hsk2-l5-jiudian'],
       activities: {
         listening: [
-          { prompt: '回国前，白家月请王一雪到饭店吃饭。', vi: 'Trước khi về nước, Gia Nguyệt mời Nhất Tuyết đến nhà hàng ăn cơm.', options: ['对', '错'], answer: 1 },
-          { prompt: '因为白家月喜欢喝奶茶，所以爷爷准备了奶茶。', vi: 'Vì Gia Nguyệt thích uống trà sữa nên ông nội đã chuẩn bị trà sữa.', options: ['对', '错'], answer: 1 },
+          { prompt: '回国前一天，白家月和安妮去了（ ）。', pinyin: 'Huíguó qián yì tiān, Bái Jiāyuè hé Ānnī qù le ( ).', vi: 'Một ngày trước khi về nước, Gia Nguyệt và An Ni đến ( ).', options: [['饭店', 'fàn diàn'], ['机场', 'jīchǎng'], ['王一雪家', 'Wáng Yīxuě jiā']], answer: 2 },
+          { prompt: '刘爷爷给她们准备了（ ）。', pinyin: 'Liú yéye gěi tāmen zhǔnbèi le ( ).', vi: 'Ông Lưu chuẩn bị ( ) cho hai bạn.', options: [['奶茶', 'nǎichá'], ['咖啡', 'kāfēi'], ['绿茶', 'lǜchá']], answer: 0 },
         ],
         reading: [
-          { prompt: '白家月和安妮是什么时候去的王一雪家？', vi: 'Gia Nguyệt và An Ni đến nhà Nhất Tuyết khi nào?', options: ['回国前一天', '回国前一个月', '到北京的第一天'], answer: 0 },
-          { prompt: '白家月和安妮为什么是走回酒店的？', vi: 'Vì sao hai bạn lại đi bộ về khách sạn?', options: ['吃得太多了', '没钱打车', '没找到车站'], answer: 0 },
+          { prompt: '白家月和安妮是什么时候去的王一雪家？', pinyin: 'Bái Jiāyuè hé Ānnī shì shénme shíhou qù de Wáng Yīxuě jiā?', vi: 'Gia Nguyệt và An Ni đến nhà Nhất Tuyết khi nào?', options: [['回国前一天', 'huíguó qián yì tiān'], ['回国前一个月', 'huíguó qián yí ge yuè'], ['到北京的第一天', 'dào Běijīng de dì yī tiān']], answer: 0 },
+          { prompt: '白家月和安妮为什么是走回酒店的？', pinyin: 'Bái Jiāyuè hé Ānnī wèishénme shì zǒuhuí jiǔdiàn de?', vi: 'Vì sao hai bạn lại đi bộ về khách sạn?', options: [['吃得太多了', 'chī de tài duō le'], ['没钱打车', 'méi qián dǎchē'], ['没找到车站', 'méi zhǎodào chēzhàn']], answer: 0 },
         ],
       },
     },

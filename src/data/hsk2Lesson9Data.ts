@@ -926,12 +926,12 @@ const HSK2_L9_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪为什么想给儿子买裤子？', vi: 'Vì sao Vương Nhất Tuyết muốn mua quần cho con trai?', options: ['儿子的裤子坏了', '儿子没有黑裤子', '儿子要过生日'], answer: 0 },
-        { prompt: '刘明觉得哪条裤子好看？', vi: 'Lưu Minh thấy chiếc quần nào đẹp?', options: ['这条黑裤子', '旁边男孩穿的裤子', '上次买的裤子'], answer: 2 },
+        { prompt: '王一雪想买条新裤子，因为（ ）。', pinyin: 'Wáng Yīxuě xiǎng mǎi tiáo xīn kùzi, yīnwèi ( ).', vi: 'Nhất Tuyết muốn mua quần mới vì ( ).', options: [['儿子的裤子坏了', 'érzi de kùzi huài le'], ['儿子没有黑裤子', 'érzi méiyǒu hēi kùzi'], ['儿子要过生日', 'érzi yào guò shēngrì']], answer: 0 },
+        { prompt: '刘明觉得（ ）更好看。', pinyin: 'Liú Míng juéde ( ) gèng hǎokàn.', vi: 'Lưu Minh thấy ( ) đẹp hơn.', options: [['这条黑裤子', 'zhè tiáo hēi kùzi'], ['旁边男孩穿的裤子', 'pángbiān nán hái chuān de kùzi'], ['上次买的裤子', 'shàngcì mǎi de kùzi']], answer: 2 },
       ],
       reading: [
-        { prompt: '刘明觉得儿子穿这条裤子好看吗？为什么？', vi: 'Lưu Minh có thấy con trai mặc chiếc quần này đẹp không? Vì sao?', options: ['好看，儿子很高', '不好看，裤子坏了', '不太好看，儿子没那么高'], answer: 2 },
-        { prompt: '王一雪和刘明给儿子买裤子了吗？', vi: 'Vương Nhất Tuyết và Lưu Minh đã mua quần cho con trai chưa?', options: ['已经买了', '还没买'], answer: 1 },
+        { prompt: '刘明觉得儿子穿这条裤子好看吗？为什么？', pinyin: 'Liú Míng juéde érzi chuān zhè tiáo kùzi hǎokàn ma? Wèishénme?', vi: 'Lưu Minh có thấy con trai mặc chiếc quần này đẹp không? Vì sao?', options: [['好看，儿子很高', 'hǎokàn, érzi hěn gāo'], ['不好看，裤子坏了', 'bù hǎokàn, kùzi huài le'], ['不太好看，儿子没那么高', 'bú tài hǎokàn, érzi méi nàme gāo']], answer: 2 },
+        { prompt: '王一雪和刘明给儿子买裤子了吗？', pinyin: 'Wáng Yīxuě hé Liú Míng gěi érzi mǎi kùzi le ma?', vi: 'Vương Nhất Tuyết và Lưu Minh đã mua quần cho con trai chưa?', options: [['已经买了', 'yǐjīng mǎi le'], ['还没买', 'hái méi mǎi']], answer: 1 },
       ],
     },
   },
@@ -1056,12 +1056,12 @@ const HSK2_L9_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪想喝什么？', vi: 'Vương Nhất Tuyết muốn uống gì?', options: ['咖啡', '奶茶', '水'], answer: 1 },
-        { prompt: '刘明现在想去哪儿？', vi: 'Lưu Minh bây giờ muốn đi đâu?', options: ['奶茶店', '书店', '咖啡店'], answer: 2 },
+        { prompt: '王一雪想喝（ ）。', pinyin: 'Wáng Yīxuě xiǎng hē ( ).', vi: 'Nhất Tuyết muốn uống ( ).', options: [['咖啡', 'kāfēi'], ['奶茶', 'nǎichá'], ['水', 'shuǐ']], answer: 1 },
+        { prompt: '刘明现在想去（ ）。', pinyin: 'Liú Míng xiànzài xiǎng qù ( ).', vi: 'Bây giờ Lưu Minh muốn đến ( ).', options: [['奶茶店', 'nǎichádiàn'], ['书店', 'shū diàn'], ['咖啡店', 'kāfēidiàn']], answer: 2 },
       ],
       reading: [
-        { prompt: '咖啡店离这儿远不远？', vi: 'Quán cà phê cách đây có xa không?', options: ['有点儿远', '很近'], answer: 0 },
-        { prompt: '王一雪为什么不想喝咖啡？', vi: 'Vì sao Vương Nhất Tuyết không muốn uống cà phê?', options: ['咖啡太贵了', '不喜欢那家店', '怕晚上睡不着'], answer: 2 },
+        { prompt: '咖啡店离这儿远不远？', pinyin: 'Kāfēidiàn lí zhèr yuǎn bu yuǎn?', vi: 'Quán cà phê cách đây có xa không?', options: [['有点儿远', 'yǒudiǎnr yuǎn'], ['很近', 'hěn jìn']], answer: 0 },
+        { prompt: '王一雪为什么不想喝咖啡？', pinyin: 'Wáng Yīxuě wèishénme bù xiǎng hē kāfēi?', vi: 'Vì sao Vương Nhất Tuyết không muốn uống cà phê?', options: [['咖啡太贵了', 'kāfēi tài guì le'], ['不喜欢那家店', 'bù xǐhuan nà jiā diàn'], ['怕晚上睡不着', 'pà wǎnshang shuì bù zhe']], answer: 2 },
       ],
     },
   },
@@ -1175,12 +1175,12 @@ const HSK2_L9_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '刘明想怎么回家？', vi: 'Lưu Minh muốn về nhà bằng cách nào?', options: ['打车', '坐地铁', '走路'], answer: 0 },
-        { prompt: '走路回家要多长时间？', vi: 'Đi bộ về nhà mất bao lâu?', options: ['半个多小时', '十分钟', '两个小时'], answer: 0 },
+        { prompt: '刘明一开始想（ ）回家。', pinyin: 'Liú Míng yì kāishǐ xiǎng ( ) huíjiā.', vi: 'Ban đầu Lưu Minh muốn ( ) về nhà.', options: [['打车', 'dǎchē'], ['坐地铁', 'zuò dìtiě'], ['走路', 'zǒulù']], answer: 0 },
+        { prompt: '走路回家要（ ）。', pinyin: 'Zǒulù huíjiā yào ( ).', vi: 'Đi bộ về nhà mất ( ).', options: [['半个多小时', 'bàn ge duō xiǎoshí'], ['十分钟', 'shí fēnzhōng'], ['两个小时', 'liǎng ge xiǎoshí']], answer: 0 },
       ],
       reading: [
-        { prompt: '王一雪为什么想走路回家？', vi: 'Vì sao Vương Nhất Tuyết muốn đi bộ về nhà?', options: ['这儿离家很近', '没带钱', '没有车'], answer: 0 },
-        { prompt: '刘明每天怎么上下班？', vi: 'Lưu Minh hằng ngày đi làm và tan làm bằng gì?', options: ['走路', '坐车', '跑步'], answer: 1 },
+        { prompt: '王一雪为什么想走路回家？', pinyin: 'Wáng Yīxuě wèishénme xiǎng zǒulù huíjiā?', vi: 'Vì sao Vương Nhất Tuyết muốn đi bộ về nhà?', options: [['这儿离家很近', 'zhèr lí jiā hěn jìn'], ['没带钱', 'méi dài qián'], ['没有车', 'méiyǒu chē']], answer: 0 },
+        { prompt: '刘明每天怎么上下班？', pinyin: 'Liú Míng měitiān zěnme shàng xiàbān?', vi: 'Lưu Minh hằng ngày đi làm và tan làm bằng gì?', options: [['走路', 'zǒulù'], ['坐车', 'zuò chē'], ['跑步', 'pǎobù']], answer: 1 },
       ],
     },
   },
@@ -1249,12 +1249,12 @@ const HSK2_L9_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['zhou'],
     activities: {
       listening: [
-        { prompt: '王一雪和刘明给儿子买了几件衣服。', vi: 'Vương Nhất Tuyết và Lưu Minh đã mua vài bộ quần áo cho con trai.', options: ['对', '错'], answer: 1 },
-        { prompt: '因为想运动，所以王一雪和刘明是走回家的。', vi: 'Vì muốn vận động nên Vương Nhất Tuyết và Lưu Minh đã đi bộ về nhà.', options: ['对', '错'], answer: 0 },
+        { prompt: '他们在商店里（ ）喜欢的衣服。', pinyin: 'Tāmen zài shāngdiàn lǐ ( ) xǐhuan de yīfu.', vi: 'Ở cửa hàng, họ ( ) quần áo ưng ý.', options: [['买到了', 'mǎidào le'], ['没买到', 'méi mǎidào'], ['买了很多件', 'mǎi le hěn duō jiàn']], answer: 1 },
+        { prompt: '因为想运动，他们决定（ ）回家。', pinyin: 'Yīnwèi xiǎng yùndòng, tāmen juédìng ( ) huíjiā.', vi: 'Vì muốn vận động, họ quyết định ( ) về nhà.', options: [['打车', 'dǎchē'], ['坐地铁', 'zuò dìtiě'], ['走路', 'zǒulù']], answer: 2 },
       ],
       reading: [
-        { prompt: '王一雪和刘明没有买到什么？', vi: 'Vương Nhất Tuyết và Lưu Minh không mua được thứ gì?', options: ['衣服', '手表', '鞋'], answer: 0 },
-        { prompt: '王一雪和刘明去哪儿坐了坐？', vi: 'Vương Nhất Tuyết và Lưu Minh đã đến đâu ngồi một lát?', options: ['书店', '饭店', '咖啡店'], answer: 2 },
+        { prompt: '王一雪和刘明没有买到什么？', pinyin: 'Wáng Yīxuě hé Liú Míng méiyǒu mǎidào shénme?', vi: 'Vương Nhất Tuyết và Lưu Minh không mua được thứ gì?', options: [['衣服', 'yīfu'], ['手表', 'shǒubiǎo'], ['鞋', 'xié']], answer: 0 },
+        { prompt: '王一雪和刘明去哪儿坐了坐？', pinyin: 'Wáng Yīxuě hé Liú Míng qù nǎr zuò le zuò?', vi: 'Vương Nhất Tuyết và Lưu Minh đã đến đâu ngồi một lát?', options: [['书店', 'shū diàn'], ['饭店', 'fàn diàn'], ['咖啡店', 'kāfēidiàn']], answer: 2 },
       ],
     },
   },

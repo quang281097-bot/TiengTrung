@@ -739,12 +739,12 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
       vocabIds: ['hsk2-l15-v1'],
       activities: {
         listening: [
-          { prompt: '同学们要开始做什么？', vi: 'Các bạn học sinh sắp làm gì?', options: ['放假', '考试', '旅游'], answer: 1 },
-          { prompt: '白家月去过几次中国？', vi: 'Bạch Gia Nguyệt đã đi Trung Quốc mấy lần?', options: ['一次', '两次', '三次'], answer: 0 },
+          { prompt: '同学们就要开始（ ）了。', pinyin: 'Tóngxuémen jiùyào kāishǐ ( ) le.', vi: 'Các bạn học sinh sắp bắt đầu ( ).', options: [['放假', 'fàngjià'], ['考试', 'kǎoshì'], ['旅游', 'lǚyóu']], answer: 1 },
+          { prompt: '白家月去过（ ）中国。', pinyin: 'Bái Jiāyuè qùguo ( ) Zhōngguó.', vi: 'Gia Nguyệt đã đến Trung Quốc ( ).', options: [['一次', 'yí cì'], ['两次', 'liǎng cì'], ['三次', 'sān cì']], answer: 0 },
         ],
         reading: [
-          { prompt: '考试开始前，王一飞让同学们做什么？', vi: 'Trước khi thi cô Vương dặn học sinh làm gì?', options: ['写上姓名', '看书', '收好书包'], answer: 0 },
-          { prompt: '王一飞说到中国后可以经常做什么？', vi: 'Cô Vương nói đến Trung Quốc rồi có thể thường xuyên làm gì?', options: ['参加考试', '教外语', '说中文'], answer: 2 },
+          { prompt: '考试开始前，王一飞让同学们做什么？', pinyin: 'Kǎoshì kāishǐ qián, Wáng Yīfēi ràng tóngxuémen zuò shénme?', vi: 'Trước khi thi cô Vương dặn học sinh làm gì?', options: [['写上姓名', 'xiě shàng xìngmíng'], ['看书', 'kàn shū'], ['收好书包', 'shōu hǎo shūbāo']], answer: 0 },
+          { prompt: '王一飞说到中国后可以经常做什么？', pinyin: 'Wáng Yīfēi shuō dào Zhōngguó hòu kěyǐ jīngcháng zuò shénme?', vi: 'Cô Vương nói đến Trung Quốc rồi có thể thường xuyên làm gì?', options: [['参加考试', 'cānjiā kǎoshì'], ['教外语', 'jiāo wàiyǔ'], ['说中文', 'shuō Zhōngwén']], answer: 2 },
         ],
       },
       grammarPoints: [
@@ -873,12 +873,12 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
       vocabIds: ['hsk2-l15-v2', 'hsk2-l15-v3', 'hsk2-l15-v4', 'hsk2-l15-v5', 'hsk2-l15-v6', 'hsk2-l15-pn1'],
       activities: {
         listening: [
-          { prompt: '白家月要去哪儿？', vi: 'Bạch Gia Nguyệt định đi đâu?', options: ['北京', '西安', '上海'], answer: 0 },
-          { prompt: '李文的高中同学在哪儿工作？', vi: 'Bạn cấp 3 của Lý Văn làm việc ở đâu?', options: ['北京大学', '机场', '颐和园'], answer: 2 },
+          { prompt: '白家月想再去一次（ ）。', pinyin: 'Bái Jiāyuè xiǎng zài qù yí cì ( ).', vi: 'Gia Nguyệt muốn đến ( ) lần nữa.', options: [['北京', 'Běijīng'], ['西安', 'Xī’ān'], ['上海', 'Shànghǎi']], answer: 0 },
+          { prompt: '李文的高中同学在（ ）上班。', pinyin: 'Lǐ Wén de gāozhōng tóngxué zài ( ) shàngbān.', vi: 'Bạn cấp ba của Lý Văn làm việc ở ( ).', options: [['北京大学', 'Běijīng Dàxué'], ['机场', 'jīchǎng'], ['颐和园', 'Yíhéyuán']], answer: 2 },
         ],
         reading: [
-          { prompt: '白家月为什么还要去北京？', vi: 'Tại sao Bạch Gia Nguyệt vẫn muốn đi Bắc Kinh?', options: ['要去参加考试', '想找工作', '想再吃烤鸭、喝奶茶、看电影'], answer: 2 },
-          { prompt: '白家月在哪儿买的门票？', vi: 'Bạch Gia Nguyệt mua vé vào cửa ở đâu?', options: ['学校', '网上', '颐和园门口'], answer: 1 },
+          { prompt: '白家月为什么还要去北京？', pinyin: 'Bái Jiāyuè wèishénme hái yào qù Běijīng?', vi: 'Tại sao Bạch Gia Nguyệt vẫn muốn đi Bắc Kinh?', options: [['要去参加考试', 'yào qù cānjiā kǎoshì'], ['想找工作', 'xiǎng zhǎo gōngzuò'], ['想再吃烤鸭、喝奶茶、看电影', 'xiǎng zài chī kǎoyā, hē nǎichá, kàn diànyǐng']], answer: 2 },
+          { prompt: '白家月在哪儿买的门票？', pinyin: 'Bái Jiāyuè zài nǎr mǎi de ménpiào?', vi: 'Bạch Gia Nguyệt mua vé vào cửa ở đâu?', options: [['学校', 'xuéxiào'], ['网上', 'wǎngshang'], ['颐和园门口', 'Yíhéyuán ménkǒu']], answer: 1 },
         ],
       },
       grammarPoints: [
@@ -991,12 +991,12 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
       vocabIds: ['hsk2-l15-v7', 'hsk2-l15-v8', 'hsk2-l15-v9'],
       activities: {
         listening: [
-          { prompt: '李文多长时间没回国了？', vi: 'Lý Văn bao lâu chưa về nước?', options: ['两年', '一年多', '不到一年'], answer: 2 },
-          { prompt: '白家月这次买的机票怎么样？', vi: 'Vé máy bay lần này Bạch Gia Nguyệt mua thế nào?', options: ['很便宜', '跟上次一样便宜', '有点儿贵'], answer: 2 },
+          { prompt: '李文上次回国是（ ）以前。', pinyin: 'Lǐ Wén shàngcì huíguó shì ( ) yǐqián.', vi: 'Lần gần nhất Lý Văn về nước là cách đây ( ).', options: [['两年', 'liǎng nián'], ['一年多', 'yì nián duō'], ['不到一年', 'bú dào yì nián']], answer: 2 },
+          { prompt: '白家月这次买的机票（ ）。', pinyin: 'Bái Jiāyuè zhè cì mǎi de jīpiào ( ).', vi: 'Vé máy bay Gia Nguyệt mua lần này ( ).', options: [['很便宜', 'hěn piányi'], ['跟上次一样便宜', 'gēn shàngcì yíyàng piányi'], ['有点儿贵', 'yǒudiǎnr guì']], answer: 2 },
         ],
         reading: [
-          { prompt: '上次回国，是谁送李文去机场的？', vi: 'Lần trước về nước ai đã tiễn Lý Văn ra sân bay?', options: ['白家月', '王一飞', '安妮'], answer: 0 },
-          { prompt: '白家月为什么很高兴？', vi: 'Vì sao Bạch Gia Nguyệt rất vui?', options: ['机票很便宜', '就要飞北京了', '考试得了第一名'], answer: 1 },
+          { prompt: '上次回国，是谁送李文去机场的？', pinyin: 'Shàngcì huíguó, shì shéi sòng Lǐ Wén qù jīchǎng de?', vi: 'Lần trước về nước ai đã tiễn Lý Văn ra sân bay?', options: [['白家月', 'Bái Jiāyuè'], ['王一飞', 'Wáng Yīfēi'], ['安妮', 'Ānnī']], answer: 0 },
+          { prompt: '白家月为什么很高兴？', pinyin: 'Bái Jiāyuè wèishénme hěn gāoxìng?', vi: 'Vì sao Bạch Gia Nguyệt rất vui?', options: [['机票很便宜', 'jīpiào hěn piányi'], ['就要飞北京了', 'jiùyào fēi Běijīng le'], ['考试得了第一名', 'kǎoshì dé le dì yī míng']], answer: 1 },
         ],
       },
       grammarPoints: [
@@ -1084,12 +1084,12 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
       vocabIds: ['hsk2-l15-v10', 'hsk2-l15-v11'],
       activities: {
         listening: [
-          { prompt: '李文经常回北京，所以不想家。', vi: 'Lý Văn thường xuyên về Bắc Kinh nên không nhớ nhà', options: ['对', '错'], answer: 1 },
-          { prompt: '李文、白家月跟鸟一起回北京。', vi: 'Lý Văn và Bạch Gia Nguyệt về Bắc Kinh cùng một con chim', options: ['对', '错'], answer: 1 },
+          { prompt: '半年多没回北京，李文有点儿（ ）。', pinyin: 'Bàn nián duō méi huí Běijīng, Lǐ Wén yǒudiǎnr ( ).', vi: 'Hơn nửa năm chưa về Bắc Kinh, Lý Văn hơi ( ).', options: [['想家', 'xiǎng jiā'], ['生气', 'shēngqì'], ['害怕', 'hàipà']], answer: 0 },
+          { prompt: '白家月说他们好像（ ），一起飞到北京。', pinyin: 'Bái Jiāyuè shuō tāmen hǎoxiàng ( ), yìqǐ fēidào Běijīng.', vi: 'Gia Nguyệt nói họ giống như ( ), cùng bay đến Bắc Kinh.', options: [['飞机', 'fēijī'], ['风筝', 'fēng zheng'], ['小鸟', 'xiǎoniǎo']], answer: 2 },
         ],
         reading: [
-          { prompt: '李文坐什么时候的飞机？', vi: 'Lý Văn đi máy bay vào lúc nào?', options: ['星期五', '星期六', '星期天'], answer: 0 },
-          { prompt: '白家月要做什么？', vi: 'Bạch Gia Nguyệt định làm gì?', options: ['去上海', '去北京', '留在学校'], answer: 1 },
+          { prompt: '李文坐什么时候的飞机？', pinyin: 'Lǐ Wén zuò shénme shíhou de fēijī?', vi: 'Lý Văn đi máy bay vào lúc nào?', options: [['星期五', 'xīngqīwǔ'], ['星期六', 'xīngqīliù'], ['星期天', 'xīngqītiān']], answer: 0 },
+          { prompt: '白家月要做什么？', pinyin: 'Bái Jiāyuè yào zuò shénme?', vi: 'Bạch Gia Nguyệt định làm gì?', options: [['去上海', 'qù Shànghǎi'], ['去北京', 'qù Běijīng'], ['留在学校', 'liú zài xuéxiào']], answer: 1 },
         ],
       },
     },

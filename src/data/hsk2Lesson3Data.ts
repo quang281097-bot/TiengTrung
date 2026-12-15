@@ -916,12 +916,12 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '刘明为什么回来晚了？', vi: 'Vì sao Lưu Minh về muộn?', options: ['没做完工作', '去买菜了', '去看电影了'], answer: 0 },
-        { prompt: '刘明现在要做什么？', vi: 'Bây giờ Lưu Minh muốn làm gì?', options: ['做饭', '喝水', '买菜'], answer: 1 },
+        { prompt: '刘明回来晚了，因为他（ ）。', pinyin: 'Liú Míng huílái wǎn le, yīnwèi tā ( ).', vi: 'Lưu Minh về muộn vì anh ấy ( ).', options: [['没做完工作', 'méi zuòwán gōngzuò'], ['去买菜了', 'qù mǎi cài le'], ['去看电影了', 'qù kàn diànyǐng le']], answer: 0 },
+        { prompt: '刘明现在想（ ）。', pinyin: 'Liú Míng xiànzài xiǎng ( ).', vi: 'Bây giờ Lưu Minh muốn ( ).', options: [['做饭', 'zuòfàn'], ['喝水', 'hē shuǐ'], ['买菜', 'mǎi cài']], answer: 1 },
       ],
       reading: [
-        { prompt: '今天刘明的工作多不多？', vi: 'Hôm nay công việc của Lưu Minh có nhiều không?', options: ['很少', '很多'], answer: 1 },
-        { prompt: '王一雪已经做好什么了？', vi: 'Vương Nhất Tuyết đã làm xong gì rồi?', options: ['作业', '工作', '菜'], answer: 2 },
+        { prompt: '今天刘明的工作多不多？', pinyin: 'Jīntiān Liú Míng de gōngzuò duō bu duō?', vi: 'Hôm nay công việc của Lưu Minh có nhiều không?', options: [['很少', 'hěn shǎo'], ['很多', 'hěn duō']], answer: 1 },
+        { prompt: '王一雪已经做好什么了？', pinyin: 'Wáng Yīxuě yǐjīng zuòhǎo shénme le?', vi: 'Vương Nhất Tuyết đã làm xong gì rồi?', options: [['作业', 'zuòyè'], ['工作', 'gōngzuò'], ['菜', 'cài']], answer: 2 },
       ],
     },
   },
@@ -1033,12 +1033,12 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '刘明想找时间做什么？', vi: 'Lưu Minh muốn tìm thời gian làm gì?', options: ['去买菜', '去旅游', '去上课'], answer: 1 },
-        { prompt: '刘明让王一雪做什么？', vi: 'Lưu Minh bảo Vương Nhất Tuyết làm gì?', options: ['马上买票', '给朋友打电话', '想想去哪儿玩'], answer: 2 },
+        { prompt: '刘明想找个时间（ ）。', pinyin: 'Liú Míng xiǎng zhǎo ge shíjiān ( ).', vi: 'Lưu Minh muốn tìm thời gian để ( ).', options: [['去买菜', 'qù mǎi cài'], ['去旅游', 'qù lǚyóu'], ['去上课', 'qù shàngkè']], answer: 1 },
+        { prompt: '刘明让王一雪（ ）。', pinyin: 'Liú Míng ràng Wáng Yīxuě ( ).', vi: 'Lưu Minh bảo Nhất Tuyết ( ).', options: [['马上买票', 'mǎshàng mǎipiào'], ['给朋友打电话', 'gěi péngyou dǎ diànhuà'], ['想想去哪儿玩', 'xiǎngxiang qù nǎr wán']], answer: 2 },
       ],
       reading: [
-        { prompt: '王一雪想好去哪儿了吗？', vi: 'Vương Nhất Tuyết đã nghĩ xong đi đâu chưa?', options: ['还没想好', '想好了'], answer: 0 },
-        { prompt: '谁来买票？', vi: 'Ai sẽ đi mua vé?', options: ['王一雪', '王一飞', '刘明'], answer: 2 },
+        { prompt: '王一雪想好去哪儿了吗？', pinyin: 'Wáng Yīxuě xiǎnghǎo qù nǎr le ma?', vi: 'Vương Nhất Tuyết đã nghĩ xong đi đâu chưa?', options: [['还没想好', 'hái méi xiǎnghǎo'], ['想好了', 'xiǎnghǎo le']], answer: 0 },
+        { prompt: '谁来买票？', pinyin: 'Shéi lái mǎipiào?', vi: 'Ai sẽ đi mua vé?', options: [['王一雪', 'Wáng Yīxuě'], ['王一飞', 'Wáng Yīfēi'], ['刘明', 'Liú Míng']], answer: 2 },
       ],
     },
   },
@@ -1169,12 +1169,12 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '刘明让王一雪做什么？', vi: 'Lưu Minh bảo Vương Nhất Tuyết làm gì?', options: ['洗苹果', '买苹果', '吃苹果'], answer: 2 },
-        { prompt: '王一雪想去哪儿旅游？', vi: 'Vương Nhất Tuyết muốn đi đâu du lịch?', options: ['西安', '北京', '上海'], answer: 0 },
+        { prompt: '刘明让王一雪（ ）。', pinyin: 'Liú Míng ràng Wáng Yīxuě ( ).', vi: 'Lưu Minh bảo Nhất Tuyết ( ).', options: [['洗苹果', 'xǐ píngguǒ'], ['买苹果', 'mǎi píngguǒ'], ['吃苹果', 'chī píngguǒ']], answer: 2 },
+        { prompt: '王一雪想去（ ）旅游。', pinyin: 'Wáng Yīxuě xiǎng qù ( ) lǚyóu.', vi: 'Nhất Tuyết muốn đi du lịch ( ).', options: [['西安', 'Xī’ān'], ['北京', 'Běijīng'], ['上海', 'Shànghǎi']], answer: 0 },
       ],
       reading: [
-        { prompt: '苹果在哪儿？', vi: 'Táo đang để ở đâu?', options: ['桌子上', '书包里', '椅子上'], answer: 0 },
-        { prompt: '王一雪为什么想去西安旅游？', vi: 'Vì sao Vương Nhất Tuyết muốn đi Tây An du lịch?', options: ['网上说现在去很不错', '朋友请她去', '要去那儿工作'], answer: 0 },
+        { prompt: '苹果在哪儿？', pinyin: 'Píngguǒ zài nǎr?', vi: 'Táo đang để ở đâu?', options: [['桌子上', 'zhuōzi shàng'], ['书包里', 'shūbāo lǐ'], ['椅子上', 'yǐ zi shàng']], answer: 0 },
+        { prompt: '王一雪为什么想去西安旅游？', pinyin: 'Wáng Yīxuě wèishénme xiǎng qù Xī’ān lǚyóu?', vi: 'Vì sao Vương Nhất Tuyết muốn đi Tây An du lịch?', options: [['网上说现在去很不错', 'wǎngshang shuō xiànzài qù hěn búcuò'], ['朋友请她去', 'péngyou qǐng tā qù'], ['要去那儿工作', 'yào qù nàr gōngzuò']], answer: 0 },
       ],
     },
   },
@@ -1236,12 +1236,12 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['song', 'huiqu', 'mei', 'lei'],
     activities: {
       listening: [
-        { prompt: '刘明今天没去医院上班。', vi: 'Hôm nay Lưu Minh không đến bệnh viện đi làm.', options: ['对', '错'], answer: 1 },
-        { prompt: '今天早上是刘明送孩子去学校的。', vi: 'Sáng nay là Lưu Minh đưa con đến trường.', options: ['对', '错'], answer: 0 },
+        { prompt: '医院打电话让刘明（ ）。', pinyin: 'Yīyuàn dǎ diànhuà ràng Liú Míng ( ).', vi: 'Bệnh viện gọi điện bảo Lưu Minh ( ).', options: [['在家休息', 'zài jiā xiūxi'], ['回去上班', 'huíqù shàngbān'], ['去接孩子', 'qù jiē háizi']], answer: 1 },
+        { prompt: '早上，是（ ）送孩子去学校的。', pinyin: 'Zǎoshang, shì ( ) sòng háizi qù xuéxiào de.', vi: 'Sáng nay ( ) là người đưa con đến trường.', options: [['王一雪', 'Wáng Yīxuě'], ['刘明', 'Liú Míng'], ['刘爷爷', 'Liú yéye']], answer: 1 },
       ],
       reading: [
-        { prompt: '刘明是怎么送的孩子？', vi: 'Lưu Minh đưa con đi bằng cách nào?', options: ['走路', '开车', '坐地铁'], answer: 1 },
-        { prompt: '医院来电话有什么事？', vi: 'Bệnh viện gọi điện có việc gì?', options: ['让刘明休息', '让刘明去上班', '让刘明去接孩子'], answer: 1 },
+        { prompt: '刘明是怎么送的孩子？', pinyin: 'Liú Míng shì zěnme sòng de háizi?', vi: 'Lưu Minh đưa con đi bằng cách nào?', options: [['走路', 'zǒulù'], ['开车', 'kāichē'], ['坐地铁', 'zuò dìtiě']], answer: 1 },
+        { prompt: '医院来电话有什么事？', pinyin: 'Yīyuàn lái diànhuà yǒu shénme shì?', vi: 'Bệnh viện gọi điện có việc gì?', options: [['让刘明休息', 'ràng Liú Míng xiūxi'], ['让刘明去上班', 'ràng Liú Míng qù shàngbān'], ['让刘明去接孩子', 'ràng Liú Míng qù jiē háizi']], answer: 1 },
       ],
     },
   },

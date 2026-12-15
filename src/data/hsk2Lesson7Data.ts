@@ -956,12 +956,12 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     grammarPoints: [HSK2_L7_GRAMMAR_1],
     activities: {
       listening: [
-        { prompt: '安妮是什么时候回来的？', vi: 'An Ni về lúc nào?', options: ['今天早上', '昨天晚上', '昨天下午'], answer: 2 },
-        { prompt: '安妮想跟陈天中去做什么？', vi: 'An Ni muốn đi làm gì với Trần Thiên Trung?', options: ['踢足球', '打篮球', '游泳'], answer: 1 },
+        { prompt: '安妮是（ ）从北京回来的。', pinyin: 'Ānnī shì ( ) cóng Běijīng huílái de.', vi: 'An Ni từ Bắc Kinh về vào ( ).', options: [['今天早上', 'jīntiān zǎoshang'], ['昨天晚上', 'zuótiān wǎnshang'], ['昨天下午', 'zuótiān xiàwǔ']], answer: 2 },
+        { prompt: '安妮也想跟陈天中一起（ ）。', pinyin: 'Ānnī yě xiǎng gēn Chén Tiānzhōng yìqǐ ( ).', vi: 'An Ni cũng muốn cùng Thiên Trung ( ).', options: [['踢足球', 'tī zúqiú'], ['打篮球', 'dǎ lánqiú'], ['游泳', 'yóuyǒng']], answer: 1 },
       ],
       reading: [
-        { prompt: '陈天中为什么一下课就往外跑？', vi: 'Vì sao Trần Thiên Trung vừa tan học đã chạy ra ngoài?', options: ['要去北京', '要回家吃饭', '约了同学打篮球'], answer: 2 },
-        { prompt: '安妮想去做什么？', vi: 'An Ni muốn đi làm gì?', options: ['去跑步', '跟他们一起打篮球', '一个人回家'], answer: 1 },
+        { prompt: '陈天中为什么一下课就往外跑？', pinyin: 'Chén Tiānzhōng wèishénme yíxià kè jiù wǎng wài pǎo?', vi: 'Vì sao Trần Thiên Trung vừa tan học đã chạy ra ngoài?', options: [['要去北京', 'yào qù Běijīng'], ['要回家吃饭', 'yào huíjiā chīfàn'], ['约了同学打篮球', 'yuē le tóngxué dǎ lánqiú']], answer: 2 },
+        { prompt: '安妮想去做什么？', pinyin: 'Ānnī xiǎng qù zuò shénme?', vi: 'An Ni muốn đi làm gì?', options: [['去跑步', 'qù pǎobù'], ['跟他们一起打篮球', 'gēn tāmen yìqǐ dǎ lánqiú'], ['一个人回家', 'yí ge rén huíjiā']], answer: 1 },
       ],
     },
   },
@@ -1037,12 +1037,12 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     grammarPoints: [HSK2_L7_GRAMMAR_2],
     activities: {
       listening: [
-        { prompt: '星期天陈天中做什么？', vi: 'Chủ nhật Trần Thiên Trung làm gì?', options: ['打网球', '踢足球', '跑步'], answer: 1 },
-        { prompt: '星期天陈天中跟谁去玩？', vi: 'Chủ nhật cậu đi chơi với ai?', options: ['老师', '爸爸', '朋友们'], answer: 2 },
+        { prompt: '星期天，陈天中去（ ）。', pinyin: 'Xīngqītiān, Chén Tiānzhōng qù ( ).', vi: 'Chủ nhật Thiên Trung đi ( ).', options: [['打网球', 'dǎ wǎngqiú'], ['踢足球', 'tī zúqiú'], ['跑步', 'pǎobù']], answer: 1 },
+        { prompt: '星期天，陈天中跟（ ）一起玩。', pinyin: 'Xīngqītiān, Chén Tiānzhōng gēn ( ) yìqǐ wán.', vi: 'Chủ nhật Thiên Trung đi chơi với ( ).', options: [['老师', 'lǎoshī'], ['爸爸', 'bàba'], ['朋友们', 'péngyoumen']], answer: 2 },
       ],
       reading: [
-        { prompt: '陈天中喜欢什么运动？', vi: 'Trần Thiên Trung thích môn thể thao nào?', options: ['打篮球和踢足球', '游泳和跑步', '打网球和游泳'], answer: 0 },
-        { prompt: '陈天中踢球踢得怎么样？', vi: 'Cậu ấy đá bóng thế nào?', options: ['不太好', '还可以', '不会踢'], answer: 1 },
+        { prompt: '陈天中喜欢什么运动？', pinyin: 'Chén Tiānzhōng xǐhuan shénme yùndòng?', vi: 'Trần Thiên Trung thích môn thể thao nào?', options: [['打篮球和踢足球', 'dǎ lánqiú hé tī zúqiú'], ['游泳和跑步', 'yóuyǒng hé pǎobù'], ['打网球和游泳', 'dǎ wǎngqiú hé yóuyǒng']], answer: 0 },
+        { prompt: '陈天中踢球踢得怎么样？', pinyin: 'Chén Tiānzhōng tī qiú tī de zěnmeyàng?', vi: 'Cậu ấy đá bóng thế nào?', options: [['不太好', 'bú tài hǎo'], ['还可以', 'hái kěyǐ'], ['不会踢', 'bú huì tī']], answer: 1 },
       ],
     },
   },
@@ -1127,12 +1127,12 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     grammarPoints: [HSK2_L7_GRAMMAR_3],
     activities: {
       listening: [
-        { prompt: '安妮打篮球打得怎么样？', vi: 'An Ni chơi bóng rổ thế nào?', options: ['不太好', '不会打', '还可以'], answer: 2 },
-        { prompt: '安妮喜欢做什么？', vi: 'An Ni thích làm gì?', options: ['游泳', '跑步', '踢足球'], answer: 0 },
+        { prompt: '安妮篮球打得（ ）。', pinyin: 'Ānnī lánqiú dǎ de ( ).', vi: 'An Ni chơi bóng rổ ( ).', options: [['不太好', 'bú tài hǎo'], ['不会打', 'bú huì dǎ'], ['还可以', 'hái kěyǐ']], answer: 2 },
+        { prompt: '安妮喜欢（ ）。', pinyin: 'Ānnī xǐhuan ( ).', vi: 'An Ni thích ( ).', options: [['游泳', 'yóuyǒng'], ['跑步', 'pǎobù'], ['踢足球', 'tī zúqiú']], answer: 0 },
       ],
       reading: [
-        { prompt: '安妮跑步跑得怎么样？', vi: 'An Ni chạy bộ thế nào?', options: ['跑得很快', '跑得不快'], answer: 1 },
-        { prompt: '安妮游泳游得怎么样？', vi: 'An Ni bơi thế nào?', options: ['游得很快', '不会游泳', '游得不快'], answer: 2 },
+        { prompt: '安妮跑步跑得怎么样？', pinyin: 'Ānnī pǎobù pǎo de zěnmeyàng?', vi: 'An Ni chạy bộ thế nào?', options: [['跑得很快', 'pǎo de hěn kuài'], ['跑得不快', 'pǎo de bú kuài']], answer: 1 },
+        { prompt: '安妮游泳游得怎么样？', pinyin: 'Ānnī yóuyǒng yóu de zěnmeyàng?', vi: 'An Ni bơi thế nào?', options: [['游得很快', 'yóu de hěn kuài'], ['不会游泳', 'bú huì yóuyǒng'], ['游得不快', 'yóu de bú kuài']], answer: 2 },
       ],
     },
   },
@@ -1204,12 +1204,12 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['hsk2-l7-v14', 'hsk2-l7-v15'],
     activities: {
       listening: [
-        { prompt: '陈天中非常喜欢运动。', vi: 'Trần Thiên Trung rất thích vận động', options: ['对', '错'], answer: 0 },
-        { prompt: '陈天中游泳游得不快。', vi: 'Trần Thiên Trung bơi không nhanh', options: ['对', '错'], answer: 1 },
+        { prompt: '陈天中一有时间就去（ ）。', pinyin: 'Chén Tiānzhōng yì yǒu shíjiān jiù qù ( ).', vi: 'Hễ có thời gian Thiên Trung lại đi ( ).', options: [['看电影', 'kàn diànyǐng'], ['买书', 'mǎi shū'], ['运动', 'yùndòng']], answer: 2 },
+        { prompt: '陈天中游泳游得（ ）。', pinyin: 'Chén Tiānzhōng yóuyǒng yóu de ( ).', vi: 'Thiên Trung bơi ( ).', options: [['很快', 'hěn kuài'], ['不快', 'bú kuài'], ['很慢', 'hěn màn']], answer: 0 },
       ],
       reading: [
-        { prompt: '陈天中篮球打得怎么样？', vi: 'Trần Thiên Trung chơi bóng rổ thế nào?', options: ['很好', '不太好', '不会打'], answer: 0 },
-        { prompt: '陈天中一有时间就做什么？', vi: 'Hễ có thời gian Trần Thiên Trung làm gì?', options: ['运动', '睡觉', '看电影'], answer: 0 },
+        { prompt: '陈天中篮球打得怎么样？', pinyin: 'Chén Tiānzhōng lánqiú dǎ de zěnmeyàng?', vi: 'Trần Thiên Trung chơi bóng rổ thế nào?', options: [['很好', 'hěn hǎo'], ['不太好', 'bú tài hǎo'], ['不会打', 'bú huì dǎ']], answer: 0 },
+        { prompt: '陈天中一有时间就做什么？', pinyin: 'Chén Tiānzhōng yì yǒu shíjiān jiù zuò shénme?', vi: 'Hễ có thời gian Trần Thiên Trung làm gì?', options: [['运动', 'yùndòng'], ['睡觉', 'shuìjiào'], ['看电影', 'kàn diànyǐng']], answer: 0 },
       ],
     },
   },

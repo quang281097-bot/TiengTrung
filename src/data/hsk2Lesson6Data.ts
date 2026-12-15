@@ -873,12 +873,12 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪和刘明要准备什么礼物？', vi: 'Vương Nhất Tuyết và Lưu Minh định chuẩn bị quà gì?', options: ['手表', '书包', '画笔'], answer: 2 },
-        { prompt: '王一雪什么时候去买礼物？', vi: 'Khi nào Vương Nhất Tuyết đi mua quà?', options: ['今天下午', '明天上午', '明天晚上'], answer: 1 },
+        { prompt: '爸爸妈妈打算送给女儿（ ）。', pinyin: 'Bàba māma dǎsuàn sòng gěi nǚ’ér ( ).', vi: 'Bố mẹ dự định tặng con gái ( ).', options: [['手表', 'shǒubiǎo'], ['书包', 'shūbāo'], ['画笔', 'huàbǐ']], answer: 2 },
+        { prompt: '王一雪打算（ ）去买礼物。', pinyin: 'Wáng Yīxuě dǎsuàn ( ) qù mǎi lǐwù.', vi: 'Nhất Tuyết định đi mua quà vào ( ).', options: [['今天下午', 'jīntiān xiàwǔ'], ['明天上午', 'míngtiān shàngwǔ'], ['明天晚上', 'míngtiān wǎnshang']], answer: 1 },
       ],
       reading: [
-        { prompt: '明天是谁的生日？', vi: 'Ngày mai là sinh nhật ai?', options: ['刘小明', '王一雪', '刘小雪'], answer: 2 },
-        { prompt: '他们为什么觉得画笔是很好的礼物？', vi: 'Vì sao họ cho rằng bút vẽ là món quà rất phù hợp?', options: ['她喜欢游泳', '她喜欢画画', '她喜欢唱歌'], answer: 1 },
+        { prompt: '明天是谁的生日？', pinyin: 'Míngtiān shì shéi de shēngrì?', vi: 'Ngày mai là sinh nhật ai?', options: [['刘小明', 'Liú Xiǎomíng'], ['王一雪', 'Wáng Yīxuě'], ['刘小雪', 'Liú Xiǎoxuě']], answer: 2 },
+        { prompt: '他们为什么觉得画笔是很好的礼物？', pinyin: 'Tāmen wèishénme juéde huàbǐ shì hěn hǎo de lǐwù?', vi: 'Vì sao họ cho rằng bút vẽ là món quà rất phù hợp?', options: [['她喜欢游泳', 'tā xǐhuan yóuyǒng'], ['她喜欢画画', 'tā xǐhuan huàhuà'], ['她喜欢唱歌', 'tā xǐhuan chànggē']], answer: 1 },
       ],
     },
   },
@@ -1001,12 +1001,12 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '刘小雪想画什么？', vi: 'Lưu Tiểu Tuyết muốn vẽ gì?', options: ['黑色的狗', '白色的狗', '黑色的猫'], answer: 0 },
-        { prompt: '刘小明想画什么？', vi: 'Lưu Tiểu Minh muốn vẽ gì?', options: ['妈妈', '爸爸', '姐姐'], answer: 2 },
+        { prompt: '刘小雪想画一只（ ）。', pinyin: 'Liú Xiǎoxuě xiǎng huà yì zhī ( ).', vi: 'Tiểu Tuyết muốn vẽ một con ( ).', options: [['黑色的狗', 'hēisè de gǒu'], ['白色的狗', 'báisè de gǒu'], ['黑色的猫', 'hēisè de māo']], answer: 0 },
+        { prompt: '刘小明想画（ ）。', pinyin: 'Liú Xiǎomíng xiǎng huà ( ).', vi: 'Tiểu Minh muốn vẽ ( ).', options: [['妈妈', 'māma'], ['爸爸', 'bàba'], ['姐姐', 'jiějie']], answer: 2 },
       ],
       reading: [
-        { prompt: '爸爸、妈妈送了小雪什么礼物？', vi: 'Bố mẹ đã tặng Tiểu Tuyết món quà gì?', options: ['新书包', '画笔', '新衣服'], answer: 1 },
-        { prompt: '小雪喜欢这个礼物吗？', vi: 'Tiểu Tuyết có thích món quà này không?', options: ['很喜欢', '不喜欢'], answer: 0 },
+        { prompt: '爸爸、妈妈送了小雪什么礼物？', pinyin: 'Bàba, māma sòng le Xiǎoxuě shénme lǐwù?', vi: 'Bố mẹ đã tặng Tiểu Tuyết món quà gì?', options: [['新书包', 'xīn shūbāo'], ['画笔', 'huàbǐ'], ['新衣服', 'xīn yīfu']], answer: 1 },
+        { prompt: '小雪喜欢这个礼物吗？', pinyin: 'Xiǎoxuě xǐhuan zhège lǐwù ma?', vi: 'Tiểu Tuyết có thích món quà này không?', options: [['很喜欢', 'hěn xǐhuan'], ['不喜欢', 'bù xǐhuan']], answer: 0 },
       ],
     },
   },
@@ -1135,12 +1135,12 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '今天的东西都是谁爱吃的？', vi: 'Đồ ăn hôm nay đều là món ai thích ăn?', options: ['小明', '爸爸', '小雪'], answer: 2 },
-        { prompt: '他们吃完饭要做什么？', vi: 'Ăn cơm xong họ sẽ làm gì?', options: ['去上课', '做作业', '出去玩'], answer: 2 },
+        { prompt: '今天的菜都是（ ）爱吃的。', pinyin: 'Jīntiān de cài dōu shì ( ) ài chīde.', vi: 'Các món hôm nay đều là món ( ) thích ăn.', options: [['小明', 'Xiǎomíng'], ['爸爸', 'bàba'], ['小雪', 'Xiǎoxuě']], answer: 2 },
+        { prompt: '吃完饭，他们还要（ ）。', pinyin: 'Chīwán fàn, tāmen hái yào ( ).', vi: 'Ăn xong, cả nhà còn định ( ).', options: [['去上课', 'qù shàngkè'], ['做作业', 'zuò zuòyè'], ['出去玩', 'chūqù wán']], answer: 2 },
       ],
       reading: [
-        { prompt: '刘明和王一雪准备了哪些吃的？', vi: 'Lưu Minh và Vương Nhất Tuyết đã chuẩn bị những món ăn gì?', options: ['面条儿、蛋糕、鱼和肉', '米饭和苹果', '饺子和面包'], answer: 0 },
-        { prompt: '刘小雪为什么觉得过生日真好？', vi: 'Vì sao Lưu Tiểu Tuyết thấy đón sinh nhật thật thích?', options: ['不用去医院', '能吃好吃的，还能出去玩', '可以晚点儿上课'], answer: 1 },
+        { prompt: '刘明和王一雪准备了哪些吃的？', pinyin: 'Liú Míng hé Wáng Yīxuě zhǔnbèi le nǎ xiē chīde?', vi: 'Lưu Minh và Vương Nhất Tuyết đã chuẩn bị những món ăn gì?', options: [['面条儿、蛋糕、鱼和肉', 'miàntiáor, dàngāo, yú hé ròu'], ['米饭和苹果', 'mǐ fàn hé píngguǒ'], ['饺子和面包', 'jiǎozi hé miànbāo']], answer: 0 },
+        { prompt: '刘小雪为什么觉得过生日真好？', pinyin: 'Liú Xiǎoxuě wèishénme juéde guò shēngrì zhēn hǎo?', vi: 'Vì sao Lưu Tiểu Tuyết thấy đón sinh nhật thật thích?', options: [['不用去医院', 'búyòng qù yīyuàn'], ['能吃好吃的，还能出去玩', 'néng chī hǎochī de, hái néng chūqù wán'], ['可以晚点儿上课', 'kěyǐ wǎn diǎnr shàngkè']], answer: 1 },
       ],
     },
   },
@@ -1217,12 +1217,12 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['hsk2-l6-v13', 'hsk2-l6-v14'],
     activities: {
       listening: [
-        { prompt: '女儿学会做面条儿了。', vi: 'Con gái đã học được cách nấu mì.', options: ['对', '错'], answer: 1 },
-        { prompt: '王一雪今天高高兴兴地过了个生日。', vi: 'Hôm nay Vương Nhất Tuyết đã vui vẻ đón sinh nhật của mình.', options: ['对', '错'], answer: 1 },
+        { prompt: '今天是（ ）的生日。', pinyin: 'Jīntiān shì ( ) de shēngrì.', vi: 'Hôm nay là sinh nhật của ( ).', options: [['妈妈', 'māma'], ['爸爸', 'bàba'], ['女儿', 'nǚ’ér']], answer: 2 },
+        { prompt: '晚饭后，一家人去（ ）了。', pinyin: 'Wǎnfàn hòu, yì jiārén qù ( ) le.', vi: 'Sau bữa tối, cả nhà đi ( ).', options: [['买衣服', 'mǎi yīfu'], ['看电影', 'kàn diànyǐng'], ['打篮球', 'dǎ lánqiú']], answer: 1 },
       ],
       reading: [
-        { prompt: '今天他们一起做什么了？', vi: 'Hôm nay cả nhà cùng làm gì?', options: ['看电影', '买衣服', '去旅游'], answer: 0 },
-        { prompt: '孩子们明天为什么要晚点儿起床？', vi: 'Vì sao ngày mai bọn trẻ muốn dậy muộn?', options: ['要考试', '不上学', '要去看病'], answer: 1 },
+        { prompt: '今天他们一起做什么了？', pinyin: 'Jīntiān tāmen yìqǐ zuò shénme le?', vi: 'Hôm nay cả nhà cùng làm gì?', options: [['看电影', 'kàn diànyǐng'], ['买衣服', 'mǎi yīfu'], ['去旅游', 'qù lǚyóu']], answer: 0 },
+        { prompt: '孩子们明天为什么要晚点儿起床？', pinyin: 'Háizimen míngtiān wèishénme yào wǎn diǎnr qǐchuáng?', vi: 'Vì sao ngày mai bọn trẻ muốn dậy muộn?', options: [['要考试', 'yào kǎoshì'], ['不上学', 'bú shàngxué'], ['要去看病', 'yào qù kàn bìng']], answer: 1 },
       ],
     },
   },

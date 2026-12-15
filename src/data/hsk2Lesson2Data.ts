@@ -1196,12 +1196,12 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     grammarPoints: [HSK2_L2_GRAMMAR_1],
     activities: {
       listening: [
-        { prompt: '白家月和安妮想去哪儿？', vi: 'Bạch Gia Nguyệt và An Ni muốn đi đâu?', options: ['北京站', '机场', '北京大学'], answer: 2 },
-        { prompt: '白家月和安妮怎么去那儿？', vi: 'Hai bạn đi tới đó bằng cách nào?', options: ['坐公交车', '坐出租车', '走路'], answer: 1 },
+        { prompt: '白家月和安妮想去（ ）。', pinyin: 'Bái Jiāyuè hé Ānnī xiǎng qù ( ).', vi: 'Gia Nguyệt và An Ni muốn đi ( ).', options: [['北京站', 'Běijīng zhàn'], ['机场', 'jīchǎng'], ['北京大学', 'Běijīng Dàxué']], answer: 2 },
+        { prompt: '她们决定（ ）去那儿。', pinyin: 'Tāmen juédìng ( ) qù nàr.', vi: 'Hai bạn quyết định ( ) đến đó.', options: [['坐公交车', 'zuò gōngjiāochē'], ['坐出租车', 'zuò chūzūchē'], ['走路', 'zǒulù']], answer: 1 },
       ],
       reading: [
-        { prompt: '这儿有没有到北京大学的公交车？', vi: 'Ở đây có xe buýt đến Đại học Bắc Kinh không?', options: ['有', '没有'], answer: 0 },
-        { prompt: '她们为什么打车去北京大学？', vi: 'Tại sao hai bạn lại bắt taxi đi Đại học Bắc Kinh?', options: ['没有公交车', '出租车很便宜', '公交车站有点儿远'], answer: 2 },
+        { prompt: '这儿有没有到北京大学的公交车？', pinyin: 'Zhèr yǒu méiyǒu dào Běijīng Dàxué de gōngjiāochē?', vi: 'Ở đây có xe buýt đến Đại học Bắc Kinh không?', options: [['有', 'yǒu'], ['没有', 'méiyǒu']], answer: 0 },
+        { prompt: '她们为什么打车去北京大学？', pinyin: 'Tāmen wèishénme dǎchē qù Běijīng Dàxué?', vi: 'Tại sao hai bạn lại bắt taxi đi Đại học Bắc Kinh?', options: [['没有公交车', 'méiyǒu gōngjiāochē'], ['出租车很便宜', 'chūzūchē hěn piányi'], ['公交车站有点儿远', 'gōngjiāochē zhàn yǒudiǎnr yuǎn']], answer: 2 },
       ],
     },
   },
@@ -1285,12 +1285,12 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     grammarPoints: [HSK2_L2_GRAMMAR_2],
     activities: {
       listening: [
-        { prompt: '北京大学有多少学生？', vi: 'Đại học Bắc Kinh có bao nhiêu sinh viên?', options: ['三千多名', '四万多名', '四千多名'], answer: 1 },
-        { prompt: '白家月想在北京大学做什么？', vi: 'Bạch Gia Nguyệt muốn làm gì ở Đại học Bắc Kinh?', options: ['工作', '学习', '买书'], answer: 1 },
+        { prompt: '北京大学有（ ）学生。', pinyin: 'Běijīng Dàxué yǒu ( ) xuésheng.', vi: 'Đại học Bắc Kinh có ( ) sinh viên.', options: [['三千多名', 'sānqiān duō míng'], ['四万多名', 'sìwàn duō míng'], ['四千多名', 'sì qiān duō míng']], answer: 1 },
+        { prompt: '白家月想在北京大学（ ）。', pinyin: 'Bái Jiāyuè xiǎng zài Běijīng Dàxué ( ).', vi: 'Gia Nguyệt muốn ( ) ở Đại học Bắc Kinh.', options: [['工作', 'gōngzuò'], ['学习', 'xuéxí'], ['买书', 'mǎi shū']], answer: 1 },
       ],
       reading: [
-        { prompt: '北京大学里人多不多？', vi: 'Trong Đại học Bắc Kinh có đông người không?', options: ['很少', '很多'], answer: 1 },
-        { prompt: '北京大学有多少外国学生？安妮是怎么知道的？', vi: 'Trường có bao nhiêu sinh viên nước ngoài? An Ni biết từ đâu?', options: ['四万多名，老师说的', '一千多名，朋友说的', '三千多名，网上说的'], answer: 2 },
+        { prompt: '北京大学里人多不多？', pinyin: 'Běijīng Dàxué lǐ rén duō bu duō?', vi: 'Trong Đại học Bắc Kinh có đông người không?', options: [['很少', 'hěn shǎo'], ['很多', 'hěn duō']], answer: 1 },
+        { prompt: '北京大学有多少外国学生？安妮是怎么知道的？', pinyin: 'Běijīng Dàxué yǒu duōshao wàiguó xuésheng? Ānnī shì zěnme zhīdào de?', vi: 'Trường có bao nhiêu sinh viên nước ngoài? An Ni biết từ đâu?', options: [['四万多名，老师说的', 'sìwàn duō míng, lǎoshī shuō de'], ['一千多名，朋友说的', 'yì qiān duō míng, péngyou shuō de'], ['三千多名，网上说的', 'sānqiān duō míng, wǎngshang shuō de']], answer: 2 },
       ],
     },
   },
@@ -1374,12 +1374,12 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     grammarPoints: [HSK2_L2_GRAMMAR_3],
     activities: {
       listening: [
-        { prompt: '安妮说北京大学里有什么？', vi: 'An Ni nói trong Đại học Bắc Kinh có gì?', options: ['医院', '电影院', '酒店'], answer: 1 },
-        { prompt: '有的电影票还不到多少钱？', vi: 'Có vé xem phim còn chưa tới bao nhiêu tiền?', options: ['十块', '二十块', '五块'], answer: 1 },
+        { prompt: '安妮说学校里有一家（ ）。', pinyin: 'Ānnī shuō xuéxiào lǐ yǒu yì jiā ( ).', vi: 'An Ni nói trong trường có một ( ).', options: [['医院', 'yīyuàn'], ['电影院', 'diànyǐngyuàn'], ['酒店', 'jiǔdiàn']], answer: 1 },
+        { prompt: '有的电影票还不到（ ）钱。', pinyin: 'Yǒude diànyǐngpiào hái bú dào ( ) qián.', vi: 'Có vé xem phim còn chưa đến ( ) tệ.', options: [['十块', 'shí kuài'], ['二十块', 'èrshí kuài'], ['五块', 'wǔ kuài']], answer: 1 },
       ],
       reading: [
-        { prompt: '白家月和安妮觉得电影票贵不贵？', vi: 'Bạch Gia Nguyệt và An Ni thấy vé xem phim có đắt không?', options: ['很便宜', '很贵'], answer: 0 },
-        { prompt: '白家月为什么不想去看电影？', vi: 'Tại sao Bạch Gia Nguyệt không muốn đi xem phim ngay lúc đó?', options: ['想看看北京大学', '电影票太贵了', '不喜欢看电影'], answer: 0 },
+        { prompt: '白家月和安妮觉得电影票贵不贵？', pinyin: 'Bái Jiāyuè hé Ānnī juéde diànyǐngpiào guì bu guì?', vi: 'Bạch Gia Nguyệt và An Ni thấy vé xem phim có đắt không?', options: [['很便宜', 'hěn piányi'], ['很贵', 'hěn guì']], answer: 0 },
+        { prompt: '白家月为什么不想去看电影？', pinyin: 'Bái Jiāyuè wèishénme bù xiǎng qù kàn diànyǐng?', vi: 'Tại sao Bạch Gia Nguyệt không muốn đi xem phim ngay lúc đó?', options: [['想看看北京大学', 'xiǎng kànkan Běijīng Dàxué'], ['电影票太贵了', 'diànyǐngpiào tài guì le'], ['不喜欢看电影', 'bù xǐhuan kàn diànyǐng']], answer: 0 },
       ],
     },
   },
@@ -1424,12 +1424,12 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['hsk2-l2-guolai'],
     activities: {
       listening: [
-        { prompt: '北京大学有四万多名外国学生。', vi: 'Đại học Bắc Kinh có hơn 40.000 sinh viên nước ngoài', options: ['对', '错'], answer: 1 },
-        { prompt: '白家月和安妮现在要在北京大学看电影。', vi: 'Bạch Gia Nguyệt và An Ni hiện tại sẽ xem phim ở Bắc Đại', options: ['对', '错'], answer: 1 },
+        { prompt: '北京大学有（ ）学生。', pinyin: 'Běijīng Dàxué yǒu ( ) xuésheng.', vi: 'Đại học Bắc Kinh có ( ) sinh viên.', options: [['四万多名', 'sìwàn duō míng'], ['三千多名', 'sānqiān duō míng'], ['四千多名', 'sì qiān duō míng']], answer: 0 },
+        { prompt: '她们打算（ ）看电影。', pinyin: 'Tāmen dǎsuàn ( ) kàn diànyǐng.', vi: 'Hai bạn dự định ( ) xem phim.', options: [['现在就去', 'xiànzài jiù qù'], ['有时间再来', 'yǒu shíjiān zài lái'], ['明天一定去', 'míngtiān yídìng qù']], answer: 1 },
       ],
       reading: [
-        { prompt: '北京大学怎么样？', vi: 'Đại học Bắc Kinh như thế nào?', options: ['很小', '很漂亮', '人很少'], answer: 1 },
-        { prompt: '白家月和安妮有时间还想再来北京大学做什么？', vi: 'Có thời gian, Bạch Gia Nguyệt và An Ni còn muốn quay lại Bắc Đại làm gì?', options: ['打篮球', '买书', '看电影'], answer: 2 },
+        { prompt: '北京大学怎么样？', pinyin: 'Běijīng Dàxué zěnmeyàng?', vi: 'Đại học Bắc Kinh như thế nào?', options: [['很小', 'hěn xiǎo'], ['很漂亮', 'hěn piàoliang'], ['人很少', 'rén hěn shǎo']], answer: 1 },
+        { prompt: '白家月和安妮有时间还想再来北京大学做什么？', pinyin: 'Bái Jiāyuè hé Ānnī yǒu shíjiān hái xiǎng zài lái Běijīng Dàxué zuò shénme?', vi: 'Có thời gian, Bạch Gia Nguyệt và An Ni còn muốn quay lại Bắc Đại làm gì?', options: [['打篮球', 'dǎ lánqiú'], ['买书', 'mǎi shū'], ['看电影', 'kàn diànyǐng']], answer: 2 },
       ],
     },
   },

@@ -897,12 +897,12 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '李文看见哪儿有一个人？', vi: 'Lý Văn thấy có một người ở đâu?', options: ['学校门口', '李文家里', '王一飞家楼下'], answer: 2 },
-        { prompt: '那个人手里拿着什么？', vi: 'Trong tay người đó cầm gì?', options: ['黑色的包', '白色的包', '红色的书'], answer: 0 },
+        { prompt: '李文看见（ ）站着一个人。', pinyin: 'Lǐ Wén kànjiàn ( ) zhànzhe yí ge rén.', vi: 'Lý Văn thấy có một người đứng ở ( ).', options: [['学校门口', 'xuéxiào ménkǒu'], ['李文家里', 'Lǐ Wén jiālǐ'], ['王一飞家楼下', 'Wáng Yīfēi jiā lóu xià']], answer: 2 },
+        { prompt: '那个人手里拿着一个（ ）。', pinyin: 'Nàge rén shǒuli názhe yí ge ( ).', vi: 'Người đó cầm một chiếc ( ) trong tay.', options: [['黑色的包', 'hēisè de bāo'], ['白色的包', 'báisè de bāo'], ['红色的书', 'hóngsè de shū']], answer: 0 },
       ],
       reading: [
-        { prompt: '那个人穿着什么？', vi: 'Người đó mặc gì?', options: ['黑色的裤子', '白色的裤子', '红色的裤子'], answer: 0 },
-        { prompt: '那个人是来找谁的？', vi: 'Người đó đến tìm ai?', options: ['李文', '王一飞', '白家月'], answer: 1 },
+        { prompt: '那个人穿着什么？', pinyin: 'Nàge rén chuānzhe shénme?', vi: 'Người đó mặc gì?', options: [['黑色的裤子', 'hēisè de kùzi'], ['白色的裤子', 'báisè de kùzi'], ['红色的裤子', 'hóngsè de kùzi']], answer: 0 },
+        { prompt: '那个人是来找谁的？', pinyin: 'Nàge rén shì lái zhǎo shéi de?', vi: 'Người đó đến tìm ai?', options: [['李文', 'Lǐ Wén'], ['王一飞', 'Wáng Yīfēi'], ['白家月', 'Bái Jiāyuè']], answer: 1 },
       ],
     },
   },
@@ -1028,12 +1028,12 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '杨同乐为什么来找王一飞？', vi: 'Vì sao Dương Đồng Lạc đến tìm Vương Nhất Phi?', options: ['跟她一起过年', '跟她学中文', '请她去上班'], answer: 0 },
-        { prompt: '李文住在哪儿？', vi: 'Lý Văn sống ở đâu?', options: ['学校里', '前面那个楼', '王一飞家楼下'], answer: 1 },
+        { prompt: '杨同乐来找王一飞，是为了（ ）。', pinyin: 'Yáng Tónglè lái zhǎo Wáng Yīfēi, shì wèile ( ).', vi: 'Đồng Lạc đến gặp Nhất Phi để ( ).', options: [['跟她一起过年', 'gēn tā yìqǐ guònián'], ['跟她学中文', 'gēn tā xué Zhōngwén'], ['请她去上班', 'qǐng tā qù shàngbān']], answer: 0 },
+        { prompt: '李文住在（ ）。', pinyin: 'Lǐ Wén zhù zài ( ).', vi: 'Lý Văn sống ở ( ).', options: [['学校里', 'xuéxiào lǐ'], ['前面那栋楼', 'qiánmiàn nà dòng lóu'], ['王一飞家楼下', 'Wáng Yīfēi jiā lóu xià']], answer: 1 },
       ],
       reading: [
-        { prompt: '杨同乐来了，王一飞高兴吗？', vi: 'Dương Đồng Lạc đến, Vương Nhất Phi có vui không?', options: ['非常高兴', '不高兴'], answer: 0 },
-        { prompt: '王一飞是怎么给他们介绍的？', vi: 'Vương Nhất Phi giới thiệu hai người thế nào?', options: ['李文是老师，杨同乐是学生', '两个人都是她的同学', '李文学医，杨同乐是她男朋友'], answer: 2 },
+        { prompt: '杨同乐来了，王一飞高兴吗？', pinyin: 'Yáng Tónglè lái le, Wáng Yīfēi gāoxìng ma?', vi: 'Dương Đồng Lạc đến, Vương Nhất Phi có vui không?', options: [['非常高兴', 'fēicháng gāoxìng'], ['不高兴', 'bù gāoxìng']], answer: 0 },
+        { prompt: '王一飞是怎么给他们介绍的？', pinyin: 'Wáng Yīfēi shì zěnme gěi tāmen jièshào de?', vi: 'Vương Nhất Phi giới thiệu hai người thế nào?', options: [['李文是老师，杨同乐是学生', 'Lǐ Wén shì lǎoshī, Yáng Tónglè shì xuésheng'], ['两个人都是她的同学', 'liǎng ge rén dōu shì tā de tóngxué'], ['李文学医，杨同乐是她男朋友', 'Lǐ Wén xué yī, Yáng Tónglè shì tā nánpéngyou']], answer: 2 },
       ],
     },
   },
@@ -1155,12 +1155,12 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一飞的房子怎么样？', vi: 'Căn nhà của Vương Nhất Phi thế nào?', options: ['很不错', '太小了', '离学校很远'], answer: 0 },
-        { prompt: '王一飞教楼下的小孩儿做什么？', vi: 'Vương Nhất Phi dạy bé con dưới lầu làm gì?', options: ['唱歌', '学中文', '跳舞'], answer: 1 },
+        { prompt: '杨同乐觉得王一飞的房子（ ）。', pinyin: 'Yáng Tónglè juéde Wáng Yīfēi de fángzi ( ).', vi: 'Đồng Lạc thấy nhà của Nhất Phi ( ).', options: [['很不错', 'hěn búcuò'], ['太小了', 'tài xiǎo le'], ['离学校很远', 'lí xuéxiào hěn yuǎn']], answer: 0 },
+        { prompt: '王一飞帮楼下的小孩儿（ ）。', pinyin: 'Wáng Yīfēi bāng lóu xià de xiǎoháir ( ).', vi: 'Nhất Phi giúp em nhỏ ở tầng dưới ( ).', options: [['唱歌', 'chànggē'], ['学中文', 'xué Zhōngwén'], ['跳舞', 'tiàowǔ']], answer: 1 },
       ],
       reading: [
-        { prompt: '王一飞家楼下住着什么人？', vi: 'Dưới lầu nhà Vương Nhất Phi có ai sống?', options: ['几个外国学生', '一家中国人', '她的姐姐'], answer: 1 },
-        { prompt: '杨同乐要请楼下的人做什么？', vi: 'Dương Đồng Lạc muốn mời họ làm gì?', options: ['吃饭', '看电影', '去旅游'], answer: 0 },
+        { prompt: '王一飞家楼下住着什么人？', pinyin: 'Wáng Yīfēi jiā lóu xià zhùzhe shénme rén?', vi: 'Dưới lầu nhà Vương Nhất Phi có ai sống?', options: [['几个外国学生', 'jǐ ge wàiguó xuésheng'], ['一家中国人', 'yì jiā Zhōngguó rén'], ['她的姐姐', 'tā de jiějie']], answer: 1 },
+        { prompt: '杨同乐要请楼下的人做什么？', pinyin: 'Yáng Tónglè yào qǐng lóu xià de rén zuò shénme?', vi: 'Dương Đồng Lạc muốn mời họ làm gì?', options: [['吃饭', 'chīfàn'], ['看电影', 'kàn diànyǐng'], ['去旅游', 'qù lǚyóu']], answer: 0 },
       ],
     },
   },
@@ -1228,12 +1228,12 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     vocabIds: ['hsk2-l14-v10', 'hsk2-l14-v11', 'hsk2-l14-v12'],
     activities: {
       listening: [
-        { prompt: '王一飞很喜欢唱歌跳舞。', vi: 'Vương Nhất Phi rất thích ca hát và nhảy múa.', options: ['对', '错'], answer: 1 },
-        { prompt: '王一飞认识杨同乐的姐姐。', vi: 'Vương Nhất Phi quen chị gái của Dương Đồng Lạc.', options: ['对', '错'], answer: 1 },
+        { prompt: '（ ）唱歌唱得很好，跳舞跳得也不错。', pinyin: '( ) chànggē chàng de hěn hǎo, tiàowǔ tiào de yě búcuò.', vi: '( ) hát rất hay và nhảy cũng khá giỏi.', options: [['杨同乐', 'Yáng Tónglè'], ['王一飞', 'Wáng Yīfēi'], ['王一飞的姐姐', 'Wáng Yīfēi de jiějie']], answer: 0 },
+        { prompt: '是（ ）介绍王一飞和杨同乐认识的。', pinyin: 'Shì ( ) jièshào Wáng Yīfēi hé Yáng Tónglè rènshi de.', vi: '( ) đã giới thiệu Nhất Phi và Đồng Lạc với nhau.', options: [['王一飞的姐姐', 'Wáng Yīfēi de jiějie'], ['杨同乐的姐姐', 'Yáng Tónglè de jiějie'], ['李文', 'Lǐ Wén']], answer: 0 },
       ],
       reading: [
-        { prompt: '杨同乐跟谁一起工作？', vi: 'Dương Đồng Lạc làm việc cùng ai?', options: ['王一飞', '王一飞的姐姐', '李文'], answer: 1 },
-        { prompt: '是谁介绍王一飞和杨同乐认识的？', vi: 'Ai đã giới thiệu Vương Nhất Phi và Dương Đồng Lạc với nhau?', options: ['杨同乐的姐姐', '王一飞的姐姐', '李文'], answer: 1 },
+        { prompt: '杨同乐跟谁一起工作？', pinyin: 'Yáng Tónglè gēn shéi yìqǐ gōngzuò?', vi: 'Dương Đồng Lạc làm việc cùng ai?', options: [['王一飞', 'Wáng Yīfēi'], ['王一飞的姐姐', 'Wáng Yīfēi de jiějie'], ['李文', 'Lǐ Wén']], answer: 1 },
+        { prompt: '是谁介绍王一飞和杨同乐认识的？', pinyin: 'Shì shéi jièshào Wáng Yīfēi hé Yáng Tónglè rènshi de?', vi: 'Ai đã giới thiệu Vương Nhất Phi và Dương Đồng Lạc với nhau?', options: [['杨同乐的姐姐', 'Yáng Tónglè de jiějie'], ['王一飞的姐姐', 'Wáng Yīfēi de jiějie'], ['李文', 'Lǐ Wén']], answer: 1 },
       ],
     },
   },

@@ -1594,13 +1594,13 @@ export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '这只小猫养了多久了？', vi: 'Chú mèo được nuôi bao lâu rồi?', options: ['一个月', '一年多', '三年多'], answer: 1 },
-        { prompt: '现在这只小猫是什么样的？', vi: 'Chú mèo bây giờ trông thế nào?', options: ['又脏又小', '干净漂亮，特别可爱', '又脏又瘦'], answer: 1 },
+        { prompt: '这只小猫已经养了（ ）了。', pinyin: 'Zhè zhī xiǎomāo yǐjīng yǎng le ( ) le.', vi: 'Chú mèo này đã được nuôi ( ).', options: [['一个月', 'yí ge yuè'], ['一年多', 'yì nián duō'], ['三年多', 'sān nián duō']], answer: 1 },
+        { prompt: '现在这只小猫（ ）。', pinyin: 'Xiànzài zhè zhī xiǎomāo ( ).', vi: 'Bây giờ chú mèo này ( ).', options: [['又脏又小', 'yòu zāng yòu xiǎo'], ['干净漂亮，特别可爱', 'gānjìng piàoliang, tèbié kě’ài'], ['又脏又瘦', 'yòu zāng yòu shòu']], answer: 1 },
       ],
       reading: [
-        { prompt: '服务员第一天看见这只小猫的时候，它是什么样的？', vi: 'Lần đầu nhân viên thấy mèo, nó trông thế nào?', options: ['又大又干净', '又脏又小', '又白又胖'], answer: 1 },
-        { prompt: '服务员为什么觉得小猫很可爱？', vi: 'Vì sao nhân viên thấy mèo đáng yêu?', options: ['会开门', '在脚边睡觉，还往人身上爬', '每天捉鱼'], answer: 1 },
-        { prompt: '服务员和小猫的关系怎么样？', vi: 'Nhân viên và mèo thân thiết thế nào?', options: ['像家人一样', '互相不认识', '猫很怕他们'], answer: 0 },
+        { prompt: '服务员第一天看见这只小猫的时候，它是什么样的？', pinyin: 'Fúwùyuán dì yī tiān kànjiàn zhè zhī xiǎomāo de shíhou, tā shì shénme yàng de?', vi: 'Lần đầu nhân viên thấy mèo, nó trông thế nào?', options: [['又大又干净', 'yòu dà yòu gānjìng'], ['又脏又小', 'yòu zāng yòu xiǎo'], ['又白又胖', 'yòu bái yòu pàng']], answer: 1 },
+        { prompt: '服务员为什么觉得小猫很可爱？', pinyin: 'Fúwùyuán wèishénme juéde xiǎomāo hěn kě’ài?', vi: 'Vì sao nhân viên thấy mèo đáng yêu?', options: [['会开门', 'huì kāimén'], ['在脚边睡觉，还往人身上爬', 'zài jiǎo biān shuìjiào, hái wǎng rén shēnshàng pá'], ['每天捉鱼', 'měitiān zhuō yú']], answer: 1 },
+        { prompt: '服务员和小猫的关系怎么样？', pinyin: 'Fúwùyuán hé xiǎomāo de guānxi zěnmeyàng?', vi: 'Nhân viên và mèo thân thiết thế nào?', options: [['像家人一样', 'xiàng jiārén yíyàng'], ['互相不认识', 'hù xiāng bú rènshi'], ['猫很怕他们', 'māo hěn pà tāmen']], answer: 0 },
       ],
     },
   },
@@ -1745,13 +1745,13 @@ export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '王一雪和孩子们在聊什么？', vi: 'Nhất Tuyết và các con đang nói về gì?', options: ['大熊猫', '小猫', '小狗'], answer: 0 },
-        { prompt: '刘小雪为什么说弟弟是“十万个为什么”？', vi: 'Sao Tiểu Tuyết gọi em là “Mười vạn câu hỏi vì sao”?', options: ['弟弟喜欢看书', '弟弟什么都知道', '弟弟总爱问问题'], answer: 2 },
+        { prompt: '王一雪和孩子们在聊（ ）。', pinyin: 'Wáng Yīxuě hé háizimen zài liáo ( ).', vi: 'Vương Nhất Tuyết và các con đang nói về ( ).', options: [['大熊猫', 'dàxióngmāo'], ['小猫', 'xiǎomāo'], ['小狗', 'xiǎo gǒu']], answer: 0 },
+        { prompt: '小雪说弟弟是“十万个为什么”，因为（ ）。', pinyin: 'Xiǎoxuě shuō dìdi shì “shíwàn ge wèishénme”, yīnwèi ( ).', vi: 'Tiểu Tuyết gọi em trai là “Mười vạn câu hỏi vì sao” vì ( ).', options: [['弟弟喜欢看书', 'dìdi xǐhuan kàn shū'], ['弟弟什么都知道', 'dìdi shénme dōu zhīdào'], ['弟弟总爱问问题', 'dìdi zǒng ài wènwen tí']], answer: 2 },
       ],
       reading: [
-        { prompt: '大熊猫跟猫有关系吗？', vi: 'Theo lời mẹ, gấu trúc có quan hệ với mèo không?', options: ['没什么关系', '就是一种猫'], answer: 0 },
-        { prompt: '大熊猫为什么只吃竹子不吃肉？', vi: 'Theo lời mẹ, vì sao gấu trúc ăn tre mà ít ăn thịt?', options: ['对肉不感兴趣', '不能吃肉', '从没见过肉'], answer: 0 },
-        { prompt: '大熊猫为什么是中国的国宝？', vi: 'Theo bài, vì sao gấu trúc là quốc bảo Trung Quốc?', options: ['全世界都有', '只有中国有野生大熊猫', '因为它们像猫'], answer: 1 },
+        { prompt: '大熊猫跟猫有关系吗？', pinyin: 'Dàxióngmāo gēn māo yǒuguān xì ma?', vi: 'Theo lời mẹ, gấu trúc có quan hệ với mèo không?', options: [['没什么关系', 'méi shénme guānxi'], ['就是一种猫', 'jiùshì yì zhǒng māo']], answer: 0 },
+        { prompt: '大熊猫为什么只吃竹子不吃肉？', pinyin: 'Dàxióngmāo wèishénme zhǐ chī zhúzi bù chī ròu?', vi: 'Theo lời mẹ, vì sao gấu trúc ăn tre mà ít ăn thịt?', options: [['对肉不感兴趣', 'duì ròu bù gǎn xìngqù'], ['不能吃肉', 'bù néng chī ròu'], ['从没见过肉', 'cóng méi jiàn guò ròu']], answer: 0 },
+        { prompt: '大熊猫为什么是中国的国宝？', pinyin: 'Dàxióngmāo wèishénme shì Zhōngguó de guóbǎo?', vi: 'Theo bài, vì sao gấu trúc là quốc bảo Trung Quốc?', options: [['全世界都有', 'quán shìjiè dōu yǒu'], ['只有中国有野生大熊猫', 'zhǐyǒu Zhōngguó yǒu yěshēng dàxióngmāo'], ['因为它们像猫', 'yīnwèi tāmen xiàng māo']], answer: 1 },
       ],
     },
   },
@@ -1869,13 +1869,13 @@ export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '一般来说，大熊猫每天做什么？', vi: 'Gấu trúc thường làm gì hằng ngày?', options: ['跑步和游泳', '唱歌和跳舞', '吃东西和睡觉'], answer: 2 },
-        { prompt: '刘小雪让妈妈帮她做什么？', vi: 'Tiểu Tuyết nhờ mẹ giúp gì?', options: ['照一张照片', '买点儿吃的', '找一只小猫'], answer: 0 },
+        { prompt: '大熊猫每天主要做的事是（ ）。', pinyin: 'Dàxióngmāo měitiān zhǔyào zuò de shì shì ( ).', vi: 'Việc chính mỗi ngày của gấu trúc là ( ).', options: [['跑步和游泳', 'pǎobù hé yóuyǒng'], ['唱歌和跳舞', 'chànggē hé tiàowǔ'], ['吃东西和睡觉', 'chī dōngxi hé shuìjiào']], answer: 2 },
+        { prompt: '刘小雪请妈妈帮她（ ）。', pinyin: 'Liú Xiǎoxuě qǐng māma bāng tā ( ).', vi: 'Lưu Tiểu Tuyết nhờ mẹ giúp mình ( ).', options: [['照一张照片', 'zhào yì zhāng zhàopiàn'], ['买点儿吃的', 'mǎi diǎnr chīde'], ['找一只小猫', 'zhǎo yì zhī xiǎomāo']], answer: 0 },
       ],
       reading: [
-        { prompt: '刘小雪为什么觉得这只大熊猫可爱极了？', vi: 'Vì sao Tiểu Tuyết thấy chú gấu này rất đáng yêu?', options: ['一会儿爬上去，一会儿跳下来', '一直在睡觉', '坐着不动'], answer: 0 },
-        { prompt: '王一雪为什么觉得它没吃饱？', vi: 'Vì sao Nhất Tuyết nghĩ nó chưa no?', options: ['一直在睡觉', '张着嘴找吃的', '跑去喝水'], answer: 1 },
-        { prompt: '刘小明觉得大熊猫的生活怎么样？', vi: 'Tiểu Minh thấy cuộc sống của gấu trúc thế nào?', options: ['很累', '很舒服', '没意思'], answer: 1 },
+        { prompt: '刘小雪为什么觉得这只大熊猫可爱极了？', pinyin: 'Liú Xiǎoxuě wèishénme juéde zhè zhī dàxióngmāo kě’ài jí le?', vi: 'Vì sao Tiểu Tuyết thấy chú gấu này rất đáng yêu?', options: [['一会儿爬上去，一会儿跳下来', 'yíhuìr pá shàngqù, yíhuìr tiào xiàlái'], ['一直在睡觉', 'yìzhí zài shuìjiào'], ['坐着不动', 'zuòzhe bú dòng']], answer: 0 },
+        { prompt: '王一雪为什么觉得它没吃饱？', pinyin: 'Wáng Yīxuě wèishénme juéde tā méi chībǎo?', vi: 'Vì sao Nhất Tuyết nghĩ nó chưa no?', options: [['一直在睡觉', 'yìzhí zài shuìjiào'], ['张着嘴找吃的', 'zhāngzhe zuǐ zhǎo chīde'], ['跑去喝水', 'pǎo qù hē shuǐ']], answer: 1 },
+        { prompt: '刘小明觉得大熊猫的生活怎么样？', pinyin: 'Liú Xiǎomíng juéde dàxióngmāo de shēnghuó zěnmeyàng?', vi: 'Tiểu Minh thấy cuộc sống của gấu trúc thế nào?', options: [['很累', 'hěn lèi'], ['很舒服', 'hěn shūfu'], ['没意思', 'méi yìsi']], answer: 1 },
       ],
     },
   },
@@ -1965,13 +1965,13 @@ export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '游客最喜欢去北京动物园看什么动物？', vi: 'Du khách thích xem con gì nhất ở vườn thú Bắc Kinh?', options: ['小猫', '老虎', '大熊猫'], answer: 2 },
-        { prompt: '北京动物园早上几点开门？', vi: 'Vườn thú mở cửa lúc mấy giờ sáng?', options: ['六点半', '八点', '七点半'], answer: 2 },
+        { prompt: '游客最喜欢去北京动物园看（ ）。', pinyin: 'Yóukè zuì xǐhuan qù Běijīng dòngwùyuán kàn ( ).', vi: 'Du khách thích đến Vườn thú Bắc Kinh xem ( ) nhất.', options: [['小猫', 'xiǎomāo'], ['老虎', 'lǎo hǔ'], ['大熊猫', 'dàxióngmāo']], answer: 2 },
+        { prompt: '北京动物园早上（ ）开门。', pinyin: 'Běijīng dòngwùyuán zǎoshang ( ) kāimén.', vi: 'Vườn thú Bắc Kinh mở cửa lúc ( ) sáng.', options: [['六点半', 'liù diǎn bàn'], ['八点', 'bā diǎn'], ['七点半', 'qī diǎn bàn']], answer: 2 },
       ],
       reading: [
-        { prompt: '今天王一雪带孩子们去哪儿了？', vi: 'Hôm nay Nhất Tuyết đưa các con đi đâu?', options: ['北京动物园', '北京大学', '公园'], answer: 0 },
-        { prompt: '很多游客去动物园做什么？', vi: 'Nhiều du khách đến vườn thú làm gì?', options: ['给大熊猫拍照', '买小猫', '看电影'], answer: 0 },
-        { prompt: '北京动物园夏天和冬天的关门时间有什么不同？', vi: 'Giờ đóng cửa mùa đông khác mùa hè thế nào?', options: ['冬天晚关一小时', '冬天早关一小时', '一样晚'], answer: 1 },
+        { prompt: '今天王一雪带孩子们去哪儿了？', pinyin: 'Jīntiān Wáng Yīxuě dài háizimen qù nǎr le?', vi: 'Hôm nay Nhất Tuyết đưa các con đi đâu?', options: [['北京动物园', 'Běijīng dòngwùyuán'], ['北京大学', 'Běijīng Dàxué'], ['公园', 'gōngyuán']], answer: 0 },
+        { prompt: '很多游客去动物园做什么？', pinyin: 'Hěn duō yóukè qù dòngwùyuán zuò shénme?', vi: 'Nhiều du khách đến vườn thú làm gì?', options: [['给大熊猫拍照', 'gěi dàxióngmāo pāizhào'], ['买小猫', 'mǎi xiǎomāo'], ['看电影', 'kàn diànyǐng']], answer: 0 },
+        { prompt: '北京动物园夏天和冬天的关门时间有什么不同？', pinyin: 'Běijīng dòngwùyuán xiàtiān hé dōngtiān de guānmén shíjiān yǒu shénme bù tóng?', vi: 'Giờ đóng cửa mùa đông khác mùa hè thế nào?', options: [['冬天晚关一小时', 'dōngtiān wǎn guān yì xiǎoshí'], ['冬天早关一小时', 'dōngtiān zǎo guān yì xiǎoshí'], ['一样晚', 'yíyàng wǎn']], answer: 1 },
       ],
     },
   },

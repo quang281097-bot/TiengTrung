@@ -1,6 +1,6 @@
 'use client';
 
-import AnswerHint from './AnswerHint';
+import TextbookChoiceExercise, { type ChoiceProgress } from './TextbookChoiceExercise';
 import { Fragment, useEffect, useState } from 'react';
 
 import type {
@@ -164,7 +164,6 @@ export function WarmUpMatchWidget({
               const isSelected = selectedImageId === img.id;
               const isCorrect = submitted && pairedWordId === img.correctWordId;
               const isWrong = submitted && pairedWordId !== img.correctWordId;
-              const correctWord = wordById.get(img.correctWordId);
 
               return (
                 <div
@@ -220,17 +219,10 @@ export function WarmUpMatchWidget({
                         {isSelected ? 'Đang chọn · bấm 1 từ ở Cột 2 →' : 'Bấm để chọn ảnh'}
                       </span>
                     )}
-                    {submitted && correctWord && (
-                      <>
-                        <span className={`tb-ex-feedback ${isCorrect ? 'is-ok' : 'is-err'}`}>
-                          {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
-                        </span>
-                        <AnswerHint>
-                          {correctWord.keyLabel}. <span lang="zh-CN">{correctWord.hanzi}</span>
-                          {showPinyin && <span> · {correctWord.pinyin}</span>}
-                          {showMeaning && <span> · {correctWord.meaningVi}</span>}
-                        </AnswerHint>
-                      </>
+                    {submitted && (
+                      <span className={`tb-ex-feedback ${isCorrect ? 'is-ok' : 'is-err'}`}>
+                        {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
+                      </span>
                     )}
                   </div>
                 </div>
@@ -394,10 +386,6 @@ export function WarmUpMatchWidget({
                     })}
                   </div>
                 )}
-                <AnswerHint key={part2Revealed ? 'review' : 'practice'}>
-                  <strong lang="zh-CN">{item.sampleAnswerZh}</strong>
-                  {showMeaning && <span> ({item.sampleAnswerVi})</span>}
-                </AnswerHint>
               </div>
             ))}
           </div>
@@ -430,109 +418,32 @@ export function ListeningCheckWidget({
   showPinyin: boolean;
   showMeaning: boolean;
 }) {
-  const [selected, setSelected] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [progress, setProgress] = useState<ChoiceProgress>();
 
   useEffect(() => {
-    setSelected({});
-    setSubmitted(false);
+    setProgress(undefined);
   }, [lessonNumber, check.textNumber]);
 
-  const answered = Object.keys(selected).length;
-  const total = check.questions.length;
-  const correct = submitted
-    ? check.questions.filter((q) => selected[q.id] === q.correctKey).length
-    : 0;
-
   return (
-    <section className="tb-listening-check-box" aria-label={`Bài tập nghe hiểu Bài khóa ${check.textNumber}`}>
-      <div className="tb-listening-check-head">
-        <div>
-          <span className="tb-red-square" aria-hidden="true" />
-          <strong lang="zh-CN">{check.instructionZh}</strong>{' '}
-          {showMeaning && <span className="tb-listening-check-vi">{check.instructionVi}</span>}
-        </div>
-        <span className="tb-ex-status-pill">
-          {submitted ? `Đúng ${correct}/${total}` : `🎧 ${check.audioTrackLabel}.mp3`}
-        </span>
-      </div>
-
-      <div className="tb-listening-q-list">
-        {check.questions.map((q, idx) => {
-          const picked = selected[q.id];
-          const isOk = submitted && picked === q.correctKey;
-          const isErr = submitted && picked !== q.correctKey;
-          return (
-            <div key={q.id} className="tb-listening-q-card">
-              <div className="tb-listening-q-prompt">
-                <strong lang="zh-CN">
-                  （{idx + 1}）{q.promptZh}
-                </strong>
-                {showPinyin && q.promptPinyin && <span className="tb-ex-py">{q.promptPinyin}</span>}
-                {showMeaning && <span className="tb-ex-vi">{q.promptVi}</span>}
-              </div>
-
-              <div className="tb-ex-choice-row">
-                {q.options.map((opt) => {
-                  const isPicked = picked === opt.key;
-                  const isRightOpt = submitted && isPicked && opt.key === q.correctKey;
-                  const isWrongOpt = submitted && isPicked && opt.key !== q.correctKey;
-                  return (
-                    <button
-                      key={opt.key}
-                      type="button"
-                      className={`tb-ex-choice-btn${isPicked ? ' is-picked' : ''}${isRightOpt ? ' is-correct' : ''}${isWrongOpt ? ' is-wrong' : ''}`}
-                      onClick={() => {
-                        if (submitted) return;
-                        setSelected((prev) => ({ ...prev, [q.id]: opt.key }));
-                      }}
-                    >
-                      <span className="tb-ex-opt-key">{opt.key}</span>
-                      <span lang="zh-CN">{opt.textZh}</span>
-                      {showPinyin && opt.textPinyin && <small className="tb-ex-opt-py">{opt.textPinyin}</small>}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {submitted && (
-                <p className={`tb-ex-feedback ${isOk ? 'is-ok' : isErr ? 'is-err' : ''}`}>
-                  {isOk ? '✓ Chính xác!' : '✗ Chưa đúng.'}
-                </p>
-              )}
-              <AnswerHint key={submitted ? 'review' : 'practice'}>
-                <strong>{q.correctKey}</strong> · {q.explanationVi}
-              </AnswerHint>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="tb-ex-actions">
-        {!submitted ? (
-          <button
-            type="button"
-            className="lx-button lx-button-sm"
-            disabled={answered < total}
-            onClick={() => setSubmitted(true)}
-          >
-            <Icon name="check" size={14} />
-            Kiểm tra đáp án nghe ({answered}/{total})
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="lx-button lx-button-ghost lx-button-sm"
-            onClick={() => {
-              setSelected({});
-              setSubmitted(false);
-            }}
-          >
-            Làm lại
-          </button>
-        )}
-      </div>
-    </section>
+    <TextbookChoiceExercise
+      key={`${lessonNumber}-${check.textNumber}`}
+      title={`Bài tập nghe hiểu Bài khóa ${check.textNumber}`}
+      instructionZh={check.instructionZh}
+      instructionVi={check.instructionVi}
+      audioTrackLabel={check.audioTrackLabel}
+      questions={check.questions.map(q => ({
+        prompt: q.promptZh,
+        pinyin: q.promptPinyin,
+        vi: q.promptVi,
+        options: q.options.map(o => [o.textZh, o.textPinyin]),
+        keys: q.options.map(o => o.key),
+        answer: q.options.findIndex(o => o.key === q.correctKey),
+      }))}
+      showPinyin={showPinyin}
+      showMeaning={showMeaning}
+      progress={progress}
+      onChange={setProgress}
+    />
   );
 }
 
@@ -542,13 +453,11 @@ export function GrammarPracticeWidget({
   lessonNumber,
   showPinyin,
   showMeaning,
-  speech,
 }: {
   practice: Hsk1GrammarPracticeSection;
   lessonNumber: number;
   showPinyin: boolean;
   showMeaning: boolean;
-  speech: ReturnType<typeof useChineseSpeech>;
 }) {
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [pickedOpts, setPickedOpts] = useState<Record<string, number>>({});
@@ -634,22 +543,6 @@ export function GrammarPracticeWidget({
                     {isOptCorrect || isTextCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                   </span>
                 )}
-                <AnswerHint key={submitted ? 'review' : 'practice'}>
-                  <div className="tb-ex-sample-answer">
-                    <span lang="zh-CN">{item.sampleAnswerZh}</span>
-                    {showPinyin && item.sampleAnswerPinyin && (
-                      <span className="tb-ex-py"> · {item.sampleAnswerPinyin}</span>
-                    )}
-                    {showMeaning && <span className="tb-ex-vi"> — {item.sampleAnswerVi}</span>}
-                    <SpeakButton
-                      speech={speech}
-                      text={item.sampleAnswerZh}
-                      speakKey={`gp-ans-l${lessonNumber}-${item.id}`}
-                      label={`Nghe đáp án mẫu: ${item.sampleAnswerZh}`}
-                      small
-                    />
-                  </div>
-                </AnswerHint>
               </div>
             </div>
           );
@@ -686,13 +579,11 @@ export function ComprehensiveExerciseWidget({
   lessonNumber,
   showPinyin,
   showMeaning,
-  speech,
 }: {
   exercises: Hsk1ComprehensiveExercises;
   lessonNumber: number;
   showPinyin: boolean;
   showMeaning: boolean;
-  speech: ReturnType<typeof useChineseSpeech>;
 }) {
   // Word bank state: wbAnswers[`${itemId}:${blankIdx}`] = bankKey
   const [wbAnswers, setWbAnswers] = useState<Record<string, string>>({});
@@ -839,12 +730,6 @@ export function ComprehensiveExerciseWidget({
                       {allItemRight ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </p>
                   )}
-                  <AnswerHint key={wbSubmitted ? 'review' : 'practice'}>
-                    <strong lang="zh-CN">
-                      {item.correctKeys.map(k => `${k}. ${wbBankByKey.get(k)?.hanzi ?? k}`).join(' / ')}
-                    </strong>{' '}
-                    {item.explanationVi}
-                  </AnswerHint>
                 </li>
               );
             })}
@@ -967,49 +852,6 @@ export function ComprehensiveExerciseWidget({
 
                     {showMeaning && <p className="tb-ex-vi">{item.templateVi}</p>}
 
-                    <AnswerHint key={picSubmitted ? 'review' : 'practice'}>
-                      {item.hintWords && item.hintWords.length > 0 && !picSubmitted && (
-                        <div className="tb-pic-hints">
-                          <span>Bấm để điền nhanh</span>
-                          {item.hintWords.map((hw) => (
-                            <button
-                              key={hw}
-                              type="button"
-                              className="tb-pic-hint-chip"
-                              lang="zh-CN"
-                              onClick={() => {
-                                // Điền vào ô trống đầu tiên còn trống của tranh này
-                                const totalSlots = Math.max(1, blankCount);
-                                for (let s = 0; s < totalSlots; s++) {
-                                  const sk = `${item.id}:${s}`;
-                                  if (!(picAnswers[sk] ?? '').trim()) {
-                                    setPicAnswers((prev) => ({ ...prev, [sk]: hw }));
-                                    return;
-                                  }
-                                }
-                              }}
-                            >
-                              + {hw}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                      <div className="tb-ex-sample-answer">
-                        <div>
-                          <span lang="zh-CN">{item.sampleFullZh}</span>
-                          {showPinyin && <p className="tb-ex-py">{item.sampleFullPinyin}</p>}
-                          {showMeaning && <p className="tb-ex-vi">{item.sampleFullVi}</p>}
-                        </div>
-                        <SpeakButton
-                          speech={speech}
-                          text={item.sampleFullZh}
-                          pinyin={item.sampleFullPinyin}
-                          speakKey={`pic-ans-l${lessonNumber}-${item.id}`}
-                          label={`Nghe câu mẫu: ${item.sampleFullZh}`}
-                          small
-                        />
-                      </div>
-                    </AnswerHint>
                   </div>
                 </article>
               );
@@ -1094,9 +936,6 @@ export function ComprehensiveExerciseWidget({
                       {isOk ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </p>
                   )}
-                  <AnswerHint key={extraSubmitted ? 'review' : 'practice'}>
-                    <strong lang="zh-CN">{item.options[item.correctIndex]}</strong> · {item.explanationVi}
-                  </AnswerHint>
                 </div>
               );
             })}
@@ -1133,16 +972,12 @@ export function ComprehensiveExerciseWidget({
 /** 5. CLASSROOM ACTIVITY (课堂活动) */
 export function ClassroomActivityWidget({
   activity,
-  lessonNumber,
   showPinyin,
   showMeaning,
-  speech,
 }: {
   activity: Hsk1ClassroomActivity;
-  lessonNumber: number;
   showPinyin: boolean;
   showMeaning: boolean;
-  speech: ReturnType<typeof useChineseSpeech>;
 }) {
   return (
     <section className="tb-classroom-activity-box" aria-label="Hoạt động lớp học (课堂活动)">
@@ -1173,36 +1008,6 @@ export function ClassroomActivityWidget({
           </div>
         )}
 
-        <AnswerHint>
-          <div className="tb-ca-example-box">
-            <div className="tb-ca-example-head">
-              <strong lang="zh-CN">小语的例子</strong>
-              <span>Xiaoyu&apos;s Example · Hội thoại mẫu thực hành</span>
-            </div>
-            <div className="tb-ca-example-lines">
-              {activity.exampleLines.map((line, idx) => (
-                <div key={idx} className="tb-ca-example-row">
-                  <div>
-                    <p className="tb-ca-zh" lang="zh-CN">
-                      {line.speaker ? <strong>{line.speaker}: </strong> : null}
-                      {line.zh}
-                    </p>
-                    {showPinyin && <p className="tb-ex-py">{line.pinyin}</p>}
-                    {showMeaning && <p className="tb-ex-vi">{line.vi}</p>}
-                  </div>
-                  <SpeakButton
-                    speech={speech}
-                    text={line.zh}
-                    pinyin={line.pinyin}
-                    speakKey={`ca-l${lessonNumber}-ex-${idx}`}
-                    label={`Nghe câu mẫu: ${line.zh}`}
-                    small
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </AnswerHint>
 
         {activity.prompts && activity.prompts.length > 0 && (
           <div className="tb-ca-prompts">

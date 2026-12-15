@@ -1668,13 +1668,13 @@ export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '小雪的同学为什么到了李老师办公室后还向前走？', vi: 'Vì sao bạn của Tiểu Tuyết đã tới văn phòng giáo viên mà vẫn đi tiếp?', options: ['没找到楼梯', '要去上课', '害怕见李老师'], answer: 2 },
-        { prompt: '小雪的同学认为自己是一个什么样的人？', vi: 'Bạn ấy tự nhận xét mình thế nào?', options: ['非常认真', '做事不够认真', '从不出错'], answer: 1 },
+        { prompt: '到了办公室，同学还往前走，因为（ ）。', pinyin: 'Dào le bàngōngshì, tóngxué hái wǎng qián zǒu, yīnwèi ( ).', vi: 'Đến văn phòng rồi, bạn cùng lớp vẫn đi tiếp vì ( ).', options: [['没找到楼梯', 'méi zhǎodào lóutī'], ['要去上课', 'yào qù shàngkè'], ['害怕见李老师', 'hàipà jiàn Lǐ lǎoshī']], answer: 2 },
+        { prompt: '小雪的同学觉得自己（ ）。', pinyin: 'Xiǎoxuě de tóngxué juéde zìjǐ ( ).', vi: 'Bạn cùng lớp của Tiểu Tuyết thấy mình ( ).', options: [['非常认真', 'fēicháng rènzhēn'], ['做事不够认真', 'zuò shì bú gòu rènzhēn'], ['从不出错', 'cóng bù chūcuò']], answer: 1 },
       ],
       reading: [
-        { prompt: '小雪的同学为什么害怕见李老师？', vi: 'Vì sao bạn ấy ngại gặp giáo viên?', options: ['迟到了一个小时', '做错了几件事，怕老师生气', '忘了老师的名字'], answer: 1 },
-        { prompt: '小雪认为她的同学为什么做错事？', vi: 'Tiểu Tuyết nghĩ vì sao bạn ấy làm sai?', options: ['事情太难', '没听清楚要求', '觉得事情简单就不认真'], answer: 2 },
-        { prompt: '小雪的同学打算以后怎么做？', vi: 'Sau này bạn ấy định làm gì?', options: ['向认真的人学习', '不再去办公室', '只做简单的事'], answer: 0 },
+        { prompt: '小雪的同学为什么害怕见李老师？', pinyin: 'Xiǎoxuě de tóngxué wèishénme hàipà jiàn Lǐ lǎoshī?', vi: 'Vì sao bạn ấy ngại gặp giáo viên?', options: [['迟到了一个小时', 'chídào le yí ge xiǎoshí'], ['做错了几件事，怕老师生气', 'zuòcuò le jǐ jiàn shì, pà lǎoshī shēngqì'], ['忘了老师的名字', 'wàng le lǎoshī de míngzi']], answer: 1 },
+        { prompt: '小雪认为她的同学为什么做错事？', pinyin: 'Xiǎoxuě rènwéi tā de tóngxué wèishénme zuòcuò shì?', vi: 'Tiểu Tuyết nghĩ vì sao bạn ấy làm sai?', options: [['事情太难', 'shìqing tài nán'], ['没听清楚要求', 'méi tīng qīngchu yāoqiú'], ['觉得事情简单就不认真', 'juéde shìqing jiǎndān jiù bú rènzhēn']], answer: 2 },
+        { prompt: '小雪的同学打算以后怎么做？', pinyin: 'Xiǎoxuě de tóngxué dǎsuàn yǐhòu zěnme zuò?', vi: 'Sau này bạn ấy định làm gì?', options: [['向认真的人学习', 'xiàng rènzhēn de rén xuéxí'], ['不再去办公室', 'bú zài qù bàngōngshì'], ['只做简单的事', 'zhǐ zuò jiǎndān de shì']], answer: 0 },
       ],
     },
   },
@@ -1785,13 +1785,13 @@ export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '同学们最近都在做什么？', vi: 'Gần đây các bạn cùng lớp đang làm gì?', options: ['准备旅行', '找工作', '练习打球'], answer: 1 },
-        { prompt: '陈天中的爸妈希望他做什么？', vi: 'Bố mẹ Thiên Trung ủng hộ cậu làm gì?', options: ['马上工作', '继续学习', '回家休息'], answer: 1 },
+        { prompt: '同学们最近都在（ ）。', pinyin: 'Tóngxuémen zuìjìn dōu zài ( ).', vi: 'Gần đây các bạn cùng lớp đều đang ( ).', options: [['准备旅行', 'zhǔnbèi lǚxíng'], ['找工作', 'zhǎo gōngzuò'], ['练习打球', 'liànxí dǎ qiú']], answer: 1 },
+        { prompt: '陈天中的爸妈希望他（ ）。', pinyin: 'Chén Tiānzhōng de bàmā xīwàng tā ( ).', vi: 'Bố mẹ Trần Thiên Trung mong anh ấy ( ).', options: [['马上工作', 'mǎshàng gōngzuò'], ['继续学习', 'jìxù xuéxí'], ['回家休息', 'huíjiā xiūxi']], answer: 1 },
       ],
       reading: [
-        { prompt: '白家月为什么说“太阳从西边出来了”？', vi: 'Vì sao Gia Nguyệt nói “Mặt trời mọc đằng tây”?', options: ['最近常在图书馆看到天中', '今天起床太早', '天气变得太快'], answer: 0 },
-        { prompt: '陈天中为什么不去找工作？', vi: 'Vì sao Thiên Trung không đi tìm việc?', options: ['已经找到工作', '想回家休息', '想继续学习'], answer: 2 },
-        { prompt: '白家月觉得陈天中可以学什么？', vi: 'Gia Nguyệt gợi ý Thiên Trung học về gì?', options: ['电脑', '音乐', '历史'], answer: 0 },
+        { prompt: '白家月为什么说“太阳从西边出来了”？', pinyin: 'Bái Jiāyuè wèishénme shuō “tàiyáng cóng xībiān chūlái le”?', vi: 'Vì sao Gia Nguyệt nói “Mặt trời mọc đằng tây”?', options: [['最近常在图书馆看到天中', 'zuìjìn cháng zài túshūguǎn kàndào Tiānzhōng'], ['今天起床太早', 'jīntiān qǐchuáng tài zǎo'], ['天气变得太快', 'tiānqì biànde tài kuài']], answer: 0 },
+        { prompt: '陈天中为什么不去找工作？', pinyin: 'Chén Tiānzhōng wèishénme bú qù zhǎo gōngzuò?', vi: 'Vì sao Thiên Trung không đi tìm việc?', options: [['已经找到工作', 'yǐjīng zhǎodào gōngzuò'], ['想回家休息', 'xiǎng huíjiā xiūxi'], ['想继续学习', 'xiǎng jìxù xuéxí']], answer: 2 },
+        { prompt: '白家月觉得陈天中可以学什么？', pinyin: 'Bái Jiāyuè juéde Chén Tiānzhōng kěyǐ xué shénme?', vi: 'Gia Nguyệt gợi ý Thiên Trung học về gì?', options: [['电脑', 'diànnǎo'], ['音乐', 'yīnyuè'], ['历史', 'lìshǐ']], answer: 0 },
       ],
     },
   },
@@ -1910,13 +1910,13 @@ export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '李文找陈天中有什么事？', vi: 'Lý Văn tìm Thiên Trung có việc gì?', options: ['给他一些建议', '请他帮忙找工作', '借他的手机'], answer: 0 },
-        { prompt: '陈天中想好学什么了吗？', vi: 'Thiên Trung đã chọn được ngành học chưa?', options: ['决定学中文了', '决定学电脑了', '还没想好'], answer: 2 },
+        { prompt: '李文来找陈天中，是想（ ）。', pinyin: 'Lǐ Wén lái zhǎo Chén Tiānzhōng, shì xiǎng ( ).', vi: 'Lý Văn đến tìm Trần Thiên Trung để ( ).', options: [['给他一些建议', 'gěi tā yìxiē jiàn yì'], ['请他帮忙找工作', 'qǐng tā bāngmáng zhǎo gōngzuò'], ['借他的手机', 'jiè tā de shǒujī']], answer: 0 },
+        { prompt: '关于学什么，陈天中（ ）。', pinyin: 'Guānyú xué shénme, Chén Tiānzhōng ( ).', vi: 'Về việc sẽ học gì, Trần Thiên Trung ( ).', options: [['决定学中文了', 'juédìng xué Zhōngwén le'], ['决定学电脑了', 'juédìng xué diànnǎo le'], ['还没想好', 'hái méi xiǎnghǎo']], answer: 2 },
       ],
       reading: [
-        { prompt: '陈天中打算做什么？', vi: 'Thiên Trung đang dự định làm gì?', options: ['继续留学', '马上上班', '回家开店'], answer: 0 },
-        { prompt: '李文给他出了什么主意？', vi: 'Lý Văn gợi ý gì?', options: ['留在家里学习', '去国外工作', '去中国学中文'], answer: 2 },
-        { prompt: '李文为什么给陈天中介绍几个网站？', vi: 'Vì sao Lý Văn giới thiệu vài trang web?', options: ['让他买手机', '让他找工作', '方便他查留学信息'], answer: 2 },
+        { prompt: '陈天中打算做什么？', pinyin: 'Chén Tiānzhōng dǎsuàn zuò shénme?', vi: 'Thiên Trung đang dự định làm gì?', options: [['继续留学', 'jìxù liúxué'], ['马上上班', 'mǎshàng shàngbān'], ['回家开店', 'huíjiā kāi diàn']], answer: 0 },
+        { prompt: '李文给他出了什么主意？', pinyin: 'Lǐ Wén gěi tā chū le shénme zhǔyi?', vi: 'Lý Văn gợi ý gì?', options: [['留在家里学习', 'liú zài jiālǐ xuéxí'], ['去国外工作', 'qù guówài gōngzuò'], ['去中国学中文', 'qù Zhōngguó xué Zhōngwén']], answer: 2 },
+        { prompt: '李文为什么给陈天中介绍几个网站？', pinyin: 'Lǐ Wén wèishénme gěi Chén Tiānzhōng jièshào jǐ ge wǎngzhàn?', vi: 'Vì sao Lý Văn giới thiệu vài trang web?', options: [['让他买手机', 'ràng tā mǎi shǒujī'], ['让他找工作', 'ràng tā zhǎo gōngzuò'], ['方便他查留学信息', 'fāngbiàn tā chá liúxué xìnxī']], answer: 2 },
       ],
     },
   },
@@ -2004,13 +2004,13 @@ export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
     ],
     activities: {
       listening: [
-        { prompt: '陈天中最近在想什么？', vi: 'Gần đây Thiên Trung đang suy nghĩ về điều gì?', options: ['假期去哪儿玩', '怎么提高成绩', '大学毕业后做什么'], answer: 2 },
-        { prompt: '陈天中觉得怎么才能做出最合适的选择？', vi: 'Theo cậu, làm sao để có lựa chọn phù hợp nhất?', options: ['跟朋友选一样的', '只听父母的', '想清楚自己真正喜欢什么'], answer: 2 },
+        { prompt: '陈天中最近在想（ ）。', pinyin: 'Chén Tiānzhōng zuìjìn zài xiǎng ( ).', vi: 'Gần đây Trần Thiên Trung đang nghĩ xem ( ).', options: [['假期去哪儿玩', 'jiàqī qù nǎr wán'], ['怎么提高成绩', 'zěnme tígāo chéngjì'], ['大学毕业后做什么', 'dàxué bìyè hòu zuò shénme']], answer: 2 },
+        { prompt: '陈天中觉得，要做出最合适的选择，就得（ ）。', pinyin: 'Chén Tiānzhōng juéde, yào zuòchū zuì héshì de xuǎnzé, jiù de ( ).', vi: 'Trần Thiên Trung thấy để có lựa chọn phù hợp nhất thì cần ( ).', options: [['跟朋友选一样的', 'gēn péngyou xuǎn yíyàng de'], ['只听父母的', 'zhǐ tīng fùmǔ de'], ['想清楚自己真正喜欢什么', 'xiǎng qīngchu zìjǐ zhēnzhèng xǐhuan shénme']], answer: 2 },
       ],
       reading: [
-        { prompt: '陈天中最近经常被问到什么问题？', vi: 'Gần đây mọi người hay hỏi cậu điều gì?', options: ['你以后想做什么？', '你住在哪儿？', '你什么时候回家？'], answer: 0 },
-        { prompt: '同学们有哪些不同的选择？', vi: 'Các bạn cùng lớp có những lựa chọn nào?', options: ['继续学习、留学或找工作', '都想出国', '都决定先工作'], answer: 0 },
-        { prompt: '陈天中知道自己真正喜欢什么吗？', vi: 'Cậu đã biết mình thật sự thích gì chưa?', options: ['还没想清楚', '非常清楚'], answer: 0 },
+        { prompt: '陈天中最近经常被问到什么问题？', pinyin: 'Chén Tiānzhōng zuìjìn jīngcháng bèi wèndào shénme wèntí?', vi: 'Gần đây mọi người hay hỏi cậu điều gì?', options: [['你以后想做什么？', 'nǐ yǐhòu xiǎng zuò shénme?'], ['你住在哪儿？', 'nǐ zhù zài nǎr?'], ['你什么时候回家？', 'nǐ shénme shíhou huíjiā?']], answer: 0 },
+        { prompt: '同学们有哪些不同的选择？', pinyin: 'Tóngxuémen yǒu nǎ xiē bù tóng de xuǎnzé?', vi: 'Các bạn cùng lớp có những lựa chọn nào?', options: [['继续学习、留学或找工作', 'jìxù xuéxí, liúxué huò zhǎo gōngzuò'], ['都想出国', 'dōu xiǎng chūguó'], ['都决定先工作', 'dōu juédìng xiān gōngzuò']], answer: 0 },
+        { prompt: '陈天中知道自己真正喜欢什么吗？', pinyin: 'Chén Tiānzhōng zhīdào zìjǐ zhēnzhèng xǐhuan shénme ma?', vi: 'Cậu đã biết mình thật sự thích gì chưa?', options: [['还没想清楚', 'hái méi xiǎng qīngchu'], ['非常清楚', 'fēicháng qīngchu']], answer: 0 },
       ],
     },
   },

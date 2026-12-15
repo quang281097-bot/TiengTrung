@@ -687,6 +687,9 @@ export default function Hsk2LessonSlides({
         </div>
 
         <PassageQuiz
+          key={slideKey}
+          audioTrackLabel={textSlide.audioTrackLabel}
+          showPinyin={showPinyin}
           activities={textSlide.activities}
           narrative={!!textSlide.isNarrative}
           showMeaning={showMeaning}
@@ -1113,7 +1116,7 @@ export default function Hsk2LessonSlides({
         <div className="lx-quiz-list">
           {quiz.map((item, idx) => (
             <QuizQuestion
-              answerHint
+              showCorrectAnswer={false}
               key={item.id}
               question={item}
               index={idx}
