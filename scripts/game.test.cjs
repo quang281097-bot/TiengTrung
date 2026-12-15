@@ -389,3 +389,117 @@ test('All menu choices are unique across all recipes and ingredient preparation 
     assert.equal(p.today.rating, 5);
   }
 });
+
+const { createProgress, newId } = require(root + 'progress');
+const { randomUUID } = require('node:crypto');
+
+// Each device has its own browser storage. The fake service enforces the same save ID check as PostgreSQL.
+function devices(t) {
+  const sessions = [], visits = new Set(), storage = new Map();
+  const cloud = { writes: 0, offline: false, save: null, status: 200 };
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const originalFetch = globalThis.fetch;
+  t.after(() => {
+    sessions.forEach(s => s.close());
+    globalThis.fetch = originalFetch;
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else delete globalThis.localStorage;
+  });
+  globalThis.fetch = async (_, { method, body }) => {
+    if (cloud.offline) throw new Error('offline');
+    if (cloud.status !== 200) return Response.json({}, { status: cloud.status });
+    const { id, player, visitId, base, game } = JSON.parse(body);
+    assert.equal(player, 'account');
+    if (method === 'POST') {
+      visits.add(visitId);
+      return Response.json({ visits: [...visits], save: cloud.save });
+    }
+    if (base !== (cloud.save?.id ?? null)) {
+      return Response.json({ ok: false, save: cloud.save }, { status: 409 });
+    }
+    cloud.save = { game, id };
+    cloud.writes++;
+    return Response.json({ ok: true });
+  };
+
+  function open(name, player = 'account') {
+    const local = storage.get(name) ?? new Map();
+    storage.set(name, local);
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+      getItem: key => local.get(key) ?? null,
+      setItem: (key, value) => local.set(key, value),
+    } });
+    const screen = {};
+    const store = createProgress(player, randomUUID(), g => screen.game = g, s => screen.sync = s);
+    sessions.push(store);
+    return { ...store, screen, local };
+  }
+  return { open, cloud, visits };
+}
+
+test('Existing journey moves to the account and resumes on another device, guests remain local', async t => {
+  const { open, cloud, visits } = devices(t);
+  const game = start(11);
+  const a = open('phone');
+  a.local.set('chinese-life:v1:account', JSON.stringify(game));
+  await a.init();
+  assert.equal(a.screen.sync.status, 'synced');
+  assert.deepEqual(cloud.save.game, JSON.parse(JSON.stringify(game)));
+  await a.refresh();
+  assert.equal(visits.size, 1);
+  a.close();
+
+  const guest = open('tablet', 'guest');
+  await guest.init();
+  await guest.save(start(28));
+  assert.equal(guest.screen.sync.status, 'guest');
+  assert.ok(guest.local.has('chinese-life:v1:guest'));
+  const b = open('tablet');
+  await b.init();
+  assert.equal(visits.size, 2);
+  assert.deepEqual(b.screen.game, cloud.save.game);
+  assert.equal(cloud.writes, 1);
+});
+
+test('Rapid moves, loss of connectivity and recovery do not drop the last completed turn', async t => {
+  const { open, cloud } = devices(t);
+  const a = open('phone');
+  await a.init();
+  const first = start(10), second = choose(first, first.queue[0].answer), third = choose(second, second.queue[0].answer);
+  await Promise.all([a.save(first), a.save(second), a.save(third)]);
+  assert.equal(cloud.writes, 2);
+  assert.equal(cloud.save.game.rev, third.rev);
+  cloud.offline = true;
+  const fourth = choose(third, third.queue[0].answer);
+  await a.save(fourth);
+  assert.equal(a.screen.sync.status, 'offline');
+  a.close();
+  cloud.offline = false;
+  const reload = open('phone');
+  await reload.init();
+  assert.equal(reload.screen.sync.status, 'synced');
+  assert.equal(cloud.save.game.rev, fourth.rev);
+  cloud.status = 403;
+  await reload.save(choose(fourth, fourth.queue[0].answer));
+  assert.equal(reload.screen.sync.status, 'session');
+  assert.equal(cloud.save.game.rev, fourth.rev);
+});
+
+test('Diverging saves require an explicit choice even at the same turn number', async t => {
+  const { open, cloud } = devices(t);
+  const phone = open('phone');
+  await phone.init();
+  await phone.save(start(1));
+  cloud.save = { id: newId(), game: start(2) };
+  await phone.save(start(3));
+  assert.equal(phone.screen.sync.status, 'conflict');
+  assert.equal(cloud.save.game.seed, 2);
+  await phone.choose('account');
+  assert.equal(phone.screen.game.seed, 2);
+  cloud.save = { id: newId(), game: start(4) };
+  await phone.save(start(5));
+  assert.equal(phone.screen.sync.status, 'conflict');
+  await phone.choose('local');
+  assert.equal(cloud.save.game.seed, 5);
+  assert.equal(phone.screen.sync.status, 'synced');
+});

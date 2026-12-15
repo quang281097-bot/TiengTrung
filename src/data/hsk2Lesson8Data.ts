@@ -1047,10 +1047,34 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'In this lesson, we learn to use the preposition “比” in comparative sentences to compare differences in nature and state. Basic structure: A 比 B + Adjective or Adjectival Phrase.',
         explanationVi:
           'Dùng giới từ “比” (bǐ) để so sánh sự khác biệt về tính chất hoặc trạng thái giữa hai đối tượng A và B. Công thức cơ bản: A + 比 + B + Tính từ / Cụm tính từ (dịch là “A [tính từ] hơn B”).',
-        extraNoteZh:
-          '完成对话练习：（1）饺子吧，我觉得饺子比包子好吃。（2）这家书店比前边那家书店大。（3）这条黑色的裤子比那条白色的长。',
         extraNoteVi:
           'Lưu ý trật tự từ ngược với tiếng Việt: tiếng Việt đặt tính từ trước “hơn” (đẹp hơn), còn tiếng Trung đặt “比 + B” TRƯỚC tính từ (左边的比右边的好看).',
+        dialoguePractice: {
+          page: '066',
+          items: [
+            {
+              turns: [
+                { zh: '这家饭店有包子、饺子和面条儿。你想吃什么？', pinyin: 'Zhè jiā fàndiàn yǒu bāozi, jiǎozi hé miàntiáor. Nǐ xiǎng chī shénme?', vi: 'Quán này có bánh bao, sủi cảo và mì. Bạn muốn ăn gì?' },
+                { zh: '饺子吧，我觉得_。', pinyin: 'Jiǎozi ba, wǒ juéde ___.', vi: 'Sủi cảo đi, tôi thấy ___.' },
+              ],
+              accepted: [['饺子比包子好吃', '饺子比面条儿好吃', '饺子比面条好吃', '饺子比包子和面条儿好吃']],
+            },
+            {
+              turns: [
+                { zh: '这家书店_。', pinyin: 'Zhè jiā shūdiàn ___.', vi: 'Hiệu sách này ___.' },
+                { zh: '对，前边那家书店太小了。', pinyin: 'Duì, qiánbian nà jiā shūdiàn tài xiǎo le.', vi: 'Đúng, hiệu sách phía trước nhỏ quá.' },
+              ],
+              accepted: [['比前边那家大', '比前边那家书店大', '比那家大', '比前面那家书店大']],
+            },
+            {
+              turns: [
+                { zh: '这条黑色的裤子_。', pinyin: 'Zhè tiáo hēisè de kùzi ___.', vi: 'Chiếc quần đen này ___.' },
+                { zh: '是，我也觉得有点儿长，还是买那条白色的吧。', pinyin: 'Shì, wǒ yě juéde yǒudiǎnr cháng, háishi mǎi nà tiáo báisè de ba.', vi: 'Ừ, tôi cũng thấy hơi dài, mua chiếc trắng đi.' },
+              ],
+              accepted: [['比那条白色的长', '比白色的长', '比那条白色的裤子长', '比那条长']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我也觉得左边的比右边的好看。',
@@ -1162,9 +1186,35 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         explanationVi:
           'Trong câu so sánh với “比”, tuyệt đối KHÔNG đặt các phó từ mức độ như “很”, “非常”, “真” trước tính từ. Thay vào đó, có thể đặt “还” (còn… hơn) hoặc “更” (càng… hơn) ngay trước tính từ để nhấn mạnh mức độ sâu hơn nữa.',
         extraNoteZh:
-          '正误对比：✓ 今天比昨天更热。 / ✗ 今天比昨天很热。完成对话参考：（1）我觉得绿茶比红茶还好喝。（2）明天比今天更冷。（3）您的床比我的床更舒服。',
+          '正误对比：✓ 今天比昨天更热。 / ✗ 今天比昨天很热。',
         extraNoteVi:
           'Lỗi sai kinh điển của người học Việt: hay dịch “đẹp hơn nhiều / rất đẹp hơn” thành *比……很好看. Hãy thay bằng 比……更好看 hoặc 比……还好看!',
+        dialoguePractice: {
+          page: '068',
+          items: [
+            {
+              turns: [
+                { zh: '你想不想喝红茶？我家的红茶很好喝。', pinyin: 'Nǐ xiǎng bu xiǎng hē hóngchá? Wǒ jiā de hóngchá hěn hǎohē.', vi: 'Bạn muốn uống hồng trà không? Hồng trà nhà tôi ngon lắm.' },
+                { zh: '我喜欢绿茶，_。', pinyin: 'Wǒ xǐhuan lǜchá, ___.', vi: 'Tôi thích trà xanh, ___.' },
+              ],
+              accepted: [['我觉得绿茶比红茶更好喝', '我觉得绿茶比红茶还好喝', '绿茶比红茶更好喝', '我更喜欢喝绿茶', '我觉得绿茶更好喝']],
+            },
+            {
+              turns: [
+                { zh: '今天晚上真冷啊！', pinyin: 'Jīntiān wǎnshang zhēn lěng a!', vi: 'Tối nay lạnh thật!' },
+                { zh: '_，你明天早上起床后多穿点儿。', pinyin: '___, nǐ míngtiān zǎoshang qǐchuáng hòu duō chuān diǎnr.', vi: '___, sáng mai dậy bạn mặc ấm hơn nhé.' },
+              ],
+              accepted: [['明天更冷', '明天比今天更冷', '明天早上更冷', '明天比今天还冷', '明天还要冷']],
+            },
+            {
+              turns: [
+                { zh: '妈妈，您的床_。', pinyin: 'Māma, nín de chuáng ___.', vi: 'Mẹ ơi, giường của mẹ ___.' },
+                { zh: '你觉得我的床更舒服，那你就在这儿睡吧。', pinyin: 'Nǐ juéde wǒ de chuáng gèng shūfu, nà nǐ jiù zài zhèr shuì ba.', vi: 'Con thấy giường mẹ thoải mái hơn thì ngủ ở đây đi.' },
+              ],
+              accepted: [['比我的更舒服', '比我的床更舒服', '更舒服', '比我的还舒服']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我看网上说这个电影比那个爱情片更有意思。',
@@ -1283,10 +1333,34 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           '“虽然……，但是……” forms an adversative complex sentence. The two words can be used in pairs or singly.',
         explanationVi:
           'Cặp liên từ “虽然……，但是……” (tuy / mặc dù…, nhưng…) tạo thành câu phức chuyển ngoặt diễn đạt hai vế mang nghĩa tương phản. Người nói có thể dùng đủ cả cặp, hoặc chỉ dùng một trong hai từ (“虽然……” hoặc “……，但是……”).',
-        extraNoteZh:
-          '完成对话参考：（1）虽然有，但是车很少。（2）虽然我喜欢打篮球，但是打得不太好。（3）虽然很好看，但是有点儿贵。',
         extraNoteVi:
           'Mẹo nhớ: tiếng Anh không dùng đồng thời “Although … but …”, nhưng tiếng Trung (giống tiếng Việt “Tuy … nhưng …”) hoàn toàn dùng song song cả 虽然 và 但是 trong cùng một câu!',
+        dialoguePractice: {
+          page: '070',
+          items: [
+            {
+              turns: [
+                { zh: '这儿有到学校的公交车吗？', pinyin: 'Zhèr yǒu dào xuéxiào de gōngjiāochē ma?', vi: 'Ở đây có xe buýt đến trường không?' },
+                { zh: '虽然有，但是_。', pinyin: 'Suīrán yǒu, dànshì ___.', vi: 'Tuy có nhưng ___.' },
+              ],
+              accepted: [['车很少', '很少', '车不多', '要等很长时间', '很慢']],
+            },
+            {
+              turns: [
+                { zh: '你喜欢打篮球吗？', pinyin: 'Nǐ xǐhuan dǎ lánqiú ma?', vi: 'Bạn thích chơi bóng rổ không?' },
+                { zh: '_，但是打得不太好。', pinyin: '___, dànshì dǎ de bú tài hǎo.', vi: '___, nhưng chơi không giỏi lắm.' },
+              ],
+              accepted: [['虽然喜欢', '虽然我喜欢', '我虽然喜欢', '虽然我喜欢打篮球', '我虽然喜欢打篮球']],
+            },
+            {
+              turns: [
+                { zh: '你觉得这条白色的裤子怎么样？', pinyin: 'Nǐ juéde zhè tiáo báisè de kùzi zěnmeyàng?', vi: 'Bạn thấy chiếc quần trắng này thế nào?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['虽然很好看但是太贵了', '虽然好看但是有点儿贵', '虽然很好看但是有点儿长', '虽然很漂亮但是太贵了']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '虽然你忘了，但是我记得。',

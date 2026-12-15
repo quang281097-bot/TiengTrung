@@ -1582,10 +1582,34 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
           '“还是” is typically used in interrogative sentences to present two or more options, asking the listener to choose one. “或者” is usually used in declarative sentences, not in interrogative ones.',
         explanationVi:
           'Cả hai đều có nghĩa “hoặc / hay là”, nhưng khác nhau về loại câu: “还是” dùng trong câu hỏi lựa chọn (đưa ra 2 hoặc nhiều phương án để đối phương chọn); còn “或者” chủ yếu dùng trong câu trần thuật (nêu khả năng hoặc phương án đều chấp nhận được), không dùng trong câu hỏi.',
-        extraNoteZh:
-          '完成对话：（1）今天的晚饭你想吃什么？— 吃面条或者米饭都可以。（2）下周放假你有什么打算？— 我打算在家休息或者去旅游。（3）咱们今天开会还是明天开会？— 是明天，下午两点在第一会议室。',
         extraNoteVi:
           'Mẹo nhớ nhanh: Có dấu hỏi chấm (?) → dùng 还是; câu khẳng định/trần thuật (。) → dùng 或者.',
+        dialoguePractice: {
+          page: '097',
+          items: [
+            {
+              turns: [
+                { zh: '今天的晚饭你想吃什么？', pinyin: 'Jīntiān de wǎnfàn nǐ xiǎng chī shénme?', vi: 'Bữa tối hôm nay bạn muốn ăn gì?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['吃面条或者米饭都可以', '我想吃面条或者米饭', '我想吃饺子或者面条', '面条或者米饭都可以']],
+            },
+            {
+              turns: [
+                { zh: '下周放假你有什么打算？', pinyin: 'Xiàzhōu fàngjià nǐ yǒu shénme dǎsuàn?', vi: 'Tuần tới được nghỉ bạn dự định làm gì?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我打算在家休息或者去旅游', '我想在家休息或者去旅游', '我打算去旅游或者在家休息', '我想去北京或者上海']],
+            },
+            {
+              turns: [
+                { zh: '_？', pinyin: '___?', vi: '___?' },
+                { zh: '是明天，下午两点在第一会议室。', pinyin: 'Shì míngtiān, xiàwǔ liǎng diǎn zài dì yī huìyìshì.', vi: 'Ngày mai, hai giờ chiều ở phòng họp số một.' },
+              ],
+              accepted: [['咱们今天开会还是明天开会', '我们今天开会还是明天开会', '是今天开会还是明天开会', '今天开会还是明天开会', '会议是今天还是明天']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我们用会议室的电脑还是自己的笔记本电脑？',
@@ -1846,10 +1870,34 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
           'The “把” sentence is used to indicate that an action performed on a definite person or thing produces a certain result. Basic structure: Subject+把+Object+Verb+Complement of Result.',
         explanationVi:
           'Câu chữ “把” (3) diễn đạt hành động tác động lên người hoặc sự vật xác định và tạo ra một kết quả cụ thể. Công thức: Chủ ngữ + (phó từ phủ định / năng nguyện) + 把 + Tân ngữ + Động từ + Bổ ngữ kết quả (完, 好, 干净, 清楚…).',
-        extraNoteZh:
-          '完成对话：（1）会议开始前，我们得把电脑接好。（2）再等一会儿，我还没把晚饭做好呢。（3）好的，刘经理。我把这封邮件发完就去您的办公室。',
         extraNoteVi:
           'Lưu ý: Khi phủ định trạng thái chưa hoàn thành, dùng “还没” đặt TRƯỚC “把”: 他还没把笔记本电脑接好呢。',
+        dialoguePractice: {
+          page: '100',
+          items: [
+            {
+              turns: [
+                { zh: '会议开始前，我们得把_。', pinyin: 'Huìyì kāishǐ qián, wǒmen děi bǎ ___.', vi: 'Trước khi bắt đầu cuộc họp, chúng ta phải ___.' },
+                { zh: '好的，我帮你。', pinyin: 'Hǎo de, wǒ bāng nǐ.', vi: 'Được, tôi giúp bạn.' },
+              ],
+              accepted: [['电脑接好', '电脑打开', '会议室打扫干净', '电脑准备好', '电脑接上', '材料准备好']],
+            },
+            {
+              turns: [
+                { zh: '妈妈，我饿了，现在可以吃晚饭吗？', pinyin: 'Māma, wǒ è le, xiànzài kěyǐ chī wǎnfàn ma?', vi: 'Mẹ ơi, con đói rồi, bây giờ ăn tối được chưa?' },
+                { zh: '再等一会儿，我还_。', pinyin: 'Zài děng yíhuìr, wǒ hái ___.', vi: 'Chờ chút nữa, mẹ vẫn ___.' },
+              ],
+              accepted: [['没把晚饭做好呢', '没把晚饭做好', '没有把晚饭做好', '没把饭做好呢', '没把饭做好']],
+            },
+            {
+              turns: [
+                { zh: '你有时间来一下我的办公室。', pinyin: 'Nǐ yǒu shíjiān lái yíxià wǒ de bàngōngshì.', vi: 'Khi nào rảnh đến văn phòng tôi nhé.' },
+                { zh: '好的，刘经理。我把_就去您的办公室。', pinyin: 'Hǎo de, Liú jīnglǐ. Wǒ bǎ ___ jiù qù nín de bàngōngshì.', vi: 'Vâng, quản lý Lưu. Tôi ___ rồi sẽ sang văn phòng anh ngay.' },
+              ],
+              accepted: [['这封邮件发完', '工作做完', '这封邮件写完', '这件事做完', '这份工作做完']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我跟您一起把这些工作做完。',
@@ -1942,10 +1990,34 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
         explanationEn: 'The fixed pattern “对……来说” indicates the person or group to whom a viewpoint, feeling, or situation applies.',
         explanationVi:
           'Mẫu câu “对 + Người / Đối tượng + 来说” (“đối với… mà nói”) dùng để nêu rõ góc nhìn, cảm nhận hoặc nhận định ở vế sau thuộc về ai.',
-        extraNoteZh:
-          '完成对话：（1）对你来说，什么样的工作比较合适？— 对我来说，离家近的工作比较合适。（2）对年轻人来说，找工作的时候什么最重要？— 对年轻人来说，学习机会最重要。',
         extraNoteVi:
           'Thường đặt ở đầu câu (có dấu phẩy ngăn cách) hoặc đứng trước vị ngữ để nhấn mạnh quan điểm cá nhân.',
+        dialoguePractice: {
+          page: '102',
+          items: [
+            {
+              turns: [
+                { zh: '对你来说，什么样的工作比较合适？', pinyin: 'Duì nǐ láishuō, shénme yàng de gōngzuò bǐjiào héshì?', vi: 'Với bạn, công việc thế nào thì phù hợp?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['对我来说离家近的工作比较合适', '对我来说工资高的工作比较合适', '对我来说有意思的工作比较合适']],
+            },
+            {
+              turns: [
+                { zh: '对年轻人来说，找工作的时候什么最重要？', pinyin: 'Duì niánqīngrén láishuō, zhǎo gōngzuò de shíhou shénme zuì zhòngyào?', vi: 'Với người trẻ, điều gì quan trọng nhất khi tìm việc?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['对年轻人来说学习机会最重要', '对年轻人来说工资最重要', '对年轻人来说发展机会最重要', '对年轻人来说兴趣最重要']],
+            },
+            {
+              turns: [
+                { zh: '我觉得工作的时候开心最重要。', pinyin: 'Wǒ juéde gōngzuò de shíhou kāixīn zuì zhòngyào.', vi: 'Tôi thấy khi làm việc, vui vẻ là quan trọng nhất.' },
+                { zh: '我跟你不一样，_。', pinyin: 'Wǒ gēn nǐ bù yíyàng, ___.', vi: 'Tôi khác bạn, ___.' },
+              ],
+              accepted: [['对我来说工资最重要', '对我来说学习机会最重要', '对我来说健康最重要', '对我来说收入最重要']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '对我来说，生活也很重要，我不愿意为工作或学习离开家人。',

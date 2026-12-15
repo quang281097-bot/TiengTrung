@@ -1727,6 +1727,32 @@ export const HSK3_L2_TEXT_SLIDES: Hsk3TextSlide[] = [
           'Two identical interrogative pronouns can be used for general reference. They echo each other and refer to the same person, the same thing, the same manner, the same time, or the same place. When the subjects of the two clauses are the same, the subject of the second clause may be omitted. When the subjects of the two clauses are different, the second subject should be placed before “就”.',
         explanationVi:
           'Hai đại từ nghi vấn giống hệt nhau đứng ở hai vế câu nối bằng “就” tạo thành quan hệ hô ứng, cùng chỉ một người, sự vật, thời gian, địa điểm hoặc cách thức. Nếu hai vế cùng chủ ngữ có thể lược chủ ngữ thứ hai; nếu khác chủ ngữ, đặt chủ ngữ thứ hai TRƯỚC “就”.',
+        dialoguePractice: {
+          page: '015',
+          items: [
+            {
+              turns: [
+                { zh: '这是菜单，我们点什么？', pinyin: 'Zhè shì càidān, wǒmen diǎn shénme?', vi: 'Thực đơn đây, chúng ta gọi gì?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['你想吃什么就点什么', '想吃什么就点什么', '你想吃什么我们就点什么', '你想点什么就点什么']],
+            },
+            {
+              turns: [
+                { zh: '我们怎么去电影院？', pinyin: 'Wǒmen zěnme qù diànyǐngyuàn?', vi: 'Chúng ta đến rạp phim bằng cách nào?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['你想怎么去就怎么去', '怎么方便就怎么去', '你想怎么去我们就怎么去', '怎么快就怎么去', '你想怎么去我们就怎么去吧']],
+            },
+            {
+              turns: [
+                { zh: '我什么时候去找你？', pinyin: 'Wǒ shénme shíhou qù zhǎo nǐ?', vi: 'Khi nào tôi đến gặp bạn?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['你什么时候有时间就什么时候来', '你想什么时候来就什么时候来', '你什么时候有空就什么时候来', '你什么时候方便就什么时候来']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '你们想吃什么就点什么。',

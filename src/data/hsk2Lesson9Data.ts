@@ -895,6 +895,32 @@ const HSK2_L9_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         extraNoteZh: '注意：“A没有B+形容词”中，形容词前不能加“很、非常、最”等程度副词，但可以加“这么/那么”。',
         extraNoteVi:
           'Mẹo phân biệt: Trong câu “A 没有 B + Tính từ” KHÔNG dùng “很 / 非常” trước tính từ (không nói *没有他很高), mà dùng “这么 / 那么” (没有他那么高).',
+        dialoguePractice: {
+          page: '075–076',
+          items: [
+            {
+              turns: [
+                { zh: '我女儿今年六岁多了，你儿子几岁了？', pinyin: 'Wǒ nǚ’ér jīnnián liù suì duō le, nǐ érzi jǐ suì le?', vi: 'Con gái tôi hơn sáu tuổi rồi, con trai bạn mấy tuổi?' },
+                { zh: '四岁多，没有_。', pinyin: 'Sì suì duō, méiyǒu ___.', vi: 'Hơn bốn tuổi, không ___.' },
+              ],
+              accepted: [['你女儿大', '你女儿那么大', '你女儿这么大', '你女儿年纪大']],
+            },
+            {
+              turns: [
+                { zh: '这件黑色的衣服好看吗？', pinyin: 'Zhè jiàn hēisè de yīfu hǎokàn ma?', vi: 'Chiếc áo đen này đẹp không?' },
+                { zh: '好看，但_，还是买那件白色的吧。', pinyin: 'Hǎokàn, dàn ___, háishi mǎi nà jiàn báisè de ba.', vi: 'Đẹp, nhưng ___, mua chiếc màu trắng đi.' },
+              ],
+              accepted: [['没有那件白色的好看', '没有白色的好看', '没有那件白色的那么好看', '没有那件白色的漂亮']],
+            },
+            {
+              turns: [
+                { zh: '今天_昨天那么_吗？', pinyin: 'Jīntiān ___ zuótiān nàme ___ ma?', vi: 'Hôm nay ___ như hôm qua ___ không?' },
+                { zh: '没有，我觉得昨天更热。', pinyin: 'Méiyǒu, wǒ juéde zuótiān gèng rè.', vi: 'Không, tôi thấy hôm qua nóng hơn.' },
+              ],
+              accepted: [['有'], ['热']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '儿子的个子没有他那么高。',
@@ -1030,6 +1056,32 @@ const HSK2_L9_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         extraNoteZh: '常用搭配：A离B很近 / 不远 / 有点儿远 / 远不远？；现在离+时间+还有+时段。',
         extraNoteVi:
           'Lưu ý quan trọng: “离” đứng GIỮA hai địa điểm/mốc thời gian (我家离学校很近), và phần vị ngữ chỉ khoảng cách (很近, 不远, 还有三天) luôn đặt ở cuối câu — không đảo lên trước “离”!',
+        dialoguePractice: {
+          page: '077',
+          items: [
+            {
+              turns: [
+                { zh: '你每天都开车去上班吗？', pinyin: 'Nǐ měitiān dōu kāichē qù shàngbān ma?', vi: 'Ngày nào bạn cũng lái xe đi làm à?' },
+                { zh: '是啊，公司_。', pinyin: 'Shì a, gōngsī ___.', vi: 'Đúng vậy, công ty ___.' },
+              ],
+              accepted: [['离我家很远', '离家很远', '离我家太远了', '离我家比较远']],
+            },
+            {
+              turns: [
+                { zh: '我们酒店_。', pinyin: 'Wǒmen jiǔdiàn ___.', vi: 'Khách sạn chúng ta ___.' },
+                { zh: '太好了，我很想去商场看看。', pinyin: 'Tài hǎo le, wǒ hěn xiǎng qù shāngchǎng kànkan.', vi: 'Tốt quá, tôi rất muốn đến trung tâm thương mại xem thử.' },
+              ],
+              accepted: [['离商场很近', '离商场不远']],
+            },
+            {
+              turns: [
+                { zh: '现在_还有一个小时。', pinyin: 'Xiànzài ___ háiyǒu yí ge xiǎoshí.', vi: 'Bây giờ ___ còn một tiếng nữa.' },
+                { zh: '那想想下班后我们去哪儿吃饭吧。', pinyin: 'Nà xiǎngxiang xiàbān hòu wǒmen qù nǎr chīfàn ba.', vi: 'Vậy nghĩ xem tan làm mình đi đâu ăn nhé.' },
+              ],
+              accepted: [['离下班', '离下班时间', '离我们下班']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '咖啡店离这儿有点儿远。',
@@ -1144,6 +1196,35 @@ const HSK2_L9_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         extraNoteZh: '双“了”辨析：“他写了半个小时汉字。”（已完成） vs “他写了半个小时汉字了。”（现在还在写）。',
         extraNoteVi:
           'Cảnh báo lỗi thường gặp: Với từ ly hợp như 游泳, 跑步, 睡觉, 走路, KHÔNG nói *游泳了一个下午 mà phải lặp động từ phía trước thành “游泳游了一个下午”!',
+        dialoguePractice: {
+          page: '079',
+          items: [
+            {
+              turns: [
+                { zh: '儿子今天出去打了_。', pinyin: 'Érzi jīntiān chūqù dǎ le ___.', vi: 'Hôm nay con trai ra ngoài chơi ___.' },
+                { zh: '这是他的爱好，一有时间就去打球。', pinyin: 'Zhè shì tā de àihào, yì yǒu shíjiān jiù qù dǎ qiú.', vi: 'Đó là sở thích của con, hễ rảnh là đi chơi bóng.' },
+              ],
+              cue: '一下午',
+              accepted: [['一下午球', '一下午的球', '一下午篮球', '一下午的篮球']],
+            },
+            {
+              turns: [
+                { zh: '你_，我去给你拿杯水来。', pinyin: 'Nǐ ___, wǒ qù gěi nǐ ná bēi shuǐ lái.', vi: 'Bạn ___, tôi đi lấy nước cho bạn.' },
+                { zh: '你别忙了，我说完话就回去了。', pinyin: 'Nǐ bié máng le, wǒ shuō wán huà jiù huíqù le.', vi: 'Đừng bận tâm, tôi nói xong sẽ về.' },
+              ],
+              cue: '一会儿',
+              accepted: [['坐一会儿', '休息一会儿', '等一会儿', '先坐一会儿']],
+            },
+            {
+              turns: [
+                { zh: '你的小猫找到了吗？', pinyin: 'Nǐ de xiǎomāo zhǎodào le ma?', vi: 'Tìm thấy mèo của bạn chưa?' },
+                { zh: '没有，我都找_。', pinyin: 'Méiyǒu, wǒ dōu zhǎo ___.', vi: 'Chưa, tôi tìm ___ rồi.' },
+              ],
+              cue: '一天',
+              accepted: [['了一天了', '了一天', '一天了']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '走半个多小时就到了。',

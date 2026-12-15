@@ -878,10 +878,34 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           "A subject-predicate phrase can function as a predicate, providing an explanation or description of the subject, thereby forming a sentence with a subject-predicate phrase as the predicate. Generally speaking, the subject in the subject-predicate phrase is either a part of the whole sentence's subject or related to it. Basic structure: Subject + Subject-Predicate Phrase.",
         explanationVi:
           'Một cụm chủ vị (Chủ ngữ nhỏ + Vị ngữ nhỏ) có thể làm vị ngữ cho chủ ngữ lớn của toàn câu để thuyết minh hoặc miêu tả, tạo thành câu vị ngữ chủ vị. Thông thường, chủ ngữ nhỏ là một bộ phận của chủ ngữ lớn (ví dụ: 弟弟 — 手) hoặc có liên hệ mật thiết với chủ ngữ lớn (chủ ngữ lớn vốn là đối tượng được đưa lên đầu để nhấn mạnh). Công thức: Chủ ngữ lớn + [Chủ ngữ nhỏ + Vị ngữ nhỏ].',
-        extraNoteZh:
-          '完成对话练习（页 086）：（1）刘明工作忙吗？— 他工作很忙。（2）这个电影我看过，很好看。（3）陈天中学习怎么样？— 他学习很好。',
         extraNoteVi:
           'Mẹo phân biệt nhanh: Dùng rất tự nhiên khi nói về bộ phận/khía cạnh của ai đó (他身体很好, 弟弟手很小) hoặc đưa tân ngữ lên đầu câu làm chủ đề cần nhắc tới (我的书包你看见了吗？, 这件事他知道).',
+        dialoguePractice: {
+          page: '086',
+          items: [
+            {
+              turns: [
+                { zh: '刘明工作忙吗？', pinyin: 'Liú Míng gōngzuò máng ma?', vi: 'Lưu Minh có bận việc không?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['他工作很忙', '刘明工作很忙', '他工作不忙', '他工作有点儿忙', '他工作很忙的']],
+            },
+            {
+              turns: [
+                { zh: '你知道哪个电影好看吗？', pinyin: 'Nǐ zhīdào nǎge diànyǐng hǎokàn ma?', vi: 'Bạn biết phim nào hay không?' },
+                { zh: '这个电影_，很好看。', pinyin: 'Zhège diànyǐng ___, hěn hǎokàn.', vi: 'Bộ phim này ___, hay lắm.' },
+              ],
+              accepted: [['我看过', '我看过了', '我已经看过了', '我看了']],
+            },
+            {
+              turns: [
+                { zh: '陈天中学习怎么样？', pinyin: 'Chén Tiānzhōng xuéxí zěnmeyàng?', vi: 'Trần Thiên Trung học thế nào?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['他学习很好', '陈天中学习很好', '他学习不错', '他学习很认真', '他学习非常好']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我的书包你看见了吗？',
@@ -1001,10 +1025,34 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         explanationEn: 'The conjunction “还是” is used in interrogative sentences to indicate a choice. Basic structure: （是）A还是B.',
         explanationVi:
           'Liên từ “还是” (háishi — hay là) dùng trong câu nghi vấn để nêu hai hoặc nhiều phương án cho người nghe chọn một. Cấu trúc cơ bản: “（是）A 还是 B？” (khi có từ 3 phương án trở lên, dùng dấu phẩy ngắt “、” giữa các phương án đầu và đặt “还是” trước phương án cuối).',
-        extraNoteZh:
-          '完成对话练习（页 088）：（1）你吃饺子还是包子？（2）你想坐公交车还是打车？（3）你喝茶、咖啡还是奶茶？',
         extraNoteVi:
           'Lưu ý cực kỳ quan trọng: Câu hỏi có “还是” đã mang sẵn ý nghĩa nghi vấn nên TUYỆT ĐỐI KHÔNG thêm “吗” ở cuối câu (Sai: 你喝茶还是咖啡吗？ → Đúng: 你喝茶还是咖啡？).',
+        dialoguePractice: {
+          page: '088',
+          items: [
+            {
+              turns: [
+                { zh: '你吃_？', pinyin: 'Nǐ chī ___?', vi: 'Bạn ăn ___?' },
+                { zh: '饺子，我觉得饺子比包子更好吃。', pinyin: 'Jiǎozi, wǒ juéde jiǎozi bǐ bāozi gèng hǎochī.', vi: 'Sủi cảo, tôi thấy sủi cảo ngon hơn bánh bao.' },
+              ],
+              accepted: [['饺子还是包子', '包子还是饺子']],
+            },
+            {
+              turns: [
+                { zh: '你想_？', pinyin: 'Nǐ xiǎng ___?', vi: 'Bạn muốn ___?' },
+                { zh: '打车吧，坐公交车没有打车快。', pinyin: 'Dǎ chē ba, zuò gōngjiāochē méiyǒu dǎ chē kuài.', vi: 'Đi taxi đi, xe buýt không nhanh bằng taxi.' },
+              ],
+              accepted: [['坐公交车还是打车', '打车还是坐公交车', '坐公共汽车还是打车']],
+            },
+            {
+              turns: [
+                { zh: '你喝_？', pinyin: 'Nǐ hē ___?', vi: 'Bạn uống ___?' },
+                { zh: '奶茶吧，我觉得奶茶比茶和咖啡好喝。', pinyin: 'Nǎichá ba, wǒ juéde nǎichá bǐ chá hé kāfēi hǎohē.', vi: 'Trà sữa đi, tôi thấy trà sữa ngon hơn trà và cà phê.' },
+              ],
+              accepted: [['茶咖啡还是奶茶', '咖啡茶还是奶茶', '奶茶茶还是咖啡', '奶茶咖啡还是茶']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '妈妈，是您准备考试还是我准备考试？',
@@ -1131,10 +1179,35 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'The fixed pattern “要/快/快要/就要……了” is used to indicate that something is about to happen. If the sentence includes a time adverbial, “就要……了” is typically used.',
         explanationVi:
           'Cả bốn mẫu “要……了”, “快……了”, “快要……了”, “就要……了” đều biểu thị một hành động hoặc sự việc sắp sửa xảy ra. Điểm phân biệt mấu chốt cần nhớ: nếu trong câu có trạng ngữ thời gian cụ thể (như 下星期, 明天, 还有3天, 8点) thì PHẢI dùng “就要……了” (không dùng “快要……了” hoặc “快……了”).',
-        extraNoteZh:
-          '完成对话练习（页 090）：（1）饭菜快要做好了，你别出去吃了。（2）快要上课了，陈天中怎么还没来？（3）是啊，还有3天儿子就要过生日了。',
         extraNoteVi:
           'Mẹo nhớ thi HSK 2: Có mốc thời gian cụ thể đứng trước (下星期 / 还有三天 / 明天) → chọn ngay “就要……了”. Không có mốc thời gian cụ thể → dùng linh hoạt “快……了 / 快要……了 / 要……了”.',
+        dialoguePractice: {
+          page: '090',
+          items: [
+            {
+              turns: [
+                { zh: '_，你别出去吃了。', pinyin: '___, nǐ bié chūqù chī le.', vi: '___, bạn đừng ra ngoài ăn nữa.' },
+                { zh: '那不好，小王还在饭馆等我呢。', pinyin: 'Nà bù hǎo, Xiǎo Wáng hái zài fànguǎn děng wǒ ne.', vi: 'Không được, Tiểu Vương vẫn đang đợi tôi ở quán.' },
+              ],
+              accepted: [['饭菜快要做好了', '饭快做好了', '饭菜快做好了', '饭就要做好了', '饭快要做好了', '快要吃饭了']],
+            },
+            {
+              turns: [
+                { zh: '_，陈天中怎么还没来？', pinyin: '___, Chén Tiānzhōng zěnme hái méi lái?', vi: '___, sao Trần Thiên Trung vẫn chưa đến?' },
+                { zh: '他说今天不舒服，不来上课了。', pinyin: 'Tā shuō jīntiān bù shūfu, bù lái shàngkè le.', vi: 'Cậu ấy nói hôm nay không khỏe nên nghỉ học.' },
+              ],
+              accepted: [['快要上课了', '快上课了', '就要上课了', '要上课了']],
+            },
+            {
+              turns: [
+                { zh: '儿子10号过生日，今天都7号了。', pinyin: 'Érzi shí hào guò shēngrì, jīntiān dōu qī hào le.', vi: 'Sinh nhật con trai ngày 10, hôm nay đã ngày 7 rồi.' },
+                { zh: '是啊，_。', pinyin: 'Shì a, ___.', vi: 'Đúng vậy, ___.' },
+              ],
+              cue: '3天',
+              accepted: [['还有3天儿子就要过生日了', '还有三天儿子就要过生日了', '再过三天儿子就要过生日了', '还有三天就要过生日了', '再过3天就要过生日了']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '饭菜快要做好了。',

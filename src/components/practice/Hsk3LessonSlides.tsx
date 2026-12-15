@@ -9,7 +9,6 @@ import { HSK3_OFFICIAL_AUDIO_TRACKS } from '../../data/hsk3OfficialAudio';
 import { getHsk3WorkbookLesson } from '../../data/hsk3WorkbookCatalog';
 import '../../styles/hsk1TextbookExtras.css';
 import {
-  type Hsk1GrammarPoint,
   type Hsk1VocabEntry,
   type Hsk3LessonBundle,
   type Hsk3TextSlide,
@@ -18,6 +17,7 @@ import {
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import GrammarDialogues, { type DialogueAttempts } from './GrammarDialogues';
 import Hsk3ImageCrop from './Hsk3ImageCrop';
 import Hsk3WorkbookWidget from './Hsk3WorkbookWidget';
 import LessonNarrative from './LessonNarrative';
@@ -62,6 +62,7 @@ export default function Hsk3LessonSlides({
   const [selectedWord, setSelectedWord] = useState<Hsk1VocabEntry | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [passageAnswers, setPassageAnswers] = useState<LessonPassageAnswers>({});
+  const [dialogueAttempts, setDialogueAttempts] = useState<DialogueAttempts>({});
   const [isSignedIn, setIsSignedIn] = useState(false);
   const [isLessonCompleted, setIsLessonCompleted] = useState(false);
   const [isSavingCompletion, setIsSavingCompletion] = useState(false);
@@ -154,6 +155,7 @@ export default function Hsk3LessonSlides({
     setSelectedWord(null);
     setQuizAnswers({});
     setPassageAnswers({});
+    setDialogueAttempts({});
     try {
       const savedRaw = localStorage.getItem(`dodo_hsk3_visited_l${lessonNumber}`);
       const parsed = savedRaw ? (JSON.parse(savedRaw) as number[]) : null;
@@ -353,7 +355,7 @@ export default function Hsk3LessonSlides({
     }
   };
 
-  const renderGrammarClassroom = (points: Hsk1GrammarPoint[]) => (
+  const renderGrammarClassroom = (points: NonNullable<Hsk3TextSlide['grammarPoints']>) => (
     <section className="tb-classroom-section" aria-label="Tiểu Ngữ Giảng Đường - Ngữ pháp trọng tâm">
       <div className="tb-section-ribbon-row">
         <div className="tb-section-ribbon">
@@ -418,6 +420,15 @@ export default function Hsk3LessonSlides({
                 {gp.extraNoteZh && <p lang="zh-CN">{gp.extraNoteZh}</p>}
                 {showMeaning && gp.extraNoteVi && <p className="tb-grammar-note-vi">{gp.extraNoteVi}</p>}
               </div>
+            )}
+            {gp.dialoguePractice && (
+              <GrammarDialogues
+                practice={gp.dialoguePractice}
+                showPinyin={showPinyin}
+                showMeaning={showMeaning}
+                attempt={dialogueAttempts[gp.id]}
+                onChange={attempt => setDialogueAttempts(prev => ({ ...prev, [gp.id]: attempt }))}
+              />
             )}
           </article>
         ))}

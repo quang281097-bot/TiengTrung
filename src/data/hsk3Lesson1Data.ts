@@ -1679,6 +1679,35 @@ export const HSK3_L1_TEXT_SLIDES: Hsk3TextSlide[] = [
           'Interrogative pronouns such as “哪儿”, “什么”, “谁”, and “哪” can be used in declarative sentences to indicate unspecified places, things, or people.',
         explanationVi:
           'Các đại từ nghi vấn như “哪儿” (đâu đó), “什么” (cái gì đó), “谁” (ai đó), “哪” (nào đó) khi dùng trong câu trần thuật hoặc câu cầu khiến không dùng để hỏi mà để chỉ người, sự vật, thời gian hoặc địa điểm không xác định / không cần nói rõ.',
+        dialoguePractice: {
+          page: '005',
+          items: [
+            {
+              turns: [
+                { zh: '我们是不是走错了？', pinyin: 'Wǒmen shì bu shì zǒucuò le?', vi: 'Chúng ta đi nhầm đường rồi phải không?' },
+                { zh: '我也不知道，我去_。', pinyin: 'Wǒ yě bù zhīdào, wǒ qù ___.', vi: 'Tôi cũng không biết, để tôi đi ___.' },
+              ],
+              cue: '谁',
+              accepted: [['问问谁', '问谁一下', '找谁问问', '找谁问一下', '问问谁吧']],
+            },
+            {
+              turns: [
+                { zh: '你有时间了来我家，我_给你吃。', pinyin: 'Nǐ yǒu shíjiān le lái wǒ jiā, wǒ ___ gěi nǐ chī.', vi: 'Khi nào rảnh bạn đến nhà tôi, tôi sẽ ___ cho bạn ăn.' },
+                { zh: '好的，谢谢你。', pinyin: 'Hǎo de, xièxie nǐ.', vi: 'Được, cảm ơn bạn.' },
+              ],
+              cue: '什么',
+              accepted: [['做点儿什么', '做点什么', '买点儿什么', '做点儿什么好吃的']],
+            },
+            {
+              turns: [
+                { zh: '这几天太累了，我想_。', pinyin: 'Zhè jǐ tiān tài lèi le, wǒ xiǎng ___.', vi: 'Mấy hôm nay mệt quá, tôi muốn ___.' },
+                { zh: '那你去西安吧。', pinyin: 'Nà nǐ qù Xī’ān ba.', vi: 'Vậy bạn đi Tây An đi.' },
+              ],
+              cue: '哪儿',
+              accepted: [['去哪儿玩玩', '去哪儿旅游', '去哪儿休息一下', '去哪儿走走']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我好像在哪儿看到过这个箱子。',

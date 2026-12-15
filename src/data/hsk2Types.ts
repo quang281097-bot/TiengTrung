@@ -78,6 +78,20 @@ export type PassageActivities = {
   discussion?: { zh: string; vi: string };
 };
 
+export type DialoguePractice = {
+  page: string;
+  items: {
+    // Each underscore in the Chinese turns corresponds to one list of accepted phrases, in reading order.
+    turns: { zh: string; pinyin: string; vi: string }[];
+    cue?: string;
+    accepted: string[][];
+  }[];
+};
+
+export type TextbookGrammarPoint = Hsk1GrammarPoint & {
+  dialoguePractice?: DialoguePractice;
+};
+
 export type Hsk2TextSlide<Picture = CropRect> = {
   textNumber: 1 | 2 | 3 | 4;
   isNarrative?: boolean;
@@ -100,7 +114,7 @@ export type Hsk2TextSlide<Picture = CropRect> = {
   layoutStyle: 'side-by-side' | 'top-banner';
   turns: Hsk2Turn[];
   vocabIds: string[];
-  grammarPoints?: Hsk1GrammarPoint[];
+  grammarPoints?: TextbookGrammarPoint[];
   activities: PassageActivities;
 };
 

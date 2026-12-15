@@ -2,7 +2,7 @@ import {
   HSK2_SHARED_SPEAKERS,
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
-  type Hsk1GrammarPoint,
+  type TextbookGrammarPoint,
   type Hsk1VocabEntry,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
@@ -777,7 +777,7 @@ export const HSK2_L7_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-const HSK2_L7_GRAMMAR_1: Hsk1GrammarPoint = {
+const HSK2_L7_GRAMMAR_1: TextbookGrammarPoint = {
   id: 'hsk2-l7-gp1',
   numberLabel: '1',
   titleZh: '紧缩复句“一……就……”',
@@ -789,10 +789,34 @@ const HSK2_L7_GRAMMAR_1: Hsk1GrammarPoint = {
     'The contracted complex sentence “一……就……” indicates that the second action occurs immediately after the first; it also means the first action serves as the condition or cause, and the second as the result. When the subjects are the same, the subject is placed before “一” or “就”; when the subjects are different, the two subjects are placed before “一” and “就” respectively.',
   explanationVi:
     'Cấu trúc “一……就……” biểu thị hành động thứ hai xảy ra nối tiếp ngay sau hành động thứ nhất (“vừa… đã…”) hoặc hành động trước là điều kiện/nguyên nhân dẫn đến kết quả phía sau (“hễ… là…”). Khi hai vế cùng chủ ngữ, chủ ngữ đặt trước “一” hoặc trước “就”; khi hai vế khác chủ ngữ, mỗi chủ ngữ đứng ngay trước “一” và trước “就”.',
-  extraNoteZh:
-    '完成对话参考：（1）好的，我一下课/一下班就回来。（2）我一下飞机，她就来接我了。（3）你看，小猫一看见鱼就过来了。',
   extraNoteVi:
     'Lưu ý biến điệu của “一” trong mẫu câu này: trước thanh 4 đọc “yí” (一下课 yí xiàkè, 一到 yí dào), trước thanh 1/2/3 đọc “yì” (一有时间 yì yǒu shíjiān).',
+  dialoguePractice: {
+    page: '058',
+    items: [
+      {
+        turns: [
+          { zh: '你今天早点儿回来。', pinyin: 'Nǐ jīntiān zǎo diǎnr huílái.', vi: 'Hôm nay bạn về sớm nhé.' },
+          { zh: '好的，我_就回来。', pinyin: 'Hǎo de, wǒ ___ jiù huílái.', vi: 'Được, tôi ___ sẽ về ngay.' },
+        ],
+        accepted: [['一下班', '一下课', '一放学', '一做完工作']],
+      },
+      {
+        turns: [
+          { zh: '我一下飞机，_。', pinyin: 'Wǒ yíxià fēijī, ___.', vi: 'Tôi vừa xuống máy bay thì ___.' },
+          { zh: '因为我给她打电话了，让她去接你。', pinyin: 'Yīnwèi wǒ gěi tā dǎ diànhuà le, ràng tā qù jiē nǐ.', vi: 'Vì tôi đã gọi bảo cô ấy đi đón bạn.' },
+        ],
+        accepted: [['她就来接我了', '就看见她了', '我就看见她了', '她就到了']],
+      },
+      {
+        turns: [
+          { zh: '你看，小猫_就过来了。', pinyin: 'Nǐ kàn, xiǎomāo ___ jiù guòlái le.', vi: 'Bạn nhìn kìa, mèo con ___ liền chạy tới.' },
+          { zh: '是啊，因为它爱吃鱼。', pinyin: 'Shì a, yīnwèi tā ài chī yú.', vi: 'Đúng rồi, vì nó thích ăn cá.' },
+        ],
+        accepted: [['一看见鱼', '一看到鱼', '一闻到鱼']],
+      },
+    ],
+  },
   examples: [
     {
       zh: '你怎么一下课就往外跑？',
@@ -812,7 +836,7 @@ const HSK2_L7_GRAMMAR_1: Hsk1GrammarPoint = {
   ],
 };
 
-const HSK2_L7_GRAMMAR_2: Hsk1GrammarPoint = {
+const HSK2_L7_GRAMMAR_2: TextbookGrammarPoint = {
   id: 'hsk2-l7-gp2',
   numberLabel: '2',
   titleZh: '状态补语（1）',
@@ -824,10 +848,35 @@ const HSK2_L7_GRAMMAR_2: Hsk1GrammarPoint = {
     'The complement of state follows a verb to supplement the state of the action. Basic structure: Verb + 得 + Adjectival Phrase. The negative form is to add “不” before the adjective. There are three interrogative forms: (1) add “吗” at the end of the sentence; (2) Verb + 得 + Adjective + 不 + Adjective; and (3) Verb + 得 + 怎么样.',
   explanationVi:
     'Bổ ngữ trạng thái đứng sau động từ để miêu tả hoặc đánh giá mức độ, trạng thái của hành động. Công thức cơ bản: Động từ + 得 + Cụm tính từ (thường đi kèm phó từ như 很, 还可以, 非常). Dạng phủ định đặt “不” NGAY TRƯỚC tính từ (không đặt trước động từ!). Có 3 dạng câu hỏi: (1) Thêm “吗” cuối câu; (2) Động từ + 得 + Tính từ + 不 + Tính từ; (3) Động từ + 得 + 怎么样.',
-  extraNoteZh:
-    '完成对话参考：（1）她唱得很好听。（2）她吃得不多/吃得很少。（3）你昨天晚上睡得怎么样？— 我睡得很好。',
   extraNoteVi:
     'Bẫy ngữ pháp cực dễ sai: để nói “chạy không nhanh”, phải nói “跑得不快” (đặt 不 trước 快), tuyệt đối không nói “不跑得快”!',
+  dialoguePractice: {
+    page: '060',
+    items: [
+      {
+        turns: [
+          { zh: '你听，她唱得怎么样？', pinyin: 'Nǐ tīng, tā chàng de zěnmeyàng?', vi: 'Bạn nghe xem, cô ấy hát thế nào?' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        accepted: [['她唱得很好听', '她唱得很好', '唱得很好听', '唱得不错', '她唱得不错']],
+      },
+      {
+        turns: [
+          { zh: '妹妹喜欢吃这个菜吗？', pinyin: 'Mèimei xǐhuan chī zhège cài ma?', vi: 'Em gái thích món này không?' },
+          { zh: '不太喜欢，她_。', pinyin: 'Bú tài xǐhuan, tā ___.', vi: 'Không thích lắm, em ấy ___.' },
+        ],
+        accepted: [['吃得很少', '吃得不多', '吃得少', '吃得很少很少']],
+      },
+      {
+        turns: [
+          { zh: '你昨天晚上_？', pinyin: 'Nǐ zuótiān wǎnshang ___?', vi: 'Tối qua bạn ___?' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        cue: '睡',
+        accepted: [['睡得怎么样', '睡得好吗', '睡得好不好'], ['我睡得很好', '睡得很好', '我睡得不错', '睡得不错', '我睡得不太好', '睡得不太好']],
+      },
+    ],
+  },
   examples: [
     {
       zh: '我踢得还可以。 / 他们玩得很高兴。',
@@ -847,7 +896,7 @@ const HSK2_L7_GRAMMAR_2: Hsk1GrammarPoint = {
   ],
 };
 
-const HSK2_L7_GRAMMAR_3: Hsk1GrammarPoint = {
+const HSK2_L7_GRAMMAR_3: TextbookGrammarPoint = {
   id: 'hsk2-l7-gp3',
   numberLabel: '3',
   titleZh: '状态补语（2）',
@@ -859,10 +908,34 @@ const HSK2_L7_GRAMMAR_3: Hsk1GrammarPoint = {
     'In sentences with a complement of state: if the verb is a separable word, the verbal morpheme needs to be repeated; if the verb takes an object, the object can be placed before the verb or the verb can be repeated.',
   explanationVi:
     'Trong câu có bổ ngữ trạng thái, trợ từ “得” phải dính sát ngay sau động từ (không được để tân ngữ chen vào giữa động từ và 得). Vì vậy: (1) Nếu là động từ ly hợp (游泳, 跑步, 唱歌, 睡觉), bắt buộc lặp lại thành tố động từ: 游泳游得不快; (2) Nếu động từ có tân ngữ (打篮球, 写汉字, 说中文), có 2 cách: đưa tân ngữ lên trước động từ (你篮球打得怎么样？) hoặc lặp lại động từ (白家月写汉字写得很好看。).',
-  extraNoteZh:
-    '完成对话参考：（1）她唱得很好听。（2）你足球踢得怎么样？— 我踢得不错。（3）家月中文说得好不好？— 她说得很好。',
   extraNoteVi:
     'Nhớ câu tiêu đề bài học làm câu mẫu chuẩn: “他篮球打得很好” (= 他打篮球打得很好), tuyệt đối KHÔNG nói “他打篮球得很好”!',
+  dialoguePractice: {
+    page: '061',
+    items: [
+      {
+        turns: [
+          { zh: '安妮唱歌唱得好听吗？', pinyin: 'Ānnī chànggē chàng de hǎotīng ma?', vi: 'An Ni hát hay không?' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        accepted: [['她唱得很好听', '她唱歌唱得很好听', '唱得很好听', '她唱得不错', '她唱得不好听']],
+      },
+      {
+        turns: [
+          { zh: '你足球踢得_？', pinyin: 'Nǐ zúqiú tī de ___?', vi: 'Bạn đá bóng ___?' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        accepted: [['怎么样', '好吗', '好不好'], ['我踢得不错', '我踢得很好', '我踢得不太好', '踢得很好', '踢得不错', '我足球踢得很好']],
+      },
+      {
+        turns: [
+          { zh: '家月中文说得_？', pinyin: 'Jiāyuè Zhōngwén shuō de ___?', vi: 'Gia Nguyệt nói tiếng Trung ___?' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        accepted: [['好不好', '怎么样', '好吗'], ['她说得很好', '她说得不错', '说得很好', '她中文说得很好', '她说得非常好']],
+      },
+    ],
+  },
   examples: [
     {
       zh: '我游泳游得不快。',

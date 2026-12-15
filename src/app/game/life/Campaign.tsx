@@ -8,7 +8,7 @@ import { useGameSound } from '../useGameSound';
 import { Challenge } from './Challenge';
 import { play } from './engine';
 import { start } from './home';
-import { restore } from './learning';
+import { createProgress, initialSync, newId } from './progress';
 import { clock, days, level, limit, money, type Game } from './model';
 import { Drawer, Hub, Summary, Xp, type Panel } from './Panels';
 import { rehearsal, sceneNumber } from './scenes';
@@ -18,14 +18,16 @@ import { notes, total } from './wallet';
 import css from './Campaign.module.css';
 
 type Animation = { before: Game; correct: boolean; duration: number; moving: boolean };
-const saveKey = (id: string) => 'chinese-life:v1:' + id;
-const storageWarning = 'Chưa lưu được trên thiết bị này. Tiến trình hiện chỉ có trong phiên chơi.';
+const visitTime = new Intl.DateTimeFormat('vi-VN', {
+  timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'medium',
+});
 
 export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player: string }) {
   const [saved, setSaved] = useState(() => start(1));
   const [trial, setTrial] = useState<Game>();
-  const [ready, setReady] = useState(false);
-  const [warning, setWarning] = useState('');
+  const [sync, setSync] = useState(initialSync);
+  const progress = useRef<ReturnType<typeof createProgress>>();
+  const visit = useRef('');
   const [screen, setScreen] = useState<'menu' | 'classic' | 'play'>('menu');
   const [panel, setPanel] = useState<Panel>();
   const [view, setView] = useState('');
@@ -35,7 +37,8 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
   const [elapsed, setElapsed] = useState(0);
   const [hidden, setHidden] = useState(false);
   const { say, stop, muted, toggleSound, chime, activeKey } = useGameSound();
-  const storage = saveKey(player);
+  const ready = sync.status !== 'loading';
+  const failed = sync.status === 'offline' || sync.status === 'session';
   const rev = useRef(0);
   const g = trial || saved,
     current = g.queue[0],
@@ -45,27 +48,44 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     id = step?.id;
   const turn = g.day + '-' + id;
   const duration = current ? limit(g, current) : 0;
-  const paused = !!(screen !== 'play' || practice || panel || animation || activeKey || hidden || !current);
+  const paused = !!(screen !== 'play' || sync.conflict || practice || panel || animation || activeKey || hidden || !current);
   const audio = useRef({ say, chime });
   audio.current = { say, chime };
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(storage);
-      if (raw) {
-        const p = restore(raw);
-        setSaved(p);
-        rev.current = p.rev;
-        setSelected(sceneNumber(p));
-      }
-    } catch {
-      setWarning(storageWarning);
+  const loadSave = useRef((game: Game) => setSaved(game));
+  loadSave.current = (game) => {
+    setSaved(game);
+    setSelected(sceneNumber(game));
+    if (trial) return;
+    rev.current = game.rev;
+    if (screen === 'play') {
+      stop();
+      setAnimation(undefined);
+      setPanel(undefined);
+      setView('');
+      setElapsed(0);
+      setScreen('menu');
     }
-    setReady(true);
-    const onHide = () => setHidden(document.hidden);
+  };
+
+  useEffect(() => {
+    visit.current ||= newId();
+    const store = createProgress(player, visit.current, game => loadSave.current(game), setSync);
+    progress.current = store;
+    void store.init();
+    const refresh = () => void store.refresh();
+    const onHide = () => {
+      setHidden(document.hidden);
+      if (!document.hidden) refresh();
+    };
+    window.addEventListener('online', refresh);
     document.addEventListener('visibilitychange', onHide);
-    return () => document.removeEventListener('visibilitychange', onHide);
-  }, [storage]);
+    return () => {
+      store.close();
+      window.removeEventListener('online', refresh);
+      document.removeEventListener('visibilitychange', onHide);
+    };
+  }, [player]);
   useEffect(() => {
     if (!animation) return;
     const handle = window.setTimeout(() => setAnimation(undefined), animation.duration);
@@ -99,15 +119,10 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
       return;
     }
     setSaved(next);
-    if (!warning)
-      try {
-        localStorage.setItem(storage, JSON.stringify(next));
-      } catch {
-        setWarning(storageWarning);
-      }
+    void progress.current?.save(next);
   }
   function send(key: string) {
-    if (animation || panel || rev.current !== g.rev) return;
+    if (!ready || sync.conflict || animation || panel || rev.current !== g.rev) return;
     const next = play(g, g.rev, key, elapsed);
     if (next === g) return;
     keep(next);
@@ -184,6 +199,24 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     setPanel(p);
   }
   if (screen === 'classic') return <LifeGame isAdmin={isAdmin} onExit={back} />;
+  if (sync.conflict) {
+    return (
+      <main className={css.game}>
+        <section className={css.drawer} aria-labelledby="save-title">
+          <h2 id="save-title">Chọn hành trình cần giữ</h2>
+          <p>Máy này và tài khoản có hai bản lưu khác nhau. Bản bạn chọn sẽ thay thế bản còn lại trên các thiết bị.</p>
+          {(['account', 'local'] as const).map(source => {
+            const game = source === 'account' ? sync.conflict! : saved;
+            return (
+              <button type="button" key={source} onClick={() => void progress.current?.choose(source)}>
+                {source === 'account' ? 'Dùng bản tài khoản' : 'Giữ bản máy này'} · Ngày {game.day} · {clock(game.time)} · {place(game.at).vi} · {game.xp} XP
+              </button>
+            );
+          })}
+        </section>
+      </main>
+    );
+  }
   const map = view === 'map' || view.startsWith('go:');
   const lv = level(g);
   const unlocked = saved.unlocked.includes(selected);
@@ -248,7 +281,14 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
           <Icon name={muted ? 'muted' : 'volume'} />
         </button>
       </header>
-      {warning && <p className={css.warning}>{warning}</p>}
+      {failed && (
+        <div className={css.warning} role="status">
+          {sync.status === 'session' ? 'Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại đúng tài khoản.' : 'Chưa đồng bộ được. Game sẽ tự thử lại.'}
+          {!sync.localError && ' Tiến độ được giữ trên máy này.'}{' '}
+          <button type="button" onClick={() => void progress.current?.refresh()}>Thử lại</button>
+        </div>
+      )}
+      {sync.localError && <p className={css.warning} role="alert">Không thể lưu trên máy này.{(failed || player === 'guest') && ' Tiến độ mới chỉ có trong phiên chơi.'}</p>}
       {trial && (
         <button type="button" className={css.warning} onClick={back}>
           Chơi thử · Không ghi vào hành trình · Thoát
@@ -314,6 +354,11 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
             <p>
               Ngày {saved.day} · {clock(saved.time)} · {place(saved.at).vi} · {money(total(saved.wallet))}
             </p>
+            {!failed && <small role="status">
+              {sync.status === 'guest' ? 'Chơi khách · Đăng nhập để đồng bộ giữa các thiết bị.'
+                : sync.status === 'loading' ? 'Đang tải hành trình…'
+                : sync.status === 'saving' ? 'Đang lưu vào tài khoản…' : 'Đã đồng bộ với tài khoản'}
+            </small>}
             <button type="button" className={css.primary} disabled={!ready} onClick={() => open()}>
               <Icon name="play" />
               {saved.rev ? 'Tiếp tục hành trình' : 'Bắt đầu chơi'}
@@ -346,7 +391,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
             </div>
             <button
               type="button"
-              disabled={!unlocked}
+              disabled={!ready || !unlocked}
               className={css.secondary}
               onClick={() => open(rehearsal(selected))}
             >
@@ -361,6 +406,17 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
             <button type="button" className={css.classic} onClick={() => setScreen('classic')}>
               Chơi bản cũ · Một ngày của Nhất Tuyết <Icon name="arrow-right" size={16} />
             </button>
+            {sync.visits.length > 0 && (
+              <details>
+                <summary>Lịch sử vào game gần đây</summary>
+                <small>Giờ Việt Nam</small>
+                <ol>
+                  {sync.visits.map((time, i) => (
+                    <li key={i}><time dateTime={time}>{visitTime.format(new Date(time))}</time></li>
+                  ))}
+                </ol>
+              </details>
+            )}
           </section>
         ) : step ? (
           <Challenge

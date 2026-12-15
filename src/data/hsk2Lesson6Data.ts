@@ -852,6 +852,32 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           '提示：形容词重叠后本身已含有程度深的意味，前面不能再加“很、非常、太”等程度副词；做定语或谓语时后面常带“的”（如：大大的蛋糕、小小的、漂漂亮亮的）。',
         extraNoteVi:
           'Lưu ý quan trọng: Tính từ đã lặp lại KHÔNG đi cùng phó từ mức độ như “很 / 非常 / 太” (không nói “很大大的”); khi làm định ngữ hoặc vị ngữ thường thêm “的” phía sau.',
+        dialoguePractice: {
+          page: '048',
+          items: [
+            {
+              turns: [
+                { zh: '今天买的苹果_。', pinyin: 'Jīntiān mǎi de píngguǒ ___.', vi: 'Táo mua hôm nay ___.' },
+                { zh: '我吃了一个，也很好吃。', pinyin: 'Wǒ chī le yí ge, yě hěn hǎochī.', vi: 'Tôi ăn một quả rồi, cũng ngon lắm.' },
+              ],
+              accepted: [['红红的', '大大的', '甜甜的', '圆圆的']],
+            },
+            {
+              turns: [
+                { zh: '这家饭店的饺子_，我一次能吃二十个。', pinyin: 'Zhè jiā fàndiàn de jiǎozi ___, wǒ yí cì néng chī èrshí ge.', vi: 'Sủi cảo ở đây ___, mỗi lần tôi ăn được hai mươi cái.' },
+                { zh: '吃吧，我知道你爱吃饺子。', pinyin: 'Chī ba, wǒ zhīdào nǐ ài chī jiǎozi.', vi: 'Ăn đi, tôi biết bạn thích sủi cảo.' },
+              ],
+              accepted: [['小小的', '小小的一个', '香香的', '热热的']],
+            },
+            {
+              turns: [
+                { zh: '这几天你在家_休息，别出去了。', pinyin: 'Zhè jǐ tiān nǐ zài jiā ___ xiūxi, bié chūqù le.', vi: 'Mấy hôm nay bạn ở nhà nghỉ ngơi ___, đừng ra ngoài nữa.' },
+                { zh: '好的，我也觉得太累了。', pinyin: 'Hǎo de, wǒ yě juéde tài lèi le.', vi: 'Được, tôi cũng thấy mệt quá.' },
+              ],
+              accepted: [['好好', '好好地']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我再给她买个大大的生日蛋糕。',
@@ -980,6 +1006,32 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           '提示：“什么的”多用于口语，前面可列举一个或多个同类事物，也可搭配语气助词“啊”（如：鱼啊肉啊什么的），让句子更自然生动。',
         extraNoteVi:
           'Mẹo sử dụng: “什么的” dùng chủ yếu trong khẩu ngữ; có thể liệt kê danh từ (đồ vật, món ăn) hoặc cụm động từ (hoạt động giải trí) và hay đi kèm “啊” (“鱼啊肉啊什么的”).',
+        dialoguePractice: {
+          page: '050',
+          items: [
+            {
+              turns: [
+                { zh: '你爱吃什么？', pinyin: 'Nǐ ài chī shénme?', vi: 'Bạn thích ăn gì?' },
+                { zh: '_，我都爱吃。', pinyin: '___, wǒ dōu ài chī.', vi: '___, tôi đều thích.' },
+              ],
+              accepted: [['苹果香蕉什么的', '饺子面条什么的', '水果什么的', '米饭面条什么的']],
+            },
+            {
+              turns: [
+                { zh: '那间教室里有些什么？', pinyin: 'Nà jiān jiàoshì lǐ yǒuxiē shénme?', vi: 'Trong phòng học đó có những gì?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['有桌子椅子什么的', '桌子椅子什么的', '有桌子椅子和电脑什么的']],
+            },
+            {
+              turns: [
+                { zh: '休息的时候，你喜欢做些什么？', pinyin: 'Xiūxi de shíhou, nǐ xǐhuan zuò xiē shénme?', vi: 'Lúc nghỉ ngơi bạn thích làm gì?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我喜欢看书听音乐什么的', '看书听音乐什么的', '我喜欢看电影什么的', '我喜欢看书什么的']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '画我们的家！有爸爸、妈妈、弟弟，还有黑色的狗、白色的猫什么的。',
@@ -1114,6 +1166,35 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           '提示：区分“的”和“地”——“的”用在定语和名词中间（如：大大的蛋糕），“地”用在状语和动词中间（如：高高兴兴地玩、早早地到了教室）。',
         extraNoteVi:
           'Mẹo phân biệt nhanh: Cả “的” và “地” đều đọc “de”, nhưng “的” đi trước DANH TỪ (“长长的面条儿”), còn “地” đi trước ĐỘNG TỪ (“高高兴兴地玩”, “早早地上床”).',
+        dialoguePractice: {
+          page: '052',
+          items: [
+            {
+              turns: [
+                { zh: '你姐姐去哪儿了？', pinyin: 'Nǐ jiějie qù nǎr le?', vi: 'Chị bạn đi đâu rồi?' },
+                { zh: '她生病了，_回房间休息了。', pinyin: 'Tā shēngbìng le, ___ huí fángjiān xiūxi le.', vi: 'Chị ấy bị ốm nên về phòng nghỉ ___.' },
+              ],
+              cue: '早',
+              accepted: [['早早地', '早早']],
+            },
+            {
+              turns: [
+                { zh: '你回家_睡一觉，明天也别来上班了。', pinyin: 'Nǐ huíjiā ___ shuì yí jiào, míngtiān yě bié lái shàngbān le.', vi: 'Bạn về nhà ngủ một giấc ___, mai cũng đừng đi làm.' },
+                { zh: '好的，您也别太累了。', pinyin: 'Hǎo de, nín yě bié tài lèi le.', vi: 'Vâng, anh cũng đừng làm việc quá sức.' },
+              ],
+              cue: '好',
+              accepted: [['好好地', '好好']],
+            },
+            {
+              turns: [
+                { zh: '小明喜欢你送的礼物吗？', pinyin: 'Xiǎomíng xǐhuan nǐ sòng de lǐwù ma?', vi: 'Tiểu Minh thích quà bạn tặng không?' },
+                { zh: '喜欢，他拿到礼物_说：“这个礼物太好了！”', pinyin: 'Xǐhuan, tā ná dào lǐwù ___ shuō ： “zhège lǐwù tài hǎo le!”', vi: 'Có, nhận được quà cậu ấy ___ nói “Món quà này tuyệt quá!”' },
+              ],
+              cue: '高兴',
+              accepted: [['高兴地', '很高兴地', '高高兴兴地']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '过生日就要吃好吃的，还要高高兴兴地玩。',

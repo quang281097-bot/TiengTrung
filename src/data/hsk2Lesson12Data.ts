@@ -730,6 +730,32 @@ const HSK2_L12_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         extraNoteZh: '注意：不能在“比”字句的形容词前再加“很、非常、真”等程度副词，例如不能说“*比北京很冷多了”。',
         extraNoteVi:
           'Lưu ý tránh lỗi sai: KHÔNG dùng “很 / 非常 / 太” trước tính từ trong câu “比” (không nói *比北京很冷多了), mà dùng “多了 / 得多” ở phía sau để nhấn mạnh mức độ chênh lệch lớn.',
+        dialoguePractice: {
+          page: '104',
+          items: [
+            {
+              turns: [
+                { zh: '左边这块手表好看还是右边那块好看？', pinyin: 'Zuǒbian zhè kuài shǒubiǎo hǎokàn háishi yòubian nà kuài hǎokàn?', vi: 'Đồng hồ bên trái hay bên phải đẹp hơn?' },
+                { zh: '左边这块，但是它_。', pinyin: 'Zuǒbian zhè kuài, dànshì tā ___.', vi: 'Chiếc bên trái, nhưng nó ___.' },
+              ],
+              accepted: [['比右边那块贵多了', '比右边那块贵得多', '比右边的贵多了', '比右边那块贵很多']],
+            },
+            {
+              turns: [
+                { zh: '走，我请你喝咖啡。', pinyin: 'Zǒu, wǒ qǐng nǐ hē kāfēi.', vi: 'Đi, tôi mời bạn uống cà phê.' },
+                { zh: '喝奶茶吧，奶茶店_。我有点儿累，不想走太远。', pinyin: 'Hē nǎichá ba, nǎichádiàn ___. Wǒ yǒudiǎnr lèi, bù xiǎng zǒu tài yuǎn.', vi: 'Uống trà sữa đi, tiệm trà sữa ___. Tôi hơi mệt, không muốn đi xa.' },
+              ],
+              accepted: [['比咖啡店近多了', '比咖啡店近得多', '比咖啡店近很多', '比咖啡馆近多了']],
+            },
+            {
+              turns: [
+                { zh: '几年没见你女儿了，她个子很高了吧？', pinyin: 'Jǐ nián méi jiàn nǐ nǚ’ér le, tā gèzi hěn gāo le ba?', vi: 'Mấy năm không gặp con gái bạn, chắc cháu cao lắm rồi nhỉ?' },
+                { zh: '是啊，个子_。', pinyin: 'Shì a, gèzi ___.', vi: 'Đúng, vóc dáng ___.' },
+              ],
+              accepted: [['比以前高多了', '比以前高得多', '比以前高很多', '比我高多了']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我这里比北京冷多了。',
@@ -857,6 +883,33 @@ const HSK2_L12_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         extraNoteZh: '例如：“妈妈比我睡得晚。” = “妈妈睡得比我晚。”；“李文跑得比白家月快。” = “李文比白家月跑得快。”',
         extraNoteVi:
           'Mẹo nhớ nhanh: So sánh trạng thái của động tác (chạy nhanh, ngủ muộn, tuyết rơi dày, viết đẹp...) nhất định phải có trợ từ “得” (de) ngay sau động từ!',
+        dialoguePractice: {
+          page: '106',
+          items: [
+            {
+              turns: [
+                { zh: '家月，你今天来得真早！', pinyin: 'Jiāyuè, nǐ jīntiān lái de zhēn zǎo!', vi: 'Gia Nguyệt, hôm nay em đến sớm thật!' },
+                { zh: '老师，天中_，他去外面跑步了。', pinyin: 'Lǎoshī, Tiānzhōng ___, tā qù wàimiàn pǎobù le.', vi: 'Thưa cô, Thiên Trung ___, cậu ấy ra ngoài chạy bộ rồi.' },
+              ],
+              accepted: [['比我来得早', '来得比我早', '比我来得还早', '来得比我还早']],
+            },
+            {
+              turns: [
+                { zh: '小明，你中午没吃饭吧？晚上吃得这么多！', pinyin: 'Xiǎomíng, nǐ zhōngwǔ méi chīfàn ba? Wǎnshang chī de zhème duō!', vi: 'Tiểu Minh, trưa con chưa ăn à? Tối ăn nhiều thế!' },
+                { zh: '多吗？您看看姐姐，她_。', pinyin: 'Duō ma? Nín kànkan jiějie, tā ___.', vi: 'Nhiều ạ? Mẹ xem chị kìa, chị ấy ___.' },
+              ],
+              accepted: [['比我吃得多', '吃得比我多', '比我吃得还多', '吃得比我还多']],
+            },
+            {
+              turns: [
+                { zh: '一飞，这些汉字是外国人写的吗？', pinyin: 'Yīfēi, zhèxiē hàn zì shì wàiguó rén xiě de ma?', vi: 'Nhất Phi, những chữ Hán này do người nước ngoài viết à?' },
+                { zh: '是啊！', pinyin: 'Shì a!', vi: 'Đúng vậy!' },
+                { zh: '真好看！我觉得_。', pinyin: 'Zhēn hǎokàn! Wǒ juéde ___.', vi: 'Đẹp quá! Tôi thấy ___.' },
+              ],
+              accepted: [['他比我写得好', '他写得比我好', '他们写得比我好', '他比我写得好看', '他写得比我好看', '写得比我好']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '昨天比今天下得大。',
@@ -982,6 +1035,32 @@ const HSK2_L12_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         extraNoteZh: '切记不能说“*你跑步得比我快”或“*他踢足球得比我好”——“得”必须紧跟在动词后面！',
         extraNoteVi:
           'Cảnh báo lỗi sai kinh điển: Trợ từ “得” PHẢI đứng ngay sau động từ, tuyệt đối không kẹp tân ngữ ở giữa (sai: *你跑步得比我快 → đúng: 你跑步跑得比我快).',
+        dialoguePractice: {
+          page: '108',
+          items: [
+            {
+              turns: [
+                { zh: '你们几个谁打篮球打得好？', pinyin: 'Nǐmen jǐ ge shéi dǎ lánqiú dǎ de hǎo?', vi: 'Trong các bạn ai chơi bóng rổ giỏi?' },
+                { zh: '李文，他_。', pinyin: 'Lǐ Wén, tā ___.', vi: 'Lý Văn, cậu ấy ___.' },
+              ],
+              accepted: [['篮球打得比我们好', '打篮球打得比我们好', '比我们打篮球打得好', '篮球打得比我好']],
+            },
+            {
+              turns: [
+                { zh: '你会做菜吗？', pinyin: 'Nǐ huì zuò cài ma?', vi: 'Bạn biết nấu ăn không?' },
+                { zh: '会，但_，所以我更喜欢吃妈妈做的菜。', pinyin: 'Huì, dàn ___, suǒyǐ wǒ gèng xǐhuan chī māma zuò de cài.', vi: 'Biết, nhưng ___, nên tôi thích ăn món mẹ nấu hơn.' },
+              ],
+              accepted: [['妈妈做菜做得比我好', '妈妈做菜做得比我好吃', '妈妈菜做得比我好', '妈妈做得比我好', '妈妈做得比我好吃']],
+            },
+            {
+              turns: [
+                { zh: '你唱歌唱得怎么样？', pinyin: 'Nǐ chànggē chàng de zěnmeyàng?', vi: 'Bạn hát thế nào?' },
+                { zh: '还可以，但家月_。', pinyin: 'Hái kěyǐ, dàn Jiāyuè ___.', vi: 'Cũng được, nhưng Gia Nguyệt ___.' },
+              ],
+              accepted: [['唱歌唱得比我好', '歌唱得比我好', '唱得比我好', '唱歌唱得比我好听', '唱得比我好听']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '你跑步跑得比我快。',

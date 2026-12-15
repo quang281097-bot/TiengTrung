@@ -10,3 +10,4 @@ DESIGN-CODE-RULES.md
 README.md
 .env*
 *.tsbuildinfo
+public/uploads/readings/

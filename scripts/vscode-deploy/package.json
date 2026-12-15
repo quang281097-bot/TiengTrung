@@ -1,0 +1,50 @@
+{
+  "name": "dodo-deploy",
+  "displayName": "DoDo Deploy",
+  "description": "Build, commit, push nhánh hiện tại và triển khai DoDo lên Vercel Production.",
+  "publisher": "dodo-local",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.js",
+  "activationEvents": ["workspaceContains:scripts/deploy.mjs"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false },
+    "virtualWorkspaces": { "supported": false }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "dodo.deployProduction",
+        "title": "DoDo • Build → Push → Vercel Production",
+        "enablement": "dodo.project && isWorkspaceTrusted && !dodo.deploying"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "dodo.deployProduction",
+          "when": "dodo.project && isWorkspaceTrusted && resourceScheme == file",
+          "group": "9_dodo"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "dodo.deployProduction",
+          "when": "dodo.project && isWorkspaceTrusted && resourceScheme == file",
+          "group": "9_dodo"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "dodo.deployProduction",
+          "when": "dodo.project && isWorkspaceTrusted && resourceScheme == file",
+          "group": "9_dodo"
+        }
+      ],
+      "commandPalette": [
+        { "command": "dodo.deployProduction", "when": "dodo.project && isWorkspaceTrusted" }
+      ]
+    }
+  }
+}

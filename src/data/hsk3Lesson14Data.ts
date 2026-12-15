@@ -659,6 +659,32 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
         extraNoteZh: '公式：主语（受事）+ [副词/能愿动词] + 被 + [施事宾语] + 动词 + 其他成分。',
         extraNoteVi:
           'Lưu ý: Không được đặt 了/着 hay trạng từ phủ định sau “被” mà phải đặt phó từ/động từ năng nguyện trước “被” (水果可能被弟弟吃了).',
+        dialoguePractice: {
+          page: '126',
+          items: [
+            {
+              turns: [
+                { zh: '你的自行车呢？', pinyin: 'Nǐ de zìxíngchē ne?', vi: 'Xe đạp của bạn đâu?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我的自行车被偷了', '被偷了', '被朋友借走了', '我的自行车被朋友借走了', '被弟弟骑走了']],
+            },
+            {
+              turns: [
+                { zh: '你怎么没带照相机？', pinyin: 'Nǐ zěnme méi dài zhàoxiàngjī?', vi: 'Sao bạn không mang máy ảnh?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['照相机被朋友借走了', '被朋友借走了', '我的照相机被弟弟拿走了', '照相机被我摔坏了', '照相机被我忘在家里了']],
+            },
+            {
+              turns: [
+                { zh: '我刚买的咖啡呢？', pinyin: 'Wǒ gāng mǎi de kāfēi ne?', vi: 'Cà phê tôi vừa mua đâu rồi?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['被我喝了', '被我喝完了', '被他喝了', '咖啡被我喝了', '被李文喝了', '被我拿走了']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '这本书被别人借走了。',
@@ -789,6 +815,32 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
         extraNoteZh: '提示：“先”和“再”放在动词前；“然后”通常放在第二个分句开头（主语前后均可）。',
         extraNoteVi:
           'Mẹo nhớ: “再” thường dùng cho việc chưa xảy ra (dự định/đề nghị), còn “然后” dùng được cho cả quá khứ lẫn tương lai.',
+        dialoguePractice: {
+          page: '128',
+          items: [
+            {
+              turns: [
+                { zh: '下课以后，你做什么？', pinyin: 'Xiàkè yǐhòu, nǐ zuò shénme?', vi: 'Sau giờ học bạn làm gì?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我先吃饭再写作业', '我先回家然后写作业', '我先吃饭然后去图书馆', '我先做作业再吃饭']],
+            },
+            {
+              turns: [
+                { zh: '考完试了，你有什么打算？', pinyin: 'Kǎowán shì le, nǐ yǒu shénme dǎsuàn?', vi: 'Thi xong bạn có dự định gì?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我先休息几天再去旅游', '我打算先回家然后去旅游', '我想先休息一下再去旅游', '我先回家然后去旅游']],
+            },
+            {
+              turns: [
+                { zh: '听说你妈妈要来北京，你打算带她去哪儿玩？', pinyin: 'Tīngshuō nǐ māma yào lái Běijīng, nǐ dǎsuàn dài tā qù nǎr wán?', vi: 'Nghe nói mẹ bạn sắp đến Bắc Kinh, bạn định đưa mẹ đi đâu chơi?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我打算先带她去长城再去故宫', '先去故宫然后去长城', '我想先带她去故宫再去长城', '我打算先去天安门然后去故宫']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我要先去图书馆借书，然后去游泳。',
@@ -910,6 +962,32 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
         extraNoteZh: '提示：如果“×”是离合词或动宾短语，“什么”有时插在中间或放在整个动词后；形容词直接加“什么啊”（如：贵什么啊、远什么啊、紧张什么啊）。',
         extraNoteVi:
           'Mẹo khẩu ngữ: Dùng rất tự nhiên giữa bạn bè, người thân để trấn an (紧张什么啊 — có gì mà căng thẳng chứ; 急什么啊 — vội gì chứ).',
+        dialoguePractice: {
+          page: '129',
+          items: [
+            {
+              turns: [
+                { zh: '这个地方太远了，走过去要很久。', pinyin: 'Zhège dìfang tài yuǎn le, zǒu guòqu yào hěn jiǔ.', vi: 'Chỗ này xa quá, đi bộ đến đó mất nhiều thời gian.' },
+                { zh: '_，走路十几分钟就到了。', pinyin: '___, zǒulù shí jǐ fēnzhōng jiù dào le.', vi: '___, đi bộ mười mấy phút là đến.' },
+              ],
+              accepted: [['远什么啊', '远什么', '远什么呀']],
+            },
+            {
+              turns: [
+                { zh: '这家饭馆的菜挺贵的，咱们换一家吧。', pinyin: 'Zhè jiā fànguǎn de cài tǐng guì de, zánmen huàn yì jiā ba.', vi: 'Đồ ăn ở đây đắt đấy, mình đổi quán đi.' },
+                { zh: '_，今天你生日，想吃什么就吃什么。', pinyin: '___, jīntiān nǐ shēngrì, xiǎng chī shénme jiù chī shénme.', vi: '___, hôm nay sinh nhật bạn, thích gì cứ ăn.' },
+              ],
+              accepted: [['贵什么啊', '贵什么', '贵什么呀', '换什么啊']],
+            },
+            {
+              turns: [
+                { zh: '明天就要考试了，我好紧张。', pinyin: 'Míngtiān jiù yào kǎoshì le, wǒ hǎo jǐnzhāng.', vi: 'Mai thi rồi, tôi hồi hộp quá.' },
+                { zh: '_，我们都相信你。', pinyin: '___, wǒmen dōu xiāngxìn nǐ.', vi: '___, chúng tôi đều tin bạn.' },
+              ],
+              accepted: [['紧张什么啊', '紧张什么', '紧张什么呀']],
+            },
+          ],
+        },
         examples: [
           {
             zh: 'A：一想到要在校长、老师和那么多同学面前表演，我就有些紧张。 B：紧张什么啊，我们都喜欢听你唱歌，你要相信自己。',

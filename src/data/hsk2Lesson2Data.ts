@@ -2,7 +2,7 @@ import {
   HSK2_SHARED_SPEAKERS,
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
-  type Hsk1GrammarPoint,
+  type TextbookGrammarPoint,
   type Hsk1VocabEntry,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
@@ -1009,7 +1009,7 @@ export const HSK2_L2_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-export const HSK2_L2_GRAMMAR_1: Hsk1GrammarPoint = {
+export const HSK2_L2_GRAMMAR_1: TextbookGrammarPoint = {
   id: 'hsk2-l2-g1',
   numberLabel: '1',
   titleZh: '固定格式“还是……吧”',
@@ -1023,6 +1023,32 @@ export const HSK2_L2_GRAMMAR_1: Hsk1GrammarPoint = {
   extraNoteZh: '否定建议可用“还是别……了”：还是别看电影了，北京大学就很好看！',
   extraNoteVi:
     'Khi khuyên ngăn không nên làm việc gì, có thể kết hợp với “别……了” thành “还是别……了” (Hay là đừng… nữa).',
+  dialoguePractice: {
+    page: '012',
+    items: [
+      {
+        turns: [
+          { zh: '今天你怎么去公司？', pinyin: 'Jīntiān nǐ zěnme qù gōngsī?', vi: 'Hôm nay bạn đến công ty bằng gì?' },
+          { zh: '打车太贵了，_。', pinyin: 'Dǎ chē tài guì le, ___.', vi: 'Đi taxi đắt quá, ___.' },
+        ],
+        accepted: [['还是坐地铁吧', '我还是坐地铁吧', '还是坐公共汽车吧', '还是坐公交车吧', '还是骑车吧', '还是走路吧', '还是坐车吧']],
+      },
+      {
+        turns: [
+          { zh: '不好意思，我今天太忙了，你_。', pinyin: 'Bù hǎoyìsi, wǒ jīntiān tài máng le, nǐ ___.', vi: 'Xin lỗi, hôm nay mình bận quá, bạn ___.' },
+          { zh: '好的，我们去找天中帮忙。', pinyin: 'Hǎo de, wǒmen qù zhǎo Tiānzhōng bāngmáng.', vi: 'Được, bọn mình sẽ nhờ Thiên Trung giúp.' },
+        ],
+        accepted: [['还是找天中帮忙吧', '还是去找天中帮忙吧', '还是找别人帮忙吧', '还是请别人帮忙吧', '还是去找别人吧', '还是找天中吧']],
+      },
+      {
+        turns: [
+          { zh: '明天有雨，我们_。', pinyin: 'Míngtiān yǒu yǔ, wǒmen ___.', vi: 'Ngày mai có mưa, chúng ta ___.' },
+          { zh: '好的，那就今天去。', pinyin: 'Hǎo de, nà jiù jīntiān qù.', vi: 'Được, vậy hôm nay đi.' },
+        ],
+        accepted: [['还是今天去吧', '还是今天去好吧']],
+      },
+    ],
+  },
   examples: [
     {
       zh: '我们还是打车去吧。',
@@ -1042,7 +1068,7 @@ export const HSK2_L2_GRAMMAR_1: Hsk1GrammarPoint = {
   ],
 };
 
-export const HSK2_L2_GRAMMAR_2: Hsk1GrammarPoint = {
+export const HSK2_L2_GRAMMAR_2: TextbookGrammarPoint = {
   id: 'hsk2-l2-g2',
   numberLabel: '2',
   titleZh: '用“多”表达概数',
@@ -1057,6 +1083,32 @@ export const HSK2_L2_GRAMMAR_2: Hsk1GrammarPoint = {
   extraNoteZh: '对比记忆：二十多个学生（20是10的倍数）vs. 五块多钱（5不是10的倍数）。',
   extraNoteVi:
     'Mẹo nhớ nhanh: Số tròn chục trở lên (20, 3000, 40000) → “多” trước lượng từ (二十多个, 四万多名). Số lẻ nhỏ hơn 10 (1–9) → “多” sau lượng từ (五块多钱, 两岁多).',
+  dialoguePractice: {
+    page: '014',
+    items: [
+      {
+        turns: [
+          { zh: '你这件衣服多少钱？', pinyin: 'Nǐ zhè jiàn yīfu duōshao qián?', vi: 'Bộ đồ này của bạn bao nhiêu tiền?' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        accepted: [['一百多块钱', '一百多块', '五十多块钱', '两百多块钱', '二百多块钱', '八十多块钱']],
+      },
+      {
+        turns: [
+          { zh: '家里还有苹果吗？', pinyin: 'Jiālǐ háiyǒu píngguǒ ma?', vi: 'Nhà còn táo không?' },
+          { zh: '还有_。', pinyin: 'Háiyǒu ___.', vi: 'Còn ___.' },
+        ],
+        accepted: [['十多个', '二十多个', '十多个苹果', '一斤多', '一斤多苹果', '十多斤']],
+      },
+      {
+        turns: [
+          { zh: '你家的小狗几岁了？', pinyin: 'Nǐ jiā de xiǎo gǒu jǐ suì le?', vi: 'Chó con nhà bạn mấy tuổi rồi?' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        accepted: [['一岁多', '两岁多', '三岁多', '五岁多', '一岁多了', '两岁多了', '三岁多了']],
+      },
+    ],
+  },
   examples: [
     {
       zh: '北京大学有四万多名学生呢！',
@@ -1076,7 +1128,7 @@ export const HSK2_L2_GRAMMAR_2: Hsk1GrammarPoint = {
   ],
 };
 
-export const HSK2_L2_GRAMMAR_3: Hsk1GrammarPoint = {
+export const HSK2_L2_GRAMMAR_3: TextbookGrammarPoint = {
   id: 'hsk2-l2-g3',
   numberLabel: '3',
   titleZh: '动词或动词性短语、主谓短语作定语',
@@ -1090,6 +1142,32 @@ export const HSK2_L2_GRAMMAR_3: Hsk1GrammarPoint = {
   extraNoteZh: '结构公式：动词 / 动词性短语 / 主谓短语 + 的 + 名词（中间必须加“的”）。',
   extraNoteVi:
     'Lưu ý: Khi động từ, cụm động từ hoặc cụm chủ-vị làm định ngữ, trợ từ kết cấu “的” ở giữa là BẮT BUỘC (không lược bỏ): 他们卖的电影票 (vé phim mà họ bán), 朋友给我的杯子 (chiếc cốc bạn tặng tôi).',
+  dialoguePractice: {
+    page: '016',
+    items: [
+      {
+        turns: [
+          { zh: '这是谁_的苹果？', pinyin: 'Zhè shì shéi ___ de píngguǒ?', vi: 'Đây là táo ai ___ thế?' },
+          { zh: '我买的，很好吃。', pinyin: 'Wǒ mǎi de, hěn hǎochī.', vi: 'Tôi mua đấy, ngon lắm.' },
+        ],
+        accepted: [['买', '买来', '买回来', '带来']],
+      },
+      {
+        turns: [
+          { zh: '我觉得_很好看。', pinyin: 'Wǒ juéde ___ hěn hǎokàn.', vi: 'Tôi thấy ___ rất đẹp.' },
+          { zh: '你穿也好看，想不想买一件？', pinyin: 'Nǐ chuān yě hǎokàn, xiǎng bu xiǎng mǎi yí jiàn?', vi: 'Bạn mặc cũng đẹp đấy, muốn mua một chiếc không?' },
+        ],
+        accepted: [['你穿的衣服', '你穿的这件衣服', '你买的衣服', '你穿的裙子', '你穿的这件', '你穿的这条裙子']],
+      },
+      {
+        turns: [
+          { zh: '_？', pinyin: '___?', vi: '___?' },
+          { zh: '很好吃，我很喜欢你做的菜。', pinyin: 'Hěn hǎochī, wǒ hěn xǐhuan nǐ zuò de cài.', vi: 'Ngon lắm, tôi rất thích món bạn nấu.' },
+        ],
+        accepted: [['我做的菜怎么样', '我做的菜好吃吗', '你觉得我做的菜怎么样', '你觉得我做的菜好吃吗', '我做的菜好不好吃']],
+      },
+    ],
+  },
   examples: [
     {
       zh: '他们卖的电影票也很便宜。',

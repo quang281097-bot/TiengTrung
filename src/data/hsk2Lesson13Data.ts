@@ -892,10 +892,34 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'A double-object sentence is a sentence in which a verb takes two objects. Generally, the first object refers to a person, while the second object refers to a thing. In this lesson, we will learn double-object sentences formed with the verbs “拿”, “送”, and “卖” combined with “给”.',
         explanationVi:
           'Câu hai tân ngữ là câu có một động từ mang đồng thời hai tân ngữ phía sau: tân ngữ thứ nhất (tân ngữ gián tiếp) chỉ người, tân ngữ thứ hai (tân ngữ trực tiếp) chỉ sự vật. Ở Bài 13, ta học các động từ mang ý nghĩa trao chuyển “拿 (cầm/đưa), 送 (tặng), 卖 (bán)” ghép liền với “给” theo công thức: Chủ ngữ + 拿给 / 送给 / 卖给 + Tân ngữ chỉ người + Tân ngữ chỉ vật.',
-        extraNoteZh:
-          '完成对话练习（页 114）：（1）我想送给她一本书，她会喜欢吗？— 没问题，她的爱好就是读书。（2）昨天过生日，爸爸送给我一个新手机。— 我看看。这个手机很好啊！（3）小雪，你爸爸回来了吗？— 回来了，他还拿给我很多水果。',
         extraNoteVi:
           'Lưu ý trật tự cố định: Trong mẫu “拿给 / 送给 / 卖给”, người nhận luôn đứng NGAY SAU “给”, còn sự vật đứng sau cùng (Ví dụ: 她拿给我一杯水 — không đảo thành 她拿给一杯水我).',
+        dialoguePractice: {
+          page: '114',
+          items: [
+            {
+              turns: [
+                { zh: '我想送给_，她会喜欢吗？', pinyin: 'Wǒ xiǎng sòng gěi ___, tā huì xǐhuan ma?', vi: 'Tôi muốn tặng ___, cô ấy sẽ thích chứ?' },
+                { zh: '没问题，她的爱好就是读书。', pinyin: 'Méi wèntí, tā de àihào jiùshì dú shū.', vi: 'Chắc rồi, sở thích của cô ấy là đọc sách mà.' },
+              ],
+              accepted: [['她一本书', '她几本书', '她两本书', '她一本中文书']],
+            },
+            {
+              turns: [
+                { zh: '昨天过生日，爸爸送_。', pinyin: 'Zuótiān guò shēngrì, bàba sòng ___.', vi: 'Hôm qua sinh nhật, bố tặng ___.' },
+                { zh: '我看看。这个手机很好啊！', pinyin: 'Wǒ kànkan. Zhège shǒujī hěn hǎo a!', vi: 'Để mình xem. Điện thoại này tốt thật!' },
+              ],
+              accepted: [['给我一个新手机', '给我一部新手机', '我一个新手机', '我一部新手机', '给我一个手机', '给我一部手机']],
+            },
+            {
+              turns: [
+                { zh: '小雪，你爸爸回来了吗？', pinyin: 'Xiǎoxuě, nǐ bàba huílái le ma?', vi: 'Tiểu Tuyết, bố em về chưa?' },
+                { zh: '回来了，他还拿_。', pinyin: 'Huílái le, tā hái ná ___.', vi: 'Về rồi, bố còn mang ___.' },
+              ],
+              accepted: [['给我很多水果', '给我一个苹果', '给我一些水果', '给我一本书', '给我一个礼物']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '王老师喜欢花，就送给她花吧。',
@@ -1018,10 +1042,34 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'In comparative sentences using “比”, numeral-measure word phrases are placed after the adjective to indicate the specific difference. Basic structure: A比B+Adjective+Numeral-Measure Word Phrase.',
         explanationVi:
           'Trong câu so sánh chữ “比”, để nêu rõ mức độ chênh lệch cụ thể (hơn bao nhiêu tuổi, bao nhiêu tiếng, bao nhiêu từ, bao nhiêu nét…), ta đặt cụm số lượng từ ngay phía sau tính từ. Cấu trúc cơ bản: A + 比 + B + Tính từ + (了) + Cụm số lượng.',
-        extraNoteZh:
-          '完成对话练习（页 116）：（1）七点半，比昨天早半个小时。（2）是啊，比第十课多十个。（3）我比弟弟大三岁。',
         extraNoteVi:
           'Nhắc nhở quan trọng: Không dùng phó từ mức độ “很 / 非常 / 真” trước tính từ trong câu so sánh chữ “比” (Sai: 姐姐比我很大三岁 → Đúng: 姐姐比我大三岁).',
+        dialoguePractice: {
+          page: '116',
+          items: [
+            {
+              turns: [
+                { zh: '今天你是几点起床的？', pinyin: 'Jīntiān nǐ shì jǐ diǎn qǐchuáng de?', vi: 'Hôm nay bạn dậy lúc mấy giờ?' },
+                { zh: '七点半，比昨天早_。', pinyin: 'Qī diǎn bàn, bǐ zuótiān zǎo ___.', vi: 'Bảy giờ rưỡi, sớm hơn hôm qua ___.' },
+              ],
+              accepted: [['半个小时', '半小时', '一个小时', '十分钟', '三十分钟']],
+            },
+            {
+              turns: [
+                { zh: '这一课的汉字真多啊！', pinyin: 'Zhè yí kè de hàn zì zhēn duō a!', vi: 'Bài này nhiều chữ Hán thật!' },
+                { zh: '是啊，比第十课多_。', pinyin: 'Shì a, bǐ dì shí kè duō ___.', vi: 'Đúng vậy, nhiều hơn bài mười ___.' },
+              ],
+              accepted: [['十个', '五个', '三个', '两个', '十个字']],
+            },
+            {
+              turns: [
+                { zh: '你比弟弟大几岁？', pinyin: 'Nǐ bǐ dìdi dà jǐ suì?', vi: 'Bạn hơn em trai mấy tuổi?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我比弟弟大三岁', '我比弟弟大两岁', '我比弟弟大五岁', '我比他大三岁', '大三岁']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '今天的词比昨天多了十个。',
@@ -1160,10 +1208,34 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'In comparative sentences using “比”, “一点儿” or “一些” are placed after the adjective to indicate a small difference. Basic structure: A比B+Adjective+一点儿/一些.',
         explanationVi:
           'Trong câu so sánh dùng chữ “比”, đặt “一点儿” (yìdiǎnr — một chút) hoặc “一些” (yìxiē — một ít, hơi) ngay sau tính từ để diễn đạt sự chênh lệch không lớn (đối lập với “得多 / 多了” chỉ chênh lệch rất nhiều đã học ở Bài 12). Công thức: A + 比 + B + Tính từ + 一点儿 / 一些.',
-        extraNoteZh:
-          '完成对话练习（页 118）：（1）比那条黑色的长一点儿，还是买那条吧。（2）今天的苹果比昨天的便宜一些。（3）姐姐的书和本子比我多，所以她的书包比我的大一点儿。',
         extraNoteVi:
           'Tổng kết 3 mức độ chênh lệch trong câu so sánh “比”: (1) Chênh lệch lớn: A 比 B + Tính từ + 得多 / 多了; (2) Chênh lệch cụ thể: A 比 B + Tính từ + Cụm số lượng; (3) Chênh lệch nhỏ: A 比 B + Tính từ + 一点儿 / 一些.',
+        dialoguePractice: {
+          page: '118',
+          items: [
+            {
+              turns: [
+                { zh: '你觉得这条白色的裤子长不长？', pinyin: 'Nǐ juéde zhè tiáo báisè de kùzi cháng bu cháng?', vi: 'Bạn thấy chiếc quần trắng này có dài không?' },
+                { zh: '_那条黑色的_，还是买那条吧。', pinyin: '___ nà tiáo hēisè de ___, háishi mǎi nà tiáo ba.', vi: '___ chiếc đen ___, mua chiếc kia đi.' },
+              ],
+              accepted: [['比'], ['长一点儿', '长一些', '长一点']],
+            },
+            {
+              turns: [
+                { zh: '今天的苹果_昨天的_。', pinyin: 'Jīntiān de píngguǒ ___ zuótiān de ___.', vi: 'Táo hôm nay ___ táo hôm qua ___.' },
+                { zh: '便宜的也很好吃。', pinyin: 'Piányi de yě hěn hǎochī.', vi: 'Loại rẻ cũng ngon lắm.' },
+              ],
+              accepted: [['比'], ['便宜一些', '便宜一点儿', '便宜一点', '便宜了点儿']],
+            },
+            {
+              turns: [
+                { zh: '姐姐的书和本子比我多，所以她的书包_。', pinyin: 'Jiějie de shū hé běnzi bǐ wǒ duō, suǒyǐ tā de shūbāo ___.', vi: 'Chị có nhiều sách vở hơn tôi nên cặp chị ___.' },
+                { zh: '也比你的书包贵一点儿。', pinyin: 'Yě bǐ nǐ de shūbāo guì yìdiǎnr.', vi: 'Cũng đắt hơn cặp bạn một chút.' },
+              ],
+              accepted: [['比我的大一点儿', '比我的大一些', '比我的大一点', '比我的书包大一点儿', '比我的重一点儿']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '比我们一起买的那个本子贵一点儿。',

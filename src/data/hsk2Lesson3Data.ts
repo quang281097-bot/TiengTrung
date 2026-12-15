@@ -875,6 +875,33 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         extraNoteZh: '常见组合：做好、吃完、做完、穿好、写对、看懂、学会、来晚、洗好、想好、送完。',
         extraNoteVi:
           'Lưu ý cực quan trọng: Trong câu phủ định có “没（有）” tuyệt đối KHÔNG giữ lại “了” (nói “我没吃完饭”, không nói *我没吃完饭了).',
+        dialoguePractice: {
+          page: '021',
+          items: [
+            {
+              turns: [
+                { zh: '小明，你_衣服没有？', pinyin: 'Xiǎomíng, nǐ ___ yīfu méiyǒu?', vi: 'Tiểu Minh, em ___ quần áo chưa?' },
+                { zh: '我穿好了。', pinyin: 'Wǒ chuān hǎo le.', vi: 'Em mặc xong rồi.' },
+              ],
+              accepted: [['穿好', '穿上']],
+            },
+            {
+              turns: [
+                { zh: '老师，我写完了。', pinyin: 'Lǎoshī, wǒ xiě wán le.', vi: 'Thưa cô, em viết xong rồi.' },
+                { zh: '很好，这几个字都_了。', pinyin: 'Hěn hǎo, zhè jǐ ge zì dōu ___ le.', vi: 'Tốt lắm, mấy chữ này đều ___ rồi.' },
+              ],
+              cue: '对',
+              accepted: [['写对', '对']],
+            },
+            {
+              turns: [
+                { zh: '这本书你_？', pinyin: 'Zhè běn shū nǐ ___?', vi: 'Cuốn sách này bạn ___?' },
+                { zh: '没看懂，我有很多问题。', pinyin: 'Méi kàn dǒng, wǒ yǒu hěn duō wèntí.', vi: 'Không hiểu, tôi có nhiều thắc mắc lắm.' },
+              ],
+              accepted: [['看懂了吗', '看懂了没有', '看懂没有', '看懂了吧']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '菜都做好了。',
@@ -1002,6 +1029,32 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         extraNoteZh: '读音提示：“AA”第二个字及“A一A”中的“一”读轻声；“ABAB”中第二、四个音节轻读。',
         extraNoteVi:
           'Mẹo phân biệt: Động từ song âm tiết lặp là ABAB (休息休息 — KHÔNG lặp kiểu AABB của tính từ!); từ ly hợp như 帮忙 (động từ 帮 + tân ngữ 忙) chỉ lặp động từ phía trước thành AAB (帮帮忙).',
+        dialoguePractice: {
+          page: '023',
+          items: [
+            {
+              turns: [
+                { zh: '家月，学校里有没有超市？', pinyin: 'Jiāyuè, xuéxiào lǐ yǒu méi yǒu chāoshì?', vi: 'Gia Nguyệt, trong trường có siêu thị không?' },
+                { zh: '我也不知道，你去_老师吧。', pinyin: 'Wǒ yě bù zhīdào, nǐ qù ___ lǎoshī ba.', vi: 'Mình cũng không biết, bạn đi ___ giáo viên nhé.' },
+              ],
+              accepted: [['问问', '问一问']],
+            },
+            {
+              turns: [
+                { zh: '那个人是谁？', pinyin: 'Nàge rén shì shéi?', vi: 'Người kia là ai?' },
+                { zh: '你不认识？那我给你_。', pinyin: 'Nǐ bú rènshi? Nà wǒ gěi nǐ ___.', vi: 'Bạn không biết à? Để mình ___ cho bạn.' },
+              ],
+              accepted: [['介绍介绍', '介绍一下']],
+            },
+            {
+              turns: [
+                { zh: '他的歌真好听！', pinyin: 'Tā de gē zhēn hǎotīng!', vi: 'Bài hát của anh ấy hay thật!' },
+                { zh: '是吗？让我_。', pinyin: 'Shì ma? Ràng wǒ ___.', vi: 'Vậy à? Để tôi ___.' },
+              ],
+              accepted: [['听听', '听一听', '听一下']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '那你再想一想，你想好了，我来买票。',
@@ -1138,6 +1191,32 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         extraNoteZh: '对比总结：未发生 → A（一）A / ABAB / AAB；已发生 → A了A / AB了一下 / A了AB。',
         extraNoteVi:
           'Cảnh báo lỗi thường gặp: KHÔNG đặt “了” ở cuối sau khi lặp (không nói *看看了, *休息了休息) mà đặt “了” ở giữa “A了A” hoặc dùng “AB了一下”!',
+        dialoguePractice: {
+          page: '025',
+          items: [
+            {
+              turns: [
+                { zh: '昨天你在家吗？', pinyin: 'Zuótiān nǐ zài jiā ma?', vi: 'Hôm qua bạn có ở nhà không?' },
+                { zh: '我有点儿事，_了一下。', pinyin: 'Wǒ yǒudiǎnr shì, ___ le yíxià.', vi: 'Tôi có chút việc nên đã ___ một lát.' },
+              ],
+              accepted: [['出去', '出门', '外出', '离开']],
+            },
+            {
+              turns: [
+                { zh: '你的手机是不是在桌子上？', pinyin: 'Nǐ de shǒujī shì bu shì zài zhuōzi shàng?', vi: 'Điện thoại của bạn ở trên bàn phải không?' },
+                { zh: '我在桌子上_，但没有。', pinyin: 'Wǒ zài zhuōzi shàng ___, dàn méiyǒu.', vi: 'Tôi đã ___ trên bàn nhưng không thấy.' },
+              ],
+              accepted: [['找了找', '看了看', '找了一下', '看了一下']],
+            },
+            {
+              turns: [
+                { zh: '昨天下午你做什么了？', pinyin: 'Zuótiān xiàwǔ nǐ zuò shénme le?', vi: 'Chiều qua bạn làm gì?' },
+                { zh: '我在房间_书，_字。', pinyin: 'Wǒ zài fángjiān ___ shū, ___ zì.', vi: 'Tôi ở trong phòng ___ sách, ___ chữ.' },
+              ],
+              accepted: [['看了看', '读了读', '看了一下'], ['写了写', '练了练', '写了一下', '练了一下']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我看了看网上的介绍。',

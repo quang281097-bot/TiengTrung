@@ -760,6 +760,32 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
             '"Numeral + 次" is used after a verb to form a complement of frequency, indicating the number of times an action occurs. When the verb has an object that is a person\'s name or place name, it can be placed either before or after the complement of frequency.',
           explanationVi:
             'Cấu trúc “Số từ + 次 (cì)” đặt sau động từ làm bổ ngữ động lượng, diễn đạt số lần xảy ra của hành động. Nếu động từ mang tân ngữ là TÊN NGƯỜI hoặc ĐỊA DANH, tân ngữ có thể đặt TRƯỚC hoặc SAU bổ ngữ động lượng đều đúng.',
+          dialoguePractice: {
+            page: '132',
+            items: [
+              {
+                turns: [
+                  { zh: '你去过_上海，觉得怎么样？', pinyin: 'Nǐ qùguo ___ Shànghǎi, juéde zěnmeyàng?', vi: 'Bạn đã đến Thượng Hải ___, thấy thế nào?' },
+                  { zh: '很不错，吃得好，玩得好。', pinyin: 'Hěn búcuò, chī de hǎo, wán de hǎo.', vi: 'Tốt lắm, ăn ngon chơi vui.' },
+                ],
+                accepted: [['一次', '两次', '三次', '几次', '很多次', '好几次']],
+              },
+              {
+                turns: [
+                  { zh: '安妮来过_我们家，她知道怎么走。', pinyin: 'Ānnī láiguo ___ wǒmen jiā, tā zhīdào zěnme zǒu.', vi: 'An Ni đã đến nhà chúng tôi ___, cô ấy biết đường.' },
+                  { zh: '好，我跟安妮一起过去。', pinyin: 'Hǎo, wǒ gēn Ānnī yìqǐ guòqù.', vi: 'Được, tôi sẽ đi cùng An Ni.' },
+                ],
+                accepted: [['一次', '两次', '三次', '几次', '很多次', '好几次']],
+              },
+              {
+                turns: [
+                  { zh: '你吃过北京烤鸭吗？', pinyin: 'Nǐ chī guò Běijīng kǎoyā ma?', vi: 'Bạn từng ăn vịt quay Bắc Kinh chưa?' },
+                  { zh: '我吃过_，很好吃。', pinyin: 'Wǒ chī guò ___, hěn hǎochī.', vi: 'Tôi ăn ___ rồi, ngon lắm.' },
+                ],
+                accepted: [['一次', '两次', '三次', '几次', '很多次', '好几次']],
+              },
+            ],
+          },
           examples: [
             {
               zh: '我想去中国，虽然去过一次，但是很想再去一次。',
@@ -894,6 +920,32 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
             'When a verb is followed by both a complement of frequency and an object: if the object is a thing noun, it is generally placed after the complement of frequency; if the object is a pronoun, it is placed before the complement of frequency.',
           explanationVi:
             'Khi động từ vừa có bổ ngữ động lượng vừa có tân ngữ:\n• Nếu tân ngữ là DANH TỪ CHỈ SỰ VẬT (烤鸭, 奶茶, 电影): đặt SAU bổ ngữ động lượng (Động từ + Số từ + 次 + Danh từ).\n• Nếu tân ngữ là ĐẠI TỪ (他, 她, 这儿, 那儿): BẮT BUỘC đặt TRƯỚC bổ ngữ động lượng (Động từ + Đại từ + Số từ + 次).',
+          dialoguePractice: {
+            page: '134',
+            items: [
+              {
+                turns: [
+                  { zh: '你们去北京的时候见到一雪姐姐了吗？', pinyin: 'Nǐmen qù Běijīng de shíhou jiàndào Yīxuě jiějie le ma?', vi: 'Khi đến Bắc Kinh, các bạn gặp chị Nhất Tuyết không?' },
+                  { zh: '我们见了_两次，还去了一次她家。', pinyin: 'Wǒmen jiàn le ___ liǎng cì, hái qù le yí cì tā jiā.', vi: 'Chúng tôi gặp ___ hai lần, còn đến nhà chị ấy một lần.' },
+                ],
+                accepted: [['她', '一雪姐姐', '一雪姐']],
+              },
+              {
+                turns: [
+                  { zh: '_？', pinyin: '___?', vi: '___?' },
+                  { zh: '我每个星期给家里打两次电话。', pinyin: 'Wǒ měi ge xīngqī gěi jiālǐ dǎ liǎng cì diànhuà.', vi: 'Mỗi tuần tôi gọi về nhà hai lần.' },
+                ],
+                accepted: [['你每个星期给家里打几次电话', '你每星期给家里打几次电话', '你一个星期给家里打几次电话', '你每周给家里打几次电话']],
+              },
+              {
+                turns: [
+                  { zh: '_？', pinyin: '___?', vi: '___?' },
+                  { zh: '就下过一次雪。我觉得今年没有去年冷。', pinyin: 'Jiù xià guò yí cì xuě. Wǒ juéde jīnnián méiyǒu qù nián lěng.', vi: 'Mới có tuyết một lần. Tôi thấy năm nay không lạnh bằng năm ngoái.' },
+                ],
+                accepted: [['今年下过几次雪', '今年下了几次雪', '今年你们那儿下过几次雪', '今年北京下过几次雪']],
+              },
+            ],
+          },
           examples: [
             {
               zh: '因为我想再吃一次烤鸭，再喝一次奶茶。',
@@ -1010,6 +1062,32 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
           explanationEn: '"有 + Numeral-Measure Word Phrase" indicates reaching a certain quantity.',
           explanationVi:
             'Cấu trúc “有 + Cụm số lượng (số từ + lượng từ / danh từ)” biểu thị sự vật, thời gian, tuổi tác hoặc giá cả đã ĐẠT TỚI một mức số lượng nhất định (dịch: có đến / được khoảng / đã tròn...). Phủ định dùng “没有”.',
+          dialoguePractice: {
+            page: '136',
+            items: [
+              {
+                turns: [
+                  { zh: '飞北京的机票_8000块钱吗？', pinyin: 'Fēi Běijīng de jīpiào ___ bā qiān kuài qián ma?', vi: 'Vé máy bay đi Bắc Kinh ___ 8.000 tệ không?' },
+                  { zh: '没有，现在机票便宜。', pinyin: 'Méiyǒu, xiànzài jīpiào piányi.', vi: 'Không, giờ vé rẻ rồi.' },
+                ],
+                accepted: [['有']],
+              },
+              {
+                turns: [
+                  { zh: '你男朋友_？', pinyin: 'Nǐ nánpéngyou ___?', vi: 'Bạn trai bạn ___?' },
+                  { zh: '没有，他今年29岁，比我还小一岁呢。', pinyin: 'Méiyǒu, tā jīnnián èrshíjiǔ suì, bǐ wǒ hái xiǎo yí suì ne.', vi: 'Chưa, năm nay anh ấy 29 tuổi, còn nhỏ hơn tôi một tuổi.' },
+                ],
+                accepted: [['有三十岁吗', '有30岁吗', '有三十岁了吧', '有30岁了吧', '有三十岁了没有', '有三十岁了么']],
+              },
+              {
+                turns: [
+                  { zh: '我们两个_？', pinyin: 'Wǒmen liǎng ge ___?', vi: 'Hai chúng ta ___?' },
+                  { zh: '是啊，一年没见，你还是那样。', pinyin: 'Shì a, yì nián méi jiàn, nǐ háishi nàyàng.', vi: 'Đúng vậy, một năm không gặp, bạn vẫn thế.' },
+                ],
+                accepted: [['有一年没见了吧', '有一年没见面了吧', '有一年没见了', '有一年没见了吗', '有一年没见面了吗']],
+              },
+            ],
+          },
           examples: [
             {
               zh: '你有一年没回国了吧？',
@@ -1027,7 +1105,6 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
               vi: 'Tôi đã tròn một tháng chưa gọi điện về nhà rồi.',
             },
           ],
-          extraNoteZh: '回答例：飞北京的机票有8000块钱吗？— 没有，现在机票便宜。',
           extraNoteVi: 'Khi hỏi ước lượng bằng “有……吗？”, câu trả lời phủ định dùng “没有” (Chưa tới / Không đến mức đó).',
         },
       ],

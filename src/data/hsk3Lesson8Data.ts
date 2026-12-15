@@ -897,8 +897,34 @@ export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
         explanationZh: '时量补语用在动词的后面，表示动作或者状态持续时间的长短。有些动词不能持续，这时动词后的时量补语表示动作从完成到说话时过了多长时间。',
         explanationEn: 'The complement of duration is used after a verb to indicate the duration of actions or states. For non-durative verbs, the complement of duration following the verb indicates how long it has been from the completion of the action up to the moment of speaking.',
         explanationVi: 'Với những động từ không thể kéo dài liên tục (như 来, 去, 回家, 开学, 结婚, 毕业, 过去), bổ ngữ thời lượng đứng sau biểu thị khoảng thời gian đã trôi qua kể từ lúc động tác hoàn thành cho tới thời điểm nói.',
-        extraNoteZh: '完成对话练习（trang 072）：（1）我来中国一年多了。（2）已经结婚两年了。（3）虽然过去很久了，但是我也常想起那次旅游。',
         extraNoteVi: 'Cấu trúc thường gặp: Động từ + (Tân ngữ) + Thời lượng + 了 (ví dụ: 她回家两个月了 — Cô ấy đã về nhà được hai tháng rồi).',
+        dialoguePractice: {
+          page: '072',
+          items: [
+            {
+              turns: [
+                { zh: '你来中国多长时间了？', pinyin: 'Nǐ lái Zhōngguó duō cháng shíjiān le?', vi: 'Bạn đến Trung Quốc bao lâu rồi?' },
+                { zh: '我_。', pinyin: 'Wǒ ___.', vi: 'Tôi ___.' },
+              ],
+              accepted: [['来中国一年多了', '来中国一年了', '来中国两年了', '来中国半年了', '来中国三个月了']],
+            },
+            {
+              turns: [
+                { zh: '听说你们已经结婚了？', pinyin: 'Tīngshuō nǐmen yǐjīng jiéhūn le?', vi: 'Nghe nói hai bạn kết hôn rồi à?' },
+                { zh: '我们是前年结的，已经_。', pinyin: 'Wǒmen shì qiánnián jié de, yǐjīng ___.', vi: 'Chúng tôi cưới năm kia, đã ___.' },
+              ],
+              cue: '前年 · qiánnián · năm kia',
+              accepted: [['结婚两年了', '两年了', '结婚两年多了', '有两年了']],
+            },
+            {
+              turns: [
+                { zh: '那次去上海玩得开心极了。', pinyin: 'Nà cì qù Shànghǎi wán de kāixīn jí le.', vi: 'Lần đi Thượng Hải đó vui cực kỳ.' },
+                { zh: '是啊！虽然_，但是我也常想起那次旅游。', pinyin: 'Shì a! Suīrán ___, dànshì wǒ yě cháng xiǎngqǐ nà cì lǚyóu.', vi: 'Đúng vậy! Tuy ___ nhưng tôi vẫn hay nhớ chuyến đi ấy.' },
+              ],
+              accepted: [['过去很久了', '过去很长时间了', '已经过去很久了', '过去两年了', '已经过去一年了']],
+            },
+          ],
+        },
         examples: [
           { zh: '我上次来医院已经过去差不多两年了。', pinyin: 'Wǒ shàngcì lái yīyuàn yǐjīng guòqù chàbuduō liǎng nián le.', vi: 'Lần trước tôi đến bệnh viện đã trôi qua gần hai năm rồi.' },
           { zh: '她回家两个月了。', pinyin: 'Tā huíjiā liǎng ge yuè le.', vi: 'Cô ấy về nhà đã hai tháng rồi.' },

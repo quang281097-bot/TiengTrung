@@ -783,6 +783,35 @@ export const HSK3_L15_TEXT_SLIDES: Hsk3TextSlide[] = [
         extraNoteZh: '常见例子：一点儿一点儿、一天一天（地）、一本一本（地）、一张一张（地）、一个一个（地）、两个两个（地）。',
         extraNoteVi:
           'Ví dụ: 一本一本地看 (đọc từng quyển từng quyển một), 一个一个地做 (làm từng câu từng câu một).',
+        dialoguePractice: {
+          page: '137',
+          items: [
+            {
+              turns: [
+                { zh: '你女儿喜欢看外语书吗？', pinyin: 'Nǐ nǚ’ér xǐhuan kàn wàiyǔ shū ma?', vi: 'Con gái bạn thích đọc sách ngoại ngữ không?' },
+                { zh: '喜欢，虽然有点儿难，她_，已经看完十多本了。', pinyin: 'Xǐhuan, suīrán yǒudiǎnr nán, tā ___, yǐjīng kàn wán shí duō běn le.', vi: 'Có, tuy hơi khó nhưng con bé ___, đã đọc xong hơn mười cuốn rồi.' },
+              ],
+              cue: '本',
+              accepted: [['一本一本地看', '一本一本地读', '一本一本看', '一本一本地看下去']],
+            },
+            {
+              turns: [
+                { zh: '你现在能选好用哪张照片吗？', pinyin: 'Nǐ xiànzài néng xuǎnhǎo yòng nǎ zhāng zhàopiàn ma?', vi: 'Bây giờ bạn chọn được ảnh nào để dùng chưa?' },
+                { zh: '别着急，我要_。', pinyin: 'Bié zháojí, wǒ yào ___.', vi: 'Đừng vội, tôi cần ___.' },
+              ],
+              cue: '张',
+              accepted: [['一张一张地看', '一张一张地看一看', '一张一张地选', '一张一张看', '一张一张地看看']],
+            },
+            {
+              turns: [
+                { zh: '这么多的练习题，什么时候能做完啊？', pinyin: 'Zhème duō de liànxítí, shénme shíhou néng zuòwán a?', vi: 'Nhiều bài tập thế, bao giờ mới làm xong?' },
+                { zh: '_，慢慢就做完了。', pinyin: '___, mànmàn jiù zuòwán le.', vi: '___, từ từ rồi cũng làm xong.' },
+              ],
+              cue: '个',
+              accepted: [['一个一个地做', '一个一个做', '我们一个一个地做', '你一个一个地做', '一个一个地来']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我得一点儿一点儿给您讲。',

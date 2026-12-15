@@ -1049,10 +1049,34 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'The modal particle “吧” is used at the end of an interrogative sentence to express a tone of speculation or estimation.',
         explanationVi:
           'Trợ từ ngữ khí “吧” đặt ở cuối câu nghi vấn dùng để diễn đạt sự phỏng đoán hoặc ước chừng (người nói đã khá chắc chắn và muốn người nghe xác nhận lại, tương đương “phải không / chắc là... nhỉ”).',
-        extraNoteZh:
-          '完成对话练习：（1）这是你的手机吧？— 对，是我的手机，谢谢你！（2）你是白家月吧？— 是。认识你，我也很高兴。',
         extraNoteVi:
           'Phân biệt với “吗”: câu hỏi “吗” là hỏi thuần túy khi chưa có dự đoán; còn “吧” mang sắc thái đã đoán được phần lớn và hỏi để xác nhận.',
+        dialoguePractice: {
+          page: '003',
+          items: [
+            {
+              turns: [
+                { zh: '这是_？', pinyin: 'Zhè shì ___?', vi: 'Đây là ___?' },
+                { zh: '对，是我的手机，谢谢你！', pinyin: 'Duì, shì wǒ de shǒujī, xièxie nǐ!', vi: 'Đúng, điện thoại của tôi. Cảm ơn bạn!' },
+              ],
+              accepted: [['你的手机吧', '你手机吧']],
+            },
+            {
+              turns: [
+                { zh: '你_？认识你很高兴。', pinyin: 'Nǐ ___? Rènshi nǐ hěn gāoxìng.', vi: 'Bạn ___? Rất vui được làm quen.' },
+                { zh: '是。认识你，我也很高兴。', pinyin: 'Shì. Rènshi nǐ, wǒ yě hěn gāoxìng.', vi: 'Đúng vậy. Tôi cũng rất vui được làm quen với bạn.' },
+              ],
+              accepted: [['是白家月吧', '是家月吧', '是王一雪吧', '是李文吧']],
+            },
+            {
+              turns: [
+                { zh: '很晚了，老师_？', pinyin: 'Hěn wǎn le, lǎoshī ___?', vi: 'Muộn rồi, cô giáo ___?' },
+                { zh: '那我们明天再去学校找她。', pinyin: 'Nà wǒmen míngtiān zài qù xuéxiào zhǎo tā.', vi: 'Vậy mai chúng ta lại đến trường tìm cô ấy.' },
+              ],
+              accepted: [['回家了吧', '已经回家了吧', '不在学校了吧', '下班了吧', '走了吧', '已经走了吧']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '你们就是她的学生吧？',
@@ -1167,6 +1191,32 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           '提示：要强调的信息紧跟在“是”后面；如果动词带有宾语（尤其是代词宾语如“我们”），宾语常放在“的”后面（如：是您姐姐来接的我们）。',
         extraNoteVi:
           'Mẹo nhớ nhanh: Bộ phận cần nhấn mạnh (lúc nào / ở đâu / bằng cách nào / ai làm / để làm gì) luôn đặt ngay sau “是” và trước động từ chính.',
+        dialoguePractice: {
+          page: '005',
+          items: [
+            {
+              turns: [
+                { zh: '你是坐车来学校的吗？', pinyin: 'Nǐ shì zuò chē lái xuéxiào de ma?', vi: 'Bạn đi xe đến trường à?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['是的', '是的我是坐车来的', '是我是坐车来的', '我是坐车来的', '不是我是走路来的', '不是我是骑车来的', '不是我是走路来学校的']],
+            },
+            {
+              turns: [
+                { zh: '你今天是几点到学校的？', pinyin: 'Nǐ jīntiān shì jǐ diǎn dào xuéxiào de?', vi: 'Hôm nay bạn đến trường lúc mấy giờ?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我是八点到学校的', '我是七点到学校的', '我是七点半到学校的', '我是八点到的', '八点', '七点半']],
+            },
+            {
+              turns: [
+                { zh: '_？', pinyin: '___?', vi: '___?' },
+                { zh: '我是在书店看见安妮的。', pinyin: 'Wǒ shì zài shūdiàn kànjiàn Ānnī de.', vi: 'Tôi thấy An Ni ở hiệu sách.' },
+              ],
+              accepted: [['你是在哪儿看见安妮的', '你是在哪里看见安妮的', '你在哪儿看见安妮的', '你在哪里看见安妮的']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我们是来旅游的。',
@@ -1282,6 +1332,32 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         extraNoteZh: '语气辨析：“请”最客气有礼貌，“让”中性常用，“叫”偏口语，常用于亲友或长辈对晚辈。',
         extraNoteVi:
           'Sắc thái lịch sự giảm dần: 请 (lịch sự nhất: mời/nhờ) > 让 (trung tính: bảo/nhờ/để cho) > 叫 (khẩu ngữ thân mật: gọi/bảo).',
+        dialoguePractice: {
+          page: '006',
+          items: [
+            {
+              turns: [
+                { zh: '明天我想请_来_。', pinyin: 'Míngtiān wǒ xiǎng qǐng ___ lái ___.', vi: 'Ngày mai tôi muốn mời ___ đến ___.' },
+                { zh: '好的，我下班后去买点儿菜。', pinyin: 'Hǎo de, wǒ xiàbān hòu qù mǎi diǎnr cài.', vi: 'Được, tan làm tôi sẽ đi mua ít thức ăn.' },
+              ],
+              accepted: [['朋友', '我的朋友', '朋友们', '同学', '同事', '他们', '老师'], ['吃饭', '家里吃饭', '我们家吃饭', '吃晚饭', '做客']],
+            },
+            {
+              turns: [
+                { zh: '家月，王老师让_去_。', pinyin: 'Jiāyuè, Wáng lǎoshī ràng ___ qù ___.', vi: 'Gia Nguyệt, cô Vương bảo ___ đi ___.' },
+                { zh: '好的，我现在就去找她。', pinyin: 'Hǎo de, wǒ xiànzài jiù qù zhǎo tā.', vi: 'Được, giờ mình đi tìm cô ngay.' },
+              ],
+              accepted: [['你'], ['找她', '办公室找她', '她的办公室', '办公室', '见她']],
+            },
+            {
+              turns: [
+                { zh: '小雪，你去哪儿？', pinyin: 'Xiǎoxuě, nǐ qù nǎr?', vi: 'Tiểu Tuyết, em đi đâu đấy?' },
+                { zh: '我去超市。妈妈叫_。', pinyin: 'Wǒ qù chāoshì. Māma jiào ___.', vi: 'Em đi siêu thị. Mẹ bảo ___.' },
+              ],
+              accepted: [['我去买菜', '我买菜', '我去买东西', '我买东西', '我去超市买东西', '我去买水果', '我去超市买菜']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我想请你帮个忙。',

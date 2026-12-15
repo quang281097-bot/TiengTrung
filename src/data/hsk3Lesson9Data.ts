@@ -783,8 +783,33 @@ export const HSK3_L9_TEXT_SLIDES: Hsk3TextSlide[] = [
         explanationZh: '在动词和结果补语或趋向补语之间插入“得”或“不”构成可能补语，表示条件是否容许实现某种结果或趋向。肯定形式是“动词+得+补语”，否定形式是“动词+不+补语”，疑问形式是“动词+得+补语+动词+不+补语”或者“动词+得+补语+吗”。',
         explanationEn: 'Inserting “得” or “不” between a verb and a complement of result or direction forms a complement of potentiality. Affirmative: Verb+得+Complement; Negative: Verb+不+Complement; Interrogative: Verb+得+Complement+Verb+不+Complement or Verb+得+Complement+吗.',
         explanationVi: 'Chèn “得” (khẳng định) hoặc “不” (phủ định) vào giữa động từ và bổ ngữ kết quả/xu hướng để diễn tả điều kiện khách quan hoặc năng lực có cho phép đạt được kết quả đó không (ví dụ: 看得懂 / 看不懂, 接得住 / 接不住, 踢不进去).',
-        extraNoteZh: '完成对话练习（trang 080）：（1）机场人太多了，我看不见你们。（2）喂？喂？我说话你听得见吗？（3）半个小时写得完写不完？— 没问题，写得完。',
         extraNoteVi: 'Lưu ý: Trong thực tế khẩu ngữ, dạng phủ định (V+不+C như 打不好, 看不懂, 踢不进去) được dùng rất phổ biến; dạng câu hỏi thường dùng chính phản (看得懂看不懂？).',
+        dialoguePractice: {
+          page: '080',
+          items: [
+            {
+              turns: [
+                { zh: '我和你妈妈在门口等着你呢。', pinyin: 'Wǒ hé nǐ māma zài ménkǒu děngzhe nǐ ne.', vi: 'Bố và mẹ đang đợi con ở cửa.' },
+                { zh: '机场人太多了，我_。', pinyin: 'Jīchǎng rén tài duō le, wǒ ___.', vi: 'Sân bay đông quá, con ___.' },
+              ],
+              accepted: [['看不见你们', '找不到你们', '看不到你们']],
+            },
+            {
+              turns: [
+                { zh: '喂？喂？我说话你_？', pinyin: 'Wéi? Wéi? Wǒ shuō huà nǐ ___?', vi: 'A lô? A lô? Tôi nói bạn ___?' },
+                { zh: '没问题，我听得见。', pinyin: 'Méi wèntí, wǒ tīng de jiàn.', vi: 'Không vấn đề gì, tôi nghe được.' },
+              ],
+              accepted: [['听得见吗', '听得见听不见', '听得到吗', '能听得见吗', '听不听得见']],
+            },
+            {
+              turns: [
+                { zh: '咱们还没做今天的作业呢，半个小时_？', pinyin: 'Zánmen hái méi zuò jīntiān de zuòyè ne, bàn ge xiǎoshí ___?', vi: 'Mình chưa làm bài tập hôm nay, nửa tiếng ___?' },
+                { zh: '没问题，_，今天的作业一点儿也不多。', pinyin: 'Méi wèntí, ___, jīntiān de zuòyè yìdiǎnr yě bù duō.', vi: 'Không vấn đề gì, ___, hôm nay bài tập ít lắm.' },
+              ],
+              accepted: [['写得完写不完', '写得完吗', '做得完吗', '做得完做不完', '能写完吗'], ['写得完', '做得完', '能写完', '能做完']],
+            },
+          ],
+        },
         examples: [
           { zh: '打不好没关系。', pinyin: 'Dǎ bu hǎo méi guānxi.', vi: 'Đánh không giỏi cũng không sao.' },
           { zh: '这本书你看得懂看不懂？', pinyin: 'Zhè běn shū nǐ kàn de dǒng kàn bu dǒng?', vi: 'Cuốn sách này bạn có đọc hiểu được không?' },

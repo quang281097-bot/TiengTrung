@@ -16,7 +16,7 @@ DROP TABLE IF EXISTS
   bai_kiem_tra, cau_hoi_kiem_tra, bo_bai_luyen_noi, muc_luyen_noi,
   chu_han, cau_tieng_trung_hang_ngay, bo_tu_vung, tu_trong_bo_tu_vung,
   bo_tu_vung_nguoi_dung, the_on_tap, lich_su_on_tap, khoa_hoc_nguoi_dung,
-  tien_do_bai_hoc, lan_lam_bai_kiem_tra, lan_luyen_noi, lan_luyen_viet,
+  tien_do_bai_hoc, tien_do_game, lich_su_vao_game, lan_lam_bai_kiem_tra, lan_luyen_noi, lan_luyen_viet,
   hoat_dong_hang_ngay, su_kien_xp, mau_muc_tieu_hang_ngay, thanh_tuu,
   thanh_tuu_nguoi_dung
 CASCADE;

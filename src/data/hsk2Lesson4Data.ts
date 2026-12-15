@@ -2,7 +2,7 @@ import {
   HSK2_SHARED_SPEAKERS,
   HSK2_XIAOYU_AVATAR_CROP,
   type Hsk1CharacterBreakdown,
-  type Hsk1GrammarPoint,
+  type TextbookGrammarPoint,
   type Hsk1VocabEntry,
   type Hsk2LessonBundle,
   type Hsk2LessonMeta,
@@ -859,7 +859,7 @@ const HSK2_L4_VOCABULARY: Hsk1VocabEntry[] = [
   },
 ];
 
-const HSK2_L4_GRAMMAR_1: Hsk1GrammarPoint = {
+const HSK2_L4_GRAMMAR_1: TextbookGrammarPoint = {
   id: 'hsk2-l4-g1',
   numberLabel: '1',
   titleZh: '动态助词“过”',
@@ -874,6 +874,32 @@ const HSK2_L4_GRAMMAR_1: Hsk1GrammarPoint = {
   extraNoteZh: '注意：否定形式必须用“没（有）”，不能用“不”，且句中的“过”不能省略。',
   extraNoteVi:
     'Lưu ý tránh lỗi sai: Khi phủ định trải nghiệm quá khứ phải dùng “没(有)” (tuyệt đối không dùng “不”) và PHẢI giữ lại “过” sau động từ (ví dụ: 她没去过中国).',
+  dialoguePractice: {
+    page: '031',
+    items: [
+      {
+        turns: [
+          { zh: '今天晚上我想看个电影。', pinyin: 'Jīntiān wǎnshang wǒ xiǎng kàn ge diànyǐng.', vi: 'Tối nay tôi muốn xem phim.' },
+          { zh: '这个电影不错，_，你也看看吧。', pinyin: 'Zhège diànyǐng búcuò, ___, nǐ yě kànkan ba.', vi: 'Phim này khá hay, ___, bạn cũng xem thử đi.' },
+        ],
+        accepted: [['我看过', '我看过了', '我已经看过了', '我以前看过']],
+      },
+      {
+        turns: [
+          { zh: '这家超市的苹果好吃吗？', pinyin: 'Zhè jiā chāoshì de píngguǒ hǎochī ma?', vi: 'Táo ở siêu thị này ngon không?' },
+          { zh: '_，我也不知道。', pinyin: '___, wǒ yě bù zhīdào.', vi: '___, tôi cũng không biết.' },
+        ],
+        accepted: [['我没吃过', '没吃过', '我没有吃过', '我还没吃过', '我没买过']],
+      },
+      {
+        turns: [
+          { zh: '_北京没有？', pinyin: '___ Běijīng méiyǒu?', vi: '___ Bắc Kinh chưa?' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        accepted: [['你去过', '你来过', '你到过'], ['去过', '来过', '我去过', '我来过', '没有', '没去过', '我没去过', '没来过', '我没来过']],
+      },
+    ],
+  },
   examples: [
     {
       zh: '她去过中国。',
@@ -908,7 +934,7 @@ const HSK2_L4_GRAMMAR_1: Hsk1GrammarPoint = {
   ],
 };
 
-const HSK2_L4_GRAMMAR_2: Hsk1GrammarPoint = {
+const HSK2_L4_GRAMMAR_2: TextbookGrammarPoint = {
   id: 'hsk2-l4-g2',
   numberLabel: '2',
   titleZh: '因果复句“因为……，所以……”',
@@ -923,6 +949,32 @@ const HSK2_L4_GRAMMAR_2: Hsk1GrammarPoint = {
   extraNoteZh: '提示：主语相同时可放在“因为”前或“因为”后，如“因为我生病了，今天没去上班”。',
   extraNoteVi:
     'Mẹo ghi nhớ: Khác với tiếng Anh (không dùng cùng lúc because + so), tiếng Trung rất ưa dùng đầy đủ cả cặp “因为……，所以……” để câu mạch lạc, rõ ý.',
+  dialoguePractice: {
+    page: '033',
+    items: [
+      {
+        turns: [
+          { zh: '你今天回来这么早啊！', pinyin: 'Nǐ jīntiān huílái zhème zǎo a!', vi: 'Hôm nay bạn về sớm thế!' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        accepted: [['因为今天没课所以我回来得早', '因为今天下班早所以我回来得早', '因为今天没课', '因为今天不忙', '因为今天没事所以我早回来了', '因为今天工作不忙所以我回来得早']],
+      },
+      {
+        turns: [
+          { zh: '你为什么想去西安旅游？', pinyin: 'Nǐ wèishénme xiǎng qù Xī’ān lǚyóu?', vi: 'Vì sao bạn muốn đi du lịch Tây An?' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        accepted: [['因为西安很漂亮', '因为我没去过西安', '因为西安有很多好吃的', '因为我喜欢西安', '因为西安很漂亮所以我想去西安旅游']],
+      },
+      {
+        turns: [
+          { zh: '天气这么好，你为什么不去外边玩玩？', pinyin: 'Tiānqì zhème hǎo, nǐ wèishénme bú qù wàibian wánwan?', vi: 'Trời đẹp thế, sao bạn không ra ngoài chơi?' },
+          { zh: '_。', pinyin: '___.', vi: '___.' },
+        ],
+        accepted: [['因为我有很多作业', '因为我今天很忙', '因为我不舒服', '因为我太忙了', '因为我有很多作业所以不能出去玩', '因为我生病了']],
+      },
+    ],
+  },
   examples: [
     {
       zh: '就是因为没穿过，所以要试试啊！',
@@ -942,7 +994,7 @@ const HSK2_L4_GRAMMAR_2: Hsk1GrammarPoint = {
   ],
 };
 
-const HSK2_L4_GRAMMAR_3: Hsk1GrammarPoint = {
+const HSK2_L4_GRAMMAR_3: TextbookGrammarPoint = {
   id: 'hsk2-l4-g3',
   numberLabel: '3',
   titleZh: '“的”字短语',
@@ -957,6 +1009,32 @@ const HSK2_L4_GRAMMAR_3: Hsk1GrammarPoint = {
   extraNoteZh: '例如：红色的（=红色的书包）、妈妈买的（=妈妈买的面包）、便宜的（=便宜的衣服）。',
   extraNoteVi:
     'Công thức nhanh: [Danh từ / Đại từ / Động từ / Tính từ] + 的 = “cái / chiếc / món...” (ví dụ: 绿色的 = cái màu xanh lá, 爸爸做的 = món bố nấu, 便宜的 = chiếc rẻ hơn).',
+  dialoguePractice: {
+    page: '034',
+    items: [
+      {
+        turns: [
+          { zh: '你看见我的书了吗？', pinyin: 'Nǐ kànjiàn wǒ de shū le ma?', vi: 'Bạn có thấy sách của tôi không?' },
+          { zh: '桌子上那本是_吗？', pinyin: 'Zhuōzi shàng nà běn shì ___ ma?', vi: 'Quyển trên bàn là ___ à?' },
+        ],
+        accepted: [['你的', '你要找的']],
+      },
+      {
+        turns: [
+          { zh: '小明，来吃个苹果吧。你吃哪个？', pinyin: 'Xiǎomíng, lái chī ge píngguǒ ba. Nǐ chī nǎge?', vi: 'Tiểu Minh, ăn táo đi. Con ăn quả nào?' },
+          { zh: '我要这个_。', pinyin: 'Wǒ yào zhège ___.', vi: 'Con muốn quả ___ này.' },
+        ],
+        accepted: [['大的', '红的', '小的', '绿的', '红色的', '大一点儿的']],
+      },
+      {
+        turns: [
+          { zh: '今天的饭菜是爸爸做的，好吃吗？', pinyin: 'Jīntiān de fàncài shì bàba zuò de, hǎochī ma?', vi: 'Hôm nay bố nấu cơm đấy, ngon không?' },
+          { zh: '好吃，但我更喜欢吃妈妈_。', pinyin: 'Hǎochī, dàn wǒ gèng xǐhuan chī māma ___.', vi: 'Ngon, nhưng con thích ăn món mẹ ___ hơn.' },
+        ],
+        accepted: [['做的', '做的菜', '做的饭']],
+      },
+    ],
+  },
   examples: [
     {
       zh: '红色的、绿色的、黑色的，你想买哪个？（=红色的书包、绿色的书包、黑色的书包）',

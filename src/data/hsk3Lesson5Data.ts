@@ -755,10 +755,37 @@ export const HSK3_L5_TEXT_SLIDES: Hsk3TextSlide[] = [
         explanationEn: 'In Chinese, many measure words can be reduplicated to emphasize that each member within a certain scope has a certain characteristic. The word “都” is usually used after them.',
         explanationVi:
           'Lặp lại lượng từ (张张, 个个, 件件, 天天, 年年) mang nghĩa tương đương “每 + Lượng từ” (“mỗi một… đều…”), thường phối hợp với phó từ “都” ở phía sau để nhấn mạnh tính toàn thể không ngoại lệ.',
-        extraNoteZh:
-          '完成对话：（1）个个都很好吃。（2）件件都很漂亮。（3）我年年都回北京过年。',
         extraNoteVi:
           'Chú ý: 天 (ngày) và 年 (năm) tuy là danh từ thời gian nhưng mang tính lượng từ nên cũng trùng điệp được: 天天 (ngày nào cũng), 年年 (năm nào cũng).',
+        dialoguePractice: {
+          page: '042',
+          items: [
+            {
+              turns: [
+                { zh: '你喜欢哪个菜？', pinyin: 'Nǐ xǐhuan nǎge cài?', vi: 'Bạn thích món nào?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              cue: '个',
+              accepted: [['个个都很好吃', '我个个都喜欢', '个个我都喜欢', '这几个菜我个个都喜欢']],
+            },
+            {
+              turns: [
+                { zh: '你觉得这些衣服怎么样？', pinyin: 'Nǐ juéde zhèxiē yīfu zěnmeyàng?', vi: 'Bạn thấy những bộ đồ này thế nào?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              cue: '件',
+              accepted: [['件件都很漂亮', '件件都很好看', '我觉得件件都很漂亮', '件件都好看', '件件我都喜欢']],
+            },
+            {
+              turns: [
+                { zh: '你今年回北京过年吗？', pinyin: 'Nǐ jīnnián huí Běijīng guònián ma?', vi: 'Năm nay bạn về Bắc Kinh ăn Tết không?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              cue: '年',
+              accepted: [['我年年都回北京过年', '我年年都回去', '年年都回', '我年年都回北京', '我年年都回去过年']],
+            },
+          ],
+        },
         examples: [
           { zh: '这些照片张张都非常好看。（=每张照片都非常好看。）', pinyin: 'Zhèxiē zhàopiàn zhāngzhāng dōu fēicháng hǎokàn.', vi: 'Những bức ảnh này tấm nào cũng cực kỳ đẹp.' },
           { zh: '这些苹果个个都很大。（=每个苹果都很大。）', pinyin: 'Zhèxiē píngguǒ gègè dōu hěn dà.', vi: 'Những quả táo này quả nào cũng rất to.' },

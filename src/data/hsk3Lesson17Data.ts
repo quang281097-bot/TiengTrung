@@ -1762,8 +1762,33 @@ export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
           'The rhetorical question “不是……吗？” is generally used to express the speaker’s confusion or dissatisfaction, and sometimes to remind or confirm. It is negative in form but expresses an affirmative meaning.',
         explanationVi:
           'Câu phản vấn “不是……吗？” (chẳng phải… sao?) mang hình thức phủ định nhưng diễn đạt ý khẳng định mạnh mẽ. Thường dùng để bày tỏ sự khó hiểu, bất mãn, hoặc nhắc nhở / xác nhận một sự việc mà người nghe vốn đã biết.',
-        extraNoteZh: '完成对话：（1）你不是去年去过南京了吗？（2）老师不是让我们今天交作业吗？（3）今天是星期天，你不是不用上班吗？',
         extraNoteVi: 'Vị trí: “不是” có thể đặt trước chủ ngữ (不是你说今天有事吗？) hoặc sau chủ ngữ (你不是说今天有事吗？).',
+        dialoguePractice: {
+          page: '158',
+          items: [
+            {
+              turns: [
+                { zh: '今年放假我还想去南京。', pinyin: 'Jīnnián fàngjià wǒ hái xiǎng qù Nánjīng.', vi: 'Kỳ nghỉ năm nay tôi vẫn muốn đi Nam Kinh.' },
+                { zh: '_？', pinyin: '___?', vi: '___?' },
+              ],
+              accepted: [['你不是去年去过南京了吗', '你去年不是去过南京了吗', '你不是去过南京了吗', '你不是刚去过南京吗']],
+            },
+            {
+              turns: [
+                { zh: '_？', pinyin: '___?', vi: '___?' },
+                { zh: '对不起，我没带。我把作业放在家里了。', pinyin: 'Duìbuqǐ, wǒ méi dài. Wǒ bǎ zuòyè fàng zài jiālǐ le.', vi: 'Xin lỗi, mình không mang theo. Mình để bài tập ở nhà rồi.' },
+              ],
+              accepted: [['老师不是让我们今天交作业吗', '你不是说今天交作业吗', '今天不是要交作业吗', '老师不是说今天交作业吗']],
+            },
+            {
+              turns: [
+                { zh: '我下午上班，这件事明天再说吧。', pinyin: 'Wǒ xiàwǔ shàngbān, zhè jiàn shì míngtiān zài shuō ba.', vi: 'Chiều tôi đi làm, chuyện này mai nói nhé.' },
+                { zh: '今天是星期天，_？', pinyin: 'Jīntiān shì xīngqītiān, ___?', vi: 'Hôm nay là Chủ nhật, ___?' },
+              ],
+              accepted: [['你不是不用上班吗', '你不是休息吗', '你不是不上班吗', '你不是放假吗']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '你不是喜欢玩电脑吗？你可以去看看跟电脑有关系的书。',
@@ -1981,8 +2006,33 @@ export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
           'In a conditional complex sentence “只有……，才……”, the clause following “只有” presents the sole condition for the result. Without this condition, the result after “才” cannot occur.',
         explanationVi:
           'Trong câu điều kiện “只有……，才……”, vế sau “只有” nêu lên ĐIỀU KIỆN DUY NHẤT (bắt buộc phải có); thiếu điều kiện đó sẽ không thể có kết quả đứng sau “才”.',
-        extraNoteZh: '完成对话：（1）对，只有每天练习，才能打得更好。（2）只有多准备、多努力，才能找到满意的工作。',
         extraNoteVi: 'Phân biệt với “只要……，就……” (chỉ cần… là… — điều kiện đủ, dễ đạt hơn). Với “只有” bắt buộc phải dùng “才”, không được dùng “就”.',
+        dialoguePractice: {
+          page: '161',
+          items: [
+            {
+              turns: [
+                { zh: '你每天都去球场练习吗？', pinyin: 'Nǐ měitiān dōu qù qiúchǎng liànxí ma?', vi: 'Bạn đến sân tập mỗi ngày à?' },
+                { zh: '对，只有每天练习，_。', pinyin: 'Duì, zhǐyǒu měitiān liànxí, ___.', vi: 'Đúng, chỉ khi tập mỗi ngày ___.' },
+              ],
+              accepted: [['才能打得更好', '才能提高水平', '才能进步', '才会打得更好']],
+            },
+            {
+              turns: [
+                { zh: '你觉得怎么才能找到满意的工作？', pinyin: 'Nǐ juéde zěnme cái néng zhǎodào mǎnyì de gōngzuò?', vi: 'Bạn thấy làm sao mới tìm được công việc ưng ý?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['只有多准备多努力才能找到满意的工作', '只有努力学习才能找到满意的工作', '只有努力才能找到满意的工作', '只有提高自己的能力才能找到满意的工作']],
+            },
+            {
+              turns: [
+                { zh: '听说你妈妈最近不让你玩手机了？', pinyin: 'Tīngshuō nǐ māma zuìjìn bú ràng nǐ wán shǒujī le?', vi: 'Nghe nói gần đây mẹ bạn không cho bạn dùng điện thoại nữa à?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['是的只有做完作业我才能玩手机', '只有做完作业才能玩手机', '对只有周末才能玩手机', '只有周末我才能玩手机']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '只有想清楚自己真正喜欢什么，才能做出最合适的选择。',

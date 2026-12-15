@@ -1846,8 +1846,33 @@ export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
         explanationEn: '“一般来说” is a set phrase that means “generally speaking” or “in most cases”. It is often used at the beginning of a sentence.',
         explanationVi:
           '“一般来说” là cụm từ cố định mang nghĩa “nói chung là / trong đa số trường hợp thì như vậy”, thường đứng ở đầu câu và ngăn cách bằng dấu phẩy.',
-        extraNoteZh: '完成对话：（1）一般来说，我喜欢早上锻炼，因为我早上起床起得很早。（2）一般来说，下班时坐地铁比坐出租车更快。',
         extraNoteVi: 'Dùng rất tự nhiên khi nêu nhận định tổng quát, thói quen thường lệ hoặc kinh nghiệm chung.',
+        dialoguePractice: {
+          page: '150',
+          items: [
+            {
+              turns: [
+                { zh: '你喜欢早上锻炼还是晚上锻炼？', pinyin: 'Nǐ xǐhuan zǎoshang duànliàn háishi wǎnshang duànliàn?', vi: 'Bạn thích tập thể dục buổi sáng hay buổi tối?' },
+                { zh: '_，因为我早上起床起得很早。', pinyin: '___, yīnwèi wǒ zǎoshang qǐchuáng qǐ de hěn zǎo.', vi: '___, vì sáng tôi dậy rất sớm.' },
+              ],
+              accepted: [['一般来说我喜欢早上锻炼', '一般来说我更喜欢早上锻炼', '一般来说我喜欢在早上锻炼']],
+            },
+            {
+              turns: [
+                { zh: '你觉得下班时坐地铁和坐出租车哪个更快？', pinyin: 'Nǐ juéde xiàbān shí zuò dìtiě hé zuò chūzūchē nǎge gèng kuài?', vi: 'Bạn thấy lúc tan làm đi tàu điện ngầm hay taxi nhanh hơn?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['一般来说下班时坐地铁比坐出租车更快', '一般来说坐地铁更快', '一般来说坐地铁比坐出租车快', '一般来说坐地铁比较快']],
+            },
+            {
+              turns: [
+                { zh: '周末你喜欢做什么？', pinyin: 'Zhōumò nǐ xǐhuan zuò shénme?', vi: 'Cuối tuần bạn thích làm gì?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['一般来说我喜欢在家休息', '一般来说我喜欢看书', '一般来说我喜欢运动', '一般来说我喜欢跟朋友出去玩']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '一般来说，熊猫每天要睡很多次觉。',
@@ -1942,8 +1967,33 @@ export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
           'In comparative sentences using “比”, when the predicate is a general verb, “多”, “少”, “早”, or “晚” can be placed before the verb to indicate a difference in quantity or time between two things. Basic structure: A比B+多/少/早/晚+Verb+Numeral-Measure Word Phrase.',
         explanationVi:
           'Trong câu so sánh chữ “比” có vị ngữ là động từ thường, ta đặt “多 / 少 / 早 / 晚” TRƯỚC động từ và đặt cụm số lượng SAU động từ để diễn tả sự chênh lệch cụ thể về số lượng hoặc thời gian.',
-        extraNoteZh: '完成对话：（1）我是坐地铁来的，所以比平时早到了二十分钟。（2）明天不上课，我想比平时晚睡一个小时。',
         extraNoteVi: 'Tránh sai vị trí: không nói “比弟弟吃了多三个饺子”, mà phải đặt 多/少/早/晚 ngay trước động từ: “比弟弟多吃了三个饺子”.',
+        dialoguePractice: {
+          page: '151',
+          items: [
+            {
+              turns: [
+                { zh: '你今天怎么来得这么早？', pinyin: 'Nǐ jīntiān zěnme lái de zhème zǎo?', vi: 'Sao hôm nay bạn đến sớm thế?' },
+                { zh: '我是坐地铁来的，所以_。', pinyin: 'Wǒ shì zuò dìtiě lái de, suǒyǐ ___.', vi: 'Tôi đến bằng tàu điện ngầm nên ___.' },
+              ],
+              accepted: [['比平时早到了二十分钟', '比平时早到二十分钟', '比平时早来了半个小时', '比平时早到了十分钟']],
+            },
+            {
+              turns: [
+                { zh: '已经十一点了，你怎么还不睡？', pinyin: 'Yǐjīng shíyī diǎn le, nǐ zěnme hái bú shuì?', vi: 'Mười một giờ rồi, sao bạn chưa ngủ?' },
+                { zh: '明天不上课，我想_。', pinyin: 'Míngtiān bú shàngkè, wǒ xiǎng ___.', vi: 'Mai không có tiết, tôi muốn ___.' },
+              ],
+              accepted: [['比平时晚睡一个小时', '比平时晚睡半个小时', '比昨天晚睡一个小时', '比平时晚睡一会儿']],
+            },
+            {
+              turns: [
+                { zh: '我们该还信用卡了。', pinyin: 'Wǒmen gāi huán xìnyòngkǎ le.', vi: 'Đến lúc mình trả nợ thẻ tín dụng rồi.' },
+                { zh: '对，这个月_。', pinyin: 'Duì, zhège yuè ___.', vi: 'Đúng, tháng này ___.' },
+              ],
+              accepted: [['比上个月多花了五百块钱', '比上个月多还一千块钱', '比上个月多花了一千块钱', '比上个月少花了两百块钱']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '冬天比夏天早关门一个小时。',

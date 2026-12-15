@@ -1,5 +1,6 @@
-import { actions } from '../story';
-import { addTime, attempt, clamp, limit, rank, word, type Game, type Step } from './model';
+import { actions, type Phrase } from '../story';
+import { addTime, attempt, clamp, days, limit, rank, seconds, word, type Game, type Step } from './model';
+import { locations } from './travel';
 
 function entry(g: Game, s: Step, answer: string) {
   const key = s.word || (s.free ? answer : s.answer);
@@ -114,24 +115,30 @@ export function reward(g: Game, s: Step, answer: string, elapsed: number) {
   addTime(g, 2);
 }
 
+const record = (value: unknown) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const phrase = (p: Phrase) =>
+  typeof p?.text === 'string' && typeof p.vi === 'string' && typeof p.pinyin === 'string';
+
 export function restore(raw: string): Game {
   const g = JSON.parse(raw) as Game;
   if (
     g?.version !== 1 ||
-    !Number.isSafeInteger(g.rev) ||
-    !(g.day >= 1) ||
-    !g.words ||
-    !g.today?.earned ||
+    !Number.isSafeInteger(g.rev) || g.rev < 0 ||
+    !Number.isSafeInteger(g.day) || g.day < 1 ||
+    !Number.isSafeInteger(g.time) || g.time < 0 || g.time >= 1440 ||
+    !Number.isSafeInteger(g.career) || g.career < 1 || g.career > 6 ||
+    !Number.isSafeInteger(g.xp) || g.xp < 0 ||
+    !Object.hasOwn(locations, g.at) ||
+    (g.route && !Object.hasOwn(locations, g.route.dest)) ||
+    ![g.words, g.today?.earned, g.business, g.attempt, g.wallet, g.friends, g.fridge, g.bag, g.list, g.cart].every(record) ||
+    !Object.values(g.words).every(e => phrase(e?.term) && phrase(e.example) && record(e.confused)) ||
+    !Array.isArray(g.history) || !g.history.every(line => typeof line === 'string') ||
+    !Array.isArray(g.transactions) || !g.transactions.every(t => typeof t?.label === 'string' && Number.isFinite(t.sum)) ||
     !Array.isArray(g.unlocked) ||
-    !g.business ||
-    !g.attempt ||
-    !g.fridge ||
-    !g.bag ||
-    !g.list ||
-    !g.cart ||
-    !g.wallet ||
+    !g.unlocked.every(n => Number.isInteger(n) && n >= 1 && n <= days.length) ||
     !Array.isArray(g.queue) ||
-    !g.queue.every((s) => s.prompt?.text && Array.isArray(s.choices)) ||
+    !g.queue.every(s => typeof s?.id === 'string' && phrase(s.prompt) && typeof s.answer === 'string'
+      && Object.hasOwn(seconds, s.type) && Array.isArray(s.choices) && s.choices.every(phrase)) ||
     !Object.values(g.wallet).every((n) => Number.isSafeInteger(n) && n >= 0)
   )
     throw Error('Bản lưu không hợp lệ');

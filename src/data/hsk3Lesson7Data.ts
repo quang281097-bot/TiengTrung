@@ -764,8 +764,33 @@ export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
         explanationZh: '“A不比B+形容词”的意思是A和B差不多。这个结构通常用于强调两者情况接近，或反驳别人说法的语境中。',
         explanationEn: 'The pattern “A不比B+Adjective” means that A and B are about the same. It is often used to emphasize that the two situations are close, or to refute someone else’s statement.',
         explanationVi: 'Cấu trúc “A不比B + Tính từ” mang nghĩa A không hơn B (hai bên xấp xỉ nhau), thường dùng để nhấn mạnh sự chênh lệch không đáng kể hoặc để phản bác lại ý kiến của đối phương.',
-        extraNoteZh: '完成对话练习（trang 061）：（1）他的中文水平不比家月高。（2）她不比我更会做饭。（3）我觉得篮球不比足球更有意思。',
         extraNoteVi: 'Phân biệt: “A没有B+Adj” khẳng định A kém hơn B; còn “A不比B+Adj” chỉ phủ nhận việc A hơn B (tức là A ngang bằng hoặc kém hơn B một chút), thường có sắc thái phản bác.',
+        dialoguePractice: {
+          page: '061',
+          items: [
+            {
+              turns: [
+                { zh: '天中学中文的时间更长，他的中文水平比家月高吗？', pinyin: 'Tiānzhōng xué Zhōngwén de shíjiān gèng cháng, tā de Zhōngwén shuǐpíng bǐ Jiāyuè gāo ma?', vi: 'Thiên Trung học tiếng Trung lâu hơn, trình độ của cậu ấy cao hơn Gia Nguyệt không?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['他的中文水平不比家月高', '他不比家月高', '他的中文水平不比家月的高', '不比家月高']],
+            },
+            {
+              turns: [
+                { zh: '你姐姐一个人住，她一定比你更会做饭吧？', pinyin: 'Nǐ jiějie yí ge rén zhù, tā yídìng bǐ nǐ gèng huì zuòfàn ba?', vi: 'Chị bạn sống một mình, chắc nấu ăn giỏi hơn bạn nhỉ?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['她不比我更会做饭', '她不比我会做饭', '我姐姐不比我更会做饭', '她做饭不比我好']],
+            },
+            {
+              turns: [
+                { zh: '我觉得篮球比足球更有意思，你觉得呢？', pinyin: 'Wǒ juéde lánqiú bǐ zúqiú gèng yǒuyìsi, nǐ juéde ne?', vi: 'Tôi thấy bóng rổ thú vị hơn bóng đá, bạn thấy sao?' },
+                { zh: '_，你多跟我去踢一踢足球就知道了。', pinyin: '___, nǐ duō gēn wǒ qù tī yi tī zúqiú jiù zhīdào le.', vi: '___, bạn cứ đi đá bóng với tôi vài lần sẽ biết.' },
+              ],
+              accepted: [['我觉得篮球不比足球更有意思', '篮球不比足球有意思', '我觉得篮球不比足球有意思', '篮球不比足球更有意思']],
+            },
+          ],
+        },
         examples: [
           { zh: '裙子不比短裤贵多少。', pinyin: 'Qúnzi bù bǐ duǎnkù guì duōshao.', vi: 'Váy không đắt hơn quần đùi bao nhiêu.' },
           { zh: '他的中文不比你好。', pinyin: 'Tā de Zhōngwén bù bǐ nǐ hǎo.', vi: 'Tiếng Trung của anh ấy không giỏi hơn bạn đâu.' },
@@ -959,8 +984,33 @@ export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
         explanationZh: '递进复句“不但……，而且……”连接两个分句，表示递进关系。如果两个分句的主语相同，那么“不但”要放在第一个主语后面；如果两个分句的主语不同，那么“不但”要放在第一个主语的前面。',
         explanationEn: 'The progressive complex sentence “不但……，而且……” connects two clauses to indicate a progressive relationship. If the subjects are the same, “不但” is placed after the first subject; if different, “不但” is placed before the first subject.',
         explanationVi: '“不但……，而且……” nối hai phân câu có quan hệ tăng tiến (vế sau mạnh hoặc sâu hơn vế trước). Quy tắc vị trí chủ ngữ rất quan trọng: cùng chủ ngữ thì “主语 + 不但……，而且……”; khác chủ ngữ thì “不但 + 主语1……，而且 + 主语2……”.',
-        extraNoteZh: '完成对话练习（trang 064）：（1）高铁不但快，而且很舒服。（2）在网上买东西不但便宜，而且非常方便。（3）不但天中会打篮球，而且李文也会打篮球。',
         extraNoteVi: 'Bẫy đề thi HSK 3 hay gặp: đặt nhầm vị trí của 不但 so với chủ ngữ khi hai vế có chủ ngữ khác nhau.',
+        dialoguePractice: {
+          page: '064',
+          items: [
+            {
+              turns: [
+                { zh: '为什么很多人喜欢坐高铁？', pinyin: 'Wèishénme hěn duō rén xǐhuan zuò gāotiě?', vi: 'Tại sao nhiều người thích đi tàu cao tốc?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['高铁不但快而且很舒服', '因为高铁不但快而且很舒服', '坐高铁不但快而且很方便', '高铁不但快而且方便']],
+            },
+            {
+              turns: [
+                { zh: '你为什么喜欢在网上买东西？', pinyin: 'Nǐ wèishénme xǐhuan zài wǎngshang mǎi dōngxi?', vi: 'Vì sao bạn thích mua đồ trên mạng?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['在网上买东西不但便宜而且非常方便', '因为在网上买东西不但便宜而且很方便', '网上买东西不但便宜而且方便', '因为不但便宜而且方便']],
+            },
+            {
+              turns: [
+                { zh: '你们班谁会打篮球？', pinyin: 'Nǐmen bān shéi huì dǎ lánqiú?', vi: 'Lớp bạn có ai biết chơi bóng rổ?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['不但天中会打篮球而且李文也会打篮球', '不但天中会打篮球而且李文也会', '不但李文会打篮球而且天中也会', '不但我会打篮球而且李文也会']],
+            },
+          ],
+        },
         examples: [
           { zh: '现在的电视不但便宜，而且用着非常方便。', pinyin: 'Xiànzài de diànshì búdàn piányi, érqiě yòngzhe fēicháng fāngbiàn.', vi: 'TV hiện nay không những rẻ mà dùng còn rất tiện lợi.' },
           { zh: '家月不但喜欢唱歌，而且唱得很好听。', pinyin: 'Jiāyuè búdàn xǐhuan chànggē, érqiě chàng de hěn hǎotīng.', vi: 'Gia Nguyệt không những thích hát mà hát còn rất hay.' },

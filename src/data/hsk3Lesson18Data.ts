@@ -1834,8 +1834,33 @@ export const HSK3_L18_TEXT_SLIDES: Hsk3TextSlide[] = [
           'In “只要……，就……”, the clause after “只要” presents a sufficient condition that guarantees the result following “就”. The subject can go before or after “只要”. When there are two subjects, the second subject must be placed before “就”.',
         explanationVi:
           'Cấu trúc “只要……，就……” diễn đạt ĐIỀU KIỆN ĐỦ: chỉ cần đáp ứng điều kiện sau “只要” là tất yếu dẫn đến kết quả sau “就”. Nếu hai vế có hai chủ ngữ khác nhau, chủ ngữ thứ hai luôn đặt TRƯỚC “就” (只要你同意，我们就这么决定了).',
-        extraNoteZh: '完成对话：（1）我相信只要我对别人好，别人就会对我好。（2）只要你努力学习，就一定能考出好成绩。（3）不累，只要你们喜欢吃，我就不觉得累。',
         extraNoteVi: 'Đối chiếu nhanh: 只要……，就…… (chỉ cần… là… — điều kiện đủ) vs 只有……，才…… (chỉ có… mới… — điều kiện duy nhất, Bài 17).',
+        dialoguePractice: {
+          page: '169',
+          items: [
+            {
+              turns: [
+                { zh: '你对大家都这么好啊？', pinyin: 'Nǐ duì dàjiā dōu zhème hǎo a?', vi: 'Bạn tốt với mọi người như vậy à?' },
+                { zh: '我相信只要我对别人好，_。', pinyin: 'Wǒ xiāngxìn zhǐyào wǒ duì biérén hǎo, ___.', vi: 'Tôi tin rằng chỉ cần tôi tốt với người khác, ___.' },
+              ],
+              accepted: [['别人就会对我好', '别人也会对我好', '别人就会对我很好', '别人也就会对我好']],
+            },
+            {
+              turns: [
+                { zh: '只要你努力学习，_。', pinyin: 'Zhǐyào nǐ nǔlì xuéxí, ___.', vi: 'Chỉ cần em chăm chỉ học tập, ___.' },
+                { zh: '老师，我一定会努力的。', pinyin: 'Lǎoshī, wǒ yídìng huì nǔlì de.', vi: 'Thưa cô, em nhất định sẽ cố gắng.' },
+              ],
+              accepted: [['就一定能考出好成绩', '就能考出好成绩', '就一定能考好', '就会取得好成绩', '就一定能学好中文']],
+            },
+            {
+              turns: [
+                { zh: '张阿姨，谢谢您做了这么多菜，一定累得很。', pinyin: 'Zhāng āyí, xièxie nín zuò le zhème duō cài, yídìng lèi de hěn.', vi: 'Cô Trương, cảm ơn cô đã nấu nhiều món như thế, chắc cô mệt lắm.' },
+                { zh: '不累，_，我就不觉得累。', pinyin: 'Bú lèi, ___, wǒ jiù bù juéde lèi.', vi: 'Không mệt đâu, ___, cô sẽ không thấy mệt.' },
+              ],
+              accepted: [['只要你们喜欢吃', '只要你们吃得开心', '只要你们喜欢', '只要大家喜欢吃']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '我只要几天不跟他视频，就很想他。',

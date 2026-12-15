@@ -1014,6 +1014,32 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
             '另外，“叫、开、买、拿、请、送、要、找、走”等动词也可以用在这个结构中。“起来（qǐlái, get up）”是一种比较特殊的用法，它表示起床或动作向上的趋向。',
           extraNoteVi:
             'Ngoài ra, các động từ như “叫、开、买、拿、请、送、要、找、走” cũng kết hợp được với “来/去”. Riêng “起来 (qǐlái)” là cách dùng đặc biệt chỉ việc thức dậy (rời giường) hoặc xu hướng động tác hướng lên trên.',
+          dialoguePractice: {
+            page: '039',
+            items: [
+              {
+                turns: [
+                  { zh: '这就是我家，_看看吧。', pinyin: 'Zhè jiùshì wǒ jiā, ___ kànkan ba.', vi: 'Đây là nhà tôi, ___ xem nhé.' },
+                  { zh: '你家真漂亮！', pinyin: 'Nǐ jiā zhēn piàoliang!', vi: 'Nhà bạn đẹp thật!' },
+                ],
+                accepted: [['进来', '请进来']],
+              },
+              {
+                turns: [
+                  { zh: '这些人都是你_的吗？', pinyin: 'Zhèxiē rén dōu shì nǐ ___ de ma?', vi: 'Những người này đều do bạn ___ à?' },
+                  { zh: '对，他们都是我的朋友，你有事可以让他们帮忙。', pinyin: 'Duì, tāmen dōu shì wǒ de péngyou, nǐ yǒu shì kěyǐ ràng tāmen bāngmáng.', vi: 'Đúng, họ đều là bạn tôi, có việc gì bạn có thể nhờ họ.' },
+                ],
+                accepted: [['请来', '叫来', '找来', '带来']],
+              },
+              {
+                turns: [
+                  { zh: '喂！刘小雪，你什么时候_？我们都在下面等你呢。', pinyin: 'Wéi! Liú Xiǎoxuě, nǐ shénme shíhou ___? Wǒmen dōu zài xiàmiàn děng nǐ ne.', vi: 'A lô! Lưu Tiểu Tuyết, bao giờ bạn ___? Mọi người đang đợi bạn ở dưới.' },
+                  { zh: '不好意思，我现在就_。', pinyin: 'Bù hǎoyìsi, wǒ xiànzài jiù ___.', vi: 'Xin lỗi, mình ___ ngay đây.' },
+                ],
+                accepted: [['下来'], ['下去']],
+              },
+            ],
+          },
           examples: [
             {
               zh: '我不上去了，就在下面等你。（说话人在下边，听话人在上边）',
@@ -1170,6 +1196,35 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
             '另外，动词“开、买、拿、请、送、要、找、走”等也可以加上“上、下、进、出、回、过”等简单趋向补语。这种情况下，动词一般带宾语，并且放在“上、下、进、出、回、过”后面。',
           extraNoteVi:
             'Ngoài ra, các động từ như “开、买、拿、请、送、要、找、走” có thể ghép thêm “上、下、进、出、回、过” làm bổ ngữ xu hướng đơn. Khi đó, tân ngữ thường đặt SAU “上、下、进、出、回、过” (VD: 买回了很多水果, 走进书店, 走回酒店).',
+          dialoguePractice: {
+            page: '041',
+            items: [
+              {
+                turns: [
+                  { zh: '小李没来吃饭吗？', pinyin: 'Xiǎo Lǐ méi lái chīfàn ma?', vi: 'Tiểu Lý không đến ăn cơm à?' },
+                  { zh: '他吃完了，已经_公司_了。', pinyin: 'Tā chīwán le, yǐjīng ___ gōngsī ___ le.', vi: 'Anh ấy ăn xong rồi, đã ___ công ty ___ rồi.' },
+                ],
+                cue: '回',
+                accepted: [['回'], ['去', '来']],
+              },
+              {
+                turns: [
+                  { zh: '这么多水果是谁_的？', pinyin: 'Zhème duō shuǐguǒ shì shéi ___ de?', vi: 'Chỗ hoa quả này do ai ___ vậy?' },
+                  { zh: '家月和李文。你现在想吃吗？我去洗一洗。', pinyin: 'Jiāyuè hé Lǐ Wén. Nǐ xiànzài xiǎng chī ma? Wǒ qù xǐ yi xǐ.', vi: 'Gia Nguyệt và Lý Văn. Bạn muốn ăn bây giờ không? Để tôi đi rửa.' },
+                ],
+                cue: '送',
+                accepted: [['送来', '送过来']],
+              },
+              {
+                turns: [
+                  { zh: '你看见天中了吗？', pinyin: 'Nǐ kànjiàn Tiānzhōng le ma?', vi: 'Bạn thấy Thiên Trung không?' },
+                  { zh: '我看见他_书店了。', pinyin: 'Wǒ kànjiàn tā ___ shūdiàn le.', vi: 'Tôi thấy anh ấy ___ hiệu sách rồi.' },
+                ],
+                cue: '走',
+                accepted: [['走进', '走出']],
+              },
+            ],
+          },
           examples: [
             {
               zh: '你们太客气了，还拿这么多礼物来！',
@@ -1300,6 +1355,32 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
           extraNoteZh: '注意：“都”在这里相当于副词“已经”，常与句尾“了”呼应使用，而不是“全部”的意思。',
           extraNoteVi:
             'Lưu ý: “都” trong cấu trúc này mang nghĩa tương đương “已经” (đã), luôn đi cặp với “了” ở cuối vế câu để nhấn mạnh.',
+          dialoguePractice: {
+            page: '043',
+            items: [
+              {
+                turns: [
+                  { zh: '_，我们快走吧。', pinyin: '___, wǒmen kuài zǒu ba.', vi: '___, mình đi nhanh thôi.' },
+                  { zh: '没事，9点前到就不晚。', pinyin: 'Méishì, jiǔ diǎn qián dào jiù bù wǎn.', vi: 'Không sao, đến trước 9 giờ là kịp.' },
+                ],
+                accepted: [['都八点了', '都八点半了', '都快九点了', '都这么晚了', '都几点了']],
+              },
+              {
+                turns: [
+                  { zh: '你这么晚回来，我们_。', pinyin: 'Nǐ zhème wǎn huílái, wǒmen ___.', vi: 'Bạn về muộn thế, chúng tôi ___.' },
+                  { zh: '没关系，我在公司吃饭了。', pinyin: 'Méi guānxi, wǒ zài gōngsī chīfàn le.', vi: 'Không sao, tôi ăn ở công ty rồi.' },
+                ],
+                accepted: [['都吃完了', '都吃了', '都吃过了', '都吃完饭了']],
+              },
+              {
+                turns: [
+                  { zh: '你的病_，为什么还不去上班？', pinyin: 'Nǐ de bìng ___, wèishénme hái bú qù shàngbān?', vi: 'Bệnh của bạn ___, sao còn chưa đi làm?' },
+                  { zh: '我想再休息休息。', pinyin: 'Wǒ xiǎng zài xiūxi xiūxi.', vi: 'Tôi muốn nghỉ ngơi thêm.' },
+                ],
+                accepted: [['都好了', '都已经好了', '都好几天了']],
+              },
+            ],
+          },
           examples: [
             {
               zh: '都12点了，我们吃饭吧。',

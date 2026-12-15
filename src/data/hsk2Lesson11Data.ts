@@ -757,10 +757,34 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'The aspect particle “着” is used after a verb to indicate the continuation of an action or a state. The negative form is created by adding “没（有）” before the verb.',
         explanationVi:
           'Trợ từ động thái “着” (đọc thanh nhẹ zhe) đặt ngay sau động từ để biểu thị động tác hoặc trạng thái đang duy trì liên tục. Dạng phủ định được tạo bằng cách thêm “没（有）” trước động từ và vẫn giữ “着” phía sau (không dùng “不”).',
-        extraNoteZh:
-          '完成对话练习：（1）别找了，我拿着呢。（2）回来了，在她的房间坐着/休息着呢。（3）房间的门开着，但是刘爷爷没在里边。',
         extraNoteVi:
           'Lưu ý quan trọng: Dạng phủ định bắt buộc dùng “没（有） + Động từ + 着” (như 教室的门没开着), không nói “不开着”. Cuối câu khẳng định có thể thêm “呢” để nhấn mạnh trạng thái đang duy trì.',
+        dialoguePractice: {
+          page: '095',
+          items: [
+            {
+              turns: [
+                { zh: '你看见我的手机了吗？', pinyin: 'Nǐ kànjiàn wǒ de shǒujī le ma?', vi: 'Bạn có thấy điện thoại của tôi không?' },
+                { zh: '别找了，我_呢。', pinyin: 'Bié zhǎo le, wǒ ___ ne.', vi: 'Đừng tìm nữa, tôi ___ đây.' },
+              ],
+              accepted: [['拿着', '正拿着', '用着']],
+            },
+            {
+              turns: [
+                { zh: '小雪回来了吗？', pinyin: 'Xiǎoxuě huílái le ma?', vi: 'Tiểu Tuyết về chưa?' },
+                { zh: '回来了，在她的房间_呢。', pinyin: 'Huílái le, zài tā de fángjiān ___ ne.', vi: 'Về rồi, đang ___ trong phòng cô ấy.' },
+              ],
+              accepted: [['坐着', '休息着', '躺着', '睡着']],
+            },
+            {
+              turns: [
+                { zh: '房间的门_，但是刘爷爷没在里边。', pinyin: 'Fángjiān de mén ___, dànshì Liú yéye méi zài lǐbian.', vi: 'Cửa phòng ___ nhưng ông Lưu không ở trong.' },
+                { zh: '他出去了吧？我给他打个电话。', pinyin: 'Tā chūqù le ba? Wǒ gěi tā dǎ ge diànhuà.', vi: 'Chắc ông ra ngoài rồi? Để tôi gọi điện.' },
+              ],
+              accepted: [['开着', '开着呢', '还开着']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '那你在这儿坐着。',
@@ -889,10 +913,34 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'In sentences indicating the continuation of an action or a state, the object must be placed after the aspect particle “着”. There are three types of interrogative forms: (1) add “吗” at the end of the sentence; (2) add “没有” at the end of the sentence; and (3) Verb + 没 + Verb + 着.',
         explanationVi:
           'Khi động từ mang tân ngữ, tân ngữ bắt buộc đứng SAU trợ từ “着” (Động từ + 着 + Tân ngữ). Câu hỏi với “着” có 3 dạng: (1) Thêm “吗” cuối câu; (2) Thêm “没有” cuối câu; (3) Câu hỏi chính phản “Động từ + 没 + Động từ + 着”.',
-        extraNoteZh:
-          '完成对话练习：（1）我穿着红色的衣服/白色的裤子。（2）外边下着雪/下着雨，你别出去跑步了。（3）小明，电视开着吗 / 开着没有 / 开没开着？',
         extraNoteVi:
           'Mẹo tránh lỗi sai: Trong dạng hỏi chính phản, chỉ đặt “着” sau động từ thứ hai (拿没拿着手机？), không lặp lại “着” ở động từ đầu.',
+        dialoguePractice: {
+          page: '097',
+          items: [
+            {
+              turns: [
+                { zh: '安妮，你看见我了吗？我穿着_。', pinyin: 'Ānnī, nǐ kànjiàn wǒ le ma? Wǒ chuānzhe ___.', vi: 'An Ni, bạn thấy tôi chưa? Tôi mặc ___.' },
+                { zh: '看见了，你快过来吧。', pinyin: 'Kànjiàn le, nǐ kuài guòlái ba.', vi: 'Thấy rồi, bạn mau qua đây.' },
+              ],
+              accepted: [['红色的衣服', '白色的裤子', '红衣服', '一件红色的衣服', '白衣服', '一件白色的衣服']],
+            },
+            {
+              turns: [
+                { zh: '外边_，你别出去跑步了。', pinyin: 'Wàibian ___, nǐ bié chūqù pǎobù le.', vi: 'Bên ngoài ___, bạn đừng ra ngoài chạy bộ.' },
+                { zh: '好吧，那就在家运动运动。', pinyin: 'Hǎo ba, nà jiù zài jiā yùndòng yùndòng.', vi: 'Được, vậy tập ở nhà thôi.' },
+              ],
+              accepted: [['下着雪', '下着雨', '正下着雨', '下着大雨', '下着大雪', '刮着风']],
+            },
+            {
+              turns: [
+                { zh: '小明，电视_？', pinyin: 'Xiǎomíng, diànshì ___?', vi: 'Tiểu Minh, tivi ___?' },
+                { zh: '没有，我们都没看电视。', pinyin: 'Méiyǒu, wǒmen dōu méi kàn diànshì.', vi: 'Không, bọn con đều không xem tivi.' },
+              ],
+              accepted: [['开着吗', '开着没有', '开没开着', '还开着吗']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '现在路上车多，还下着雪，我开慢一点儿。',
@@ -1041,10 +1089,34 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'The adverb of degree “最” is used before adjectives or psychological verbs to indicate that a certain attribute surpasses all similar people or things.',
         explanationVi:
           'Phó từ chỉ mức độ “最” (zuì — nhất) đặt trước tính từ (最高, 最好, 最近) hoặc động từ tâm lý (最喜欢, 最爱, 最想) để biểu thị một thuộc tính vượt trội hơn tất cả người hoặc sự vật cùng loại.',
-        extraNoteZh:
-          '完成对话练习：（1）来过，这里的鱼做得最好吃。（2）我最想去北京/西安旅游。（3）我最喜欢红色/蓝色。',
         extraNoteVi:
           'Ứng dụng linh hoạt: “最” dùng được trong bổ ngữ trạng thái (说得最好), làm định ngữ (最好的朋友), hoặc kết hợp phạm vi so sánh (在我们家，爸爸最高).',
+        dialoguePractice: {
+          page: '099',
+          items: [
+            {
+              turns: [
+                { zh: '你来过这家饭馆吗？', pinyin: 'Nǐ láiguo zhè jiā fànguǎn ma?', vi: 'Bạn đến nhà hàng này bao giờ chưa?' },
+                { zh: '来过，这里的鱼做得_。', pinyin: 'Láiguo, zhèlǐ de yú zuò de ___.', vi: 'Rồi, cá ở đây nấu ___.' },
+              ],
+              accepted: [['最好吃', '最好']],
+            },
+            {
+              turns: [
+                { zh: '你最想去哪儿旅游？', pinyin: 'Nǐ zuì xiǎng qù nǎr lǚyóu?', vi: 'Bạn muốn du lịch ở đâu nhất?' },
+                { zh: '我_。', pinyin: 'Wǒ ___.', vi: 'Tôi ___.' },
+              ],
+              accepted: [['最想去北京旅游', '最想去西安旅游', '最想去中国旅游', '最想去上海旅游', '最想去北京']],
+            },
+            {
+              turns: [
+                { zh: '你最喜欢什么颜色？', pinyin: 'Nǐ zuì xǐhuan shénme yánsè?', vi: 'Bạn thích màu gì nhất?' },
+                { zh: '我_。', pinyin: 'Wǒ ___.', vi: 'Tôi ___.' },
+              ],
+              accepted: [['最喜欢红色', '最喜欢蓝色', '最喜欢白色', '最喜欢黑色', '最喜欢绿色', '最喜欢黄色', '最喜欢粉色']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '你最喜欢吃中国菜。',

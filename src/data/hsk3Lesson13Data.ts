@@ -697,6 +697,32 @@ export const HSK3_L13_TEXT_SLIDES: Hsk3TextSlide[] = [
         extraNoteZh: '提示：“……的话”可与“如果”或“要是”搭配，例如：如果明天天气好的话，我就去爬山。',
         extraNoteVi:
           'Mẹo dùng: “的话” đứng ngay cuối vế giả thiết; phó từ “就” đứng sau chủ ngữ của vế 2 (trước động từ).',
+        dialoguePractice: {
+          page: '117',
+          items: [
+            {
+              turns: [
+                { zh: '明天你没事的话，_。', pinyin: 'Míngtiān nǐ méishì de huà, ___.', vi: 'Nếu ngày mai bạn rảnh, ___.' },
+                { zh: '好啊，早就听说你做的北京菜特别好吃。', pinyin: 'Hǎo a, zǎo jiù tīngshuō nǐ zuò de Běijīng cài tèbié hǎochī.', vi: 'Được đấy, tôi nghe nói bạn nấu món Bắc Kinh rất ngon từ lâu rồi.' },
+              ],
+              accepted: [['就来我家吃饭吧', '就来我家吃北京菜吧', '就来我家尝尝我做的北京菜吧', '就来我家做客吧']],
+            },
+            {
+              turns: [
+                { zh: '_，_？', pinyin: '___, ___?', vi: '___, ___?' },
+                { zh: '今天不行，明天中午我们一起去吧。', pinyin: 'Jīntiān bùxíng, míngtiān zhōngwǔ wǒmen yìqǐ qù ba.', vi: 'Hôm nay không được, trưa mai chúng ta cùng đi nhé.' },
+              ],
+              accepted: [['你今天有时间的话', '今天你有空的话', '如果你有时间的话', '你有空的话'], ['我们就一起去吃饭好吗', '我们就一起去吃饭怎么样', '就一起去吃饭吧', '我们就一起去吧']],
+            },
+            {
+              turns: [
+                { zh: '_，_。', pinyin: '___, ___.', vi: '___, ___.' },
+                { zh: '行，我不常点外卖，你点吧。', pinyin: 'Xíng, wǒ bù cháng diǎn wàimài, nǐ diǎn ba.', vi: 'Được, tôi ít gọi đồ ăn ngoài, bạn gọi đi.' },
+              ],
+              accepted: [['你不想做饭的话', '如果你饿了的话', '没时间做饭的话', '你饿了的话'], ['我们就点外卖吧', '就点外卖吧', '咱们就点外卖吧']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '你们有时间的话，就来我家做客。',
@@ -949,6 +975,32 @@ export const HSK3_L13_TEXT_SLIDES: Hsk3TextSlide[] = [
         extraNoteZh: '提示：两个分句通常共有一个主语，主语放在第一个“一边”之前。',
         extraNoteVi:
           'Lưu ý: Hai hành động phải có thể diễn ra song song cùng lúc (như ăn bánh & nói chuyện, chạy bộ & nghe nhạc).',
+        dialoguePractice: {
+          page: '121',
+          items: [
+            {
+              turns: [
+                { zh: '昨天你跟家月去哪儿了？', pinyin: 'Zuótiān nǐ gēn Jiāyuè qù nǎr le?', vi: 'Hôm qua bạn và Gia Nguyệt đi đâu?' },
+                { zh: '去饭馆了，我们_，开心极了。', pinyin: 'Qù fànguǎn le, wǒmen ___, kāixīn jí le.', vi: 'Đến nhà hàng, chúng tôi ___, vui lắm.' },
+              ],
+              accepted: [['一边吃饭一边聊天', '一边吃一边聊', '一边吃饭一边说话', '一边吃一边聊天']],
+            },
+            {
+              turns: [
+                { zh: '你们昨天爬山爬得很累吧？', pinyin: 'Nǐmen zuótiān páshān pá de hěn lèi ba?', vi: 'Hôm qua các bạn leo núi mệt lắm nhỉ?' },
+                { zh: '我们_，一点儿也不累。', pinyin: 'Wǒmen ___, yìdiǎnr yě bú lèi.', vi: 'Chúng tôi ___, không mệt chút nào.' },
+              ],
+              accepted: [['一边爬山一边聊天', '一边爬山一边拍照', '一边走一边聊天', '一边爬山一边休息']],
+            },
+            {
+              turns: [
+                { zh: '休息的时候你喜欢做什么？', pinyin: 'Xiūxi de shíhou nǐ xǐhuan zuò shénme?', vi: 'Lúc nghỉ ngơi bạn thích làm gì?' },
+                { zh: '我常常_。', pinyin: 'Wǒ chángcháng ___.', vi: 'Tôi thường ___.' },
+              ],
+              accepted: [['一边听音乐一边看书', '一边看书一边听音乐', '一边喝茶一边看书', '一边吃东西一边看电视']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '咱们一边吃蛋糕，一边聊天儿吧。',

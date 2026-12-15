@@ -1,0 +1,136 @@
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 14px;
+  color: var(--lx-ink);
+}
+
+.header strong, .cue span, .chinese {
+  font-family: var(--font-hanzi);
+  font-size: 18px;
+}
+
+.header small, .instructions, .cue {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--lx-ink-soft);
+}
+
+.instructions {
+  margin: 4px 0 0;
+}
+
+.card, .line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.card {
+  padding: 12px 14px;
+  border: 1px solid #e6d4c2;
+  border-radius: 12px;
+  background: white;
+  container-type: inline-size;
+}
+
+.number, .speaker {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 26px;
+  margin-top: 5px;
+  color: var(--primary);
+}
+
+.number {
+  width: 26px;
+  background: #fff1e3;
+  border-radius: 8px;
+}
+
+.speaker {
+  width: 16px;
+}
+
+.line:nth-child(even) .speaker {
+  color: #166451;
+}
+
+.lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.chinese {
+  line-height: 2;
+  color: var(--lx-ink);
+}
+
+.blank, .full {
+  display: inline-block;
+  width: min(9em, calc(100% - 1.8em));
+  margin: 2px 4px;
+  padding: 4px 7px;
+  border: 1px solid #d9c6b3;
+  border-bottom: 2px solid #966143;
+  border-radius: 6px;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--lx-ink);
+  background: #fffcf6;
+  vertical-align: baseline;
+}
+
+.full {
+  width: min(23em, calc(100% - 1.8em));
+}
+
+.blank:focus, .full:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.chinese [data-match='true'] {
+  background: #f0fdf4;
+  border-color: #18804a;
+}
+
+.chinese [data-match='false'] {
+  background: #fff7ed;
+  border-color: #b45309;
+}
+
+.cue, .match, .retry {
+  padding-left: 26px;
+  font-size: 13px;
+}
+
+.match, .retry {
+  font-weight: 600;
+  color: #166534;
+}
+
+.retry {
+  color: #97410d;
+}
+
+@container (max-width: 420px) {
+  .line {
+    gap: 5px;
+  }
+
+  .chinese {
+    font-size: 17px;
+  }
+
+  .cue, .match, .retry {
+    padding-left: 21px;
+  }
+}

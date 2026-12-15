@@ -1808,6 +1808,32 @@ export const HSK3_L3_TEXT_SLIDES: Hsk3TextSlide[] = [
           'The adverbs “就” and “才” are used as adverbials before verbs. “就” indicates that the speaker perceives the action as happening early, or progressing quickly and smoothly, while “才” indicates that the speaker perceives the action as happening late, progressing slowly, or not going smoothly.',
         explanationVi:
           'Cả “就” và “才” đều đứng trước động từ làm trạng ngữ. “就” thể hiện đánh giá chủ quan của người nói rằng hành động diễn ra sớm, nhanh, dễ dàng hoặc thuận lợi (có thể có 了 cuối câu); “才” thể hiện hành động diễn ra muộn, chậm, lâu hoặc tốn công sức (thường không dùng 了 ở cuối câu).',
+        dialoguePractice: {
+          page: '024',
+          items: [
+            {
+              turns: [
+                { zh: '你昨天几点回的家？', pinyin: 'Nǐ zuótiān jǐ diǎn huí de jiā?', vi: 'Hôm qua bạn về nhà lúc mấy giờ?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我昨天十点才回的家', '我昨天八点就回家了', '我昨天六点就回家了', '我昨天晚上十点才回家', '我昨天晚上十点才回的家', '我十点才回家']],
+            },
+            {
+              turns: [
+                { zh: '这本书你是什么时候看完的？', pinyin: 'Zhè běn shū nǐ shì shénme shíhou kàn wán de?', vi: 'Bạn đọc xong cuốn sách này khi nào?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我昨天才看完', '我昨天就看完了', '我是昨天才看完的', '我昨天才看完的', '我上个星期就看完了', '我今天才看完']],
+            },
+            {
+              turns: [
+                { zh: '你觉得搬家要准备多长时间？', pinyin: 'Nǐ juéde bānjiā yào zhǔnbèi duō cháng shíjiān?', vi: 'Bạn thấy chuyển nhà cần chuẩn bị bao lâu?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['我觉得一天就够了', '一天就够了', '我觉得两天就够了', '我觉得一个星期才够', '我觉得要一个星期才够']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '中国银行很近，走路几分钟就能到。',

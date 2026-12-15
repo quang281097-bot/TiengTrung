@@ -872,10 +872,34 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'The aspect particle “着” is placed after a verb to form an existential sentence. The phrase before the verb usually indicates a location, and the phrase after the verb generally refers to unspecified people or things. Basic structure: Location+Verb+着+People/Things.',
         explanationVi:
           'Trợ từ động thái “着” đặt ngay sau động từ (như 站, 坐, 拿, 写, 画, 住) tạo thành câu tồn hiện diễn đạt tại một địa điểm đang có người hoặc vật tồn tại ở một trạng thái duy trì. Công thức chuẩn: Địa điểm + Động từ + 着 + Người / Sự vật (thường là danh từ không xác định, đi kèm số lượng từ như 一个人, 一杯咖啡, 不少学生).',
-        extraNoteZh:
-          '完成对话练习（页 123）：（1）楼下站着一个人，他说他是来找你的。（2）本子上面写着什么？— 写着我的名字。（3）天中，你的椅子上坐着一个人，你认识他吗？',
         extraNoteVi:
           'Mẹo nhớ thi HSK 2: Đầu câu tồn hiện là cụm từ chỉ nơi chốn (KHÔNG thêm 在 phía trước: nói “楼下站着一个人”, không nói “在楼下站着一个人”), cuối câu là đối tượng không xác định.',
+        dialoguePractice: {
+          page: '123',
+          items: [
+            {
+              turns: [
+                { zh: '楼下_，他说他是来找你的。', pinyin: 'Lóuxià ___, tā shuō tā shì lái zhǎo nǐ de.', vi: 'Dưới nhà ___, anh ấy nói đến tìm bạn.' },
+                { zh: '好，我下去看看。', pinyin: 'Hǎo, wǒ xiàqù kànkan.', vi: 'Được, tôi xuống xem.' },
+              ],
+              accepted: [['站着一个人', '坐着一个人', '站着一个男人', '有一个人']],
+            },
+            {
+              turns: [
+                { zh: '本子上面写着什么？', pinyin: 'Běnzi shàngmiàn xiězhe shénme?', vi: 'Trên vở có viết gì vậy?' },
+                { zh: '_。', pinyin: '___.', vi: '___.' },
+              ],
+              accepted: [['写着我的名字', '上面写着我的名字', '本子上面写着我的名字', '写着我的姓名']],
+            },
+            {
+              turns: [
+                { zh: '天中，你的椅子上_，你认识他吗？', pinyin: 'Tiānzhōng, nǐ de yǐ zi shàng ___, nǐ rènshi tā ma?', vi: 'Thiên Trung, trên ghế của bạn ___, bạn quen anh ấy không?' },
+                { zh: '不认识，我们过去问问他。', pinyin: 'Bú rènshi, wǒmen guòqù wènwen tā.', vi: 'Không, mình qua hỏi anh ấy đi.' },
+              ],
+              accepted: [['坐着一个人', '坐着一个男生', '坐着一个男人']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '你家楼下站着一个人。',
@@ -1003,10 +1027,34 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         explanationEn: '“多” is used in exclamatory sentences to express a high degree.',
         explanationVi:
           'Phó từ “多” (hoặc “多么”) đứng trước hình dung từ hoặc cụm động từ tâm lý trong câu cảm thán để biểu thị mức độ rất cao, thường đi kèm trợ từ ngữ khí “啊” ở cuối câu (tương đương “biết bao / thật là… quá!”).',
-        extraNoteZh:
-          '完成对话练习（页 125）：（1）你这本书多新啊！— 是很新，可能没人爱看吧。（2）你看，孩子们多高兴啊！— 是啊，他们最喜欢在外边玩了。（3）别买了，这块手表多贵啊！',
         extraNoteVi:
           'Phân biệt hai vai trò của “多”: trong câu hỏi là hỏi mức độ (他多高？ — Anh ấy cao bao nhiêu?); trong câu cảm thán cuối câu có “啊！” là nhấn mạnh mức độ cao (多好看啊！ — Đẹp biết bao!).',
+        dialoguePractice: {
+          page: '125',
+          items: [
+            {
+              turns: [
+                { zh: '你这本书_啊！', pinyin: 'Nǐ zhè běn shū ___ a!', vi: 'Quyển sách này của bạn ___!' },
+                { zh: '是很新，可能没人爱看吧。', pinyin: 'Shì hěn xīn, kěnéng méi rén ài kàn ba.', vi: 'Đúng là rất mới, có lẽ không ai thích đọc.' },
+              ],
+              accepted: [['多新', '多么新']],
+            },
+            {
+              turns: [
+                { zh: '你看，孩子们_啊！', pinyin: 'Nǐ kàn, háizimen ___ a!', vi: 'Nhìn kìa, bọn trẻ ___!' },
+                { zh: '是啊，他们最喜欢在外边玩了。', pinyin: 'Shì a, tāmen zuì xǐhuan zài wàibian wán le.', vi: 'Ừ, chúng thích chơi bên ngoài nhất.' },
+              ],
+              accepted: [['多高兴', '多开心', '玩得多高兴', '玩得多开心', '多么高兴']],
+            },
+            {
+              turns: [
+                { zh: '别买了，这块手表_！', pinyin: 'Bié mǎi le, zhè kuài shǒubiǎo ___!', vi: 'Đừng mua nữa, đồng hồ này ___!' },
+                { zh: '没关系，你喜欢就买。', pinyin: 'Méi guānxi, nǐ xǐhuan jiù mǎi.', vi: 'Không sao, bạn thích thì mua.' },
+              ],
+              accepted: [['多贵啊', '多贵', '多么贵啊', '多贵呀']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '你一个人在这儿多没意思啊！',
@@ -1125,10 +1173,34 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
           'Verbs “上”, “下”, “进”, “出”, “回”, and “过”, combined with “来”, “去”, and “起来” are used after a verb to form compound complements of direction, indicating the direction of an action. When the verb takes an object, there are two cases: (1) if the object is a location noun, it is placed before “来/去”; (2) if the object is a thing noun, it can be placed either before or after “来/去”.',
         explanationVi:
           'Ghép các động từ chỉ hướng “上、下、进、出、回、过” với “来/去” (cùng với “起来”) đặt sau động từ chính tạo thành bổ ngữ xu hướng kép, cho biết đồng thời hướng di chuyển của động tác và hướng hướng về (来) hay rời xa (去) người nói. Quy tắc vàng khi có tân ngữ: (1) Tân ngữ chỉ ĐỊA ĐIỂM bắt buộc đặt TRƯỚC “来/去” (走出教室去); (2) Tân ngữ chỉ SỰ VẬT đặt trước hay sau “来/去” đều đúng (买回一些菜来 / 找出来一个漂亮的本子).',
-        extraNoteZh:
-          '完成对话练习（页 127）：（1）小雪呢？她早都下去了，在楼下等我们呢。（2）包里是什么东西，快拿出来吧。（3）家月病了，我买了点儿药，现在给她送过去。',
         extraNoteVi:
           'Mẹo ghi nhớ nhanh: “Địa điểm chen giữa, đồ vật linh hoạt” — thấy danh từ nơi chốn (教室, 房间, 楼下, 家) hãy đặt ngay giữa bổ ngữ trước 来/去 (走进房间来, 走出教室去).',
+        dialoguePractice: {
+          page: '127',
+          items: [
+            {
+              turns: [
+                { zh: '小雪呢？她不去商场吗？', pinyin: 'Xiǎoxuě ne? Tā bú qù shāngchǎng ma?', vi: 'Tiểu Tuyết đâu? Em ấy không đi trung tâm thương mại à?' },
+                { zh: '她早都_了，在楼下等我们呢。', pinyin: 'Tā zǎo dōu ___ le, zài lóuxià děng wǒmen ne.', vi: 'Em ấy ___ từ sớm rồi, đang đợi chúng ta dưới nhà.' },
+              ],
+              accepted: [['下去', '走下去', '跑下去']],
+            },
+            {
+              turns: [
+                { zh: '包里是什么东西，快_吧。', pinyin: 'Bāo lǐ shì shénme dōngxi, kuài ___ ba.', vi: 'Có gì trong túi, mau ___ đi.' },
+                { zh: '就是些吃的、喝的，还能有什么？', pinyin: 'Jiùshì xiē chīde, hē de, hái néng yǒu shénme?', vi: 'Chỉ có đồ ăn thức uống, còn gì nữa chứ?' },
+              ],
+              accepted: [['拿出来', '拿出来看看', '拿出来给我看看']],
+            },
+            {
+              turns: [
+                { zh: '家月病了，我买了点儿药，现在给她_。', pinyin: 'Jiāyuè bìng le, wǒ mǎi le diǎnr yào, xiànzài gěi tā ___.', vi: 'Gia Nguyệt ốm, tôi mua ít thuốc, giờ ___ cho cô ấy.' },
+                { zh: '你等我一下，我跟你一起过去。', pinyin: 'Nǐ děng wǒ yíxià, wǒ gēn nǐ yìqǐ guòqù.', vi: 'Đợi tôi chút, tôi đi cùng bạn.' },
+              ],
+              accepted: [['送过去', '拿过去', '带过去']],
+            },
+          ],
+        },
         examples: [
           {
             zh: '她经常跑上来找我玩。',
