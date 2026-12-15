@@ -48,6 +48,43 @@
 .tool:hover, .hint:enabled:hover, .listen:hover { background: #ffebae; }
 .tool:active, .game button:enabled:active { translate: 0 2px; }
 
+.adminTools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 5px 4px 12px;
+  color: var(--forest);
+  background: var(--cream);
+  border: 2px solid var(--outline);
+  box-shadow: 0 3px #73422029;
+  border-radius: 16px;
+  font-size: 14px;
+}
+.adminTools strong { margin-right: 4px; }
+.adminTools select, .adminTools button {
+  min-height: 36px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: 700;
+  border-radius: 10px;
+}
+.adminTools select {
+  width: 138px;
+  min-width: 0;
+  color: var(--ink);
+  border: 1px solid #bf8e4d;
+  background: #ffedb1;
+}
+.adminTools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--green);
+  color: white;
+  white-space: nowrap;
+}
+.adminTools button:hover { background: #2c6439; }
+
 .board {
   margin-block: auto;
   display: grid;
@@ -330,6 +367,7 @@
 .vocabulary button:is(:hover, [aria-pressed="true"]) { background: #e1efc7; }
 .vocabulary strong { display: block; font-size: 21px; }
 .vocabulary .pinyin { font-size: 13px; }
+.reviewFruit { width: 100%; aspect-ratio: 1; }
 .summary .primary { width: 100%; padding: 12px; }
 
 @media (min-width: 881px) and (max-height: 820px) {
@@ -386,6 +424,12 @@
   .summary .primary { margin-inline: auto; }
   .vocabulary { margin: 9px 0 12px; gap: 4px; }
   .vocabulary button { grid-template-columns: 30px 1fr auto 18px; gap: 7px; padding: 6px; }
+}
+@media (max-width: 700px) {
+  .toolbar:has(.adminTools) { flex-wrap: wrap; }
+  .adminTools { order: 1; width: 100%; font-size: 13px; }
+  .adminTools select { flex: 1; }
+  .adminTools button, .adminTools select { min-height: 40px; padding-inline: 7px; }
 }
 @media (max-width: 480px) {
   .game { padding: 12px 10px max(18px, env(safe-area-inset-bottom)); gap: 10px; }

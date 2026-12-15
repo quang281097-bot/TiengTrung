@@ -24,7 +24,7 @@ export const actions = {
   work: { tile: 11, ...phrase('上班', 'shàngbān', 'Đi làm') },
   coffee: { tile: 12, ...phrase('喝咖啡', 'hē kāfēi', 'Uống cà phê') },
   chat: { tile: 13, ...phrase('聊天', 'liáotiān', 'Trò chuyện') },
-  shop: { tile: 14, ...phrase('买菜', 'mǎi cài', 'Đi chợ') },
+  shop: { tile: 14, ...phrase('去市场', 'qù shìchǎng', 'Đi chợ') },
   cook: { tile: 15, ...phrase('做饭', 'zuòfàn', 'Nấu cơm') },
 };
 
@@ -159,9 +159,9 @@ export const chapters: Chapter[] = [
           sign: '市场',
           line: phrase('我坐公交车去市场。', 'Wǒ zuò gōngjiāochē qù shìchǎng.', 'Tôi đi xe buýt ra chợ.'),
         },
-        prompt: phrase('去市场买菜吧！', 'Qù shìchǎng mǎi cài ba!', 'Ra chợ mua thức ăn nhé!'),
-        result: phrase('我买了很多蔬菜。', 'Wǒ mǎi le hěn duō shūcài.', 'Tôi đã mua nhiều rau.'),
-        clue: 'Cần mua nguyên liệu ở quầy rau trước khi về nhà nấu bữa tối.',
+        prompt: phrase('去市场买水果吧！', 'Qù shìchǎng mǎi shuǐguǒ ba!', 'Đi chợ mua trái cây nhé!'),
+        result: phrase('水果都买齐了！', 'Shuǐguǒ dōu mǎi qí le!', 'Mua đủ trái cây rồi!'),
+        clue: 'Nhất Tuyết cần đến nơi có nhiều quầy bán trái cây.',
       },
     ],
   },
@@ -190,11 +190,15 @@ export const chapters: Chapter[] = [
   },
 ];
 
-export function shuffleChoices(moment: Moment) {
-  const choices = [moment.action, ...moment.alternatives];
+export function shuffled<T>(items: readonly T[]): T[] {
+  const choices = [...items];
   for (let i = choices.length - 1; i > 0; i--) {
     const other = Math.floor(Math.random() * (i + 1));
     [choices[i], choices[other]] = [choices[other], choices[i]];
   }
   return choices;
+}
+
+export function shuffleChoices(moment: Moment) {
+  return shuffled([moment.action, ...moment.alternatives]);
 }

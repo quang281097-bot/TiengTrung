@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 
 import { actions, type Action, type BusTrip, type Moment } from './story';
 import ride from './BusRide.module.css';
@@ -8,7 +8,7 @@ export const rideDuration = 7200;
 
 function BusRide({ trip, moving }: { trip: BusTrip; moving: boolean }) {
   return (
-    <div className={ride.route} data-moving={moving}
+    <div className={ride.route} data-moving={moving} aria-hidden="true"
       style={{ '--duration': `${rideDuration}ms` } as CSSProperties}>
       <div className={ride.street} style={{ backgroundImage: `url('/game/${trip.street}.webp')` }} />
       <div className={ride.bus}>
@@ -88,8 +88,7 @@ const sequences: Record<Action, Frame[]> = {
     [1840, 'wave', 35, 88],
   ],
   shop: [
-    [0, 'dressed', 34, 87], [260, 'basket', 38, 87], [710, 'basket', 50, 85],
-    [1120, 'basket', 59, 86],
+    [0, 'stride', 8, 87], [180, 'step', 12, 87], [500, 'basket', 16, 85],
   ],
   cook: [
     [0, 'basket', 48, 85], [410, 'dressed', 56, 84], [780, 'stir', 64, 82],
@@ -160,16 +159,18 @@ function Bedroom({ action, at, sleeping, ringing }: {
 
 type WorldProps = {
   moment: Moment;
+  preview: boolean;
   intro: boolean;
   asleep: boolean;
   success: boolean;
   travelling: boolean;
   mistakes: number;
+  stand?: ReactNode;
 };
 
-export default function World({ moment, intro, asleep, success, travelling, mistakes }: WorldProps) {
+export default function World({ moment, preview, intro, asleep, success, travelling, mistakes, stand }: WorldProps) {
   const { action, time, trip } = moment;
-  const arrived = success && !travelling;
+  const arrived = (success || !!stand) && !travelling;
   const place = trip && !arrived ? trip.from : moment.place;
   const sequence = sequences[action];
   const [index, setIndex] = useState(0);
@@ -180,7 +181,8 @@ export default function World({ moment, intro, asleep, success, travelling, mist
     return () => timers.forEach(window.clearTimeout);
   }, [sequence, arrived]);
 
-  const frame: Frame = asleep ? [0, 'asleep', 21, 57] : sequence[index];
+  const frame: Frame = asleep ? [0, 'asleep', 21, 57]
+    : action === 'shop' && !arrived ? sequences.chat[0] : sequence[index];
   const [at, pose] = frame;
   const night = action === 'sleep';
   const evening = action === 'eat' || action === 'cook';
@@ -189,24 +191,24 @@ export default function World({ moment, intro, asleep, success, travelling, mist
   const ringing = !intro && (action === 'wake' || (action === 'alarm' && at < 650));
 
   return (
-    <div className={styles.stage} aria-hidden="true">
-      <div key={place} className={styles.world} data-place={place} data-night={night} data-evening={evening}>
+    <div className={styles.stage}>
+      <div key={place} className={styles.world} data-place={place} data-night={night} data-evening={evening} aria-hidden="true">
         {place === 'bedroom' && <Bedroom action={action} at={at} sleeping={pose === 'asleep'} ringing={ringing} />}
         {chatting && <Character frame={[0, 'friend', 64, 87]} />}
         {chatting && at > 0 && <Item action="chat" className={styles.conversation} />}
         {cooking && <div className={styles.steam}><i /><i /><i /></div>}
         {action === 'work' && at >= 840 && <div className={styles.typing}><i /><i /><i /></div>}
         <Character frame={frame} mistakes={success ? 0 : mistakes} />
-        {action === 'shop' && at >= 1120 && <Item action="shop" className={styles.produce} />}
         {action === 'change' && at === 1150 && <span className={styles.sparkle}>✦</span>}
         {place === 'bedroom' && !night && <div className={styles.motes}><i /><i /><i /><i /></div>}
       </div>
       {trip && !arrived && <BusRide trip={trip} moving={travelling} />}
-      <div className={styles.time}>
+      {stand}
+      <div className={styles.time} aria-hidden="true">
         {night ? <span>☾</span> : <Item action="wake" />}
         {time}
       </div>
-      {success && <div className={styles.earned}>+10 XP</div>}
+      {success && !preview && <div className={styles.earned} aria-hidden="true">+10 XP</div>}
     </div>
   );
 }

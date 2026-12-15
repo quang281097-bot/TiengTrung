@@ -27,7 +27,11 @@
 }
 
 .world[data-place="bedroom"] { background-image: url('/game/bedroom.webp'); }
-.world[data-place="market"] { background-image: url('/game/market.webp'); }
+.world[data-place="market"] {
+  background-image: url('/game/market.webp');
+  background-size: 127% auto;
+  background-position: 32% 44%;
+}
 .world:is([data-place="bathroom"], [data-place="kitchen"], [data-place="office"], [data-place="cafe"]) {
   background-image: url('/game/interiors.webp');
   background-size: 200% 200%;
@@ -127,7 +131,7 @@
 }
 .curtainLight[data-closed="false"] { opacity: 0; }
 
-.alarm, .quilt, .folded, .shoes, .actor, .sleep, .conversation, .produce, .sparkle {
+.alarm, .quilt, .folded, .shoes, .actor, .sleep, .conversation, .sparkle {
   position: absolute;
 }
 .alarm { top: 41.5%; left: 1.6%; width: 9.3%; }
@@ -204,7 +208,6 @@
 .question { z-index: 1; top: 0; right: 14%; animation: rise 1.1s both; }
 
 .conversation { top: 22%; left: 42%; width: 13%; animation: reward .4s ease-out; }
-.produce { z-index: 3; top: 60%; left: 57%; width: 10%; animation: reward .4s ease-out; }
 .steam, .typing, .motes { position: absolute; inset: 0; pointer-events: none; }
 .steam i, .typing i, .motes i {
   position: absolute;

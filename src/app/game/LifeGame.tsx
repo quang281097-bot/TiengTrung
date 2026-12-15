@@ -1,24 +1,28 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import Icon from '../../components/ui/Icon';
 import { actions, chapters, morningRetry, shuffleChoices, type Action, type Phrase } from './story';
+import { listIntro, pickFruit, prepareShopping, requestFruit, type Fruit, type Shopping } from './shopping';
+import ShoppingPanel, { FruitIcon, FruitStand } from './ShoppingPanel';
 import { useGameSound } from './useGameSound';
 import World, { Item, rideDuration } from './World';
 import styles from './LifeGame.module.css';
 
 const shortcuts = ['A', 'B', 'C', 'D'];
-const wordCount = chapters.reduce((total, chapter) => total + chapter.moments.length, 0);
+const scenes = chapters.flatMap((chapter, chapterIndex) =>
+  chapter.moments.map(({ action }, step) => ({ action, chapterIndex, step })));
 
-type Phase = 'intro' | 'alarm' | 'playing' | 'travelling' | 'reward' | 'review';
+type Phase = 'intro' | 'alarm' | 'playing' | 'list' | 'travelling' | 'market' | 'reward' | 'review';
 
-function Dialogue({ phrase, highlight, onReplay, speaking, translated }: {
+function Dialogue({ phrase, highlight, onReplay, speaking, translated, pinyin = translated }: {
   phrase: Phrase;
   highlight?: string;
   onReplay: () => void;
   speaking: boolean;
   translated: boolean;
+  pinyin?: boolean;
 }) {
   const [before, after] = highlight ? phrase.text.split(highlight) : [phrase.text];
   return (
@@ -26,10 +30,8 @@ function Dialogue({ phrase, highlight, onReplay, speaking, translated }: {
       <span className={styles.name}>Vương Nhất Tuyết</span>
       <div className={styles.line} aria-live="polite">
         <strong lang="zh-CN">{before}{after !== undefined && <><mark>{highlight}</mark>{after}</>}</strong>
-        {translated && <>
-          <span className={styles.pinyin}>{phrase.pinyin}</span>
-          <span>{phrase.vi}</span>
-        </>}
+        {pinyin && <span className={styles.pinyin}>{phrase.pinyin}</span>}
+        {translated && <span>{phrase.vi}</span>}
       </div>
       <button className={styles.listen} type="button" onClick={onReplay} aria-pressed={speaking}
         title="Nghe lại câu thoại" aria-label="Nghe lại câu thoại">
@@ -47,7 +49,7 @@ function Welcome({ guided, setGuided, start }: {
   return (
     <section className={styles.welcome}>
       <h1><span lang="zh-CN">我的中文生活</span>Cuộc sống<br />tiếng Trung của tôi</h1>
-      <p>Cùng Nhất Tuyết học tiếng Trung qua {wordCount} hoạt động từ sáng đến tối.</p>
+      <p>Cùng Nhất Tuyết học tiếng Trung qua {scenes.length} hoạt động từ sáng đến tối.</p>
       <div className={styles.modes} role="group" aria-label="Độ khó">
         <button type="button" aria-pressed={guided} onClick={() => setGuided(true)}>Cơ bản</button>
         <button type="button" aria-pressed={!guided} onClick={() => setGuided(false)}>Thử thách</button>
@@ -62,8 +64,9 @@ function Welcome({ guided, setGuided, start }: {
   );
 }
 
-export default function LifeGame() {
+export default function LifeGame({ isAdmin }: { isAdmin: boolean }) {
   const [phase, setPhase] = useState<Phase>('intro');
+  const [previewId, setPreviewId] = useState(0);
   const [guided, setGuided] = useState(true);
   const [chapterIndex, setChapterIndex] = useState(0);
   const [step, setStep] = useState(0);
@@ -72,6 +75,7 @@ export default function LifeGame() {
   const [mistakes, setMistakes] = useState(0);
   const [hint, setHint] = useState(false);
   const [animationDone, setAnimationDone] = useState(false);
+  const [shop, setShop] = useState<Shopping | null>(null);
   const { muted, toggleSound, say, stop, activeKey, chime } = useGameSound();
 
   const chapter = chapters[chapterIndex];
@@ -79,28 +83,40 @@ export default function LifeGame() {
   const answer = actions[moment.action];
   const intro = phase === 'intro';
   const travelling = phase === 'travelling';
-  const success = travelling || phase === 'reward' || phase === 'review';
+  const success = (travelling && !shop) || phase === 'reward' || phase === 'review';
   const reviewing = phase === 'review';
   const finalChapter = chapterIndex === chapters.length - 1;
+  const preview = isAdmin && previewId > 0;
+  const nextScene = scenes[scenes.findIndex(scene => scene.action === moment.action) + 1];
+  const canSkipRide = !!shop && (phase === 'list' || travelling);
   const completed = step + (success ? 1 : 0);
   const earned = chapters.slice(0, chapterIndex).reduce((total, entry) => total + entry.moments.length, completed);
   const specialRetry = moment.action === 'wake' && wrong === 'sleep';
-  const feedback = travelling && moment.trip ? moment.trip.line : moment.result;
-  const line = success ? feedback : specialRetry ? morningRetry : moment.prompt;
   const showHint = hint || mistakes >= 2;
+  const target = phase === 'market' && shop ? shop.list[shop.collected] : null;
+  const line = phase === 'list' ? listIntro
+    : travelling && moment.trip ? moment.trip.line
+    : target ? requestFruit(target)
+    : success ? moment.result : specialRetry ? morningRetry : moment.prompt;
+  const translated = target ? !!shop?.showList : phase !== 'playing' || guided || showHint || specialRetry;
+  const keyword = target?.text ?? (phase === 'playing' && (guided || showHint) ? answer.text : undefined);
 
-  const startTurn = useCallback((chapterNumber: number, index: number) => {
+  const startTurn = useCallback((chapterNumber: number, index: number, entry?: 'list' | 'market') => {
     const next = chapters[chapterNumber].moments[index];
     const opening = chapterNumber === 0 && index === 0;
+    const shopping = entry ? prepareShopping() : null;
     setChapterIndex(chapterNumber);
     setStep(index);
     setChoices(shuffleChoices(next));
+    setShop(shopping);
     setWrong(null);
     setMistakes(0);
     setHint(false);
     setAnimationDone(false);
-    setPhase(opening ? 'alarm' : 'playing');
-    if (!opening) say(next.prompt);
+    setPhase(entry ?? (opening ? 'alarm' : 'playing'));
+    if (entry === 'market' && shopping) say(requestFruit(shopping.list[0]));
+    else if (entry === 'list') say(listIntro);
+    else if (!opening) say(next.prompt);
   }, [say]);
 
   useEffect(() => {
@@ -142,12 +158,17 @@ export default function LifeGame() {
     if (!animationDone) return;
     if (phase === 'travelling') {
       setAnimationDone(false);
-      setPhase('reward');
-      say(moment.result);
+      if (shop) {
+        setPhase('market');
+        say(requestFruit(shop.list[0]));
+      } else {
+        setPhase('reward');
+        say(moment.result);
+      }
     } else if (phase === 'reward' && !activeKey) {
       advance();
     }
-  }, [phase, animationDone, activeKey, advance, moment, say]);
+  }, [phase, animationDone, activeKey, advance, moment, say, shop]);
 
   function startGame() {
     chime('alarm');
@@ -164,35 +185,97 @@ export default function LifeGame() {
       return;
     }
     setWrong(null);
+    if (id === 'shop') {
+      setShop(prepareShopping());
+      setPhase('list');
+      say(answer, listIntro);
+      return;
+    }
     setPhase(moment.trip ? 'travelling' : 'reward');
     chime('reward');
     say(answer, moment.trip?.line ?? moment.result);
   }, [phase, moment, answer, chime, say]);
 
+  function depart() {
+    if (phase !== 'list' || !moment.trip) return;
+    setPhase('travelling');
+    say(moment.trip.line);
+  }
+
+  const pick = useCallback((fruit: Fruit) => {
+    if (phase !== 'market' || !shop) return;
+    const next = pickFruit(shop, fruit);
+    if (next === shop) return;
+    setShop(next);
+    if (next.wrong) {
+      say(fruit);
+      return;
+    }
+    chime('reward');
+    if (next.collected === next.list.length) {
+      setPhase('reward');
+      say(fruit, moment.result);
+    } else {
+      say(fruit, requestFruit(next.list[next.collected]));
+    }
+  }, [phase, shop, chime, say, moment]);
+
   useEffect(() => {
-    if (phase !== 'playing') return;
+    if (phase !== 'playing' && phase !== 'market') return;
     function handleKey(event: KeyboardEvent) {
       if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+      if (phase === 'market' && shop) {
+        const fruit = shop.shelf[Number(event.key) - 1];
+        if (fruit) pick(fruit);
+        return;
+      }
       const index = shortcuts.indexOf(event.key.toUpperCase());
       if (index >= 0) choose(choices[index]);
     }
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [phase, choices, choose]);
+  }, [phase, choices, choose, shop, pick]);
 
   function replay(phrase: Phrase) {
     if (muted) toggleSound(phrase);
     else say(phrase);
   }
 
-  function nextChapter() {
+  function returnToMenu() {
     stop();
-    if (finalChapter) {
-      setPhase('intro');
-      setStep(0);
-      setChapterIndex(0);
-      setMistakes(0);
-    } else startTurn(chapterIndex + 1, 0);
+    setPreviewId(0);
+    setShop(null);
+    setPhase('intro');
+    setStep(0);
+    setChapterIndex(0);
+    setMistakes(0);
+    setAnimationDone(false);
+  }
+
+  function nextChapter() {
+    if (finalChapter) returnToMenu();
+    else {
+      stop();
+      startTurn(chapterIndex + 1, 0);
+    }
+  }
+
+  function jumpTo(value: string) {
+    if (!isAdmin) return;
+    if (value === 'menu') return returnToMenu();
+    const entry = value === 'list' || value === 'market' ? value : undefined;
+    const scene = scenes.find(item => item.action === (entry ? 'shop' : value));
+    if (!scene) return;
+    stop();
+    // Remount even when restarting the same scene so its animation starts at frame zero.
+    setPreviewId(id => id + 1);
+    if (entry === 'market' && canSkipRide && shop) {
+      setAnimationDone(false);
+      setPhase('market');
+      say(requestFruit(shop.list[0]));
+    } else {
+      startTurn(scene.chapterIndex, scene.step, entry);
+    }
   }
 
   return (
@@ -201,10 +284,47 @@ export default function LifeGame() {
         <Link href="/" className={styles.tool} aria-label="Về trang chủ">
           <Icon name="arrow-left" size={19} strokeWidth={2.4} /> Trang chủ
         </Link>
-        {!intro && <span className={styles.score} aria-live="polite"><Icon name="star" size={21} />{earned * 10} XP</span>}
+        {isAdmin && (
+          <div className={styles.adminTools} role="group" aria-label="Kiểm tra màn chơi">
+            <strong>Admin</strong>
+            <select aria-label="Chọn màn" value="" onChange={event => {
+              jumpTo(event.currentTarget.value);
+              event.currentTarget.blur();
+            }}>
+              <option value="" disabled>Chọn màn</option>
+              {!intro && <option value="menu">Về menu chính</option>}
+              {chapters.map((group, index) => (
+                <optgroup key={group.title.text} label={`Chương ${index + 1} · ${group.title.vi}`}>
+                  {group.moments.map(({ action, time }) => (
+                    <Fragment key={action}>
+                      <option value={action}>{time} · {actions[action].vi}</option>
+                      {action === 'shop' && <>
+                        <option value="list">Đi chợ · Danh sách cần mua</option>
+                        <option value="market">Đi chợ · Quầy trái cây</option>
+                      </>}
+                    </Fragment>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+            {!intro && (
+              <button type="button" onClick={() => {
+                if (canSkipRide) jumpTo('market');
+                else if (nextScene) jumpTo(nextScene.action);
+                else returnToMenu();
+              }}>
+                {canSkipRide ? 'Đến quầy' : nextScene ? 'Qua màn' : 'Về menu'}
+                <Icon name="arrow-right" size={17} />
+              </button>
+            )}
+          </div>
+        )}
+        {!intro && <span className={styles.score} aria-live="polite">
+          {preview ? 'Xem thử' : <><Icon name="star" size={21} />{earned * 10} XP</>}
+        </span>}
         <button className={styles.tool} type="button" aria-pressed={!muted}
           title={muted ? 'Bật âm thanh' : 'Tắt âm thanh'} aria-label={muted ? 'Bật âm thanh' : 'Tắt âm thanh'}
-          onClick={() => toggleSound(phase === 'playing' || travelling ? line : undefined)}>
+          onClick={() => toggleSound(phase === 'playing' || travelling || phase === 'list' || phase === 'market' ? line : undefined)}>
           <Icon name={muted ? 'muted' : 'volume'} size={20} strokeWidth={2.2} />
         </button>
       </header>
@@ -213,22 +333,23 @@ export default function LifeGame() {
         {!intro && (
           <header className={styles.chapter}>
             <h1>{chapter.title.vi} <span lang="zh-CN">{chapter.title.text}</span></h1>
-            <div className={styles.progress} aria-label={`Đã hoàn thành ${completed} trên ${chapter.moments.length} hoạt động`}>
-              {chapter.moments.map(({ action }, i) => <i key={action} data-done={i < completed} />)}
-              <span>{completed}/{chapter.moments.length}</span>
+            <div className={styles.progress} aria-label={preview ? 'Màn đang xem thử' : `Đã hoàn thành ${completed} trên ${chapter.moments.length} hoạt động`}>
+              {chapter.moments.map(({ action }, i) => <i key={action} data-done={preview ? i === step : i < completed} />)}
+              <span>{preview ? step + 1 : completed}/{chapter.moments.length}</span>
             </div>
           </header>
         )}
 
         <div className={styles.scene}>
           <div className={styles.frame}>
-            <World key={moment.action} moment={moment} intro={intro} asleep={intro || phase === 'alarm'}
-              success={success} travelling={travelling} mistakes={mistakes} />
+            <World key={`${moment.action}-${previewId}`} moment={moment} intro={intro} asleep={intro || phase === 'alarm'}
+              preview={preview}
+              success={success} travelling={travelling} mistakes={shop?.mistakes ?? mistakes}
+              stand={shop && (phase === 'market' || success) && <FruitStand shop={shop} onPick={pick} />} />
           </div>
           {phase === 'alarm' && <div className={styles.waiting} />}
           {!intro && phase !== 'alarm' && (
-            <Dialogue phrase={line} highlight={!success && (guided || showHint) ? answer.text : undefined}
-              translated={guided || success || showHint || specialRetry}
+            <Dialogue phrase={line} highlight={keyword} translated={translated} pinyin={translated || guided}
               speaking={activeKey === line.text} onReplay={() => replay(line)} />
           )}
         </div>
@@ -237,8 +358,11 @@ export default function LifeGame() {
           <Welcome guided={guided} setGuided={setGuided} start={startGame} />
         ) : reviewing ? (
           <section className={styles.summary}>
-            <h2>{finalChapter ? 'Một ngày trọn vẹn!' : 'Hoàn thành chương ' + (chapterIndex + 1) + '!'}</h2>
-            <p>{finalChapter ? `Bạn đã học ${earned} từ và nhận ${earned * 10} XP.` : 'Chạm vào từng từ để nghe lại.'}</p>
+            <h2>{preview ? `Xem thử chương ${chapterIndex + 1}`
+              : finalChapter ? 'Một ngày trọn vẹn!' : 'Hoàn thành chương ' + (chapterIndex + 1) + '!'}</h2>
+            <p>{finalChapter && !preview ? `Bạn đã hoàn thành ${earned} hoạt động và nhận ${earned * 10} XP.`
+              : shop ? `Bạn chọn đúng ngay lần đầu ${shop.firstTry}/${shop.list.length} loại quả.`
+              : 'Chạm vào từng từ để nghe lại.'}</p>
             <div className={styles.vocabulary}>
               {chapter.moments.map(({ action }) => {
                 const word = actions[action];
@@ -251,11 +375,23 @@ export default function LifeGame() {
                   </button>
                 );
               })}
+              {shop?.list.map(fruit => (
+                <button type="button" key={fruit.text} onClick={() => replay(fruit)} aria-pressed={activeKey === fruit.text}>
+                  <span className={styles.reviewFruit}><FruitIcon fruit={fruit} /></span>
+                  <span><strong lang="zh-CN">{fruit.text}</strong><small className={styles.pinyin}>{fruit.pinyin}</small></span>
+                  <span>{fruit.vi}</span>
+                  <Icon name="volume" size={18} />
+                </button>
+              ))}
             </div>
             <button type="button" className={styles.primary} onClick={nextChapter}>
               {finalChapter ? 'Chơi lại' : 'Chương tiếp theo'} <Icon name={finalChapter ? 'rotate' : 'arrow-right'} />
             </button>
           </section>
+        ) : shop ? (
+          <ShoppingPanel shop={shop} studying={phase === 'list'} route={travelling ? moment.trip?.route : undefined} guided={guided}
+            activeKey={activeKey} onReplay={replay} onDepart={depart}
+            onToggleList={() => setShop({ ...shop, showList: !shop.showList })} />
         ) : (
           <section className={styles.panel} aria-label="Điều khiển nhân vật">
             <div className={styles.instructions}>
