@@ -3468,8 +3468,9 @@ button.lx-button {
 }
 
 .tb-mizige-box {
-  width: 196px;
-  height: 196px;
+  width: min(196px, 100%);
+  aspect-ratio: 1;
+  flex: none;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 6px 16px rgba(217, 56, 41, 0.12);
@@ -3481,10 +3482,28 @@ button.lx-button {
   display: block;
 }
 
+.tb-mizige-caption {
+  padding: 5px 10px;
+  border: 1px solid #fecdca;
+  border-radius: 8px;
+  background: #fef3f2;
+  color: #b42318;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.tb-mizige-caption span {
+  color: #7a271a;
+  font-weight: 500;
+}
+
 .tb-mizige-controls {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 6px;
   width: 100%;
 }
@@ -3569,7 +3588,7 @@ button.lx-button {
 
 .tb-char-meta-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 12px;
 }
 
@@ -3620,6 +3639,8 @@ button.lx-button {
 }
 
 .tb-stroke-pill {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 5px 10px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
@@ -3629,7 +3650,7 @@ button.lx-button {
   color: #334155;
 }
 
-.tb-stroke-pill:hover,
+.tb-stroke-pill:enabled:hover,
 .tb-stroke-pill.is-active {
   border-color: #c8241b;
   background: #c8241b;
@@ -4013,7 +4034,7 @@ button.lx-button {
   .tb-mizige-stage {
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: flex-start;
+    justify-content: center;
   }
 }
 
@@ -4061,6 +4082,18 @@ button.lx-button {
 }
 
 @media (max-width: 640px) {
+
+  .tb-char-analysis-card {
+    padding: 14px;
+  }
+
+  .tb-char-analysis-top {
+    gap: 16px;
+  }
+
+  .tb-mizige-stage {
+    flex-direction: column;
+  }
 
   .tb-vocab-hero-hanzi {
     font-size: 46px;

@@ -1,5 +1,8 @@
+import { warmupSheets } from './warmupSheets';
+
 // Kích thước gốc theo pixel. Mỗi hàng gồm mép dưới và vị trí các đường chia dọc.
 export const hsk3Sheets = {
+  ...warmupSheets,
   cast: { width: 1254, rows: [[314, 314, 627, 941], [627, 314, 627, 941], [941, 314, 627, 941], [1254, 314, 627, 941]] },
   'arrival': { width: 1254, rows: [[417, 627], [835, 627], [1254, 627]] },
   'dining': { width: 1254, rows: [[417, 628], [835, 628], [1254, 628]] },

@@ -1,0 +1,87 @@
+# 我的中文人生 · Cuộc đời tiếng Trung của tôi
+
+## Kiến trúc
+
+Trang /game lấy quyền quản trị và mã người chơi từ phiên Next.js. React điều khiển màn hình, đồng hồ, âm thanh và các lớp ảnh pixel. World dựng cảnh bằng sprite theo từng khung hình. Bản đồ dùng SVG để vẽ đường và đặt nhân vật theo tọa độ thực. Chế độ một ngày cũ dùng riêng bộ kịch bản có sẵn.
+
+Luật chơi nằm trong các mô-đun TypeScript độc lập với trình duyệt. Mỗi thao tác tạo một trạng thái mới. Hàm xử lý kiểm tra màn hiện tại, lượt, điều kiện mở khóa, tiền và nguyên liệu trước khi ghi thay đổi. Giao diện lưu trạng thái mới ngay cả khi hoạt ảnh chưa kết thúc. Khi phát âm, xem sổ tay, tạm dừng hoặc chuyển cảnh, đồng hồ câu hỏi dừng. Bản lưu localStorage có phiên bản và khóa riêng cho mỗi người dùng trên thiết bị. Chế độ kiểm tra của quản trị viên dùng bản sao trong bộ nhớ.
+
+## Luồng chơi
+
+```mermaid
+flowchart TD
+  Menu[Chọn màn hoặc chơi tiếp] --> Morning[Thức dậy và sinh hoạt]
+  Morning --> Hub[Nhà và bản đồ thành phố]
+  Hub --> Route[Chọn nơi đến và phương tiện]
+  Route --> Turn{Đúng đường và bến?}
+  Turn -- Không --> Recover[Hỏi đường hoặc tìm đường lại]
+  Recover --> Turn
+  Turn -- Có --> Place[Hoạt động tại điểm đến]
+  Place --> Shift[Ca làm và thi thăng chức]
+  Place --> Shop[Mua theo danh sách và thanh toán]
+  Place --> Meet[Hẹn bạn và gọi món]
+  Place --> Business[Thuê và kinh doanh]
+  Shift & Shop & Meet & Business --> Hub
+  Hub --> Kitchen[Chọn món và kiểm tra tủ lạnh]
+  Kitchen -- Thiếu --> Route
+  Kitchen -- Đủ --> Cook[Sơ chế, nấu và ăn]
+  Cook --> Hub
+  Hub --> Sleep[Đi ngủ ở nhà]
+  Sleep --> Summary[Tổng kết và từ cần ôn]
+  Summary --> Morning
+```
+
+## Dữ liệu và giới hạn
+
+- Hồ sơ gồm ngày, phút, vị trí, cấp theo XP tổng, XP tiếng Trung, nghề nghiệp, đời sống, kỹ năng, năng lượng, độ no, tâm trạng, danh tiếng và quan hệ.
+- Ngày chơi gồm hàng đợi nhiệm vụ, chặng đường, hướng, phương tiện, sự kiện, số lần sai, trợ giúp, chuỗi đúng và các khóa đã nhận XP. Mỗi lượt có mã để loại thao tác lặp.
+- Sổ từ lưu cụm từ, ngữ cảnh, ngày gặp, số lần đúng và sai, thời gian, gợi ý, từ dễ nhầm, mức thành thạo và ngày ôn.
+- Tiền dùng số nguyên theo đơn vị hào. Số dư tính từ số tờ thực có trong ví. Khay tiền, tiền thối và giao dịch mua hàng chỉ quyết toán một lần. Quỹ dự phòng và tiết kiệm kinh doanh tách biệt.
+- Công thức liên kết số lượng nguyên liệu với các bước chế biến. Danh sách mua bằng nhu cầu trừ tồn kho. Giỏ chưa trả tiền chưa thuộc người chơi.
+- Hồ sơ nghề có bậc, số ca, kết quả phục vụ, lịch sử lương và thi. Cửa hàng có hợp đồng, thiết bị, trang trí, thực đơn, nhân sự, hàng tồn và sổ thu chi.
+
+## Màn hình và thứ tự kiểm tra
+
+1. Menu 20 màn, phòng ngủ, phòng tắm, bếp, phòng khách, sổ tay, bảng tổng kết. Kiểm tra trả lời, tính giờ, điểm, ôn tập và tải lại.
+2. Bản đồ, ngã rẽ, bến xe, quán cà phê và ca làm. Kiểm tra đi sai, lỡ bến, đối thoại và trả lương.
+3. Tủ lạnh, danh sách, kệ hàng, giỏ, quầy tiền, bàn sơ chế và bếp. Kiểm tra tồn kho, ngân sách, tiền thối và nấu ăn.
+4. Lời mời, quán nước, nhà hàng và ví. Kiểm tra nhánh đối thoại, mức thân thiết và dự phòng.
+5. Thi nghề, quỹ khởi nghiệp, mặt bằng và cửa hàng. Kiểm tra điều kiện mở khóa, chi phí và lợi nhuận. Sau cùng chạy kiểm tra kiểu, bản dựng và giao diện.
+
+## Chạy và kiểm thử
+
+Mở /game để chơi hành trình. 20 màn luyện tập mở theo hoạt động đã gặp. Mỗi màn mở một bản chơi độc lập để thử lại. Tài khoản quản trị có thể chọn bất kỳ màn nào bằng danh sách Admin, sau đó dùng Qua cảnh để thử bước tiếp theo. Bản chơi thử kết thúc khi về menu. Chế độ không tính giờ áp dụng cho cả hành trình và màn thử.
+
+Chạy `npm run test:game` từ thư mục dự án để kiểm tra logic. Bộ kiểm thử dùng trình biên dịch TypeScript của dự án và node:test. Một kịch bản bắt đầu từ 06:30, chơi nhiều ngày, thi thăng chức, tích lũy vốn và bán hàng. Trạng thái được tuần tự hóa và đọc lại giữa các thao tác để phát hiện lỗi lưu.
+
+### Quy ước của bản web
+
+- Lưu theo tài khoản hoặc khách trên trình duyệt hiện tại. Xóa dữ liệu trang sẽ xóa tiến trình. Thời gian còn lại của câu hỏi được đặt lại khi mở phiên chơi mới.
+- 10 cấp XP độc lập với 20 màn. Các bậc nghề C2 tới C5 cần lần lượt 2, 4, 7, 10 ca cùng XP nghề, uy tín, độ nhớ từ và tỷ lệ đúng ngay từ 65%. Thi sai có thể thi lại ngày tiếp theo.
+- Cửa hàng dùng ngưỡng uy tín 60 và 5 từ nghề nghiệp ở D3. Quỹ riêng chi cho thuê mặt bằng, trang trí, thiết bị và nguyên liệu. Có thể mở quán ở cấp 9 và bán từ cấp 10.
+- Đơn vị tiền nhỏ nhất là 0,1 tệ. Có thể trả dư và đếm tiền thối. Trong ca làm, két quán dùng cho bài tập trả lại tiền khách, tách khỏi tiền cá nhân.
+- Bếp có 14 món, một bài nấu hai món ở K7 và một yêu cầu riêng của Tiểu Mỹ ở K8.
+
+## Tài nguyên minh họa
+
+Các bộ ảnh mới tạo bằng ImageGen, chuyển sang WebP và lưu trong public/game. Ảnh tham chiếu lấy từ bộ hình có sẵn của dự án. Các ô được chọn bằng vị trí nền CSS.
+
+### public/game/neighborhood.webp
+
+Draw an ORIGINAL game background atlas that matches the supplied pixel art rooms in scale, art style, tiny hand-placed dithered clusters, color depth and perspective. EXACT landscape aspect ratio 3:2, 1536x1024, a perfect 2x2 contact sheet of four new empty side-on rooms separated only by a HARD cut at exact image halves. Equal 768x512 edge-to-edge full bleed tiles, absolutely NO borders, NO gaps, NO lettering or logos, NO people or characters. Each room viewed straight across from side for a pixel life sim. Back wall occupies upper 65%, lower 35% completely empty plank floor to walk across with warm sunbeams. Top left: cozy light sage & apricot apartment living room with sofa along back left, low table with phone and book, armchair, television on right and wastebasket. Top right: fresh cheerful Taiwanese bubble tea shop, pink and mint counter along back, cute illustrated boba sign without words, fruit, pastel drinks, equipment, bench. Bottom left: welcoming neighborhood Chinese noodle restaurant with red lanterns, wooden tables, red stools, steaming bowls and open kitchen. Bottom right: cozy little startup coffee shop with turquoise awning, back bar espresso machine, cups and menu chalkboard with drink drawings, plants. Keep the warm golden dappled lighting and painterly chunky pixel shapes as reference.
+
+### public/game/neighbors.webp
+
+Create a transparent isolated sprite atlas for an original cozy Chinese language RPG, 4 equal columns x 2 equal rows. Same pixel art game, chibi proportions with big heads, detailed brown outlines, same colors and exact alignment as reference. Wide landscape 3:2. Eight full-body figures centered one per imaginary cell, each with 12% empty padding all around, identical scale. NO lines text shadows or background. Row one left to right: 1. young woman from reference wearing her rust cardigan navy pants ponytail riding a mint green bicycle to the right, include both complete wheels, 2. friendly middle-aged Chinese male cafe manager glasses white shirt green apron, facing left, 3. young Chinese male barista in tan apron facing left, 4. cheerful elderly Chinese market lady with red apron gray bun facing left holding basket. Row two left to right: 5. male Chinese bus driver blue uniform cap facing left, 6. Chinese shop owner lady professional business suit facing left, 7. Chinese male customer black hair gray jacket carrying satchel facing left, 8. young woman from reference brown ponytail rust cardigan navy pants facing left wearing a dark green barista apron holding a cup of latte. All standing except the cyclist. Clear transparent space separating sprites.
+
+### public/game/groceries.webp
+
+Make an original pixel-art inventory sheet for a cozy Chinese cooking game for Vietnamese learners. Perfect square, 4 columns by 4 rows of 16 different thumbnail icons on uniform flat pale cream #fff8de background. Each icon centered in its own equal square cell. No grid lines, labels, shadows or letters. Crisp warm outlined legible hand-crafted pixel art. Substantial 16% margins around each object. Exact cell order left to right. Row 1: fresh red tomato, one light brown chicken egg, bunch of scallions, glass cooking oil bottle. Row 2: salt shaker, bundle of dry yellow noodles, green bok choy, white rice in a china bowl. Row 3: garlic bulb, potato, green bell pepper, raw pork steak. Row 4: raw chicken wing, bottle of cola, ginger root, white tofu block on plate. Keep all items separate.
+
+### public/game/workday.webp
+
+Create a real transparent 4-column x 3-row game sprite atlas for the same protagonist, young adult Chinese woman dark wavy ponytail from reference. Exact same 3:4 cells aligned exactly with the reference sheet, 12 completely separate full bodies one per invisible cell, centered horizontally with at least 10% clear margins around each body, feet aligned near bottom. No captions, no background, no shadows or extra scenery. Warm hand-crafted crisp pixel art, big head chibi proportions. Facing right. Row 1 pink pajamas and slippers from reference, four standing poses left to right: (1) standing on two feet stretching both arms high, (2) brushing ponytail with comb, (3) washing hands with soap bubbles, (4) holding a broom sweeping the floor. Row 2 wears orange cardigan dark trousers and a forest green barista apron; (1) standing holding a folded tea towel, (2) leaning forward wiping tiny wood table with towel, (3) washing a cup with bubbles, (4) checking a little notepad and writing down a customer's order. Row 3 same orange cardigan green apron dark trousers, four stages of assembling a drink: (1) holding clear empty latte glass, (2) pouring milk from pitcher into the tall glass, (3) adding dark espresso, (4) handing completed latte drink to right with a smile. Every figure occupies just its own cell as in the reference grid.
+
+### public/game/dishes.webp
+
+Original pixel art game menu sprite sheet of 16 little cooked dishes for an educational Chinese life simulator. Uniform flat pale cream #fff9e7 backdrop all the way to edges. EXACT square grid 4 equal columns times 4 equal rows, one isolated fully visible plate or bowl centered in each cell. Exact horizontal and vertical alignment, 14% clear margins in each tile. Detailed cozy 16 bit hand-dithered pixel graphics, chunky outline, three-quarter overhead view. No writing, shadows, text, dividers or frame. EXACT ORDER. Row 1 left to right fried sunny side up egg, egg noodle bowl with leafy greens, Chinese red tomato stir-fried with scrambled eggs, egg fried rice. Row 2 garlic stir fried bok choy, tomato egg drop soup, Chinese stir fry shredded pale potato and thin green pepper, sliced pork with green peppers. Row 3 glazed brown chicken wings, red-braised pork belly chunks, steamed Chinese dumplings on plate, beef noodle soup. Row 4 mapo tofu, Chinese hot pot with mushrooms, glass of pearl milk tea, latte with heart foam art in china cup.

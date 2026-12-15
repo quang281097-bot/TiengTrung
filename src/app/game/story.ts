@@ -29,7 +29,7 @@ export const actions = {
 };
 
 export type Action = keyof typeof actions;
-export type Place = 'bedroom' | 'bathroom' | 'kitchen' | 'office' | 'cafe' | 'market';
+export type Place = 'bedroom' | 'bathroom' | 'kitchen' | 'office' | 'cafe' | 'market' | 'living' | 'tea' | 'restaurant' | 'store';
 
 export type BusTrip = {
   from: 'kitchen' | 'cafe';

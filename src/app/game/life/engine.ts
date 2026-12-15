@@ -1,0 +1,359 @@
+import {
+  exam,
+  gate,
+  invest,
+  launchStep,
+  nextProject,
+  operate,
+  promote,
+  promotion,
+  sale,
+  startup,
+} from './business';
+import { finishShift, jobs, shift, wages } from './career';
+import { morning, sleep } from './home';
+import { cook, cost, dishes, eat, missing, plan, recipe, shop } from './kitchen';
+import { miss, reward } from './learning';
+import {
+  addTime,
+  attempt,
+  clamp,
+  level,
+  money,
+  pick,
+  skill,
+  word,
+  type Command,
+  type Game,
+  type Mode,
+  type Step,
+} from './model';
+import { charge, deposit, settle, spending, tender, ticketBudget, validTray } from './payment';
+import { invite, meals, order, respond, teas } from './social';
+import { busChoice, depart, lineFor, locations, move, recover } from './travel';
+import { notes, total } from './wallet';
+import { sceneNumber } from './scenes';
+
+export function commands(g: Game): Command[] {
+  if (g.queue.length) return [];
+  if (g.report)
+    return [
+      {
+        key: 'tomorrow',
+        label: 'Ngày tiếp theo',
+        run: (p) => {
+          p.day++;
+          p.energy = 100;
+          p.fullness = clamp(p.fullness - 20);
+          p.mood = clamp(p.mood + 5);
+          const essentials = p.transactions
+            .filter((t) => t.day >= p.day - 3 && ['购物', '车票'].includes(t.label))
+            .reduce((sum, t) => sum - t.sum, 0);
+          p.reserve = level(p) >= 7 ? Math.max(1000, essentials) : 1000;
+          morning(p);
+        },
+      },
+    ];
+  const result: Command[] = [];
+  function add(key: string, label: string, run: Command['run'], note?: string, disabled?: string) {
+    result.push({ key, label, run, note, disabled });
+  }
+  const lv = level(g),
+    d = g.today,
+    funds = spending(g);
+  const lock = (min: number) => (lv < min ? 'Mở ở cấp ' + min : '');
+  if (g.energy < 35)
+    add(
+      'rest',
+      'Nghỉ ngơi',
+      (p) => {
+        addTime(p, 30);
+        p.energy = clamp(p.energy + 40);
+        p.feedback = '休息好了！ Đã nghỉ 30 phút.';
+      },
+      '休息 · 30 phút',
+    );
+  if (g.at === 'home') {
+    if (!d.shopping) {
+      add('plan:-1', 'Danh sách trái cây', (p) => plan(p, -1), '水果 · 3 loại', lock(3));
+      dishes.forEach(([k, name, needs], i) =>
+        add(
+          'plan:' + i,
+          word(name).vi,
+          (p) => plan(p, i),
+          word(name).text + ' · ' + money(cost(missing(g, needs))),
+          lock(3) || (skill(g.cooking) < k ? 'Cần bếp K' + k : ''),
+        ),
+      );
+    }
+    const dish = recipe(g);
+    if (dish && !d.cooking)
+      add(
+        'cook',
+        'Nấu ' + word(dish[1]).vi,
+        cook,
+        '做饭',
+        lock(4) || (Object.keys(missing(g, dish[2])).length ? 'Cần mua nguyên liệu' : ''),
+      );
+    if (!d.meal && g.fullness < 70)
+      add(
+        'simple',
+        'Bữa cơm gia đình',
+        (p) => {
+          p.fullness = 85;
+          p.energy = clamp(p.energy + 20);
+          p.today.meal = '家常饭';
+          p.feedback = '吃饱了！ No rồi!';
+        },
+        '家常饭 · Miễn phí',
+      );
+    add(
+      'sleep',
+      'Đi ngủ',
+      (p) => {
+        p.time = Math.max(p.time, 1320);
+        p.queue.push(sleep());
+      },
+      '睡觉 · Tổng kết ngày',
+    );
+  }
+  if (g.at === 'cafe' && g.career < 6) {
+    add(
+      'shift',
+      'Vào ca',
+      shift,
+      word(jobs[g.career - 1]).vi + ' · ' + money(wages[g.career - 1]),
+      d.paid ? 'Đã nhận lương' : g.energy < 25 ? 'Nghỉ ngơi trước ca' : '',
+    );
+    if (g.career < 5)
+      add('exam', 'Thi thăng chức', exam, 'Lên C' + (g.career + 1), d.exam ? 'Đã thi hôm nay' : promotion(g));
+  }
+  if (g.at === 'market')
+    add(
+      'shop',
+      'Đi mua sắm',
+      shop,
+      '购物 · ' + money(cost(g.list)),
+      d.shopping
+        ? 'Đã mua hôm nay'
+        : !Object.keys(g.list).length
+          ? 'Về nhà lập danh sách'
+          : total(g.wallet) < cost(g.list)
+            ? 'Không đủ tiền'
+            : '',
+    );
+  if (g.at === 'tea' || g.at === 'restaurant') {
+    const tea = g.at === 'tea';
+    (tea ? teas : meals).forEach(([name, price], i) =>
+      add(
+        'order:' + i,
+        word(name).vi,
+        (p) => order(p, i),
+        word(name).text + ' · ' + money(price),
+        (tea ? d.tea : d.meal) ? 'Đã dùng hôm nay' : price > funds ? 'Vượt ngân sách' : '',
+      ),
+    );
+  }
+  if (!d.invited && !d.tea && lv >= 5) add('invite', 'Tin nhắn Tiểu Mỹ', invite, '小美 · Lời mời');
+  if (g.at === 'store') {
+    const project = nextProject(g);
+    if (project) add('startup', project[0], startup, 'Quỹ · ' + money(project[1]), gate(g));
+    else
+      add(
+        'operate',
+        g.business.stock ? 'Mở bán' : 'Nhập 10 phần',
+        operate,
+        g.business.stock ? '营业' : '¥100',
+        lock(10) ||
+          (d.sale ? 'Đã bán hôm nay' : !g.business.stock && g.fund < 1000 ? 'Cần ¥100 trong quỹ' : ''),
+      );
+  }
+  if (lv >= 7)
+    for (const n of [1000, 5000, 10000])
+      add(
+        'save:' + n,
+        'Gửi ' + money(n),
+        (p) => invest(p, n),
+        'Quỹ khởi nghiệp',
+        funds < n ? 'Giữ dự phòng' : '',
+      );
+  for (const [to, [, , , min]] of Object.entries(locations)) {
+    if (to === g.at) continue;
+    function trip(mode: Mode, name: string, required: number, note: string, disabled = '') {
+      add(to + ':' + mode, name, (p) => depart(p, to, mode), note, lock(Math.max(min, required)) || disabled);
+    }
+    trip('walk', 'Đi bộ', 2, '走路 · Miễn phí');
+    trip('bike', 'Xe đạp', 4, '骑自行车 · Miễn phí');
+    trip(
+      'bus',
+      'Xe buýt',
+      5,
+      '坐公交车 · ¥2',
+      lineFor(g.at, to) < 0 ? 'Không có tuyến thẳng' : ticketBudget(g, to) < 20 ? 'Giữ dự phòng' : '',
+    );
+  }
+  return result;
+}
+
+function complete(g: Game, s: Step, a: string) {
+  switch (s.effect) {
+    case 'breakfast':
+      g.fullness = 100;
+      g.energy = 100;
+      break;
+    case 'sleep':
+      g.report = true;
+      break;
+    case 'toothpaste':
+      g.bag.needPaste = 1;
+      g.list.牙膏 = 1;
+      break;
+    case 'item':
+      if (a !== '赶快出门') g.bag[a] = 1;
+      break;
+    case 'move':
+      move(g, a, true);
+      break;
+    case 'lost':
+      recover(g, a);
+      break;
+    case 'board':
+      charge(g, 'ticket', 20, '车票');
+      break;
+    case 'stop':
+      busChoice(g, a);
+      break;
+    case 'shift':
+      finishShift(g);
+      break;
+    case 'exam':
+      promote(g);
+      break;
+    case 'manage':
+      g.managed = true;
+      break;
+    case 'prep':
+      if (s.value) g.prepared.push(s.value);
+      break;
+    case 'till':
+      g.today.till = {};
+      break;
+    case 'cart':
+      g.cart[s.value!] = g.list[s.value!];
+      break;
+    case 'checkout':
+      charge(g, 'groceries', cost(g.cart), '购物');
+      break;
+    case 'pay':
+      tender(g);
+      break;
+    case 'confirm':
+      settle(g);
+      break;
+    case 'cook':
+      eat(g);
+      break;
+    case 'startup':
+      launchStep(g, s, a);
+      break;
+    case 'restock':
+      if (g.fund >= 1000 && !g.business.stock) {
+        g.fund -= 1000;
+        g.business.stock = 10;
+        g.business.costs += 1000;
+      }
+      break;
+    case 'sale':
+      sale(g);
+      break;
+    default:
+      respond(g, s, a);
+  }
+}
+export function play(state: Game, rev: number, input: string, elapsed = 0): Game {
+  const g = advance(state, rev, input, elapsed);
+  if (g !== state) {
+    const next = g.queue[0];
+    if (next && next.id !== state.queue[0]?.id && next.id !== 'wake') {
+      for (let i = next.choices.length - 1; i > 0; i--) {
+        const j = pick(g, i + 1);
+        [next.choices[i], next.choices[j]] = [next.choices[j], next.choices[i]];
+      }
+    }
+    const n = sceneNumber(g);
+    if (!g.unlocked.includes(n)) g.unlocked.push(n);
+    if (level(g) >= 7 && !g.unlocked.includes(17)) g.unlocked.push(17);
+  }
+  return g;
+}
+function advance(state: Game, rev: number, input: string, elapsed: number): Game {
+  if (state.rev !== rev) return state;
+  const g = structuredClone(state);
+  const s = g.queue[0];
+  g.rev++;
+  g.feedback = '';
+  if (!s) {
+    const cmd = commands(g).find((c) => c.key === input);
+    if (!cmd || cmd.disabled) return state;
+    cmd.run(g);
+    return g;
+  }
+  if (input === '@hint') {
+    g.attempt.hint = true;
+    return g;
+  }
+  if (s.effect === 'till') {
+    if (input === '@clear') {
+      g.today.till = {};
+      return g;
+    }
+    if (input.startsWith('@bill')) {
+      const n = Number(input.slice(5));
+      if (notes.includes(n) && (g.today.till[n] || 0) < 10) g.today.till[n] = (g.today.till[n] || 0) + 1;
+      return g;
+    }
+    if (input === s.answer && total(g.today.till) !== 380) {
+      miss(g, s, input, elapsed);
+      g.feedback = '请再数一遍。 Hãy đếm lại tiền thối.';
+      return g;
+    }
+  }
+  if (s.effect === 'pay' && g.bill) {
+    if (input.startsWith('@bill')) {
+      deposit(g, Number(input.slice(5)));
+      return g;
+    }
+    if (input === '@clear') {
+      g.bill.tray = {};
+      return g;
+    }
+    if (input === s.answer && !validTray(g)) {
+      miss(g, s, input, elapsed);
+      g.feedback =
+        '还差' +
+        (g.bill.price - total(g.bill.tray)) / 10 +
+        '元。 Còn thiếu ' +
+        money(g.bill.price - total(g.bill.tray)) +
+        '.';
+      return g;
+    }
+  }
+  if (input !== '@timeout' && !s.choices.some((c) => c.text === input)) return state;
+  if (input === '@timeout' || (!s.free && input !== s.answer)) {
+    miss(g, s, input, elapsed);
+    if (
+      (s.effect === 'move' && input !== '@timeout') ||
+      (s.effect === 'stop' && ['@timeout', '下车', '继续坐车'].includes(input))
+    ) {
+      g.queue.shift();
+      g.attempt = attempt();
+      if (s.effect === 'move') move(g, input, false);
+      else busChoice(g, input);
+    }
+    return g;
+  }
+  g.queue.shift();
+  reward(g, s, input, elapsed);
+  complete(g, s, input);
+  return g;
+}

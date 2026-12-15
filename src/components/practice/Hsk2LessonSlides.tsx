@@ -9,7 +9,6 @@ import { HSK2_OFFICIAL_AUDIO_TRACKS } from '../../data/hsk2OfficialAudio';
 import { getHsk2WorkbookLesson } from '../../data/hsk2WorkbookCatalog';
 import '../../styles/hsk1TextbookExtras.css';
 import {
-  type Hsk1CharacterBreakdown,
   type Hsk1GrammarPoint,
   type Hsk1VocabEntry,
   type Hsk2LessonBundle,
@@ -21,7 +20,10 @@ import Icon from '../ui/Icon';
 import Hsk2ImageCrop from './Hsk2ImageCrop';
 import Hsk2WorkbookWidget from './Hsk2WorkbookWidget';
 import LessonNarrative from './LessonNarrative';
+import LessonWarmup from './LessonWarmup';
+import type { LessonWarmup as WarmupData } from '../../data/lessonWarmup';
 import QuizQuestion from './QuizQuestion';
+import CharacterStrokeBox from './CharacterStrokeBox';
 import SpeakButton from './SpeakButton';
 import LessonVocabulary, { initialFilters, PassageWords } from './LessonVocabulary';
 import Toggle from './Toggle';
@@ -33,284 +35,13 @@ const MAX_HSK2_LESSON = 15;
 const speechRate = 0.88;
 const formatLessonNum = (num: number): string => String(num).padStart(2, '0');
 
-type HanziStrokeJson = {
-  strokes: string[];
-  medians?: number[][][];
-};
-
-const hsk2StrokeCache = new Map<string, HanziStrokeJson | null>();
-
-function inferVietnameseStrokeName(median: number[][] | undefined, index: number): string {
-  const num = index + 1;
-  if (!median || median.length < 2) return `${num}. Nét ${num}`;
-  const [x0, y0] = median[0];
-  const [xn, yn] = median[median.length - 1];
-  const dx = xn - x0;
-  const dy = yn - y0;
-  const totalDist = Math.hypot(dx, dy);
-
-  if (totalDist < 145) return `${num}. Chấm (丶)`;
-
-  if (median.length >= 3) {
-    let maxTurn = 0;
-    for (let i = 1; i < median.length - 1; i++) {
-      const vx1 = median[i][0] - median[i - 1][0];
-      const vy1 = median[i][1] - median[i - 1][1];
-      const vx2 = median[i + 1][0] - median[i][0];
-      const vy2 = median[i + 1][1] - median[i][1];
-      const l1 = Math.hypot(vx1, vy1);
-      const l2 = Math.hypot(vx2, vy2);
-      if (l1 > 20 && l2 > 20) {
-        const cos = (vx1 * vx2 + vy1 * vy2) / (l1 * l2);
-        const angle = Math.acos(Math.max(-1, Math.min(1, cos)));
-        if (angle > maxTurn) maxTurn = angle;
-      }
-    }
-    if (maxTurn > 1.05) {
-      const dx1 = median[1][0] - median[0][0];
-      const dy1 = median[1][1] - median[0][1];
-      const lastDx = median[median.length - 1][0] - median[median.length - 2][0];
-      const lastDy = median[median.length - 1][1] - median[median.length - 2][1];
-      if (dx1 > Math.abs(dy1) * 0.8) {
-        if (lastDx > 25 && lastDy > 20) return `${num}. Ngang gập hất (㇊)`;
-        if (lastDx < -20 && lastDy > 15) return `${num}. Ngang gập móc (𠃌)`;
-        return `${num}. Ngang gập (𠃍)`;
-      }
-      if (dy1 < -Math.abs(dx1) * 0.8) {
-        if (lastDx > 30 && lastDy > 15) return `${num}. Sổ hất (𠄌)`;
-        if (lastDx > 35 && Math.abs(lastDy) <= 25) return `${num}. Sổ gập (∟)`;
-        if (lastDx < -20 && lastDy > 15) return `${num}. Sổ móc (亅)`;
-      }
-      return `${num}. Nét gập / móc (𠃍)`;
-    }
-  }
-
-  if (dx > 0 && Math.abs(dy) < dx * 0.35) return `${num}. Ngang (一)`;
-  if (dy < 0 && Math.abs(dx) < Math.abs(dy) * 0.32) return `${num}. Sổ (丨)`;
-  if (dx > 40 && dy > 35) return `${num}. Hất (㇀)`;
-  if (dx < -35 && dy < -35) return `${num}. Phẩy (丿)`;
-  if (dx > 45 && dy < -45) return `${num}. Mác / Chấm dài (㇏)`;
-  return `${num}. Nét ${num}`;
-}
-
-function Hsk2CharacterStrokeBox({
-  detail,
-  speech,
-}: {
-  detail: Hsk1CharacterBreakdown;
-  speech: ReturnType<typeof useChineseSpeech>;
-}) {
-  const [strokeData, setStrokeData] = useState<HanziStrokeJson | null>(() => hsk2StrokeCache.get(detail.character) ?? null);
-  const [activeStep, setActiveStep] = useState<number>(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  useEffect(() => {
-    setActiveStep(0);
-    setIsAnimating(false);
-    const cached = hsk2StrokeCache.get(detail.character);
-    if (cached !== undefined) {
-      setStrokeData(cached);
-      return;
-    }
-    let cancelled = false;
-    fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(detail.character)}.json`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json: HanziStrokeJson | null) => {
-        if (cancelled) return;
-        const valid = json && Array.isArray(json.strokes) ? json : null;
-        hsk2StrokeCache.set(detail.character, valid);
-        setStrokeData(valid);
-      })
-      .catch(() => {
-        if (!cancelled) {
-          hsk2StrokeCache.set(detail.character, null);
-          setStrokeData(null);
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [detail.character]);
-
-  const totalStrokes = strokeData?.strokes.length ?? detail.strokes;
-  const resolvedStrokeNames = (() => {
-    if (!strokeData) return detail.strokeNamesVi;
-    if (detail.strokeNamesVi.length === strokeData.strokes.length) return detail.strokeNamesVi;
-    return strokeData.strokes.map((_, idx) => inferVietnameseStrokeName(strokeData.medians?.[idx], idx));
-  })();
-
-  useEffect(() => {
-    if (!isAnimating) return;
-    const timer = window.setInterval(() => {
-      setActiveStep((prev) => {
-        if (prev + 1 >= totalStrokes) {
-          setIsAnimating(false);
-          return totalStrokes - 1;
-        }
-        return prev + 1;
-      });
-    }, 620);
-    return () => window.clearInterval(timer);
-  }, [isAnimating, totalStrokes]);
-
-  const handleAnimate = () => {
-    setActiveStep(0);
-    setIsAnimating(true);
-  };
-
-  return (
-    <article className="tb-char-analysis-card">
-      <div className="tb-char-grid-col">
-        <div className="tb-mi-grid" aria-label={`Ô Mễ hướng dẫn viết chữ ${detail.character}`}>
-          <svg viewBox="0 0 1024 1024" className="tb-mi-svg" role="img" aria-label={`Nét chữ ${detail.character}`}>
-            <line x1="0" y1="512" x2="1024" y2="512" stroke="#f0b6a6" strokeDasharray="18 14" strokeWidth="4" />
-            <line x1="512" y1="0" x2="512" y2="1024" stroke="#f0b6a6" strokeDasharray="18 14" strokeWidth="4" />
-            <line x1="0" y1="0" x2="1024" y2="1024" stroke="#f5cfc4" strokeDasharray="14 14" strokeWidth="3" />
-            <line x1="1024" y1="0" x2="0" y2="1024" stroke="#f5cfc4" strokeDasharray="14 14" strokeWidth="3" />
-            {strokeData ? (
-              <g transform="scale(1, -1) translate(0, -900)">
-                {strokeData.strokes.map((pathD, idx) => {
-                  const isActive = idx === activeStep;
-                  const isDone = idx < activeStep;
-                  const fill = isActive ? '#dc2626' : isDone ? '#1e293b' : '#e2e8f0';
-                  return <path key={idx} d={pathD} fill={fill} />;
-                })}
-                {strokeData.medians?.[activeStep]?.[0] && (
-                  <circle
-                    cx={strokeData.medians[activeStep][0][0]}
-                    cy={strokeData.medians[activeStep][0][1]}
-                    r={32}
-                    fill="#fef08a"
-                    stroke="#b91c1c"
-                    strokeWidth={12}
-                  />
-                )}
-              </g>
-            ) : (
-              <text
-                x="512"
-                y="700"
-                textAnchor="middle"
-                fontSize="660"
-                fill="#1e293b"
-                fontFamily="'Noto Serif SC', 'Kaiti SC', serif"
-              >
-                {detail.character}
-              </text>
-            )}
-          </svg>
-        </div>
-
-        <div className="tb-char-stroke-controls">
-          <button type="button" className="tb-stroke-btn is-primary" onClick={handleAnimate}>
-            <Icon name="play" size={13} />
-            <span>{isAnimating ? 'Đang viết…' : 'Viết từng nét'}</span>
-          </button>
-          <button
-            type="button"
-            className="tb-stroke-btn"
-            onClick={() => {
-              setIsAnimating(false);
-              setActiveStep((prev) => Math.max(0, prev - 1));
-            }}
-            disabled={activeStep <= 0}
-          >
-            ← Nét trước
-          </button>
-          <button
-            type="button"
-            className="tb-stroke-btn"
-            onClick={() => {
-              setIsAnimating(false);
-              setActiveStep((prev) => Math.min(totalStrokes - 1, prev + 1));
-            }}
-            disabled={activeStep >= totalStrokes - 1}
-          >
-            Nét sau →
-          </button>
-        </div>
-        <p className="tb-char-step-caption">
-          Nét <strong>{activeStep + 1}/{totalStrokes}</strong>:{' '}
-          <span>{resolvedStrokeNames[activeStep] ?? `Nét ${activeStep + 1}`}</span>
-        </p>
-      </div>
-
-      <div className="tb-char-info-col">
-        <div className="tb-char-title-bar">
-          <div>
-            <span className="tb-char-badge">Phân tích chữ Hán</span>
-            <h4 className="tb-char-heading">
-              <span lang="zh-CN" className="tb-char-big">
-                {detail.character}
-              </span>
-              <span className="tb-char-pinyin">{detail.pinyin}</span>
-              <span className="tb-char-meaning">“{detail.meaningVi}”</span>
-            </h4>
-          </div>
-          <SpeakButton
-            speech={speech}
-            text={detail.character}
-            pinyin={detail.pinyin}
-            speakKey={`hsk2-char-${detail.character}`}
-            label={`Nghe phát âm chữ ${detail.character}`}
-          />
-        </div>
-
-        <div className="tb-char-meta-grid">
-          <div className="tb-char-meta-box">
-            <span className="tb-meta-label">Bộ thủ cấu thành</span>
-            <strong className="tb-meta-val" lang="zh-CN">
-              {detail.radical} · {detail.radicalNameVi}
-            </strong>
-            <small>{detail.radicalMeaningVi}</small>
-          </div>
-          <div className="tb-char-meta-box">
-            <span className="tb-meta-label">Cấu tạo &amp; Chiết tự</span>
-            <strong className="tb-meta-val" lang="zh-CN">
-              {detail.components}
-            </strong>
-            <small>{detail.structureVi} · {totalStrokes} nét</small>
-          </div>
-        </div>
-
-        <div className="tb-stroke-steps-box">
-          <span className="tb-meta-label">Các nét theo thứ tự bút thuận ({totalStrokes} nét — bấm vào từng nét để xem trên Ô Mễ):</span>
-          <div className="tb-stroke-pills">
-            {resolvedStrokeNames.map((sName, idx) => (
-              <button
-                key={idx}
-                type="button"
-                className={`tb-stroke-pill${activeStep === idx ? ' is-active' : ''}`}
-                onClick={() => {
-                  setIsAnimating(false);
-                  setActiveStep(idx);
-                }}
-              >
-                {sName}
-              </button>
-            ))}
-          </div>
-          <p className="tb-writing-guide">
-            <strong>Cách viết:</strong> {detail.writingOrderVi}
-          </p>
-        </div>
-
-        <div className="tb-char-mnemonic">
-          <Icon name="bulb" size={16} />
-          <div>
-            <strong>Mẹo nhớ chữ {detail.character}:</strong> {detail.memoryTipVi}
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export default function Hsk2LessonSlides({
   bundle,
+  warmup,
   courseSlug = 'hsk-2',
 }: {
   bundle: Hsk2LessonBundle;
+  warmup: WarmupData;
   courseSlug?: string;
 }) {
   const { meta, speakers, objectives, textSlides, vocabulary, cultureBonus, quiz, slideMeta, tipAvatarCrop } = bundle;
@@ -763,6 +494,8 @@ export default function Hsk2LessonSlides({
                 ))}
               </ul>
             </section>
+            <LessonWarmup exercises={warmup} speech={speech} showPinyin={showPinyin}
+              showMeaning={showMeaning} stopTrack={stopOfficialAudio} />
           </>
         )}
 
@@ -1092,7 +825,7 @@ export default function Hsk2LessonSlides({
           </h3>
           <div className="tb-char-analysis-list">
             {word.characters.map((charDetail, idx) => (
-              <Hsk2CharacterStrokeBox key={`${charDetail.character}-${idx}`} detail={charDetail} speech={speech} />
+              <CharacterStrokeBox key={`${charDetail.character}-${idx}`} detail={charDetail} speech={speech} />
             ))}
           </div>
         </div>
@@ -1464,7 +1197,7 @@ export default function Hsk2LessonSlides({
                   <span className="lx-step-dot">
                     {isDone && !isCurrent ? <Icon name="check" size={13} strokeWidth={2.4} /> : idx + 1}
                   </span>
-                  <span className="lx-step-label">{item.title}</span>
+                  <span className="lx-step-label" title={item.title}>{idx === 0 ? 'Khởi động & Bài khóa 1' : item.title}</span>
                 </button>
               </li>
             );

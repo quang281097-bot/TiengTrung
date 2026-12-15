@@ -13,6 +13,9 @@ import styles from './LifeGame.module.css';
 const shortcuts = ['A', 'B', 'C', 'D'];
 const scenes = chapters.flatMap((chapter, chapterIndex) =>
   chapter.moments.map(({ action }, step) => ({ action, chapterIndex, step })));
+const levelGroups = ['Làm quen', 'Sơ cấp', 'Trung cấp', 'Nâng cao'];
+const levelsPerGroup = 5;
+const firstLevelTitle = 'Một ngày của Nhất Tuyết';
 
 type Phase = 'intro' | 'alarm' | 'playing' | 'list' | 'travelling' | 'market' | 'reward' | 'review';
 
@@ -41,16 +44,42 @@ function Dialogue({ phrase, highlight, onReplay, speaking, translated, pinyin = 
   );
 }
 
-function Welcome({ guided, setGuided, start }: {
+function LevelMenu({ guided, setGuided, start }: {
   guided: boolean;
   setGuided: (guided: boolean) => void;
   start: () => void;
 }) {
   return (
-    <section className={styles.welcome}>
-      <h1><span lang="zh-CN">我的中文生活</span>Cuộc sống<br />tiếng Trung của tôi</h1>
-      <p>Cùng Nhất Tuyết học tiếng Trung qua {scenes.length} hoạt động từ sáng đến tối.</p>
-      <div className={styles.modes} role="group" aria-label="Độ khó">
+    <section className={styles.levelMenu} aria-labelledby="level-heading">
+      <header className={styles.levelHeading}>
+        <h2 id="level-heading">Chọn màn</h2>
+        <span><Icon name="lock" size={15} strokeWidth={2.3} /> Sắp ra mắt</span>
+      </header>
+      {levelGroups.map((group, index) => (
+        <div key={group} role="group" aria-label={group}>
+          <div className={styles.tier}>
+            <span aria-hidden="true">
+              {levelGroups.map((name, i) => <i key={name} data-filled={i <= index} />)}
+            </span>
+            {group}
+          </div>
+          <div className={styles.levels}>
+            {Array.from({ length: levelsPerGroup }, (_, i) => {
+              const level = index * levelsPerGroup + i + 1;
+              const playable = level === 1;
+              const label = `Màn ${level} · ${playable ? firstLevelTitle : 'Sắp ra mắt'}`;
+              return (
+                <button key={level} type="button" disabled={!playable} aria-label={label} title={label}
+                  onClick={playable ? start : undefined}>
+                  <Icon name={playable ? 'play' : 'lock'} size={16} strokeWidth={2.3} />
+                  {level}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <div className={styles.modes} role="group" aria-label="Chế độ chơi">
         <button type="button" aria-pressed={guided} onClick={() => setGuided(true)}>Cơ bản</button>
         <button type="button" aria-pressed={!guided} onClick={() => setGuided(false)}>Thử thách</button>
       </div>
@@ -64,7 +93,7 @@ function Welcome({ guided, setGuided, start }: {
   );
 }
 
-export default function LifeGame({ isAdmin }: { isAdmin: boolean }) {
+export default function LifeGame({ isAdmin, onExit }: { isAdmin: boolean; onExit?: () => void }) {
   const [phase, setPhase] = useState<Phase>('intro');
   const [previewId, setPreviewId] = useState(0);
   const [guided, setGuided] = useState(true);
@@ -281,17 +310,25 @@ export default function LifeGame({ isAdmin }: { isAdmin: boolean }) {
   return (
     <main className={styles.game}>
       <header className={styles.toolbar}>
-        <Link href="/" className={styles.tool} aria-label="Về trang chủ">
-          <Icon name="arrow-left" size={19} strokeWidth={2.4} /> Trang chủ
-        </Link>
+        {intro && onExit ? (
+          <button type="button" className={styles.tool} onClick={onExit}><Icon name="arrow-left" size={19} /> Hành trình</button>
+        ) : intro ? (
+          <Link href="/" className={styles.tool} aria-label="Về trang chủ">
+            <Icon name="arrow-left" size={19} strokeWidth={2.4} /> Trang chủ
+          </Link>
+        ) : (
+          <button type="button" className={styles.tool} onClick={returnToMenu} title="Về menu chọn màn">
+            <Icon name="arrow-left" size={19} strokeWidth={2.4} /> Chọn màn
+          </button>
+        )}
         {isAdmin && (
-          <div className={styles.adminTools} role="group" aria-label="Kiểm tra màn chơi">
+          <div className={styles.adminTools} role="group" aria-label="Kiểm tra cảnh trong màn 1">
             <strong>Admin</strong>
-            <select aria-label="Chọn màn" value="" onChange={event => {
+            <select aria-label="Chọn cảnh" value="" onChange={event => {
               jumpTo(event.currentTarget.value);
               event.currentTarget.blur();
             }}>
-              <option value="" disabled>Chọn màn</option>
+              <option value="" disabled>Chọn cảnh</option>
               {!intro && <option value="menu">Về menu chính</option>}
               {chapters.map((group, index) => (
                 <optgroup key={group.title.text} label={`Chương ${index + 1} · ${group.title.vi}`}>
@@ -313,7 +350,7 @@ export default function LifeGame({ isAdmin }: { isAdmin: boolean }) {
                 else if (nextScene) jumpTo(nextScene.action);
                 else returnToMenu();
               }}>
-                {canSkipRide ? 'Đến quầy' : nextScene ? 'Qua màn' : 'Về menu'}
+                {canSkipRide ? 'Đến quầy' : nextScene ? 'Qua cảnh' : 'Về menu'}
                 <Icon name="arrow-right" size={17} />
               </button>
             )}
@@ -341,12 +378,24 @@ export default function LifeGame({ isAdmin }: { isAdmin: boolean }) {
         )}
 
         <div className={styles.scene}>
+          {intro && (
+            <h1 className={styles.gameTitle}><span lang="zh-CN">我的中文生活</span>Cuộc sống tiếng Trung của tôi</h1>
+          )}
           <div className={styles.frame}>
-            <World key={`${moment.action}-${previewId}`} moment={moment} intro={intro} asleep={intro || phase === 'alarm'}
+            <World key={intro ? 'intro' : `${moment.action}-${previewId}`} moment={moment} intro={intro} asleep={intro || phase === 'alarm'}
               preview={preview}
               success={success} travelling={travelling} mistakes={shop?.mistakes ?? mistakes}
               stand={shop && (phase === 'market' || success) && <FruitStand shop={shop} onPick={pick} />} />
           </div>
+          {intro && (
+            <div className={styles.levelInfo}>
+              <strong>Màn 1</strong>
+              <div>
+                <h2>{firstLevelTitle}</h2>
+                <p>{chapters.length} chương · {scenes.length} hoạt động</p>
+              </div>
+            </div>
+          )}
           {phase === 'alarm' && <div className={styles.waiting} />}
           {!intro && phase !== 'alarm' && (
             <Dialogue phrase={line} highlight={keyword} translated={translated} pinyin={translated || guided}
@@ -355,7 +404,7 @@ export default function LifeGame({ isAdmin }: { isAdmin: boolean }) {
         </div>
 
         {intro ? (
-          <Welcome guided={guided} setGuided={setGuided} start={startGame} />
+          <LevelMenu guided={guided} setGuided={setGuided} start={startGame} />
         ) : reviewing ? (
           <section className={styles.summary}>
             <h2>{preview ? `Xem thử chương ${chapterIndex + 1}`

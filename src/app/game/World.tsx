@@ -172,13 +172,23 @@ type WorldProps = {
   travelling: boolean;
   mistakes: number;
   stand?: ReactNode;
+  activity?: string;
+  campaign?: boolean;
+  taskPose?: number;
 };
 
-export default function World({ moment, preview, intro, asleep, success, travelling, mistakes, stand }: WorldProps) {
+const extraMoves: Record<string, Frame[]> = {
+  stretch: [[0,'pajamas',32,84],[180,'stretch',32,82],[1250,'pajamas',32,84]],
+  comb: [[0,'slippers',56,88],[200,'reach',57,86],[480,'wash',57,86],[1000,'reach',57,86],[1450,'slippers',57,88]],
+  leave: [[0,'dressed',36,88],[120,'walk',52,88],[410,'walk',70,88],[710,'walk',87,88],[1000,'dressed',93,88]],
+  lock: [[0,'dressed',90,88],[270,'reach',92,86],[1050,'dressed',90,88]],
+};
+
+export default function World({ moment, preview, intro, asleep, success, travelling, mistakes, stand, activity, campaign, taskPose }: WorldProps) {
   const { action, time, trip } = moment;
-  const arrived = (success || !!stand) && !travelling;
+  const arrived = (success || (!!stand && !campaign)) && !travelling;
   const place = trip && !arrived ? trip.from : moment.place;
-  const sequence = sequences[action];
+  const sequence = (activity && extraMoves[activity]) || sequences[action];
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -188,11 +198,11 @@ export default function World({ moment, preview, intro, asleep, success, travell
   }, [sequence, arrived]);
 
   const frame: Frame = asleep ? [0, 'asleep', 21, 57]
-    : action === 'shop' && !arrived ? sequences.chat[0] : sequence[index];
+    : action === 'shop' && !arrived ? sequences.chat[0] : sequence[index] || sequence[0];
   const [at, pose] = frame;
   const night = action === 'sleep';
   const evening = action === 'eat' || action === 'cook';
-  const chatting = action === 'chat' || (action === 'shop' && !arrived);
+  const chatting = action === 'chat' || (!campaign && action === 'shop' && !arrived);
   const cooking = action === 'cook' && at >= 780;
   const ringing = !intro && (action === 'wake' || (action === 'alarm' && at < 650));
 
@@ -203,16 +213,22 @@ export default function World({ moment, preview, intro, asleep, success, travell
         {chatting && <Character frame={[0, 'friend', 64, 87]} />}
         {chatting && at > 0 && <Item action="chat" className={styles.conversation} />}
         {cooking && <div className={styles.steam}><i /><i /><i /></div>}
-        <Character frame={frame} mistakes={success ? 0 : mistakes} />
+        {taskPose === undefined ? <Character frame={frame} mistakes={success ? 0 : mistakes} /> :
+          <div className={styles.atWork} data-moving={success}
+            style={{ left: taskPose < 4 && taskPose !== 0 ? '44%' : '22%' }}>
+            <div key={taskPose} className={styles.dailyPose} style={{
+              backgroundPosition: `${taskPose%4*100/3}% ${Math.floor(taskPose/4)*50}%`,
+            }} />
+          </div>}
         {action === 'change' && at === 1150 && <span className={styles.sparkle}>✦</span>}
         {place === 'bedroom' && !night && <div className={styles.motes}><i /><i /><i /><i /></div>}
       </div>
       {trip && !arrived && <BusRide trip={trip} moving={travelling} />}
       {stand}
-      <div className={styles.time} aria-hidden="true">
+      {!intro && !campaign && <div className={styles.time} aria-hidden="true">
         {night ? <span>☾</span> : <Item action="wake" />}
         {time}
-      </div>
+      </div>}
       {success && !preview && <div className={styles.earned} aria-hidden="true">+10 XP</div>}
     </div>
   );

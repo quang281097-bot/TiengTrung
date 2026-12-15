@@ -27,6 +27,14 @@
 }
 
 .world[data-place="bedroom"] { background-image: url('/game/bedroom.webp'); }
+.world:is([data-place="living"], [data-place="tea"], [data-place="restaurant"], [data-place="store"]) {
+  background-image: url('/game/neighborhood.webp');
+  background-size: 200% 200%;
+}
+.world[data-place="living"] { background-position: top left; }
+.world[data-place="tea"] { background-position: top right; }
+.world[data-place="restaurant"] { background-position: bottom left; }
+.world[data-place="store"] { background-position: bottom right; }
 .world[data-place="market"] {
   background-image: url('/game/market.webp');
   background-size: 127% auto;
@@ -188,6 +196,14 @@
   left: 23.5%;
   filter: blur(.3cqw);
 }
+.atWork { position:absolute; z-index:3; width:25%; bottom:9%; }
+.dailyPose {
+  aspect-ratio:3/4;
+  background:url('/game/workday.webp') no-repeat 0 0/400% 300%;
+  transform-origin:50% 95%;
+  animation:breathe 2.6s ease-in-out infinite;
+}
+.atWork[data-moving="true"] .dailyPose { animation:stir .58s ease-in-out infinite alternate; }
 .hero, .extra {
   position: relative;
   aspect-ratio: 3 / 4;

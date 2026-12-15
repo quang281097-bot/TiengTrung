@@ -1,0 +1,428 @@
+import { fruits } from '../shopping';
+import { sequence } from './career';
+import { rooms } from './home';
+import { clamp, level, money, pick, skill, step, word, type Counts, type Game, type Step } from './model';
+import { total } from './wallet';
+
+const sections = [
+  '蔬菜区|Rau củ',
+  '蛋奶区|Trứng và sữa',
+  '粮油区|Gạo và dầu',
+  '肉类区|Thịt',
+  '饮料区|Đồ uống',
+  '水果区|Trái cây',
+  '日用品区|Đồ dùng',
+];
+// Name, unit cost in jiao, aisle, measure word
+const catalog: [string, number, number, string][] = [
+  ['西红柿|Cà chua', 25, 0, '个'],
+  ['鸡蛋|Trứng', 15, 1, '个'],
+  ['葱|Hành lá', 10, 0, '根'],
+  ['油|Dầu ăn', 38, 2, '瓶'],
+  ['盐|Muối', 12, 2, '包'],
+  ['面条|Mì', 40, 2, '包'],
+  ['青菜|Rau xanh', 25, 0, '把'],
+  ['米饭|Cơm', 30, 2, '碗'],
+  ['蒜|Tỏi', 10, 0, '头'],
+  ['土豆|Khoai tây', 20, 0, '个'],
+  ['青椒|Ớt xanh', 22, 0, '个'],
+  ['猪肉|Thịt heo', 100, 3, '份'],
+  ['鸡翅|Cánh gà', 120, 3, '份'],
+  ['可乐|Cola', 33, 4, '瓶'],
+  ['姜|Gừng', 10, 0, '块'],
+  ['豆腐|Đậu phụ', 30, 1, '块'],
+  ['五花肉|Ba chỉ', 145, 3, '份'],
+  ['糖|Đường', 20, 2, '包'],
+  ['生抽|Xì dầu', 40, 2, '瓶'],
+  ['饺子皮|Vỏ sủi cảo', 45, 2, '包'],
+  ['肉馅|Thịt xay', 90, 3, '份'],
+  ['白菜|Cải thảo', 30, 0, '棵'],
+  ['牛肉|Thịt bò', 180, 3, '份'],
+  ['调味料|Gia vị', 25, 2, '包'],
+  ['蘑菇|Nấm', 40, 0, '份'],
+  ['水|Nước', 10, 4, '瓶'],
+  ['牙膏|Kem đánh răng', 50, 6, '支'],
+  ...fruits.map((f, i): [string, number, number, string] => [
+    f.text + '|' + f.vi,
+    20 + i * 5,
+    5,
+    ['个', '根', '串', '个', '个', '颗'][i],
+  ]),
+];
+export const goods = Object.fromEntries(
+  catalog.map(([name, price, section, unit], tile) => [
+    word(name).text,
+    { name, price, section, unit, tile },
+  ]),
+);
+export const cost = (items: Counts) =>
+  Object.entries(items).reduce((sum, [k, n]) => sum + goods[k].price * n, 0);
+type Recipe = [number, string, Counts, string[]];
+const egg = '打鸡蛋|Đập trứng',
+  stir = '搅拌|Khuấy đều',
+  wash = '洗菜|Rửa rau',
+  cut = '切菜|Thái rau',
+  hot = '开火|Bật bếp',
+  oil = '倒油|Cho dầu',
+  fry = '翻炒|Đảo đều',
+  boil = '烧水|Đun nước',
+  salt = '加盐|Nêm muối',
+  off = '关火|Tắt bếp',
+  serve = '装盘|Dọn ra đĩa';
+export const dishes: Recipe[] = [
+  [1, '煎鸡蛋|Trứng ốp la', { 鸡蛋: 1, 油: 1, 盐: 1 }, [hot, oil, egg, '煎鸡蛋|Chiên trứng', salt]],
+  [
+    1,
+    '鸡蛋面|Mì trứng',
+    { 鸡蛋: 1, 面条: 1, 青菜: 1 },
+    [wash, boil, '下面条|Thả mì', egg, '放青菜|Thêm rau'],
+  ],
+  [
+    2,
+    '西红柿炒鸡蛋|Cà chua xào trứng',
+    { 西红柿: 2, 鸡蛋: 3, 葱: 1, 油: 2, 盐: 1 },
+    [
+      '洗西红柿|Rửa cà chua',
+      '切西红柿|Thái cà chua',
+      '把三个鸡蛋打进碗里|Đập ba trứng vào bát',
+      stir,
+      '切葱|Thái hành',
+      hot,
+      oil,
+      '倒入蛋液|Đổ trứng',
+      '炒鸡蛋|Đảo trứng',
+      '盛出鸡蛋|Trút trứng ra',
+      oil,
+      '放西红柿|Cho cà chua vào',
+      fry,
+      '放回鸡蛋|Cho lại trứng',
+      salt,
+      '撒葱花|Rắc hành',
+    ],
+  ],
+  [
+    2,
+    '蛋炒饭|Cơm rang trứng',
+    { 米饭: 1, 鸡蛋: 2, 葱: 1, 油: 1 },
+    [egg, stir, hot, oil, '炒鸡蛋|Đảo trứng', '放米饭|Thêm cơm', fry, '撒葱花|Rắc hành'],
+  ],
+  [
+    2,
+    '炒青菜|Rau xào',
+    { 青菜: 1, 蒜: 1, 油: 1 },
+    [wash, cut, hot, oil, '放蒜|Thêm tỏi', '放青菜|Thêm rau', fry],
+  ],
+  [
+    3,
+    '西红柿鸡蛋汤|Canh cà chua trứng',
+    { 西红柿: 1, 鸡蛋: 1, 水: 1 },
+    [wash, cut, egg, boil, '放西红柿|Cho cà chua', '倒入蛋液|Đổ trứng'],
+  ],
+  [
+    3,
+    '炒土豆丝|Khoai tây xào sợi',
+    { 土豆: 2, 青椒: 1, 油: 1 },
+    [wash, '切丝|Thái sợi', hot, oil, '放土豆丝|Thêm khoai tây', '放青椒|Thêm ớt', fry],
+  ],
+  [
+    3,
+    '青椒炒肉|Thịt xào ớt',
+    { 猪肉: 1, 青椒: 1, 蒜: 1, 油: 1 },
+    [wash, cut, '切肉|Thái thịt', hot, oil, '炒肉|Xào thịt', '放青椒和蒜|Thêm ớt và tỏi', fry],
+  ],
+  [
+    4,
+    '可乐鸡翅|Cánh gà om cola',
+    { 鸡翅: 1, 可乐: 1, 姜: 1 },
+    ['切姜|Thái gừng', hot, '煎鸡翅|Chiên cánh gà', '放姜|Thêm gừng', '倒可乐|Đổ cola', '小火炖|Om nhỏ lửa'],
+  ],
+  [
+    4,
+    '红烧肉|Thịt kho',
+    { 五花肉: 1, 糖: 1, 生抽: 1 },
+    ['切肉|Thái thịt', hot, '炒糖色|Thắng đường', '放肉|Cho thịt', '加生抽|Thêm xì dầu', '小火炖|Om nhỏ lửa'],
+  ],
+  [
+    5,
+    '饺子|Sủi cảo',
+    { 饺子皮: 1, 肉馅: 1, 白菜: 1 },
+    [wash, cut, '拌馅|Trộn nhân', '包饺子|Gói sủi cảo', boil, '煮饺子|Luộc sủi cảo'],
+  ],
+  [5, '牛肉面|Mì bò', { 牛肉: 1, 面条: 1 }, ['切牛肉|Thái thịt bò', boil, '炖牛肉|Hầm bò', '下面条|Thả mì']],
+  [
+    6,
+    '麻婆豆腐|Đậu phụ Tứ Xuyên',
+    { 豆腐: 1, 肉馅: 1, 调味料: 1 },
+    [
+      '切豆腐|Thái đậu',
+      hot,
+      '炒肉末|Xào thịt băm',
+      '放豆腐|Cho đậu',
+      '加调味料|Thêm gia vị',
+      '小火炖|Om nhỏ lửa',
+    ],
+  ],
+  [
+    6,
+    '火锅|Lẩu',
+    { 牛肉: 1, 青菜: 1, 豆腐: 1, 蘑菇: 1 },
+    [
+      wash,
+      cut,
+      '切牛肉|Thái thịt bò',
+      boil,
+      '放蘑菇和豆腐|Thêm nấm và đậu',
+      '涮牛肉|Nhúng bò',
+      '放青菜|Thêm rau',
+    ],
+  ],
+  [
+    7,
+    '煎鸡蛋和炒青菜|Trứng ốp la và rau xào',
+    { 鸡蛋: 1, 盐: 1, 油: 2, 青菜: 1, 蒜: 1 },
+    [
+      wash,
+      cut,
+      hot,
+      oil,
+      egg,
+      '煎鸡蛋|Chiên trứng',
+      '另起一锅|Bật bếp thứ hai',
+      oil,
+      '放蒜|Thêm tỏi',
+      '放青菜|Thêm rau',
+      salt,
+      fry,
+      '盛出鸡蛋|Dọn trứng ra đĩa',
+    ],
+  ],
+  [
+    8,
+    '小美的牛肉面|Mì bò Tiểu Mỹ đặt',
+    { 牛肉: 1, 面条: 1, 葱: 1, 青菜: 1 },
+    [
+      wash,
+      '切牛肉|Thái thịt bò',
+      '切葱|Thái hành',
+      boil,
+      '炖牛肉|Hầm thịt bò',
+      '下面条|Thả mì',
+      '放青菜|Thêm rau',
+      '撒葱花|Rắc hành',
+    ],
+  ],
+];
+export const recipe = (g: Game) => dishes.find((d) => word(d[1]).text === g.recipe);
+export function missing(g: Game, needs: Counts) {
+  const list: Counts = {};
+  for (const [k, n] of Object.entries(needs)) if ((g.fridge[k] || 0) < n) list[k] = n - (g.fridge[k] || 0);
+  return list;
+}
+export function plan(g: Game, i: number) {
+  if (g.at !== 'home' || g.bill || g.queue.length || level(g) < 3 || g.today.shopping) return;
+  if (i === -1) {
+    const pool = [...fruits];
+    g.list = {};
+    g.recipe = '';
+    for (let n = 0; n < 3; n++) g.list[pool.splice(pick(g, pool.length), 1)[0].text] = 1;
+  } else {
+    const d = dishes[i];
+    if (!d || skill(g.cooking) < d[0]) return;
+    g.recipe = word(d[1]).text;
+    g.list = missing(g, d[2]);
+  }
+  if (g.bag.needPaste) g.list.牙膏 = 1;
+  g.cart = {};
+}
+const vendor: Partial<Step> = { room: 'market', art: 'shop', type: 'object', speaker: '张阿姨' };
+export function shop(g: Game) {
+  if (
+    g.at !== 'market' ||
+    g.queue.length ||
+    g.today.shopping ||
+    !Object.keys(g.list).length ||
+    cost(g.list) > total(g.wallet)
+  )
+    return;
+  for (const [k, n] of Object.entries(g.list)) {
+    const { section, unit, name, price } = goods[k];
+    const qty = ['', '一', '两', '三', '四'][n] + unit;
+    const ask = '请拿' + qty + k + '。|Hãy lấy ' + n + ' ' + word(name).vi.toLowerCase() + '.';
+    if (k === '鸡蛋')
+      g.queue.push(
+        step(
+          'ask-eggs',
+          '需要帮忙吗？|Bạn cần giúp không?',
+          '请问，鸡蛋在哪儿？|Trứng ở đâu ạ?',
+          ['你叫什么名字？|Bạn tên gì?', '几点了？|Mấy giờ rồi?'],
+          { ...vendor, speaker: 'Nhất Tuyết', type: 'talk' },
+        ),
+      );
+    g.queue.push(
+      step(
+        'aisle-' + k,
+        k === '鸡蛋'
+          ? '鸡蛋在牛奶旁边。|Trứng bên cạnh sữa.'
+          : '我要买' + k + '，应该去哪儿？|Muốn mua ' + word(name).vi.toLowerCase() + ' thì tới khu nào?',
+        sections[section],
+        sections.filter((_, i) => i !== section).slice(0, 3),
+        vendor,
+      ),
+      step(
+        'pick-' + k,
+        ask,
+        name,
+        catalog
+          .filter(([p, , a]) => p !== name && (section === 5 ? a === 5 : a !== 5))
+          .slice(0, section === 5 ? 5 : 3)
+          .map((a) => a[0]),
+        vendor,
+      ),
+      step(
+        'qty-' + k,
+        ask,
+        qty + '|' + n,
+        ['一', '两', '三', '四'].map((c, i) => c + unit + '|' + (i + 1)),
+        { ...vendor, type: 'quantity', effect: 'cart', value: k },
+      ),
+    );
+    if (level(g) >= 5 && Object.keys(g.list)[0] === k) {
+      const tag = (v: number) => v / 10 + '元|' + money(v);
+      g.queue.push(
+        step(
+          'price',
+          '买最便宜的。|Chọn giá rẻ nhất.',
+          tag(price),
+          [tag(price + 10), tag(price + 20)],
+          vendor,
+        ),
+      );
+    }
+  }
+  g.queue.push(
+    step(
+      'checkout',
+      '还需要别的吗？|Bạn cần gì nữa không?',
+      '不用了，请结账。|Không, xin tính tiền.',
+      ['请坐。|Mời ngồi.', '我去上班。|Tôi đi làm.'],
+      { ...vendor, type: 'talk', effect: 'checkout' },
+    ),
+  );
+}
+export function cook(g: Game) {
+  const d = recipe(g);
+  if (
+    !d ||
+    level(g) < 4 ||
+    skill(g.cooking) < d[0] ||
+    g.at !== 'home' ||
+    g.queue.length ||
+    g.today.cooking ||
+    Object.keys(missing(g, d[2])).length
+  )
+    return;
+  g.today.startErrors = g.today.wrong;
+  const steps = sequence(g.recipe, d[3].concat(off, serve), {
+    room: 'kitchen',
+    art: 'cook',
+    speaker: g.recipe,
+  });
+  const k = skill(g.cooking);
+  g.prepared = [];
+  const props: Partial<Step> = { room: 'kitchen', art: 'cook', type: 'object' };
+  if (d[0] === 8)
+    g.queue.push(
+      step(
+        'guest-request',
+        '我想吃牛肉面，加点儿葱。|Tớ muốn mì bò thêm ít hành lá.',
+        '葱|Hành lá',
+        ['辣椒|Ớt', '姜|Gừng'],
+        { ...props, speaker: '小美', type: 'talk' },
+      ),
+    );
+  const main = Object.keys(d[2])[0];
+  g.queue.push(
+    step(
+      'ingredient-' + main,
+      '请先准备' + main + '。|Hãy lấy ' + word(goods[main].name).vi.toLowerCase() + ' trước.',
+      goods[main].name,
+      catalog
+        .map((c) => c[0])
+        .filter((n) => n !== goods[main].name)
+        .slice(0, 3),
+      props,
+    ),
+  );
+  const tools: Record<string, [string, string, string]> = {
+    洗西红柿: ['水槽', '洗好的西红柿', 'Rửa cà chua ở đâu?'],
+    切西红柿: ['菜刀', '切好的西红柿', 'Dùng gì để cắt cà chua?'],
+    把三个鸡蛋打进碗里: ['碗', '蛋液', 'Đập ba trứng vào đâu?'],
+    搅拌: ['筷子', '打好的蛋液', 'Dùng gì đánh trứng?'],
+    切葱: ['菜板', '葱花', 'Thái hành trên bề mặt nào?'],
+    开火: ['炉灶', '', 'Bật bếp ở đâu?'],
+  };
+  for (const s of steps) {
+    if (k >= 4) s.cue = k === 4 ? 'listen' : 'memory';
+    const tool = tools[s.answer];
+    if (tool) {
+      const [name, prepared, question] = tool;
+      const items = rooms.kitchen!,
+        item = items.find((t) => word(t).text === name)!;
+      g.queue.push(
+        step(
+          'tool-' + s.id,
+          s.answer + '，需要什么？|' + question,
+          item,
+          items.filter((t) => t !== item).slice(0, 2),
+          props,
+        ),
+      );
+      if (prepared) {
+        s.effect = 'prep';
+        s.value = prepared;
+      }
+    }
+    g.queue.push(s);
+    if (s.answer === '开火' && k >= 3)
+      g.queue.push(
+        step(
+          'heat',
+          '火太大了，调小一点儿。|Lửa lớn quá, chỉnh nhỏ lại.',
+          '小火|Lửa nhỏ',
+          ['大火|Lửa lớn', '关火|Tắt bếp'],
+          { ...props, type: 'sequence' },
+        ),
+      );
+  }
+  g.queue.push(
+    step('dinner', '饭做好了！|Cơm xong rồi!', '吃饭|Ăn cơm', ['睡觉|Đi ngủ', '出门|Ra ngoài'], {
+      room: 'kitchen',
+      art: 'eat',
+      effect: 'cook',
+    }),
+  );
+}
+export function eat(g: Game) {
+  const d = recipe(g);
+  if (!d || g.today.cooking || Object.keys(missing(g, d[2])).length) return;
+  for (const [k, n] of Object.entries(d[2])) g.fridge[k] -= n;
+  g.today.cooking = true;
+  const score = 100 - Object.values(g.today.penalty).reduce((sum, n) => sum + n, 0);
+  const stars = (g.today.rating = Math.max(1, Math.ceil(score / 20)));
+  g.fullness = clamp(g.fullness + 35 + 13 * stars);
+  g.mood = clamp(g.mood + stars * 2);
+  g.energy = clamp(g.energy + 5 * stars);
+  g.cooking += stars >= 4 ? 2 : 1;
+  if (d[0] === 8) g.friends['小美'] = (g.friends['小美'] || 0) + stars;
+  g.feedback =
+    ['还可以。', '再试试！', '不错！', '味道不错！', '非常好吃！'][stars - 1] +
+    ' ' +
+    g.recipe +
+    ' · ' +
+    stars +
+    '/5 sao · ' +
+    score +
+    ' điểm';
+  g.recipe = '';
+  g.prepared = [];
+}
