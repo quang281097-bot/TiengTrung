@@ -1,5 +1,6 @@
 'use client';
 
+import AnswerHint from './AnswerHint';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -233,8 +234,8 @@ export default function Hsk2WorkbookWidget({
           </div>
 
           <div className="tb-wb-trace-grid">
-            {characters.traces.map((tr) => (
-              <div key={tr.char} className="tb-wb-trace-card">
+            {characters.traces.map((tr, index) => (
+              <div key={`${tr.char}-${index}`} className="tb-wb-trace-card">
                 <div className="tb-wb-trace-top">
                   <span className="tb-wb-trace-char" lang="zh-CN">{tr.char}</span>
                   <div>
@@ -248,7 +249,7 @@ export default function Hsk2WorkbookWidget({
                     speech={speech}
                     text={tr.sentenceZh}
                     pinyin={tr.sentencePinyin}
-                    speakKey={`hsk2wb-trace-${data.lessonNumber}-${tr.char}`}
+                  speakKey={`hsk2wb-trace-${data.lessonNumber}-${index}`}
                     label={`Nghe câu mẫu chữ ${tr.char}`}
                     small
                   />
@@ -301,7 +302,7 @@ export default function Hsk2WorkbookWidget({
             <div className="tb-wb-rule-item">
               <p lang="zh-CN"><strong>2. 想一想：</strong>{wordExpansion.thinkQuestionZh}</p>
               <p className="tb-ex-vi">{showMeaning ? wordExpansion.thinkQuestionVi : wordExpansion.thinkQuestionEn}</p>
-              {showMeaning && <p className="tb-ex-vi" style={{ color: '#9a3412' }}>💡 Gợi ý: {wordExpansion.thinkHintVi}</p>}
+              {showMeaning && <AnswerHint>{wordExpansion.thinkHintVi}</AnswerHint>}
             </div>
           </div>
 
@@ -334,7 +335,7 @@ export default function Hsk2WorkbookWidget({
           <p className="tb-ex-instruction" style={{ marginTop: 14 }}>
             <span className="tb-red-square" aria-hidden="true" />
             <strong lang="zh-CN">5. 做一做。</strong>{' '}
-            <span>Complete the sentences using the new expressions above · Điền từ mới (好喝 / 茶杯 / 雨衣) vào chỗ trống:</span>
+            <span>Complete the sentences using the new expressions above · Điền từ mới vào chỗ trống:</span>
           </p>
 
           <div className="tb-wb-fill-list">
@@ -376,13 +377,16 @@ export default function Hsk2WorkbookWidget({
                       </span>
                     )}
                   </div>
-                  {showPinyin && <p className="tb-ex-py" style={{ margin: '2px 0 0' }}>{item.fullPinyin}</p>}
-                  {showMeaning && <p className="tb-ex-vi" style={{ margin: '2px 0 0' }}>{item.meaningVi}</p>}
                   {expSubmitted && (
-                    <span className={`tb-wb-dict-key${isCorrect ? ' is-ok' : ' is-err'}`} style={{ textAlign: 'left' }}>
-                      {isCorrect ? `✓ Chính xác: ${item.answer}` : `✗ Đáp án đúng: ${item.answer}`}
+                    <span className={`tb-wb-dict-key${isCorrect ? ' is-ok' : ' is-err'}`}>
+                      {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
+                  <AnswerHint key={expSubmitted ? 'review' : 'practice'}>
+                    <strong lang="zh-CN">{item.answer}</strong>
+                    {showPinyin && <p className="tb-ex-py">{item.fullPinyin}</p>}
+                    {showMeaning && <p className="tb-ex-vi">{item.meaningVi}</p>}
+                  </AnswerHint>
                 </div>
               );
             })}
@@ -441,9 +445,8 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第一部分 · 第1—3题：听一句话，选择正确图片。</strong>{' '}
                 <span>Listen to each sentence and choose A / B / C</span>
               </h4>
-              <p className="tb-ex-vi">
-                Ví dụ: <span lang="zh-CN">{listening.part1Example.sentenceZh}</span> ({listening.part1Example.sentenceVi}) → <strong>{listening.part1Example.answerKey}</strong>
-              </p>
+              <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{listening.part1Example.sentenceZh}</span> ({listening.part1Example.sentenceVi})</p>
+              <AnswerHint><strong>{listening.part1Example.answerKey}</strong></AnswerHint>
             </div>
           </header>
 
@@ -476,7 +479,7 @@ export default function Hsk2WorkbookWidget({
                         type="button"
                         disabled={listenSubmitted}
                         className={`tb-wb-pic-choice-btn${picked === opt.key ? ' is-picked' : ''}${
-                          listenSubmitted && q.correctKey === opt.key ? ' is-right' : ''
+                          isCorrect && q.correctKey === opt.key ? ' is-right' : ''
                         }`}
                         onClick={() => setListenPicks((prev) => ({ ...prev, [q.num]: opt.key }))}
                       >
@@ -487,10 +490,11 @@ export default function Hsk2WorkbookWidget({
                       </button>
                     ))}
                   </div>
-                  {(listenSubmitted || showTranscript) && (
+                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
+                  {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       <p lang="zh-CN" style={{ margin: 0 }}>
-                        <strong>Đáp án {q.correctKey}:</strong> {q.transcriptZh}
+                        {q.transcriptZh}
                       </p>
                       {showPinyin && <p className="tb-ex-py" style={{ margin: '2px 0 0' }}>{q.transcriptPinyin}</p>}
                       {showMeaning && <p className="tb-ex-vi" style={{ margin: '2px 0 0' }}>{q.transcriptVi}</p>}
@@ -511,9 +515,8 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第二部分 · 第4—6题：听对话，选择最匹配的图片。</strong>{' '}
                 <span>Listen to each dialogue and choose A / B / C / D</span>
               </h4>
-              <p className="tb-ex-vi">
-                Ví dụ: {listening.part2Example.line1Zh} / {listening.part2Example.line2Zh} → <strong>{listening.part2Example.answerKey}</strong>
-              </p>
+              <p className="tb-ex-vi">Ví dụ: {listening.part2Example.line1Zh} / {listening.part2Example.line2Zh}</p>
+              <AnswerHint><strong>{listening.part2Example.answerKey}</strong></AnswerHint>
             </div>
           </header>
 
@@ -555,7 +558,7 @@ export default function Hsk2WorkbookWidget({
                           type="button"
                           disabled={listenSubmitted}
                           className={`tb-wb-ex5-num-btn${picked === k ? ' is-picked' : ''}${
-                            listenSubmitted && q.correctKey === k ? ' is-right' : ''
+                            isCorrect && q.correctKey === k ? ' is-right' : ''
                           }`}
                           onClick={() => setListenPicks((prev) => ({ ...prev, [q.num]: k }))}
                         >
@@ -564,7 +567,8 @@ export default function Hsk2WorkbookWidget({
                       ))}
                     </div>
                   </div>
-                  {(listenSubmitted || showTranscript) && (
+                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
+                  {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       <p style={{ margin: 0 }} lang="zh-CN">
                         <strong>{q.line1Speaker}:</strong> {q.line1Zh} {showPinyin && <span className="tb-ex-py">{q.line1Pinyin}</span>}
@@ -574,9 +578,6 @@ export default function Hsk2WorkbookWidget({
                         <strong>{q.line2Speaker}:</strong> {q.line2Zh} {showPinyin && <span className="tb-ex-py">{q.line2Pinyin}</span>}
                       </p>
                       {showMeaning && <p className="tb-ex-vi" style={{ margin: 0 }}>{q.line2Vi}</p>}
-                      <p className="tb-ex-vi" style={{ margin: '4px 0 0', fontWeight: 700, color: '#15803d' }}>
-                        Đáp án đúng: {q.correctKey}
-                      </p>
                     </div>
                   )}
                 </div>
@@ -594,7 +595,8 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第三部分 · 第7—10题：听对话，选择正确答案。</strong>{' '}
                 <span>Listen and choose A / B / C</span>
               </h4>
-              <p className="tb-ex-vi">Ví dụ: {listening.part3Example.summaryVi} → <strong>{listening.part3Example.answerLabel}</strong></p>
+              <p className="tb-ex-vi">Ví dụ: {listening.part3Example.summaryVi}</p>
+              <AnswerHint><strong>{listening.part3Example.answerLabel}</strong></AnswerHint>
             </div>
           </header>
 
@@ -627,7 +629,7 @@ export default function Hsk2WorkbookWidget({
                         type="button"
                         disabled={listenSubmitted}
                         className={`tb-wb-mcq-btn${picked === opt.key ? ' is-picked' : ''}${
-                          listenSubmitted && q.correctKey === opt.key ? ' is-right' : ''
+                          isCorrect && q.correctKey === opt.key ? ' is-right' : ''
                         }`}
                         onClick={() => setListenPicks((prev) => ({ ...prev, [q.num]: opt.key }))}
                       >
@@ -640,7 +642,8 @@ export default function Hsk2WorkbookWidget({
                       </button>
                     ))}
                   </div>
-                  {(listenSubmitted || showTranscript) && (
+                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
+                  {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       {q.dialogue.map((d, dIdx) => (
                         <p key={dIdx} style={{ margin: '2px 0' }} lang="zh-CN">
@@ -649,7 +652,7 @@ export default function Hsk2WorkbookWidget({
                         </p>
                       ))}
                       <p style={{ margin: '4px 0 0', fontWeight: 700 }} lang="zh-CN">
-                        问: {q.questionZh} {showMeaning && <span className="tb-ex-vi">({q.questionVi})</span>} → Đáp án: {q.correctKey}
+                        问: {q.questionZh} {showMeaning && <span className="tb-ex-vi">({q.questionVi})</span>}
                       </p>
                     </div>
                   )}
@@ -671,6 +674,7 @@ export default function Hsk2WorkbookWidget({
                 onClick={() => {
                   setListenPicks({});
                   setListenSubmitted(false);
+                  setShowTranscript(false);
                 }}
               >
                 Làm lại phần Nghe
@@ -712,9 +716,8 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第一部分 · 第11—13题：选择与句子最匹配的图片。</strong>{' '}
                 <span>Match each sentence to picture A / B / C / D</span>
               </h4>
-              <p className="tb-ex-vi">
-                Ví dụ: <span lang="zh-CN">{reading.part1Example.sentenceZh}</span> ({reading.part1Example.sentenceVi}) → <strong>{reading.part1Example.answerKey}</strong>
-              </p>
+              <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part1Example.sentenceZh}</span> ({reading.part1Example.sentenceVi})</p>
+              <AnswerHint><strong>{reading.part1Example.answerKey}</strong></AnswerHint>
             </div>
           </header>
 
@@ -753,7 +756,7 @@ export default function Hsk2WorkbookWidget({
                           type="button"
                           disabled={readSubmitted}
                           className={`tb-wb-ex5-num-btn${picked === k ? ' is-picked' : ''}${
-                            readSubmitted && q.correctKey === k ? ' is-right' : ''
+                            isCorrect && q.correctKey === k ? ' is-right' : ''
                           }`}
                           onClick={() => setReadPicks((prev) => ({ ...prev, [q.num]: k }))}
                         >
@@ -762,6 +765,7 @@ export default function Hsk2WorkbookWidget({
                       ))}
                     </div>
                   </div>
+                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -777,9 +781,7 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第二部分 · 第14—17题：选词填空。</strong>{' '}
                 <span>Choose the correct word A–E to fill each blank</span>
               </h4>
-              <p className="tb-ex-vi">
-                Ví dụ: <span lang="zh-CN">{reading.part2Example.zh}</span> ({reading.part2Example.vi})
-              </p>
+              <AnswerHint><p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part2Example.zh}</span> ({reading.part2Example.vi})</p></AnswerHint>
             </div>
           </header>
 
@@ -813,8 +815,6 @@ export default function Hsk2WorkbookWidget({
                             {line.speaker && <strong>{line.speaker}：</strong>}
                             {line.zh}
                           </span>
-                          {showPinyin && <div className="tb-ex-py">{line.pinyin}</div>}
-                          {showMeaning && <div className="tb-ex-vi">{line.vi}</div>}
                         </div>
                       ))}
                     </div>
@@ -825,7 +825,7 @@ export default function Hsk2WorkbookWidget({
                           type="button"
                           disabled={readSubmitted}
                           className={`tb-wb-ex5-num-btn${picked === k ? ' is-picked' : ''}${
-                            readSubmitted && q.correctKey === k ? ' is-right' : ''
+                            isCorrect && q.correctKey === k ? ' is-right' : ''
                           }`}
                           onClick={() => setReadPicks((prev) => ({ ...prev, [q.num]: k }))}
                         >
@@ -834,6 +834,15 @@ export default function Hsk2WorkbookWidget({
                       ))}
                     </div>
                   </div>
+                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}>
+                    <strong>{q.correctKey}</strong>
+                    {q.lines.map((line, index) => (
+                      <div key={index}>
+                        {showPinyin && <div className="tb-ex-py">{line.pinyin}</div>}
+                        {showMeaning && <div className="tb-ex-vi">{line.vi}</div>}
+                      </div>
+                    ))}
+                  </AnswerHint>
                 </div>
               );
             })}
@@ -849,9 +858,8 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第三部分 · 第18—21题：匹配句子。</strong>{' '}
                 <span>Match each sentence with the right response A–E</span>
               </h4>
-              <p className="tb-ex-vi">
-                Ví dụ: <span lang="zh-CN">{reading.part3Example.zh}</span> ({reading.part3Example.vi}) → <strong>{reading.part3Example.answerKey}</strong>
-              </p>
+              <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part3Example.zh}</span> ({reading.part3Example.vi})</p>
+              <AnswerHint><strong>{reading.part3Example.answerKey}</strong></AnswerHint>
             </div>
           </header>
 
@@ -891,7 +899,7 @@ export default function Hsk2WorkbookWidget({
                           type="button"
                           disabled={readSubmitted}
                           className={`tb-wb-ex5-num-btn${picked === k ? ' is-picked' : ''}${
-                            readSubmitted && q.correctKey === k ? ' is-right' : ''
+                            isCorrect && q.correctKey === k ? ' is-right' : ''
                           }`}
                           onClick={() => setReadPicks((prev) => ({ ...prev, [q.num]: k }))}
                         >
@@ -900,6 +908,7 @@ export default function Hsk2WorkbookWidget({
                       ))}
                     </div>
                   </div>
+                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -915,9 +924,8 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第四部分 · 第22—24题：选择正确答案。</strong>{' '}
                 <span>Read each passage and choose A / B / C</span>
               </h4>
-              <p className="tb-ex-vi">
-                Ví dụ: <span lang="zh-CN">{reading.part4Example.passageZh}</span> {reading.part4Example.questionZh} → <strong>{reading.part4Example.answerLabel}</strong>
-              </p>
+              <p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{reading.part4Example.passageZh}</span> {reading.part4Example.questionZh}</p>
+              <AnswerHint><strong>{reading.part4Example.answerLabel}</strong></AnswerHint>
             </div>
           </header>
 
@@ -957,7 +965,7 @@ export default function Hsk2WorkbookWidget({
                         type="button"
                         disabled={readSubmitted}
                         className={`tb-wb-mcq-btn${picked === opt.key ? ' is-picked' : ''}${
-                          readSubmitted && q.correctKey === opt.key ? ' is-right' : ''
+                          isCorrect && q.correctKey === opt.key ? ' is-right' : ''
                         }`}
                         onClick={() => setReadPicks((prev) => ({ ...prev, [q.num]: opt.key }))}
                       >
@@ -970,6 +978,7 @@ export default function Hsk2WorkbookWidget({
                       </button>
                     ))}
                   </div>
+                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -1022,9 +1031,8 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第一部分 · 第25—27题：根据部件组字。</strong>{' '}
                 <span>Choose the radical A–D to form the right character</span>
               </h4>
-              <p className="tb-ex-vi">
-                Ví dụ: {writing.part1Example.givenDisplay} ({writing.part1Example.pinyin}) → <strong>{writing.part1Example.answerKey}</strong> ({writing.part1Example.completedWord})
-              </p>
+              <p className="tb-ex-vi">Ví dụ: {writing.part1Example.givenDisplay} ({writing.part1Example.pinyin})</p>
+              <AnswerHint><strong>{writing.part1Example.answerKey}</strong> ({writing.part1Example.completedWord})</AnswerHint>
             </div>
           </header>
 
@@ -1053,11 +1061,6 @@ export default function Hsk2WorkbookWidget({
                     <div style={{ flex: 1 }}>
                       <strong lang="zh-CN" style={{ fontSize: 17 }}>{q.givenDisplay}</strong>{' '}
                       <span className="tb-ex-py">({q.wordPinyin})</span>
-                      {writeSubmitted && (
-                        <span className={`tb-wb-dict-key${isCorrect ? ' is-ok' : ' is-err'}`} style={{ marginLeft: 10 }}>
-                          {isCorrect ? `✓ ${q.completedWord} (${q.meaningVi})` : `✗ Đáp án ${q.correctKey}: ${q.completedWord} (${q.meaningVi})`}
-                        </span>
-                      )}
                     </div>
                     <div className="tb-wb-letter-btns">
                       {(['A', 'B', 'C', 'D'] as const).map((k) => (
@@ -1066,7 +1069,7 @@ export default function Hsk2WorkbookWidget({
                           type="button"
                           disabled={writeSubmitted}
                           className={`tb-wb-ex5-num-btn${picked === k ? ' is-picked' : ''}${
-                            writeSubmitted && q.correctKey === k ? ' is-right' : ''
+                            isCorrect && q.correctKey === k ? ' is-right' : ''
                           }`}
                           onClick={() => setWritePicks((prev) => ({ ...prev, [q.num]: k }))}
                         >
@@ -1075,6 +1078,7 @@ export default function Hsk2WorkbookWidget({
                       ))}
                     </div>
                   </div>
+                  <AnswerHint key={writeSubmitted ? 'review' : 'practice'}><strong>{q.correctKey} · <span lang="zh-CN">{q.completedWord}</span></strong>{showMeaning && <span> ({q.meaningVi})</span>}</AnswerHint>
                 </div>
               );
             })}
@@ -1090,9 +1094,7 @@ export default function Hsk2WorkbookWidget({
                 <strong lang="zh-CN">第二部分 · 第28—30题：根据拼音写汉字。</strong>{' '}
                 <span>Type the Chinese character for each Pinyin</span>
               </h4>
-              <p className="tb-ex-vi">
-                Ví dụ: <span lang="zh-CN">{writing.part2Example.zh}</span> ({writing.part2Example.vi})
-              </p>
+              <AnswerHint><p className="tb-ex-vi">Ví dụ: <span lang="zh-CN">{writing.part2Example.zh}</span> ({writing.part2Example.vi})</p></AnswerHint>
             </div>
           </header>
 
@@ -1122,13 +1124,16 @@ export default function Hsk2WorkbookWidget({
                     />
                     <span lang="zh-CN">{q.afterBlankZh}</span>
                   </div>
-                  {showPinyin && <p className="tb-ex-py" style={{ margin: '2px 0 0' }}>{q.fullPinyin}</p>}
-                  {showMeaning && <p className="tb-ex-vi" style={{ margin: '2px 0 0' }}>{q.meaningVi}</p>}
                   {writeSubmitted && (
-                    <span className={`tb-wb-dict-key${isCorrect ? ' is-ok' : ' is-err'}`} style={{ textAlign: 'left' }}>
-                      {isCorrect ? `✓ Chính xác: ${q.answerChar}` : `✗ Đáp án đúng: ${q.answerChar} (${q.targetPinyin})`}
+                    <span className={`tb-wb-dict-key${isCorrect ? ' is-ok' : ' is-err'}`}>
+                      {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
+                  <AnswerHint key={writeSubmitted ? 'review' : 'practice'}>
+                    <strong lang="zh-CN">{q.answerChar}</strong>
+                    {showPinyin && <p className="tb-ex-py">{q.fullPinyin}</p>}
+                    {showMeaning && <p className="tb-ex-vi">{q.meaningVi}</p>}
+                  </AnswerHint>
                 </div>
               );
             })}

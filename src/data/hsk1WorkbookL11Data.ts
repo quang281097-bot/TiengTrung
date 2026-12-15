@@ -30,6 +30,7 @@ export const HSK1_WB_L11_DATA: Hsk1WorkbookFullLessonData = {
       descZh: '听录音，给音节标声调，并大声朗读。',
       descVi:
         'Nghe audio 11-1, đánh dấu thanh điệu cho các âm tiết dưới đây và đọc to theo mẫu.',
+      answerColumn: true,
       tableHeaders: ['Âm tiết đề bài', 'Đáp án thanh điệu chuẩn (Audio 11-1)'],
       tableRows: [
         { col1Zh: '(1) chang', col2Text: 'chàng（唱）', meaningVi: 'hát', speakText: '唱' },
@@ -61,6 +62,7 @@ export const HSK1_WB_L11_DATA: Hsk1WorkbookFullLessonData = {
       descZh: '听录音，选出每组音节里声调不同的一个。',
       descVi:
         'Nghe audio 11-1 và chọn âm tiết/từ có thanh điệu khác với hai âm còn lại trong mỗi nhóm.',
+      answerColumn: true,
       tableHeaders: ['Nhóm âm tiết (A · B · C)', 'Đáp án khác thanh điệu'],
       tableRows: [
         {

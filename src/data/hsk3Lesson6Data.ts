@@ -692,20 +692,17 @@ export const HSK3_L6_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）李文和白家月打算怎么去上海？（C 坐高铁）（2）李文觉得高铁怎么样？（B 又快又舒服）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Hai người định đi Thượng Hải bằng gì? (C: Tàu cao tốc) (2) Lý Văn thấy tàu cao tốc thế nào? (B: Vừa nhanh vừa thoải mái).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）李文和白家月打算去哪个城市？（2）白家月为什么想坐高铁？（3）他们打算怎么买高铁票？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời 3 câu hỏi về thành phố đến, lý do chọn tàu cao tốc và cách mua vé.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '李文和白家月打算怎么去上海？', vi: 'Hai người định đến Thượng Hải bằng gì?', options: ['坐飞机', '开车', '坐高铁'], answer: 2 },
+        { prompt: '李文觉得高铁怎么样？', vi: 'Lý Văn thấy tàu cao tốc thế nào?', options: ['很慢', '又快又舒服', '不方便'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '李文和白家月打算去哪个城市？', vi: 'Họ định đến thành phố nào?', options: ['南京', '上海', '西安'], answer: 1 },
+        { prompt: '白家月为什么想坐高铁？', vi: 'Vì sao Gia Nguyệt muốn đi tàu cao tốc?', options: ['机票卖完了', '汽车太慢了', '以前没坐过'], answer: 2 },
+        { prompt: '他们打算怎么买高铁票？', vi: 'Họ định mua vé bằng cách nào?', options: ['去车站买', '打电话买', '用手机软件'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -813,20 +810,17 @@ export const HSK3_L6_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）李文和白家月现在在哪儿？（C 在刘明的车上）（2）如果没走错，他们什么时候到？（B 二十分钟以前就到了）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Hai người đang ở đâu? (C: Trên xe của Lưu Minh) (2) Nếu không đi nhầm thì họ đã đến lúc nào? (B: 20 phút trước).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘明为什么说“应该不会迟到”？（2）白家月觉得这条路有什么问题？（3）刘明为什么今天走了这条路？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời 3 câu hỏi về thời gian còn lại, tình trạng giao thông và lý do Lưu Minh đi nhầm đường.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '李文和白家月现在在哪儿？', vi: 'Lý Văn và Gia Nguyệt hiện ở đâu?', options: ['在高铁上', '在地铁站', '在刘明的车上'], answer: 2 },
+        { prompt: '如果没走错，他们什么时候到？', vi: 'Nếu không đi nhầm, khi nào họ đã tới nơi?', options: ['一个小时前', '二十分钟前', '五分钟前'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '刘明为什么说“应该不会迟到”？', vi: 'Vì sao Lưu Minh nghĩ họ sẽ không muộn?', options: ['快到车站了，还有一个小时', '高铁晚点了', '这条路没有车'], answer: 0 },
+        { prompt: '白家月觉得这条路有什么问题？', vi: 'Gia Nguyệt thấy đường này có vấn đề gì?', options: ['路太窄', '没有路灯', '车和红绿灯都多'], answer: 2 },
+        { prompt: '刘明为什么今天走了这条路？', vi: 'Vì sao hôm nay Lưu Minh đi đường này?', options: ['这条路最近', '别的路不能走', '一着急走错了'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -943,20 +937,17 @@ export const HSK3_L6_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）常用的东西李文放在哪里？（B 包里）（2）他们在哪里检票进站？（C 二层检票口）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Lý Văn để đồ thường dùng ở đâu? (B: Trong túi) (2) Họ soát vé vào ga ở đâu? (C: Cửa soát vé tầng 2).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月为什么要用充电宝？（2）他们怎么检票进站？（3）他们怎么去检票口？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời 3 câu hỏi về sạc dự phòng, cách quẹt hộ chiếu soát vé và đường lên tầng 2.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '常用的东西李文放在哪里？', vi: 'Lý Văn để đồ thường dùng ở đâu?', options: ['行李箱里', '包里', '车上'], answer: 1 },
+        { prompt: '他们在哪里检票进站？', vi: 'Họ soát vé ở đâu?', options: ['一层检票口', '三层服务台', '二层检票口'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '白家月为什么要用充电宝？', vi: 'Vì sao Gia Nguyệt cần pin dự phòng?', options: ['手机没电了', '电脑没电了', '耳机没电了'], answer: 2 },
+        { prompt: '他们怎么检票进站？', vi: 'Họ soát vé vào ga bằng cách nào?', options: ['用纸票', '打电话', '刷护照'], answer: 2 },
+        { prompt: '他们怎么去检票口？', vi: 'Họ lên cửa soát vé bằng cách nào?', options: ['走楼梯', '坐车', '坐电梯'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1015,20 +1006,17 @@ export const HSK3_L6_TEXT_SLIDES: Hsk3TextSlide[] = [
       'hsk3-l6-v26',
       'hsk3-l6-pn1',
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）白家月觉得坐高铁怎么样？（B 高铁上很舒服）（2）喜欢坐高铁的人多不多？（C 越来越多）',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài đọc 2 lần và chọn đáp án đúng: (1) Bạch Gia Nguyệt thấy đi tàu cao tốc thế nào? (B: Rất thoải mái) (2) Người thích đi tàu cao tốc có đông không? (C: Càng ngày càng nhiều).',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）白家月是怎么去上海的？（2）高铁上怎么点外卖？（3）白家月想带谁坐高铁？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài khóa rồi trả lời 3 câu hỏi về cách đi Thượng Hải, cách gọi đồ ăn ngoài trên tàu cao tốc và dự định đưa bố mẹ đi trải nghiệm.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月觉得坐高铁怎么样？', vi: 'Gia Nguyệt cảm thấy đi tàu cao tốc thế nào?', options: ['太吵了', '很舒服', '很累'], answer: 1 },
+        { prompt: '喜欢坐高铁的人多不多？', vi: 'Có nhiều người thích đi tàu cao tốc không?', options: ['越来越少', '一直很少', '越来越多'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '白家月是怎么去上海的？', vi: 'Gia Nguyệt đến Thượng Hải bằng gì?', options: ['坐飞机', '坐高铁', '坐汽车'], answer: 1 },
+        { prompt: '高铁上怎么点外卖？', vi: 'Gọi đồ ăn trên tàu cao tốc thế nào?', options: ['下车自己去买', '只能上车前买', '选好车站和吃的，等人送来'], answer: 2 },
+        { prompt: '白家月想带谁坐高铁？', vi: 'Gia Nguyệt muốn đưa ai đi tàu cao tốc?', options: ['爸爸妈妈', '老师', '同学'], answer: 0 },
+      ],
+    },
   },
 ];
 

@@ -679,20 +679,17 @@ export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）陈天中为什么每天运动？（2）李文要教陈天中做什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 他不想再胖下去了; (2) C 打羽毛球.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）陈天中每天下午去体育馆做什么？（2）李文下课以后经常做什么？（3）陈天中羽毛球打得怎么样？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to và trả lời: (1) Chạy bộ một tiếng; (2) Đi đánh cầu lông; (3) Đánh không giỏi lắm (不怎么样).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '陈天中为什么每天运动？', vi: 'Vì sao Thiên Trung tập thể dục hằng ngày?', options: ['要参加比赛', '想当老师', '不想再胖下去'], answer: 2 },
+        { prompt: '李文要教陈天中做什么？', vi: 'Lý Văn định dạy Thiên Trung làm gì?', options: ['游泳', '打网球', '打羽毛球'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '陈天中每天下午去体育馆做什么？', vi: 'Chiều nào Thiên Trung cũng đến nhà thi đấu làm gì?', options: ['打篮球', '游泳半小时', '跑步一小时'], answer: 2 },
+        { prompt: '李文下课以后经常做什么？', vi: 'Sau giờ học Lý Văn thường làm gì?', options: ['打羽毛球', '学游泳', '踢足球'], answer: 0 },
+        { prompt: '陈天中羽毛球打得怎么样？', vi: 'Thiên Trung chơi cầu lông thế nào?', options: ['打得不怎么样', '水平很高', '从没打过'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -794,20 +791,17 @@ export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）陈天中怎么了？（2）如果下午还发烧，应该怎么办？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 耳朵不舒服; (2) A 去看医生.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）陈天中是什么时候开始不舒服的？（2）安妮想怎么帮助他？（3）陈天中想不想去医院？他想做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to và trả lời: (1) Sau khi đi bơi hôm qua; (2) Muốn đưa cậu ấy đến bệnh viện khám; (3) Không muốn đi ngay, muốn về ngủ một giấc nghỉ ngơi trước.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '陈天中怎么了？', vi: 'Thiên Trung bị sao?', options: ['腿疼', '牙疼', '耳朵不舒服'], answer: 2 },
+        { prompt: '如果下午还发烧，应该怎么办？', vi: 'Nếu chiều vẫn sốt thì nên làm gì?', options: ['去看医生', '去游泳', '去打球'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '陈天中是什么时候开始不舒服的？', vi: 'Thiên Trung bắt đầu thấy khó chịu từ lúc nào?', options: ['今天早上', '上星期', '昨天游泳以后'], answer: 2 },
+        { prompt: '安妮想怎么帮助他？', vi: 'An Ni muốn giúp cậu ấy thế nào?', options: ['送他去医院', '帮他买饭', '替他请假'], answer: 0 },
+        { prompt: '陈天中想不想去医院？他想做什么？', vi: 'Cậu ấy có muốn đi viện ngay không? Cậu muốn làm gì?', options: ['想，想马上去检查', '不想，想先睡一觉', '不想，想去运动'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -912,20 +906,17 @@ export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）陈天中上次来医院是什么时候？（2）陈天中为什么觉得开心多了？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 两年前; (2) A 有人来看他.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）陈天中为什么住院了？（2）安妮觉得陈天中为什么腿疼？（3）医生是怎么说陈天中的腿的？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to và trả lời: (1) Chân đau mấy tuần, bác sĩ bảo nằm viện kiểm tra; (2) Có thể do vận động quá nhiều; (3) Bác sĩ cũng nghi vận động nhiều quá nhưng phải đợi kết quả kiểm tra.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '陈天中上次来医院是什么时候？', vi: 'Lần trước Thiên Trung đến bệnh viện là khi nào?', options: ['两个星期前', '两个月前', '差不多两年前'], answer: 2 },
+        { prompt: '陈天中为什么觉得开心多了？', vi: 'Vì sao Thiên Trung thấy vui hơn?', options: ['有人来看他', '今天出院了', '腿不疼了'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '陈天中为什么住院了？', vi: 'Vì sao cậu ấy nhập viện?', options: ['耳朵疼', '腿疼了几个星期，要做检查', '发高烧'], answer: 1 },
+        { prompt: '安妮觉得陈天中为什么腿疼？', vi: 'An Ni nghĩ vì sao cậu ấy đau chân?', options: ['运动太多', '睡得太少', '从来不运动'], answer: 0 },
+        { prompt: '医生是怎么说陈天中的腿的？', vi: 'Bác sĩ nói gì về chân của Thiên Trung?', options: ['检查完才能确定原因', '肯定没问题', '不用再检查了'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -988,20 +979,17 @@ export const HSK3_L8_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）陈天中现在怎么样了？（2）医生说什么最重要？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài khóa 2 lần và chọn đáp án đúng: (1) A 出院了; (2) B 多休息.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）陈天中出院前，医生做什么了？（2）医生给陈天中开的药应该怎么吃？（3）陈天中回家以后应该注意什么？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài khóa và trả lời: (1) Kê mấy loại thuốc và dặn cách uống; (2) Một loại uống 1 lần/ngày trước khi ngủ, các loại khác uống 3 lần/ngày sau ăn; (3) Uống thuốc đúng cách và nghỉ ngơi nhiều.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '陈天中现在怎么样了？', vi: 'Thiên Trung hiện thế nào?', options: ['出院了', '刚住院', '还在做检查'], answer: 0 },
+        { prompt: '医生说什么最重要？', vi: 'Bác sĩ nói điều gì quan trọng nhất?', options: ['多跑步', '多休息', '多游泳'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '陈天中出院前，医生做什么了？', vi: 'Trước khi cậu xuất viện, bác sĩ làm gì?', options: ['让他继续住院', '教他跑步', '开药并说明吃法'], answer: 2 },
+        { prompt: '医生给陈天中开的药应该怎么吃？', vi: 'Theo bài, bác sĩ dặn Thiên Trung uống thuốc thế nào?', options: ['一种睡前吃，其他的每天饭后吃三次', '全部睡前吃', '全部早饭前吃'], answer: 0 },
+        { prompt: '陈天中回家以后应该注意什么？', vi: 'Về nhà, Thiên Trung cần chú ý điều gì?', options: ['按时吃药，多休息', '每天多运动', '不用再吃药'], answer: 0 },
+      ],
+    },
   },
 ];
 

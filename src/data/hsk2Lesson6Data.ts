@@ -871,20 +871,16 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和刘明要准备什么礼物？（C 画笔）（2）王一雪什么时候去买礼物？（B 明天上午）',
-        pinyin: "Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá'àn.",
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Vương Nhất Tuyết và Lưu Minh định chuẩn bị quà gì? (Đáp án: C 画笔) (2) Khi nào Vương Nhất Tuyết đi mua quà? (Đáp án: B 明天上午).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）明天是谁的生日？（2）他们为什么觉得画笔是很好的礼物？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Ngày mai là sinh nhật ai? (2) Vì sao họ cho rằng bút màu là món quà rất phù hợp?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和刘明要准备什么礼物？', vi: 'Vương Nhất Tuyết và Lưu Minh định chuẩn bị quà gì?', options: ['手表', '书包', '画笔'], answer: 2 },
+        { prompt: '王一雪什么时候去买礼物？', vi: 'Khi nào Vương Nhất Tuyết đi mua quà?', options: ['今天下午', '明天上午', '明天晚上'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '明天是谁的生日？', vi: 'Ngày mai là sinh nhật ai?', options: ['刘小明', '王一雪', '刘小雪'], answer: 2 },
+        { prompt: '他们为什么觉得画笔是很好的礼物？', vi: 'Vì sao họ cho rằng bút vẽ là món quà rất phù hợp?', options: ['她喜欢游泳', '她喜欢画画', '她喜欢唱歌'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1003,20 +999,16 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘小雪想画什么？（A 黑色的狗）（2）刘小明想画什么？（C 姐姐）',
-        pinyin: "Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá'àn.",
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Lưu Tiểu Tuyết muốn vẽ gì? (Đáp án: A 黑色的狗 — Tiểu Tuyết muốn vẽ chó đen và mèo trắng) (2) Lưu Tiểu Minh muốn vẽ gì? (Đáp án: C 姐姐).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）爸爸、妈妈送了小雪什么礼物？（2）小雪喜欢这个礼物吗？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Bố mẹ đã tặng Tiểu Tuyết món quà gì? (2) Tiểu Tuyết có thích món quà này không?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘小雪想画什么？', vi: 'Lưu Tiểu Tuyết muốn vẽ gì?', options: ['黑色的狗', '白色的狗', '黑色的猫'], answer: 0 },
+        { prompt: '刘小明想画什么？', vi: 'Lưu Tiểu Minh muốn vẽ gì?', options: ['妈妈', '爸爸', '姐姐'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '爸爸、妈妈送了小雪什么礼物？', vi: 'Bố mẹ đã tặng Tiểu Tuyết món quà gì?', options: ['新书包', '画笔', '新衣服'], answer: 1 },
+        { prompt: '小雪喜欢这个礼物吗？', vi: 'Tiểu Tuyết có thích món quà này không?', options: ['很喜欢', '不喜欢'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1141,20 +1133,16 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）今天的东西都是谁爱吃的？（C 小雪）（2）他们吃完饭要做什么？（C 出去玩）',
-        pinyin: "Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá'àn.",
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Đồ ăn hôm nay đều là món ai thích ăn? (Đáp án: C 小雪) (2) Ăn cơm xong họ sẽ làm gì? (Đáp án: C 出去玩).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘明和王一雪准备了哪些吃的？（2）刘小雪为什么觉得过生日真好？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Lưu Minh và Vương Nhất Tuyết đã chuẩn bị những món ăn gì? (2) Vì sao Lưu Tiểu Tuyết thấy đón sinh nhật thật thích?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '今天的东西都是谁爱吃的？', vi: 'Đồ ăn hôm nay đều là món ai thích ăn?', options: ['小明', '爸爸', '小雪'], answer: 2 },
+        { prompt: '他们吃完饭要做什么？', vi: 'Ăn cơm xong họ sẽ làm gì?', options: ['去上课', '做作业', '出去玩'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '刘明和王一雪准备了哪些吃的？', vi: 'Lưu Minh và Vương Nhất Tuyết đã chuẩn bị những món ăn gì?', options: ['面条儿、蛋糕、鱼和肉', '米饭和苹果', '饺子和面包'], answer: 0 },
+        { prompt: '刘小雪为什么觉得过生日真好？', vi: 'Vì sao Lưu Tiểu Tuyết thấy đón sinh nhật thật thích?', options: ['不用去医院', '能吃好吃的，还能出去玩', '可以晚点儿上课'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1227,20 +1215,16 @@ export const HSK2_L6_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['hsk2-l6-v13', 'hsk2-l6-v14'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）女儿学会做面条儿了。（×）（2）王一雪今天高高兴兴地过了个生日。（×）',
-        pinyin: 'Tīng liǎng biàn kèwén, pànduàn zhèngwù.',
-        vi: 'Nghe bài khóa 2 lần và phán đoán Đúng/Sai: (1) Sai (bố mẹ nấu mì cho con gái, không phải con gái học nấu mì). (2) Sai (hôm nay là sinh nhật con gái Lưu Tiểu Tuyết, không phải sinh nhật Vương Nhất Tuyết).',
-        en: 'Listen to the text twice and decide if the statements are true or false.',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）今天他们一起做什么了？（A 看电影）（2）孩子们明天为什么要晚点儿起床？（B 不上学）',
-        pinyin: "Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá'àn.",
-        vi: 'Đọc to bài khóa rồi chọn đáp án đúng: (1) A 看电影. (2) B 不上学.',
-        en: 'Read the text and then choose the correct answer.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '女儿学会做面条儿了。', vi: 'Con gái đã học được cách nấu mì.', options: ['对', '错'], answer: 1 },
+        { prompt: '王一雪今天高高兴兴地过了个生日。', vi: 'Hôm nay Vương Nhất Tuyết đã vui vẻ đón sinh nhật của mình.', options: ['对', '错'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '今天他们一起做什么了？', vi: 'Hôm nay cả nhà cùng làm gì?', options: ['看电影', '买衣服', '去旅游'], answer: 0 },
+        { prompt: '孩子们明天为什么要晚点儿起床？', vi: 'Vì sao ngày mai bọn trẻ muốn dậy muộn?', options: ['要考试', '不上学', '要去看病'], answer: 1 },
+      ],
+    },
   },
 ];
 

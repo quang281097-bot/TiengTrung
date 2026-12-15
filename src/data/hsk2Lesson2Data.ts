@@ -1194,22 +1194,16 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       'hsk2-l2-beijing-daxue',
     ],
     grammarPoints: [HSK2_L2_GRAMMAR_1],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）白家月和安妮想去哪儿？（2）白家月和安妮怎么去那儿？',
-        pinyin:
-          'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Bái Jiāyuè hé Ānnī xiǎng qù nǎr? (2) Bái Jiāyuè hé Ānnī zěnme qù nàr?',
-        vi: 'Nghe hội thoại hai lần và chọn đáp án đúng: (1) Bạch Gia Nguyệt và An Ni muốn đi đâu? (C. 北京大学) (2) Hai bạn đi tới đó bằng cách nào? (B. 坐出租车)',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）这儿有没有到北京大学的公交车？（2）她们为什么打车去北京大学？',
-        pinyin:
-          'Fēn juésè lǎngdú duìhuà, dúhòu huídá wèntí: (1) Zhèr yǒu méiyǒu dào Běijīng Dàxué de gōngjiāochē? (2) Tāmen wèishénme dǎchē qù Běijīng Dàxué?',
-        vi: 'Phân vai đọc to hội thoại và trả lời câu hỏi: (1) Ở đây có xe buýt đến Đại học Bắc Kinh không? (2) Tại sao hai bạn lại bắt taxi đi Đại học Bắc Kinh?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月和安妮想去哪儿？', vi: 'Bạch Gia Nguyệt và An Ni muốn đi đâu?', options: ['北京站', '机场', '北京大学'], answer: 2 },
+        { prompt: '白家月和安妮怎么去那儿？', vi: 'Hai bạn đi tới đó bằng cách nào?', options: ['坐公交车', '坐出租车', '走路'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '这儿有没有到北京大学的公交车？', vi: 'Ở đây có xe buýt đến Đại học Bắc Kinh không?', options: ['有', '没有'], answer: 0 },
+        { prompt: '她们为什么打车去北京大学？', vi: 'Tại sao hai bạn lại bắt taxi đi Đại học Bắc Kinh?', options: ['没有公交车', '出租车很便宜', '公交车站有点儿远'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1289,22 +1283,16 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       'hsk2-l2-jiaoshi',
     ],
     grammarPoints: [HSK2_L2_GRAMMAR_2],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）北京大学有多少学生？（2）白家月想在北京大学做什么？',
-        pinyin:
-          'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Běijīng Dàxué yǒu duōshao xuésheng? (2) Bái Jiāyuè xiǎng zài Běijīng Dàxué zuò shénme?',
-        vi: 'Nghe hội thoại hai lần và chọn đáp án đúng: (1) Đại học Bắc Kinh có bao nhiêu sinh viên? (B. 四万多) (2) Bạch Gia Nguyệt muốn làm gì ở Đại học Bắc Kinh? (B. 学习)',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）北京大学里人多不多？（2）北京大学有多少外国学生？安妮是怎么知道的？',
-        pinyin:
-          'Fēn juésè lǎngdú duìhuà, dúhòu huídá wèntí: (1) Běijīng Dàxué li rén duō bu duō? (2) Běijīng Dàxué yǒu duōshao wàiguó xuésheng? Ānnī shì zěnme zhīdào de?',
-        vi: 'Phân vai đọc to hội thoại và trả lời câu hỏi: (1) Trong Đại học Bắc Kinh có đông người không? (2) Trường có bao nhiêu sinh viên nước ngoài? An Ni biết từ đâu?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '北京大学有多少学生？', vi: 'Đại học Bắc Kinh có bao nhiêu sinh viên?', options: ['三千多名', '四万多名', '四千多名'], answer: 1 },
+        { prompt: '白家月想在北京大学做什么？', vi: 'Bạch Gia Nguyệt muốn làm gì ở Đại học Bắc Kinh?', options: ['工作', '学习', '买书'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '北京大学里人多不多？', vi: 'Trong Đại học Bắc Kinh có đông người không?', options: ['很少', '很多'], answer: 1 },
+        { prompt: '北京大学有多少外国学生？安妮是怎么知道的？', vi: 'Trường có bao nhiêu sinh viên nước ngoài? An Ni biết từ đâu?', options: ['四万多名，老师说的', '一千多名，朋友说的', '三千多名，网上说的'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1384,22 +1372,16 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     vocabIds: ['hsk2-l2-piao', 'hsk2-l2-bie'],
     grammarPoints: [HSK2_L2_GRAMMAR_3],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）安妮说北京大学里有什么？（2）有的电影票还不到多少钱？',
-        pinyin:
-          'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Ānnī shuō Běijīng Dàxué li yǒu shénme? (2) Yǒude diànyǐngpiào hái bú dào duōshao qián?',
-        vi: 'Nghe hội thoại hai lần và chọn đáp án đúng: (1) An Ni nói trong Đại học Bắc Kinh có gì? (B. 电影院) (2) Có vé xem phim còn chưa tới bao nhiêu tiền? (B. 二十块钱)',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月和安妮觉得电影票贵不贵？（2）白家月为什么不想去看电影？',
-        pinyin:
-          'Fēn juésè lǎngdú duìhuà, dúhòu huídá wèntí: (1) Bái Jiāyuè hé Ānnī juéde diànyǐngpiào guì bu guì? (2) Bái Jiāyuè wèishénme bù xiǎng qù kàn diànyǐng?',
-        vi: 'Phân vai đọc to hội thoại và trả lời câu hỏi: (1) Bạch Gia Nguyệt và An Ni thấy vé xem phim có đắt không? (2) Tại sao Bạch Gia Nguyệt không muốn đi xem phim ngay lúc đó?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '安妮说北京大学里有什么？', vi: 'An Ni nói trong Đại học Bắc Kinh có gì?', options: ['医院', '电影院', '酒店'], answer: 1 },
+        { prompt: '有的电影票还不到多少钱？', vi: 'Có vé xem phim còn chưa tới bao nhiêu tiền?', options: ['十块', '二十块', '五块'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '白家月和安妮觉得电影票贵不贵？', vi: 'Bạch Gia Nguyệt và An Ni thấy vé xem phim có đắt không?', options: ['很便宜', '很贵'], answer: 0 },
+        { prompt: '白家月为什么不想去看电影？', vi: 'Tại sao Bạch Gia Nguyệt không muốn đi xem phim ngay lúc đó?', options: ['想看看北京大学', '电影票太贵了', '不喜欢看电影'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1440,22 +1422,16 @@ export const HSK2_L2_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['hsk2-l2-guolai'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）北京大学有四万多名外国学生。（2）白家月和安妮现在要在北京大学看电影。',
-        pinyin:
-          'Tīng liǎng biàn kèwén, pànduàn zhèngwù: (1) Běijīng Dàxué yǒu sìwàn duō míng wàiguó xuésheng. (2) Bái Jiāyuè hé Ānnī xiànzài yào zài Běijīng Dàxué kàn diànyǐng.',
-        vi: 'Nghe bài đọc hai lần và phán đoán đúng sai: (1) Đại học Bắc Kinh có hơn 40.000 sinh viên nước ngoài (Sai — 40.000 là tổng sinh viên, sinh viên nước ngoài là hơn 3.000). (2) Bạch Gia Nguyệt và An Ni hiện tại sẽ xem phim ở Bắc Đại (Sai — có thời gian mới muốn quay lại xem).',
-        en: 'Listen to the text twice and decide if the statements are true or false.',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）北京大学怎么样？（2）白家月和安妮有时间还想再来北京大学做什么？',
-        pinyin:
-          'Lǎngdú kèwén, dúhòu xuǎnzé zhèngquè dá’àn: (1) Běijīng Dàxué zěnmeyàng? (2) Bái Jiāyuè hé Ānnī yǒu shíjiān hái xiǎng zài lái Běijīng Dàxué zuò shénme?',
-        vi: 'Đọc to bài văn và chọn đáp án đúng: (1) Đại học Bắc Kinh như thế nào? (B. 很漂亮) (2) Có thời gian, Bạch Gia Nguyệt và An Ni còn muốn quay lại Bắc Đại làm gì? (C. 看电影)',
-        en: 'Read the text and then choose the correct answer.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '北京大学有四万多名外国学生。', vi: 'Đại học Bắc Kinh có hơn 40.000 sinh viên nước ngoài', options: ['对', '错'], answer: 1 },
+        { prompt: '白家月和安妮现在要在北京大学看电影。', vi: 'Bạch Gia Nguyệt và An Ni hiện tại sẽ xem phim ở Bắc Đại', options: ['对', '错'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '北京大学怎么样？', vi: 'Đại học Bắc Kinh như thế nào?', options: ['很小', '很漂亮', '人很少'], answer: 1 },
+        { prompt: '白家月和安妮有时间还想再来北京大学做什么？', vi: 'Có thời gian, Bạch Gia Nguyệt và An Ni còn muốn quay lại Bắc Đại làm gì?', options: ['打篮球', '买书', '看电影'], answer: 2 },
+      ],
+    },
   },
 ];
 

@@ -1592,20 +1592,17 @@ export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）这只小猫养了多久了？（2）现在这只小猫是什么样的？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) B. 养了一年多了 (2) B. 特别可爱.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）服务员第一天看见这只小猫的时候，它是什么样的？（2）服务员为什么觉得小猫很可爱？（3）服务员和小猫的关系怎么样？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc hội thoại rồi trả lời 3 câu hỏi về ngoại hình lúc đầu, lý do mèo đáng yêu và tình cảm giữa nhân viên với chú mèo.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '这只小猫养了多久了？', vi: 'Chú mèo được nuôi bao lâu rồi?', options: ['一个月', '一年多', '三年多'], answer: 1 },
+        { prompt: '现在这只小猫是什么样的？', vi: 'Chú mèo bây giờ trông thế nào?', options: ['又脏又小', '干净漂亮，特别可爱', '又脏又瘦'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '服务员第一天看见这只小猫的时候，它是什么样的？', vi: 'Lần đầu nhân viên thấy mèo, nó trông thế nào?', options: ['又大又干净', '又脏又小', '又白又胖'], answer: 1 },
+        { prompt: '服务员为什么觉得小猫很可爱？', vi: 'Vì sao nhân viên thấy mèo đáng yêu?', options: ['会开门', '在脚边睡觉，还往人身上爬', '每天捉鱼'], answer: 1 },
+        { prompt: '服务员和小猫的关系怎么样？', vi: 'Nhân viên và mèo thân thiết thế nào?', options: ['像家人一样', '互相不认识', '猫很怕他们'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1746,20 +1743,17 @@ export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和孩子们在聊什么？（2）刘小雪为什么说弟弟是“十万个为什么”？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) A. 大熊猫 (2) C. 弟弟喜欢问问题.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）大熊猫跟猫有关系吗？（2）大熊猫为什么只吃竹子不吃肉？（3）大熊猫为什么是中国的国宝？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc hội thoại và trả lời 3 câu hỏi về gấu trúc lớn.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和孩子们在聊什么？', vi: 'Nhất Tuyết và các con đang nói về gì?', options: ['大熊猫', '小猫', '小狗'], answer: 0 },
+        { prompt: '刘小雪为什么说弟弟是“十万个为什么”？', vi: 'Sao Tiểu Tuyết gọi em là “Mười vạn câu hỏi vì sao”?', options: ['弟弟喜欢看书', '弟弟什么都知道', '弟弟总爱问问题'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '大熊猫跟猫有关系吗？', vi: 'Theo lời mẹ, gấu trúc có quan hệ với mèo không?', options: ['没什么关系', '就是一种猫'], answer: 0 },
+        { prompt: '大熊猫为什么只吃竹子不吃肉？', vi: 'Theo lời mẹ, vì sao gấu trúc ăn tre mà ít ăn thịt?', options: ['对肉不感兴趣', '不能吃肉', '从没见过肉'], answer: 0 },
+        { prompt: '大熊猫为什么是中国的国宝？', vi: 'Theo bài, vì sao gấu trúc là quốc bảo Trung Quốc?', options: ['全世界都有', '只有中国有野生大熊猫', '因为它们像猫'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1873,20 +1867,17 @@ export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）一般来说，大熊猫每天做什么？（2）刘小雪让妈妈帮她做什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) C. 吃东西和睡觉 (2) A. 照一张照片.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘小雪为什么觉得这只大熊猫可爱极了？（2）王一雪为什么觉得它没吃饱？（3）刘小明觉得大熊猫的生活怎么样？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc hội thoại và trả lời 3 câu hỏi về tập tính của gấu trúc lớn.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '一般来说，大熊猫每天做什么？', vi: 'Gấu trúc thường làm gì hằng ngày?', options: ['跑步和游泳', '唱歌和跳舞', '吃东西和睡觉'], answer: 2 },
+        { prompt: '刘小雪让妈妈帮她做什么？', vi: 'Tiểu Tuyết nhờ mẹ giúp gì?', options: ['照一张照片', '买点儿吃的', '找一只小猫'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '刘小雪为什么觉得这只大熊猫可爱极了？', vi: 'Vì sao Tiểu Tuyết thấy chú gấu này rất đáng yêu?', options: ['一会儿爬上去，一会儿跳下来', '一直在睡觉', '坐着不动'], answer: 0 },
+        { prompt: '王一雪为什么觉得它没吃饱？', vi: 'Vì sao Nhất Tuyết nghĩ nó chưa no?', options: ['一直在睡觉', '张着嘴找吃的', '跑去喝水'], answer: 1 },
+        { prompt: '刘小明觉得大熊猫的生活怎么样？', vi: 'Tiểu Minh thấy cuộc sống của gấu trúc thế nào?', options: ['很累', '很舒服', '没意思'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1972,20 +1963,17 @@ export const HSK3_L16_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）游客最喜欢去北京动物园看什么动物？（2）北京动物园早上几点开门？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) C. 大熊猫 (2) C. 七点半.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）今天王一雪带孩子们去哪儿了？（2）很多游客去动物园做什么？（3）北京动物园夏天和冬天的关门时间有什么不同？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài nhật ký và trả lời 3 câu hỏi đọc hiểu (mùa đông đóng cửa sớm hơn mùa hè 1 tiếng, tức 6 giờ tối).',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '游客最喜欢去北京动物园看什么动物？', vi: 'Du khách thích xem con gì nhất ở vườn thú Bắc Kinh?', options: ['小猫', '老虎', '大熊猫'], answer: 2 },
+        { prompt: '北京动物园早上几点开门？', vi: 'Vườn thú mở cửa lúc mấy giờ sáng?', options: ['六点半', '八点', '七点半'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '今天王一雪带孩子们去哪儿了？', vi: 'Hôm nay Nhất Tuyết đưa các con đi đâu?', options: ['北京动物园', '北京大学', '公园'], answer: 0 },
+        { prompt: '很多游客去动物园做什么？', vi: 'Nhiều du khách đến vườn thú làm gì?', options: ['给大熊猫拍照', '买小猫', '看电影'], answer: 0 },
+        { prompt: '北京动物园夏天和冬天的关门时间有什么不同？', vi: 'Giờ đóng cửa mùa đông khác mùa hè thế nào?', options: ['冬天晚关一小时', '冬天早关一小时', '一样晚'], answer: 1 },
+      ],
+    },
   },
 ];
 

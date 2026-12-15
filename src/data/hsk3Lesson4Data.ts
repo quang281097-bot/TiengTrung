@@ -708,20 +708,17 @@ export const HSK3_L4_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一飞和杨同乐在说什么？（C 假期做什么）（2）杨同乐觉得草原怎么样？（C 草原很有意思）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Hai người đang nói về chuyện gì? (C: Kỳ nghỉ làm gì) (2) Dương Đồng Lạc thấy thảo nguyên thế nào? (C: Rất thú vị).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一飞为什么不想去海边？（2）王一飞为什么觉得去草原好？（3）他们在草原上可以做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và trả lời 3 câu hỏi về lý do chọn thảo nguyên và các hoạt động trên thảo nguyên.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一飞和杨同乐在说什么？', vi: 'Nhất Phi và Đồng Lạc đang bàn chuyện gì?', options: ['晚饭吃什么', '周末买什么', '假期做什么'], answer: 2 },
+        { prompt: '杨同乐觉得草原怎么样？', vi: 'Đồng Lạc thấy thảo nguyên thế nào?', options: ['太冷了', '没意思', '很有意思'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '王一飞为什么不想去海边？', vi: 'Vì sao Nhất Phi không muốn đi biển?', options: ['现在有点儿冷', '离家太远', '不喜欢海'], answer: 0 },
+        { prompt: '王一飞为什么觉得去草原好？', vi: 'Vì sao Nhất Phi thích ý tưởng đi thảo nguyên?', options: ['想去游泳', '好久没骑马了', '想学开车'], answer: 1 },
+        { prompt: '他们在草原上可以做什么？', vi: 'Họ có thể làm gì trên thảo nguyên?', options: ['游泳、吃鱼', '坐船、看海', '骑马、吃羊肉、看月亮'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -841,20 +838,17 @@ export const HSK3_L4_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一飞觉得这次出去玩要带什么东西？（B 带新买的相机）（2）杨同乐现在去做什么？（C 准备行李）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Vương Nhất Phi nhắc mang theo gì? (B: Máy ảnh mới mua) (2) Dương Đồng Lạc đi làm gì ngay bây giờ? (C: Chuẩn bị hành lý).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）他们什么时候坐飞机出去玩？（2）王一飞选的宾馆怎么样？（3）杨同乐说一定不会忘带什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời 3 câu hỏi về giờ bay, đặc điểm khách sạn và món đồ không được quên.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一飞觉得这次出去玩要带什么东西？', vi: 'Nhất Phi nghĩ nên mang gì theo?', options: ['很多衣服', '新买的相机', '旧手机'], answer: 1 },
+        { prompt: '杨同乐现在去做什么？', vi: 'Đồng Lạc giờ đi làm gì?', options: ['买机票', '选宾馆', '准备行李'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '他们什么时候坐飞机出去玩？', vi: 'Họ bay khi nào?', options: ['星期六上午十点一刻', '星期六下午三点', '星期天上午十点'], answer: 0 },
+        { prompt: '王一飞选的宾馆怎么样？', vi: 'Khách sạn Nhất Phi chọn có gì đặc biệt?', options: ['出门就能看见牛羊', '就在海边', '在机场里'], answer: 0 },
+        { prompt: '杨同乐说一定不会忘带什么？', vi: 'Đồng Lạc nói chắc chắn sẽ nhớ mang gì?', options: ['相机', '电脑', '雨伞'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -978,20 +972,17 @@ export const HSK3_L4_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）小李是谁？（B 同乐的司机）（2）他们到宾馆后先做什么？（A 休息）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Tiểu Lý là ai? (B: Tài xế của Đồng Lạc) (2) Đến khách sạn họ làm gì trước? (A: Nghỉ ngơi).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）他们为什么到晚了？（2）他们有几个行李箱？（3）宾馆离机场远吗？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời 3 câu hỏi về lý do đến muộn, số vali và khoảng cách tới khách sạn.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '小李是谁？', vi: 'Tiểu Lý là ai?', options: ['宾馆的经理', '他们的司机', '同乐的同学'], answer: 1 },
+        { prompt: '他们到宾馆后先做什么？', vi: 'Đến khách sạn họ làm gì trước?', options: ['休息', '吃晚饭', '骑马'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '他们为什么到晚了？', vi: 'Vì sao họ đến muộn?', options: ['飞机晚点了', '走错路了', '起床晚了'], answer: 0 },
+        { prompt: '他们有几个行李箱？', vi: 'Họ có mấy chiếc va li?', options: ['两个', '三个', '一个'], answer: 2 },
+        { prompt: '宾馆离机场远吗？', vi: 'Khách sạn có xa sân bay không?', options: ['不远，半小时就到', '很远，要三个小时'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1045,20 +1036,17 @@ export const HSK3_L4_TEXT_SLIDES: Hsk3TextSlide[] = [
       },
     ],
     vocabIds: ['hsk3-l4-v25', 'hsk3-l4-v26', 'hsk3-l4-v27'],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）飞机晚点后，司机做什么了？（C 一直在机场等）（2）他们是什么时候到的？（C 晚上）',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe đoạn văn 2 lần và chọn đáp án đúng: (1) Khi máy bay trễ giờ, tài xế đã làm gì? (C: Luôn đợi ở sân bay) (2) Họ đến nơi vào lúc nào? (C: Buổi tối).',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）他们是怎么去宾馆的？（2）王一飞为什么觉得小李很热情？（3）宾馆的房间怎么样？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to đoạn nhật ký rồi trả lời 3 câu hỏi về cách di chuyển, sự nhiệt tình của Tiểu Lý và phòng khách sạn.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '飞机晚点后，司机做什么了？', vi: 'Chuyến bay trễ, tài xế đã làm gì?', options: ['先回宾馆了', '去吃晚饭了', '一直在机场等'], answer: 2 },
+        { prompt: '他们是什么时候到的？', vi: 'Họ đến lúc nào?', options: ['早上', '中午', '晚上'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '他们是怎么去宾馆的？', vi: 'Họ đi đến khách sạn bằng cách nào?', options: ['坐小李的车', '坐地铁', '坐公交车'], answer: 0 },
+        { prompt: '王一飞为什么觉得小李很热情？', vi: 'Vì sao Nhất Phi thấy Tiểu Lý nhiệt tình?', options: ['送了机票', '请他们骑马', '介绍了很多东西，还准备了水果'], answer: 2 },
+        { prompt: '宾馆的房间怎么样？', vi: 'Phòng khách sạn thế nào?', options: ['又大又干净', '很小但干净', '很大但不干净'], answer: 0 },
+      ],
+    },
   },
 ];
 

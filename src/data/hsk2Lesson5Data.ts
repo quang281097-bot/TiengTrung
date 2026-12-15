@@ -1053,20 +1053,16 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
           ],
         },
       ],
-      activities: [
-        {
-          zh: '听两遍对话，选择正确答案：（1）白家月要去哪儿？（2）王一雪让她们什么时候到？',
-          pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Bái Jiāyuè yào qù nǎr? (2) Wáng Yīxuě ràng tāmen shénme shíhou dào?',
-          vi: 'Nghe 2 lần đoạn hội thoại và chọn đáp án đúng: (1) Bạch Gia Nguyệt sắp đi đâu? (2) Vương Nhất Tuyết dặn các bạn ấy khi nào đến?',
-          en: 'Listen to the dialogue twice and choose the correct answer.',
-        },
-        {
-          zh: '分角色朗读对话，读后回答问题：（1）安妮在等谁？（2）安妮为什么让白家月快点儿？',
-          pinyin: 'Fēn juésè lǎngdú duìhuà, dúhòu huídá wèntí: (1) Ānnī zài děng shéi? (2) Ānnī wèishénme ràng Bái Jiāyuè kuài diǎnr?',
-          vi: 'Đóng vai đọc to đoạn hội thoại và trả lời: (1) An Ni đang đợi ai? (2) Vì sao An Ni giục Bạch Gia Nguyệt nhanh lên?',
-          en: 'Role-play the dialogue and then answer the questions.',
-        },
-      ],
+      activities: {
+        listening: [
+          { prompt: '白家月要去哪儿？', vi: 'Bạch Gia Nguyệt sắp đi đâu?', options: ['王一雪家', '刘明的公司', '饭店'], answer: 0 },
+          { prompt: '王一雪让她们什么时候到？', vi: 'Vương Nhất Tuyết dặn các bạn ấy khi nào đến?', options: ['十一点前', '十二点后', '下午两点'], answer: 0 },
+        ],
+        reading: [
+          { prompt: '安妮在等谁？', vi: 'An Ni đang đợi ai?', options: ['白家月', '王一飞', '刘明'], answer: 0 },
+          { prompt: '安妮为什么让白家月快点儿？', vi: 'Vì sao An Ni giục Bạch Gia Nguyệt nhanh lên?', options: ['要去上课', '不想第一次去就迟到', '要去机场'], answer: 1 },
+        ],
+      },
     },
     {
       textNumber: 2,
@@ -1203,20 +1199,16 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
           ],
         },
       ],
-      activities: [
-        {
-          zh: '听两遍对话，选择正确答案：（1）王一雪给白家月和安妮介绍谁了？（2）王一雪觉得白家月和安妮怎么样？',
-          pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Wáng Yīxuě gěi Bái Jiāyuè hé Ānnī jièshào shéi le? (2) Wáng Yīxuě juéde Bái Jiāyuè hé Ānnī zěnmeyàng?',
-          vi: 'Nghe 2 lần hội thoại và chọn đáp án đúng: (1) Vương Nhất Tuyết giới thiệu ai với Gia Nguyệt và An Ni? (2) Vương Nhất Tuyết thấy hai bạn ấy thế nào?',
-          en: 'Listen to the dialogue twice and choose the correct answer.',
-        },
-        {
-          zh: '分角色朗读对话，读后回答问题：（1）白家月和安妮准备什么了？（2）刘爷爷觉得白家月和安妮怎么样？',
-          pinyin: 'Fēn juésè lǎngdú duìhuà, dúhòu huídá wèntí: (1) Bái Jiāyuè hé Ānnī zhǔnbèi shénme le? (2) Liú yéye juéde Bái Jiāyuè hé Ānnī zěnmeyàng?',
-          vi: 'Đóng vai đọc to hội thoại và trả lời: (1) Gia Nguyệt và An Ni đã chuẩn bị gì? (2) Ông nội Lưu thấy hai bạn ấy thế nào?',
-          en: 'Role-play the dialogue and then answer the questions.',
-        },
-      ],
+      activities: {
+        listening: [
+          { prompt: '王一雪给白家月和安妮介绍谁了？', vi: 'Vương Nhất Tuyết giới thiệu ai với Gia Nguyệt và An Ni?', options: ['孩子们的老师', '孩子们的爷爷奶奶', '她的同学'], answer: 1 },
+          { prompt: '王一雪觉得白家月和安妮怎么样？', vi: 'Vương Nhất Tuyết thấy hai bạn ấy thế nào?', options: ['不高兴', '很客气', '很忙'], answer: 1 },
+        ],
+        reading: [
+          { prompt: '白家月和安妮准备什么了？', vi: 'Gia Nguyệt và An Ni đã chuẩn bị gì?', options: ['礼物', '午饭', '电影票'], answer: 0 },
+          { prompt: '刘爷爷觉得白家月和安妮怎么样？', vi: 'Ông nội Lưu thấy hai bạn ấy thế nào?', options: ['来得太晚了', '太客气了', '不太客气'], answer: 1 },
+        ],
+      },
     },
     {
       textNumber: 3,
@@ -1327,20 +1319,16 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
           ],
         },
       ],
-      activities: [
-        {
-          zh: '听两遍对话，选择正确答案：（1）今天的菜是谁做的？（2）爷爷买什么了？',
-          pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Jīntiān de cài shì shéi zuò de? (2) Yéye mǎi shénme le?',
-          vi: 'Nghe 2 lần hội thoại và chọn đáp án đúng: (1) Các món hôm nay là do ai nấu? (2) Ông nội đã mua gì?',
-          en: 'Listen to the dialogue twice and choose the correct answer.',
-        },
-        {
-          zh: '分角色朗读对话，读后回答问题：（1）奶茶是在哪儿买的？（2）吃完饭，白家月她们要做什么？',
-          pinyin: 'Fēn juésè lǎngdú duìhuà, dúhòu huídá wèntí: (1) Nǎichá shì zài nǎr mǎi de? (2) Chīwán fàn, Bái Jiāyuè tāmen yào zuò shénme?',
-          vi: 'Đóng vai đọc to hội thoại và trả lời: (1) Trà sữa được mua ở đâu? (2) Ăn cơm xong, Gia Nguyệt và mọi người định làm gì?',
-          en: 'Role-play the dialogue and then answer the questions.',
-        },
-      ],
+      activities: {
+        listening: [
+          { prompt: '今天的菜是谁做的？', vi: 'Các món hôm nay là do ai nấu?', options: ['刘爷爷', '王一雪', '白家月'], answer: 1 },
+          { prompt: '爷爷买什么了？', vi: 'Ông nội đã mua gì?', options: ['咖啡', '奶茶', '牛奶'], answer: 1 },
+        ],
+        reading: [
+          { prompt: '奶茶是在哪儿买的？', vi: 'Trà sữa được mua ở đâu?', options: ['学校里', '酒店里', '前边的商场'], answer: 2 },
+          { prompt: '吃完饭，白家月她们要做什么？', vi: 'Ăn cơm xong, Gia Nguyệt và mọi người định làm gì?', options: ['一起做饭', '去机场', '去商场看看'], answer: 2 },
+        ],
+      },
     },
     {
       textNumber: 4,
@@ -1394,20 +1382,16 @@ export const HSK2_LESSON_5_BUNDLE: Hsk2LessonBundle = {
         },
       ],
       vocabIds: ['hsk2-l5-zou', 'hsk2-l5-jiudian'],
-      activities: [
-        {
-          zh: '听两遍课文，判断正误：（1）回国前，白家月请王一雪到饭店吃饭。（2）因为白家月喜欢喝奶茶，所以爷爷准备了奶茶。',
-          pinyin: 'Tīng liǎng biàn kèwén, pànduàn zhèngwù: (1) Huíguó qián, Bái Jiāyuè qǐng Wáng Yīxuě dào fàndiàn chīfàn. (2) Yīnwèi Bái Jiāyuè xǐhuan hē nǎichá, suǒyǐ yéye zhǔnbèile nǎichá.',
-          vi: 'Nghe 2 lần đoạn văn và phán đoán đúng/sai: (1) Trước khi về nước, Gia Nguyệt mời Nhất Tuyết đến nhà hàng ăn cơm. (2) Vì Gia Nguyệt thích uống trà sữa nên ông nội đã chuẩn bị trà sữa.',
-          en: 'Listen to the text twice and decide if the statements are true or false.',
-        },
-        {
-          zh: '朗读课文，读后选择正确答案：（1）白家月和安妮是什么时候去的王一雪家？（2）白家月和安妮为什么是走回酒店的？',
-          pinyin: 'Lǎngdú kèwén, dúhòu xuǎnzé zhèngquè dá’àn: (1) Bái Jiāyuè hé Ānnī shì shénme shíhou qù de Wáng Yīxuě jiā? (2) Bái Jiāyuè hé Ānnī wèishénme shì zǒuhuí jiǔdiàn de?',
-          vi: 'Đọc to đoạn văn và chọn đáp án đúng: (1) Gia Nguyệt và An Ni đến nhà Nhất Tuyết khi nào? (2) Vì sao hai bạn lại đi bộ về khách sạn?',
-          en: 'Read the text and then choose the correct answer.',
-        },
-      ],
+      activities: {
+        listening: [
+          { prompt: '回国前，白家月请王一雪到饭店吃饭。', vi: 'Trước khi về nước, Gia Nguyệt mời Nhất Tuyết đến nhà hàng ăn cơm.', options: ['对', '错'], answer: 1 },
+          { prompt: '因为白家月喜欢喝奶茶，所以爷爷准备了奶茶。', vi: 'Vì Gia Nguyệt thích uống trà sữa nên ông nội đã chuẩn bị trà sữa.', options: ['对', '错'], answer: 1 },
+        ],
+        reading: [
+          { prompt: '白家月和安妮是什么时候去的王一雪家？', vi: 'Gia Nguyệt và An Ni đến nhà Nhất Tuyết khi nào?', options: ['回国前一天', '回国前一个月', '到北京的第一天'], answer: 0 },
+          { prompt: '白家月和安妮为什么是走回酒店的？', vi: 'Vì sao hai bạn lại đi bộ về khách sạn?', options: ['吃得太多了', '没钱打车', '没找到车站'], answer: 0 },
+        ],
+      },
     },
   ],
   vocabulary: HSK2_L5_VOCABULARY,

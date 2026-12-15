@@ -26,6 +26,7 @@ export const HSK1_WB_L9_DATA: Hsk1WorkbookFullLessonData = {
       titleVi: 'Đánh dấu thanh điệu',
       descZh: '听录音，给音节标声调，并大声朗读。',
       descVi: 'Nghe ghi âm (Audio 9-1), đánh dấu thanh điệu cho từng âm tiết rồi đọc to.',
+      answerColumn: true,
       tableHeaders: ['Âm tiết chưa có dấu', 'Đáp án thanh điệu đúng'],
       tableRows: [
         {
@@ -99,6 +100,7 @@ export const HSK1_WB_L9_DATA: Hsk1WorkbookFullLessonData = {
       descZh: '听录音，选出每组音节里声调不同的一个。',
       descVi:
         'Nghe ghi âm (Audio 9-1), chọn âm tiết có thanh điệu KHÁC với hai âm còn lại trong mỗi nhóm.',
+      answerColumn: true,
       tableHeaders: ['Nhóm âm tiết (A · B · C)', 'Đáp án đúng (khác thanh điệu)'],
       tableRows: [
         {

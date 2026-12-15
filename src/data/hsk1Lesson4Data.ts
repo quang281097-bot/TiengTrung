@@ -1174,7 +1174,8 @@ export const HSK1_L4_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）王一雪有几个儿子？几个女儿？（2）王一雪儿子今年几岁？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Vương Nhất Tuyết có mấy con trai, mấy con gái? (2) Con trai cô ấy năm nay mấy tuổi?',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Vương Nhất Tuyết có mấy con trai, mấy con gái? Con trai cô ấy năm nay mấy tuổi?',
+        suggestedAnswers: ['她有一个儿子，一个女儿。', '他今年五岁。'],
         en: 'Answer the questions according to the text.',
       },
     ],

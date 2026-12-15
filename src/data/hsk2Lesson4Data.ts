@@ -1055,22 +1055,16 @@ const HSK2_L4_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     vocabIds: ['l4-v1', 'l4-v2', 'l4-v3', 'l4-v4', 'l4-v5'],
     grammarPoints: [HSK2_L4_GRAMMAR_1],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和刘小雪要去哪儿看看？（A 商场）；（2）刘小雪为什么要进去看看？（A 想买条裤子）。',
-        pinyin:
-          'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá\'àn: (1) Wáng Yīxuě hé Liú Xiǎoxuě yào qù nǎr kànkan? (A shāngchǎng); (2) Liú Xiǎoxuě wèi shénme yào jìnqù kànkan? (A xiǎng mǎi tiáo kùzi).',
-        vi: 'Nghe hội thoại 2 lần, chọn đáp án đúng (Trang 030): (1) Hai mẹ con muốn đi đâu xem? (A 商场 – trung tâm thương mại); (2) Vì sao Tiểu Tuyết muốn vào xem? (A 想买条裤子 – muốn mua một chiếc quần).',
-        en: 'Listen to the dialogue twice and choose the correct answer: (1) A 商场; (2) A 想买条裤子.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）这家商场是新开的吗？（2）王一雪和刘小雪来过这家商场吗？',
-        pinyin:
-          'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí: (1) Zhè jiā shāngchǎng shì xīn kāi de ma? (2) Wáng Yīxuě hé Liú Xiǎoxuě láiguo zhè jiā shāngchǎng ma?',
-        vi: 'Đóng vai đọc to hội thoại và trả lời câu hỏi: (1) Trung tâm thương mại này có phải mới mở không? (是新开的); (2) Vương Nhất Tuyết và Lưu Tiểu Tuyết từng đến đây chưa? (没来过).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和刘小雪要去哪儿看看？', vi: 'Hai mẹ con muốn đi đâu xem?', options: ['商场', '学校', '饭店'], answer: 0 },
+        { prompt: '刘小雪为什么要进去看看？', vi: 'Vì sao Tiểu Tuyết muốn vào xem?', options: ['想买条裤子', '想买个苹果', '想吃饭'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '这家商场是新开的吗？', vi: 'Trung tâm thương mại này có phải mới mở không?', options: ['开了很多年了', '是新开的'], answer: 1 },
+        { prompt: '王一雪和刘小雪来过这家商场吗？', vi: 'Vương Nhất Tuyết và Lưu Tiểu Tuyết từng đến đây chưa?', options: ['没来过', '来过'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1154,22 +1148,16 @@ const HSK2_L4_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     vocabIds: ['l4-v6', 'l4-v7', 'l4-v8', 'l4-v9', 'l4-v10'],
     grammarPoints: [HSK2_L4_GRAMMAR_2],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘小雪想买什么？（C 白色的裤子）；（2）王一雪让刘小雪试试什么？（C 红色的裤子）。',
-        pinyin:
-          'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá\'àn: (1) Liú Xiǎoxuě xiǎng mǎi shénme? (C báisè de kùzi); (2) Wáng Yīxuě ràng Liú Xiǎoxuě shìshi shénme? (C hóngsè de kùzi).',
-        vi: 'Nghe hội thoại 2 lần, chọn đáp án đúng (Trang 031): (1) Tiểu Tuyết muốn mua gì? (C 白色的裤子 – quần màu trắng); (2) Mẹ bảo Tiểu Tuyết thử gì? (C 红色的裤子 – quần màu đỏ).',
-        en: 'Listen to the dialogue twice and choose the correct answer: (1) C 白色的裤子; (2) C 红色的裤子.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪觉得白色的裤子好看吗？（2）刘小雪穿过红色的裤子吗？',
-        pinyin:
-          'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí: (1) Wáng Yīxuě juéde báisè de kùzi hǎokàn ma? (2) Liú Xiǎoxuě chuānguo hóngsè de kùzi ma?',
-        vi: 'Đóng vai đọc to hội thoại và trả lời câu hỏi: (1) Vương Nhất Tuyết thấy quần trắng có đẹp không? (不太好看); (2) Lưu Tiểu Tuyết từng mặc quần đỏ chưa? (没穿过).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘小雪想买什么？', vi: 'Tiểu Tuyết muốn mua gì?', options: ['红色的裤子', '黑色的裤子', '白色的裤子'], answer: 2 },
+        { prompt: '王一雪让刘小雪试试什么？', vi: 'Mẹ bảo Tiểu Tuyết thử gì?', options: ['白色的裤子', '绿色的裤子', '红色的裤子'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '王一雪觉得白色的裤子好看吗？', vi: 'Vương Nhất Tuyết thấy quần trắng có đẹp không?', options: ['很好看', '不太好看'], answer: 1 },
+        { prompt: '刘小雪穿过红色的裤子吗？', vi: 'Lưu Tiểu Tuyết từng mặc quần đỏ chưa?', options: ['没穿过', '穿过'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1251,22 +1239,16 @@ const HSK2_L4_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     vocabIds: ['l4-v11', 'l4-v12', 'l4-v13', 'l4-v14', 'l4-v15'],
     grammarPoints: [HSK2_L4_GRAMMAR_3],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘小雪想买什么？（B 书包）；（2）王一雪和刘小雪觉得哪个好看？（B 绿色的）。',
-        pinyin:
-          'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá\'àn: (1) Liú Xiǎoxuě xiǎng mǎi shénme? (B shūbāo); (2) Wáng Yīxuě hé Liú Xiǎoxuě juéde nǎge hǎokàn? (B lǜsè de).',
-        vi: 'Nghe hội thoại 2 lần, chọn đáp án đúng (Trang 033): (1) Tiểu Tuyết muốn mua gì? (B 书包 – cặp sách); (2) Hai mẹ con thấy cái nào đẹp? (B 绿色的 – cái màu xanh lá).',
-        en: 'Listen to the dialogue twice and choose the correct answer: (1) B 书包; (2) B 绿色的.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）商场里的书包怎么样？（2）刘小雪想买哪个书包？',
-        pinyin:
-          'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí: (1) Shāngchǎng li de shūbāo zěnmeyàng? (2) Liú Xiǎoxuě xiǎng mǎi nǎge shūbāo?',
-        vi: 'Đóng vai đọc to hội thoại và trả lời câu hỏi: (1) Cặp sách trong trung tâm thương mại thế nào? (很多、很漂亮); (2) Tiểu Tuyết muốn mua chiếc nào? (绿色的书包).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘小雪想买什么？', vi: 'Tiểu Tuyết muốn mua gì?', options: ['手表', '书包', '手机'], answer: 1 },
+        { prompt: '王一雪和刘小雪觉得哪个好看？', vi: 'Hai mẹ con thấy cái nào đẹp?', options: ['红色的', '绿色的', '黑色的'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '商场里的书包怎么样？', vi: 'Cặp sách trong trung tâm thương mại thế nào?', options: ['又多又漂亮', '很少', '都不好看'], answer: 0 },
+        { prompt: '刘小雪想买哪个书包？', vi: 'Tiểu Tuyết muốn mua chiếc nào?', options: ['黑色的', '红色的', '绿色的'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1332,22 +1314,16 @@ const HSK2_L4_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['l4-v16'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）商场里的东西不便宜。（× 错，这几天东西很便宜）；（2）刘小雪穿红色的裤子很好看。（√ 对）。',
-        pinyin:
-          'Tīng liǎng biàn kèwén, pànduàn zhèngwù: (1) Shāngchǎng li de dōngxi bù piányi. (× cuò); (2) Liú Xiǎoxuě chuān hóngsè de kùzi hěn hǎokàn. (√ duì).',
-        vi: 'Nghe đoạn văn 2 lần, phán đoán Đúng/Sai (Trang 035): (1) Đồ trong trung tâm thương mại không rẻ (× Sai — rất rẻ vì mới mở); (2) Lưu Tiểu Tuyết mặc quần đỏ rất đẹp (√ Đúng).',
-        en: 'Listen to the text twice and decide true or false: (1) False; (2) True.',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）刘小雪和妈妈去了哪里？（A 商场）；（2）商场里衣服的颜色怎么样？（B 很多）。',
-        pinyin:
-          'Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá\'àn: (1) Liú Xiǎoxuě hé māma qùle nǎlǐ? (A shāngchǎng); (2) Shāngchǎng li yīfu de yánsè zěnmeyàng? (B hěn duō).',
-        vi: 'Đọc to đoạn văn và chọn đáp án đúng: (1) Hai mẹ con đã đi đâu? (A 商场 – trung tâm thương mại); (2) Màu sắc quần áo trong đó thế nào? (B 很多 – rất nhiều).',
-        en: 'Read the text and choose the correct answer: (1) A 商场; (2) B 很多.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '商场里的东西不便宜。', vi: 'Đồ trong trung tâm thương mại không rẻ', options: ['对', '错'], answer: 1 },
+        { prompt: '刘小雪穿红色的裤子很好看。', vi: 'Lưu Tiểu Tuyết mặc quần đỏ rất đẹp', options: ['对', '错'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '刘小雪和妈妈去了哪里？', vi: 'Hai mẹ con đã đi đâu?', options: ['商场', '超市', '书店'], answer: 0 },
+        { prompt: '商场里衣服的颜色怎么样？', vi: 'Màu sắc quần áo trong đó thế nào?', options: ['只有一种', '很多', '只有两种'], answer: 1 },
+      ],
+    },
   },
 ];
 

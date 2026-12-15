@@ -1666,20 +1666,17 @@ export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）小雪的同学为什么到了李老师办公室后还向前走？（2）小雪的同学认为自己是一个什么样的人？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) C. 害怕见李老师 (2) B. 不认真的.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）小雪的同学为什么害怕见李老师？（2）小雪认为她的同学为什么做错事？（3）小雪的同学打算以后怎么做？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc hội thoại rồi trả lời 3 câu hỏi đọc hiểu.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '小雪的同学为什么到了李老师办公室后还向前走？', vi: 'Vì sao bạn của Tiểu Tuyết đã tới văn phòng giáo viên mà vẫn đi tiếp?', options: ['没找到楼梯', '要去上课', '害怕见李老师'], answer: 2 },
+        { prompt: '小雪的同学认为自己是一个什么样的人？', vi: 'Bạn ấy tự nhận xét mình thế nào?', options: ['非常认真', '做事不够认真', '从不出错'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '小雪的同学为什么害怕见李老师？', vi: 'Vì sao bạn ấy ngại gặp giáo viên?', options: ['迟到了一个小时', '做错了几件事，怕老师生气', '忘了老师的名字'], answer: 1 },
+        { prompt: '小雪认为她的同学为什么做错事？', vi: 'Tiểu Tuyết nghĩ vì sao bạn ấy làm sai?', options: ['事情太难', '没听清楚要求', '觉得事情简单就不认真'], answer: 2 },
+        { prompt: '小雪的同学打算以后怎么做？', vi: 'Sau này bạn ấy định làm gì?', options: ['向认真的人学习', '不再去办公室', '只做简单的事'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1786,20 +1783,17 @@ export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）同学们最近都在做什么？（2）陈天中的爸妈希望他做什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) B. 找工作 (2) B. 继续学习.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月为什么说“太阳从西边出来了”？（2）陈天中为什么不去找工作？（3）白家月觉得陈天中可以学什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc hội thoại và trả lời 3 câu hỏi đọc hiểu.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '同学们最近都在做什么？', vi: 'Gần đây các bạn cùng lớp đang làm gì?', options: ['准备旅行', '找工作', '练习打球'], answer: 1 },
+        { prompt: '陈天中的爸妈希望他做什么？', vi: 'Bố mẹ Thiên Trung ủng hộ cậu làm gì?', options: ['马上工作', '继续学习', '回家休息'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '白家月为什么说“太阳从西边出来了”？', vi: 'Vì sao Gia Nguyệt nói “Mặt trời mọc đằng tây”?', options: ['最近常在图书馆看到天中', '今天起床太早', '天气变得太快'], answer: 0 },
+        { prompt: '陈天中为什么不去找工作？', vi: 'Vì sao Thiên Trung không đi tìm việc?', options: ['已经找到工作', '想回家休息', '想继续学习'], answer: 2 },
+        { prompt: '白家月觉得陈天中可以学什么？', vi: 'Gia Nguyệt gợi ý Thiên Trung học về gì?', options: ['电脑', '音乐', '历史'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1914,20 +1908,17 @@ export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）李文找陈天中有什么事？（2）陈天中想好学什么了吗？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) A. 给他出一些主意 (2) C. 他还没想好.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）陈天中打算做什么？（2）李文给他出了什么主意？（3）李文为什么给陈天中介绍几个网站？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc hội thoại và trả lời 3 câu hỏi về kế hoạch du học của Trần Thiên Trung.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '李文找陈天中有什么事？', vi: 'Lý Văn tìm Thiên Trung có việc gì?', options: ['给他一些建议', '请他帮忙找工作', '借他的手机'], answer: 0 },
+        { prompt: '陈天中想好学什么了吗？', vi: 'Thiên Trung đã chọn được ngành học chưa?', options: ['决定学中文了', '决定学电脑了', '还没想好'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '陈天中打算做什么？', vi: 'Thiên Trung đang dự định làm gì?', options: ['继续留学', '马上上班', '回家开店'], answer: 0 },
+        { prompt: '李文给他出了什么主意？', vi: 'Lý Văn gợi ý gì?', options: ['留在家里学习', '去国外工作', '去中国学中文'], answer: 2 },
+        { prompt: '李文为什么给陈天中介绍几个网站？', vi: 'Vì sao Lý Văn giới thiệu vài trang web?', options: ['让他买手机', '让他找工作', '方便他查留学信息'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -2011,20 +2002,17 @@ export const HSK3_L17_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）陈天中最近在想什么？（2）陈天中觉得怎么才能做出最合适的选择？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) C. 大学结束后做什么 (2) C. 想清楚自己真正喜欢什么.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）陈天中最近经常被问到什么问题？（2）同学们有哪些不同的选择？（3）陈天中知道自己真正喜欢什么吗？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài nhật ký và trả lời 3 câu hỏi đọc hiểu.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '陈天中最近在想什么？', vi: 'Gần đây Thiên Trung đang suy nghĩ về điều gì?', options: ['假期去哪儿玩', '怎么提高成绩', '大学毕业后做什么'], answer: 2 },
+        { prompt: '陈天中觉得怎么才能做出最合适的选择？', vi: 'Theo cậu, làm sao để có lựa chọn phù hợp nhất?', options: ['跟朋友选一样的', '只听父母的', '想清楚自己真正喜欢什么'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '陈天中最近经常被问到什么问题？', vi: 'Gần đây mọi người hay hỏi cậu điều gì?', options: ['你以后想做什么？', '你住在哪儿？', '你什么时候回家？'], answer: 0 },
+        { prompt: '同学们有哪些不同的选择？', vi: 'Các bạn cùng lớp có những lựa chọn nào?', options: ['继续学习、留学或找工作', '都想出国', '都决定先工作'], answer: 0 },
+        { prompt: '陈天中知道自己真正喜欢什么吗？', vi: 'Cậu đã biết mình thật sự thích gì chưa?', options: ['还没想清楚', '非常清楚'], answer: 0 },
+      ],
+    },
   },
 ];
 

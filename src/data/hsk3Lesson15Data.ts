@@ -672,20 +672,17 @@ export const HSK3_L15_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）杨同乐和王一雪在说什么？（2）杨同乐为什么对蓝天小区感兴趣？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 蓝天小区怎么样. (2) B 他想买房子.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）蓝天小区附近买东西方便吗？（2）蓝天小区的孩子们放学后都在哪里玩？（3）蓝天小区为老人做什么了？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to rồi trả lời: (1) Rất tiện, qua đường là siêu thị. (2) Chơi trò chơi dưới gốc cây trong khu. (3) Có nhiều thay đổi dựa theo nhu cầu của người cao tuổi.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '杨同乐和王一雪在说什么？', vi: 'Đồng Lạc và Nhất Tuyết đang nói về điều gì?', options: ['去哪里旅游', '孩子们的学校', '蓝天小区怎么样'], answer: 2 },
+        { prompt: '杨同乐为什么对蓝天小区感兴趣？', vi: 'Vì sao Đồng Lạc quan tâm khu Lam Thiên?', options: ['他想开超市', '他想买房子', '他在找工作'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '蓝天小区附近买东西方便吗？', vi: 'Mua sắm gần khu này có tiện không?', options: ['不方便，附近没商店', '方便，过马路就是超市'], answer: 1 },
+        { prompt: '蓝天小区的孩子们放学后都在哪里玩？', vi: 'Trẻ em chơi ở đâu sau giờ học?', options: ['超市门口', '小区的树下', '学校里'], answer: 1 },
+        { prompt: '蓝天小区为老人做什么了？', vi: 'Khu dân cư đã làm gì cho người cao tuổi?', options: ['请他们去旅游', '根据他们的需要做了很多改变', '给他们买了新房'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -805,20 +802,17 @@ export const HSK3_L15_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和杨同乐在聊什么？（2）南京是一个什么样的城市？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) A 在南京旅游. (2) A 有很多游客去旅游.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪了解南京吗？（2）杨同乐为什么了解南京？（3）王一雪为什么请杨同乐吃晚饭？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to rồi trả lời: (1) Không hiểu rõ lắm. (2) Vì anh ấy học đại học ở Nam Kinh. (3) Để vừa ăn vừa nghe anh ấy kể thêm nhiều địa điểm thú vị ở Nam Kinh.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和杨同乐在聊什么？', vi: 'Nhất Tuyết và Đồng Lạc đang bàn chuyện gì?', options: ['去南京旅游', '到北京上学', '去上海工作'], answer: 0 },
+        { prompt: '南京是一个什么样的城市？', vi: 'Nam Kinh là thành phố thế nào?', options: ['历史悠久，游客很多', '刚建好', '没有景点'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '王一雪了解南京吗？', vi: 'Nhất Tuyết có hiểu rõ Nam Kinh không?', options: ['不太了解', '非常了解'], answer: 0 },
+        { prompt: '杨同乐为什么了解南京？', vi: 'Vì sao Đồng Lạc hiểu rõ Nam Kinh?', options: ['在南京上过大学', '出生在南京', '每年都去旅游'], answer: 0 },
+        { prompt: '王一雪为什么请杨同乐吃晚饭？', vi: 'Vì sao Nhất Tuyết mời Đồng Lạc ăn tối?', options: ['想边吃边了解南京', '给他过生日', '庆祝搬家'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -926,20 +920,17 @@ export const HSK3_L15_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和刘小明在聊什么？（2）刘小明对黄河了解多少？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) B 黄河的历史. (2) B 了解一些.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）黄河的名字为什么跟“黄”这个颜色有关系？（2）黄河是中国最长的河吗？（3）在中国人看来，黄河像什么一样？为什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to rồi trả lời: (1) Vì nước sông trông có màu vàng. (2) Không phải (dài nhất là Trường Giang). (3) Giống như người mẹ, vì đã nuôi dưỡng người Trung Quốc hàng nghìn năm.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和刘小明在聊什么？', vi: 'Nhất Tuyết và Tiểu Minh đang trò chuyện về gì?', options: ['长江的长度', '黄河的名字和历史', '北京的天气'], answer: 1 },
+        { prompt: '刘小明对黄河了解多少？', vi: 'Tiểu Minh hiểu biết về Hoàng Hà đến đâu?', options: ['一点儿也不了解', '了解一些', '什么都知道'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '黄河的名字为什么跟“黄”这个颜色有关系？', vi: 'Vì sao tên Hoàng Hà gắn với màu vàng?', options: ['河边都是黄花', '秋天的树叶是黄色的', '河水看起来是黄色的'], answer: 2 },
+        { prompt: '黄河是中国最长的河吗？', vi: 'Hoàng Hà có phải sông dài nhất Trung Quốc không?', options: ['不是', '是'], answer: 0 },
+        { prompt: '在中国人看来，黄河像什么一样？为什么？', vi: 'Người Trung Quốc ví Hoàng Hà với điều gì? Vì sao?', options: ['像老师，教他们写字', '像朋友，陪他们玩', '像妈妈，养了他们几千年'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1024,20 +1015,17 @@ export const HSK3_L15_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）王一雪小时候住的地方是什么样的？（2）遇到不开心的事情，王一雪怎么办？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài khóa 2 lần và chọn đáp án đúng: (1) A 她家住在河边. (2) B 去河边坐着.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）王一雪小时候住的地方环境怎么样？（2）小时候，王一雪一到夏天就做什么？（3）长大以后，王一雪会去河边做什么？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài khóa rồi trả lời: (1) Có cây cao, bãi cỏ xanh, mùa xuân hoa nở rất đẹp. (2) Xuống sông bơi. (3) Ngồi dưới gốc cây nghe chim hót, ngắm nước sông và trò chuyện với bạn bè tình cờ gặp.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪小时候住的地方是什么样的？', vi: 'Hồi nhỏ Nhất Tuyết sống ở nơi thế nào?', options: ['家住在河边', '家在山上', '家在海边'], answer: 0 },
+        { prompt: '遇到不开心的事情，王一雪怎么办？', vi: 'Khi có chuyện buồn, Nhất Tuyết làm gì?', options: ['在家睡觉', '去河边坐坐', '去商场买东西'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '王一雪小时候住的地方环境怎么样？', vi: 'Môi trường nơi cô ấy sống hồi nhỏ thế nào?', options: ['没有树也没有草', '有大树、草地和鲜花', '只有很高的楼'], answer: 1 },
+        { prompt: '小时候，王一雪一到夏天就做什么？', vi: 'Hồi nhỏ cứ đến hè cô ấy làm gì?', options: ['去滑雪', '去河里游泳', '去山上骑马'], answer: 1 },
+        { prompt: '长大以后，王一雪会去河边做什么？', vi: 'Lớn lên cô thường làm gì bên sông?', options: ['洗衣服、做饭', '听鸟叫、看河水、跟朋友聊天', '每天去钓鱼'], answer: 1 },
+      ],
+    },
   },
 ];
 

@@ -1578,20 +1578,17 @@ export const HSK3_L3_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和刘明想做什么？（2）王一雪为什么不喜欢这个房子？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) A 换房子. (2) B 她不喜欢住一层.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）他们为什么要换房子？（2）王一雪觉得新小区怎么样？（3）刘明为什么喜欢这个房子？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và trả lời 3 câu hỏi về lý do đổi nhà và ưu điểm của căn nhà mới.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和刘明想做什么？', vi: 'Nhất Tuyết và Lưu Minh muốn làm gì?', options: ['换房子', '换学校', '卖车'], answer: 0 },
+        { prompt: '王一雪为什么不喜欢这个房子？', vi: 'Vì sao Nhất Tuyết không thích căn nhà này?', options: ['离地铁太远', '不喜欢住一层', '空调太旧'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '他们为什么要换房子？', vi: 'Vì sao họ muốn đổi nhà?', options: ['想离小雪的学校近点儿', '房子太小', '要去别的城市工作'], answer: 0 },
+        { prompt: '王一雪觉得新小区怎么样？', vi: 'Nhất Tuyết thấy khu mới thế nào?', options: ['环境不好', '离地铁很远', '环境好，离地铁近'], answer: 2 },
+        { prompt: '刘明为什么喜欢这个房子？', vi: 'Vì sao Lưu Minh thích căn nhà này?', options: ['有个小花园', '在高层', '没有洗衣机'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1704,20 +1701,17 @@ export const HSK3_L3_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）灯为什么开着？（2）现在新家是什么样的？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 刘明走的时候忘关了. (2) C 卫生间没打扫好.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）他们家的冰箱怎么了？（2）为什么不能洗衣服？（3）你觉得星期天他们能不能搬家？为什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và trả lời 3 câu hỏi về tình trạng đồ gia dụng tại nhà mới.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '灯为什么开着？', vi: 'Vì sao đèn vẫn sáng?', options: ['灯坏了', '家里还有人', '刘明可能忘关了'], answer: 2 },
+        { prompt: '现在新家是什么样的？', vi: 'Nhà mới hiện thế nào?', options: ['已经全收拾好了', '还没有灯', '卫生间还没打扫好'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '他们家的冰箱怎么了？', vi: 'Tủ lạnh nhà họ bị sao?', options: ['不能用', '太小了', '还没买'], answer: 0 },
+        { prompt: '为什么不能洗衣服？', vi: 'Vì sao chưa giặt đồ được?', options: ['洗衣机坏了', '卫生间还没打扫好', '没有洗衣机'], answer: 1 },
+        { prompt: '你觉得星期天他们能不能搬家？为什么？', vi: 'Liệu Chủ nhật họ có chuyển nhà được không? Vì sao?', options: ['一定能，都准备好了', '不一定，还有事没做好', '不能，房子还没买'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1838,20 +1832,17 @@ export const HSK3_L3_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和刘明为什么这个月花了不少钱？（2）王一雪想去中国银行做什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 买了很多搬家要用的东西. (2) C 办信用卡.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪为什么想办信用卡？（2）王一雪想什么时候去银行？（3）刘明为什么今天不能去银行？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và trả lời 3 câu hỏi về kế hoạch làm thẻ tín dụng.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和刘明为什么这个月花了不少钱？', vi: 'Vì sao tháng này họ tiêu khá nhiều tiền?', options: ['出去旅游了', '买了一辆车', '买了很多搬家用的东西'], answer: 2 },
+        { prompt: '王一雪想去中国银行做什么？', vi: 'Nhất Tuyết muốn đến Ngân hàng Trung Quốc làm gì?', options: ['换钱', '找工作', '办信用卡'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '王一雪为什么想办信用卡？', vi: 'Vì sao Nhất Tuyết muốn làm thẻ tín dụng?', options: ['以后不用还钱', '可以免费搬家', '能慢慢还钱，买东西也便宜'], answer: 2 },
+        { prompt: '王一雪想什么时候去银行？', vi: 'Nhất Tuyết muốn đi ngân hàng khi nào?', options: ['明天上午', '今天下午', '今天晚上'], answer: 1 },
+        { prompt: '刘明为什么今天不能去银行？', vi: 'Vì sao hôm nay Lưu Minh không đi được?', options: ['要搬家', '要去接小雪', '要去医院'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1888,20 +1879,17 @@ export const HSK3_L3_TEXT_SLIDES: Hsk3TextSlide[] = [
       },
     ],
     vocabIds: ['hsk3-l3-v24', 'hsk3-l3-v25', 'hsk3-l3-v26'],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘明想什么时候搬家？（2）王一雪想什么时候搬家？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) B 这个星期. (2) C 下个月.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘明明天去买什么？（2）王一雪打算下周做什么？（3）刘明打算找谁搬家？王一雪呢？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và so sánh kế hoạch chuyển nhà của Lưu Minh và Vương Nhất Tuyết.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘明想什么时候搬家？', vi: 'Lưu Minh muốn chuyển nhà khi nào?', options: ['下个星期', '这个星期', '下个月'], answer: 1 },
+        { prompt: '王一雪想什么时候搬家？', vi: 'Nhất Tuyết muốn chuyển nhà khi nào?', options: ['明天', '这个星期', '下个月'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '刘明明天去买什么？', vi: 'Ngày mai Lưu Minh đi mua gì?', options: ['冰箱', '洗衣机', '纸箱'], answer: 2 },
+        { prompt: '王一雪打算下周做什么？', vi: 'Tuần sau Nhất Tuyết định làm gì?', options: ['打扫新家', '买房子', '去银行'], answer: 0 },
+        { prompt: '刘明打算找谁搬家？王一雪呢？', vi: 'Mỗi người định nhờ ai chuyển nhà?', options: ['都找朋友', '都找搬家公司', '刘明找朋友，王一雪找搬家公司'], answer: 2 },
+      ],
+    },
   },
 ];
 

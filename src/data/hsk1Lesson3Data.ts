@@ -1,6 +1,6 @@
 import { diagram, picture, type Hsk1Picture } from './hsk1Art';
 import type { QuizItem } from './practiceData';
-import type { Hsk1CharacterBreakdown, Hsk1VocabEntry } from './hsk1Lesson1Data';
+import type { Hsk1CharacterBreakdown, Hsk1TextSlide, Hsk1VocabEntry } from './hsk1Lesson1Data';
 
 export type Hsk1L3SpeakerId =
   | 'li_wen'
@@ -71,12 +71,7 @@ export type Hsk1L3TextSlide = {
   turns: Hsk1L3DialogueTurn[];
   vocabIds: string[];
   grammarPoints?: Hsk1GrammarPoint[];
-  activities: {
-    zh: string;
-    pinyin: string;
-    vi: string;
-    en: string;
-  }[];
+  activities: Hsk1TextSlide['activities'];
 };
 
 export const HSK1_L3_META = {

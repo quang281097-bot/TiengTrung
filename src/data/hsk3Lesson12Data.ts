@@ -1351,20 +1351,17 @@ export const HSK3_L12_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）这条街的环境怎么样？（2）她们今天为什么不去公园？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 树都开花了. (2) C 王老师没时间.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）上周王一飞去公园做什么了？（2）白家月今天想做什么？（3）她们可能什么时候去公园？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Đọc phân vai và trả lời 3 câu hỏi đọc hiểu ở trang 105.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '这条街的环境怎么样？', vi: 'Khung cảnh con phố này thế nào?', options: ['树叶都落了', '路上都是雪', '树都开花了'], answer: 2 },
+        { prompt: '她们今天为什么不去公园？', vi: 'Vì sao hôm nay hai người không đi công viên?', options: ['公园没开门', '下雨了', '王老师没时间'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '上周王一飞去公园做什么了？', vi: 'Tuần trước Nhất Phi tới công viên làm gì?', options: ['爬山', '跑步', '坐船'], answer: 2 },
+        { prompt: '白家月今天想做什么？', vi: 'Hôm nay Gia Nguyệt muốn làm gì?', options: ['去商场买衣服', '在家看书', '去公园坐船'], answer: 2 },
+        { prompt: '她们可能什么时候去公园？', vi: 'Họ có thể đi công viên khi nào?', options: ['今天晚上', '明天或后天', '下个月'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1491,20 +1488,17 @@ export const HSK3_L12_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）新闻里说今天会是什么天气？（2）这个季节的天气是什么样的？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 下雨. (2) A 变化很快.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月今天带雨伞了吗？（2）王一飞可以借给白家月什么？（3）她们现在要做什么？为什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Đọc phân vai và trả lời 3 câu hỏi đọc hiểu ở trang 107.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '新闻里说今天会是什么天气？', vi: 'Bản tin dự báo thời tiết hôm nay thế nào?', options: ['下雪', '一直晴天', '下雨'], answer: 2 },
+        { prompt: '这个季节的天气是什么样的？', vi: 'Thời tiết mùa này ra sao?', options: ['变化很快', '每天一样', '从来不下雨'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '白家月今天带雨伞了吗？', vi: 'Hôm nay Gia Nguyệt có mang ô không?', options: ['带了', '没带'], answer: 1 },
+        { prompt: '王一飞可以借给白家月什么？', vi: 'Nhất Phi có thể cho Gia Nguyệt mượn gì?', options: ['书包', '自行车', '雨伞'], answer: 2 },
+        { prompt: '她们现在要做什么？为什么？', vi: 'Giờ họ phải làm gì? Vì sao?', options: ['回家，天黑了', '去公园，天晴了', '快走，已经下雨了'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1615,20 +1609,17 @@ export const HSK3_L12_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一飞来这里多长时间了？（2）白家月是怎么知道今年很多地方都下雪少的？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) A 一年多了. (2) A 看新闻.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一飞对什么还不太习惯？（2）白家月为什么喜欢冬天？（3）新闻里说过什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Đọc phân vai và trả lời 3 câu hỏi đọc hiểu ở trang 109.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一飞来这里多长时间了？', vi: 'Nhất Phi đến đây bao lâu rồi?', options: ['一年多', '一个月', '半年'], answer: 0 },
+        { prompt: '白家月是怎么知道今年很多地方都下雪少的？', vi: 'Gia Nguyệt biết nhiều nơi ít tuyết nhờ đâu?', options: ['看新闻', '听朋友说', '去过很多地方'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '王一飞对什么还不太习惯？', vi: 'Điều gì Nhất Phi vẫn chưa quen?', options: ['天气', '工作', '饮食'], answer: 0 },
+        { prompt: '白家月为什么喜欢冬天？', vi: 'Vì sao Gia Nguyệt thích mùa đông?', options: ['天气很暖和', '可以去游泳', '下雪时特别漂亮'], answer: 2 },
+        { prompt: '新闻里说过什么？', vi: 'Bản tin đã nói gì?', options: ['北京天天下雪', '今年各地的雪都多了', '很多地方今年雪少了'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1734,20 +1725,17 @@ export const HSK3_L12_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）王一飞喜欢哪个城市的四季？（2）王一飞觉得北京哪个季节最舒服？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài khóa 2 lần và chọn đáp án đúng: (1) A 北京. (2) A 春天.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）北京的夏天是什么样的？（2）北京的秋天是什么样的？（3）王一飞为什么最不喜欢冬天？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài nhật ký và trả lời 3 câu hỏi đọc hiểu ở trang 110.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一飞喜欢哪个城市的四季？', vi: 'Nhất Phi thích bốn mùa ở thành phố nào?', options: ['北京', '上海', '南京'], answer: 0 },
+        { prompt: '王一飞觉得北京哪个季节最舒服？', vi: 'Cô ấy thấy mùa nào ở Bắc Kinh dễ chịu nhất?', options: ['春天', '夏天', '冬天'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '北京的夏天是什么样的？', vi: 'Mùa hè ở Bắc Kinh thế nào?', options: ['白天晚上都很冷', '白天热，晚上凉快', '天天下雪'], answer: 1 },
+        { prompt: '北京的秋天是什么样的？', vi: 'Mùa thu ở Bắc Kinh thế nào?', options: ['树上开满花', '树叶变红变黄', '天天下大雪'], answer: 1 },
+        { prompt: '王一飞为什么最不喜欢冬天？', vi: 'Vì sao mùa đông là mùa Nhất Phi ít thích nhất?', options: ['经常下大雨', '白天太热', '又冷又有大风'], answer: 2 },
+      ],
+    },
   },
 ];
 

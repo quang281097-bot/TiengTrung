@@ -34,6 +34,7 @@ export type Hsk1WbClassroomBlock = {
   descZh: string;
   descVi: string;
   tableHeaders?: [string, string];
+  answerColumn?: boolean;
   tableRows?: Hsk1WbClassroomTableRow[];
   drillTitleZh?: string;
   drillTitleVi?: string;

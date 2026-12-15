@@ -1070,20 +1070,16 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和刘明在看什么？（2）王一雪和刘明看的东西多少钱？',
-        pinyin: "Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá'àn.",
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Vương Nhất Tuyết và Lưu Minh đang xem gì? (Đáp án: B 手表) (2) Món đồ họ xem giá bao nhiêu tiền? (Đáp án: C 8800元).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪和刘明觉得哪块手表好看？（2）王一雪和刘明觉得手表贵不贵？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Vương Nhất Tuyết và Lưu Minh thấy chiếc đồng hồ nào đẹp? (Chiếc bên trái) (2) Hai người thấy đồng hồ có đắt không? (Rất đắt, không rẻ chút nào).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和刘明在看什么？', vi: 'Vương Nhất Tuyết và Lưu Minh đang xem gì?', options: ['手机', '手表', '电脑'], answer: 1 },
+        { prompt: '王一雪和刘明看的东西多少钱？', vi: 'Món đồ họ xem giá bao nhiêu tiền?', options: ['八百八十元', '八千元', '八千八百元'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '王一雪和刘明觉得哪块手表好看？', vi: 'Vương Nhất Tuyết và Lưu Minh thấy chiếc đồng hồ nào đẹp?', options: ['右边的', '都不好看', '左边的'], answer: 2 },
+        { prompt: '王一雪和刘明觉得手表贵不贵？', vi: 'Hai người thấy đồng hồ có đắt không?', options: ['很便宜', '很贵'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1188,20 +1184,16 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和刘明要去做什么？（2）王一雪要在哪儿买票？',
-        pinyin: "Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá'àn.",
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Vương Nhất Tuyết và Lưu Minh sắp đi làm gì? (Đáp án: B 看电影) (2) Vương Nhất Tuyết muốn mua vé ở đâu? (Đáp án: A 网上).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪喜欢看什么电影？（2）王一雪为什么要到网上买票？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Vương Nhất Tuyết thích xem phim gì? (Phim tình cảm — 爱情片) (2) Vì sao chị ấy muốn lên mạng mua vé? (Vì mua trên mạng rẻ hơn mua tại rạp).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和刘明要去做什么？', vi: 'Vương Nhất Tuyết và Lưu Minh sắp đi làm gì?', options: ['买衣服', '看电影', '去旅游'], answer: 1 },
+        { prompt: '王一雪要在哪儿买票？', vi: 'Vương Nhất Tuyết muốn mua vé ở đâu?', options: ['网上', '电影院', '商场门口'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '王一雪喜欢看什么电影？', vi: 'Vương Nhất Tuyết thích xem phim gì?', options: ['爱情片', '动作片', '动画片'], answer: 0 },
+        { prompt: '王一雪为什么要到网上买票？', vi: 'Vì sao chị ấy muốn lên mạng mua vé?', options: ['这里没票了', '网上的票更多', '网上更便宜'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1314,20 +1306,16 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）今天是几月几号？（2）刘明给王一雪买了什么礼物？',
-        pinyin: "Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá'àn.",
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Hôm nay là ngày mấy tháng mấy? (Đáp án: C 8月27号) (2) Lưu Minh đã mua quà gì cho Vương Nhất Tuyết? (Đáp án: A 手表).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘明为什么点很多菜？（2）王一雪记得今天是自己的生日吗？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Vì sao Lưu Minh gọi nhiều món ăn? (Vì hôm nay là sinh nhật Vương Nhất Tuyết) (2) Vương Nhất Tuyết có nhớ hôm nay là sinh nhật mình không? (Không, chị ấy đã quên).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '今天是几月几号？', vi: 'Hôm nay là ngày mấy tháng mấy?', options: ['七月二十八号', '八月十七号', '八月二十七号'], answer: 2 },
+        { prompt: '刘明给王一雪买了什么礼物？', vi: 'Lưu Minh đã mua quà gì cho Vương Nhất Tuyết?', options: ['手表', '手机', '书包'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '刘明为什么点很多菜？', vi: 'Vì sao Lưu Minh gọi nhiều món ăn?', options: ['朋友要来', '今天是王一雪的生日', '今天菜很便宜'], answer: 1 },
+        { prompt: '王一雪记得今天是自己的生日吗？', vi: 'Vương Nhất Tuyết có nhớ hôm nay là sinh nhật mình không?', options: ['忘了', '一直记得'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1383,20 +1371,16 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['hsk2-l8-v12', 'hsk2-l8-v13', 'hsk2-l8-v14'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）丈夫忘了妻子的生日。（2）妻子给丈夫买了一块手表。',
-        pinyin: 'Tīng liǎng biàn kèwén, pànduàn zhèngwù.',
-        vi: 'Nghe bài khóa 2 lần và phán đoán Đúng/Sai: (1) Sai — Người quên là vợ, còn chồng vẫn nhớ. (2) Sai — Người chồng mua đồng hồ tặng vợ.',
-        en: 'Listen to the text twice and decide if the statements are true or false.',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）妻子忘了什么？（2）丈夫没请妻子做什么？',
-        pinyin: "Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá'àn.",
-        vi: 'Đọc to bài khóa rồi chọn đáp án đúng (trang 071): (1) A 自己的生日 (sinh nhật của mình). (2) C 去唱歌 (đi hát karaoke).',
-        en: 'Read the text and then choose the correct answer.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '丈夫忘了妻子的生日。', vi: 'Người chồng quên sinh nhật của vợ.', options: ['对', '错'], answer: 1 },
+        { prompt: '妻子给丈夫买了一块手表。', vi: 'Người vợ mua tặng chồng một chiếc đồng hồ.', options: ['对', '错'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '妻子忘了什么？', vi: 'Người vợ đã quên điều gì?', options: ['自己的生日', '丈夫的生日', '电影的时间'], answer: 0 },
+        { prompt: '丈夫没请妻子做什么？', vi: 'Người chồng không mời vợ làm gì?', options: ['去看电影', '去饭馆吃饭', '去唱歌'], answer: 2 },
+      ],
+    },
   },
 ];
 

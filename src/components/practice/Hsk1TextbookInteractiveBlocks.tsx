@@ -1,5 +1,6 @@
 'use client';
 
+import AnswerHint from './AnswerHint';
 import { Fragment, useEffect, useState } from 'react';
 
 import type {
@@ -168,11 +169,11 @@ export function WarmUpMatchWidget({
               return (
                 <div
                   key={img.id}
-                  role="button"
-                  tabIndex={0}
+                  role={submitted ? undefined : 'button'}
+                  tabIndex={submitted ? undefined : 0}
                   onClick={() => handleImageClick(img.id)}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
+                    if (!submitted && (e.key === 'Enter' || e.key === ' ')) {
                       e.preventDefault();
                       handleImageClick(img.id);
                     }
@@ -219,15 +220,17 @@ export function WarmUpMatchWidget({
                         {isSelected ? 'Đang chọn · bấm 1 từ ở Cột 2 →' : 'Bấm để chọn ảnh'}
                       </span>
                     )}
-                    {submitted && isCorrect && (
-                      <span className="tb-ex-feedback is-ok">
-                        ✓ Chính xác ({correctWord?.hanzi} · {correctWord?.meaningVi})
-                      </span>
-                    )}
-                    {submitted && isWrong && correctWord && (
-                      <span className="tb-ex-feedback is-err">
-                        ✗ Đáp án đúng: {correctWord.keyLabel}. {correctWord.hanzi} ({correctWord.pinyin} · {correctWord.meaningVi})
-                      </span>
+                    {submitted && correctWord && (
+                      <>
+                        <span className={`tb-ex-feedback ${isCorrect ? 'is-ok' : 'is-err'}`}>
+                          {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
+                        </span>
+                        <AnswerHint>
+                          {correctWord.keyLabel}. <span lang="zh-CN">{correctWord.hanzi}</span>
+                          {showPinyin && <span> · {correctWord.pinyin}</span>}
+                          {showMeaning && <span> · {correctWord.meaningVi}</span>}
+                        </AnswerHint>
+                      </>
                     )}
                   </div>
                 </div>
@@ -373,7 +376,7 @@ export function WarmUpMatchWidget({
                   <div className="tb-ex-choice-row">
                     {item.options.map((opt, oi) => {
                       const picked = part2Selections[item.id] === oi;
-                      const isRight = part2Revealed && oi === item.correctOptionIndex;
+                      const isRight = part2Revealed && picked && oi === item.correctOptionIndex;
                       const isWrong = part2Revealed && picked && oi !== item.correctOptionIndex;
                       return (
                         <button
@@ -391,24 +394,24 @@ export function WarmUpMatchWidget({
                     })}
                   </div>
                 )}
-                {part2Revealed && (
-                  <div className="tb-ex-sample-answer">
-                    <span>Đáp án gợi ý:</span> <strong lang="zh-CN">{item.sampleAnswerZh}</strong>
-                    {showMeaning && <span> ({item.sampleAnswerVi})</span>}
-                  </div>
-                )}
+                <AnswerHint key={part2Revealed ? 'review' : 'practice'}>
+                  <strong lang="zh-CN">{item.sampleAnswerZh}</strong>
+                  {showMeaning && <span> ({item.sampleAnswerVi})</span>}
+                </AnswerHint>
               </div>
             ))}
           </div>
-          <div className="tb-ex-actions">
-            <button
-              type="button"
-              className="lx-button lx-button-ghost"
-              onClick={() => setPart2Revealed((v) => !v)}
-            >
-              {part2Revealed ? 'Ẩn đáp án gợi ý' : 'Kiểm tra & Xem đáp án phần 2'}
-            </button>
-          </div>
+          {section.part2.items.some(item => item.options?.length) && (
+            <div className="tb-ex-actions">
+              <button type="button" className="lx-button lx-button-ghost"
+                onClick={() => {
+                  if (part2Revealed) setPart2Selections({});
+                  setPart2Revealed(value => !value);
+                }}>
+                {part2Revealed ? 'Làm lại phần 2' : 'Kiểm tra phần 2'}
+              </button>
+            </div>
+          )}
         </div>
       )}
     </section>
@@ -472,7 +475,7 @@ export function ListeningCheckWidget({
               <div className="tb-ex-choice-row">
                 {q.options.map((opt) => {
                   const isPicked = picked === opt.key;
-                  const isRightOpt = submitted && opt.key === q.correctKey;
+                  const isRightOpt = submitted && isPicked && opt.key === q.correctKey;
                   const isWrongOpt = submitted && isPicked && opt.key !== q.correctKey;
                   return (
                     <button
@@ -494,9 +497,12 @@ export function ListeningCheckWidget({
 
               {submitted && (
                 <p className={`tb-ex-feedback ${isOk ? 'is-ok' : isErr ? 'is-err' : ''}`}>
-                  {isOk ? '✓ Chính xác!' : `✗ Đáp án đúng là ${q.correctKey}.`} {q.explanationVi}
+                  {isOk ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                 </p>
               )}
+              <AnswerHint key={submitted ? 'review' : 'practice'}>
+                <strong>{q.correctKey}</strong> · {q.explanationVi}
+              </AnswerHint>
             </div>
           );
         })}
@@ -595,7 +601,7 @@ export function GrammarPracticeWidget({
                   <div className="tb-ex-choice-row">
                     {item.options!.map((opt, oi) => {
                       const picked = pickedOpts[item.id] === oi;
-                      const isRight = submitted && oi === item.correctOptionIndex;
+                      const isRight = submitted && picked && oi === item.correctOptionIndex;
                       const isWrong = submitted && picked && oi !== item.correctOptionIndex;
                       return (
                         <button
@@ -624,12 +630,13 @@ export function GrammarPracticeWidget({
                 )}
 
                 {submitted && (
+                  <span className={`tb-ex-feedback ${isOptCorrect || isTextCorrect ? 'is-ok' : 'is-err'}`}>
+                    {isOptCorrect || isTextCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
+                  </span>
+                )}
+                <AnswerHint key={submitted ? 'review' : 'practice'}>
                   <div className="tb-ex-sample-answer">
-                    <span className={isOptCorrect || isTextCorrect ? 'tb-ex-feedback is-ok' : ''}>
-                      {isOptCorrect || isTextCorrect ? '✓ Chính xác! ' : ''}
-                      <strong>Đáp án mẫu:</strong>{' '}
-                      <span lang="zh-CN">{item.sampleAnswerZh}</span>
-                    </span>
+                    <span lang="zh-CN">{item.sampleAnswerZh}</span>
                     {showPinyin && item.sampleAnswerPinyin && (
                       <span className="tb-ex-py"> · {item.sampleAnswerPinyin}</span>
                     )}
@@ -642,7 +649,7 @@ export function GrammarPracticeWidget({
                       small
                     />
                   </div>
-                )}
+                </AnswerHint>
               </div>
             </div>
           );
@@ -653,7 +660,7 @@ export function GrammarPracticeWidget({
         {!submitted ? (
           <button type="button" className="lx-button lx-button-sm" onClick={() => setSubmitted(true)}>
             <Icon name="check" size={14} />
-            Kiểm tra &amp; Xem đáp án mẫu
+            Kiểm tra
           </button>
         ) : (
           <button
@@ -829,14 +836,15 @@ export function ComprehensiveExerciseWidget({
                   {showMeaning && <p className="tb-ex-vi">{item.promptVi}</p>}
                   {wbSubmitted && (
                     <p className={`tb-ex-feedback ${allItemRight ? 'is-ok' : 'is-err'}`}>
-                      {allItemRight
-                        ? '✓ Chính xác!'
-                        : `✗ Đáp án đúng: ${item.correctKeys
-                            .map((k) => `${k}. ${wbBankByKey.get(k)?.hanzi ?? k}`)
-                            .join(' / ')}.`}{' '}
-                      {item.explanationVi}
+                      {allItemRight ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </p>
                   )}
+                  <AnswerHint key={wbSubmitted ? 'review' : 'practice'}>
+                    <strong lang="zh-CN">
+                      {item.correctKeys.map(k => `${k}. ${wbBankByKey.get(k)?.hanzi ?? k}`).join(' / ')}
+                    </strong>{' '}
+                    {item.explanationVi}
+                  </AnswerHint>
                 </li>
               );
             })}
@@ -959,37 +967,35 @@ export function ComprehensiveExerciseWidget({
 
                     {showMeaning && <p className="tb-ex-vi">{item.templateVi}</p>}
 
-                    {item.hintWords && item.hintWords.length > 0 && !picSubmitted && (
-                      <div className="tb-pic-hints">
-                        <span>Gợi ý bấm điền nhanh:</span>
-                        {item.hintWords.map((hw) => (
-                          <button
-                            key={hw}
-                            type="button"
-                            className="tb-pic-hint-chip"
-                            lang="zh-CN"
-                            onClick={() => {
-                              // Điền vào ô trống đầu tiên còn trống của tranh này
-                              const totalSlots = Math.max(1, blankCount);
-                              for (let s = 0; s < totalSlots; s++) {
-                                const sk = `${item.id}:${s}`;
-                                if (!(picAnswers[sk] ?? '').trim()) {
-                                  setPicAnswers((prev) => ({ ...prev, [sk]: hw }));
-                                  return;
+                    <AnswerHint key={picSubmitted ? 'review' : 'practice'}>
+                      {item.hintWords && item.hintWords.length > 0 && !picSubmitted && (
+                        <div className="tb-pic-hints">
+                          <span>Bấm để điền nhanh</span>
+                          {item.hintWords.map((hw) => (
+                            <button
+                              key={hw}
+                              type="button"
+                              className="tb-pic-hint-chip"
+                              lang="zh-CN"
+                              onClick={() => {
+                                // Điền vào ô trống đầu tiên còn trống của tranh này
+                                const totalSlots = Math.max(1, blankCount);
+                                for (let s = 0; s < totalSlots; s++) {
+                                  const sk = `${item.id}:${s}`;
+                                  if (!(picAnswers[sk] ?? '').trim()) {
+                                    setPicAnswers((prev) => ({ ...prev, [sk]: hw }));
+                                    return;
+                                  }
                                 }
-                              }
-                            }}
-                          >
-                            + {hw}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-
-                    {picSubmitted && (
+                              }}
+                            >
+                              + {hw}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                       <div className="tb-ex-sample-answer">
                         <div>
-                          <strong>Đáp án chuẩn SGK:</strong>{' '}
                           <span lang="zh-CN">{item.sampleFullZh}</span>
                           {showPinyin && <p className="tb-ex-py">{item.sampleFullPinyin}</p>}
                           {showMeaning && <p className="tb-ex-vi">{item.sampleFullVi}</p>}
@@ -1003,7 +1009,7 @@ export function ComprehensiveExerciseWidget({
                           small
                         />
                       </div>
-                    )}
+                    </AnswerHint>
                   </div>
                 </article>
               );
@@ -1018,7 +1024,7 @@ export function ComprehensiveExerciseWidget({
                 onClick={() => setPicSubmitted(true)}
               >
                 <Icon name="check" size={14} />
-                Kiểm tra &amp; Xem đáp án bài tập tranh
+                Kiểm tra bài tập tranh
               </button>
             ) : (
               <button
@@ -1066,7 +1072,7 @@ export function ComprehensiveExerciseWidget({
                   <div className="tb-ex-choice-row">
                     {item.options.map((opt, oi) => {
                       const isPicked = picked === oi;
-                      const isRight = extraSubmitted && oi === item.correctIndex;
+                      const isRight = extraSubmitted && isPicked && oi === item.correctIndex;
                       const isWrong = extraSubmitted && isPicked && oi !== item.correctIndex;
                       return (
                         <button
@@ -1085,10 +1091,12 @@ export function ComprehensiveExerciseWidget({
                   </div>
                   {extraSubmitted && (
                     <p className={`tb-ex-feedback ${isOk ? 'is-ok' : 'is-err'}`}>
-                      {isOk ? '✓ Chính xác!' : `✗ Đáp án đúng: ${item.options[item.correctIndex]}.`}{' '}
-                      {item.explanationVi}
+                      {isOk ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </p>
                   )}
+                  <AnswerHint key={extraSubmitted ? 'review' : 'practice'}>
+                    <strong lang="zh-CN">{item.options[item.correctIndex]}</strong> · {item.explanationVi}
+                  </AnswerHint>
                 </div>
               );
             })}
@@ -1165,34 +1173,36 @@ export function ClassroomActivityWidget({
           </div>
         )}
 
-        <div className="tb-ca-example-box">
-          <div className="tb-ca-example-head">
-            <strong lang="zh-CN">小语的例子</strong>
-            <span>Xiaoyu&apos;s Example · Hội thoại mẫu thực hành</span>
-          </div>
-          <div className="tb-ca-example-lines">
-            {activity.exampleLines.map((line, idx) => (
-              <div key={idx} className="tb-ca-example-row">
-                <div>
-                  <p className="tb-ca-zh" lang="zh-CN">
-                    {line.speaker ? <strong>{line.speaker}: </strong> : null}
-                    {line.zh}
-                  </p>
-                  {showPinyin && <p className="tb-ex-py">{line.pinyin}</p>}
-                  {showMeaning && <p className="tb-ex-vi">{line.vi}</p>}
+        <AnswerHint>
+          <div className="tb-ca-example-box">
+            <div className="tb-ca-example-head">
+              <strong lang="zh-CN">小语的例子</strong>
+              <span>Xiaoyu&apos;s Example · Hội thoại mẫu thực hành</span>
+            </div>
+            <div className="tb-ca-example-lines">
+              {activity.exampleLines.map((line, idx) => (
+                <div key={idx} className="tb-ca-example-row">
+                  <div>
+                    <p className="tb-ca-zh" lang="zh-CN">
+                      {line.speaker ? <strong>{line.speaker}: </strong> : null}
+                      {line.zh}
+                    </p>
+                    {showPinyin && <p className="tb-ex-py">{line.pinyin}</p>}
+                    {showMeaning && <p className="tb-ex-vi">{line.vi}</p>}
+                  </div>
+                  <SpeakButton
+                    speech={speech}
+                    text={line.zh}
+                    pinyin={line.pinyin}
+                    speakKey={`ca-l${lessonNumber}-ex-${idx}`}
+                    label={`Nghe câu mẫu: ${line.zh}`}
+                    small
+                  />
                 </div>
-                <SpeakButton
-                  speech={speech}
-                  text={line.zh}
-                  pinyin={line.pinyin}
-                  speakKey={`ca-l${lessonNumber}-ex-${idx}`}
-                  label={`Nghe câu mẫu: ${line.zh}`}
-                  small
-                />
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </AnswerHint>
 
         {activity.prompts && activity.prompts.length > 0 && (
           <div className="tb-ca-prompts">

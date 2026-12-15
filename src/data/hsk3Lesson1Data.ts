@@ -1578,20 +1578,17 @@ export const HSK3_L1_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘明和王一雪在做什么？（2）刘明跟王一雪一起去机场做什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) B 看手机 (xem điện thoại). (2) C 接白家月 (đón Bạch Gia Nguyệt).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘明为什么以为李文是杨同乐？（2）李文长什么样？（3）白家月什么时候来中国？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và trả lời câu hỏi về ngoại hình của Lý Văn và thời gian Bạch Gia Nguyệt đến Trung Quốc.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘明和王一雪在做什么？', vi: 'Lưu Minh và Nhất Tuyết đang làm gì?', options: ['看电视', '看手机', '看书'], answer: 1 },
+        { prompt: '刘明跟王一雪一起去机场做什么？', vi: 'Lưu Minh cùng Nhất Tuyết ra sân bay làm gì?', options: ['送杨同乐', '买机票', '接白家月和李文'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '刘明为什么以为李文是杨同乐？', vi: 'Vì sao Lưu Minh nhầm Lý Văn với Dương Đồng Lạc?', options: ['他们名字一样', '他们长得像', '他们穿着一样'], answer: 1 },
+        { prompt: '李文长什么样？', vi: 'Lý Văn trông thế nào?', options: ['比同乐矮，也胖一点儿', '和同乐一样高', '比同乐高，也瘦一点儿'], answer: 2 },
+        { prompt: '白家月什么时候来中国？', vi: 'Gia Nguyệt đến Trung Quốc khi nào?', options: ['下个星期', '明天', '下个月'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1701,20 +1698,17 @@ export const HSK3_L1_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）李文和白家月在机场做什么？（2）白家月为什么很着急？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) A 等箱子 (đợi va li). (2) B 行李箱丢了 (mất va li hành lý).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月的箱子是什么样的？（2）李文看到过白家月的箱子吗？（3）他们现在要做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và trả lời các câu hỏi về chiếc va li và cách họ xử lý tại sân bay.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '李文和白家月在机场做什么？', vi: 'Lý Văn và Gia Nguyệt đang làm gì ở sân bay?', options: ['等行李箱', '买机票', '接朋友'], answer: 0 },
+        { prompt: '白家月为什么很着急？', vi: 'Sao Gia Nguyệt lại sốt ruột?', options: ['护照丢了', '找不到行李箱', '飞机晚点了'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '白家月的箱子是什么样的？', vi: 'Va li của Gia Nguyệt trông thế nào?', options: ['黑色的，有姓名和电话', '红色的，有名字', '白色的，没写字'], answer: 0 },
+        { prompt: '李文看到过白家月的箱子吗？', vi: 'Lý Văn từng thấy va li đó chưa?', options: ['从来没看过', '好像看过'], answer: 1 },
+        { prompt: '他们现在要做什么？', vi: 'Họ định làm gì bây giờ?', options: ['回家找找', '去服务台问问', '去买新箱子'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1820,20 +1814,17 @@ export const HSK3_L1_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘明和王一雪在机场做什么？（2）刘明为什么要站到中间？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) A 接人 (đón người). (2) C 白家月好找他们 (để Bạch Gia Nguyệt dễ tìm thấy họ).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪为什么说白家月他们应该快出来了？（2）刘明看见的年轻人长什么样？（3）王一雪怎么知道那个年轻人就是李文？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và trả lời các câu hỏi về miêu tả ngoại hình Lý Văn.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘明和王一雪在机场做什么？', vi: 'Lưu Minh và Nhất Tuyết làm gì ở sân bay?', options: ['接人', '坐飞机', '送行李'], answer: 0 },
+        { prompt: '刘明为什么要站到中间？', vi: 'Vì sao Lưu Minh muốn đứng ở giữa?', options: ['方便买票', '想坐下休息', '让家月他们好找'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '王一雪为什么说白家月他们应该快出来了？', vi: 'Vì sao Nhất Tuyết nghĩ họ sắp ra rồi?', options: ['刚收到电话', '看见他们的箱子了', '飞机早就到了'], answer: 2 },
+        { prompt: '刘明看见的年轻人长什么样？', vi: 'Người trẻ mà Lưu Minh thấy trông thế nào?', options: ['长头发，穿白衣服', '个子矮，穿红衣服', '短头发，穿黑衣服'], answer: 2 },
+        { prompt: '王一雪怎么知道那个年轻人就是李文？', vi: 'Sao Nhất Tuyết nhận ra Lý Văn?', options: ['家月在他后面', '他拿着照片', '他叫了她的名字'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1885,20 +1876,17 @@ export const HSK3_L1_TEXT_SLIDES: Hsk3TextSlide[] = [
       },
     ],
     vocabIds: ['hsk3-l1-v23', 'hsk3-l1-v24', 'hsk3-l1-v25', 'hsk3-l1-v26', 'hsk3-l1-v27'],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）李文回北京的路上花了多长时间？（2）李文觉得王老师的姐姐看起来怎么样？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài khóa 2 lần và chọn đáp án đúng: (1) B 十几个小时 (hơn mười tiếng). (2) B 很年轻 (rất trẻ).',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）李文为什么觉得时间过得很快？（2）到机场的时候，白家月发现了什么问题？（3）王一雪带他们去做什么了？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài khóa và trả lời 3 câu hỏi về chuyến bay, sự cố hành lý và buổi tối ở Bắc Kinh.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '李文回北京的路上花了多长时间？', vi: 'Lý Văn về Bắc Kinh mất bao lâu?', options: ['八个小时', '十几个小时', '两个小时'], answer: 1 },
+        { prompt: '李文觉得王老师的姐姐看起来怎么样？', vi: 'Lý Văn thấy chị gái cô Vương trông thế nào?', options: ['很累', '很年轻', '很着急'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '李文为什么觉得时间过得很快？', vi: 'Vì sao Lý Văn thấy thời gian trôi nhanh?', options: ['一直在睡觉', '看了几部电影', '跟家月坐在一起'], answer: 2 },
+        { prompt: '到机场的时候，白家月发现了什么问题？', vi: 'Gia Nguyệt phát hiện điều gì ở sân bay?', options: ['行李箱不见了', '手机坏了', '机票丢了'], answer: 0 },
+        { prompt: '王一雪带他们去做什么了？', vi: 'Nhất Tuyết đưa họ đi đâu?', options: ['去看电影', '去买衣服', '去吃中国菜'], answer: 2 },
+      ],
+    },
   },
 ];
 

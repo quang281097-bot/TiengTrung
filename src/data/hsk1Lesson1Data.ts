@@ -93,6 +93,7 @@ export type Hsk1TextSlide = {
     pinyin: string;
     vi: string;
     en: string;
+    suggestedAnswers?: string[];
   }[];
 };
 

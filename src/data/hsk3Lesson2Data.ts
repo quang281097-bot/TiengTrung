@@ -1502,20 +1502,17 @@ export const HSK3_L2_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）他们在做什么？（2）白家月想吃什么中国菜？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 在饭馆吃饭. (2) A 饺子.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月现在觉得怎么样？（2）白家月想喝什么？（3）王一雪要点什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và trả lời câu hỏi về cảm giác và lựa chọn món ăn của Bạch Gia Nguyệt.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '他们在做什么？', vi: 'Họ đang làm gì?', options: ['在家做饭', '在超市买菜', '在饭馆吃饭'], answer: 2 },
+        { prompt: '白家月想吃什么中国菜？', vi: 'Gia Nguyệt muốn ăn món Trung Quốc nào?', options: ['饺子', '烤鸭', '面条'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '白家月现在觉得怎么样？', vi: 'Gia Nguyệt đang cảm thấy thế nào?', options: ['又冷又累', '很饱', '又饿又渴'], answer: 2 },
+        { prompt: '白家月想喝什么？', vi: 'Gia Nguyệt muốn uống gì?', options: ['咖啡', '奶茶', '绿茶'], answer: 2 },
+        { prompt: '王一雪要点什么？', vi: 'Nhất Tuyết đồng ý gọi gì?', options: ['绿茶和饺子', '咖啡和蛋糕', '牛奶和面包'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1626,20 +1623,17 @@ export const HSK3_L2_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪让服务员拿什么？（2）这家饭馆的服务怎么样？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 勺子、筷子和碗. (2) B 很热情.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪觉得这家饭馆怎么样？（2）白家月觉得这家饭馆的菜怎么样？（3）服务员为什么送了一些水果？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và trả lời 3 câu hỏi về dịch vụ, món ăn và lý do nhân viên tặng hoa quả.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪让服务员拿什么？', vi: 'Nhất Tuyết nhờ nhân viên lấy gì?', options: ['茶和杯子', '刀和叉子', '勺子、筷子和碗'], answer: 2 },
+        { prompt: '这家饭馆的服务怎么样？', vi: 'Quán này phục vụ thế nào?', options: ['很慢', '很热情', '不太好'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '王一雪觉得这家饭馆怎么样？', vi: 'Nhất Tuyết nhận xét quán này thế nào?', options: ['很贵但好吃', '又便宜又好吃', '很便宜但不好吃'], answer: 1 },
+        { prompt: '白家月觉得这家饭馆的菜怎么样？', vi: 'Gia Nguyệt thấy các món thế nào?', options: ['只有一个好吃', '哪个都好吃', '都不好吃'], answer: 1 },
+        { prompt: '服务员为什么送了一些水果？', vi: 'Vì sao nhân viên tặng trái cây?', options: ['王一雪经常来', '今天是她的生日', '他们等了很久'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1752,20 +1746,17 @@ export const HSK3_L2_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）在这家饭馆，白家月喜欢吃什么？（2）王一雪为什么说“不用拿菜单”？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) B 鸡肉饭. (2) C 手机上可以看菜单.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月为什么要再来吃一次？（2）这家饭馆可以怎么点菜？（3）听说很多饭馆都能送外卖，白家月觉得怎么样？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại và trả lời 3 câu hỏi về đặt món trên điện thoại và giao đồ ăn tận nơi.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '在这家饭馆，白家月喜欢吃什么？', vi: 'Gia Nguyệt thích ăn gì ở quán này?', options: ['牛肉面', '鸡肉饭', '鱼和米饭'], answer: 1 },
+        { prompt: '王一雪为什么说“不用拿菜单”？', vi: 'Vì sao Nhất Tuyết nói không cần cầm thực đơn?', options: ['她记住了菜单', '饭馆没有菜单', '手机上可以看'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '白家月为什么要再来吃一次？', vi: 'Vì sao Gia Nguyệt muốn quay lại ăn?', options: ['离家很近', '鸡肉饭太好吃了', '有人请客'], answer: 1 },
+        { prompt: '这家饭馆可以怎么点菜？', vi: 'Có thể gọi món bằng cách nào?', options: ['只能到店里点', '在手机上点', '发邮件点'], answer: 1 },
+        { prompt: '听说很多饭馆都能送外卖，白家月觉得怎么样？', vi: 'Biết nhiều quán giao đồ ăn, Gia Nguyệt thấy sao?', options: ['有点儿贵', '太方便了', '不太方便'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1825,20 +1816,17 @@ export const HSK3_L2_TEXT_SLIDES: Hsk3TextSlide[] = [
       },
     ],
     vocabIds: ['hsk3-l2-v25', 'hsk3-l2-v26', 'hsk3-l2-v27', 'hsk3-l2-v28'],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）快要考试的时候，李文怎么吃饭？（2）回到中国了，李文为什么很高兴？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài khóa 2 lần và chọn đáp án đúng: (1) A 吃方便面. (2) C 每天能吃到妈妈做的饭.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）李文在国外经常做饭吗？（2）李文为什么好几天只吃方便面？（3）回到中国后什么事让他非常高兴？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài khóa và trả lời 3 câu hỏi về thói quen ăn uống khi du học và niềm vui khi về nhà của Lý Văn.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '快要考试的时候，李文怎么吃饭？', vi: 'Gần đến kỳ thi, Lý Văn ăn uống thế nào?', options: ['吃方便面', '天天出去吃', '自己做很多菜'], answer: 0 },
+        { prompt: '回到中国了，李文为什么很高兴？', vi: 'Vì sao Lý Văn vui khi về Trung Quốc?', options: ['不用考试了', '能学做饭了', '每天能吃妈妈做的饭'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '李文在国外经常做饭吗？', vi: 'Ở nước ngoài, Lý Văn có hay nấu ăn không?', options: ['很少做', '每天做'], answer: 0 },
+        { prompt: '李文为什么好几天只吃方便面？', vi: 'Vì sao Lý Văn chỉ ăn mì gói suốt mấy ngày?', options: ['忙着考试，没时间出去吃', '特别爱吃方便面', '不喜欢外面的菜'], answer: 0 },
+        { prompt: '回到中国后什么事让他非常高兴？', vi: 'Điều gì khiến Lý Văn rất vui khi về nước?', options: ['能天天去饭馆', '能给妈妈做饭', '能吃到妈妈做的菜'], answer: 2 },
+      ],
+    },
   },
 ];
 

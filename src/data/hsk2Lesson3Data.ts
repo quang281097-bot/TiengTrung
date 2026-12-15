@@ -914,20 +914,16 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘明为什么回来晚了？（A 没做完工作）（2）刘明现在要做什么？（B 喝水）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Liú Míng wèi shénme huílái wǎn le? (2) Liú Míng xiànzài yào zuò shénme?',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Vì sao Lưu Minh về muộn? (A Chưa làm xong việc) (2) Bây giờ Lưu Minh muốn làm gì? (B Uống nước)',
-        en: 'Listen to the dialogue twice and choose the correct answer: (1) Why did Liu Ming come back late? (2) What does he want to do now?',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）今天刘明的工作多不多？（2）王一雪已经做好什么了？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí: (1) Jīntiān Liú Míng de gōngzuò duō bu duō? (2) Wáng Yīxuě yǐjīng zuòhǎo shénme le?',
-        vi: 'Đóng vai đọc to hội thoại và trả lời câu hỏi: (1) Hôm nay công việc của Lưu Minh có nhiều không? (2) Vương Nhất Tuyết đã làm xong gì rồi?',
-        en: 'Role-play the dialogue and answer the questions: (1) Did Liu Ming have much work today? (2) What has Wang Yixue prepared?',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘明为什么回来晚了？', vi: 'Vì sao Lưu Minh về muộn?', options: ['没做完工作', '去买菜了', '去看电影了'], answer: 0 },
+        { prompt: '刘明现在要做什么？', vi: 'Bây giờ Lưu Minh muốn làm gì?', options: ['做饭', '喝水', '买菜'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '今天刘明的工作多不多？', vi: 'Hôm nay công việc của Lưu Minh có nhiều không?', options: ['很少', '很多'], answer: 1 },
+        { prompt: '王一雪已经做好什么了？', vi: 'Vương Nhất Tuyết đã làm xong gì rồi?', options: ['作业', '工作', '菜'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1035,20 +1031,16 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘明想找时间做什么？（B 去旅游）（2）刘明让王一雪做什么？（C 想想去哪儿玩）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Liú Míng xiǎng zhǎo shíjiān zuò shénme? (2) Liú Míng ràng Wáng Yīxuě zuò shénme?',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Lưu Minh muốn tìm thời gian làm gì? (B Đi du lịch) (2) Lưu Minh bảo Vương Nhất Tuyết làm gì? (C Nghĩ xem đi đâu chơi)',
-        en: 'Listen twice and choose the correct answer: (1) What does Liu Ming want to find time to do? (2) What does Liu Ming ask Wang Yixue to do?',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪想好去哪儿了吗？（2）谁来买票？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí: (1) Wáng Yīxuě xiǎnghǎo qù nǎr le ma? (2) Shéi lái mǎipiào?',
-        vi: 'Đóng vai đọc to hội thoại và trả lời câu hỏi: (1) Vương Nhất Tuyết đã nghĩ xong đi đâu chưa? (2) Ai sẽ đi mua vé?',
-        en: 'Role-play the dialogue and answer the questions: (1) Has Wang Yixue decided where to go? (2) Who will buy the tickets?',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘明想找时间做什么？', vi: 'Lưu Minh muốn tìm thời gian làm gì?', options: ['去买菜', '去旅游', '去上课'], answer: 1 },
+        { prompt: '刘明让王一雪做什么？', vi: 'Lưu Minh bảo Vương Nhất Tuyết làm gì?', options: ['马上买票', '给朋友打电话', '想想去哪儿玩'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '王一雪想好去哪儿了吗？', vi: 'Vương Nhất Tuyết đã nghĩ xong đi đâu chưa?', options: ['还没想好', '想好了'], answer: 0 },
+        { prompt: '谁来买票？', vi: 'Ai sẽ đi mua vé?', options: ['王一雪', '王一飞', '刘明'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1175,20 +1167,16 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘明让王一雪做什么？（C 吃苹果）（2）王一雪想去哪儿旅游？（A 西安）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Liú Míng ràng Wáng Yīxuě zuò shénme? (2) Wáng Yīxuě xiǎng qù nǎr lǚyóu?',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Lưu Minh bảo Vương Nhất Tuyết làm gì? (C Ăn táo) (2) Vương Nhất Tuyết muốn đi đâu du lịch? (A Tây An)',
-        en: 'Listen twice and choose the correct answer: (1) What does Liu Ming ask Wang Yixue to do? (2) Where does Wang Yixue want to travel?',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）苹果在哪儿？（2）王一雪为什么想去西安旅游？',
-        pinyin: "Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí: (1) Píngguǒ zài nǎr? (2) Wáng Yīxuě wèi shénme xiǎng qù Xī'ān lǚyóu?",
-        vi: 'Đóng vai đọc to hội thoại và trả lời câu hỏi: (1) Táo đang để ở đâu? (2) Vì sao Vương Nhất Tuyết muốn đi Tây An du lịch?',
-        en: "Role-play the dialogue and answer the questions: (1) Where are the apples? (2) Why does Wang Yixue want to visit Xi'an?",
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘明让王一雪做什么？', vi: 'Lưu Minh bảo Vương Nhất Tuyết làm gì?', options: ['洗苹果', '买苹果', '吃苹果'], answer: 2 },
+        { prompt: '王一雪想去哪儿旅游？', vi: 'Vương Nhất Tuyết muốn đi đâu du lịch?', options: ['西安', '北京', '上海'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '苹果在哪儿？', vi: 'Táo đang để ở đâu?', options: ['桌子上', '书包里', '椅子上'], answer: 0 },
+        { prompt: '王一雪为什么想去西安旅游？', vi: 'Vì sao Vương Nhất Tuyết muốn đi Tây An du lịch?', options: ['网上说现在去很不错', '朋友请她去', '要去那儿工作'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1246,20 +1234,16 @@ const HSK2_L3_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['song', 'huiqu', 'mei', 'lei'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）刘明今天没去医院上班。（×）（2）今天早上是刘明送孩子去学校的。（√）',
-        pinyin: 'Tīng liǎng biàn kèwén, pànduàn zhèngwù: (1) Liú Míng jīntiān méi qù yīyuàn shàngbān. (2) Jīntiān zǎoshang shì Liú Míng sòng háizi qù xuéxiào de.',
-        vi: 'Nghe bài khóa 2 lần và phán đoán đúng sai: (1) Hôm nay Lưu Minh không đến bệnh viện đi làm. (Sai) (2) Sáng nay là Lưu Minh đưa con đến trường. (Đúng)',
-        en: 'Listen twice and decide true or false: (1) Liu Ming did not go to work at the hospital today. (F) (2) Liu Ming took the child to school this morning. (T)',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）刘明是怎么送的孩子？（B 开车）（2）医院来电话有什么事？（B 让刘明去上班）',
-        pinyin: 'Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá’àn: (1) Liú Míng shì zěnme sòng de háizi? (2) Yīyuàn lái diànhuà yǒu shénme shì?',
-        vi: 'Đọc to bài khóa và chọn đáp án đúng: (1) Lưu Minh đưa con đi bằng cách nào? (B Lái ô tô) (2) Bệnh viện gọi điện có việc gì? (B Bảo Lưu Minh đi làm)',
-        en: 'Read the text and choose the correct answer: (1) How did Liu Ming take the child to school? (2) Why did the hospital call?',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘明今天没去医院上班。', vi: 'Hôm nay Lưu Minh không đến bệnh viện đi làm.', options: ['对', '错'], answer: 1 },
+        { prompt: '今天早上是刘明送孩子去学校的。', vi: 'Sáng nay là Lưu Minh đưa con đến trường.', options: ['对', '错'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '刘明是怎么送的孩子？', vi: 'Lưu Minh đưa con đi bằng cách nào?', options: ['走路', '开车', '坐地铁'], answer: 1 },
+        { prompt: '医院来电话有什么事？', vi: 'Bệnh viện gọi điện có việc gì?', options: ['让刘明休息', '让刘明去上班', '让刘明去接孩子'], answer: 1 },
+      ],
+    },
   },
 ];
 

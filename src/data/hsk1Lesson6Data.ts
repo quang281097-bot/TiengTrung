@@ -1638,7 +1638,8 @@ export const HSK1_L6_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）西安饭店的包子好吃吗？（2）他们怎么去西安饭店？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Bánh bao ở Nhà hàng Tây An có ngon không? (2) Họ đến Nhà hàng Tây An bằng cách nào?',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Bánh bao ở Nhà hàng Tây An có ngon không? Họ đến Nhà hàng Tây An bằng cách nào?',
+        suggestedAnswers: ['非常好吃。', '他们坐出租车去。'],
         en: 'Answer the questions according to the text.',
       },
     ],

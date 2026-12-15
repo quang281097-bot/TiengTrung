@@ -1,5 +1,6 @@
 'use client';
 
+import AnswerHint from './AnswerHint';
 import { useId, useRef, useState } from 'react';
 
 import { HSK1_WB_L1_DATA } from '../../data/hsk1WorkbookL1Data';
@@ -534,10 +535,11 @@ export default function Hsk1WorkbookL1Widget({
                     <span className="tb-wb-dict-fixed">{item.finalDisplay}</span>
                   </div>
                   {initSubmitted && (
-                    <span className={`tb-wb-dict-key${isCorrect ? ' is-ok' : ' is-err'}`}>
-                      {isCorrect ? `✓ ${item.fullPinyin}` : `✗ ${item.answerInitial} (${item.fullPinyin})`}
+                    <span className={`tb-ex-feedback ${isCorrect ? 'is-ok' : 'is-err'}`}>
+                      {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
+                  <AnswerHint key={initSubmitted ? 'review' : 'practice'}>{item.answerInitial} ({item.fullPinyin})</AnswerHint>
                 </div>
               );
             })}
@@ -617,10 +619,11 @@ export default function Hsk1WorkbookL1Widget({
                     />
                   </div>
                   {finSubmitted && (
-                    <span className={`tb-wb-dict-key${isCorrect ? ' is-ok' : ' is-err'}`}>
-                      {isCorrect ? `✓ ${item.fullPinyin}` : `✗ ${item.answerFinal} (${item.fullPinyin})`}
+                    <span className={`tb-ex-feedback ${isCorrect ? 'is-ok' : 'is-err'}`}>
+                      {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
+                  <AnswerHint key={finSubmitted ? 'review' : 'practice'}>{item.answerFinal} ({item.fullPinyin})</AnswerHint>
                 </div>
               );
             })}
@@ -697,7 +700,7 @@ export default function Hsk1WorkbookL1Widget({
                           type="button"
                           disabled={toneSubmitted}
                           className={`tb-wb-tone-btn${picked === t ? ' is-picked' : ''}${
-                            toneSubmitted && item.correctTone === t ? ' is-right' : ''
+                            isCorrect && item.correctTone === t ? ' is-right' : ''
                           }`}
                           onClick={() => setTonePicks((prev) => ({ ...prev, [item.id]: t }))}
                           title={`Thanh ${t} (${item.toneOptions[t - 1]})`}
@@ -708,12 +711,11 @@ export default function Hsk1WorkbookL1Widget({
                     })}
                   </div>
                   {toneSubmitted && (
-                    <span className={`tb-wb-dict-key${isCorrect ? ' is-ok' : ' is-err'}`}>
-                      {isCorrect
-                        ? `✓ Thanh ${item.correctTone} (${item.toneOptions[item.correctTone - 1]})`
-                        : `✗ Đáp án: Thanh ${item.correctTone} (${item.toneOptions[item.correctTone - 1]})`}
+                    <span className={`tb-ex-feedback ${isCorrect ? 'is-ok' : 'is-err'}`}>
+                      {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
+                  <AnswerHint key={toneSubmitted ? 'review' : 'practice'}>Thanh {item.correctTone} ({item.toneOptions[item.correctTone - 1]})</AnswerHint>
                 </div>
               );
             })}
@@ -779,7 +781,7 @@ export default function Hsk1WorkbookL1Widget({
                         type="button"
                         disabled={picSubmitted}
                         className={`tb-wb-ex5-num-btn${picked === num ? ' is-picked' : ''}${
-                          picSubmitted && pic.correctDialogueNum === num ? ' is-right' : ''
+                          isCorrect && pic.correctDialogueNum === num ? ' is-right' : ''
                         }`}
                         onClick={() => setPicPicks((prev) => ({ ...prev, [pic.id]: num }))}
                       >
@@ -788,11 +790,11 @@ export default function Hsk1WorkbookL1Widget({
                     ))}
                   </div>
                   {picSubmitted && (
-                    <p className={`tb-ex-feedback ${isCorrect ? 'is-ok' : 'is-err'}`}>
-                      {isCorrect ? '✓ Chính xác! ' : '✗ Chưa đúng. '}
-                      {pic.explanationVi}
-                    </p>
+                    <span className={`tb-ex-feedback ${isCorrect ? 'is-ok' : 'is-err'}`}>
+                      {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
+                    </span>
                   )}
+                  <AnswerHint key={picSubmitted ? 'review' : 'practice'}><strong>{pic.correctDialogueNum}</strong> · {pic.explanationVi}</AnswerHint>
                 </div>
               );
             })}

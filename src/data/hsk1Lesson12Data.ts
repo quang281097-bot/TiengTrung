@@ -1295,7 +1295,8 @@ export const HSK1_L12_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）昨天天气怎么样？（2）杨同乐昨天做什么了？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí: (1) Zuótiān tiānqì zěnmeyàng? (2) Yáng Tónglè zuótiān zuò shénme le?',
-        vi: 'Trả lời câu hỏi theo bài khóa (Trang 090): (1) Thời tiết hôm qua thế nào? (昨天下雪了，太冷了。) (2) Hôm qua Dương Đồng Lạc đã làm gì? (他生病了，去医院看病了。)',
+        vi: 'Trả lời câu hỏi theo bài khóa (Trang 090): (1) Thời tiết hôm qua thế nào? (2) Hôm qua Dương Đồng Lạc đã làm gì?',
+        suggestedAnswers: ['昨天下雪了，太冷了。', '他生病了，去医院看病了。'],
         en: 'Answer the questions according to the text.',
       },
     ],
@@ -1393,7 +1394,8 @@ export const HSK1_L12_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）杨同乐生病了吗？（2）看病后，杨同乐回家要做什么？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí: (1) Yáng Tónglè shēngbìng le ma? (2) Kànbìng hòu, Yáng Tónglè huí jiā yào zuò shénme?',
-        vi: 'Trả lời câu hỏi theo bài khóa (Trang 091): (1) Dương Đồng Lạc có bị ốm không? (生病了。) (2) Sau khi khám bệnh về nhà, Dương Đồng Lạc cần làm gì? (吃一点儿药，休息半天，回家后再喝些热水。)',
+        vi: 'Trả lời câu hỏi theo bài khóa (Trang 091): (1) Dương Đồng Lạc có bị ốm không? (2) Sau khi khám bệnh về nhà, Dương Đồng Lạc cần làm gì?',
+        suggestedAnswers: ['生病了。', '吃一点儿药，休息半天，回家后再喝些热水。'],
         en: 'Answer the questions according to the text.',
       },
     ],

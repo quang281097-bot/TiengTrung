@@ -1,5 +1,6 @@
 'use client';
 
+import AnswerHint from './AnswerHint';
 import type { Hsk1Picture } from '../../data/hsk1Art';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -14,6 +15,7 @@ import {
   HSK1_L1_TONGUE_TWISTER,
   HSK1_L1_VOCABULARY,
   XIAOYU_TIP_AVATAR_CROP,
+  type Hsk1TextSlide,
   type Hsk1VocabEntry,
 } from '../../data/hsk1Lesson1Data';
 import {
@@ -229,12 +231,7 @@ type UnifiedTextSlide = {
   turns: UnifiedTurn[];
   vocabIds: string[];
   grammarPoints?: Hsk1GrammarPoint[];
-  activities: {
-    zh: string;
-    pinyin: string;
-    vi: string;
-    en: string;
-  }[];
+  activities: Hsk1TextSlide['activities'];
 };
 
 type UnifiedTongueTwister = {
@@ -1361,6 +1358,13 @@ export default function Hsk1Lesson1Slides({
                 <div>
                   <strong lang="zh-CN">{act.zh}</strong>{' '}
                   {showMeaning && <span>{act.vi}</span>}
+                  {act.suggestedAnswers && (
+                    <AnswerHint key={act.zh}>
+                      {act.suggestedAnswers.map((answer, i) => (
+                        <div key={i}>({i + 1}) <span lang="zh-CN">{answer}</span></div>
+                      ))}
+                    </AnswerHint>
+                  )}
                 </div>
               </div>
             ))}
@@ -1987,6 +1991,7 @@ export default function Hsk1Lesson1Slides({
             <div className="lx-quiz-list">
               {quiz.map((question, idx) => (
                 <QuizQuestion
+                  answerHint
                   key={question.id}
                   index={idx}
                   question={question}
@@ -2073,7 +2078,7 @@ export default function Hsk1Lesson1Slides({
                     <legend>{index + 1}. {item.promptVi}</legend>
                     <div className="tb-added-exercise-options">
                       {item.optionsZh.map((option, optionIndex) => {
-                        const isCorrectOption = result?.correctOptionIndex === optionIndex;
+                        const isCorrectOption = result?.correct && result.selectedIndex === optionIndex;
                         const isSelectedWrong = result?.selectedIndex === optionIndex && !result.correct;
                         return (
                           <label
@@ -2102,11 +2107,12 @@ export default function Hsk1Lesson1Slides({
                       })}
                     </div>
                     {result && (
-                      <p className={result.correct ? 'tb-exercise-feedback is-correct' : 'tb-exercise-feedback is-wrong'}>
-                        {result.correct
-                          ? 'Chính xác!'
-                          : `Chưa đúng. Đáp án là: ${result.correctOptionZh}`}
-                      </p>
+                      <>
+                        <p className={result.correct ? 'tb-exercise-feedback is-correct' : 'tb-exercise-feedback is-wrong'}>
+                          {result.correct ? 'Chính xác!' : 'Chưa đúng.'}
+                        </p>
+                        <AnswerHint><span lang="zh-CN">{result.correctOptionZh}</span></AnswerHint>
+                      </>
                     )}
                   </fieldset>
                 );
@@ -2137,7 +2143,7 @@ export default function Hsk1Lesson1Slides({
                 {addedExercises.filter((item) => !item.isPublished).map((item) => (
                   <li key={item.id}>
                     <span>{item.promptVi}</span>
-                    <small>Đáp án: {item.optionsZh[item.correctOptionIndex ?? -1] ?? 'Chưa chọn'}</small>
+                    <AnswerHint><span lang="zh-CN">{item.optionsZh[item.correctOptionIndex ?? -1] ?? 'Chưa chọn'}</span></AnswerHint>
                   </li>
                 ))}
               </ul>

@@ -679,20 +679,17 @@ export const HSK3_L9_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）李文昨天忘了做什么了？（2）运动会的时候，李文要做什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) B 还白家月校园卡; (2) C 看白家月的比赛.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）李文为什么来得很快？（2）李文每天在做什么？（3）白家月最近在做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to và trả lời: (1) Đang ở sân bóng gần đó nên chạy qua ngay; (2) Tập bóng mỗi ngày chuẩn bị hội thao; (3) Đang luyện tập quần vợt.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '李文昨天忘了做什么了？', vi: 'Hôm qua Lý Văn quên làm gì?', options: ['给家月打电话', '还家月校园卡', '去练球'], answer: 1 },
+        { prompt: '运动会的时候，李文要做什么？', vi: 'Khi diễn ra hội thao, Lý Văn sẽ làm gì?', options: ['参加游泳比赛', '回家休息', '看家月的比赛'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '李文为什么来得很快？', vi: 'Vì sao Lý Văn đến nhanh vậy?', options: ['接了电话就跑过来', '一直在门口等', '坐车来的'], answer: 0 },
+        { prompt: '李文每天在做什么？', vi: 'Lý Văn làm gì mỗi ngày?', options: ['练习唱歌', '参加比赛', '练球'], answer: 2 },
+        { prompt: '白家月最近在做什么？', vi: 'Gần đây Gia Nguyệt đang làm gì?', options: ['练足球', '练网球', '练游泳'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -795,20 +792,17 @@ export const HSK3_L9_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）李文和白家月在说什么？（2）大家为什么一起打球？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 打羽毛球; (2) B 为了锻炼身体.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）李文叫白家月一起做什么？（2）白家月为什么不想去？（3）白家月想先做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to và trả lời: (1) Rủ cùng đánh cầu lông; (2) Lâu không đánh, sợ đỡ trượt cầu sẽ ngại; (3) Muốn tự tập trước rồi tuần sau mới đánh cùng.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '李文和白家月在说什么？', vi: 'Hai người đang nói về việc gì?', options: ['看足球比赛', '准备考试', '打羽毛球'], answer: 2 },
+        { prompt: '大家为什么一起打球？', vi: 'Vì sao mọi người cùng chơi cầu lông?', options: ['参加比赛', '锻炼身体', '提高成绩'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '李文叫白家月一起做什么？', vi: 'Lý Văn rủ Gia Nguyệt cùng làm gì?', options: ['打网球', '打羽毛球', '跑步'], answer: 1 },
+        { prompt: '白家月为什么不想去？', vi: 'Vì sao Gia Nguyệt không muốn đi?', options: ['很久没打，怕接不住球', '没带校园卡', '身体不舒服'], answer: 0 },
+        { prompt: '白家月想先做什么？', vi: 'Gia Nguyệt muốn làm gì trước?', options: ['自己练练', '先参加比赛', '先去买球'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -896,20 +890,17 @@ export const HSK3_L9_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）他们在做什么？（2）白家月为什么着急？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) A 看足球比赛; (2) B 球一直踢不进去.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）李文要去冰箱里拿什么？（2）今天的足球比赛踢得怎么样？（3）球员们受到什么影响了？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to và trả lời: (1) Bia và nước ngọt; (2) Không tốt lắm, cứ sút mãi không vào; (3) Cầu thủ kỳ cựu/chủ chốt bị ốm không thi đấu nên cả đội bị ảnh hưởng.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '他们在做什么？', vi: 'Họ đang làm gì?', options: ['看足球比赛', '踢足球', '打篮球'], answer: 0 },
+        { prompt: '白家月为什么着急？', vi: 'Vì sao Gia Nguyệt sốt ruột?', options: ['比赛还没开始', '球一直踢不进去', '电视坏了'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '李文要去冰箱里拿什么？', vi: 'Lý Văn đi lấy gì trong tủ lạnh?', options: ['水果和牛奶', '啤酒和饮料', '冰水和蛋糕'], answer: 1 },
+        { prompt: '今天的足球比赛踢得怎么样？', vi: 'Trận bóng hôm nay diễn ra thế nào?', options: ['进了很多球', '总是进不了球', '比赛取消了'], answer: 1 },
+        { prompt: '球员们受到什么影响了？', vi: 'Các cầu thủ chịu ảnh hưởng gì?', options: ['主力没上场，新球员很紧张', '下大雨看不清', '比赛时间变短了'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -954,20 +945,17 @@ export const HSK3_L9_TEXT_SLIDES: Hsk3TextSlide[] = [
       'hsk3-l9-v22', 'hsk3-l9-v23', 'hsk3-l9-v24', 'hsk3-l9-v25',
       'hsk3-l9-v26', 'hsk3-l9-pn1', 'hsk3-l9-pn2',
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）李文在说什么体育比赛？（2）刘长春参加了哪个比赛？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài khóa 2 lần và chọn đáp án đúng: (1) A 奥运会; (2) A 100米短跑.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）奥运会是一个什么样的体育比赛？（2）1932年，中国运动员的比赛成绩怎么样？（3）刘长春的影响是什么？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài khóa và trả lời: (1) Giải thể thao có ảnh hưởng lớn nhất thế giới; (2) Không đạt được thành tích cao; (3) Giúp thế giới biết đến Trung Quốc.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '李文在说什么体育比赛？', vi: 'Lý Văn đang nói về giải đấu nào?', options: ['奥运会', '世界杯', '学校运动会'], answer: 0 },
+        { prompt: '刘长春参加了哪个比赛？', vi: 'Lưu Trường Xuân tham gia nội dung nào?', options: ['一百米短跑', '一千米长跑', '游泳'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '奥运会是一个什么样的体育比赛？', vi: 'Theo bài, Olympic là giải đấu thế nào?', options: ['一个学校的比赛', '只有中国人参加的比赛', '世界上影响最大的体育比赛'], answer: 2 },
+        { prompt: '1932年，中国运动员的比赛成绩怎么样？', vi: 'Năm 1932, vận động viên Trung Quốc đạt kết quả thế nào?', options: ['得了第一名', '没取得好成绩', '没有参加比赛'], answer: 1 },
+        { prompt: '刘长春的影响是什么？', vi: 'Lưu Trường Xuân có ảnh hưởng gì?', options: ['改变了比赛时间', '让世界认识了中国', '让大家开始游泳'], answer: 1 },
+      ],
+    },
   },
 ];
 

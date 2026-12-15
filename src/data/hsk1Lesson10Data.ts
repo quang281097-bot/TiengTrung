@@ -1515,7 +1515,8 @@ export const HSK1_L10_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）那件衣服王一雪想买几件？（2）男孩子的衣服在哪儿？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Vương Nhất Tuyết muốn mua mấy chiếc áo đó? (一件) (2) Quần áo của bé trai ở đâu? (在那儿).',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Vương Nhất Tuyết muốn mua mấy chiếc áo đó? (2) Quần áo của bé trai ở đâu?',
+        suggestedAnswers: ['一件', '在那儿'],
         en: 'Answer the questions according to the text.',
       },
     ],

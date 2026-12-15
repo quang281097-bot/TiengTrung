@@ -30,6 +30,7 @@ export const HSK1_WB_L13_DATA: Hsk1WorkbookFullLessonData = {
       descZh: '听录音，选出每组音节里声调不同的一个。',
       descVi:
         'Nghe ghi âm (Track 13-1), chọn âm tiết hoặc cụm từ có thanh điệu KHÁC với hai phương án còn lại trong mỗi nhóm.',
+      answerColumn: true,
       tableHeaders: ['Nhóm âm tiết (A · B · C)', 'Đáp án khác thanh điệu & Giải thích'],
       tableRows: [
         {
@@ -67,6 +68,7 @@ export const HSK1_WB_L13_DATA: Hsk1WorkbookFullLessonData = {
       descZh: '听录音，根据听到的音节选择对应的词语，并大声朗读。',
       descVi:
         'Nghe ghi âm (Track 13-1), chọn từ tiếng Trung tương ứng với âm tiết nghe được và đọc to.',
+      answerColumn: true,
       tableHeaders: ['Thứ tự âm tiết nghe được', 'Từ tương ứng & Nghĩa'],
       tableRows: [
         {

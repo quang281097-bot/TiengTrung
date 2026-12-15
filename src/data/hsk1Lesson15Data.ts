@@ -1230,7 +1230,8 @@ export const HSK1_L15_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）白家月爱吃哪个菜？（2）李文做饭好吃不好吃？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Bạch Gia Nguyệt thích ăn món nào? (她喜欢这个，也喜欢那个) (2) Lý Văn nấu ăn có ngon không? (很好吃，还很好看).',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Bạch Gia Nguyệt thích ăn món nào? (2) Lý Văn nấu ăn có ngon không?',
+        suggestedAnswers: ['她喜欢这个，也喜欢那个', '很好吃，还很好看'],
         en: 'Answer the questions according to the text.',
       },
     ],
@@ -1302,7 +1303,8 @@ export const HSK1_L15_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）安妮今年想去哪儿？（2）前几年白家月去了哪儿？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Năm nay An Nhi muốn đi đâu? (北京) (2) Mấy năm trước Bạch Gia Nguyệt đã đi đâu? (西安).',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Năm nay An Nhi muốn đi đâu? (2) Mấy năm trước Bạch Gia Nguyệt đã đi đâu?',
+        suggestedAnswers: ['北京', '西安'],
         en: 'Answer the questions according to the text.',
       },
     ],
@@ -1394,7 +1396,8 @@ export const HSK1_L15_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）大兴机场在哪儿？（2）王老师的姐姐可以去接白家月和安妮吗？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Sân bay Đại Hưng ở đâu? (在北京) (2) Chị gái cô Vương có thể đi đón Bạch Gia Nguyệt và An Nhi không? (可以，星期天她有时间).',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Sân bay Đại Hưng ở đâu? (2) Chị gái cô Vương có thể đi đón Bạch Gia Nguyệt và An Nhi không?',
+        suggestedAnswers: ['在北京', '可以，星期天她有时间'],
         en: 'Answer the questions according to the text.',
       },
     ],

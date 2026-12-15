@@ -1594,7 +1594,8 @@ export const HSK1_L11_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）弟弟起床没起床？（2）弟弟今天要做什么？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo nội dung bài khóa: (1) Em trai đã dậy chưa? (没起床，还在睡觉。) (2) Hôm nay em trai định làm gì? (他今天要和小朋友玩。)',
+        vi: 'Trả lời câu hỏi theo nội dung bài khóa: (1) Em trai đã dậy chưa? (2) Hôm nay em trai định làm gì?',
+        suggestedAnswers: ['没起床，还在睡觉。', '他今天要和小朋友玩。'],
         en: 'Answer the questions according to the text.',
       },
     ],

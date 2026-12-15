@@ -21,6 +21,7 @@ import Hsk2ImageCrop from './Hsk2ImageCrop';
 import Hsk2WorkbookWidget from './Hsk2WorkbookWidget';
 import LessonNarrative from './LessonNarrative';
 import LessonWarmup from './LessonWarmup';
+import PassageQuiz, { type LessonPassageAnswers } from './PassageQuiz';
 import type { LessonWarmup as WarmupData } from '../../data/lessonWarmup';
 import QuizQuestion from './QuizQuestion';
 import CharacterStrokeBox from './CharacterStrokeBox';
@@ -61,6 +62,7 @@ export default function Hsk2LessonSlides({
   const [vocabFilters, setVocabFilters] = useState(initialFilters);
   const [selectedWord, setSelectedWord] = useState<Hsk1VocabEntry | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
+  const [passageAnswers, setPassageAnswers] = useState<LessonPassageAnswers>({});
   const [isSignedIn, setIsSignedIn] = useState(false);
   const [isLessonCompleted, setIsLessonCompleted] = useState(false);
   const [isSavingCompletion, setIsSavingCompletion] = useState(false);
@@ -152,6 +154,7 @@ export default function Hsk2LessonSlides({
     setIsCompletionView(false);
     setSelectedWord(null);
     setQuizAnswers({});
+    setPassageAnswers({});
     try {
       const savedRaw = localStorage.getItem(`dodo_hsk2_visited_l${lessonNumber}`);
       const parsed = savedRaw ? (JSON.parse(savedRaw) as number[]) : null;
@@ -683,19 +686,15 @@ export default function Hsk2LessonSlides({
           </div>
         </div>
 
-        {textSlide.activities.length > 0 && (
-          <div className="tb-activities-footer">
-            {textSlide.activities.map((act, idx) => (
-              <div key={idx} className="tb-activity-line">
-                <span className="tb-red-square" aria-hidden="true" />
-                <div>
-                  <strong lang="zh-CN">{act.zh}</strong>{' '}
-                  {showMeaning && <span>{act.vi}</span>}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        <PassageQuiz
+          activities={textSlide.activities}
+          narrative={!!textSlide.isNarrative}
+          showMeaning={showMeaning}
+          answers={passageAnswers[textSlide.textNumber]}
+          onChange={answers => setPassageAnswers(prev => ({ ...prev, [textSlide.textNumber]: answers }))}
+          playing={activeTrackId === textSlide.audioTrackLabel && isTrackPlaying}
+          onPlay={() => toggleOfficialTrack(textSlide.audioTrackLabel)}
+        />
 
         {textSlide.grammarPoints && textSlide.grammarPoints.length > 0 && renderGrammarClassroom(textSlide.grammarPoints)}
       </div>
@@ -1114,6 +1113,7 @@ export default function Hsk2LessonSlides({
         <div className="lx-quiz-list">
           {quiz.map((item, idx) => (
             <QuizQuestion
+              answerHint
               key={item.id}
               question={item}
               index={idx}

@@ -112,6 +112,7 @@ export const HSK1_WB_L8_DATA: Hsk1WorkbookFullLessonData = {
       descZh: '听录音，选出不是叠音（或重叠式）的双音节。',
       descVi:
         'Nghe ghi âm (Audio 8-1), chọn từ song âm tiết KHÔNG phải từ láy hoặc dạng trùng điệp trong mỗi nhóm.',
+      answerColumn: true,
       tableHeaders: ['Nhóm âm tiết (A · B · C)', 'Đáp án đúng (không trùng điệp)'],
       tableRows: [
         {

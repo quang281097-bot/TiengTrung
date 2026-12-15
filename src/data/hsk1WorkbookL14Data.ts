@@ -33,6 +33,7 @@ export const HSK1_WB_L14_DATA: Hsk1WorkbookFullLessonData = {
       titleVi: 'Nghe âm tiết, ghép với từ ngữ tương ứng.',
       descZh: '听录音，根据听到的音节选择对应的词语，并大声朗读。',
       descVi: 'Nghe băng ghi âm (14-1), chọn từ ngữ tương ứng với âm tiết nghe được rồi đọc to.',
+      answerColumn: true,
       tableHeaders: ['音节 (Âm tiết)', '词语 (Từ ngữ)'],
       tableRows: [
         {

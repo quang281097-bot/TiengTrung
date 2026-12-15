@@ -1,0 +1,134 @@
+.quiz {
+  display: grid;
+  gap: 16px;
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: clamp(10px, 2cqw, 20px);
+  background: #fff8ec;
+  border: 1px solid #efd5ad;
+  border-radius: 16px;
+}
+
+.header, .part h3, .actions, .actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header {
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+
+.part h3 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.score {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lx-ink-soft);
+}
+
+.actions {
+  margin-left: auto;
+}
+
+.actions button {
+  background: white;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border: 1px solid #e7d7c5;
+  border-radius: 9px;
+  min-height: 40px;
+}
+
+.actions button:disabled {
+  color: var(--lx-ink-soft);
+  opacity: .6;
+  cursor: default;
+}
+
+.actions button:enabled:hover {
+  border-color: var(--primary);
+}
+
+.quiz button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.hint, .part legend small {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--lx-ink-soft);
+}
+
+.part fieldset {
+  padding: 14px;
+  border-color: #e7d7c5;
+  background: white;
+  border-radius: 12px;
+}
+
+.part [lang="zh-CN"] {
+  font-family: var(--font-hanzi);
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.part legend small {
+  display: block;
+  margin-top: 4px;
+}
+
+.part :global(.lx-options) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+}
+
+.part :global(.lx-option) {
+  min-height: 46px;
+  padding: 9px 10px;
+}
+
+.part :global(.lx-feedback) {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.part :global(.lx-feedback.is-correct) {
+  color: #166534;
+}
+
+.part :global(.lx-option.is-correct .lx-option-key) {
+  background: #166534;
+}
+
+@container (max-width: 580px) {
+  .part :global(.lx-options) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .part fieldset {
+    padding: 10px;
+  }
+  .actions {
+    margin-left: 0;
+  }
+  .actions button {
+    min-height: 44px;
+  }
+}

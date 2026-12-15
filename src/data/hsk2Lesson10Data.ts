@@ -901,20 +901,16 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）书包在哪儿？（C 门后面）（2）笔在哪儿？（B 桌子上）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (trang 085): (1) Cặp sách ở đâu? (Đáp án: C 门后面 — sau cánh cửa) (2) Bút ở đâu? (Đáp án: B 桌子上 — trên bàn).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘小明什么时候开学？（2）刘小明准备好了吗？为什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (trang 086): (1) Khi nào Lưu Tiểu Minh khai giảng? (Ngày mai — 明天) (2) Lưu Tiểu Minh đã chuẩn bị xong chưa? Vì sao? (Xong rồi, nhờ bố giúp tìm thấy cặp sách, sách và bút).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '书包在哪儿？', vi: 'Cặp sách ở đâu?', options: ['桌子上', '床上', '门后面'], answer: 2 },
+        { prompt: '笔在哪儿？', vi: 'Bút ở đâu?', options: ['床上', '桌子上', '门后面'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '刘小明什么时候开学？', vi: 'Khi nào Lưu Tiểu Minh khai giảng?', options: ['今天', '明天', '下星期'], answer: 1 },
+        { prompt: '刘小明准备好了吗？为什么？', vi: 'Lưu Tiểu Minh đã chuẩn bị xong chưa? Vì sao?', options: ['没准备好，找不到笔', '准备好了，爸爸帮了他', '准备好了，他自己找到了书包'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1028,20 +1024,16 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘小雪在做什么？（A 看书）（2）做错的题在哪儿？（B 本子上）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (trang 087): (1) Lưu Tiểu Tuyết đang làm gì? (Đáp án: A 看书 — đọc sách) (2) Các câu làm sai ở đâu? (Đáp án: B 本子上 — trong vở).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘小雪明天要做什么？（2）这些词的意思刘小雪都懂了吗？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (trang 088): (1) Ngày mai Lưu Tiểu Tuyết phải làm gì? (Ngày mai cô bé đi thi — 明天考试) (2) Nghĩa của những từ này cô bé đã hiểu hết chưa? (Đã hiểu hết rồi — 都懂了).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘小雪在做什么？', vi: 'Lưu Tiểu Tuyết đang làm gì?', options: ['看书', '看电视', '吃饭'], answer: 0 },
+        { prompt: '做错的题在哪儿？', vi: 'Các câu làm sai ở đâu?', options: ['黑板上', '本子上', '书上'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '刘小雪明天要做什么？', vi: 'Ngày mai Lưu Tiểu Tuyết phải làm gì?', options: ['考试', '去旅游', '开学'], answer: 0 },
+        { prompt: '这些词的意思刘小雪都懂了吗？', vi: 'Nghĩa của những từ này cô bé đã hiểu hết chưa?', options: ['都没懂', '只懂一个', '都懂了'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1162,20 +1154,16 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘小雪考试考得怎么样？（C 比上次好）（2）王一雪正在做什么？（B 做菜）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (trang 088): (1) Lưu Tiểu Tuyết thi thế nào? (Đáp án: C 比上次好 — tốt hơn lần trước) (2) Vương Nhất Tuyết đang làm gì? (Đáp án: B 做菜 — nấu ăn).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪叫刘小雪做什么？（2）孩子们洗完手了吗？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (trang 090): (1) Vương Nhất Tuyết bảo Lưu Tiểu Tuyết làm gì? (Gọi em trai cùng đi rửa tay) (2) Bọn trẻ đã rửa tay xong chưa? (Lưu Tiểu Minh rửa xong rồi, chị gái vẫn chưa xong).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘小雪考试考得怎么样？', vi: 'Lưu Tiểu Tuyết thi thế nào?', options: ['比上次差', '跟上次一样', '比上次好'], answer: 2 },
+        { prompt: '王一雪正在做什么？', vi: 'Vương Nhất Tuyết đang làm gì?', options: ['洗手', '做菜', '买奶茶'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '王一雪叫刘小雪做什么？', vi: 'Vương Nhất Tuyết bảo Lưu Tiểu Tuyết làm gì?', options: ['去买奶茶', '叫弟弟一起去洗手', '去写作业'], answer: 1 },
+        { prompt: '孩子们洗完手了吗？', vi: 'Bọn trẻ đã rửa tay xong chưa?', options: ['弟弟洗完了，姐姐还没洗完', '都洗完了', '都没洗完'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1241,20 +1229,16 @@ export const HSK2_L10_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['hsk2-l10-v14'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）刘小雪考试前，爸爸帮她准备考试。（×）（2）刘小雪和弟弟上学，爸爸、妈妈比他们还忙。（√）',
-        pinyin: 'Tīng liǎng biàn kèwén, pànduàn zhèngwù.',
-        vi: 'Nghe bài khóa 2 lần và phán đoán Đúng/Sai (trang 090): (1) Sai — Mẹ nhắc Tiểu Tuyết ôn thi, còn bố giúp em trai chuẩn bị đồ khai giảng. (2) Đúng — Bố mẹ còn bận hơn cả hai chị em.',
-        en: 'Listen to the text twice and decide if the statements are true or false.',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）爸爸为什么帮弟弟准备书包、本子和笔？（B 快要开学了）（2）爸爸、妈妈为什么笑了？（C 孩子上学，他们比孩子还忙）',
-        pinyin: 'Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá’àn.',
-        vi: 'Đọc to bài khóa rồi chọn đáp án đúng (trang 091): (1) B 快要开学了 (Sắp khai giảng rồi). (2) C 孩子上学，他们比孩子还忙 (Con đi học mà bố mẹ còn bận hơn cả con).',
-        en: 'Read the text and then choose the correct answer.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘小雪考试前，爸爸帮她准备考试。', vi: 'Trước kỳ thi, bố giúp Tiểu Tuyết ôn bài.', options: ['对', '错'], answer: 1 },
+        { prompt: '刘小雪和弟弟上学，爸爸、妈妈比他们还忙。', vi: 'Khi hai chị em đi học, bố mẹ còn bận hơn cả hai.', options: ['对', '错'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '爸爸为什么帮弟弟准备书包、本子和笔？', vi: 'Vì sao bố giúp em trai chuẩn bị cặp, vở và bút?', options: ['要去旅行', '快要开学了', '书包坏了'], answer: 1 },
+        { prompt: '爸爸、妈妈为什么笑了？', vi: 'Vì sao bố mẹ bật cười?', options: ['孩子们都考了第一名', '弟弟找到了书包', '孩子上学，他们比孩子还忙'], answer: 2 },
+      ],
+    },
   },
 ];
 

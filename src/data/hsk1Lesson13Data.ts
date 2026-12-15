@@ -1305,7 +1305,8 @@ export const HSK1_L13_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）白家月还有什么问题？（2）王老师对白家月说什么了？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo nội dung bài khóa: (1) Bạch Gia Nguyệt còn câu hỏi gì? (那个小店卖不卖手机) (2) Cô Vương đã nói gì với Bạch Gia Nguyệt? (我不知道。你可以打电话问一下。)',
+        vi: 'Trả lời câu hỏi theo nội dung bài khóa: (1) Bạch Gia Nguyệt còn câu hỏi gì? (2) Cô Vương đã nói gì với Bạch Gia Nguyệt?',
+        suggestedAnswers: ['那个小店卖不卖手机', '我不知道。你可以打电话问一下。'],
         en: 'Answer the questions according to the text.',
       },
     ],
@@ -1420,7 +1421,8 @@ export const HSK1_L13_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）服务员问王一雪什么问题了？（2）王一雪吃早饭了吗？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo nội dung bài khóa: (1) Nhân viên phục vụ đã hỏi Vương Nhất Tuyết câu gì? (您喝什么？您还要什么？) (2) Vương Nhất Tuyết đã ăn sáng chưa? (还没吃早饭。)',
+        vi: 'Trả lời câu hỏi theo nội dung bài khóa: (1) Nhân viên phục vụ đã hỏi Vương Nhất Tuyết câu gì? (2) Vương Nhất Tuyết đã ăn sáng chưa?',
+        suggestedAnswers: ['您喝什么？您还要什么？', '还没吃早饭。'],
         en: 'Answer the questions according to the text.',
       },
     ],
@@ -1511,7 +1513,8 @@ export const HSK1_L13_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）刘明想要多少饺子？（2）刘明要米饭了吗？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo nội dung bài khóa: (1) Lưu Minh muốn gọi bao nhiêu sủi cảo? (半斤，20个) (2) Lưu Minh có gọi cơm trắng không? (没有，他只要饺子和一杯茶。)',
+        vi: 'Trả lời câu hỏi theo nội dung bài khóa: (1) Lưu Minh muốn gọi bao nhiêu sủi cảo? (2) Lưu Minh có gọi cơm trắng không?',
+        suggestedAnswers: ['半斤，20个', '没有，他只要饺子和一杯茶。'],
         en: 'Answer the questions according to the text.',
       },
     ],

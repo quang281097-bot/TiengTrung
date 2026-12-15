@@ -1600,20 +1600,17 @@ export const HSK3_L18_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）白家月为什么很开心？（2）中国人一般怎么过春节？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) C. 可以在中国过春节 (2) C. 跟家人一起过节.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）李文为什么很高兴？（2）李文和家人春节的时候会做什么？（3）春节大概放几天假？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc hội thoại và trả lời 3 câu hỏi về kỳ nghỉ Tết Nguyên đán.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月为什么很开心？', vi: 'Vì sao Gia Nguyệt vui?', options: ['马上毕业了', '父母要来看她', '可以在中国过春节'], answer: 2 },
+        { prompt: '中国人一般怎么过春节？', vi: 'Người Trung Quốc thường đón Tết thế nào?', options: ['一个人过', '都去国外旅游', '和家人一起过'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '李文为什么很高兴？', vi: 'Vì sao Lý Văn rất vui?', options: ['第一次出国', '第一次请外国朋友来家过年', '第一次放假'], answer: 1 },
+        { prompt: '李文和家人春节的时候会做什么？', vi: 'Gia đình Lý Văn làm gì vào dịp Tết?', options: ['吃蛋糕、看电影', '包饺子、看春晚', '去爬山、拍照'], answer: 1 },
+        { prompt: '春节大概放几天假？', vi: 'Tết được nghỉ khoảng mấy ngày?', options: ['两三天', '十五天', '七八天'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1731,20 +1728,17 @@ export const HSK3_L18_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）白家月为什么去李文家？（2）李文家今天晚上吃什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) C. 一起过年 (2) A. 饺子.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月送礼物的时候说什么了？（2）李文的家人是怎么欢迎白家月的？（3）白家月想跟李文的家人一起做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc hội thoại và trả lời 3 câu hỏi về nghi thức chúc Tết, tặng quà.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月为什么去李文家？', vi: 'Vì sao Gia Nguyệt đến nhà Lý Văn?', options: ['给李文过生日', '一起复习', '一起过年'], answer: 2 },
+        { prompt: '李文家今天晚上吃什么？', vi: 'Nhà Lý Văn tối nay ăn gì?', options: ['饺子', '面条', '烤鸭'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '白家月送礼物的时候说什么了？', vi: 'Khi tặng quà, Gia Nguyệt nói gì?', options: ['过年好！这是我准备的礼物，请收下。', '生日快乐！', '一路平安！'], answer: 0 },
+        { prompt: '李文的家人是怎么欢迎白家月的？', vi: 'Gia đình Lý Văn đón tiếp cô ấy thế nào?', options: ['请她喝东西、坐下看电视', '让她先去买菜', '请她去饭馆'], answer: 0 },
+        { prompt: '白家月想跟李文的家人一起做什么？', vi: 'Cô ấy muốn cùng gia đình Lý Văn làm gì?', options: ['看照片', '包饺子', '出去买礼物'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1861,20 +1855,17 @@ export const HSK3_L18_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）白家月和李文妈妈在做什么？（2）李文什么时候毕业？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) C. 一起看照片 (2) B. 一个学期以后.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）李文第一次出国留学，是从哪儿出发的？（2）李文全家的照片是什么时候照的？（3）李文刚离开家的时候，张阿姨怎么样？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc hội thoại và trả lời 3 câu hỏi đọc hiểu.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月和李文妈妈在做什么？', vi: 'Gia Nguyệt và mẹ Lý Văn đang làm gì?', options: ['看电视', '包饺子', '看照片'], answer: 2 },
+        { prompt: '李文什么时候毕业？', vi: 'Khi nào Lý Văn tốt nghiệp?', options: ['明天', '一个学期以后', '三年以后'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '李文第一次出国留学，是从哪儿出发的？', vi: 'Lần đầu đi du học, Lý Văn xuất phát từ đâu?', options: ['上海', '北京', '南京'], answer: 1 },
+        { prompt: '李文全家的照片是什么时候照的？', vi: 'Ảnh cả gia đình được chụp khi nào?', options: ['今年春节', '上个星期', '三四年前，李文出国时'], answer: 2 },
+        { prompt: '李文刚离开家的时候，张阿姨怎么样？', vi: 'Khi Lý Văn vừa xa nhà, dì Trương cảm thấy thế nào?', options: ['马上就习惯了', '很不习惯，常常想他', '一点儿也不想他'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1958,20 +1949,17 @@ export const HSK3_L18_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）白家月这次来中国，让她最高兴的事是什么？（2）在李文身上，白家月学到什么了？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe 2 lần chọn đáp án đúng: (1) C. 认识李文的父母 (2) C. 只要坚持努力，就能完成目标.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）李文的父母给白家月看什么了？（2）白家月从李文的父母那里了解到什么了？（3）李文为什么能得到出国留学的机会？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài nhật ký và trả lời 3 câu hỏi đọc hiểu.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月这次来中国，让她最高兴的事是什么？', vi: 'Điều vui nhất trong chuyến đi Trung Quốc của Gia Nguyệt là gì?', options: ['参观北京大学', '坐高铁', '认识李文的父母'], answer: 2 },
+        { prompt: '在李文身上，白家月学到什么了？', vi: 'Gia Nguyệt học được gì từ Lý Văn?', options: ['只要运气好就行', '必须出国才有机会', '坚持努力就能完成目标'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '李文的父母给白家月看什么了？', vi: 'Bố mẹ Lý Văn cho Gia Nguyệt xem gì?', options: ['毕业证书', '李文出生时的照片', '旅行视频'], answer: 1 },
+        { prompt: '白家月从李文的父母那里了解到什么了？', vi: 'Qua bố mẹ Lý Văn, cô ấy biết thêm điều gì?', options: ['北京的历史', '李文过去的故事', '春节的来历'], answer: 1 },
+        { prompt: '李文为什么能得到出国留学的机会？', vi: 'Vì sao Lý Văn có cơ hội du học?', options: ['父母在国外工作', '高三时成绩特别好', '参加了体育比赛'], answer: 1 },
+      ],
+    },
   },
 ];
 

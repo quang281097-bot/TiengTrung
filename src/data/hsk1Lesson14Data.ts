@@ -1382,7 +1382,8 @@ export const HSK1_L14_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）车开后，大家在做什么？（2）陈天中为什么没看见王老师？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Sau khi tàu chạy mọi người đang làm gì? (2) Tại sao Trần Thiên Trung không nhìn thấy cô Vương?',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Sau khi tàu chạy mọi người đang làm gì? Tại sao Trần Thiên Trung không nhìn thấy cô Vương?',
+        suggestedAnswers: ['有些人在看书，有些人在睡觉。', '他在看电影。'],
         en: 'Answer the questions according to the text.',
       },
     ],
@@ -1485,7 +1486,8 @@ export const HSK1_L14_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）白家月会写汉字了吗？（2）陈天中会写汉字了吗？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Bạch Gia Nguyệt đã biết viết chữ Hán chưa? (2) Trần Thiên Trung đã biết viết chữ Hán chưa?',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Bạch Gia Nguyệt đã biết viết chữ Hán chưa? Trần Thiên Trung đã biết viết chữ Hán chưa?',
+        suggestedAnswers: ['她会写汉字了。', '他也会写汉字了。'],
         en: 'Answer the questions according to the text.',
       },
     ],
@@ -1593,7 +1595,8 @@ export const HSK1_L14_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）明年女儿和儿子都上小学吗？（2）上学后，他们忙不忙？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa (Trang 110): (1) Sang năm con gái và con trai có đều học tiểu học không? (2) Sau khi đi học các con có bận không?',
+        vi: 'Trả lời câu hỏi theo bài khóa (Trang 110): (1) Sang năm con gái và con trai có đều học tiểu học không? Sau khi đi học các con có bận không?',
+        suggestedAnswers: ['不是，女儿上中学，儿子上小学。', '他们都忙了。'],
         en: 'Answer the questions according to the text.',
       },
     ],

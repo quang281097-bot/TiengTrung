@@ -780,20 +780,16 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）白家月现在在哪儿？（2）王一飞现在去做什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Bạch Gia Nguyệt hiện đang ở đâu? (Đáp án: C 教室) (2) Cô Vương Nhất Phi đi làm gì bây giờ? (Đáp án: A 开车).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月为什么不回家？（2）白家月现在能不能动？为什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Vì sao Bạch Gia Nguyệt không về nhà? (2) Hiện tại bạn ấy có cử động được không? Vì sao?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月现在在哪儿？', vi: 'Bạch Gia Nguyệt hiện đang ở đâu?', options: ['在医院', '在家', '在教室'], answer: 2 },
+        { prompt: '王一飞现在去做什么？', vi: 'Cô Vương Nhất Phi đi làm gì bây giờ?', options: ['去开车', '去买药', '去上课'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '白家月为什么不回家？', vi: 'Vì sao Bạch Gia Nguyệt không về nhà?', options: ['要上课', '头疼，不太舒服', '在等李文'], answer: 1 },
+        { prompt: '白家月现在能不能动？为什么？', vi: 'Hiện tại bạn ấy có cử động được không? Vì sao?', options: ['不能，一动就疼', '能，已经好了', '不能，脚疼'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -921,20 +917,16 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一飞在做什么？（2）今天天气怎么样？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Cô Vương Nhất Phi đang làm gì? (Đáp án: A 开车) (2) Thời tiết hôm nay thế nào? (Đáp án: C 下雪).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一飞为什么要开慢一点儿？（2）李文一会儿要做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Vì sao cô Vương Nhất Phi phải lái chậm một chút? (2) Lát nữa Lý Văn định làm gì?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一飞在做什么？', vi: 'Cô Vương Nhất Phi đang làm gì?', options: ['开车', '买药', '上课'], answer: 0 },
+        { prompt: '今天天气怎么样？', vi: 'Thời tiết hôm nay thế nào?', options: ['下大雨', '晴天', '下大雪'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '王一飞为什么要开慢一点儿？', vi: 'Vì sao cô Vương Nhất Phi phải lái chậm một chút?', options: ['车多，还下着雪', '车坏了', '找不到医院'], answer: 0 },
+        { prompt: '李文一会儿要做什么？', vi: 'Lát nữa Lý Văn định làm gì?', options: ['去看白家月', '去买车', '去上课'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1072,20 +1064,16 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）白家月现在怎么样了？（2）王一飞现在要做什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Bạch Gia Nguyệt hiện giờ thế nào rồi? (Đáp án: C 头不那么疼了) (2) Cô Vương Nhất Phi định làm gì? (Đáp án: C 去做菜).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月为什么头不那么疼了？（2）李文让白家月做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Vì sao đầu Bạch Gia Nguyệt đỡ đau hơn rồi? (2) Lý Văn khuyên Bạch Gia Nguyệt làm gì?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月现在怎么样了？', vi: 'Bạch Gia Nguyệt hiện giờ thế nào rồi?', options: ['头更疼了', '腿疼了', '头没那么疼了'], answer: 2 },
+        { prompt: '王一飞现在要做什么？', vi: 'Cô Vương Nhất Phi định làm gì?', options: ['去上课', '去买药', '做中国菜'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '白家月为什么头不那么疼了？', vi: 'Vì sao đầu Bạch Gia Nguyệt đỡ đau hơn rồi?', options: ['睡了一天', '吃了中国菜', '吃了医生开的药'], answer: 2 },
+        { prompt: '李文让白家月做什么？', vi: 'Lý Văn khuyên Bạch Gia Nguyệt làm gì?', options: ['回学校', '好好吃饭', '去买药'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1138,20 +1126,16 @@ export const HSK2_L11_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['hsk2-l11-v13'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）这几天天气不好，所以白家月生病了。（2）因为头疼，所以白家月自己去了医院。',
-        pinyin: 'Tīng liǎng biàn kèwén, pànduàn zhèngwù.',
-        vi: 'Nghe bài khóa 2 lần và phán đoán Đúng/Sai: (1) Sai (bài không nhắc đến nguyên nhân do thời tiết). (2) Sai (cô Vương đưa Bạch Gia Nguyệt đến bệnh viện chứ không phải bạn ấy tự đi).',
-        en: 'Listen to the text twice and decide if the statements are true or false.',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）白家月是在哪儿买的药？（2）现在白家月要做什么？',
-        pinyin: 'Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá’àn.',
-        vi: 'Đọc to bài khóa rồi chọn đáp án đúng: (1) B 药店. (2) A 睡觉.',
-        en: 'Read the text and then choose the correct answer.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '这几天天气不好，所以白家月生病了。', vi: 'Mấy hôm nay thời tiết xấu nên Gia Nguyệt bị ốm.', options: ['对', '错'], answer: 1 },
+        { prompt: '因为头疼，所以白家月自己去了医院。', vi: 'Vì đau đầu nên Gia Nguyệt tự đi đến bệnh viện.', options: ['对', '错'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '白家月是在哪儿买的药？', vi: 'Gia Nguyệt mua thuốc ở đâu?', options: ['学校', '药店', '超市'], answer: 1 },
+        { prompt: '现在白家月要做什么？', vi: 'Bây giờ Gia Nguyệt định làm gì?', options: ['睡觉', '做饭', '去上课'], answer: 0 },
+      ],
+    },
   },
 ];
 

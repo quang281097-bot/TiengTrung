@@ -1322,7 +1322,8 @@ export const HSK1_L5_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）杨同乐的新电脑怎么样？（2）杨同乐喜欢他的新电脑吗？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Máy tính mới của Dương Đồng Lạc thế nào? (2) Cậu ấy có thích máy tính mới không?',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Máy tính mới của Dương Đồng Lạc thế nào? Cậu ấy có thích máy tính mới không?',
+        suggestedAnswers: ['新电脑很好看。', '他很喜欢。'],
         en: 'Answer the questions according to the text.',
       },
     ],

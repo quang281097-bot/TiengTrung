@@ -660,20 +660,17 @@ export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）小雪的自行车是什么时候买的？（2）他们怎么去商场？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 她八岁的时候买的; (2) A 走路.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）他们为什么想给小雪买新自行车？（2）他们为什么想带小雪一起去？（3）王一雪还想买什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to và trả lời: (1) Xe cũ và đã quá thấp vì Tiểu Tuyết cao lên; (2) Để Tiểu Tuyết thử xe; (3) Cô ấy còn muốn xem quần áo.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '小雪的自行车是什么时候买的？', vi: 'Xe đạp của Tiểu Tuyết được mua khi nào?', options: ['她六岁的时候', '去年', '她八岁的时候'], answer: 2 },
+        { prompt: '他们怎么去商场？', vi: 'Họ đến trung tâm thương mại bằng cách nào?', options: ['走路', '坐车', '骑车'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '他们为什么想给小雪买新自行车？', vi: 'Vì sao họ muốn mua xe đạp mới cho Tiểu Tuyết?', options: ['车丢了', '旧车太矮了', '她没有自行车'], answer: 1 },
+        { prompt: '他们为什么想带小雪一起去？', vi: 'Vì sao muốn đưa Tiểu Tuyết đi cùng?', options: ['让她买礼物', '让她试车', '让她带路'], answer: 1 },
+        { prompt: '王一雪还想买什么？', vi: 'Nhất Tuyết còn muốn mua gì?', options: ['电视', '衣服', '水果'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -776,20 +773,17 @@ export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）课文里说，下面哪个更贵？（2）王一雪后来是怎么决定的？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) B 裙子; (2) C 看看再说.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘明觉得短裤怎么样？（2）王一雪为什么不想买裙子？（3）裙子比短裤贵多少？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to và trả lời: (1) Kích cỡ vừa nhưng không đẹp bằng váy; (2) Vì váy đắt hơn một chút; (3) Đắt hơn 80 tệ.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '课文里说，下面哪个更贵？', vi: 'Theo bài, món nào đắt hơn?', options: ['短裤', '裙子', '价格一样'], answer: 1 },
+        { prompt: '王一雪后来是怎么决定的？', vi: 'Cuối cùng Nhất Tuyết quyết định thế nào?', options: ['马上买短裤', '两件都买', '多看看再决定'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '刘明觉得短裤怎么样？', vi: 'Lưu Minh thấy quần đùi thế nào?', options: ['太大了', '太小了', '大小合适'], answer: 2 },
+        { prompt: '王一雪为什么不想买裙子？', vi: 'Vì sao Nhất Tuyết còn do dự khi mua váy?', options: ['裙子太短', '裙子更贵', '颜色不好看'], answer: 1 },
+        { prompt: '裙子比短裤贵多少？', vi: 'Váy đắt hơn quần bao nhiêu?', options: ['八十元', '四十元', '一百元'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -893,20 +887,17 @@ export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪在买什么？（2）这些水果一共花了多少钱？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 西瓜和香蕉; (2) A 五十五块 (sau khi mặc cả từ 58,5 tệ xuống 55 tệ).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）西瓜多少钱一斤？（2）王一雪买了什么水果？（3）店员给王一雪便宜了多少钱？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to và trả lời: (1) 2,5 tệ một cân (vì 5 tệ một kg); (2) Dưa hấu và 2 cân chuối; (3) Bớt được 3 tệ 5 hào.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪在买什么？', vi: 'Nhất Tuyết đang mua gì?', options: ['苹果和香蕉', '西瓜和苹果', '西瓜和香蕉'], answer: 2 },
+        { prompt: '这些水果一共花了多少钱？', vi: 'Cuối cùng cô ấy trả bao nhiêu tiền?', options: ['五十五块', '五十八块五', '五十块'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '西瓜多少钱一斤？', vi: 'Dưa hấu giá bao nhiêu một cân Trung Quốc (500 g)?', options: ['两块五', '五块', '十块'], answer: 0 },
+        { prompt: '王一雪买了什么水果？', vi: 'Nhất Tuyết mua những loại quả nào?', options: ['一个西瓜和两斤香蕉', '两个西瓜和一斤香蕉', '一个西瓜和两斤苹果'], answer: 0 },
+        { prompt: '店员给王一雪便宜了多少钱？', vi: 'Người bán đã giảm bao nhiêu?', options: ['五块', '三块五', '两块五'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -977,20 +968,17 @@ export const HSK3_L7_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）刘明发现了什么新问题？（2）刘明选电视的时候发现了什么？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài khóa 2 lần và chọn đáp án đúng: (1) C 电视有点儿小; (2) A 新电视很方便.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）刘明家的电视是什么时候买的？（2）刘明想在哪儿买新电视？（3）刘明为什么觉得新电视用着很方便？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài khóa và trả lời: (1) Mua hồi họ kết hôn; (2) Mua trên mạng; (3) Có loại gọi một tiếng là tự bật máy.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘明发现了什么新问题？', vi: 'Lưu Minh phát hiện vấn đề mới gì?', options: ['电视坏了', '房子太小', '电视有点儿小'], answer: 2 },
+        { prompt: '刘明选电视的时候发现了什么？', vi: 'Chọn tivi mới, Lưu Minh nhận ra điều gì?', options: ['新电视用着很方便', '都很贵', '都太小'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '刘明家的电视是什么时候买的？', vi: 'Tivi cũ được mua khi nào?', options: ['结婚的时候', '搬家以后', '上个月'], answer: 0 },
+        { prompt: '刘明想在哪儿买新电视？', vi: 'Lưu Minh muốn mua tivi ở đâu?', options: ['商场', '网上', '超市'], answer: 1 },
+        { prompt: '刘明为什么觉得新电视用着很方便？', vi: 'Vì sao anh thấy tivi mới tiện lợi?', options: ['都不用电', '有的叫一声就能开机', '可以放进口袋'], answer: 1 },
+      ],
+    },
   },
 ];
 

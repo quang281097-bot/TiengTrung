@@ -915,20 +915,16 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）同学们想送给王老师什么？（A 花）（2）同学们今天要去哪儿看看？（B 花店）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (trang 113): (1) Các bạn muốn tặng cô Vương gì? (Đáp án: A 花 — hoa) (2) Hôm nay các bạn định đi đâu xem thử? (Đáp án: B 花店 — tiệm hoa).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）同学们为什么爱上中文课？（2）陈天中希望花店现在还有什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (trang 114): (1) Vì sao các bạn thích học giờ tiếng Trung? (Vì cô Vương dạy rất hay — 因为王老师教得很好) (2) Trần Thiên Trung hy vọng tiệm hoa vẫn còn gì? (Vẫn còn hoa đẹp — 还有漂亮的花).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '同学们想送给王老师什么？', vi: 'Các bạn muốn tặng cô Vương gì?', options: ['花', '书', '咖啡杯'], answer: 0 },
+        { prompt: '同学们今天要去哪儿看看？', vi: 'Hôm nay các bạn định đi đâu xem thử?', options: ['书店', '花店', '学校'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '同学们为什么爱上中文课？', vi: 'Vì sao các bạn thích học giờ tiếng Trung?', options: ['没有作业', '每天都能看电影', '王老师教得很好'], answer: 2 },
+        { prompt: '陈天中希望花店现在还有什么？', vi: 'Trần Thiên Trung hy vọng tiệm hoa vẫn còn gì?', options: ['漂亮的花', '好看的本子', '咖啡杯'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1045,20 +1041,16 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）今天的词比昨天多多少？（C 十个）（2）同学们写错了哪个字？（C 间）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (trang 114): (1) Từ hôm nay nhiều hơn hôm qua bao nhiêu? (Đáp án: C 十个 — mười từ) (2) Các bạn viết sai chữ nào? (Đáp án: C 间).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王老师让同学们在哪儿写字？（2）“间”比“问”多几笔？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (trang 115): (1) Cô Vương bảo các bạn viết chữ ở đâu? (Trên quyển vở — 在本子上面) (2) Chữ “间” nhiều hơn chữ “问” mấy nét? (Nhiều hơn 1 nét — 多一笔).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '今天的词比昨天多多少？', vi: 'Hôm nay có nhiều hơn hôm qua bao nhiêu từ mới?', options: ['五个', '二十个', '十个'], answer: 2 },
+        { prompt: '同学们写错了哪个字？', vi: 'Các bạn viết sai chữ nào?', options: ['问', '日', '间'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '王老师让同学们在哪儿写字？', vi: 'Cô Vương bảo các bạn viết chữ ở đâu?', options: ['本子上', '黑板上', '书上'], answer: 0 },
+        { prompt: '“间”比“问”多几笔？', vi: 'Chữ “间” nhiều hơn chữ “问” mấy nét?', options: ['两笔', '三笔', '一笔'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1191,20 +1183,16 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）这个本子是在哪儿买的？（C 网上）（2）安妮让白家月送给她什么礼物？（C 咖啡杯）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (trang 116): (1) Quyển vở này mua ở đâu? (Đáp án: C 网上 — trên mạng) (2) An Ni muốn Bạch Gia Nguyệt tặng quà gì? (Đáp án: C 咖啡杯 — tách cà phê).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月觉得这个本子怎么样？（2）白家月和安妮都有新年礼物了吗？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (trang 117): (1) Bạch Gia Nguyệt thấy quyển vở thế nào? (Rất đẹp — 很漂亮) (2) Cả hai bạn đều có quà năm mới chưa? (Có rồi — 都有了).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '这个本子是在哪儿买的？', vi: 'Quyển vở này mua ở đâu?', options: ['书店', '学校', '网上'], answer: 2 },
+        { prompt: '安妮让白家月送给她什么礼物？', vi: 'An Ni muốn Bạch Gia Nguyệt tặng quà gì?', options: ['本子', '花', '咖啡杯'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '白家月觉得这个本子怎么样？', vi: 'Bạch Gia Nguyệt thấy quyển vở thế nào?', options: ['很漂亮', '不好看', '太小了'], answer: 0 },
+        { prompt: '白家月和安妮都有新年礼物了吗？', vi: 'Cả hai bạn đều có quà năm mới chưa?', options: ['都没有', '都有了', '只有安妮有'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1252,20 +1240,16 @@ export const HSK2_L13_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['hsk2-l13-v12', 'hsk2-l13-v13'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）安妮送了白家月一个新年礼物。（√）（2）白家月送了王老师漂亮的花。（√）',
-        pinyin: 'Tīng liǎng biàn kèwén, pànduàn zhèngwù.',
-        vi: 'Nghe bài khóa 2 lần và phán đoán Đúng/Sai (trang 118): (1) Đúng — An Ni tặng Bạch Gia Nguyệt một quyển vở mới. (2) Đúng — Các bạn trong lớp Bạch Gia Nguyệt cùng tặng cô Vương hoa đẹp.',
-        en: 'Listen to the text twice and decide if the statements are true or false.',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）这个新本子贵不贵？（C 比白家月的本子贵一点儿）（2）同学们为什么送王老师花？（C 新年就要到了）',
-        pinyin: 'Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá’àn.',
-        vi: 'Đọc to bài khóa rồi chọn đáp án đúng (trang 119): (1) C 比白家月的本子贵一点儿 (Đắt hơn vở của Bạch Gia Nguyệt một chút). (2) C 新年就要到了 (Năm mới sắp đến rồi).',
-        en: 'Read the text and then choose the correct answer.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '安妮送了白家月一个新年礼物。', vi: 'An Ni tặng Gia Nguyệt một món quà năm mới.', options: ['对', '错'], answer: 0 },
+        { prompt: '白家月送了王老师漂亮的花。', vi: 'Gia Nguyệt cùng các bạn tặng cô Vương những bông hoa đẹp.', options: ['对', '错'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '这个新本子贵不贵？', vi: 'Quyển vở mới này có đắt không?', options: ['比白家月的便宜', '跟白家月的一样贵', '比白家月的本子贵一点儿'], answer: 2 },
+        { prompt: '同学们为什么送王老师花？', vi: 'Vì sao các bạn tặng hoa cho cô Vương?', options: ['今天是她的生日', '她要回国了', '新年就要到了'], answer: 2 },
+      ],
+    },
   },
 ];
 

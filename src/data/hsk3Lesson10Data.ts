@@ -1605,20 +1605,17 @@ export const HSK3_L10_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）同学让刘小雪做什么？（2）同学听了刘小雪的学习方法后，有什么打算？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 介绍学习方法. (2) B 认真记笔记.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘小雪的数学为什么越来越好？（2）刘小雪觉得老师写在黑板上的题重要吗？（3）刘小雪的同学打算怎么做？为什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Đọc phân vai và trả lời 3 câu hỏi đọc hiểu ở trang 088.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '同学让刘小雪做什么？', vi: 'Bạn cùng lớp nhờ Tiểu Tuyết làm gì?', options: ['帮忙写作业', '借一本书', '介绍学习方法'], answer: 2 },
+        { prompt: '同学听了刘小雪的学习方法后，有什么打算？', vi: 'Nghe xong, bạn ấy định làm gì?', options: ['不再记笔记', '认真记笔记', '少做作业'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '刘小雪的数学为什么越来越好？', vi: 'Vì sao Tiểu Tuyết học toán ngày càng tốt?', options: ['只看答案', '每天去办公室', '认真听课、记笔记'], answer: 2 },
+        { prompt: '刘小雪觉得老师写在黑板上的题重要吗？', vi: 'Tiểu Tuyết thấy bài thầy cô viết lên bảng có quan trọng không?', options: ['不重要', '都很重要'], answer: 1 },
+        { prompt: '刘小雪的同学打算怎么做？为什么？', vi: 'Bạn ấy định thử cách nào? Vì sao?', options: ['不写作业，早点睡觉', '换座位，看清黑板', '试着记笔记，提高成绩'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1739,20 +1736,17 @@ export const HSK3_L10_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）刘小雪觉得昨天的考试怎么样？（2）关于那几个外语题，可以知道什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) B 历史有点儿难. (2) B 要去问老师.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）明天还有什么考试？（2）同学要问刘小雪什么问题？（3）刘小雪和同学为什么一起去办公室？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Đọc phân vai và trả lời 3 câu hỏi đọc hiểu ở trang 089.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '刘小雪觉得昨天的考试怎么样？', vi: 'Tiểu Tuyết thấy kỳ thi hôm qua thế nào?', options: ['数学特别简单', '历史有点儿难', '外语太难了'], answer: 1 },
+        { prompt: '关于那几个外语题，可以知道什么？', vi: 'Họ định làm gì với mấy câu ngoại ngữ đó?', options: ['已经做完了', '去问老师', '不打算做了'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '明天还有什么考试？', vi: 'Ngày mai còn thi môn gì?', options: ['历史', '外语', '数学'], answer: 1 },
+        { prompt: '同学要问刘小雪什么问题？', vi: 'Bạn cùng lớp hỏi Tiểu Tuyết về điều gì?', options: ['历史考试', '数学笔记', '外语作业'], answer: 2 },
+        { prompt: '刘小雪和同学为什么一起去办公室？', vi: 'Vì sao cả hai cùng đến văn phòng?', options: ['几个题都不会，想问李老师', '要去还书', '要去请假'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1870,20 +1864,17 @@ export const HSK3_L10_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）他们的问题在书上第几页？（2）李老师讲完，刘小雪和同学听懂了吗？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) A 第五页. (2) B 都明白了.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）刘小雪的同学听明白了吗？（2）李老师上课的时候讲过这几句话吗？（3）李老师为什么给他们一本书？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Đọc phân vai và trả lời 3 câu hỏi đọc hiểu ở trang 091.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '他们的问题在书上第几页？', vi: 'Câu hỏi của họ ở trang mấy?', options: ['第五页', '第十页', '第三页'], answer: 0 },
+        { prompt: '李老师讲完，刘小雪和同学听懂了吗？', vi: 'Sau khi cô Lý giảng, cả hai đã hiểu chưa?', options: ['都没懂', '都明白了', '只有小雪懂了'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '刘小雪的同学听明白了吗？', vi: 'Bạn cùng lớp của Tiểu Tuyết đã hiểu chưa?', options: ['听懂了', '没听懂'], answer: 0 },
+        { prompt: '李老师上课的时候讲过这几句话吗？', vi: 'Cô Lý đã giảng những câu này trên lớp chưa?', options: ['讲过', '没讲过'], answer: 0 },
+        { prompt: '李老师为什么给他们一本书？', vi: 'Vì sao cô Lý đưa cho hai bạn một cuốn sách?', options: ['送给他们当礼物', '让他们回家做练习', '让他们交给别的老师'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1935,20 +1926,18 @@ export const HSK3_L10_TEXT_SLIDES: Hsk3TextSlide[] = [
       },
     ],
     vocabIds: ['hsk3-l10-v25', 'hsk3-l10-v26', 'hsk3-l10-v27', 'hsk3-l10-v28'],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）刘小雪现在读几年级？（2）在白家月的影响下，刘小雪喜欢做什么了？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài khóa 2 lần và chọn đáp án đúng: (1) B 初中二年级. (2) A 拍照.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
+    activities: {
+      listening: [
+        { prompt: '刘小雪现在读几年级？', vi: 'Tiểu Tuyết đang học lớp mấy?', options: ['小学六年级', '初中二年级', '高中一年级'], answer: 1 },
+        { prompt: '在白家月的影响下，刘小雪喜欢做什么了？', vi: 'Nhờ ảnh hưởng của Gia Nguyệt, Tiểu Tuyết thích làm gì?', options: ['拍照', '画画', '唱歌'], answer: 0 },
+      ],
+      reading: [
+      ],
+      discussion: {
         zh: '根据上面的课文，介绍一下中国和你所在国家的升学体系。',
-        pinyin: 'Gēnjù shàngmiàn de kèwén, jièshào yíxià Zhōngguó hé nǐ suǒzài guójiā de shēngxué tǐxì.',
-        vi: 'Dựa vào bài đọc, giới thiệu hệ thống chuyển cấp của Trung Quốc (6-3-3) và so sánh với Việt Nam (5-4-3).',
-        en: 'Based on the text above, give an overview of the school advancement systems in China and your own country.',
+        vi: 'Dựa vào bài đọc, hãy giới thiệu hệ thống chuyển cấp ở Trung Quốc và ở nước bạn.',
       },
-    ],
+    },
   },
 ];
 

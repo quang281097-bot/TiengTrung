@@ -954,22 +954,16 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     vocabIds: ['hsk2-l7-v1', 'hsk2-l7-v2', 'hsk2-l7-v3', 'hsk2-l7-v4', 'hsk2-l7-v5'],
     grammarPoints: [HSK2_L7_GRAMMAR_1],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）安妮是什么时候回来的？（C 昨天下午）；（2）安妮想跟陈天中去做什么？（B 打篮球）。',
-        pinyin:
-          'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Ānnī shì shénme shíhou huílái de? (2) Ānnī xiǎng gēn Chén Tiānzhōng qù zuò shénme?',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (Trang 057): (1) An Ni về lúc nào? (C 昨天下午 — chiều hôm qua); (2) An Ni muốn đi làm gì với Trần Thiên Trung? (B 打篮球 — chơi bóng rổ).',
-        en: 'Listen to the dialogue twice and choose the correct answer: (1) C 昨天下午; (2) B 打篮球.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）陈天中为什么一下课就往外跑？（2）安妮想去做什么？',
-        pinyin:
-          'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí: (1) Chén Tiānzhōng wèishénme yí xiàkè jiù wǎng wài pǎo? (2) Ānnī xiǎng qù zuò shénme?',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (Trang 058): (1) Vì sao Trần Thiên Trung vừa tan học đã chạy ra ngoài? (Vì cậu đã hẹn bạn đi chơi bóng rổ); (2) An Ni muốn đi làm gì? (Đi chơi cùng các bạn).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '安妮是什么时候回来的？', vi: 'An Ni về lúc nào?', options: ['今天早上', '昨天晚上', '昨天下午'], answer: 2 },
+        { prompt: '安妮想跟陈天中去做什么？', vi: 'An Ni muốn đi làm gì với Trần Thiên Trung?', options: ['踢足球', '打篮球', '游泳'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '陈天中为什么一下课就往外跑？', vi: 'Vì sao Trần Thiên Trung vừa tan học đã chạy ra ngoài?', options: ['要去北京', '要回家吃饭', '约了同学打篮球'], answer: 2 },
+        { prompt: '安妮想去做什么？', vi: 'An Ni muốn đi làm gì?', options: ['去跑步', '跟他们一起打篮球', '一个人回家'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1041,22 +1035,16 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     vocabIds: ['hsk2-l7-v6', 'hsk2-l7-v7', 'hsk2-l7-v8', 'hsk2-l7-v9', 'hsk2-l7-v10'],
     grammarPoints: [HSK2_L7_GRAMMAR_2],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）星期天陈天中做什么？（B 踢足球）；（2）星期天陈天中跟谁去玩？（C 朋友们）。',
-        pinyin:
-          'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Xīngqītiān Chén Tiānzhōng zuò shénme? (2) Xīngqītiān Chén Tiānzhōng gēn shéi qù wán?',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (Trang 058): (1) Chủ nhật Trần Thiên Trung làm gì? (B 踢足球 — đá bóng); (2) Chủ nhật cậu đi chơi với ai? (C 朋友们 — các bạn bè).',
-        en: 'Listen to the dialogue twice and choose the correct answer: (1) B 踢足球; (2) C 朋友们.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）陈天中喜欢什么运动？（2）陈天中踢球踢得怎么样？',
-        pinyin:
-          'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí: (1) Chén Tiānzhōng xǐhuan shénme yùndòng? (2) Chén Tiānzhōng tī qiú tī de zěnmeyàng?',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (Trang 059): (1) Trần Thiên Trung thích môn thể thao nào? (打篮球 và 踢足球); (2) Cậu ấy đá bóng thế nào? (踢得还可以).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '星期天陈天中做什么？', vi: 'Chủ nhật Trần Thiên Trung làm gì?', options: ['打网球', '踢足球', '跑步'], answer: 1 },
+        { prompt: '星期天陈天中跟谁去玩？', vi: 'Chủ nhật cậu đi chơi với ai?', options: ['老师', '爸爸', '朋友们'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '陈天中喜欢什么运动？', vi: 'Trần Thiên Trung thích môn thể thao nào?', options: ['打篮球和踢足球', '游泳和跑步', '打网球和游泳'], answer: 0 },
+        { prompt: '陈天中踢球踢得怎么样？', vi: 'Cậu ấy đá bóng thế nào?', options: ['不太好', '还可以', '不会踢'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1137,22 +1125,16 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
     ],
     vocabIds: ['hsk2-l7-v11', 'hsk2-l7-v12', 'hsk2-l7-v13'],
     grammarPoints: [HSK2_L7_GRAMMAR_3],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）安妮打篮球打得怎么样？（C 还可以）；（2）安妮喜欢做什么？（A 游泳）。',
-        pinyin:
-          'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn: (1) Ānnī dǎ lánqiú dǎ de zěnmeyàng? (2) Ānnī xǐhuan zuò shénme?',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (Trang 060): (1) An Ni chơi bóng rổ thế nào? (C 还可以 — tạm được); (2) An Ni thích làm gì? (A 游泳 — bơi lội).',
-        en: 'Listen to the dialogue twice and choose the correct answer: (1) C 还可以; (2) A 游泳.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）安妮跑步跑得怎么样？（2）安妮游泳游得怎么样？',
-        pinyin:
-          'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí: (1) Ānnī pǎobù pǎo de zěnmeyàng? (2) Ānnī yóuyǒng yóu de zěnmeyàng?',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (Trang 061): (1) An Ni chạy bộ thế nào? (跑得不快); (2) An Ni bơi thế nào? (游泳游得不快).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '安妮打篮球打得怎么样？', vi: 'An Ni chơi bóng rổ thế nào?', options: ['不太好', '不会打', '还可以'], answer: 2 },
+        { prompt: '安妮喜欢做什么？', vi: 'An Ni thích làm gì?', options: ['游泳', '跑步', '踢足球'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '安妮跑步跑得怎么样？', vi: 'An Ni chạy bộ thế nào?', options: ['跑得很快', '跑得不快'], answer: 1 },
+        { prompt: '安妮游泳游得怎么样？', vi: 'An Ni bơi thế nào?', options: ['游得很快', '不会游泳', '游得不快'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1220,22 +1202,16 @@ export const HSK2_L7_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['hsk2-l7-v14', 'hsk2-l7-v15'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）陈天中非常喜欢运动。（√ 对）；（2）陈天中游泳游得不快。（× 错，他游泳游得也很快）。',
-        pinyin:
-          'Tīng liǎng biàn kèwén, pànduàn zhèngwù: (1) Chén Tiānzhōng fēicháng xǐhuan yùndòng. (2) Chén Tiānzhōng yóuyǒng yóu de bú kuài.',
-        vi: 'Nghe bài khóa 2 lần và phán đoán Đúng/Sai (Trang 062): (1) Trần Thiên Trung rất thích vận động (√ Đúng); (2) Trần Thiên Trung bơi không nhanh (× Sai — cậu ấy bơi cũng rất nhanh).',
-        en: 'Listen to the text twice and decide if the statements are true or false: (1) True; (2) False.',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）陈天中篮球打得怎么样？（A 很好）；（2）陈天中一有时间就做什么？（A 运动）。',
-        pinyin:
-          'Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá’àn: (1) Chén Tiānzhōng lánqiú dǎ de zěnmeyàng? (2) Chén Tiānzhōng yì yǒu shíjiān jiù zuò shénme?',
-        vi: 'Đọc to bài khóa rồi chọn đáp án đúng (Trang 062): (1) Trần Thiên Trung chơi bóng rổ thế nào? (A 很好 — rất giỏi); (2) Hễ có thời gian Trần Thiên Trung làm gì? (A 运动 — tập thể thao).',
-        en: 'Read the text and then choose the correct answer: (1) A 很好; (2) A 运动.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '陈天中非常喜欢运动。', vi: 'Trần Thiên Trung rất thích vận động', options: ['对', '错'], answer: 0 },
+        { prompt: '陈天中游泳游得不快。', vi: 'Trần Thiên Trung bơi không nhanh', options: ['对', '错'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '陈天中篮球打得怎么样？', vi: 'Trần Thiên Trung chơi bóng rổ thế nào?', options: ['很好', '不太好', '不会打'], answer: 0 },
+        { prompt: '陈天中一有时间就做什么？', vi: 'Hễ có thời gian Trần Thiên Trung làm gì?', options: ['运动', '睡觉', '看电影'], answer: 0 },
+      ],
+    },
   },
 ];
 

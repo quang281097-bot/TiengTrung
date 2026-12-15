@@ -660,20 +660,17 @@ export const HSK3_L5_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）今天天气怎么样？（C 晴天）（2）白家月为什么要给王一雪打电话？（C 找她爬山）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Thời tiết hôm nay thế nào? (C: Trời nắng) (2) Bạch Gia Nguyệt gọi điện cho Vương Nhất Tuyết làm gì? (C: Rủ đi leo núi).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月觉得爬山怎么样？（2）李文要带什么东西？（3）白家月要先回去做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời 3 câu hỏi về lợi ích của việc leo núi và khâu chuẩn bị.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '今天天气怎么样？', vi: 'Thời tiết hôm nay thế nào?', options: ['阴天', '下雨', '晴天'], answer: 2 },
+        { prompt: '白家月为什么要给王一雪打电话？', vi: 'Vì sao Gia Nguyệt gọi cho Nhất Tuyết?', options: ['请她吃饭', '找她买鞋', '约她爬山'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '白家月觉得爬山怎么样？', vi: 'Gia Nguyệt nghĩ leo núi có gì hay?', options: ['能锻炼身体，还能拍照', '可以骑马', '能学游泳'], answer: 0 },
+        { prompt: '李文要带什么东西？', vi: 'Lý Văn sẽ mang theo gì?', options: ['水和吃的', '相机和书', '雨伞和帽子'], answer: 0 },
+        { prompt: '白家月要先回去做什么？', vi: 'Gia Nguyệt về nhà làm gì trước?', options: ['穿运动鞋，拿大衣', '拿手机', '吃早饭'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -769,20 +766,17 @@ export const HSK3_L5_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和白家月在做什么？（C 看照片）（2）白家月和王一飞都喜欢做什么？（A 拍照）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Hai người đang làm gì? (C: Xem ảnh) (2) Bạch Gia Nguyệt và Vương Nhất Phi đều thích làm gì? (A: Chụp ảnh).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月喜欢哪张照片？为什么？（2）王一雪为什么不喜欢这张照片？（3）爬山的时候，白家月打算做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời 3 câu hỏi về bức ảnh cười tự nhiên của Vương Nhất Tuyết.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和白家月在做什么？', vi: 'Nhất Tuyết và Gia Nguyệt đang làm gì?', options: ['看电影', '写邮件', '看照片'], answer: 2 },
+        { prompt: '白家月和王一飞都喜欢做什么？', vi: 'Gia Nguyệt và Nhất Phi đều thích gì?', options: ['拍照', '画画', '唱歌'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '白家月喜欢哪张照片？为什么？', vi: 'Gia Nguyệt thích tấm ảnh nào? Vì sao?', options: ['没笑的那张，很安静', '照片里有小鸟的那张', '大笑的那张，看起来很漂亮'], answer: 2 },
+        { prompt: '王一雪为什么不喜欢这张照片？', vi: 'Vì sao Nhất Tuyết không thích tấm này?', options: ['照片太小', '觉得有点儿难看', '衣服颜色不对'], answer: 1 },
+        { prompt: '爬山的时候，白家月打算做什么？', vi: 'Khi leo núi, Gia Nguyệt định làm gì?', options: ['学唱歌', '画一张画', '给王一雪拍照'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -891,20 +885,17 @@ export const HSK3_L5_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）白家月和王一雪在做什么？（A 拍照）（2）拍照的时候，白家月让王一雪干什么？（C 想干什么就干什么）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Hai người đang làm gì? (A: Chụp ảnh) (2) Lúc chụp, Bạch Gia Nguyệt bảo chị Nhất Tuyết làm gì? (C: Muốn làm gì cũng được).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪想站在哪儿拍照？（2）白家月为什么要等一下再照？（3）白家月的手机怎么了？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời 3 câu hỏi về vị trí chụp ảnh và sự cố điện thoại hết pin.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月和王一雪在做什么？', vi: 'Gia Nguyệt và Nhất Tuyết đang làm gì?', options: ['拍照', '看照片', '买手机'], answer: 0 },
+        { prompt: '拍照的时候，白家月让王一雪干什么？', vi: 'Khi chụp ảnh, Gia Nguyệt bảo Nhất Tuyết làm gì?', options: ['一直看着手机', '闭上眼睛', '想干什么就干什么'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '王一雪想站在哪儿拍照？', vi: 'Nhất Tuyết muốn đứng đâu để chụp?', options: ['山下', '两个人前面', '树中间'], answer: 2 },
+        { prompt: '白家月为什么要等一下再照？', vi: 'Vì sao Gia Nguyệt muốn chờ một chút?', options: ['后面有人走过', '在等太阳出来', '想先休息'], answer: 0 },
+        { prompt: '白家月的手机怎么了？', vi: 'Điện thoại của Gia Nguyệt bị sao?', options: ['没电了', '丢了', '摔坏了'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -999,20 +990,17 @@ export const HSK3_L5_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）王一雪觉得照片怎么样？（B 每张都很漂亮）（2）王一雪送给白家月什么了？（B 一张门票）',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe đoạn tin nhắn 2 lần và chọn đáp án đúng: (1) Vương Nhất Tuyết thấy ảnh thế nào? (B: Tấm nào cũng đẹp) (2) Chị ấy tặng Bạch Gia Nguyệt gì? (B: Một tấm vé hòa nhạc).',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）王一雪觉得白家月的拍照水平怎么样？（2）音乐会什么时候结束？（3）听完音乐会，白家月可能做什么？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài khóa rồi trả lời 3 câu hỏi về trình độ chụp ảnh, giờ kết thúc hòa nhạc và lời mời ăn cơm.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪觉得照片怎么样？', vi: 'Nhất Tuyết thấy những bức ảnh thế nào?', options: ['只有一张好看', '每张都很漂亮', '都不好看'], answer: 1 },
+        { prompt: '王一雪送给白家月什么了？', vi: 'Nhất Tuyết tặng Gia Nguyệt gì?', options: ['一部相机', '一张门票', '一件大衣'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '王一雪觉得白家月的拍照水平怎么样？', vi: 'Nhất Tuyết đánh giá tay nghề Gia Nguyệt ra sao?', options: ['不如一飞', '比一飞高', '和一飞一样'], answer: 1 },
+        { prompt: '音乐会什么时候结束？', vi: 'Buổi hòa nhạc kết thúc lúc mấy giờ?', options: ['七点多', '五点半', '九点'], answer: 0 },
+        { prompt: '听完音乐会，白家月可能做什么？', vi: 'Nghe hòa nhạc xong, Gia Nguyệt có thể làm gì?', options: ['去机场接人', '去爬山', '去王一雪家吃饭'], answer: 2 },
+      ],
+    },
   },
 ];
 

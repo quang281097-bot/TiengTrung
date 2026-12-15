@@ -1517,7 +1517,8 @@ export const HSK1_L8_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）胡医生的爸爸在哪儿工作？（2）胡医生的爸爸工作忙吗？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Bố của Bác sĩ Hồ làm việc ở đâu? (2) Công việc của bố Bác sĩ Hồ có bận không?',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Bố của Bác sĩ Hồ làm việc ở đâu? Công việc của bố Bác sĩ Hồ có bận không?',
+        suggestedAnswers: ['他在医院工作。', '他非常忙。'],
         en: 'Answer the questions according to the text.',
       },
     ],

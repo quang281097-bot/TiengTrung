@@ -1,5 +1,6 @@
 'use client';
 
+import AnswerHint from './AnswerHint';
 import { useState } from 'react';
 import type { LessonWarmup as WarmupData, WarmupMatch, WarmupPractice, WarmupTerm } from '../../data/lessonWarmup';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
@@ -91,8 +92,9 @@ function Match({ exercise, display, part }: { exercise: WarmupMatch; display: Di
                 </select>
               </label>
               {graded && <strong className={styles.result}>
-                {correct ? '✓ Đúng' : <>✗ Đáp án đúng · <span lang="zh-CN">{answer}</span></>}
-              </strong>}
+                {correct ? '✓ Đúng' : '✗ Chưa đúng'}
+                </strong>}
+                <AnswerHint key={graded ? 'review' : 'practice'}><span lang="zh-CN">{answer}</span></AnswerHint>
             </div>
           );
         })}

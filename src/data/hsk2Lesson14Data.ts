@@ -895,20 +895,16 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）李文看见哪儿有一个人？（C 王一飞家楼下）（2）那个人手里拿着什么？（A 黑色的包）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (trang 122): (1) Lý Văn thấy có một người ở đâu? (Đáp án: C 王一飞家楼下) (2) Trong tay người đó cầm gì? (Đáp án: A 黑色的包).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）那个人穿着什么？（2）那个人是来找谁的？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (trang 123): (1) Người đó mặc gì? (Mặc quần màu đen — 黑色的裤子) (2) Người đó đến tìm ai? (Đến tìm bạn gái là cô Vương Nhất Phi).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '李文看见哪儿有一个人？', vi: 'Lý Văn thấy có một người ở đâu?', options: ['学校门口', '李文家里', '王一飞家楼下'], answer: 2 },
+        { prompt: '那个人手里拿着什么？', vi: 'Trong tay người đó cầm gì?', options: ['黑色的包', '白色的包', '红色的书'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '那个人穿着什么？', vi: 'Người đó mặc gì?', options: ['黑色的裤子', '白色的裤子', '红色的裤子'], answer: 0 },
+        { prompt: '那个人是来找谁的？', vi: 'Người đó đến tìm ai?', options: ['李文', '王一飞', '白家月'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1030,20 +1026,16 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）杨同乐为什么来找王一飞？（A 跟她一起过年）（2）李文住在哪儿？（B 前面那个楼）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (trang 123): (1) Vì sao Dương Đồng Lạc đến tìm Vương Nhất Phi? (Đáp án: A 跟她一起过年 — đón Tết cùng cô ấy) (2) Lý Văn sống ở đâu? (Đáp án: B 前面那个楼 — tòa nhà phía trước).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）杨同乐来了，王一飞高兴吗？（2）王一飞是怎么给他们介绍的？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (trang 124): (1) Dương Đồng Lạc đến, Vương Nhất Phi có vui không? (Rất vui: 我太高兴了！) (2) Vương Nhất Phi giới thiệu hai người thế nào? (Giới thiệu Lý Văn học Y ở trường mình, Dương Đồng Lạc là bạn trai mình).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '杨同乐为什么来找王一飞？', vi: 'Vì sao Dương Đồng Lạc đến tìm Vương Nhất Phi?', options: ['跟她一起过年', '跟她学中文', '请她去上班'], answer: 0 },
+        { prompt: '李文住在哪儿？', vi: 'Lý Văn sống ở đâu?', options: ['学校里', '前面那个楼', '王一飞家楼下'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '杨同乐来了，王一飞高兴吗？', vi: 'Dương Đồng Lạc đến, Vương Nhất Phi có vui không?', options: ['非常高兴', '不高兴'], answer: 0 },
+        { prompt: '王一飞是怎么给他们介绍的？', vi: 'Vương Nhất Phi giới thiệu hai người thế nào?', options: ['李文是老师，杨同乐是学生', '两个人都是她的同学', '李文学医，杨同乐是她男朋友'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1161,20 +1153,16 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一飞的房子怎么样？（A 很不错）（2）王一飞教楼下的小孩儿做什么？（B 学中文）',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng (trang 125): (1) Căn nhà của Vương Nhất Phi thế nào? (Đáp án: A 很不错 — rất khá) (2) Vương Nhất Phi dạy bé con dưới lầu làm gì? (Đáp án: B 学中文 — học tiếng Trung).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一飞家楼下住着什么人？（2）杨同乐要请楼下的人做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời (trang 126): (1) Dưới lầu nhà Vương Nhất Phi có ai sống? (Một gia đình người Trung Quốc — 一家中国人) (2) Dương Đồng Lạc muốn mời họ làm gì? (Mời họ ăn một bữa cơm — 请他们吃个饭).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一飞的房子怎么样？', vi: 'Căn nhà của Vương Nhất Phi thế nào?', options: ['很不错', '太小了', '离学校很远'], answer: 0 },
+        { prompt: '王一飞教楼下的小孩儿做什么？', vi: 'Vương Nhất Phi dạy bé con dưới lầu làm gì?', options: ['唱歌', '学中文', '跳舞'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '王一飞家楼下住着什么人？', vi: 'Dưới lầu nhà Vương Nhất Phi có ai sống?', options: ['几个外国学生', '一家中国人', '她的姐姐'], answer: 1 },
+        { prompt: '杨同乐要请楼下的人做什么？', vi: 'Dương Đồng Lạc muốn mời họ làm gì?', options: ['吃饭', '看电影', '去旅游'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1238,20 +1226,16 @@ export const HSK2_L14_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['hsk2-l14-v10', 'hsk2-l14-v11', 'hsk2-l14-v12'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）王一飞很喜欢唱歌跳舞。（×）（2）王一飞认识杨同乐的姐姐。（×）',
-        pinyin: 'Tīng liǎng biàn kèwén, pànduàn zhèngwù.',
-        vi: 'Nghe bài khóa 2 lần và phán đoán Đúng/Sai (trang 127): (1) Sai — Người hát hay nhảy đẹp là Dương Đồng Lạc. (2) Sai — Người giới thiệu họ quen nhau là chị họ của Vương Nhất Phi (Vương Nhất Tuyết), không phải chị của Dương Đồng Lạc.',
-        en: 'Listen to the text twice and decide if the statements are true or false.',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）杨同乐跟谁一起工作？（B 王一飞的姐姐）（2）是谁介绍王一飞和杨同乐认识的？（B 王一飞的姐姐）',
-        pinyin: 'Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá’àn.',
-        vi: 'Đọc to bài khóa rồi chọn đáp án đúng (trang 128): (1) B 王一飞的姐姐 (Chị họ của Vương Nhất Phi). (2) B 王一飞的姐姐 (Chị họ của Vương Nhất Phi).',
-        en: 'Read the text and then choose the correct answer.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一飞很喜欢唱歌跳舞。', vi: 'Vương Nhất Phi rất thích ca hát và nhảy múa.', options: ['对', '错'], answer: 1 },
+        { prompt: '王一飞认识杨同乐的姐姐。', vi: 'Vương Nhất Phi quen chị gái của Dương Đồng Lạc.', options: ['对', '错'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '杨同乐跟谁一起工作？', vi: 'Dương Đồng Lạc làm việc cùng ai?', options: ['王一飞', '王一飞的姐姐', '李文'], answer: 1 },
+        { prompt: '是谁介绍王一飞和杨同乐认识的？', vi: 'Ai đã giới thiệu Vương Nhất Phi và Dương Đồng Lạc với nhau?', options: ['杨同乐的姐姐', '王一飞的姐姐', '李文'], answer: 1 },
+      ],
+    },
   },
 ];
 

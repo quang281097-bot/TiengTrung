@@ -1471,7 +1471,8 @@ export const HSK1_L7_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）刘明晚上还去做什么？（2）刘明十分钟后去做什么？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí.',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Tối nay Lưu Minh còn đi làm gì? (8 giờ đi bệnh viện làm việc) (2) 10 phút nữa Lưu Minh đi làm gì? (Ra cửa hàng mua rau).',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Tối nay Lưu Minh còn đi làm gì? (2) 10 phút nữa Lưu Minh đi làm gì?',
+        suggestedAnswers: ['他晚上八点去医院上班。', '他去店里买些菜。'],
         en: 'Answer the questions according to the text.',
       },
     ],

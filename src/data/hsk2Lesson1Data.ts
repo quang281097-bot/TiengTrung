@@ -1072,20 +1072,16 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）谁来接白家月了？（2）王一飞给谁打电话了？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Ai đã đến đón Bạch Gia Nguyệt? (Đáp án: 王一雪) (2) Vương Nhất Phi đã gọi điện cho ai? (Đáp án: 王一雪).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）来北京前，白家月认识王一雪吗？（2）王一雪在做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Trước khi đến Bắc Kinh, Bạch Gia Nguyệt có quen Vương Nhất Tuyết không? (2) Vương Nhất Tuyết đang làm gì?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '谁来接白家月了？', vi: 'Ai đã đến đón Bạch Gia Nguyệt?', options: ['王一飞', '王一雪', '李文'], answer: 1 },
+        { prompt: '王一飞给谁打电话了？', vi: 'Vương Nhất Phi đã gọi điện cho ai?', options: ['王一雪', '安妮', '白家月'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '来北京前，白家月认识王一雪吗？', vi: 'Trước khi đến Bắc Kinh, Bạch Gia Nguyệt có quen Vương Nhất Tuyết không?', options: ['认识', '不认识'], answer: 1 },
+        { prompt: '王一雪在做什么？', vi: 'Vương Nhất Tuyết đang làm gì?', options: ['在学校上课', '在机场接学生', '在家做饭'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1190,20 +1186,16 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）白家月是第几次来北京？（2）白家月和安妮是来北京做什么的？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Bạch Gia Nguyệt đến Bắc Kinh lần thứ mấy? (Đáp án: 第一次) (2) Hai bạn đến Bắc Kinh làm gì? (Đáp án: 旅游).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）王一雪这几天忙不忙？（2）白家月有事可以找谁？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Mấy hôm nay Vương Nhất Tuyết có bận không? (2) Bạch Gia Nguyệt có việc thì có thể tìm ai?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月是第几次来北京？', vi: 'Bạch Gia Nguyệt đến Bắc Kinh lần thứ mấy?', options: ['第二次', '第三次', '第一次'], answer: 2 },
+        { prompt: '白家月和安妮是来北京做什么的？', vi: 'Hai bạn đến Bắc Kinh làm gì?', options: ['旅游', '工作', '学中文'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '王一雪这几天忙不忙？', vi: 'Mấy hôm nay Vương Nhất Tuyết có bận không?', options: ['很忙', '不忙'], answer: 1 },
+        { prompt: '白家月有事可以找谁？', vi: 'Bạch Gia Nguyệt có việc thì có thể tìm ai?', options: ['李文', '王一雪', '陈天中'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1309,20 +1301,16 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）陈天中为什么给白家月打电话？（2）白家月是什么时候到北京的？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Vì sao Trần Thiên Trung gọi cho Bạch Gia Nguyệt? (Đáp án: 找她帮忙) (2) Bạch Gia Nguyệt đến Bắc Kinh khi nào? (Đáp án: 今天早上).',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月现在在哪儿？（2）白家月让陈天中找谁帮忙？为什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to hội thoại rồi trả lời: (1) Bạch Gia Nguyệt hiện đang ở đâu? (2) Bạch Gia Nguyệt bảo Trần Thiên Trung nhờ ai giúp? Vì sao?',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '陈天中为什么给白家月打电话？', vi: 'Vì sao Trần Thiên Trung gọi cho Bạch Gia Nguyệt?', options: ['想请她帮忙', '想去接她', '想请她吃饭'], answer: 0 },
+        { prompt: '白家月是什么时候到北京的？', vi: 'Bạch Gia Nguyệt đến Bắc Kinh khi nào?', options: ['昨天晚上', '今天早上', '今天下午'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '白家月现在在哪儿？', vi: 'Bạch Gia Nguyệt hiện đang ở đâu?', options: ['学校', '北京', '上海'], answer: 1 },
+        { prompt: '白家月让陈天中找谁帮忙？为什么？', vi: 'Bạch Gia Nguyệt bảo Trần Thiên Trung nhờ ai giúp? Vì sao?', options: ['李文，他还在学校', '安妮，她在学校', '王一雪，她是老师'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1368,20 +1356,16 @@ export const HSK2_L1_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
       },
     ],
     vocabIds: ['hsk2-l1-v11', 'hsk2-l1-v12', 'hsk2-l1-v13', 'hsk2-l1-v14', 'hsk2-l1-pn1'],
-    activities: [
-      {
-        zh: '听两遍课文，判断正误：（1）王老师到北京了，是她姐姐来接的她。（2）白家月现在要去饭店吃北京烤鸭。',
-        pinyin: 'Tīng liǎng biàn kèwén, pànduàn zhèngwù.',
-        vi: 'Nghe bài khóa 2 lần và phán đoán Đúng/Sai: (1) Sai (người đến Bắc Kinh là Bạch Gia Nguyệt và An Ni). (2) Sai (họ đã ăn xong vịt quay rồi).',
-        en: 'Listen to the text twice and decide if the statements are true or false.',
-      },
-      {
-        zh: '朗读课文，读后选择正确答案：（1）王老师的姐姐请白家月吃了什么？（2）白家月为什么不懂王老师姐姐的意思？',
-        pinyin: 'Lǎngdú kèwén, dú hòu xuǎnzé zhèngquè dá’àn.',
-        vi: 'Đọc to bài khóa rồi chọn đáp án đúng: (1) C 北京烤鸭. (2) B 她的中文不太好.',
-        en: 'Read the text and then choose the correct answer.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王老师到北京了，是她姐姐来接的她。', vi: 'Cô Vương đến Bắc Kinh và được chị gái đón.', options: ['对', '错'], answer: 1 },
+        { prompt: '白家月现在要去饭店吃北京烤鸭。', vi: 'Gia Nguyệt sắp đi ăn vịt quay Bắc Kinh ở nhà hàng.', options: ['对', '错'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '王老师的姐姐请白家月吃了什么？', vi: 'Chị gái cô Vương đã mời Gia Nguyệt ăn gì?', options: ['面条儿', '鱼', '北京烤鸭'], answer: 2 },
+        { prompt: '白家月为什么不懂王老师姐姐的意思？', vi: 'Vì sao Gia Nguyệt không hiểu ý chị gái cô Vương?', options: ['她没听见', '她的中文不太好', '她太忙了'], answer: 1 },
+      ],
+    },
   },
 ];
 

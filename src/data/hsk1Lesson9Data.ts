@@ -1337,7 +1337,8 @@ export const HSK1_L9_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）椅子上的书是谁的？（2）陈天中明天上午在哪儿学习？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí: (1) Yǐzi shang de shū shì shéi de? (2) Chén Tiānzhōng míngtiān shàngwǔ zài nǎr xuéxí?',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Quyển sách trên ghế là của ai? (2) Sáng mai Trần Thiên Trung học ở đâu?',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Quyển sách trên ghế là của ai? Sáng mai Trần Thiên Trung học ở đâu?',
+        suggestedAnswers: ['是陈天中的书。', '他在学校学习。'],
         en: 'Answer the questions according to the text.',
       },
     ],
@@ -1426,7 +1427,8 @@ export const HSK1_L9_TEXT_SLIDES = [
       {
         zh: '根据课文内容回答问题：（1）杨同乐星期六做什么？（2）王一雪星期六做什么？',
         pinyin: 'Gēnjù kèwén nèiróng huídá wèntí: (1) Yáng Tónglè Xīngqīliù zuò shénme? (2) Wáng Yīxuě Xīngqīliù zuò shénme?',
-        vi: 'Trả lời câu hỏi theo bài khóa: (1) Thứ Bảy Dương Đồng Lạc làm gì? (2) Thứ Bảy Vương Nhất Tuyết làm gì?',
+        vi: 'Trả lời câu hỏi theo bài khóa: (1) Thứ Bảy Dương Đồng Lạc làm gì? Thứ Bảy Vương Nhất Tuyết làm gì?',
+        suggestedAnswers: ['他白天在家读书，晚上和朋友出去唱歌。', '她在家做饭、看电视，和孩子们、小狗玩。'],
         en: 'Answer the questions according to the text.',
       },
     ],

@@ -1,5 +1,6 @@
 'use client';
 
+import AnswerHint from './AnswerHint';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Hsk3WorkbookLessonData } from '../../data/hsk3WorkbookTypes';
@@ -364,7 +365,7 @@ export default function Hsk3WorkbookWidget({
                           type="button"
                           disabled={listenSubmitted}
                           className={`tb-wb-ex5-num-btn${picked === k ? ' is-picked' : ''}${
-                            listenSubmitted && q.correctKey === k ? ' is-right' : ''
+                            isCorrect && q.correctKey === k ? ' is-right' : ''
                           }`}
                           onClick={() => setListenPicks((prev) => ({ ...prev, [q.num]: k }))}
                         >
@@ -373,7 +374,8 @@ export default function Hsk3WorkbookWidget({
                       ))}
                     </div>
                   </div>
-                  {(listenSubmitted || showTranscript) && (
+                  <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
+                  {showTranscript && (
                     <div className="tb-wb-transcript-box">
                       {q.lines.map((l, idx) => (
                         <p key={idx} style={{ margin: '2px 0' }} lang="zh-CN">
@@ -382,9 +384,6 @@ export default function Hsk3WorkbookWidget({
                           {showMeaning && <span className="tb-ex-vi"> — {l.vi}</span>}
                         </p>
                       ))}
-                      <p className="tb-ex-vi" style={{ margin: '4px 0 0', fontWeight: 700, color: '#15803d' }}>
-                        Đáp án đúng: {q.correctKey}
-                      </p>
                     </div>
                   )}
                 </div>
@@ -436,7 +435,7 @@ export default function Hsk3WorkbookWidget({
                           type="button"
                           disabled={listenSubmitted}
                           className={`tb-wb-mcq-btn${picked === opt.key ? ' is-picked' : ''}${
-                            listenSubmitted && q.correctKey === opt.key ? ' is-right' : ''
+                            isCorrect && q.correctKey === opt.key ? ' is-right' : ''
                           }`}
                           onClick={() => setListenPicks((prev) => ({ ...prev, [q.num]: opt.key }))}
                         >
@@ -449,7 +448,8 @@ export default function Hsk3WorkbookWidget({
                         </button>
                       ))}
                     </div>
-                    {(listenSubmitted || showTranscript) && (
+                    <AnswerHint key={listenSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
+                    {showTranscript && (
                       <div className="tb-wb-transcript-box">
                         {q.lines.map((l, idx) => (
                           <p key={idx} style={{ margin: '2px 0' }} lang="zh-CN">
@@ -459,7 +459,7 @@ export default function Hsk3WorkbookWidget({
                           </p>
                         ))}
                         <p style={{ margin: '4px 0 0', fontWeight: 700 }} lang="zh-CN">
-                          问: {q.questionZh} {showMeaning && <span className="tb-ex-vi">({q.questionVi})</span>} → Đáp án: {q.correctKey}
+                          问: {q.questionZh} {showMeaning && <span className="tb-ex-vi">({q.questionVi})</span>}
                         </p>
                       </div>
                     )}
@@ -482,6 +482,7 @@ export default function Hsk3WorkbookWidget({
                     onClick={() => {
                       setListenPicks({});
                       setListenSubmitted(false);
+                      setShowTranscript(false);
                     }}
                   >
                     Làm lại phần Nghe
@@ -562,7 +563,7 @@ export default function Hsk3WorkbookWidget({
                           type="button"
                           disabled={readSubmitted}
                           className={`tb-wb-ex5-num-btn${picked === k ? ' is-picked' : ''}${
-                            readSubmitted && q.correctKey === k ? ' is-right' : ''
+                            isCorrect && q.correctKey === k ? ' is-right' : ''
                           }`}
                           onClick={() => setReadPicks((prev) => ({ ...prev, [q.num]: k }))}
                         >
@@ -571,6 +572,7 @@ export default function Hsk3WorkbookWidget({
                       ))}
                     </div>
                   </div>
+                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -619,8 +621,6 @@ export default function Hsk3WorkbookWidget({
                             {line.speaker && <strong>{line.speaker}：</strong>}
                             {line.zh}
                           </span>
-                          {showPinyin && <div className="tb-ex-py">{line.pinyin}</div>}
-                          {showMeaning && <div className="tb-ex-vi">{line.vi}</div>}
                         </div>
                       ))}
                     </div>
@@ -631,7 +631,7 @@ export default function Hsk3WorkbookWidget({
                           type="button"
                           disabled={readSubmitted}
                           className={`tb-wb-ex5-num-btn${picked === k ? ' is-picked' : ''}${
-                            readSubmitted && q.correctKey === k ? ' is-right' : ''
+                            isCorrect && q.correctKey === k ? ' is-right' : ''
                           }`}
                           onClick={() => setReadPicks((prev) => ({ ...prev, [q.num]: k }))}
                         >
@@ -640,6 +640,15 @@ export default function Hsk3WorkbookWidget({
                       ))}
                     </div>
                   </div>
+                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}>
+                    <strong>{q.correctKey}</strong>
+                    {q.lines.map((line, index) => (
+                      <div key={index}>
+                        {showPinyin && <div className="tb-ex-py">{line.pinyin}</div>}
+                        {showMeaning && <div className="tb-ex-vi">{line.vi}</div>}
+                      </div>
+                    ))}
+                  </AnswerHint>
                 </div>
               );
             })}
@@ -694,7 +703,7 @@ export default function Hsk3WorkbookWidget({
                         type="button"
                         disabled={readSubmitted}
                         className={`tb-wb-mcq-btn${picked === opt.key ? ' is-picked' : ''}${
-                          readSubmitted && q.correctKey === opt.key ? ' is-right' : ''
+                          isCorrect && q.correctKey === opt.key ? ' is-right' : ''
                         }`}
                         onClick={() => setReadPicks((prev) => ({ ...prev, [q.num]: opt.key }))}
                       >
@@ -707,6 +716,7 @@ export default function Hsk3WorkbookWidget({
                       </button>
                     ))}
                   </div>
+                  <AnswerHint key={readSubmitted ? 'review' : 'practice'}><strong>{q.correctKey}</strong></AnswerHint>
                 </div>
               );
             })}
@@ -788,13 +798,16 @@ export default function Hsk3WorkbookWidget({
                     />
                     <span lang="zh-CN">{q.afterBlankZh}</span>
                   </div>
-                  {showPinyin && <p className="tb-ex-py" style={{ margin: '2px 0 0' }}>{q.fullPinyin}</p>}
-                  {showMeaning && <p className="tb-ex-vi" style={{ margin: '2px 0 0' }}>{q.meaningVi}</p>}
                   {writeSubmitted && (
-                    <span className={`tb-wb-dict-key${isCorrect ? ' is-ok' : ' is-err'}`} style={{ textAlign: 'left' }}>
-                      {isCorrect ? `✓ Chính xác: ${q.answerChar}` : `✗ Đáp án đúng: ${q.answerChar} (${q.targetPinyin})`}
+                    <span className={`tb-wb-dict-key${isCorrect ? ' is-ok' : ' is-err'}`}>
+                      {isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}
                     </span>
                   )}
+                  <AnswerHint key={writeSubmitted ? 'review' : 'practice'}>
+                    <strong lang="zh-CN">{q.answerChar}</strong>
+                    {showPinyin && <p className="tb-ex-py">{q.fullPinyin}</p>}
+                    {showMeaning && <p className="tb-ex-vi">{q.meaningVi}</p>}
+                  </AnswerHint>
                 </div>
               );
             })}
@@ -835,15 +848,15 @@ export default function Hsk3WorkbookWidget({
                     aria-label={`Đặt câu câu ${q.num} với từ ${q.givenWord}`}
                     onChange={(e) => setWriteSentenceInputs((prev) => ({ ...prev, [q.num]: e.target.value }))}
                   />
-                  {writeSubmitted && (
+                  <AnswerHint key={writeSubmitted ? 'review' : 'practice'}>
                     <div className="tb-wb-transcript-box">
                       <p lang="zh-CN" style={{ margin: 0 }}>
-                        <strong>Câu gợi ý chuẩn:</strong> {q.sampleSentenceZh}
+                        {q.sampleSentenceZh}
                       </p>
                       {showPinyin && <p className="tb-ex-py" style={{ margin: '2px 0 0' }}>{q.sampleSentencePinyin}</p>}
                       {showMeaning && <p className="tb-ex-vi" style={{ margin: '2px 0 0' }}>{q.sampleSentenceVi}</p>}
                     </div>
-                  )}
+                  </AnswerHint>
                 </div>
               </div>
             ))}
@@ -853,7 +866,7 @@ export default function Hsk3WorkbookWidget({
             {!writeSubmitted ? (
               <button type="button" className="lx-button" onClick={() => setWriteSubmitted(true)}>
                 <Icon name="check" size={15} />
-                Kiểm tra &amp; Xem câu mẫu phần Viết (Câu 25–30)
+                Kiểm tra phần Viết (Câu 25–30)
               </button>
             ) : (
               <button

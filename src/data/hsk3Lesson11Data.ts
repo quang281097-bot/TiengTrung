@@ -1605,20 +1605,17 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪和杨同乐在说什么？（2）杨同乐为什么要给大家发邮件？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) A 下午的会议. (2) C 告诉大家会议时间和地点.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）今天为什么不开会了？（2）会议换到了什么时间和地点？（3）王一雪需要杨同乐帮忙做什么？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Đọc phân vai và trả lời 3 câu hỏi đọc hiểu ở trang 097.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪和杨同乐在说什么？', vi: 'Nhất Tuyết và Đồng Lạc đang nói về việc gì?', options: ['下午的会议', '晚上的活动', '出差的安排'], answer: 0 },
+        { prompt: '杨同乐为什么要给大家发邮件？', vi: 'Vì sao Đồng Lạc gửi email cho mọi người?', options: ['介绍新同事', '告诉大家怎么用电脑', '通知开会时间和地点'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '今天为什么不开会了？', vi: 'Vì sao hôm nay không họp?', options: ['会议室太小', '电脑坏了', '经理不在'], answer: 2 },
+        { prompt: '会议换到了什么时间和地点？', vi: 'Cuộc họp chuyển sang lúc nào và ở đâu?', options: ['后天上午十点，第一会议室', '明天上午十点，第二会议室', '后天下午两点，办公室'], answer: 0 },
+        { prompt: '王一雪需要杨同乐帮忙做什么？', vi: 'Nhất Tuyết cần Đồng Lạc giúp gì?', options: ['准备午饭', '发一封邮件', '把电脑接好'], answer: 2 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -1744,20 +1741,17 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）杨同乐在帮助王一雪做什么？（2）杨同乐解决这个问题了吗？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 解决电脑的问题. (2) C 没有，要找别人来帮忙.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）开机以后，电脑有什么问题？（2）杨同乐检查以后，电脑怎么样了？（3）听见声音以后，又出现了什么问题？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Đọc phân vai và trả lời 3 câu hỏi đọc hiểu ở trang 098.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '杨同乐在帮助王一雪做什么？', vi: 'Đồng Lạc đang giúp Nhất Tuyết làm gì?', options: ['买新电脑', '准备邮件', '解决电脑的问题'], answer: 2 },
+        { prompt: '杨同乐解决这个问题了吗？', vi: 'Đồng Lạc đã giải quyết được chưa?', options: ['已经解决了', '还没开始检查', '没有，要找别人来帮忙'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '开机以后，电脑有什么问题？', vi: 'Bật máy lên thì có vấn đề gì?', options: ['声音太大', '什么都看不见', '电脑马上关机了'], answer: 1 },
+        { prompt: '杨同乐检查以后，电脑怎么样了？', vi: 'Sau khi Đồng Lạc kiểm tra lần đầu, máy thế nào?', options: ['看得见但没有声音', '还是看不见', '一切都好了'], answer: 0 },
+        { prompt: '听见声音以后，又出现了什么问题？', vi: 'Khi nghe được âm thanh thì lại có vấn đề gì?', options: ['声音太小', '声音太大', '又看不见了'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -1875,20 +1869,17 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）王一雪这几天为什么特别忙？（2）杨同乐吃完饭要做什么？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) C 好几个同事没来. (2) C 帮王一雪把工作做完.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）老张今天为什么没来上班？（2）王一雪为什么没时间吃饭？（3）明天公司开会吗？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Đọc phân vai và trả lời 3 câu hỏi đọc hiểu ở trang 100.',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪这几天为什么特别忙？', vi: 'Mấy ngày nay sao Nhất Tuyết bận thế?', options: ['每天都要出差', '要买新电脑', '好几个同事休假了'], answer: 2 },
+        { prompt: '杨同乐吃完饭要做什么？', vi: 'Ăn xong Đồng Lạc sẽ làm gì?', options: ['回家休息', '去找老张', '帮王一雪做完工作'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '老张今天为什么没来上班？', vi: 'Vì sao hôm nay anh Trương không đi làm?', options: ['去开会了', '出差了', '家里有事请假了'], answer: 2 },
+        { prompt: '王一雪为什么没时间吃饭？', vi: 'Vì sao Nhất Tuyết không có thời gian ăn?', options: ['要去接孩子', '怕开会前做不完工作', '经理在等她'], answer: 1 },
+        { prompt: '明天公司开会吗？', vi: 'Ngày mai công ty có họp không?', options: ['不开，下周才开', '开，明天上午开'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1974,20 +1965,17 @@ export const HSK3_L11_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）王一雪最近在想什么问题？（2）王一雪为什么不想去上海工作？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài khóa 2 lần và chọn đáp án đúng: (1) C 愿意不愿意去别的城市工作. (2) B 她不愿意离开家人.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）上海的同事告诉王一雪什么了？（2）王一雪觉得去上海工作有什么好处？（3）对王一雪来说，工作和生活哪个更重要？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài nhật ký và trả lời 3 câu hỏi đọc hiểu ở trang 101.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '王一雪最近在想什么问题？', vi: 'Gần đây Nhất Tuyết đang cân nhắc điều gì?', options: ['要不要换房子', '要不要去国外学习', '要不要去上海工作'], answer: 2 },
+        { prompt: '王一雪为什么不想去上海工作？', vi: 'Vì sao Nhất Tuyết không muốn đến Thượng Hải làm việc?', options: ['不喜欢上海', '不想离开家人', '工作机会太少'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '上海的同事告诉王一雪什么了？', vi: 'Đồng nghiệp ở Thượng Hải kể gì với cô ấy?', options: ['公司要搬到北京', '不少同事去上海工作了', '大家都要放假了'], answer: 1 },
+        { prompt: '王一雪觉得去上海工作有什么好处？', vi: 'Đi Thượng Hải làm việc có lợi gì?', options: ['可以天天陪孩子', '离家更近', '可能有更好的机会'], answer: 2 },
+        { prompt: '对王一雪来说，工作和生活哪个更重要？', vi: 'Với Nhất Tuyết, công việc hay cuộc sống quan trọng hơn?', options: ['不愿为了工作离开家人', '只考虑工作', '愿意为工作离开家人'], answer: 0 },
+      ],
+    },
   },
 ];
 

@@ -678,20 +678,17 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）白家月下午要帮李文做什么？（2）白家月是怎么知道《名人的故事》这本书的？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) B 还词典. (2) A 她有一本.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）李文请白家月帮他借什么书？（2）李文为什么没借到这本书？（3）李文把书名写在哪儿了？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to rồi trả lời: (1) 《名人的故事》. (2) Vì lần nào đến thư viện sách cũng bị người khác mượn mất. (3) Trên giấy (纸上).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '白家月下午要帮李文做什么？', vi: 'Chiều nay Gia Nguyệt giúp Lý Văn làm gì?', options: ['买词典', '还词典', '找校园卡'], answer: 1 },
+        { prompt: '白家月是怎么知道《名人的故事》这本书的？', vi: 'Vì sao Gia Nguyệt biết cuốn Chuyện danh nhân?', options: ['她有一本', '老师介绍过', '她写了这本书'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '李文请白家月帮他借什么书？', vi: 'Lý Văn nhờ mượn sách gì?', options: ['《名人的故事》', '《中国历史》', '《我的学校》'], answer: 0 },
+        { prompt: '李文为什么没借到这本书？', vi: 'Vì sao Lý Văn chưa mượn được?', options: ['图书馆没开门', '他忘了书名', '被别人借走了'], answer: 2 },
+        { prompt: '李文把书名写在哪儿了？', vi: 'Lý Văn viết tên sách ở đâu?', options: ['纸上', '手机上', '黑板上'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 2,
@@ -811,20 +808,17 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）下课以后白家月要做什么？（2）安妮觉得进不去图书馆可以怎么做？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) A 去图书馆. (2) B 上网借电子书.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）下课以后安妮要做什么？（2）白家月为什么不能进图书馆？（3）白家月觉得校园卡可能在哪儿？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to rồi trả lời: (1) Đi thư viện đọc báo tiếng Trung. (2) Vì thẻ sinh viên bị mất không thấy đâu. (3) Có thể để ở nhà (家里).',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '下课以后白家月要做什么？', vi: 'Tan học Gia Nguyệt định làm gì trước?', options: ['去图书馆', '去吃饭', '回家睡觉'], answer: 0 },
+        { prompt: '安妮觉得进不去图书馆可以怎么做？', vi: 'An Ni gợi ý làm gì nếu không vào được thư viện?', options: ['去书店买书', '上网找电子书', '借别人的卡'], answer: 1 },
+      ],
+      reading: [
+        { prompt: '下课以后安妮要做什么？', vi: 'Tan học An Ni định làm gì?', options: ['看中文报纸', '游泳', '还词典'], answer: 0 },
+        { prompt: '白家月为什么不能进图书馆？', vi: 'Vì sao Gia Nguyệt không vào được thư viện?', options: ['校园卡不见了', '图书馆关门了', '忘带护照'], answer: 0 },
+        { prompt: '白家月觉得校园卡可能在哪儿？', vi: 'Gia Nguyệt nghĩ thẻ có thể ở đâu?', options: ['家里', '游泳馆', '图书馆'], answer: 0 },
+      ],
+    },
   },
   {
     textNumber: 3,
@@ -935,20 +929,17 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
         ],
       },
     ],
-    activities: [
-      {
-        zh: '听两遍对话，选择正确答案：（1）李文和白家月在说什么？（2）李文想怎么表演节目？',
-        pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) A 学校的晚会. (2) C 找人一起表演.',
-        en: 'Listen to the dialogue twice and choose the correct answer.',
-      },
-      {
-        zh: '分角色朗读对话，读后回答问题：（1）白家月要在晚会上做什么？（2）李文为什么紧张？（3）听说李文有点儿紧张，白家月是怎么说的？',
-        pinyin: 'Fēn juésè lǎngdú duìhuà, dú hòu huídá wèntí.',
-        vi: 'Phân vai đọc to rồi trả lời: (1) Cùng mấy bạn nữ biểu diễn một tiết mục. (2) Vì phải biểu diễn trước hiệu trưởng, thầy cô và nhiều bạn học. (3) Cô ấy động viên: “紧张什么啊，我们都喜欢听你唱歌，你要相信自己。”',
-        en: 'Role-play the dialogue and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '李文和白家月在说什么？', vi: 'Lý Văn và Gia Nguyệt nói chuyện gì?', options: ['学校的晚会', '学校的比赛', '图书馆的活动'], answer: 0 },
+        { prompt: '李文想怎么表演节目？', vi: 'Lý Văn muốn biểu diễn thế nào?', options: ['一个人跳舞', '和老师讲故事', '找人一起唱歌'], answer: 2 },
+      ],
+      reading: [
+        { prompt: '白家月要在晚会上做什么？', vi: 'Gia Nguyệt sẽ làm gì ở đêm hội?', options: ['给大家拍照', '和几个女生表演节目', '介绍校长'], answer: 1 },
+        { prompt: '李文为什么紧张？', vi: 'Vì sao Lý Văn hồi hộp?', options: ['忘了歌词', '要在很多人面前表演', '第一次来学校'], answer: 1 },
+        { prompt: '听说李文有点儿紧张，白家月是怎么说的？', vi: 'Gia Nguyệt động viên Lý Văn thế nào?', options: ['别参加了', '你要相信自己', '换一个节目吧'], answer: 1 },
+      ],
+    },
   },
   {
     textNumber: 4,
@@ -1017,20 +1008,17 @@ export const HSK3_L14_TEXT_SLIDES: Hsk3TextSlide[] = [
       'hsk3-l14-v26',
       'hsk3-l14-v27',
     ],
-    activities: [
-      {
-        zh: '听两遍课文，选择正确答案：（1）昨天的晚会谁表演节目了？（2）白家月为什么累坏了？',
-        pinyin: 'Tīng liǎng biàn kèwén, xuǎnzé zhèngquè dá’àn.',
-        vi: 'Nghe bài khóa 2 lần và chọn đáp án đúng: (1) C 每个班级的同学. (2) A 又唱又跳.',
-        en: 'Listen to the text twice and choose the correct answer.',
-      },
-      {
-        zh: '朗读课文，读后回答问题：（1）晚会是什么时候开始的？什么时候结束的？（2）白家月最喜欢哪个节目？为什么？（3）过几天白家月打算做什么？',
-        pinyin: 'Lǎngdú kèwén, dú hòu huídá wèntí.',
-        vi: 'Đọc to bài khóa rồi trả lời: (1) Bắt đầu lúc 8 giờ, gần 12 giờ mới kết thúc. (2) Tiết mục du học sinh nhảy múa vì thầy cô và hiệu trưởng cũng lên nhảy cùng, rất thú vị. (3) Lên website trường xem lại video dạ hội một lần nữa.',
-        en: 'Read the text and then answer the questions.',
-      },
-    ],
+    activities: {
+      listening: [
+        { prompt: '昨天的晚会谁表演节目了？', vi: 'Ai đã biểu diễn trong đêm hội hôm qua?', options: ['只有留学生', '只有老师', '每个班的同学'], answer: 2 },
+        { prompt: '白家月为什么累坏了？', vi: 'Vì sao Gia Nguyệt mệt lả?', options: ['又唱又跳了一晚上', '一直在准备考试', '跑步跑了很久'], answer: 0 },
+      ],
+      reading: [
+        { prompt: '晚会是什么时候开始的？什么时候结束的？', vi: 'Đêm hội bắt đầu và kết thúc lúc nào?', options: ['七点开始，九点结束', '八点开始，快十二点结束', '八点开始，十点结束'], answer: 1 },
+        { prompt: '白家月最喜欢哪个节目？为什么？', vi: 'Gia Nguyệt thích tiết mục nào nhất? Vì sao?', options: ['老师唱歌，声音很好听', '同学讲故事，很有意思', '留学生跳舞，老师和校长也一起跳'], answer: 2 },
+        { prompt: '过几天白家月打算做什么？', vi: 'Vài hôm nữa Gia Nguyệt định làm gì?', options: ['再办一次晚会', '参加舞蹈比赛', '上学校网站再看一遍晚会'], answer: 2 },
+      ],
+    },
   },
 ];
 

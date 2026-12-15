@@ -33,6 +33,7 @@ export const HSK1_WB_L15_DATA: Hsk1WorkbookFullLessonData = {
       titleVi: 'Nghe âm tiết, ghép với từ ngữ tương ứng.',
       descZh: '听录音，根据听到的音节选择对应的词语，并大声朗读。',
       descVi: 'Nghe băng ghi âm (15-1), chọn từ ngữ tương ứng với âm tiết nghe được rồi đọc to.',
+      answerColumn: true,
       tableHeaders: ['音节 (Âm tiết)', '词语 (Từ ngữ)'],
       tableRows: [
         {
@@ -83,6 +84,7 @@ export const HSK1_WB_L15_DATA: Hsk1WorkbookFullLessonData = {
         '听录音，辨别听到的句子类型。陈述句用A标出，疑问句用B标出，感叹句用C标出，祈使句用D标出，并大声朗读。',
       descVi:
         'Nghe băng ghi âm (15-1), phân biệt 4 loại câu: câu trần thuật (A), câu nghi vấn (B), câu cảm thán (C) và câu cầu khiến (D), sau đó đọc to (Trang 111–112).',
+      answerColumn: true,
       tableHeaders: ['句子 (Câu nghe được)', '句子类型 (Loại câu · Đáp án)'],
       tableRows: [
         {

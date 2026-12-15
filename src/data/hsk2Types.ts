@@ -54,6 +54,20 @@ export type Hsk2Turn = {
   highlightNoteVi?: string;
 };
 
+export type PassageQuestion = {
+  prompt: string;
+  vi: string;
+} & (
+  | { options: [string, string]; answer: 0 | 1 }
+  | { options: [string, string, string]; answer: 0 | 1 | 2 }
+);
+
+export type PassageActivities = {
+  listening: [PassageQuestion, PassageQuestion];
+  reading: PassageQuestion[];
+  discussion?: { zh: string; vi: string };
+};
+
 export type Hsk2TextSlide<Picture = CropRect> = {
   textNumber: 1 | 2 | 3 | 4;
   isNarrative?: boolean;
@@ -77,12 +91,7 @@ export type Hsk2TextSlide<Picture = CropRect> = {
   turns: Hsk2Turn[];
   vocabIds: string[];
   grammarPoints?: Hsk1GrammarPoint[];
-  activities: {
-    zh: string;
-    pinyin: string;
-    vi: string;
-    en: string;
-  }[];
+  activities: PassageActivities;
 };
 
 export type Hsk2PracticeLine = {

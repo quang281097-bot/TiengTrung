@@ -737,20 +737,16 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
         },
       ],
       vocabIds: ['hsk2-l15-v1'],
-      activities: [
-        {
-          zh: '听两遍对话，选择正确答案：(1) 同学们要开始做什么？(B 考试) (2) 白家月去过几次中国？(A 一次)',
-          pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá\'àn.',
-          vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Các bạn học sinh sắp làm gì? → B. Thi cử; (2) Bạch Gia Nguyệt đã đi Trung Quốc mấy lần? → A. Một lần.',
-          en: 'Listen to the dialogue twice and choose the correct answer.',
-        },
-        {
-          zh: '分角色朗读对话，读后回答问题：(1) 考试开始前，王一飞让同学们做什么？ (2) 王一飞说到中国后可以经常做什么？',
-          pinyin: 'Fēn juésè lǎngdú duìhuà, dúhòu huídá wèntí.',
-          vi: 'Phân vai đọc to hội thoại và trả lời câu hỏi: (1) Trước khi thi cô Vương dặn học sinh làm gì? (2) Cô Vương nói đến Trung Quốc rồi có thể thường xuyên làm gì?',
-          en: 'Role-play the dialogue and then answer the questions.',
-        },
-      ],
+      activities: {
+        listening: [
+          { prompt: '同学们要开始做什么？', vi: 'Các bạn học sinh sắp làm gì?', options: ['放假', '考试', '旅游'], answer: 1 },
+          { prompt: '白家月去过几次中国？', vi: 'Bạch Gia Nguyệt đã đi Trung Quốc mấy lần?', options: ['一次', '两次', '三次'], answer: 0 },
+        ],
+        reading: [
+          { prompt: '考试开始前，王一飞让同学们做什么？', vi: 'Trước khi thi cô Vương dặn học sinh làm gì?', options: ['写上姓名', '看书', '收好书包'], answer: 0 },
+          { prompt: '王一飞说到中国后可以经常做什么？', vi: 'Cô Vương nói đến Trung Quốc rồi có thể thường xuyên làm gì?', options: ['参加考试', '教外语', '说中文'], answer: 2 },
+        ],
+      },
       grammarPoints: [
         {
           id: 'hsk2-l15-gp1',
@@ -875,20 +871,16 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
         },
       ],
       vocabIds: ['hsk2-l15-v2', 'hsk2-l15-v3', 'hsk2-l15-v4', 'hsk2-l15-v5', 'hsk2-l15-v6', 'hsk2-l15-pn1'],
-      activities: [
-        {
-          zh: '听两遍对话，选择正确答案：(1) 白家月要去哪儿？(A 北京) (2) 李文的高中同学在哪儿工作？(C 颐和园)',
-          pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá\'àn.',
-          vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Bạch Gia Nguyệt định đi đâu? → A. Bắc Kinh; (2) Bạn cấp 3 của Lý Văn làm việc ở đâu? → C. Di Hòa Viên.',
-          en: 'Listen to the dialogue twice and choose the correct answer.',
-        },
-        {
-          zh: '分角色朗读对话，读后回答问题：(1) 白家月为什么还要去北京？ (2) 白家月在哪儿买的门票？',
-          pinyin: 'Fēn juésè lǎngdú duìhuà, dúhòu huídá wèntí.',
-          vi: 'Phân vai đọc to hội thoại và trả lời câu hỏi: (1) Tại sao Bạch Gia Nguyệt vẫn muốn đi Bắc Kinh? (2) Bạch Gia Nguyệt mua vé vào cửa ở đâu?',
-          en: 'Role-play the dialogue and then answer the questions.',
-        },
-      ],
+      activities: {
+        listening: [
+          { prompt: '白家月要去哪儿？', vi: 'Bạch Gia Nguyệt định đi đâu?', options: ['北京', '西安', '上海'], answer: 0 },
+          { prompt: '李文的高中同学在哪儿工作？', vi: 'Bạn cấp 3 của Lý Văn làm việc ở đâu?', options: ['北京大学', '机场', '颐和园'], answer: 2 },
+        ],
+        reading: [
+          { prompt: '白家月为什么还要去北京？', vi: 'Tại sao Bạch Gia Nguyệt vẫn muốn đi Bắc Kinh?', options: ['要去参加考试', '想找工作', '想再吃烤鸭、喝奶茶、看电影'], answer: 2 },
+          { prompt: '白家月在哪儿买的门票？', vi: 'Bạch Gia Nguyệt mua vé vào cửa ở đâu?', options: ['学校', '网上', '颐和园门口'], answer: 1 },
+        ],
+      },
       grammarPoints: [
         {
           id: 'hsk2-l15-gp2',
@@ -997,20 +989,16 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
         },
       ],
       vocabIds: ['hsk2-l15-v7', 'hsk2-l15-v8', 'hsk2-l15-v9'],
-      activities: [
-        {
-          zh: '听两遍对话，选择正确答案：(1) 李文多长时间没回国了？(C 不到一年) (2) 白家月这次买的机票怎么样？(C 有点儿贵)',
-          pinyin: 'Tīng liǎng biàn duìhuà, xuǎnzé zhèngquè dá\'àn.',
-          vi: 'Nghe hội thoại 2 lần và chọn đáp án đúng: (1) Lý Văn bao lâu chưa về nước? → C. Chưa đầy một năm; (2) Vé máy bay lần này Bạch Gia Nguyệt mua thế nào? → C. Hơi đắt.',
-          en: 'Listen to the dialogue twice and choose the correct answer.',
-        },
-        {
-          zh: '分角色朗读对话，读后回答问题：(1) 上次回国，是谁送李文去机场的？ (2) 白家月为什么很高兴？',
-          pinyin: 'Fēn juésè lǎngdú duìhuà, dúhòu huídá wèntí.',
-          vi: 'Phân vai đọc to và trả lời: (1) Lần trước về nước ai đã tiễn Lý Văn ra sân bay? (2) Vì sao Bạch Gia Nguyệt rất vui?',
-          en: 'Role-play the dialogue and then answer the questions.',
-        },
-      ],
+      activities: {
+        listening: [
+          { prompt: '李文多长时间没回国了？', vi: 'Lý Văn bao lâu chưa về nước?', options: ['两年', '一年多', '不到一年'], answer: 2 },
+          { prompt: '白家月这次买的机票怎么样？', vi: 'Vé máy bay lần này Bạch Gia Nguyệt mua thế nào?', options: ['很便宜', '跟上次一样便宜', '有点儿贵'], answer: 2 },
+        ],
+        reading: [
+          { prompt: '上次回国，是谁送李文去机场的？', vi: 'Lần trước về nước ai đã tiễn Lý Văn ra sân bay?', options: ['白家月', '王一飞', '安妮'], answer: 0 },
+          { prompt: '白家月为什么很高兴？', vi: 'Vì sao Bạch Gia Nguyệt rất vui?', options: ['机票很便宜', '就要飞北京了', '考试得了第一名'], answer: 1 },
+        ],
+      },
       grammarPoints: [
         {
           id: 'hsk2-l15-gp3',
@@ -1094,20 +1082,16 @@ export const HSK2_LESSON_15_BUNDLE: Hsk2LessonBundle = {
         },
       ],
       vocabIds: ['hsk2-l15-v10', 'hsk2-l15-v11'],
-      activities: [
-        {
-          zh: '听两遍课文，判断正误：(1) 李文经常回北京，所以不想家。(× 错) (2) 李文、白家月跟鸟一起回北京。(× 错，家月只是比喻两人好像小鸟)',
-          pinyin: 'Tīng liǎng biàn kèwén, pànduàn zhèngwù.',
-          vi: 'Nghe bài khóa 2 lần, phán đoán Đúng/Sai: (1) Lý Văn thường xuyên về Bắc Kinh nên không nhớ nhà → Sai; (2) Lý Văn và Bạch Gia Nguyệt về Bắc Kinh cùng một con chim → Sai (chỉ ví von giống chim nhỏ).',
-          en: 'Listen to the text twice and decide if the statements are true or false.',
-        },
-        {
-          zh: '朗读课文，读后选择正确答案：(1) 李文坐什么时候的飞机？(A 星期五) (2) 白家月要做什么？(B 去北京)',
-          pinyin: 'Lǎngdú kèwén, dúhòu xuǎnzé zhèngquè dá\'àn.',
-          vi: 'Đọc to bài khóa và chọn đáp án đúng: (1) Lý Văn đi máy bay vào lúc nào? → A. Thứ Sáu; (2) Bạch Gia Nguyệt định làm gì? → B. Đi Bắc Kinh.',
-          en: 'Read the text and then choose the correct answer.',
-        },
-      ],
+      activities: {
+        listening: [
+          { prompt: '李文经常回北京，所以不想家。', vi: 'Lý Văn thường xuyên về Bắc Kinh nên không nhớ nhà', options: ['对', '错'], answer: 1 },
+          { prompt: '李文、白家月跟鸟一起回北京。', vi: 'Lý Văn và Bạch Gia Nguyệt về Bắc Kinh cùng một con chim', options: ['对', '错'], answer: 1 },
+        ],
+        reading: [
+          { prompt: '李文坐什么时候的飞机？', vi: 'Lý Văn đi máy bay vào lúc nào?', options: ['星期五', '星期六', '星期天'], answer: 0 },
+          { prompt: '白家月要做什么？', vi: 'Bạch Gia Nguyệt định làm gì?', options: ['去上海', '去北京', '留在学校'], answer: 1 },
+        ],
+      },
     },
   ],
   vocabulary: HSK2_L15_VOCABULARY,
