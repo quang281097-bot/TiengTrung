@@ -23,6 +23,69 @@ for (const ext of ['.ts', '.tsx']) {
 require.extensions['.css'] = mod => { mod.exports = {}; };
 
 const PassageQuiz = require('../src/components/practice/PassageQuiz').default;
+const GrammarDialogues = require('../src/components/practice/GrammarDialogues').default;
+
+test('Complete the dialogues follows the HSK2 and HSK3 textbook pages and keeps answers private', () => {
+  const pages = {
+    2: [[3,5,6], [12,14,16], [21,23,25], [31,33,34], [39,41,43], [48,50,52], [58,60,61],
+      [66,68,70], [75,77,79], [86,88,90], [95,97,99], [104,106,108], [114,116,118], [123,125,127], [132,134,136]],
+    3: [[,5], [,,15], [,,24], [], [,42], [], [,61,,64], [,,72], [,80], [], [97,,100,102], [],
+      [117,,121], [126,128,129], [,137], [,,150,151], [,158,,161], [,,169]],
+  };
+  let exercises = 0, gaps = 0;
+  for (const level of [2, 3]) {
+    for (const [i, expected] of pages[level].entries()) {
+      const lesson = i + 1;
+      const data = require(`../src/data/hsk${level}Lesson${lesson}Data.ts`);
+      const { textSlides } = data[`HSK${level}_LESSON_${lesson}_BUNDLE`];
+      for (const slide of textSlides) {
+        const page = expected[slide.textNumber - 1];
+        const practice = slide.grammarPoints?.[0]?.dialoguePractice;
+        const id = `HSK${level} L${lesson} T${slide.textNumber}`;
+        assert.equal(Boolean(practice), Boolean(page), id);
+        if (!practice) continue;
+        assert.equal(parseInt(practice.page, 10), page, id);
+        assert.equal(practice.items.length, 3, id);
+        assert.doesNotMatch(slide.grammarPoints[0].extraNoteZh || '', /完成对话|回答例/, id);
+        const fields = {};
+        for (const [row, { turns, accepted }] of practice.items.entries()) {
+          assert.ok(turns.length >= 2 && accepted.length > 0, id);
+          let count = 0;
+          for (const { zh, pinyin, vi } of turns) {
+            const blanks = zh.split('_').length - 1;
+            assert.ok(zh && pinyin && vi, id);
+            assert.equal(pinyin.split('___').length - 1, blanks, id);
+            assert.equal(vi.split('___').length - 1, blanks, id);
+            count += blanks;
+          }
+          assert.equal(count, accepted.length, id);
+          accepted.forEach((list, slot) => {
+            assert.ok(list.length && list.every(value => value.trim()), id);
+            fields[`${row}-${slot}`] = ' ' + list[0] + '。';
+          });
+        }
+        const render = (attempt, show = true) => renderToStaticMarkup(React.createElement(GrammarDialogues, {
+          practice, attempt, showPinyin: show, showMeaning: show,
+        }));
+        const initial = render();
+        const count = Object.keys(fields).length;
+        assert.equal(initial.match(/<input/g)?.length, count, id);
+        assert.equal(initial.match(/value=""/g)?.length, count, id);
+        assert.match(initial, /Complete the dialogues\./, id);
+        assert.doesNotMatch(initial, /data-match=|Gợi ý đáp án|Khớp mẫu/, id);
+        assert.doesNotMatch(render(undefined, false), /tb-ex-py|tb-ex-vi/, id);
+        const graded = render({ fields, checked: true });
+        assert.match(graded, /Khớp mẫu 3\/3 hội thoại/, id);
+        const missed = render({ fields: { ...fields, '0-0': '错错错' }, checked: true });
+        assert.match(missed, /Khớp mẫu 2\/3 hội thoại/, id);
+        assert.doesNotMatch(missed, /Gợi ý đáp án|Đáp án đúng/, id);
+        exercises++;
+        gaps += count;
+      }
+    }
+  }
+  assert.deepEqual([exercises, gaps], [67, 216]);
+});
 
 test('HSK1 follow-up answers and tone keys are separate from visible instructions', () => {
   const { getHsk1WorkbookFullLesson } = require('../src/data/hsk1WorkbookFullCatalog.ts');

@@ -1357,7 +1357,7 @@ export const HSK2_L8_TEXT_SLIDES: Hsk2LessonBundle['textSlides'] = [
                 { zh: '你觉得这条白色的裤子怎么样？', pinyin: 'Nǐ juéde zhè tiáo báisè de kùzi zěnmeyàng?', vi: 'Bạn thấy chiếc quần trắng này thế nào?' },
                 { zh: '_。', pinyin: '___.', vi: '___.' },
               ],
-              accepted: [['虽然很好看但是太贵了', '虽然好看但是有点儿贵', '虽然很好看但是有点儿长', '虽然很漂亮但是太贵了']],
+              accepted: [['虽然很好看但是太贵了', '虽然好看但是有点儿贵', '虽然很好看但是有点儿贵', '虽然很好看但是有点儿长', '虽然很漂亮但是太贵了']],
             },
           ],
         },
