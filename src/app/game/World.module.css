@@ -200,7 +200,9 @@
   background-image: url('/game/poses.webp');
   background-size: 400% 200%;
 }
-.actor [data-pose="brush"], .actor [data-pose="type"] { animation: tap .2s infinite alternate; }
+/* Keep the square walk frames as tall as the 3:4 standing poses. */
+.actor [data-pose="walk"] { width: 133.3333%; margin-left: -16.6667%; }
+.actor [data-pose="brush"] { animation: tap .2s infinite alternate; }
 .actor [data-pose="stir"], .actor [data-pose="wash"] { animation: stir .44s infinite alternate; }
 .actor [data-pose="wave"], .actor [data-pose="friend"] { animation: greet .58s infinite alternate; }
 .actor [data-pose="sip"], .actor [data-pose="eat"] { animation: sip .78s infinite alternate; }
@@ -208,8 +210,8 @@
 .question { z-index: 1; top: 0; right: 14%; animation: rise 1.1s both; }
 
 .conversation { top: 22%; left: 42%; width: 13%; animation: reward .4s ease-out; }
-.steam, .typing, .motes { position: absolute; inset: 0; pointer-events: none; }
-.steam i, .typing i, .motes i {
+.steam, .motes { position: absolute; inset: 0; pointer-events: none; }
+.steam i, .motes i {
   position: absolute;
   width: 1cqw;
   height: 1cqw;
@@ -221,9 +223,6 @@
 .steam i { width: 3%; height: 7%; top: 35%; left: 75%; filter: blur(.7cqw); }
 .steam i:nth-child(2) { left: 73%; animation-delay: -.7s; }
 .steam i:nth-child(3) { left: 77%; animation-delay: -1.3s; }
-.typing i { left: 50%; top: 40%; height: 1%; width: 1%; animation: tap .4s infinite alternate; }
-.typing i:nth-child(2) { left: 52%; animation-delay: -.18s; }
-.typing i:nth-child(3) { left: 54%; animation-delay: -.34s; }
 .motes i { left: 61%; top: 69%; width: .55%; height: .85%; animation-duration: 4s; }
 .motes i:nth-child(2) { left: 81%; top: 56%; animation-delay: -1.4s; }
 .motes i:nth-child(3) { left: 75%; top: 77%; animation-delay: -2.2s; }

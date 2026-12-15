@@ -18,7 +18,7 @@ function BusRide({ trip, moving }: { trip: BusTrip; moving: boolean }) {
         <div className={ride.door} />
         <span className={ride.sign} lang="zh-CN">{trip.sign}</span>
       </div>
-      <div className={ride.walker} />
+      <div className={ride.walker}><div className={ride.walkCycle} /></div>
     </div>
   );
 }
@@ -29,14 +29,14 @@ export function Item({ action, className = '' }: { action: Action; className?: s
     style={{ backgroundPosition: `${tile % 4 * 100 / 3}% ${Math.floor(tile / 4) * 100 / 3}%` }} />;
 }
 
-// Keep the feet anchored while switching between the two pose sheets.
+// Keep the sheet order. Skip the unused seated pose before the friend.
 const poses = [
   'asleep', 'awake', 'sitting', 'stretch', 'pajamas', 'bend', 'reach', 'wash',
   'dressed', 'eat', 'wave', 'basket', 'stride', 'step', 'slippers', 'brush',
-  'sip', 'stir', 'type', 'friend',
+  'sip', 'stir', null, 'friend',
 ] as const;
 
-type Pose = typeof poses[number];
+type Pose = NonNullable<typeof poses[number]> | 'walk';
 type Frame = [at: number, pose: Pose, x: number, feet: number, faceLeft?: boolean];
 
 // The initial frame is held until the player chooses the right action.
@@ -78,7 +78,8 @@ const sequences: Record<Action, Frame[]> = {
     [1270, 'dressed', 34, 88, true], [1700, 'eat', 34, 88, true],
   ],
   work: [
-    [0, 'dressed', 27, 88], [470, 'dressed', 39, 88], [840, 'type', 46, 90],
+    [0, 'dressed', 27, 88], [80, 'walk', 34, 86], [400, 'walk', 41, 84],
+    [720, 'wave', 41, 84], [1650, 'dressed', 41, 84],
   ],
   coffee: [
     [0, 'dressed', 38, 88, true], [380, 'sip', 35, 88, true], [2180, 'dressed', 35, 88, true],
@@ -88,7 +89,7 @@ const sequences: Record<Action, Frame[]> = {
     [1840, 'wave', 35, 88],
   ],
   shop: [
-    [0, 'stride', 8, 87], [180, 'step', 12, 87], [500, 'basket', 16, 85],
+    [0, 'walk', 8, 87], [80, 'walk', 16, 85], [400, 'basket', 16, 85],
   ],
   cook: [
     [0, 'basket', 48, 85], [410, 'dressed', 56, 84], [780, 'stir', 64, 82],
@@ -103,12 +104,19 @@ const sequences: Record<Action, Frame[]> = {
   ],
 };
 
-function Character({ frame, mistakes = 0 }: { frame: Frame; mistakes?: number }) {
-  const [, pose, x, feet, faceLeft] = frame;
+function Sprite({ pose }: { pose: Pose }) {
+  if (pose === 'walk') return <div className={ride.walkCycle} data-pose={pose} />;
   const tile = poses.indexOf(pose);
   const secondSheet = tile >= 12;
   const column = tile % 4;
   const row = Math.floor((tile % 12) / 4);
+  return <div className={secondSheet ? styles.extra : styles.hero} data-pose={pose} style={{
+    backgroundPosition: `${column * 100 / 3}% ${row * (secondSheet ? 100 : 50)}%`,
+  }} />;
+}
+
+function Character({ frame, mistakes = 0 }: { frame: Frame; mistakes?: number }) {
+  const [, pose, x, feet, faceLeft] = frame;
   const lying = pose === 'asleep' || pose === 'awake';
   const standing = !lying && pose !== 'sitting' && pose !== 'stretch';
   return (
@@ -118,9 +126,7 @@ function Character({ frame, mistakes = 0 }: { frame: Frame; mistakes?: number })
       <div key={mistakes} className={mistakes ? styles.surprise : undefined}>
         {mistakes > 0 && <span className={styles.question}>?</span>}
         <div style={{ transform: faceLeft ? 'scaleX(-1)' : undefined }}>
-          <div className={secondSheet ? styles.extra : styles.hero} data-pose={pose} style={{
-            backgroundPosition: `${column * 100 / 3}% ${row * (secondSheet ? 100 : 50)}%`,
-          }} />
+          <Sprite pose={pose} />
         </div>
       </div>
     </div>
@@ -197,7 +203,6 @@ export default function World({ moment, preview, intro, asleep, success, travell
         {chatting && <Character frame={[0, 'friend', 64, 87]} />}
         {chatting && at > 0 && <Item action="chat" className={styles.conversation} />}
         {cooking && <div className={styles.steam}><i /><i /><i /></div>}
-        {action === 'work' && at >= 840 && <div className={styles.typing}><i /><i /><i /></div>}
         <Character frame={frame} mistakes={success ? 0 : mistakes} />
         {action === 'change' && at === 1150 && <span className={styles.sparkle}>✦</span>}
         {place === 'bedroom' && !night && <div className={styles.motes}><i /><i /><i /><i /></div>}

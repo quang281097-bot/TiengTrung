@@ -50,9 +50,13 @@ function Match({ exercise, title, paragraph, children }: {
 }
 
 function Photo({ n, index, prompt }: { n: number; index: number; prompt?: string }) {
-  const type = prompt ? 'sentence' : 'warm';
-  return <Image unoptimized src={`/lessons/hsk4-practice/${n}-${type}-${index + 1}.webp`}
-    width={280} height={190} alt={prompt ? `Tranh đặt câu với ${prompt}` : `Hình khởi động ${index + 1}`} />;
+  const base = `/lessons/hsk4-practice/${n}`;
+  if (prompt) {
+    return <Image unoptimized src={`${base}-sentence-${index + 1}.webp`}
+      width={280} height={190} alt={`Tranh đặt câu với ${prompt}`} />;
+  }
+  return <Image unoptimized src={`${base}-warm-${index + 1}.webp?v=cast-1`}
+    className={styles.warmupImage} width={408} height={304} alt={`Hình khởi động ${index + 1}`} />;
 }
 
 export function Warmup({ lesson, meaning }: { lesson: Hsk4Lesson; meaning: boolean }) {

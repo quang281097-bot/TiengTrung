@@ -118,12 +118,12 @@
   border-radius: 50%;
   filter: blur(.18cqw);
 }
-.walker::after {
-  position: absolute;
-  inset: 0;
-  content: '';
+.walkCycle {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
   background: url('/lessons/hsk1-art/vuong-nhat-tuyet-walk.png') 0 0 / 800% 100% no-repeat;
-  animation: steps .64s steps(8) infinite var(--play);
+  animation: steps .64s steps(8) infinite var(--play, running);
 }
 
 @keyframes enter {
@@ -177,7 +177,7 @@
     animation-timing-function: steps(1, end);
   }
   .route .bus { animation-name: stops; }
-  .route .frontWheel, .route .backWheel, .route .walker::after { animation: none; }
+  .route .frontWheel, .route .backWheel, .walkCycle { animation: none; }
   .route .walker { animation-name: waitAtStop; }
   @keyframes stops {
     0% { transform: translateX(5%); }
