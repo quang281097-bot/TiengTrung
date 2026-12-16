@@ -39,6 +39,7 @@ export const days = [
 export const seconds = {
   action: [15, 10, 5],
   object: [15, 10, 6],
+  hunt: [45, 35, 25],
   turn: [12, 8, 5],
   stop: [12, 8, 5],
   talk: [25, 18, 12],
@@ -178,6 +179,7 @@ export type Game = {
   bag: Counts;
   fridge: Counts;
   recipe: string;
+  marketTask?: 'fruit' | 'mixed';
   list: Counts;
   cart: Counts;
   prepared: string[];

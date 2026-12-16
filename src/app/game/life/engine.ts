@@ -13,7 +13,7 @@ import {
 import { finishShift, jobs, prepareDrink, shift, wages } from './career';
 import { changeDue, complain, fillTicket, guestCount } from './counter';
 import { morning, sleep } from './home';
-import { cook, cost, dishes, eat, missing, plan, recipe, shop } from './kitchen';
+import { cook, cost, dishes, eat, missing, plan, recipe, selectGrocery, shop } from './kitchen';
 import { miss, reward, vocabularyQuiz } from './learning';
 import {
   addTime,
@@ -82,7 +82,8 @@ export function commands(g: Game): Command[] {
     );
   if (g.at === 'home') {
     if (!d.shopping) {
-      add('plan:-1', 'Danh sách trái cây', (p) => plan(p, -1), '水果 · 3 loại', lock(3));
+      add('plan:-1', 'Tìm 3 loại quả', (p) => plan(p, -1), '水果 · Nghe và tìm', lock(3));
+      add('plan:-2', 'Mua 4 món ở 4 quầy', (p) => plan(p, -2), '购物 · Tự tìm quầy', lock(3));
       dishes.forEach(([k, name, needs], i) =>
         add(
           'plan:' + i,
@@ -146,6 +147,10 @@ export function commands(g: Game): Command[] {
         'Lên C' + (g.career + 1) + ' · ' + 2 * g.career + ' từ và 1 tình huống',
         d.exam ? 'Đã thi hôm nay' : promotion(g),
       );
+  }
+  if (g.at === 'market' && !g.recipe && !d.shopping && !Object.keys(g.list).length && lv >= 3) {
+    add('hunt:fruit', 'Tìm 3 loại quả', (p) => plan(p, -1));
+    add('hunt:mixed', 'Mua 4 món ở 4 quầy', (p) => plan(p, -2));
   }
   if (g.at === 'market')
     add(
@@ -304,7 +309,8 @@ export function play(state: Game, rev: number, input: string, elapsed = 0, timed
   const g = advance(state, rev, input, elapsed, timed);
   if (g !== state) {
     const next = g.queue[0];
-    if (next && next.id !== state.queue[0]?.id && next.id !== 'wake') {
+    const sameShelves = next?.type === 'hunt' && state.queue[0]?.effect === 'cart';
+    if (next && next.id !== state.queue[0]?.id && next.id !== 'wake' && !sameShelves) {
       for (let i = next.choices.length - 1; i > 0; i--) {
         const j = pick(g, i + 1);
         [next.choices[i], next.choices[j]] = [next.choices[j], next.choices[i]];
@@ -382,9 +388,18 @@ function advance(state: Game, rev: number, input: string, activeTime: number, ti
     }
   }
   if (input !== '@timeout' && !s.choices.some((c) => c.text === input)) return state;
+  if (s.type === 'hunt' && input !== '@timeout') {
+    if (g.cart[input]) return state;
+    selectGrocery(g, s, input);
+  }
   if (input === '@timeout' || (!s.free && input !== s.answer)) {
     miss(g, s, input, elapsed);
     if (input !== '@timeout') {
+      if (s.type === 'hunt' || s.id.startsWith('pick-')) {
+        const item = s.choices.find((c) => c.text === input)!;
+        g.feedback = item.text + ' · ' + item.pinyin + ' · ' + item.vi + '. Hãy tìm lại nhé!';
+      }
+      if (s.effect === 'cart') g.feedback = '数量不对。 Hãy nghe lại số lượng.';
       onUnsafeChoice(g, s);
       if (s.effect === 'counter' && s.ticket) complain(g, s);
     }
@@ -402,6 +417,10 @@ function advance(state: Game, rev: number, input: string, activeTime: number, ti
   const previous = g.attempt;
   g.queue.shift();
   reward(g, s, input, elapsed);
+  if (s.type === 'hunt') {
+    const item = s.choices.find((c) => c.text === input)!;
+    g.feedback = '✓ ' + item.text + ' · ' + item.pinyin + ' · ' + item.vi;
+  }
   if (s.effect === 'counter') fillTicket(g, s, Math.max(activeTime, elapsed), previous);
   complete(g, s, input);
   return g;

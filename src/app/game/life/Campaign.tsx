@@ -22,7 +22,8 @@ import { change, notes, total } from './wallet';
 import css from './Campaign.module.css';
 
 type Animation = { before: Game; elapsed: number; correct: boolean; until: number; moving: boolean; reply?: Phrase };
-const practiceScene = (n: number) => rehearsal(n, Math.floor(Math.random() * 0x100000000));
+const practiceScene = (n: number, task?: Game['marketTask']) =>
+  rehearsal(n, Math.floor(Math.random() * 0x100000000), task);
 const visitTime = new Intl.DateTimeFormat('vi-VN', {
   timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'medium',
 });
@@ -218,9 +219,9 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     rev.current = (p || saved).rev;
     setScreen('play');
   }
-  function practiceAt(scene: number) {
+  function practiceAt(scene: number, task?: Game['marketTask']) {
     checkpoint.current();
-    open(practiceScene(scene), scene === 17 ? 'fund' : '');
+    open(practiceScene(scene, task), scene === 17 ? 'fund' : '');
   }
   function back() {
     checkpoint.current();
@@ -331,6 +332,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
           elapsed={animation?.elapsed ?? elapsed}
           practice={practice}
           trial={!!trial}
+          tryTask={(task) => practiceAt(4, task)}
           paused={!!panel}
           muted={muted}
           playing={!!activeKey}
@@ -504,6 +506,16 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
                 ? 'Chơi thử riêng, giữ nguyên tiến độ hành trình.'
                 : 'Mở khi bạn đến hoạt động này trong hành trình.'}
             </small>
+            {selected === 4 && unlocked && (
+              <div className={css.options}>
+                <button type="button" disabled={!ready} onClick={() => practiceAt(4, 'fruit')}>
+                  Tìm 3 loại quả <small>水果 · 12 loại trên kệ</small>
+                </button>
+                <button type="button" disabled={!ready} onClick={() => practiceAt(4, 'mixed')}>
+                  Mua 4 món ở 4 quầy <small>购物 · 8 quầy hàng</small>
+                </button>
+              </div>
+            )}
             <button type="button" className={css.classic} onClick={() => setScreen('classic')}>
               Chơi bản cũ · Một ngày của Nhất Tuyết <Icon name="arrow-right" size={16} />
             </button>

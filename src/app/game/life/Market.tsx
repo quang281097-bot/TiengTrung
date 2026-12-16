@@ -3,7 +3,8 @@ import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../story';
 import { CashTray, Quantity } from './Challenge';
 import { commands } from './engine';
-import { cost, goods, sections, unitPrice } from './kitchen';
+import { cost, goods, orderLine, sections, unitPrice } from './kitchen';
+import { HuntShelf } from './HuntShelf';
 import { MarketFloor } from './MarketFloor';
 import { clock, level, levels, limit, money, titles, word, type Game } from './model';
 import type { Panel } from './Panels';
@@ -18,6 +19,7 @@ type Props = {
   correct: boolean;
   practice: boolean;
   trial: boolean;
+  tryTask: (task: NonNullable<Game['marketTask']>) => void;
   paused: boolean;
   muted: boolean;
   playing: boolean;
@@ -57,6 +59,7 @@ export function Market({
   correct,
   practice,
   trial,
+  tryTask,
   paused,
   muted,
   playing,
@@ -73,15 +76,20 @@ export function Market({
   const [listOpen, setListOpen] = useState(true);
   const [adminOpen, setAdminOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [browsing, setBrowsing] = useState<number>();
   const dialog = useRef<HTMLDivElement>(null);
   const s = g.queue.at(0),
     a = g.attempt;
   const busy = !!after;
   const paid = g.today.shopping;
-  const shopping = s ? undefined : commands(g).find((c) => c.key === 'shop');
+  const actions = s ? [] : commands(g);
+  const shopping = actions.find((c) => c.key === 'shop');
+  const tasks = actions.filter((c) => c.key.startsWith('hunt:'));
   const aisle = !!s?.id.startsWith('aisle-');
   const picking = !!s?.id.startsWith('pick-');
   const qty = s?.effect === 'cart';
+  const hunting = s?.type === 'hunt';
+  const shelf = hunting ? browsing : qty && g.marketTask ? s.shelf : undefined;
   const checkout = !!g.bill || s?.effect === 'checkout';
   const asking = !!s?.id.startsWith('ask-');
   const keys = Object.keys(g.list);
@@ -90,8 +98,15 @@ export function Market({
   const asked = paid || (!!s && !g.queue.some((q) => q.id.startsWith('ask-')));
   const help = a.hint || a.misses >= 2;
   const target = s?.value || keys.find((k) => !g.cart[k]);
+  const learned = paid
+    ? Object.keys(g.words).filter(
+        (k) => goods[k] && g.words[k].last === g.day && g.words[k].room === 'market',
+      )
+    : g.marketTask
+      ? Object.keys(g.cart)
+      : [target, ...keys];
   const vocab = [
-    ...new Set([target, ...keys, '超市', '区域', '收银台', '购物车', '结账'].filter((k): k is string => !!k)),
+    ...new Set([...learned, '超市', '区域', '收银台', '购物车', '结账'].filter((k): k is string => !!k)),
   ].slice(0, 5);
   const lv = level(g),
     base = levels[lv - 1],
@@ -100,8 +115,19 @@ export function Market({
   const remaining = s ? limit(g, s) - elapsed : 0;
   useEffect(() => {
     setExpanded(false);
-    if (aisle || asking) window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [s?.id, aisle, asking]);
+    if (aisle || asking || hunting) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [s?.id, aisle, asking, hunting]);
+  useEffect(() => {
+    // Keep the rack open after adding an item only while there is more to find here.
+    if (qty && g.marketTask && s.shelf !== undefined) {
+      const section = s.shelf;
+      setBrowsing(
+        Object.keys(g.list).some((k) => k !== s.value && !g.cart[k] && goods[k].section === section)
+          ? section
+          : undefined,
+      );
+    }
+  }, [qty, s, g.marketTask, g.cart, g.list]);
   useEffect(() => {
     if (!expanded) return;
     dialog.current?.scrollIntoView({ block: 'nearest' });
@@ -122,7 +148,8 @@ export function Market({
   function interact() {
     if (busy) return;
     if (!s) {
-      if (shopping && !shopping.disabled) send('shop');
+      if (tasks.length) setExpanded(true);
+      else if (shopping && !shopping.disabled) send('shop');
       else city();
       return;
     }
@@ -133,14 +160,21 @@ export function Market({
   }
   return (
     <main className={m.market} aria-label="Siêu thị">
-      <div className={m.stage} data-aisle={aisle} data-pick={picking} data-checkout={checkout}>
+      <div
+        className={m.stage}
+        data-aisle={aisle || hunting}
+        data-hunting={hunting}
+        data-pick={picking}
+        data-checkout={checkout}
+      >
         <div className={m.store} aria-hidden />
         <MarketFloor
           step={s}
           busy={busy}
           help={help}
-          paused={paused || expanded}
+          paused={paused || expanded || shelf !== undefined}
           choose={answer}
+          browse={setBrowsing}
           say={say}
           talk={talk}
           interact={interact}
@@ -223,7 +257,12 @@ export function Market({
             {tasksOpen && (
               <div className={m.tasks}>
                 <p data-ok={paid || (!!keys.length && done === keys.length)}>
-                  Mua nguyên liệu <b>{paid ? '✓' : done + '/' + keys.length}</b>
+                  {g.marketTask === 'fruit'
+                    ? 'Tìm 3 loại quả'
+                    : g.marketTask
+                      ? 'Mua ở 4 quầy'
+                      : 'Mua nguyên liệu'}{' '}
+                  <b>{paid ? '✓' : done + '/' + keys.length}</b>
                 </p>
                 <p data-ok={asked}>
                   Hỏi nhân viên <b>{asked ? 1 : 0}/1</b>
@@ -248,23 +287,28 @@ export function Market({
                 {keys.map((k) => {
                   const item = shoppingWords[k];
                   const n = g.cart[k] || 0;
+                  const hidden = !!g.marketTask && !n;
+                  const line = hidden ? word(orderLine(k, g.list[k])) : item;
                   return (
                     <button
                       type="button"
                       key={k}
                       data-ok={n === g.list[k]}
-                      data-current={target === k && !n}
-                      onClick={() => say(item)}
+                      data-current={target === k && !n && (!hidden || help)}
+                      onClick={() => say(line)}
                       disabled={busy}
                     >
                       <i>{n === g.list[k] ? '✓' : ''}</i>
-                      <Product name={k} />
+                      {hidden ? <Icon name="volume" /> : <Product name={k} />}
                       <span>
-                        <b lang="zh-CN">{k}</b> <small>({item.vi})</small>
+                        <b lang="zh-CN">{line.text}</b>{' '}
+                        <small>{hidden ? line.pinyin : '(' + item.vi + ')'}</small>
                       </span>
-                      <strong>
-                        {n}/{g.list[k]}
-                      </strong>
+                      {!hidden && (
+                        <strong>
+                          {n}/{g.list[k]}
+                        </strong>
+                      )}
                     </button>
                   );
                 })}
@@ -278,7 +322,7 @@ export function Market({
         </aside>
         <aside className={m.vocab}>
           <button className={m.title} type="button" onClick={() => show('Sổ từ')}>
-            <Icon name="book" /> Từ vựng gợi ý
+            <Icon name="book" /> {paid ? 'Ôn từ vừa mua' : 'Từ vựng gợi ý'}
           </button>
           {vocab.map((k) => {
             const item = shoppingWords[k];
@@ -297,7 +341,7 @@ export function Market({
           ref={dialog}
           key={s?.id || 'entrance'}
           data-bill={!!g.bill}
-          data-compact={aisle || picking || qty}
+          data-compact={aisle || picking || qty || hunting}
         >
           {expanded && (
             <button type="button" className={m.close} onClick={() => setExpanded(false)} aria-label="Thu gọn">
@@ -307,9 +351,11 @@ export function Market({
           <div className={m.speaker}>
             {checkout
               ? 'Thu ngân'
-              : picking || qty
-                ? sections[s?.shelf ?? 0].replace('|', ' · ')
-                : 'Nhân viên siêu thị'}
+              : hunting
+                ? '购物清单 · ' + done + '/' + keys.length
+                : picking || qty
+                  ? sections[s?.shelf ?? 0].replace('|', ' · ')
+                  : 'Nhân viên siêu thị'}
           </div>
           {!s ? (
             <>
@@ -320,7 +366,19 @@ export function Market({
                   : 'Chào mừng bạn đến siêu thị!'}
               </p>
               {paid && g.feedback && <p>{g.feedback}</p>}
-              {shopping && !paid && (
+              {!!tasks.length &&
+                tasks.map((c) => (
+                  <button
+                    key={c.key}
+                    type="button"
+                    className={m.start}
+                    data-choice
+                    onClick={() => send(c.key)}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              {shopping && !paid && !tasks.length && (
                 <button
                   type="button"
                   data-choice
@@ -350,7 +408,7 @@ export function Market({
                 <div>
                   <h2 lang="zh-CN">{s.prompt.text}</h2>
                   <span>{s.prompt.pinyin}</span>
-                  <p>{s.prompt.vi}</p>
+                  {!hunting && !(g.marketTask && qty) && <p>{s.prompt.vi}</p>}
                 </div>
                 <div className={m.toolsMini}>
                   {!practice && (
@@ -370,6 +428,9 @@ export function Market({
                 </div>
               </div>
               {asking && <p className={m.tip}>{s.clue || 'Hỏi nhân viên về món cần mua.'}</p>}
+              {hunting && (
+                <p className={m.tip}>Chạm biển quầy để đi và mở kệ. Lấy món nào trước cũng được.</p>
+              )}
               {aisle && (
                 <p className={m.tip}>
                   Chạm biển quầy hoặc giữ cần để đi. Dùng phím mũi tên hoặc WASD và nhấn E để tương tác.
@@ -379,6 +440,8 @@ export function Market({
               {help && (
                 <p className={m.tip}>
                   {!asking && s.clue} Gợi ý · <b lang="zh-CN">{s.answer}</b>
+                  {hunting &&
+                    ' · ' + shoppingWords[s.answer].vi + ' · ' + word(sections[goods[s.answer].section]).vi}
                 </p>
               )}
               {!busy && (a.misses > 0 || a.late) && (
@@ -404,7 +467,7 @@ export function Market({
                   ))}
                 </div>
               )}
-              {qty && (
+              {qty && !g.marketTask && (
                 <div className={m.controls}>
                   <Quantity
                     item={s.value!}
@@ -420,7 +483,7 @@ export function Market({
                   <CashTray g={g} busy={busy} send={answer} />
                 </div>
               )}
-              {!aisle && s.shelf === undefined && (
+              {!aisle && !hunting && s.shelf === undefined && (
                 <div className={m.answers} data-many={s.choices.length > 3}>
                   {s.choices.map((c, i) => (
                     <button
@@ -442,8 +505,32 @@ export function Market({
               )}
             </>
           )}
+          {trial && ((asking && !g.marketTask) || paid) && (
+            <div className={m.tryTasks}>
+              <button type="button" disabled={busy} onClick={() => tryTask('fruit')}>
+                Tìm 3 loại quả
+              </button>
+              <button type="button" disabled={busy} onClick={() => tryTask('mixed')}>
+                Mua ở 4 quầy
+              </button>
+            </div>
+          )}
         </div>
-        {busy && (
+        {shelf !== undefined && (
+          <HuntShelf
+            g={g}
+            shelf={shelf}
+            busy={busy}
+            help={help}
+            say={say}
+            timer={practice ? '' : timeLeft(remaining)}
+            choose={answer}
+            close={() => setBrowsing(undefined)}
+            feedback={after?.feedback}
+            error={busy ? !correct : !!a.misses}
+          />
+        )}
+        {busy && shelf === undefined && (
           <div role="status" className={m.feedback} data-error={!correct}>
             {after.feedback} {after.xp > g.xp && <b>+{after.xp - g.xp} XP</b>}
           </div>

@@ -99,7 +99,7 @@ export function miss(g: Game, s: Step, answer: string, elapsed: number) {
   a.late ||= late;
   if (late) g.today.late++;
   const penalty = g.today.penalty;
-  if (s.room === 'market' && s.type === 'object') penalty.goods = 20;
+  if (s.room === 'market' && (s.type === 'object' || s.type === 'hunt')) penalty.goods = 20;
   if (s.room === 'market' && s.type === 'quantity') penalty.quantity = 10;
   if (s.room === 'kitchen' && s.art === 'cook') {
     if (s.type === 'object' || s.value) penalty.prep = 20;

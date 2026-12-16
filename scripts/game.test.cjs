@@ -824,6 +824,99 @@ test('Supermarket shelves carry only matching goods, wrong quantity cannot stock
     assert.deepEqual(h.fridge,g.fridge);
   }
 });
+test('Fruit hunt accepts any order, preserves the rack on reload and never adds a wrong pick', () => {
+  const { stock, goods, orderLine } = require(root + 'kitchen');
+  assert.equal(stock.length, 8);
+  assert(stock.every(items => items.length >= 6));
+  assert.equal(stock[5].length, 12);
+  assert.equal(orderLine('葡萄', 2), '两串葡萄');
+  assert.equal(orderLine('香蕉', 1), '一根香蕉');
+  let g = rehearsal(4, 8903, 'fruit');
+  const items = Object.keys(g.list);
+  assert.equal(items.length, 3);
+  assert(items.every(k => goods[k].section === 5));
+  const totalBefore = total(g.wallet);
+  const price = cost(g.list, g);
+  g = choose(g, g.queue[0].answer);
+  assert.equal(g.queue[0].type, 'hunt');
+  const rack = g.queue[0].choices;
+  assert.deepEqual(new Set(rack.map(c => c.text)), new Set(Object.keys(goods)));
+  for (const key of items) assert(g.queue[0].prompt.text.includes(orderLine(key, g.list[key])));
+  const wrong = stock[5].find(k => !items.includes(k));
+  g = act(g, wrong, 5);
+  assert(g.feedback.includes(wrong));
+  assert(g.feedback.includes(word(goods[wrong].name).vi));
+  assert.equal(g.attempt.elapsed, 5);
+  g = act(g, '@hint', 8);
+  assert.equal(g.attempt.checkpoint, 8);
+  assert.equal(g.today.wrong, 1);
+  assert.deepEqual(g.cart, {});
+  assert.equal(play(g, g.rev, '收银区'), g);
+  for (const key of items.reverse()) {
+    assert.deepEqual(g.queue[0].choices, rack);
+    g = choose(g, key);
+    assert.equal(g.queue[0].id, 'qty-' + key);
+    assert.equal(g.words[key].right, 1);
+    g = choose(g, wrongOption(g));
+    assert(!g.cart[key]);
+    g = choose(g, g.queue[0].answer);
+    assert.equal(g.cart[key], g.list[key]);
+    if (g.queue[0].type === 'hunt') {
+      assert.equal(play(g, g.rev, key), g);
+      assert(!g.queue[0].prompt.text.includes(key));
+    }
+  }
+  assert.deepEqual(g.cart, g.list);
+  assert.equal(total(g.wallet), totalBefore);
+  const paid = finish(g);
+  assert.equal(total(paid.wallet), totalBefore - price);
+  for (const key of items) assert.equal(paid.fridge[key], g.list[key]);
+});
+
+test('Four-aisle hunt accounts for toothpaste, household stock, price and replanning', () => {
+  const { goods } = require(root + 'kitchen');
+  const all = new Set();
+  for (let seed = 1; seed <= 12; seed++) {
+    let g = profile(seed * 928561);
+    g.xp = 1500;
+    if (seed % 2) g.bag.needPaste = 1;
+    g = choose(g, 'plan:-2');
+    const list = { ...g.list };
+    assert.equal(Object.keys(list).length, 4);
+    const aisles = new Set(Object.keys(list).map(k => goods[k].section));
+    assert.equal(aisles.size, 4);
+    for (const a of aisles) all.add(a);
+    if (seed % 2) assert.equal(list.牙膏, 1);
+    const other = choose(g, 'plan:0');
+    assert.equal(other.marketTask, undefined);
+    assert.equal(other.recipe, '煎鸡蛋');
+    g.at = 'market';
+    const after = finish(choose(g, 'shop'));
+    assert(after.today.shopping);
+    assert.equal(after.marketTask, undefined);
+    assert.equal(total(after.wallet), total(g.wallet) - cost(list, g));
+    for (const k in list) {
+      const where = goods[k].section === 6 ? 'bag' : 'fridge';
+      assert.equal(after[where][k], (g[where][k] || 0) + list[k]);
+    }
+  }
+  assert.equal(all.size, 8);
+});
+
+test('Starting at the supermarket respects unlocks, existing plans, stock and daily limits', () => {
+  const g = profile(210);
+  g.at = 'market';
+  assert.equal(play(g, g.rev, 'hunt:fruit'), g);
+  g.xp = 1500;
+  const fruit = choose(g, 'hunt:fruit');
+  assert.equal(fruit.marketTask, 'fruit');
+  assert.equal(play(fruit, fruit.rev, 'hunt:mixed'), fruit);
+  const paid = finish(choose(fruit, 'shop'));
+  assert.equal(play(paid, paid.rev, 'hunt:fruit'), paid);
+  g.recipe = '煎鸡蛋';
+  assert.equal(play(g, g.rev, 'hunt:mixed'), g);
+});
+
 test('Daily price variation stays consistent between shopping list, budget and final checkout', () => {
   const sums = new Set();
   for (let day = 2; day < 9; day++) {

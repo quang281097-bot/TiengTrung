@@ -94,6 +94,10 @@ export function Product({ name }: { name: string }) {
   if (fruit) return <i className={css.fruit} style={tile(fruit.tile, 3, 2)} />;
   const index = goods[name]?.tile;
   if (index < 16) return <i className={css.goods} style={tile(index, 4, 4)} />;
+  if (goods[name]?.extra >= 0)
+    return <i className={css.extraGoods} style={tile(goods[name].extra, 4, 4)} />;
+  if (goods[name]?.pantry >= 0)
+    return <i className={css.pantry} style={tile(goods[name].pantry, 5, 4)} />;
   const art = artFor(name);
   return art ? <i className={css.goodItem} style={tile(actions[art].tile, 4, 4)} /> : <Pack name={name} />;
 }

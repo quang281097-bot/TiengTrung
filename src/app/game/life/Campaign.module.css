@@ -401,6 +401,8 @@
 }
 .goodItem,
 .fruit,
+.pantry,
+.extraGoods,
 .goods {
   flex: none;
   display: inline-block;
@@ -414,6 +416,13 @@
 }
 .goods {
   background-image: url('/game/groceries.webp');
+}
+.extraGoods {
+  background-image: url('/game/market-goods.webp');
+}
+.pantry {
+  background-image: url('/game/market-pantry.webp');
+  background-size: 500% 400%;
 }
 .dish {
   display: inline-block;
@@ -1275,6 +1284,8 @@
     font-size: 10px;
   }
   .goods,
+  .pantry,
+  .extraGoods,
   .fruit,
   .goodItem {
     width: 28px;

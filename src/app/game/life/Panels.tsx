@@ -5,7 +5,7 @@ import { jobs } from './career';
 import { gate, promotion } from './business';
 import { commands } from './engine';
 import { rooms } from './home';
-import { cost, goods, recipe } from './kitchen';
+import { cost, goods, orderLine, recipe } from './kitchen';
 import { level, levels, money, skill, titles, word, type Counts, type Game } from './model';
 import { spending } from './payment';
 import { place } from './travel';
@@ -62,6 +62,25 @@ export function Xp({ g }: { g: Game }) {
 }
 function Row({ children }: { children: ReactNode }) {
   return <div className={css.row}>{children}</div>;
+}
+function ShoppingList({ g, say }: { g: Game; say: Props['say'] }) {
+  if (!g.marketTask) return <Inventory items={g.list} say={say} />;
+  return (
+    <div className={css.inventory}>
+      {Object.entries(g.list).map(([key, n]) => {
+        const line = word(orderLine(key, n));
+        return (
+          <button type="button" key={key} onClick={() => say(line)}>
+            <span>
+              <strong lang="zh-CN">{line.text}</strong>
+              <small>{line.pinyin}</small>
+            </span>
+            <Icon name="volume" size={15} />
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 export function Inventory({ items, say }: { items: Counts; say: Props['say'] }) {
   const keys = Object.keys(items).filter((k) => items[k] > 0 && k !== 'needPaste');
@@ -199,9 +218,11 @@ export function Hub({
     : view === 'shopping'
       ? dish
         ? word(dish[1]).vi
-        : 'Danh sách trái cây'
+        : g.marketTask === 'mixed'
+          ? 'Mua 4 món ở 4 quầy'
+          : 'Tìm 3 loại quả'
       : view === 'recipes'
-        ? 'Chọn món hoặc trái cây'
+        ? 'Chọn thử thách hoặc món ăn'
         : view === 'map'
           ? 'Chọn điểm đến'
           : view === 'fund'
@@ -216,13 +237,7 @@ export function Hub({
             type="button"
             onClick={() =>
               setView(
-                view === 'shopping'
-                  ? 'recipes'
-                  : view === 'shopping:market'
-                    ? 'shopping'
-                    : dest
-                      ? 'map'
-                      : '',
+                view === 'shopping' ? 'recipes' : view === 'shopping:market' ? 'shopping' : dest ? 'map' : '',
               )
             }
           >
@@ -244,7 +259,10 @@ export function Hub({
           {list ? (
             <>
               <b>Cần mua · {money(cost(g.list, g))}</b>
-              <Inventory items={g.list} say={say} />
+              {g.marketTask && (
+                <p>Chạm để nghe từng món. Tìm đúng hình và số lượng ở siêu thị theo thứ tự bạn muốn.</p>
+              )}
+              <ShoppingList g={g} say={say} />
               <button type="button" className={css.primary} onClick={() => setView('shopping:market')}>
                 去超市 · Đi siêu thị <Icon name="arrow-right" />
               </button>
@@ -283,7 +301,7 @@ export function Hub({
           {list && (
             <>
               <b>Cần mua · {money(cost(g.list, g))}</b>
-              <Inventory items={g.list} say={say} />
+              <ShoppingList g={g} say={say} />
               {home && (
                 <button type="button" onClick={() => setView('go:market')}>
                   去超市 · Đi siêu thị
@@ -535,7 +553,7 @@ export function Drawer({ g, panel, close, say }: { panel: Panel; close: () => vo
             </Row>
             <Incidents g={g} />
             <b>Danh sách · {money(cost(g.list, g))}</b>
-            <Inventory items={g.list} say={say} />
+            <ShoppingList g={g} say={say} />
             <b>Giỏ hàng · {money(cost(g.cart, g))}</b>
             <Inventory items={g.cart} say={say} />
             <b>Tủ lạnh</b>

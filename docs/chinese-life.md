@@ -62,7 +62,7 @@ Chạy `npm run test:game` từ thư mục dự án để kiểm tra logic. Bộ
 - Từ ngày 2, trước khi bắt đầu buổi sáng, hãy ôn 3 từ đã gặp hôm trước. Thi lên C2, C3, C4 và C5 gồm lần lượt 2, 4, 6 và 8 từ đã học, sau đó là một tình huống nghề nghiệp.
 - Trong phòng tắm, chạm vào bàn chải rồi kem đánh răng trước khi đánh răng. Từ cấp 3 có thêm bài tìm đồ vật không hiện nhãn. Từ cấp 4 có thêm phòng khách và dụng cụ nấu ăn. Bữa sáng có bốn món tự chọn.
 - Chọn món hoặc danh sách trái cây, xem lại đồ cần mua, bấm Đi siêu thị rồi chọn phương tiện trên bản đồ. Dừng khi gặp đèn đỏ và chỉ qua đường khi đèn xanh. Tại [siêu thị](sieu-thi-tieu-tuyet.webp), hỏi nhân viên, chạm biển tên quầy, chọn món trên kệ và nhập số lượng. Khi đủ hàng, chọn 收银区 và kiểm tra tiền thối. Giữ cần điều khiển, phím mũi tên hoặc WASD để di chuyển. Thả tay để dừng. Có thể chạm sàn hoặc biển tên để xe tự đi đến vị trí đã chọn. Khi tên quầy hiện trên nút tương tác, bấm nút này hoặc phím E để chọn quầy. Xe giữ chỗ khi chuyển sang món tiếp theo. Giá trong ngày áp dụng cho cả dự toán, giỏ và thanh toán.
-- Màn luyện tập số 4 dùng danh sách mẫu gồm 2 cà chua, 6 trứng, 1 bó rau, 1 miếng đậu phụ và 1 chai sữa. Trong hành trình chính, danh sách phụ thuộc công thức hoặc trái cây đã chọn. Đồng hồ mua sắm tính tổng thời gian trả lời, sau 10 phút hiển thị phần vượt giờ. Đồng hồ từng câu vẫn áp dụng luật trả lời sai và hết giờ.
+- Màn luyện tập số 4 dùng danh sách mẫu gồm 2 cà chua, 6 trứng, 1 bó rau, 1 miếng đậu phụ và 1 chai sữa. Ở màn 4 đã mở khóa, bạn có thể chọn thêm một trong hai thử thách tìm hàng. Trong hành trình chính, danh sách phụ thuộc công thức hoặc thử thách đã chọn. Đồng hồ mua sắm tính tổng thời gian trả lời, sau 10 phút hiển thị phần vượt giờ. Đồng hồ từng câu vẫn áp dụng luật trả lời sai và hết giờ.
 - Tại quán nước và nhà hàng, chỉ món đã thanh toán mới được đánh dấu đã dùng trong ngày. Người chơi vẫn có thể gọi các món khác nếu đủ tiền.
 - Ngày đầu có 2 khách, mỗi ngày thêm 1 khách. Đơn đầu tiên là bánh. Các ca sau có thêm topping, mức đường, lượng đá và số ly. Chọn đúng ngay mỗi bước ghi đơn trong 10 giây và không dùng gợi ý sẽ nhận ¥2–5 tiền tip. Khi khách phàn nàn, hãy trả lời rồi sửa đơn. Bước sửa giữ thời gian đã dùng. Hóa đơn cuối ca thay đổi theo lượt, có thể kiểm tra lại trong bài luyện thu ngân.
 - Từ cấp 7 có thể nhập số tiền gửi theo đơn vị 0,1 tệ hoặc chọn Tất cả để chuyển phần còn lại sau dự phòng và danh sách mua sắm.
@@ -70,6 +70,16 @@ Chạy `npm run test:game` từ thư mục dự án để kiểm tra logic. Bộ
 - Cửa hàng dùng ngưỡng uy tín 60 và 5 từ nghề nghiệp ở D3. Quỹ riêng chi cho thuê mặt bằng, trang trí, thiết bị và nguyên liệu. Có thể mở quán ở cấp 9 và bán từ cấp 10.
 - Đơn vị tiền nhỏ nhất là 0,1 tệ. Có thể trả dư và đếm tiền thối. Trong ca làm, két quán dùng cho bài tập trả lại tiền khách, tách khỏi tiền cá nhân.
 - Bếp có 14 món, một bài nấu hai món ở K7 và một yêu cầu riêng của Tiểu Mỹ ở K8.
+
+## Thử thách tìm hàng trong siêu thị
+
+Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi chưa có danh sách hay công thức. Chọn **Tìm 3 loại quả** hoặc **Mua 4 món ở 4 quầy**. Ở màn luyện tập 4 đã mở khóa, cả hai thử thách chạy độc lập với tiến độ hành trình.
+
+1. Hỏi nhân viên bằng tiếng Trung, sau đó nghe yêu cầu mua hàng. Ví dụ, 两串葡萄 là hai chùm nho, còn 三根香蕉 là ba quả chuối.
+2. Chạm một biển quầy trên [bản đồ](sieu-thi-ban-do.webp) để Tiểu Tuyết tự đi và mở kệ, hoặc di chuyển bằng cần, WASD hay phím mũi tên rồi nhấn E. Bạn được xem các quầy mà không bị tính sai. Bấm **Đi quầy khác** hoặc Esc để quay lại.
+3. Chạm từng cụm chữ Hán để nghe lại, chọn đúng hình trên [kệ trái cây](sieu-thi-ke-qua.webp) rồi bấm số lượng từ 1 đến 6. Có thể dùng phím số. Các món có thể lấy theo thứ tự bất kỳ. 58 mặt hàng ở 8 quầy đổi chỗ giữa các lượt và giữ nguyên trong một lượt, kể cả sau khi tải lại.
+4. Chọn sai sẽ hiện tên món vừa chọn, pinyin và nghĩa. Nút **Gợi ý** chỉ một món còn thiếu. Sau hai lỗi, game tự hiện gợi ý. Chọn sai số lượng sẽ giữ nguyên giỏ và thời gian đã dùng.
+5. Nếu hết kem đánh răng, nhiệm vụ trái cây có thêm một tuýp kem. Nhiệm vụ bốn quầy tính món này vào quầy đồ dùng. Đến 收银区 khi lấy đủ. Sau khi thanh toán, hàng gia dụng vào túi và thực phẩm vào tủ lạnh.
 
 ## Tài nguyên minh họa
 
@@ -138,4 +148,30 @@ Edit the second image, a game sprite atlas. Replace the shopper in ALL 12 frames
 Image 2 is layout and movement reference ONLY. Keep EXACTLY its 4:3 canvas and 4 columns by 3 rows of twelve SQUARE cells. In each invisible cell, center the shopper together with trolley, full-body from hair to shoes and full cart. Slightly elevated view. The same camera, placement, size, head height and wheel baseline for each frame in the same row. Leave at least 5 percent transparent margin inside each cell on all sides. Four poses per row: 1 left leg reaching forward, right foot behind with heel raised, 2 feet coming together at rest, 3 right leg forward, left foot trailing with heel raised, 4 feet passing close together on opposite leg. Make the two leg strides visibly alternate. Hands stay on the cart.
 ROW ONE: 4 consecutive frames of three-quarter REAR view walking AWAY from us slightly to the RIGHT, show her LOW ponytail against the rust orange cardigan back, NO BAG. ROW TWO: 4 consecutive frames of SIDE profile walking RIGHT with trolley to the right. ROW THREE: 4 consecutive frames of three quarter FRONT view coming toward viewer slightly to right, with smiling face and earrings clearly visible, trolley to right in foreground.
 Pure transparent alpha channel between and around the sprites, no shadows, no ground, no lettering, no grid lines, no additional characters.
+```
+
+### public/game/market-goods.webp
+
+ImageGen tích hợp, tham chiếu phong cách từ `public/game/fruits.webp`. Ảnh trong suốt 4 cột × 4 hàng theo thứ tự `extraArt` trong `kitchen.ts`.
+
+```text
+Create a new transparent square game asset, one 4 by 4 sprite sheet, containing exactly 16 different colorful grocery item icons. Match the reference's cute pixel art, glossy pixel highlights, simple playful rounded shapes, rich saturated colors, warm dark brown pixel outlines and hand-shaded shadows. Reference for style only. Each item is unmistakable when seen very small. All items isolated on pure transparent alpha. No lettering, no numerals, no grid, no floor, no cast shadows. No extra objects. Very regular spacing. Four equal-width columns and four equal-height rows of SQUARE cells. Center each sprite on its cell center, icons fill about 78% of cell, leave a fully transparent margin around every sprite with absolutely no touching across cell boundaries. Strict exact order left to right:
+Row 1: yellow green pear with brown stem and leaf; pink peach with a crease and a leaf; golden pineapple with green crown; plump yellow orange mango with green shading at stem and long leaf.
+Row 2: bright pink dragon fruit sliced open to show white flesh and tiny black dots; one bright yellow lemon; a white and pink single serving yogurt cup with little strawberry picture and foil lid; yellow Swiss cheese wedge with holes.
+Row 3: stick of pale yellow butter partly wrapped in silver foil; loaf of fresh golden brown bread with 3 diagonal cuts; one whole silvery blue fish; one curved orange shrimp with tail.
+Row 4: clear green tea bottle with green cap and green leaf symbol; clear amber apple juice bottle with red apple picture; cloth sack brimming with white rice grains; red chili sauce jar with red chili pepper picture.
+Every cell contains only the one specified object. Square atlas, 4 rows of 4 completely independent sprites.
+```
+
+### public/game/market-pantry.webp
+
+ImageGen tích hợp, cùng ảnh tham chiếu. Ảnh trong suốt 5 cột × 4 hàng theo thứ tự `pantryArt` trong `kitchen.ts`.
+
+```text
+Create one transparent 5-column by 4-row sprite sheet, exactly 20 distinct single game item icons. Canvas width:height ratio 5:4, landscape. Style only from the reference: cute retro pixel art, chunky warm brown pixel outlines, glossy highlights, mouthwatering bright colors and detailed shading, very distinctive even at tiny size. Store inventory for a Mandarin learning game. Center each object in its own invisible square cell, about 75% of cell height, equal generous transparent padding between isolated items, no touching. No ground plane or cast shadows. No writing except single specified Chinese characters on condiment labels. No brand logos or typography or grid lines. No decoration. Strict order of 5 objects per row left to right:
+Top row (meals) — 1 rectangular raw pork belly slab with distinctive horizontal pink and white fat layers, 2 small clear pink plastic bag of white sugar crystals with red label 糖, 3 tall slender clear bottle dark soy sauce with red cap and yellow label 酱, 4 small neat stack of round pale uncooked dumpling wrappers, 5 blue bowl of loose pink minced meat.
+Second row — 1 whole upright napa cabbage, light green ruffled leaves with thick white stalks, 2 raw deep red beef steak white marbling, 3 orange spice seasoning sachet with red chili and star anise picture, 4 plump brown mushroom with cream stem, 5 light blue clear water bottle with blue cap.
+Third row — 1 mint toothpaste tube, 2 blue toothbrush, 3 pink soap bar with bubbles, 4 white milk carton with blue gable top and black cow print spots, 5 glass of bright orange juice with orange slice.
+Last row — 1 stack of folded turquoise bath towels, 2 purple pump shampoo bottle decorated with flower, 3 wooden hair comb with teeth, 4 short bulbous brown glass bottle of black vinegar with big cream paper label 醋 and gold cork, 5 clear takeaway cup of tan milk tea with dark tapioca pearls and fat straw.
+Precisely FIVE icons horizontally and FOUR rows vertically on transparent alpha.
 ```

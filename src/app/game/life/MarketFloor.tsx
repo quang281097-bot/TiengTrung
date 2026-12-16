@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { checkoutStop, entry, stops, distance, type Point } from './marketMotion';
 import { directions, useMarketWalk } from './useMarketWalk';
 import type { Phrase } from '../story';
-import { checkoutSign, sections } from './kitchen';
+import { checkoutSign, goods, sections } from './kitchen';
 import { word, type Step } from './model';
 import { Product } from './Scene';
 import m from './Market.module.css';
@@ -30,6 +30,7 @@ type FloorProps = {
   help: boolean;
   paused: boolean;
   choose: (key: string) => void;
+  browse: (index: number) => void;
   say: (line: Phrase) => void;
   talk: () => void;
   interact: () => void;
@@ -44,6 +45,7 @@ export function MarketFloor({
   help,
   paused,
   choose,
+  browse,
   say,
   talk,
   interact,
@@ -52,6 +54,7 @@ export function MarketFloor({
   paid,
 }: FloorProps) {
   const aisle = step?.id.startsWith('aisle-');
+  const hunting = step?.type === 'hunt';
   const shelf = step?.shelf;
   const checkout = paid || step?.effect === 'checkout' || step?.type === 'pay';
   const { position, moved, left, row, frame, stick, pad, nudge, goTo } = useMarketWalk(
@@ -69,7 +72,8 @@ export function MarketFloor({
     (best, item) => (distance(item, position) < distance(best, position) ? item : best),
     options[0] || signs[0],
   );
-  const nearby = moved && distance(active, position) < 14;
+  const nearby = moved && distance(active, position) < 17;
+  const guide = hunting ? signs[goods[step.answer].section].text : step?.answer;
   useEffect(() => {
     setInspect(undefined);
   }, [step?.id]);
@@ -81,6 +85,19 @@ export function MarketFloor({
 
   function visit(sign: Phrase & Point) {
     if (busy || paused) return;
+    if (hunting) {
+      const i = signs.findIndex((p) => p.text === sign.text);
+      if (i < 0) {
+        setInspect(word('还没买齐。|Bạn chưa lấy đủ hàng.'));
+        return;
+      }
+      setInspect(sign);
+      goTo(sign, () => {
+        setInspect(undefined);
+        browse(i);
+      });
+      return;
+    }
     goTo(sign);
     if (aisle && step?.choices.some((c) => c.text === sign.text)) {
       choose(sign.text);
@@ -90,7 +107,8 @@ export function MarketFloor({
     }
   }
   function interactNearby() {
-    if (!aisle) interact();
+    if (hunting) visit(active);
+    else if (!aisle) interact();
     else if (nearby) visit(active);
     else goTo(active);
   }
@@ -123,7 +141,7 @@ export function MarketFloor({
         });
       }}
     >
-      <div className={m.signs} data-aisle={!!aisle}>
+      <div className={m.signs} data-aisle={!!aisle || hunting}>
         {signs.map((sign, i) => {
           if (aisle && !step?.choices.some((c) => c.text === sign.text)) return null;
           return (
@@ -132,8 +150,8 @@ export function MarketFloor({
               key={sign.text}
               className={m.sign}
               data-area={i}
-              data-active={!!aisle && nearby && active === sign}
-              data-guide={!!aisle && help && step?.answer === sign.text}
+              data-active={(!!aisle || hunting) && nearby && active === sign}
+              data-guide={(!!aisle || hunting) && help && guide === sign.text}
               aria-label={sign.text + ' · ' + sign.vi}
               style={{ left: sign.left + '%', top: sign.top + '%' }}
               onClick={() => visit(sign)}
@@ -202,7 +220,7 @@ export function MarketFloor({
       >
         <span>
           {[...signs, cashier].map((s, i) => (
-            <i key={i} data-guide={!!aisle && help && step?.answer === s.text} style={styleAt(s)}>
+            <i key={i} data-guide={(!!aisle || hunting) && help && guide === s.text} style={styleAt(s)}>
               {zoom && s.text}
             </i>
           ))}
@@ -232,7 +250,7 @@ export function MarketFloor({
           <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden>
             <path d="M9 16V5a2 2 0 0 1 4 0v9h1V3a2 2 0 0 1 4 0v11h1V5a2 2 0 0 1 4 0v10h1V9a2 2 0 0 1 4 0v10c0 7-4 12-11 12-6 0-9-4-11-8l-4-7c-1-3 2-5 4-3z" />
           </svg>
-          {aisle && nearby ? active.vi : 'Tương tác'}
+          {hunting ? active.vi : aisle && nearby ? active.vi : 'Tương tác'}
         </button>
         <button type="button" onClick={bag}>
           <span className={m.bag} />

@@ -9,7 +9,7 @@ import { depart } from './travel';
 import { change } from './wallet';
 
 // Isolated exercises. None of these profiles can replace the saved campaign.
-export function rehearsal(n: number, seed = 21) {
+export function rehearsal(n: number, seed = 21, task?: Game['marketTask']) {
   if (n === 1) return start(seed);
   const g = profile(seed);
   g.day = n;
@@ -58,7 +58,8 @@ export function rehearsal(n: number, seed = 21) {
   if (n === 2 || n === 6 || n === 8) depart(g, 'cafe', n === 2 ? 'walk' : n === 6 ? 'bike' : 'bus');
   if (n === 4) {
     g.today.priceRound = 1 + (seed % 7);
-    g.list = { 西红柿: 2, 鸡蛋: 6, 青菜: 1, 豆腐: 1, 牛奶: 1 };
+    if (task) plan(g, task === 'fruit' ? -1 : -2);
+    else g.list = { 西红柿: 2, 鸡蛋: 6, 青菜: 1, 豆腐: 1, 牛奶: 1 };
     g.at = 'market';
     shop(g);
   }

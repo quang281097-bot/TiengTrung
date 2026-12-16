@@ -29,6 +29,7 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
     pointer: -1,
     stick: neutral,
     path: [] as Point[],
+    arrive: undefined as (() => void) | undefined,
     wake: (_immediate = false) => {},
   });
 
@@ -55,6 +56,11 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
       const from = current.position;
       const position = goal ? approach(from, goal, dt) : steer(from, stick, dt);
       if (goal && position === goal) control.path.shift();
+      if (goal && !control.path.length && control.arrive) {
+        const arrive = control.arrive;
+        control.arrive = undefined;
+        arrive();
+      }
       const delta = distance(from, position);
       const dx = position.x - from.x;
       const dy = position.y - from.y;
@@ -101,6 +107,7 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
       e.preventDefault();
       if (e.repeat || control.keys.has(key)) return;
       control.path = [];
+      control.arrive = undefined;
       control.keys.add(key);
       wake(true);
     }
@@ -112,6 +119,7 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
       control.pointer = -1;
       control.stick = neutral;
       control.path = [];
+      control.arrive = undefined;
       cancelAnimationFrame(raf);
       raf = 0;
       if (current.frame !== 1 || current.stick.x || current.stick.y) {
@@ -122,11 +130,13 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
     }
     // A submitted sign may still be walking to its destination during feedback.
     const pending = control.path;
+    const arrive = control.arrive;
     let current = control.pose;
     control.wake = wake;
     stop();
     if (!paused) {
       control.path = pending;
+      if (!busy) control.arrive = arrive;
       if (pending.length) wake();
       if (!busy) {
         window.addEventListener('keydown', down);
@@ -144,13 +154,14 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
     };
   }, [paused, busy]);
 
-  function goTo(point: Point) {
+  function goTo(point: Point, arrive?: () => void) {
     if (paused || busy) return;
     const control = input.current;
     control.keys.clear();
     control.pointer = -1;
     control.stick = neutral;
     control.path = routeTo(control.pose.position, point);
+    control.arrive = arrive;
     control.wake();
   }
 
@@ -173,6 +184,7 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
     e.preventDefault();
     const control = input.current;
     control.path = [];
+    control.arrive = undefined;
     control.keys.clear();
     control.pointer = e.pointerId;
     e.currentTarget.setPointerCapture(e.pointerId);

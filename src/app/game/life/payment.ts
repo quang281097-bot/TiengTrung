@@ -1,5 +1,5 @@
 import { clamp, level, money, pick, step, type Bill, type Game, type Step } from './model';
-import { cost } from './kitchen';
+import { cost, goods } from './kitchen';
 import { available, change, notes, record, total } from './wallet';
 import { board } from './travel';
 
@@ -114,12 +114,13 @@ export function settle(g: Game) {
   if (b.purpose === 'ticket') board(g);
   if (b.purpose === 'groceries') {
     for (const [k, n] of Object.entries(g.cart)) {
-      const inventory = k === '牙膏' ? g.bag : g.fridge;
+      const inventory = goods[k].section === goods.牙膏.section ? g.bag : g.fridge;
       inventory[k] = (inventory[k] || 0) + n;
       if (k === '牙膏') delete g.bag.needPaste;
     }
     g.list = {};
     g.cart = {};
+    delete g.marketTask;
     g.today.shopping = true;
   }
   if (b.purpose === 'food' || b.purpose === 'tea') {
