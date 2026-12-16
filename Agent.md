@@ -394,3 +394,34 @@ Trước khi đẩy code lên GitHub (`main`) và triển khai lên Vercel Produ
 - [ ] **Commit, Push & Deploy Production:**
   - `git add -A` → `git commit -m "..."` → `git push origin main`
   - `npx vercel --prod --yes` và xác nhận `readyState: READY` trên `https://chinese-learning-learner.vercel.app`.
+
+
+---
+
+## Quy trình thêm Đề thi mô phỏng HSK 5 (`《汉语水平考试模拟试题集 HSK五级（第2版）》` — Đề 1–10)
+
+### 1. Nguồn dữ liệu chuẩn
+- **Sách đề thi (FlipHTML5 — 322 trang):** `https://online.fliphtml5.com/kmtdt/zorr/`
+  - Công thức quy đổi trang: `flipbook_page = printed_page + 11` (Mục lục ở flipbook trang `11`).
+  - Mỗi đề gồm 3 phần trong sách: **Đề thi (Q1–100)**, **Lời thoại Nghe `听力文本` (Q1–45)**, và **Đáp án & Giải thích `答案及说明` (Q1–100)**.
+  - Lấy URL ảnh từng trang từ `window.fliphtml5_pages[pageIndex - 1].n` → ghép `https://online.fliphtml5.com/kmtdt/zorr/{n}`.
+- **Audio phòng thu gốc (Nhân Trí Việt):** `https://www.nhantriviet.com/MP3-MPDTHSK-5?audiogallery_startitem_ag1=0`
+  - Link MP3 trực tiếp cho Đề `N` (`01`..`10`):
+    `https://www.nhantriviet.com/ntv/wp-content/uploads/2020/03/{NN}-模拟试卷{N}-HSK五级.mp3`
+  - Lưu về `public/audio/hsk5/hsk5-m{NN}.mp3` (ví dụ `public/audio/hsk5/hsk5-m02.mp3`).
+
+### 2. Cấu trúc file & Quy chuẩn số hóa
+- **Schema:** `src/data/hsk5Types.ts` (`Hsk5Exam`, có trường `explanationVi?: string` cho Nghe Q1–45, Đọc Q46–90, Viết Q91–98).
+- **File mẫu chuẩn:** `src/data/hsk5M01.ts` (`HSK5_M01_EXAM`).
+- Tạo file mới `src/data/hsk5M{NN}.ts` (export `HSK5_M{NN}_EXAM: Hsk5Exam`):
+  - `id: 'hsk5-m{NN}'`, `code: 'HSK5-M{NN}'`, `audioUrl: '/audio/hsk5/hsk5-m{NN}.mp3'`.
+  - Để trống `sourceUrl: ''`, `pdfDriveUrl: ''`, `mp3DriveUrl: ''` (không hiển thị link nguồn ngoài).
+  - **Đầy đủ 100 câu (Q1–100):**
+    - Nghe Q1–45: đủ 4 đáp án A–D, `answer`, `transcript` (Q1–30) / `sharedTranscript` (Q31–45), `questionPrompt`, và **`explanationVi`** giải thích bằng tiếng Việt vì sao chọn đáp án đúng (trích cụm từ khóa trong bài nghe).
+    - Đọc phần 1 (Q46–60): đoạn văn có `__46__`..`__60__`, đáp án A–D, `answer`, **`explanationVi`**.
+    - Đọc phần 2 (Q61–70): đoạn văn, đáp án A–D, `answer`, **`explanationVi`**.
+    - Đọc phần 3 (Q71–90): đoạn văn (bọc cụm gạch chân bằng `[[u]]...[[/u]]`), `prompt`, đáp án A–D, `answer`, **`explanationVi`**.
+    - Viết phần 1 (Q91–98): `words`, `acceptedAnswers`, **`explanationVi`** (giải thích cấu trúc câu/ngữ pháp).
+    - Viết phần 2 (Q99–100): `sampleEssay`, `sampleTranslationVi`; ảnh câu 100 lưu vào `public/hsk5/hsk5-m{NN}-q100.webp` và trỏ `imageUrl: '/hsk5/hsk5-m{NN}-q100.webp'`.
+- **Đăng ký đề thi:** Thêm vào `HSK5_EXAM_SUMMARIES` và `loadHsk5ExamById` trong `src/data/hsk5ExamsData.ts`.
+- **Kiểm tra:** Chạy `npx tsc --noEmit` (0 lỗi) trước khi commit/deploy.

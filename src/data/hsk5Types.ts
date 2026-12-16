@@ -13,6 +13,8 @@ export type Hsk5ListeningQuestion = {
   transcript?: string[];
   /** Question spoken by narrator in audio (shown in Review mode). */
   questionPrompt: string;
+  /** Vietnamese explanation of why the correct answer is right (shown in Review mode). */
+  explanationVi?: string;
 };
 
 export type Hsk5ListeningGroup = {
@@ -33,6 +35,7 @@ export type Hsk5ReadingClozeGroup = {
     number: number;
     options: ChoiceOptions;
     answer: ChoiceLetter;
+    explanationVi?: string;
   }[];
 };
 
@@ -41,6 +44,7 @@ export type Hsk5ReadingSingleQuestion = {
   passage: string;
   options: ChoiceOptions;
   answer: ChoiceLetter;
+  explanationVi?: string;
 };
 
 export type Hsk5ReadingPassageGroup = {
@@ -53,6 +57,7 @@ export type Hsk5ReadingPassageGroup = {
     prompt: string;
     options: ChoiceOptions;
     answer: ChoiceLetter;
+    explanationVi?: string;
   }[];
 };
 
@@ -60,6 +65,7 @@ export type Hsk5WritingOrderQuestion = {
   number: number;
   words: string[];
   acceptedAnswers: string[];
+  explanationVi?: string;
 };
 
 export type Hsk5WritingKeywordEssay = {

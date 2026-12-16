@@ -28,6 +28,7 @@ import {
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
+import PracticeHeader from './PracticeHeader';
 
 type ExamMode = 'full' | Hsk5SectionKey;
 type ExamPhase = 'lobby' | 'taking' | 'review';
@@ -69,6 +70,17 @@ type SelectionPopoverState = {
 const HISTORY_STORAGE_KEY = 'dodo:hsk5-exam-attempts-v1';
 const CHOICE_LETTERS: ChoiceLetter[] = ['A', 'B', 'C', 'D'];
 const PLAYBACK_RATES = [0.85, 1, 1.15, 1.25];
+const EXAM_MODES: ExamMode[] = ['full', ...HSK5_SECTION_ORDER];
+const MODE_NAMES: Record<ExamMode, string> = {
+  full: 'Thi đủ đề',
+  listening: 'Nghe',
+  reading: 'Đọc',
+  writing: 'Viết',
+};
+const FULL_EXAM = {
+  questionCount: HSK5_SECTION_ORDER.reduce((n, key) => n + HSK5_SECTION_META[key].questionCount, 0),
+  defaultMinutes: HSK5_SECTION_ORDER.reduce((n, key) => n + HSK5_SECTION_META[key].defaultMinutes, 0),
+};
 
 function formatCountdown(totalSec: number): string {
   const safe = Math.max(0, Math.floor(totalSec));
@@ -115,7 +127,8 @@ export default function HskExamCenter() {
   const [timerEnabled, setTimerEnabled] = useState<boolean>(true);
   const [examSearch, setExamSearch] = useState<string>('');
   const [examListFilter, setExamListFilter] = useState<ExamListFilter>('all');
-  const [showRules, setShowRules] = useState<boolean>(false);
+  const catalogRef = useRef<HTMLElement>(null);
+  const ticketRef = useRef<HTMLElement>(null);
   const [attemptHistory, setAttemptHistory] = useState<SavedExamAttempt[]>([]);
 
   // Loaded exam object (lazy-loaded on demand)
@@ -256,7 +269,7 @@ export default function HskExamCenter() {
     [syncedUserId],
   );
 
-  // Per-exam best stats for the 12-exam picker tiles
+  // Compare scores by ratio so section practice and full exams can share the list.
   const examStatsMap = useMemo(() => {
     const map = new Map<
       string,
@@ -289,6 +302,7 @@ export default function HskExamCenter() {
 
   const filteredSummaries = useMemo(() => {
     const q = examSearch.trim().toLowerCase();
+    const byNumber = /^(?:(?:đề|de)\s*)?(\d{1,2})$/.exec(q);
     return HSK5_EXAM_SUMMARIES.filter((item) => {
       const stats = examStatsMap.get(item.id);
       if (examListFilter === 'unattempted' && stats) return false;
@@ -296,7 +310,8 @@ export default function HskExamCenter() {
       if (examListFilter === 'passed' && !stats?.everPassed) return false;
       if (examListFilter === 'transcript' && !item.hasTranscript) return false;
       if (!q) return true;
-      const hay = `${item.index} de ${item.index} đề ${item.index} ${item.code} ${item.title} ${item.q99TopicHintVi}`.toLowerCase();
+      if (byNumber) return item.index === Number(byNumber[1]);
+      const hay = `${item.shortTitle} ${item.title} ${item.q99TopicHintVi}`.toLowerCase();
       return hay.includes(q);
     });
   }, [examListFilter, examSearch, examStatsMap]);
@@ -569,6 +584,7 @@ export default function HskExamCenter() {
     setPhase('lobby');
     setToastMessage(null);
     setSelectionPop(null);
+    window.scrollTo({ top: 0 });
   };
 
   const handleQuickSwitchExamInRoom = (newExamId: string) => {
@@ -882,62 +898,60 @@ export default function HskExamCenter() {
   };
 
   // ========================================================================
-  // LOBBY VIEW (12-EXAM EASY PICKER)
-  // ========================================================================
+  // Exam library
   if (phase === 'lobby') {
-    const attemptedCount = examStatsMap.size;
-    const passedCount = [...examStatsMap.values()].filter((s) => s.everPassed).length;
+    const total = HSK5_EXAM_SUMMARIES.length;
+    const attempted = HSK5_EXAM_SUMMARIES.filter((item) => examStatsMap.has(item.id));
+    const passed = attempted.filter((item) => examStatsMap.get(item.id)?.everPassed).length;
+    const progress = Math.round((attempted.length / total) * 100);
     const selectedStats = examStatsMap.get(selectedSummary.id);
+    const filters: [ExamListFilter, string][] = [
+      ['all', 'Tất cả'],
+      ['unattempted', 'Chưa làm'],
+      ['attempted', 'Đã làm'],
+      ['passed', `Đạt (${passed})`],
+      ['transcript', 'Có lời thoại'],
+    ];
 
     return (
-      <div className="hsk-wrap">
-        <div className="hsk-lobby-grid">
-          {/* LEFT: Easy 12-Exam Grid with Search & Status Filters */}
-          <div className="hsk-card">
-            <div className="hsk-card-head">
-              <div>
-                <h2 className="hsk-card-title">
-                  1. Chọn đề thi HSK 5 ({HSK5_EXAM_SUMMARIES.length}/12 đề chuẩn Hanban)
-                </h2>
-                <p className="hsk-card-sub">
-                  Đủ cả 12 đề chính thức (1.200 câu + 12 file nghe chuẩn Hanban). Nhấn 1 lần để chọn đề, nhấn đúp để vào thi ngay.
-                </p>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
-                <span className="hsk-code-pill">
-                  Đã làm {attemptedCount}/12 · Đạt {passedCount}
-                </span>
-                <span className={`hsk-sync-pill${isAccountSynced ? '' : ' is-local'}`}>
-                  {isAccountSynced
-                    ? '☁️ Đã đồng bộ theo tài khoản'
-                    : '💾 Lưu cục bộ · Đăng nhập để đồng bộ thiết bị'}
-                </span>
-              </div>
+      <div className="hsk-library">
+        <header className="hsk-library-head">
+          <div>
+            <p className="hsk-eyebrow">Phòng thi &nbsp;/&nbsp; HSK 5</p>
+            <h1>Kho đề thi HSK 5</h1>
+            <p>{total} đề có bài nghe gốc · {FULL_EXAM.questionCount} câu · {FULL_EXAM.defaultMinutes} phút mỗi đề</p>
+          </div>
+          <div className="hsk-progress">
+            <div>
+              <strong>Đã làm {attempted.length}/{total} đề</strong>
+              <span>{progress}%</span>
             </div>
+            <progress aria-label="Tiến độ làm đề" value={attempted.length} max={total} />
+          </div>
+        </header>
 
-            <div className="hsk-picker-toolbar">
-              <input
-                type="search"
-                className="hsk-picker-search"
-                placeholder="Tìm nhanh theo số đề (1–12) hoặc mã đề (H51001, H51333)..."
-                value={examSearch}
-                onChange={(e) => setExamSearch(e.target.value)}
-                aria-label="Tìm đề thi HSK 5"
-              />
-              <div className="hsk-picker-filters">
-                {(
-                  [
-                    ['all', `Tất cả (${HSK5_EXAM_SUMMARIES.length})`],
-                    ['unattempted', 'Chưa làm'],
-                    ['attempted', `Đã làm (${attemptedCount})`],
-                    ['passed', `Đạt (${passedCount})`],
-                    ['transcript', 'Có lời thoại Nghe'],
-                  ] as [ExamListFilter, string][]
-                ).map(([key, label]) => (
+        <div className="hsk-library-grid">
+          <section ref={catalogRef} className="hsk-catalog hsk-panel" aria-labelledby="hsk-catalog-title">
+            <div className="hsk-catalog-tools">
+              <div className="hsk-catalog-heading">
+                <h2 id="hsk-catalog-title">Chọn đề thi</h2>
+                <label className="hsk-search">
+                  <Icon name="search" size={18} />
+                  <input
+                    type="search"
+                    aria-label="Tìm theo số đề hoặc mã đề"
+                    placeholder="Tìm đề"
+                    value={examSearch}
+                    onChange={(event) => setExamSearch(event.target.value)}
+                  />
+                </label>
+              </div>
+              <div className="hsk-filters" role="group" aria-label="Lọc đề thi">
+                {filters.map(([key, label]) => (
                   <button
                     key={key}
                     type="button"
-                    className={`hsk-filter-pill ${examListFilter === key ? 'is-active' : ''}`}
+                    aria-pressed={examListFilter === key}
                     onClick={() => setExamListFilter(key)}
                   >
                     {label}
@@ -946,234 +960,187 @@ export default function HskExamCenter() {
               </div>
             </div>
 
+            <span className="lx-sr-only" role="status">{filteredSummaries.length} đề phù hợp</span>
             {filteredSummaries.length === 0 ? (
-              <p style={{ margin: '12px 0', fontSize: 13.5, color: 'var(--lx-muted, #64748b)' }}>
-                Không tìm thấy đề thi nào khớp với bộ lọc hiện tại.
-              </p>
+              <div className="hsk-no-results">
+                <p>Không có đề phù hợp với tìm kiếm và bộ lọc.</p>
+                <button
+                  type="button"
+                  className="hsk-text-action"
+                  onClick={() => {
+                    setExamSearch('');
+                    setExamListFilter('all');
+                  }}
+                >
+                  Xem tất cả đề
+                </button>
+              </div>
             ) : (
-              <div className="hsk-exam-grid-12">
+              <>
+                <div className="hsk-exam-row hsk-column-labels" aria-hidden="true">
+                  <span>Đề thi</span>
+                  <span>Cao nhất</span>
+                  <span>Lời thoại</span>
+                </div>
                 {filteredSummaries.map((item) => {
-                  const isSelected = item.id === selectedExamId;
                   const stats = examStatsMap.get(item.id);
-                  const padNum = String(item.index).padStart(2, '0');
                   return (
                     <button
                       key={item.id}
                       type="button"
-                      className={`hsk-exam-tile ${isSelected ? 'is-selected' : ''}`}
-                      onClick={() => setSelectedExamId(item.id)}
+                      className="hsk-exam-row"
+                      aria-pressed={item.id === selectedExamId}
+                      disabled={isLoadingExam}
+                      onClick={() => {
+                        setSelectedExamId(item.id);
+                        const ticket = ticketRef.current;
+                        if (ticket && ticket.getBoundingClientRect().top < 64) {
+                          ticket.scrollIntoView({ block: 'start' });
+                        }
+                      }}
                       onDoubleClick={() => void handleStartExam(item.id)}
                     >
-                      <div className="hsk-tile-top">
-                        <span className="hsk-tile-num">Đề {padNum}</span>
-                        <span className="hsk-code-pill">{item.code}</span>
-                      </div>
-
+                      <span className="hsk-exam-name">
+                        <strong>Đề {String(item.index).padStart(2, '0')}</strong>
+                        <small>{item.code}</small>
+                      </span>
                       {stats ? (
-                        <span
-                          className={`hsk-tile-status ${stats.everPassed ? 'is-pass' : 'is-tried'}`}
-                        >
-                          {stats.everPassed ? '✓' : '•'} Cao nhất {stats.bestScore}/{stats.bestMax}
+                        <span className={stats.everPassed ? 'hsk-passed' : 'hsk-tried'}>
+                          <span className="lx-sr-only">Cao nhất </span>
+                          <strong>{stats.bestScore}</strong> / {stats.bestMax}
                         </span>
                       ) : (
-                        <span className="hsk-tile-status is-new">Chưa làm</span>
+                        <span>Chưa làm</span>
                       )}
-
-                      <div className="hsk-tile-meta">
-                        <span>100 câu · Có file nghe</span>
-                        {item.hasTranscript && <span className="hsk-tile-tag">Lời thoại</span>}
-                      </div>
+                      <span className={item.hasTranscript ? 'hsk-passed' : undefined}>
+                        {item.hasTranscript ? (
+                          <><Icon name="check" size={14} /> Có<span className="lx-sr-only"> lời thoại</span></>
+                        ) : (
+                          <><span aria-hidden="true">—</span><span className="lx-sr-only">Không có lời thoại</span></>
+                        )}
+                      </span>
+                      <span className="hsk-radio" aria-hidden="true" />
                     </button>
                   );
                 })}
-              </div>
+              </>
             )}
-          </div>
+          </section>
 
-          {/* RIGHT STICKY: Selected Exam Config & Instant Launch */}
-          <div className="hsk-lobby-sticky">
-            <div className="hsk-card">
-              <div className="hsk-card-head" style={{ marginBottom: 10 }}>
-                <div>
-                  <h2 className="hsk-card-title">2. Chọn chế độ & Bắt đầu</h2>
-                  <p className="hsk-card-sub">
-                    Đang chọn: <strong>{selectedSummary.shortTitle}</strong>
-                  </p>
+          <div className="hsk-library-side">
+            <section className="hsk-ticket hsk-panel" ref={ticketRef} aria-labelledby="hsk-ticket-title">
+              <header className="hsk-ticket-cover" aria-live="polite">
+                <p className="hsk-eyebrow">Phiếu dự thi</p>
+                <h2 id="hsk-ticket-title">Đề {String(selectedSummary.index).padStart(2, '0')}</h2>
+                <span lang="zh-CN">汉语水平考试</span>
+                <strong>{selectedSummary.code}</strong>
+              </header>
+              <div className="hsk-ticket-body">
+                <div className="hsk-ticket-heading">
+                  <h3>Chế độ làm bài</h3>
+                  <button
+                    type="button"
+                    className="hsk-text-action"
+                    onClick={() => catalogRef.current?.scrollIntoView({ block: 'start' })}
+                  >
+                    Đổi đề
+                  </button>
                 </div>
-              </div>
-
-              <div className="hsk-selected-summary">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                  <strong style={{ fontSize: 15, color: 'var(--lx-ink)' }}>
-                    {selectedSummary.title}
-                  </strong>
-                </div>
-                <span style={{ fontSize: 12.5, color: '#334155' }} lang="zh-CN">
-                  {selectedSummary.q99TopicHintVi}
-                </span>
-                {selectedStats && (
-                  <div className="hsk-archive-links" style={{ marginTop: 2 }}>
-                    <button
-                      type="button"
-                      className="hsk-mini-link is-primary"
-                      onClick={() => void handleOpenSavedAttempt(selectedStats.latest)}
-                    >
-                      Xem lại lần gần nhất
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* Full Test vs Individual Sections */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
-                <button
-                  type="button"
-                  className={`hsk-mode-btn ${selectedMode === 'full' ? 'is-selected' : ''}`}
-                  onClick={() => setSelectedMode('full')}
-                >
-                  <div className="hsk-mode-top">
-                    <span className="hsk-mode-title">
-                      Thi đủ đề (Full Test)
-                      <span className="hsk-mode-hanzi" lang="zh-CN">
-                        全真模拟
-                      </span>
-                    </span>
-                    <span className="hsk-mode-time">115 phút</span>
-                  </div>
-                  <div className="hsk-mode-desc">
-                    Nghe 30p → Đọc 45p → Viết 40p · Hết giờ tự chuyển phần & chấm thang 300.
-                  </div>
-                </button>
-
-                <div className="hsk-section-pills-row">
-                  {HSK5_SECTION_ORDER.map((secKey) => {
-                    const meta = HSK5_SECTION_META[secKey];
-                    const shortLabel =
-                      secKey === 'listening' ? 'Nghe' : secKey === 'reading' ? 'Đọc' : 'Viết';
+                <div className="hsk-mode-options" role="group" aria-label="Chế độ làm bài">
+                  {EXAM_MODES.map((mode) => {
+                    const meta = mode === 'full' ? FULL_EXAM : HSK5_SECTION_META[mode];
                     return (
                       <button
-                        key={secKey}
+                        key={mode}
                         type="button"
-                        className={`hsk-section-pill-btn ${selectedMode === secKey ? 'is-selected' : ''}`}
-                        onClick={() => setSelectedMode(secKey)}
+                        aria-pressed={selectedMode === mode}
+                        disabled={isLoadingExam}
+                        onClick={() => setSelectedMode(mode)}
                       >
-                        <strong style={{ fontSize: 13.5, color: 'var(--lx-ink)' }}>
-                          {shortLabel}{' '}
-                          <span lang="zh-CN" style={{ color: 'var(--lx-forest)' }}>
-                            {meta.hanzi}
-                          </span>
-                        </strong>
-                        <span style={{ fontSize: 11.5, color: 'var(--lx-muted)' }}>
-                          {meta.questionCount} câu · {meta.defaultMinutes}p
-                        </span>
+                        <span className="hsk-radio" aria-hidden="true" />
+                        {MODE_NAMES[mode]}
+                        <small>{meta.questionCount} câu · {meta.defaultMinutes} phút</small>
                       </button>
                     );
                   })}
                 </div>
-              </div>
-
-              {selectedMode !== 'full' && (
-                <div className="hsk-option-row" style={{ marginBottom: 14 }}>
-                  <label className="hsk-switch-label">
+                {selectedMode !== 'full' && (
+                  <label className="hsk-countdown">
                     <input
                       type="checkbox"
                       checked={timerEnabled}
-                      onChange={(e) => setTimerEnabled(e.target.checked)}
+                      disabled={isLoadingExam}
+                      onChange={(event) => setTimerEnabled(event.target.checked)}
                     />
-                    <span>
-                      Đếm ngược {HSK5_SECTION_META[selectedMode].defaultMinutes} phút (tắt để luyện tự do)
-                    </span>
+                    Đếm ngược {HSK5_SECTION_META[selectedMode].defaultMinutes} phút
                   </label>
-                </div>
-              )}
-
-              <button
-                type="button"
-                className="hsk-btn hsk-btn-primary"
-                style={{ width: '100%', padding: '12px 18px', fontSize: 15 }}
-                disabled={isLoadingExam}
-                onClick={() => void handleStartExam()}
-              >
-                <Icon name="play" size={16} />
-                {isLoadingExam
-                  ? `Đang tải đề ${selectedSummary.code}...`
-                  : `Bắt đầu làm ${selectedSummary.shortTitle}`}
-              </button>
-            </div>
-
-            {/* Collapsible Rules + Recent History */}
-            <div className="hsk-card">
-              <div className="hsk-card-head" style={{ marginBottom: showRules ? 10 : 0 }}>
-                <h3 className="hsk-card-title" style={{ fontSize: 15 }}>
-                  Quy chế & Mẹo làm bài
-                </h3>
+                )}
                 <button
                   type="button"
-                  className="hsk-btn hsk-btn-secondary hsk-btn-sm"
-                  onClick={() => setShowRules((v) => !v)}
+                  className="hsk-start"
+                  disabled={isLoadingExam}
+                  aria-describedby="hsk-ticket-title"
+                  aria-busy={isLoadingExam}
+                  onClick={() => void handleStartExam()}
                 >
-                  {showRules ? 'Ẩn' : 'Xem'}
+                  {isLoadingExam
+                    ? `Đang tải đề ${selectedSummary.code}…`
+                    : selectedMode === 'full' ? 'Bắt đầu thi' : `Bắt đầu luyện ${MODE_NAMES[selectedMode].toLowerCase()}`}
+                  <Icon name="arrow-right" size={19} />
                 </button>
+                {selectedStats && (
+                  <button
+                    type="button"
+                    className="hsk-text-action"
+                    disabled={isLoadingExam}
+                    onClick={() => void handleOpenSavedAttempt(selectedStats.latest)}
+                  >
+                    Xem lại lần gần nhất
+                  </button>
+                )}
               </div>
-              {showRules && (
-                <ul className="hsk-rule-list">
-                  <li className="hsk-rule-item">
-                    <span className="hsk-rule-num">1</span>
-                    <div>
-                      <strong>Tự động chuyển phần:</strong> Nghe 30p → Đọc 45p → Viết 40p, hết phần cuối
-                      tự động nộp & chấm điểm.
-                    </div>
-                  </li>
-                  <li className="hsk-rule-item">
-                    <span className="hsk-rule-num">2</span>
-                    <div>
-                      <strong>Đánh dấu câu đã làm & lưu ý:</strong> Bảng câu hỏi bên phải cập nhật tức
-                      thì trạng thái làm bài và cờ lưu ý.
-                    </div>
-                  </li>
-                  <li className="hsk-rule-item">
-                    <span className="hsk-rule-num">3</span>
-                    <div>
-                      <strong>Highlight từ để tra sau:</strong> Bôi đen chữ Hán bất kỳ trong bài để lưu;
-                      nộp bài xong nhấn 1 chạm tra từ điển ngay.
-                    </div>
-                  </li>
-                </ul>
-              )}
-            </div>
+            </section>
 
-            {attemptHistory.length > 0 && (
-              <div className="hsk-card">
-                <h3 className="hsk-card-title" style={{ fontSize: 15, marginBottom: 8 }}>
-                  Lịch sử bài làm gần đây
-                </h3>
-                <div className="hsk-history-list">
+            <div className="hsk-library-info">
+              <details className="hsk-panel">
+                <summary>Chi tiết đề và quy chế <Icon name="chevron-down" size={17} /></summary>
+                <div className="hsk-rule-info">
+                  <strong>{selectedSummary.title}</strong>
+                  <p lang="zh-CN">{selectedSummary.q99TopicHintVi}</p>
+                  <ul>
+                    <li>Nhấn đúp vào một đề để bắt đầu ngay với chế độ đã chọn.</li>
+                    <li>Thi đủ đề gồm Nghe 30 phút, Đọc 45 phút và Viết 40 phút. Hết giờ, hệ thống tự chuyển phần hoặc nộp bài.</li>
+                    <li>Khi luyện từng phần, bạn có thể tắt đếm ngược để luyện tự do.</li>
+                    <li>Đánh dấu câu cần xem lại hoặc bôi đen chữ Hán để lưu và tra sau khi nộp bài.</li>
+                  </ul>
+                </div>
+              </details>
+              {attemptHistory.length > 0 && (
+                <details className="hsk-panel">
+                  <summary>Lịch sử gần đây <Icon name="chevron-down" size={17} /></summary>
                   {attemptHistory.slice(0, 5).map((item) => (
                     <div key={item.id} className="hsk-history-row">
-                      <div className="hsk-history-main">
-                        <span className="hsk-history-title">
-                          {item.examCode} · {getModeLabel(item.mode)}
-                        </span>
-                        <span className="hsk-history-sub">
-                          {item.totalScore}/{item.maxScore} ({item.passed ? 'Đạt' : 'Chưa đạt'}) ·{' '}
-                          {item.highlights.length} highlight ·{' '}
-                          {new Date(item.submittedAt).toLocaleDateString('vi-VN')}
-                        </span>
+                      <div>
+                        <strong>{item.examCode} · {getModeLabel(item.mode)}</strong>
+                        <p>{item.totalScore}/{item.maxScore} · {item.passed ? 'Đạt' : 'Chưa đạt'}</p>
+                        <p>{new Date(item.submittedAt).toLocaleDateString('vi-VN')} · {item.highlights.length} từ đã lưu</p>
                       </div>
                       <button
                         type="button"
-                        className="hsk-btn hsk-btn-secondary hsk-btn-sm"
+                        className="hsk-text-action"
                         disabled={isLoadingExam}
-                        aria-busy={isLoadingExam}
                         onClick={() => void handleOpenSavedAttempt(item)}
                       >
-                        {isLoadingExam ? 'Đang tải...' : 'Xem lại'}
+                        Xem lại
                       </button>
                     </div>
                   ))}
-                </div>
-              </div>
-            )}
+                </details>
+              )}
+              <p className="hsk-sync-note">
+                {isAccountSynced ? 'Đã đồng bộ theo tài khoản' : 'Lưu trên thiết bị này. Đăng nhập để đồng bộ.'}
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -1207,6 +1174,11 @@ export default function HskExamCenter() {
 
   return (
     <div className="hsk-wrap" data-disable-floating-lookup="true">
+      <PracticeHeader
+        eyebrow={phase === 'review' ? 'Xem lại bài thi' : 'Phòng thi HSK 5'}
+        title={selectedSummary.shortTitle}
+        titleHanzi="汉语水平考试"
+      />
       {/* Floating Selection Highlight Popover */}
       {selectionPop && (
         <div
@@ -1249,14 +1221,14 @@ export default function HskExamCenter() {
             onClick={handleBackToLobby}
           >
             <Icon name="arrow-left" size={14} />
-            Danh sách 12 đề
+            Kho đề thi
           </button>
 
           <select
             className="hsk-quick-select"
             value={exam.id}
             onChange={(e) => handleQuickSwitchExamInRoom(e.target.value)}
-            aria-label="Chuyển nhanh giữa 12 đề HSK 5"
+            aria-label="Chuyển nhanh giữa các đề HSK 5"
           >
             {HSK5_EXAM_SUMMARIES.map((item) => (
               <option key={item.id} value={item.id}>
@@ -1752,6 +1724,15 @@ export default function HskExamCenter() {
                               </p>
                             </div>
                           )}
+                          {phase === 'review' && q.explanationVi && (
+                            <div
+                              className="hsk-sample-box"
+                              style={{ marginTop: 10, borderLeft: '3px solid var(--lx-forest, #1f4334)' }}
+                            >
+                              <span className="hsk-sample-label">Giải thích vì sao chọn {q.answer}:</span>
+                              <p style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.65 }}>{q.explanationVi}</p>
+                            </div>
+                          )}
                         </div>
                       );
                     })}
@@ -1853,6 +1834,15 @@ export default function HskExamCenter() {
                               );
                             })}
                           </div>
+                          {phase === 'review' && q.explanationVi && (
+                            <div
+                              className="hsk-sample-box"
+                              style={{ marginTop: 10, borderLeft: '3px solid var(--lx-forest, #1f4334)' }}
+                            >
+                              <span className="hsk-sample-label">Giải thích vì sao chọn {q.answer}:</span>
+                              <p style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.65 }}>{q.explanationVi}</p>
+                            </div>
+                          )}
                         </div>
                       );
                     })}
@@ -1940,6 +1930,15 @@ export default function HskExamCenter() {
                           );
                         })}
                       </div>
+                      {phase === 'review' && q.explanationVi && (
+                        <div
+                          className="hsk-sample-box"
+                          style={{ marginTop: 10, borderLeft: '3px solid var(--lx-forest, #1f4334)' }}
+                        >
+                          <span className="hsk-sample-label">Giải thích vì sao chọn {q.answer}:</span>
+                          <p style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.65 }}>{q.explanationVi}</p>
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -2038,6 +2037,15 @@ export default function HskExamCenter() {
                             );
                           })}
                         </div>
+                        {phase === 'review' && q.explanationVi && (
+                          <div
+                            className="hsk-sample-box"
+                            style={{ marginTop: 10, borderLeft: '3px solid var(--lx-forest, #1f4334)' }}
+                          >
+                            <span className="hsk-sample-label">Giải thích vì sao chọn {q.answer}:</span>
+                            <p style={{ margin: '4px 0 0', fontSize: 14, lineHeight: 1.65 }}>{q.explanationVi}</p>
+                          </div>
+                        )}
                       </div>
                     );
                   })}
@@ -2146,6 +2154,11 @@ export default function HskExamCenter() {
                           <p className="hsk-sample-zh" lang="zh-CN">
                             {renderRichText(q.acceptedAnswers.join(' / '))}
                           </p>
+                          {q.explanationVi && (
+                            <p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.65, color: 'var(--lx-ink-soft, #4b5563)' }}>
+                              <strong>Giải thích:</strong> {q.explanationVi}
+                            </p>
+                          )}
                         </div>
                       )}
                     </div>

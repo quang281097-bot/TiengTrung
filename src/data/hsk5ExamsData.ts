@@ -147,6 +147,126 @@ export const HSK5_EXAM_SUMMARIES: Hsk5ExamSummary[] = [
     mp3DriveUrl: 'https://drive.google.com/file/d/1CHCLPwYvp1F3KAmGFDTcQw_tp0Xn6iKa/view?usp=sharing',
     q99TopicHintVi: 'Viết 5 từ: 失败、目标、勇气、坚持、收获',
   },
+  {
+    id: 'hsk5-m01',
+    index: 13,
+    code: 'HSK5-M01',
+    shortTitle: 'Đề 13 · HSK5-M01',
+    title: 'Đề thi thử HSK 5 · Mô phỏng 1 (HSK5-M01)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-m01.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 回国、帮助、不得不、遗憾、祝福',
+  },
+  {
+    id: 'hsk5-m02',
+    index: 14,
+    code: 'HSK5-M02',
+    shortTitle: 'Đề 14 · HSK5-M02',
+    title: 'Đề thi thử HSK 5 · Mô phỏng 2 (HSK5-M02)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-m02.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 开车、喝酒、要是、从来、后悔',
+  },
+  {
+    id: 'hsk5-m03',
+    index: 15,
+    code: 'HSK5-M03',
+    shortTitle: 'Đề 15 · HSK5-M03',
+    title: 'Đề thi thử HSK 5 · Mô phỏng 3 (HSK5-M03)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-m03.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 无论、努力、获得、坚持、放弃',
+  },
+  {
+    id: 'hsk5-m04',
+    index: 16,
+    code: 'HSK5-M04',
+    shortTitle: 'Đề 16 · HSK5-M04',
+    title: 'Đề thi thử HSK 5 · Mô phỏng 4 (HSK5-M04)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-m04.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 奖金、建筑、围绕、完美、摄影',
+  },
+  {
+    id: 'hsk5-m05',
+    index: 17,
+    code: 'HSK5-M05',
+    shortTitle: 'Đề 17 · HSK5-M05',
+    title: 'Đề thi thử HSK 5 · Mô phỏng 5 (HSK5-M05)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-m05.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 年轻、运动、设施、使、精彩',
+  },
+  {
+    id: 'hsk5-m06',
+    index: 18,
+    code: 'HSK5-M06',
+    shortTitle: 'Đề 18 · HSK5-M06',
+    title: 'Đề thi thử HSK 5 · Mô phỏng 6 (HSK5-M06)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-m06.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Dùng các từ và cấu trúc: 进步、提高、即使……也……、发展',
+  },
+  {
+    id: 'hsk5-m07',
+    index: 19,
+    code: 'HSK5-M07',
+    shortTitle: 'Đề 19 · HSK5-M07',
+    title: 'Đề thi thử HSK 5 · Mô phỏng 7 (HSK5-M07)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-m07.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 护照、找到了、来不及、帮忙、祝愿',
+  },
+  {
+    id: 'hsk5-m08',
+    index: 20,
+    code: 'HSK5-M08',
+    shortTitle: 'Đề 20 · HSK5-M08',
+    title: 'Đề thi thử HSK 5 · Mô phỏng 8 (HSK5-M08)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-m08.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 客户、谈判、利益、顺利、满意',
+  },
+  {
+    id: 'hsk5-m09',
+    index: 21,
+    code: 'HSK5-M09',
+    shortTitle: 'Đề 21 · HSK5-M09',
+    title: 'Đề thi thử HSK 5 · Mô phỏng 9 (HSK5-M09)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-m09.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 季度、早晚、人员、应聘、信心',
+  },
+  {
+    id: 'hsk5-m10',
+    index: 22,
+    code: 'HSK5-M10',
+    shortTitle: 'Đề 22 · HSK5-M10',
+    title: 'Đề thi thử HSK 5 · Mô phỏng 10 (HSK5-M10)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-m10.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 演出、顺利、以前、精彩、错过',
+  },
 ];
 
 const examCache = new Map<string, Hsk5Exam>();
@@ -156,8 +276,7 @@ export function getHsk5ExamSummaryById(id: string): Hsk5ExamSummary {
 }
 
 /**
- * Lazy-load each full 100-question Hanban exam chunk on demand
- * so the /hsk initial bundle remains fast across all 12 exams.
+ * Load the full exam only when selected, keeping it out of the initial /hsk bundle.
  */
 export async function loadHsk5ExamById(id: string): Promise<Hsk5Exam> {
   const cached = examCache.get(id);
@@ -200,6 +319,36 @@ export async function loadHsk5ExamById(id: string): Promise<Hsk5Exam> {
       break;
     case 'h51333':
       loaded = (await import('./hsk5H51333')).HSK5_H51333;
+      break;
+    case 'hsk5-m01':
+      loaded = (await import('./hsk5M01')).HSK5_M01_EXAM;
+      break;
+    case 'hsk5-m02':
+      loaded = (await import('./hsk5M02')).HSK5_M02_EXAM;
+      break;
+    case 'hsk5-m03':
+      loaded = (await import('./hsk5M03')).HSK5_M03_EXAM;
+      break;
+    case 'hsk5-m04':
+      loaded = (await import('./hsk5M04')).HSK5_M04_EXAM;
+      break;
+    case 'hsk5-m05':
+      loaded = (await import('./hsk5M05')).HSK5_M05_EXAM;
+      break;
+    case 'hsk5-m06':
+      loaded = (await import('./hsk5M06')).HSK5_M06_EXAM;
+      break;
+    case 'hsk5-m07':
+      loaded = (await import('./hsk5M07')).HSK5_M07_EXAM;
+      break;
+    case 'hsk5-m08':
+      loaded = (await import('./hsk5M08')).HSK5_M08_EXAM;
+      break;
+    case 'hsk5-m09':
+      loaded = (await import('./hsk5M09')).HSK5_M09_EXAM;
+      break;
+    case 'hsk5-m10':
+      loaded = (await import('./hsk5M10')).HSK5_M10_EXAM;
       break;
     default:
       loaded = (await import('./hsk5H51001')).HSK5_H51001;
