@@ -56,7 +56,15 @@ Chạy `npm run test:game` từ thư mục dự án để kiểm tra logic. Bộ
 
 ### Quy ước của bản web
 
-- Lưu theo tài khoản hoặc khách trên trình duyệt hiện tại. Xóa dữ liệu trang sẽ xóa tiến trình. Thời gian còn lại của câu hỏi được đặt lại khi mở phiên chơi mới.
+- Hồ sơ đăng nhập đồng bộ với tài khoản. Hồ sơ khách lưu trong trình duyệt. Mỗi lần chọn sai lưu lại thời gian đã dùng và giới hạn của câu đó. Hết giờ chỉ tính một lần, người chơi vẫn có thể sửa đáp án.
+- Mỗi lần sai hoặc hết giờ tốn 5 phút trong game. Với câu phải thử lại, mỗi giây suy nghĩ cộng thêm 2 phút. Khi tắt tính giờ, thời gian suy nghĩ không làm trễ ca. Ca bắt đầu lúc 09:30. Cứ trễ thêm 15 phút hoặc một phần của 15 phút sẽ mất 25 XP, tối đa 150 XP mỗi ca.
+- Trò chơi phạt ¥5 khi đi bộ vượt đèn đỏ, ¥20 khi đạp xe vượt đèn đỏ, ¥10 khi không giảm tốc trước trường hoặc đỗ sai. Mỗi tình huống lập một biên bản, phần còn thiếu trừ từ thu nhập kế tiếp. Sai lần ba khi khóa nhà hoặc xe làm mất tối đa ¥15 và giảm 10 điểm tâm trạng.
+- Từ ngày 2, trước khi bắt đầu buổi sáng, hãy ôn 3 từ đã gặp hôm trước. Thi lên C2, C3, C4 và C5 gồm lần lượt 2, 4, 6 và 8 từ đã học, sau đó là một tình huống nghề nghiệp.
+- Trong phòng tắm, chạm vào bàn chải rồi kem đánh răng trước khi đánh răng. Từ cấp 3 có thêm bài tìm đồ vật không hiện nhãn. Từ cấp 4 có thêm phòng khách và dụng cụ nấu ăn. Bữa sáng có bốn món tự chọn.
+- Chọn món hoặc danh sách trái cây, xem lại đồ cần mua, bấm Đi siêu thị rồi chọn phương tiện trên bản đồ. Dừng khi gặp đèn đỏ và chỉ qua đường khi đèn xanh. Tại siêu thị, chọn quầy, chạm món trên kệ, điều chỉnh số lượng rồi xác nhận. Giá trong ngày áp dụng cho cả dự toán, giỏ và thanh toán.
+- Tại quán nước và nhà hàng, chỉ món đã thanh toán mới được đánh dấu đã dùng trong ngày. Người chơi vẫn có thể gọi các món khác nếu đủ tiền.
+- Ngày đầu có 2 khách, mỗi ngày thêm 1 khách. Đơn đầu tiên là bánh. Các ca sau có thêm topping, mức đường, lượng đá và số ly. Chọn đúng ngay mỗi bước ghi đơn trong 10 giây và không dùng gợi ý sẽ nhận ¥2–5 tiền tip. Khi khách phàn nàn, hãy trả lời rồi sửa đơn. Bước sửa giữ thời gian đã dùng. Hóa đơn cuối ca thay đổi theo lượt, có thể kiểm tra lại trong bài luyện thu ngân.
+- Từ cấp 7 có thể nhập số tiền gửi theo đơn vị 0,1 tệ hoặc chọn Tất cả để chuyển phần còn lại sau dự phòng và danh sách mua sắm.
 - 10 cấp XP độc lập với 20 màn. Các bậc nghề C2 tới C5 cần lần lượt 2, 4, 7, 10 ca cùng XP nghề, uy tín, độ nhớ từ và tỷ lệ đúng ngay từ 65%. Thi sai có thể thi lại ngày tiếp theo.
 - Cửa hàng dùng ngưỡng uy tín 60 và 5 từ nghề nghiệp ở D3. Quỹ riêng chi cho thuê mặt bằng, trang trí, thiết bị và nguyên liệu. Có thể mở quán ở cấp 9 và bán từ cấp 10.
 - Đơn vị tiền nhỏ nhất là 0,1 tệ. Có thể trả dư và đếm tiền thối. Trong ca làm, két quán dùng cho bài tập trả lại tiền khách, tách khỏi tiền cá nhân.

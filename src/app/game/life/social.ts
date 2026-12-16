@@ -74,6 +74,10 @@ export function answerInvite(g: Game, a: string) {
       ? '那下次吧！ Để lần sau nhé!'
       : '下班后联系我。 Tan ca gọi tớ nhé.';
 }
+export function consumed(g: Game, name: string) {
+  const { consumed, tea, meal } = g.today;
+  return consumed.includes(name) || [tea, meal].some((item) => item.split(' · ')[0] === name);
+}
 export function order(g: Game, i: number) {
   const tea = g.at === 'tea',
     menu = tea ? teas : meals;
@@ -83,7 +87,7 @@ export function order(g: Game, i: number) {
     !menu[i] ||
     spending(g) < menu[i][1] ||
     g.queue.length ||
-    (tea ? g.today.tea : g.today.meal)
+    consumed(g, word(menu[i][0]).text)
   )
     return;
   const [name, price] = menu[i],

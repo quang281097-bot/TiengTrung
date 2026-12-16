@@ -1,9 +1,65 @@
+import { useState } from 'react';
 import Icon from '../../../components/ui/Icon';
+import { fieldNames, tipSeconds } from './counter';
+import { goods, unitPrice } from './kitchen';
 import { lines, place, stop } from './travel';
 import { change, notes, total } from './wallet';
 import { limit, money, rank, type Game } from './model';
 import { Product } from './Scene';
 import css from './Campaign.module.css';
+
+function Quantity({
+  item,
+  price,
+  disabled,
+  send,
+}: {
+  item: string;
+  price: number;
+  disabled: boolean;
+  send: (a: string) => void;
+}) {
+  const [amount, setAmount] = useState(1);
+  const { unit, name } = goods[item];
+  return (
+    <div className={css.quantity}>
+      <div className={css.heading}>
+        <Product name={item} />
+        <b>{name.replace('|', ' · ')}</b>
+        <strong>{money(price * amount)}</strong>
+      </div>
+      <div className={css.stepper}>
+        <button
+          type="button"
+          disabled={disabled || amount === 1}
+          aria-label="Giảm số lượng"
+          onClick={() => setAmount(amount - 1)}
+        >
+          −
+        </button>
+        <output>
+          {amount} {unit}
+        </output>
+        <button
+          type="button"
+          disabled={disabled || amount === 4}
+          aria-label="Tăng số lượng"
+          onClick={() => setAmount(amount + 1)}
+        >
+          +
+        </button>
+      </div>
+      <button
+        type="button"
+        className={css.primary}
+        disabled={disabled}
+        onClick={() => send(['', '一', '两', '三', '四'][amount] + unit)}
+      >
+        Thêm vào giỏ · {money(price * amount)}
+      </button>
+    </div>
+  );
+}
 
 export function Challenge({
   g,
@@ -30,13 +86,16 @@ export function Challenge({
     r = g.route,
     duration = limit(g, s);
   const help = a.hint || a.misses >= 2;
-  const stage = help ? 1 : rank(g, s);
+  const quiz = s.id.startsWith('quiz-') || s.id.startsWith('exam-word-') || s.id.startsWith('review-');
+  const stage = help ? 1 : quiz ? 3 : rank(g, s);
   const hidden = !help && !muted && (stage === 4 || s.cue === 'listen');
   const visual = !help && (s.cue === 'memory' || (stage === 7 && s.art === 'wake'));
   const percent = Math.max(0, 100 - (elapsed * 100) / duration);
   const till = s.effect === 'till';
   const cash = b && s.effect === 'pay';
   const amount = b && (cash ? b.tray : change(b.offered));
+  const quantity = s.shelf !== undefined && s.effect === 'cart';
+  const service = g.today.service;
   return (
     <section className={css.panel}>
       <div className={css.heading}>
@@ -50,6 +109,22 @@ export function Challenge({
           </button>
         </div>
       </div>
+      {s.customer && (
+        <div className={css.ticket}>
+          <b>
+            {s.ticket
+              ? fieldNames[s.ticket.field]
+              : s.effect === 'complaint'
+                ? 'Khách phàn nàn'
+                : s.register
+                  ? 'Thu ngân'
+                  : 'Pha chế'}
+          </b>
+          <span>
+            Đã phục vụ {service.completed}/{service.guests} · Tip {money(service.tips)}
+          </span>
+        </div>
+      )}
       <div className={css.dialogue}>
         {visual ? (
           <h2>{s.cue === 'memory' ? 'Bước tiếp theo là gì?' : 'Quan sát Nhất Tuyết'}</h2>
@@ -59,7 +134,7 @@ export function Challenge({
           <>
             <h2 lang="zh-CN">{s.prompt.text}</h2>
             {stage <= 2 && <span>{s.prompt.pinyin}</span>}
-            {(stage === 1 || s.id.startsWith('review-')) && <p>{s.prompt.vi}</p>}
+            {(quiz || stage === 1) && <p>{s.prompt.vi}</p>}
           </>
         )}
       </div>
@@ -69,8 +144,32 @@ export function Challenge({
           {r.mode === 'bus' ? lines[r.line].map(stop).join(' → ') : 'Đang ở ' + place(g.at).vi}
         </small>
       )}
-      {(s.id === 'find' || s.id.startsWith('tool-')) && (
-        <small>Chạm trực tiếp vào đồ vật trong phòng hoặc chọn bên dưới.</small>
+      {s.spots ? (
+        <small>Chạm vào hình đồ vật trong phòng để trả lời.</small>
+      ) : (
+        (s.id.startsWith('find') || s.id.startsWith('tool-')) && (
+          <small>Chạm trực tiếp vào đồ vật trong phòng hoặc chọn bên dưới.</small>
+        )
+      )}
+      {s.shelf !== undefined && !quantity && (
+        <b className={css.notice}>
+          {s.id.startsWith('aisle-')
+            ? 'Chạm quầy hàng cần đến trong siêu thị.'
+            : 'Chạm đúng món trên kệ rồi chọn số lượng.'}
+        </b>
+      )}
+      {s.ticket && !practice && !service.mistaken && !service.slow && !a.hint && !a.late && (
+        <small>
+          {elapsed <= tipSeconds
+            ? 'Đúng ngay trong ' + Math.ceil(tipSeconds - elapsed) + ' giây nữa để nhận tip.'
+            : 'Đã quá thời gian nhận tip cho đơn này.'}
+        </small>
+      )}
+      {(s.id === 'lock' || s.id === 'lock-bike') && (
+        <small>Sai 3 lần có thể mất trộm. Hãy khóa cẩn thận.</small>
+      )}
+      {g.today.lostXp > 0 && (s.id === 'late' || s.id === 'greet') && (
+        <b className={css.error}>Vào ca sau 09:30 · −{g.today.lostXp} XP</b>
       )}
       {s.id === 'order-out' && <b>Đã chọn · {s.clue}</b>}
       {help && (
@@ -87,7 +186,13 @@ export function Challenge({
         <div>
           <i style={{ width: (practice ? 100 : percent) + '%' }} />
         </div>
-        <small>{practice ? 'Luyện tập' : Math.max(0, Math.ceil(duration - elapsed)) + 's'}</small>
+        <small>
+          {practice
+            ? 'Luyện tập'
+            : a.late
+              ? 'Hết giờ · Thử tiếp'
+              : Math.max(0, Math.ceil(duration - elapsed)) + 's'}
+        </small>
       </div>
       {b && amount && (
         <>
@@ -117,6 +222,7 @@ export function Challenge({
                 {money(n)} × {g.today.till[n]}
               </b>
             ))}
+          <strong>Đã lấy {money(total(g.today.till))}</strong>
         </div>
       )}
       {(cash || till) && (
@@ -136,29 +242,39 @@ export function Challenge({
           </button>
         </>
       )}
-      <div
-        className={css.answers}
-        data-many={s.choices.length > 4}
-        data-long={s.choices.some((c) => c.text.length > 8)}
-      >
-        {s.choices.map((c, i) => (
-          <button
-            type="button"
-            key={c.text}
-            disabled={busy}
-            data-guide={help && s.answer === c.text && !s.free}
-            onClick={() => send(c.text)}
+      {quantity ? (
+        <Quantity key={s.id} item={s.value!} price={unitPrice(s.value!, g)} disabled={busy} send={send} />
+      ) : (
+        s.shelf === undefined &&
+        !s.spots && (
+          <div
+            className={css.answers}
+            data-menu={!!s.ticket || s.effect === 'breakfast'}
+            data-many={s.choices.length > 4}
+            data-long={s.choices.some((c) => c.text.length > 8)}
           >
-            <span className={css.key}>{String.fromCharCode(65 + i)}</span>
-            <Product name={c.text} />
-            <span>
-              <strong lang="zh-CN">{c.text}</strong>
-              {stage <= 2 && <small>{c.pinyin}</small>}
-              {stage === 1 && <b>{c.vi}</b>}
-            </span>
-          </button>
-        ))}
-      </div>
+            {s.choices.map((c, i) => (
+              <button
+                type="button"
+                key={c.text}
+                disabled={busy}
+                data-guide={help && s.answer === c.text && !s.free}
+                onClick={() => send(c.text)}
+              >
+                {!s.ticket && s.effect !== 'breakfast' && (
+                  <span className={css.key}>{String.fromCharCode(65 + i)}</span>
+                )}
+                {!quiz && <Product name={c.text} />}
+                <span>
+                  <strong lang="zh-CN">{c.text}</strong>
+                  {stage <= 2 && <small>{c.pinyin}</small>}
+                  {stage === 1 && <b>{c.vi}</b>}
+                </span>
+              </button>
+            ))}
+          </div>
+        )
+      )}
       {s.free && <small>Chọn theo sở thích của bạn.</small>}
     </section>
   );

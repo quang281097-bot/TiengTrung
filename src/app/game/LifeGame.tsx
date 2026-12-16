@@ -336,8 +336,8 @@ export default function LifeGame({ isAdmin, onExit }: { isAdmin: boolean; onExit
                     <Fragment key={action}>
                       <option value={action}>{time} · {actions[action].vi}</option>
                       {action === 'shop' && <>
-                        <option value="list">Đi chợ · Danh sách cần mua</option>
-                        <option value="market">Đi chợ · Quầy trái cây</option>
+                        <option value="list">Đi siêu thị · Danh sách cần mua</option>
+                        <option value="market">Đi siêu thị · Quầy trái cây</option>
                       </>}
                     </Fragment>
                   ))}

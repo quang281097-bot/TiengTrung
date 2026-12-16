@@ -14,14 +14,17 @@ export const rooms: Partial<Record<Room, string[]>> = {
     '台灯|Đèn bàn',
   ],
   bathroom: [
-    '牙刷|Bàn chải',
+    '牙刷|Bàn chải đánh răng',
     '牙膏|Kem đánh răng',
     '毛巾|Khăn',
     '镜子|Gương',
     '洗手池|Bồn rửa mặt',
-    '肥皂|Xà phòng',
-    '洗发水|Dầu gội',
-    '梳子|Lược',
+    '沐浴露|Sữa tắm',
+    '洗发水|Dầu gội đầu',
+    '护发素|Dầu xả',
+    '浴缸|Bồn tắm',
+    '花洒|Vòi hoa sen',
+    '浴球|Bông tắm',
   ],
   kitchen: [
     '冰箱|Tủ lạnh',
@@ -97,6 +100,7 @@ function wake(g: Game) {
 export function morning(g: Game) {
   const lv = level(g);
   g.today = daily();
+  g.today.priceRound = g.day - 1;
   g.report = false;
   g.weather = g.day === 1 ? 0 : pick(g, 6);
   g.time = g.weather === 5 ? 465 : 390;
@@ -106,9 +110,6 @@ export function morning(g: Game) {
     routine('wash', '我要洗脸。|Mình muốn rửa mặt.'),
   ];
   g.queue = [first];
-  if (g.words['起床']?.stage === 8) {
-    g.queue.push(...bathroom.map((s) => ({ ...s, type: 'sequence' as const, cue: 'memory' as const })));
-  }
   g.queue.push(
     routine('alarm', '闹钟太吵了。|Chuông báo thức ồn quá!'),
     step(
@@ -123,17 +124,32 @@ export function morning(g: Game) {
     routine('curtains', '房间里太暗了。|Trong phòng tối quá.'),
   );
   const objects = rooms.bathroom!;
-  const target = objects[(g.day - 1) % objects.length];
-  g.queue.push(
+  const find = (id: string, target: string) =>
     step(
-      'find',
-      '请找' + word(target).text + '。|Hãy tìm ' + word(target).vi.toLowerCase() + '.',
+      id,
+      '请拿' + word(target).text + '。|Hãy lấy ' + word(target).vi.toLowerCase() + '.',
       target,
-      objects.filter((o) => o !== target).slice(0, 3),
-      { room: 'bathroom', art: 'brush', type: 'object' },
-    ),
+      objects.filter((o) => o !== target),
+      { room: 'bathroom', art: 'brush', type: 'object', spots: true },
+    );
+  const memory = g.words['起床']?.stage === 8;
+  g.queue.push(
+    find('find', objects[0]),
+    find('find-paste', objects[1]),
+    ...bathroom.map((s) => (memory ? { ...s, type: 'sequence' as const, cue: 'memory' as const } : s)),
   );
-  if (g.words['起床']?.stage !== 8) g.queue.push(...bathroom);
+  if (lv >= 3) {
+    const target = objects[2 + ((g.day - 1) % (objects.length - 2))];
+    g.queue.push(
+      step(
+        'find-bath',
+        '请找' + word(target).text + '。|Hãy tìm ' + word(target).vi.toLowerCase() + '.',
+        target,
+        objects.filter((o) => o !== target),
+        { room: 'bathroom', art: 'wash', type: 'object', spots: true },
+      ),
+    );
+  }
   if (lv >= 3)
     g.queue.push(
       step(
@@ -150,10 +166,16 @@ export function morning(g: Game) {
       '头发有点儿乱。|Tóc hơi rối rồi.',
       '梳头|Chải tóc',
       ['穿鞋|Đi giày', '洗碗|Rửa bát', '喝茶|Uống trà'],
-      { room: 'bathroom', art: 'wash' },
+      { room: 'bedroom', art: 'change' },
     ),
     routine('change'),
-    { ...routine('breakfast', '我有点儿饿了。|Mình hơi đói rồi.'), effect: 'breakfast' },
+    step(
+      'breakfast',
+      '今天早饭想吃什么？|Sáng nay bạn muốn ăn gì?',
+      '煎鸡蛋|Trứng ốp la',
+      ['鸡蛋面|Mì trứng', '饺子|Sủi cảo', '蛋炒饭|Cơm rang trứng'],
+      { room: 'kitchen', art: 'breakfast', type: 'order', free: true, effect: 'breakfast' },
+    ),
   );
   if (lv >= 4) {
     const chores = [
@@ -171,6 +193,7 @@ export function morning(g: Game) {
         '别忘了' + word(task).text + '。|Đừng quên ' + word(task).vi.toLowerCase() + '.',
         task,
         chores.filter((t) => t !== task).slice(0, 3),
+        { room: task.startsWith('洗碗') ? 'kitchen' : 'living' },
       ),
     );
   }
@@ -183,7 +206,20 @@ export function morning(g: Game) {
       }),
     );
   }
-  if (lv >= 2)
+  if (lv >= 4) {
+    const options = rooms.living!;
+    const target = options[(g.day - 1) % options.length];
+    g.queue.push(
+      step(
+        'living-object',
+        '请找' + word(target).text + '。|Tìm ' + word(target).vi.toLowerCase() + ' trong phòng khách.',
+        target,
+        options.filter((item) => item !== target).slice(0, 3),
+        { room: 'living', type: 'object', spots: true },
+      ),
+    );
+  }
+  if (lv >= 2 || g.day === 1)
     g.queue.push(
       step('leave', '我要出门了。|Mình sắp ra ngoài.', '出门|Ra ngoài', ['睡觉|Đi ngủ', '坐下|Ngồi xuống']),
       step('lock', '别忘了锁门。|Đừng quên khóa cửa.', '锁门|Khóa cửa', ['开门|Mở cửa', '开窗|Mở cửa sổ']),

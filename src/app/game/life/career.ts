@@ -1,4 +1,5 @@
 import { addTime, clamp, level, money, pick, step, word, type Game, type Step } from './model';
+import { counterOrder, guestCount } from './counter';
 import { receive } from './wallet';
 
 export const jobs = [
@@ -66,6 +67,8 @@ export function brew(i: number, cold: boolean, sweet: boolean) {
     { ...manager, art: 'cook', speaker: '小李' },
   );
 }
+export const shiftTime = 570;
+
 export function shift(g: Game) {
   if (g.at !== 'cafe' || g.today.paid || g.career === 6 || level(g) < 2 || g.queue.length) return;
   const d = g.today,
@@ -81,7 +84,14 @@ export function shift(g: Game) {
       manager,
     ),
   );
-  if (g.time > 570)
+  if (g.time > shiftTime) {
+    const minutes = g.time - shiftTime;
+    const penalty = Math.min(g.xp, 150, 25 * Math.ceil(minutes / 15));
+    g.xp -= penalty;
+    d.xp -= penalty;
+    d.lostXp = penalty;
+    g.feedback = 'Vào ca trễ ' + minutes + ' phút · −' + penalty + ' XP';
+    d.incidents.push(g.feedback);
     g.queue.push(
       step(
         'late',
@@ -91,6 +101,7 @@ export function shift(g: Game) {
         manager,
       ),
     );
+  }
   const tasks = [chores[0], chores[1], chores[2], chores[3 + pick(g, 2)], chores[5]];
   for (const t of tasks)
     g.queue.push(
@@ -102,97 +113,11 @@ export function shift(g: Game) {
         { ...manager, type: 'action' },
       ),
     );
-  if (c >= 2) {
-    const i = c === 2 ? 0 : pick(g, drinks.length),
-      cold = i !== 7 && i !== 2,
-      sweet = i !== 6 && i !== 7;
-    const count = c >= 4 ? 2 : 1;
-    const drink = word(drinks[i]);
-    g.today.servedDrink = drink.text;
-    const order =
-      '我要' +
-      (count === 1 ? '一' : '两') +
-      '杯' +
-      (cold ? '冰' : '热') +
-      drink.text +
-      (sweet ? '，少糖' : '，不加糖') +
-      '。|Tôi muốn ' +
-      count +
-      ' cốc ' +
-      drink.vi +
-      ' ' +
-      (cold ? 'lạnh' : 'nóng') +
-      (sweet ? ', ít đường.' : ', không đường.');
-    const opts: Partial<Step> = { ...manager, speaker: '林先生', type: 'order', clue: word(order).vi };
-    g.queue.push(
-      step(
-        'welcome',
-        '你好！|Chào bạn!',
-        '欢迎光临！|Chào mừng quý khách!',
-        ['再见！|Tạm biệt!', '我下班了。|Tôi tan ca rồi.'],
-        { ...opts, type: 'talk' },
-      ),
-      step('order', order, drinks[i], drinks.filter((t) => t !== drinks[i]).slice(0, 3), opts),
-      step('ice', order, cold ? '冰的|Lạnh' : '热的|Nóng', [cold ? '热的|Nóng' : '冰的|Lạnh'], opts),
-      step(
-        'sugar',
-        order,
-        sweet ? '少糖|Ít đường' : '无糖|Không đường',
-        [sweet ? '无糖|Không đường' : '少糖|Ít đường', '全糖|Đủ đường'],
-        opts,
-      ),
-      step(
-        'cups',
-        order,
-        count === 1 ? '一杯|Một cốc' : '两杯|Hai cốc',
-        [count === 1 ? '两杯|Hai cốc' : '一杯|Một cốc', '三杯|Ba cốc'],
-        { ...opts, type: 'quantity' },
-      ),
-    );
-    if (c >= 3) {
-      for (let cup = 1; cup <= count; cup++)
-        g.queue.push(
-          ...brew(i, cold, sweet).map((s) => ({
-            ...s,
-            id: s.id + '-' + cup,
-            speaker: '小李 · ' + drink.text + ' ' + cup + '/' + count,
-          })),
-        );
-      g.queue.push(
-        step(
-          'serve',
-          '这是我的吗？|Đồ của tôi phải không?',
-          '这是您的' + drink.text + '。|Đây là ' + drink.vi + ' của anh.',
-          ['请明天来。|Mai hãy đến.', '我不喝。|Tôi không uống.'],
-          opts,
-        ),
-        step(
-          'total',
-          '一份二十八元，一份十六元，一份十八元。一共多少钱？|Đơn tiếp theo gồm ¥28 + ¥16 + ¥18. Tổng bao nhiêu?',
-          '六十二元|¥62',
-          ['六十元|¥60', '五十二元|¥52', '七十二元|¥72'],
-          { ...opts, type: 'pay' },
-        ),
-        step(
-          'till',
-          '一共六十二元，给你一百元。|Tổng ¥62. Khách đưa ¥100. Lấy tiền thối từ két của quán.',
-          '找钱|Trả lại tiền',
-          [],
-          { ...opts, type: 'pay', effect: 'till', clue: 'Chọn ¥20 + ¥10 + ¥5 và 3 tờ ¥1.' },
-        ),
-        step(
-          'refund',
-          '给你一百元。|Khách đưa ¥100. Cần trả lại bao nhiêu cho đơn ¥62?',
-          '找您三十八元。|Trả lại anh ¥38.',
-          ['找您三十元。|Trả ¥30.', '找您四十八元。|Trả ¥48.'],
-          { ...opts, type: 'pay' },
-        ),
-      );
-    }
-  }
+  d.service.guests = guestCount(g);
+  g.queue.push(...counterOrder(g));
   if (c >= 4) {
     const incident = [
-      ['我点的不是这个。|Tôi không gọi món này.', '对不起，我给您重做。|Xin lỗi, tôi sẽ làm lại.'],
+      ['纸杯用完了。|Hết cốc giấy rồi.', '我去拿纸杯。|Tôi đi lấy cốc giấy.'],
       ['我的手机不见了。|Tôi mất điện thoại.', '我帮您找找。|Tôi tìm giúp anh.'],
       ['牛奶用完了。|Hết sữa rồi.', '请补充牛奶。|Hãy bổ sung sữa.'],
     ][pick(g, 3)];
@@ -242,23 +167,42 @@ export function finishShift(g: Game) {
   g.shifts++;
   g.served += served;
   g.accurate += accurate;
-  const rate = accurate / served,
-    tip = rate >= 0.9 ? 200 : rate >= 0.7 ? 100 : 0;
-  const pay = wages[g.career - 1] + tip;
+  const rate = accurate / served;
+  const pay = wages[g.career - 1];
   receive(g, 'Ca ' + g.shifts, pay);
   g.rep = clamp(g.rep + (rate >= 0.7 ? 6 : 2));
   g.energy = clamp(g.energy - 30);
   g.fullness = clamp(g.fullness - 40);
   addTime(g, 420);
   g.friends['王店长'] = (g.friends['王店长'] || 0) + 2;
+  const stats = d.service;
   g.feedback =
     '辛苦了！ Lương ' +
-    money(pay - tip) +
-    ' · thưởng ' +
-    money(tip) +
-    ' · đúng ngay ' +
-    accurate +
-    '/' +
-    served;
+    money(pay) +
+    ' · Tip ' +
+    money(stats.tips) +
+    ' · ' +
+    stats.completed +
+    ' khách · ' +
+    stats.first +
+    ' đơn đúng ngay · ' +
+    stats.complaints +
+    ' phàn nàn' +
+    (d.lostXp ? ' · Trễ ca −' + d.lostXp + ' XP' : '');
   g.history.push('Ngày ' + g.day + ' · ' + g.feedback);
+}
+
+export function prepareDrink(g: Game, s: Step) {
+  if (g.career < 3 || !s.drink) return;
+  const { name, count, extras } = s.drink;
+  const i = drinks.findIndex((t) => word(t).text === name);
+  if (i < 0) return;
+  const steps = ['拿杯子|Lấy cốc', ...recipes[i], ...extras, '递给客人|Đưa cho khách'];
+  const brewSteps = sequence('brew-' + i + '-', steps, {
+    ...manager,
+    customer: s.customer,
+    speaker: name + ' × ' + count,
+    art: 'cook',
+  });
+  g.queue.unshift(...brewSteps);
 }

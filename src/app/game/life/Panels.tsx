@@ -37,7 +37,7 @@ function objective(g: Game) {
     return g.at === 'cafe' ? 'Chào quản lý và bắt đầu ca làm.' : 'Mở bản đồ và đi đến quán cà phê làm việc.';
   if (g.at !== 'home') return 'Về nhà nghỉ ngơi hoặc chọn một điểm đến khác.';
   if (!d.shopping && !d.cooking && lv >= 3)
-    return 'Lập danh sách để đi chợ hoặc chọn đi ngủ để sang ngày mới.';
+    return 'Lập danh sách để đi siêu thị hoặc chọn đi ngủ để sang ngày mới.';
   return 'Đi ngủ để xem tổng kết và bắt đầu ngày mới.';
 }
 export function Xp({ g }: { g: Game }) {
@@ -87,6 +87,86 @@ export function Inventory({ items, say }: { items: Counts; say: Props['say'] }) 
     </div>
   );
 }
+function Transfer({ g, send }: Pick<Props, 'g' | 'send'>) {
+  const [input, setInput] = useState('');
+  const max = spending(g);
+  const amount = /^\d+(?:[.,]\d)?$/.test(input) ? Math.round(Number(input.replace(',', '.')) * 10) : 0;
+  const valid = amount > 0 && amount <= max;
+  return (
+    <form
+      className={css.quantity}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (valid) send('save:' + amount);
+      }}
+    >
+      <p>
+        Đã gửi {money(g.fund)} / ¥10.000. Có thể gửi thêm <b>{money(max)}</b> sau khi giữ tiền dự phòng và mua
+        sắm.
+      </p>
+      <label htmlFor="save-amount">Số tiền muốn gửi (¥)</label>
+      <div className={css.amount}>
+        <input
+          id="save-amount"
+          inputMode="decimal"
+          placeholder="Ví dụ 235,5"
+          value={input}
+          aria-invalid={!!input && !valid}
+          onChange={(e) => setInput(e.target.value.trim())}
+        />
+        <button type="button" disabled={!max} onClick={() => setInput(String(max / 10))}>
+          Tất cả
+        </button>
+      </div>
+      {input && !valid && (
+        <small role="alert">
+          {amount > max ? 'Vượt số dư có thể gửi.' : 'Nhập số dương, tối đa một chữ số sau dấu phẩy.'}
+        </small>
+      )}
+      <button type="submit" className={css.primary} disabled={!valid}>
+        {valid ? 'Gửi ' + money(amount) : 'Gửi vào quỹ'}
+      </button>
+    </form>
+  );
+}
+function ShiftReport({ g }: { g: Game }) {
+  const d = g.today,
+    stat = d.service;
+  if (!d.paid || !stat.guests) return null;
+  const wage = g.transactions.find((t) => t.day === g.day && t.label === 'Ca ' + g.shifts)?.sum || 0;
+  return (
+    <section className={css.shiftReport} aria-label="Tổng kết ca">
+      <h3>
+        Tổng kết ca {g.shifts} · {stat.completed} khách
+      </h3>
+      <Row>
+        <span>
+          Đúng ngay {stat.first}/{stat.completed}
+        </span>
+        <span>Phàn nàn {stat.complaints}</span>
+      </Row>
+      <p>
+        Lương {money(wage)} · {stat.tipped} khách tip {money(stat.tips)}
+      </p>
+      <b>
+        Thu nhập {money(wage + stat.tips)}
+        {d.lostXp > 0 && ' · Đi trễ −' + d.lostXp + ' XP'}
+      </b>
+    </section>
+  );
+}
+function Incidents({ g }: { g: Game }) {
+  return (
+    <>
+      {g.today.incidents.map((note, index) => (
+        <p className={css.error} key={index}>
+          {note}
+        </p>
+      ))}
+      {!!g.unpaidFines && <p>Tiền phạt chờ khấu trừ vào thu nhập · {money(g.unpaidFines)}</p>}
+    </>
+  );
+}
 export function Hub({
   g,
   send,
@@ -101,7 +181,7 @@ export function Hub({
     shop = g.at === 'market',
     list = Object.keys(g.list).length > 0;
   const items = menu.filter((c) =>
-    view === 'map'
+    view === 'map' || view === 'shopping'
       ? false
       : dest
         ? c.key.startsWith(dest + ':')
@@ -116,32 +196,67 @@ export function Hub({
     lv = level(g);
   const info = dest
     ? 'Đến ' + place(dest).vi
-    : view === 'recipes'
-      ? 'Chọn món hoặc trái cây'
-      : view === 'map'
-        ? 'Chọn điểm đến'
-        : view === 'fund'
-          ? 'Quỹ khởi nghiệp'
-          : at.vi;
+    : view === 'shopping'
+      ? dish
+        ? word(dish[1]).vi
+        : 'Danh sách trái cây'
+      : view === 'recipes'
+        ? 'Chọn món hoặc trái cây'
+        : view === 'map'
+          ? 'Chọn điểm đến'
+          : view === 'fund'
+            ? 'Quỹ khởi nghiệp'
+            : at.vi;
   return (
     <section className={css.panel}>
       <div className={css.heading}>
         <h2>{info}</h2>
         {view ? (
-          <button type="button" onClick={() => setView(dest ? 'map' : '')}>
+          <button
+            type="button"
+            onClick={() =>
+              setView(
+                view === 'shopping'
+                  ? 'recipes'
+                  : dest === 'market' && home && list
+                    ? 'shopping'
+                    : dest
+                      ? 'map'
+                      : '',
+              )
+            }
+          >
             <Icon name="arrow-left" /> Trở lại
           </button>
         ) : (
           <span lang="zh-CN">{at.text}</span>
         )}
       </div>
-      {g.feedback && (
+      {g.feedback && !(g.today.paid && g.feedback.startsWith('辛苦了')) && (
         <p className={css.notice} role="status">
           {g.feedback}
         </p>
       )}
       {view === 'map' && <p>Chạm vào biển tên trên bản đồ. Nhất Tuyết đang ở {at.vi.toLowerCase()}.</p>}
       {dest && <p>Chọn phương tiện để xuất phát từ {at.vi.toLowerCase()}.</p>}
+      {view === 'shopping' && (
+        <>
+          {list ? (
+            <>
+              <b>Cần mua · {money(cost(g.list, g))}</b>
+              <Inventory items={g.list} say={say} />
+              <button type="button" className={css.primary} onClick={() => setView('go:market')}>
+                去超市 · Đi siêu thị <Icon name="arrow-right" />
+              </button>
+            </>
+          ) : (
+            <p>Đã có đủ nguyên liệu trong tủ lạnh.</p>
+          )}
+          <button type="button" onClick={() => setView('')}>
+            Về nhà
+          </button>
+        </>
+      )}
       {view === 'recipes' && (
         <>
           <p>Tủ lạnh · Bếp K{skill(g.cooking)}</p>
@@ -151,6 +266,7 @@ export function Hub({
       )}
       {!view && (
         <>
+          {g.at === 'cafe' && <ShiftReport g={g} />}
           <p className={css.objective}>
             <Icon name="target" size={18} />
             {objective(g)}
@@ -166,8 +282,13 @@ export function Hub({
           )}
           {list && (
             <>
-              <b>Cần mua · {money(cost(g.list))}</b>
+              <b>Cần mua · {money(cost(g.list, g))}</b>
               <Inventory items={g.list} say={say} />
+              {home && (
+                <button type="button" onClick={() => setView('go:market')}>
+                  去超市 · Đi siêu thị
+                </button>
+              )}
             </>
           )}
           {shop && !list && !g.today.shopping && <p>Về nhà để kiểm tra tủ lạnh và lập danh sách mua.</p>}
@@ -191,11 +312,7 @@ export function Hub({
           )}
         </>
       )}
-      {view === 'fund' && (
-        <p>
-          Đã gửi {money(g.fund)} / ¥10.000. Có thể gửi thêm {money(spending(g))} từ ví.
-        </p>
-      )}
+      {view === 'fund' && <Transfer g={g} send={send} />}
       <div className={css.options}>
         {!view && home && (
           <>
@@ -210,7 +327,13 @@ export function Hub({
           </>
         )}
         {items.map((c) => (
-          <button type="button" key={c.key} disabled={!!c.disabled} onClick={() => send(c.key)}>
+          <button
+            type="button"
+            key={c.key}
+            data-drink={g.at === 'tea' && c.key.startsWith('order:')}
+            disabled={!!c.disabled}
+            onClick={() => send(c.key)}
+          >
             {c.note && <Product name={c.note.split(' · ')[0]} />}
             {c.label}
             <small>{c.disabled || c.note}</small>
@@ -234,7 +357,10 @@ export function Summary({ g, send, show }: { g: Game; send: Props['send']; show:
       </h2>
       <Xp g={g} />
       <Row>
-        <b>+{d.xp} XP</b>
+        <b>
+          {d.xp >= 0 ? '+' : ''}
+          {d.xp} XP
+        </b>
         <span>+{d.work} XP nghề</span>
         <span>Chuỗi {d.best}</span>
       </Row>
@@ -246,6 +372,9 @@ export function Summary({ g, send, show }: { g: Game; send: Props['send']; show:
         <span>Hết giờ {d.late}</span>
         <span>Lạc {d.turns}</span>
       </Row>
+      <ShiftReport g={g} />
+      {d.delay > 0 && <small>Thời gian mất do thử lại · {d.delay} phút</small>}
+      <Incidents g={g} />
       <p>
         Từ mới {d.fresh} · Thành thạo {d.mastered} · Bếp {d.rating || '–'}/5
       </p>
@@ -262,7 +391,7 @@ export function Summary({ g, send, show }: { g: Game; send: Props['send']; show:
         </button>
       )}
       <button type="button" className={css.primary} onClick={() => send('tomorrow')}>
-        Ngày tiếp theo <Icon name="arrow-right" />
+        Ngày tiếp theo · Ôn 3 từ <Icon name="arrow-right" />
       </button>
     </section>
   );
@@ -404,9 +533,10 @@ export function Drawer({ g, panel, close, say }: { panel: Panel; close: () => vo
                 </span>
               ))}
             </Row>
-            <b>Danh sách · {money(cost(g.list))}</b>
+            <Incidents g={g} />
+            <b>Danh sách · {money(cost(g.list, g))}</b>
             <Inventory items={g.list} say={say} />
-            <b>Giỏ hàng · {money(cost(g.cart))}</b>
+            <b>Giỏ hàng · {money(cost(g.cart, g))}</b>
             <Inventory items={g.cart} say={say} />
             <b>Tủ lạnh</b>
             <Inventory items={g.fridge} say={say} />

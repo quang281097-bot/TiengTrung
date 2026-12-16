@@ -10,10 +10,11 @@ import {
   sale,
   startup,
 } from './business';
-import { finishShift, jobs, shift, wages } from './career';
+import { finishShift, jobs, prepareDrink, shift, wages } from './career';
+import { changeDue, complain, fillTicket, guestCount } from './counter';
 import { morning, sleep } from './home';
 import { cook, cost, dishes, eat, missing, plan, recipe, shop } from './kitchen';
-import { miss, reward } from './learning';
+import { miss, reward, vocabularyQuiz } from './learning';
 import {
   addTime,
   attempt,
@@ -29,8 +30,8 @@ import {
   type Step,
 } from './model';
 import { charge, deposit, settle, spending, tender, ticketBudget, validTray } from './payment';
-import { invite, meals, order, respond, teas } from './social';
-import { busChoice, depart, lineFor, locations, move, recover } from './travel';
+import { consumed, invite, meals, order, respond, teas } from './social';
+import { busChoice, crossing, depart, lineFor, locations, move, onUnsafeChoice, recover } from './travel';
 import { notes, total } from './wallet';
 import { sceneNumber } from './scenes';
 
@@ -51,6 +52,11 @@ export function commands(g: Game): Command[] {
             .reduce((sum, t) => sum - t.sum, 0);
           p.reserve = level(p) >= 7 ? Math.max(1000, essentials) : 1000;
           morning(p);
+          const quiz = vocabularyQuiz(p, false);
+          p.queue = [
+            ...quiz,
+            ...p.queue.filter((s) => !s.id.startsWith('review-') || !quiz.some((q) => q.answer === s.answer)),
+          ];
         },
       },
     ];
@@ -81,7 +87,7 @@ export function commands(g: Game): Command[] {
           'plan:' + i,
           word(name).vi,
           (p) => plan(p, i),
-          word(name).text + ' · ' + money(cost(missing(g, needs))),
+          word(name).text + ' · ' + money(cost(missing(g, needs), g)),
           lock(3) || (skill(g.cooking) < k ? 'Cần bếp K' + k : ''),
         ),
       );
@@ -122,23 +128,35 @@ export function commands(g: Game): Command[] {
       'shift',
       'Vào ca',
       shift,
-      word(jobs[g.career - 1]).vi + ' · ' + money(wages[g.career - 1]),
+      '09:30 · ' +
+        word(jobs[g.career - 1]).vi +
+        ' · ' +
+        money(wages[g.career - 1]) +
+        ' · ' +
+        guestCount(g) +
+        ' khách',
       d.paid ? 'Đã nhận lương' : g.energy < 25 ? 'Nghỉ ngơi trước ca' : '',
     );
     if (g.career < 5)
-      add('exam', 'Thi thăng chức', exam, 'Lên C' + (g.career + 1), d.exam ? 'Đã thi hôm nay' : promotion(g));
+      add(
+        'exam',
+        'Thi thăng chức',
+        exam,
+        'Lên C' + (g.career + 1) + ' · ' + 2 * g.career + ' từ và 1 tình huống',
+        d.exam ? 'Đã thi hôm nay' : promotion(g),
+      );
   }
   if (g.at === 'market')
     add(
       'shop',
       'Đi mua sắm',
       shop,
-      '购物 · ' + money(cost(g.list)),
+      '购物 · ' + money(cost(g.list, g)),
       d.shopping
         ? 'Đã mua hôm nay'
         : !Object.keys(g.list).length
           ? 'Về nhà lập danh sách'
-          : total(g.wallet) < cost(g.list)
+          : total(g.wallet) < cost(g.list, g)
             ? 'Không đủ tiền'
             : '',
     );
@@ -150,7 +168,7 @@ export function commands(g: Game): Command[] {
         word(name).vi,
         (p) => order(p, i),
         word(name).text + ' · ' + money(price),
-        (tea ? d.tea : d.meal) ? 'Đã dùng hôm nay' : price > funds ? 'Vượt ngân sách' : '',
+        consumed(g, word(name).text) ? 'Đã dùng hôm nay' : price > funds ? 'Vượt ngân sách' : '',
       ),
     );
   }
@@ -198,8 +216,10 @@ export function commands(g: Game): Command[] {
 function complete(g: Game, s: Step, a: string) {
   switch (s.effect) {
     case 'breakfast':
+      g.today.breakfast = a;
       g.fullness = 100;
       g.energy = 100;
+      g.feedback = '早餐 · ' + a + ' · No 100';
       break;
     case 'sleep':
       g.report = true;
@@ -213,6 +233,7 @@ function complete(g: Game, s: Step, a: string) {
       break;
     case 'move':
       move(g, a, true);
+      crossing(g);
       break;
     case 'lost':
       recover(g, a);
@@ -225,6 +246,13 @@ function complete(g: Game, s: Step, a: string) {
       break;
     case 'shift':
       finishShift(g);
+      break;
+    case 'counter':
+      if (s.ticket?.last) prepareDrink(g, s);
+      break;
+    case 'complaint':
+      g.attempt = s.resume || attempt();
+      g.feedback = 'Đã xin lỗi khách. Hãy sửa đơn vừa rồi.';
       break;
     case 'exam':
       promote(g);
@@ -242,7 +270,7 @@ function complete(g: Game, s: Step, a: string) {
       g.cart[s.value!] = g.list[s.value!];
       break;
     case 'checkout':
-      charge(g, 'groceries', cost(g.cart), '购物');
+      charge(g, 'groceries', cost(g.cart, g), '购物');
       break;
     case 'pay':
       tender(g);
@@ -270,8 +298,9 @@ function complete(g: Game, s: Step, a: string) {
       respond(g, s, a);
   }
 }
-export function play(state: Game, rev: number, input: string, elapsed = 0): Game {
-  const g = advance(state, rev, input, elapsed);
+export function play(state: Game, rev: number, input: string, elapsed = 0, timed = true): Game {
+  if (!Number.isFinite(elapsed) || elapsed < 0 || (!timed && input === '@timeout')) return state;
+  const g = advance(state, rev, input, elapsed, timed);
   if (g !== state) {
     const next = g.queue[0];
     if (next && next.id !== state.queue[0]?.id && next.id !== 'wake') {
@@ -286,18 +315,26 @@ export function play(state: Game, rev: number, input: string, elapsed = 0): Game
   }
   return g;
 }
-function advance(state: Game, rev: number, input: string, elapsed: number): Game {
+function advance(state: Game, rev: number, input: string, activeTime: number, timed: boolean): Game {
   if (state.rev !== rev) return state;
   const g = structuredClone(state);
   const s = g.queue[0];
   g.rev++;
   g.feedback = '';
   if (!s) {
+    if (!g.report && /^save:[1-9]\d*$/.test(input)) {
+      const amount = Number(input.slice(5));
+      if (level(g) < 7 || !Number.isSafeInteger(amount) || amount > spending(g)) return state;
+      invest(g, amount);
+      return g;
+    }
     const cmd = commands(g).find((c) => c.key === input);
     if (!cmd || cmd.disabled) return state;
     cmd.run(g);
     return g;
   }
+  const elapsed = Math.max(timed ? activeTime : 0, g.attempt.elapsed);
+  if (input === '@timeout' && g.attempt.late) return state;
   if (input === '@hint') {
     g.attempt.hint = true;
     return g;
@@ -312,7 +349,7 @@ function advance(state: Game, rev: number, input: string, elapsed: number): Game
       if (notes.includes(n) && (g.today.till[n] || 0) < 10) g.today.till[n] = (g.today.till[n] || 0) + 1;
       return g;
     }
-    if (input === s.answer && total(g.today.till) !== 380) {
+    if (input === s.answer && total(g.today.till) !== changeDue(s)) {
       miss(g, s, input, elapsed);
       g.feedback = '请再数一遍。 Hãy đếm lại tiền thối.';
       return g;
@@ -341,6 +378,10 @@ function advance(state: Game, rev: number, input: string, elapsed: number): Game
   if (input !== '@timeout' && !s.choices.some((c) => c.text === input)) return state;
   if (input === '@timeout' || (!s.free && input !== s.answer)) {
     miss(g, s, input, elapsed);
+    if (input !== '@timeout') {
+      onUnsafeChoice(g, s);
+      if (s.effect === 'counter' && s.ticket) complain(g, s);
+    }
     if (
       (s.effect === 'move' && input !== '@timeout') ||
       (s.effect === 'stop' && ['@timeout', '下车', '继续坐车'].includes(input))
@@ -352,8 +393,10 @@ function advance(state: Game, rev: number, input: string, elapsed: number): Game
     }
     return g;
   }
+  const previous = g.attempt;
   g.queue.shift();
   reward(g, s, input, elapsed);
+  if (s.effect === 'counter') fillTicket(g, s, Math.max(activeTime, elapsed), previous);
   complete(g, s, input);
   return g;
 }

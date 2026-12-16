@@ -79,7 +79,15 @@ export type Effect =
   | 'toothpaste'
   | 'item'
   | 'prep'
+  | 'counter'
+  | 'complaint'
   | 'till';
+export type OrderField = 'item' | 'cups' | 'topping' | 'sugar' | 'ice';
+export type Ticket = {
+  field: OrderField;
+  last: boolean;
+};
+export type Drink = { name: string; count: number; extras: string[] };
 export type Step = {
   id: string;
   prompt: Phrase;
@@ -96,6 +104,13 @@ export type Step = {
   xp?: number;
   word?: string;
   cue?: 'listen' | 'image' | 'memory';
+  ticket?: Ticket;
+  drink?: Drink;
+  customer?: number;
+  resume?: ReturnType<typeof attempt>;
+  register?: { total: number; paid: number };
+  shelf?: number;
+  spots?: boolean;
 };
 export type Entry = {
   term: Phrase;
@@ -157,6 +172,7 @@ export type Game = {
   wallet: Counts;
   reserve: number;
   fund: number;
+  unpaidFines?: number;
   transactions: { day: number; label: string; sum: number }[];
   bag: Counts;
   fridge: Counts;
@@ -211,16 +227,31 @@ export function daily() {
     cooking: false,
     rating: 0,
     shopping: false,
+    priceRound: 0,
     penalty: {} as Counts,
     till: {} as Counts,
-    servedDrink: '',
     shiftStart: 0,
     shiftFirst: 0,
+    delay: 0,
+    lostXp: 0,
+    breakfast: '',
+    incidents: [] as string[],
+    service: {
+      guests: 0,
+      completed: 0,
+      first: 0,
+      complaints: 0,
+      tipped: 0,
+      tips: 0,
+      mistaken: false,
+      slow: false,
+    },
     startErrors: 0,
     exam: false,
     meeting: false,
     invited: false,
     tea: '',
+    consumed: [] as string[],
     meal: '',
     preference: '',
     sale: false,
@@ -228,10 +259,11 @@ export function daily() {
     earned: {} as Counts,
   };
 }
-export const attempt = () => ({ misses: 0, hint: false, late: false });
+export const attempt = () => ({ misses: 0, hint: false, late: false, elapsed: 0, budget: 0 });
 export const level = (g: Game) => levels.filter((x) => g.xp >= x).length;
 export const skill = (n: number) => Math.min(8, 1 + Math.floor(n / 3));
 export const limit = (g: Game, s: Step) =>
+  (g.queue[0] === s && g.attempt.budget) ||
   seconds[s.type][Math.max(s.cue === 'image' ? 2 : 0, Math.floor((rank(g, s) - 1) / 3))];
 export const rank = (g: Game, s: Step) => g.words[s.word || s.answer]?.stage || 1;
 export const clamp = (n: number) => Math.min(100, Math.max(0, n));

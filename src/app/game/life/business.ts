@@ -1,6 +1,7 @@
 import { brew, drinks, jobs } from './career';
 import { clamp, level, money, step, word, type Game, type Step } from './model';
 import { spending } from './payment';
+import { vocabularyQuiz } from './learning';
 import { change, receive, record, total } from './wallet';
 
 export const required = ['擦桌子', '洗杯子', '拿铁', '拿杯子', '进货'];
@@ -41,6 +42,7 @@ export function exam(g: Game) {
   g.today.exam = true;
   g.today.startErrors = g.today.wrong;
   g.queue.push(
+    ...vocabularyQuiz(g, true),
     step('exam-' + g.career, p, a, [b, '不知道。|Không biết.'], {
       room: 'cafe',
       art: 'work',
@@ -205,7 +207,7 @@ export function sale(g: Game) {
   g.today.sale = true;
   b.revenue += 350;
   b.costs += 100;
-  receive(g, 'Bán ' + b.menu, 350);
+  receive(g, 'Bán ' + b.menu, 350, 100);
   g.wallet = change(total(g.wallet) - 100);
   record(g, 'Trả lương ' + b.staff, -100);
   g.rep = clamp(g.rep + 1);

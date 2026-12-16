@@ -1,4 +1,17 @@
-import { addTime, clamp, level, step, word, type Game, type Mode, type Step } from './model';
+import {
+  addTime,
+  clamp,
+  clock,
+  level,
+  money,
+  pick,
+  step,
+  word,
+  type Game,
+  type Mode,
+  type Step,
+} from './model';
+import { debit } from './wallet';
 
 export const locations: Record<string, [number, number, string, number]> = {
   home: [14, 23, '家|Nhà', 1],
@@ -36,6 +49,59 @@ function distance(a: string, b: string) {
   return Math.abs(locations[a][0] - locations[b][0]) + Math.abs(locations[a][1] - locations[b][1]);
 }
 const street: Partial<Step> = { room: 'street', type: 'turn', speaker: '导航 · Chỉ đường' };
+const offenses: Record<string, [string, number]> = {
+  red: ['Vượt đèn đỏ', 200],
+  slow: ['Không giảm tốc trước cổng trường', 100],
+  park: ['Đỗ xe sai nơi quy định', 100],
+  crossing: ['Qua đường khi đèn đỏ', 50],
+};
+
+export function onUnsafeChoice(g: Game, s: Step) {
+  const wrong = g.attempt.misses - Number(g.attempt.late);
+  const offense = s.room === 'street' && offenses[s.id];
+  if (offense && wrong === 1) {
+    const [reason, fine] = offense;
+    const paid = debit(g, reason, fine);
+    g.unpaidFines = (g.unpaidFines || 0) + fine - paid;
+    g.feedback =
+      'Biên bản · ' +
+      reason +
+      ' · Phạt ' +
+      money(fine) +
+      (paid < fine ? ' · Còn nợ ' + money(fine - paid) : '');
+  } else if (s.id === 'lock' || s.id === 'lock-bike') {
+    if (wrong === 2) g.feedback = 'Cẩn thận! Chọn sai lần nữa có thể bị mất trộm.';
+    if (wrong !== 3) return;
+    const label = s.id === 'lock' ? 'Mất trộm ở nhà' : 'Mất đồ trong giỏ xe';
+    const lost = debit(g, label, (1 + pick(g, 3)) * 50);
+    g.mood = clamp(g.mood - 10);
+    g.feedback = label + (lost ? ' · Mất ' + money(lost) : '') + ' · Tâm trạng −10';
+  } else return;
+  g.today.incidents.push(clock(g.time) + ' · ' + g.feedback);
+}
+
+const green = () =>
+  step(
+    'green',
+    '绿灯亮了，现在可以走了。|Đèn xanh rồi, bây giờ có thể đi.',
+    '安全通过|Đi qua an toàn',
+    ['闯红灯|Vượt đèn đỏ', '掉头|Quay đầu'],
+    street,
+  );
+export function crossing(g: Game) {
+  if (g.route?.mode === 'walk' && !g.route.lost && g.at === 'market') {
+    g.queue.unshift(
+      step(
+        'crossing',
+        '行人红灯亮了。|Đèn cho người đi bộ đang đỏ.',
+        '等绿灯|Chờ đèn xanh',
+        ['跑过去|Chạy qua', '直接过马路|Băng qua ngay'],
+        street,
+      ),
+      green(),
+    );
+  }
+}
 function turns(g: Game) {
   const r = g.route!;
   const neighbors = edges(g.at);
@@ -97,11 +163,12 @@ export function depart(g: Game, dest: string, mode: Mode) {
     if (mode === 'bike')
       g.queue.push(
         step('red', '红灯亮了。|Đèn đỏ rồi.', '停车|Dừng xe', ['加速|Tăng tốc', '直走|Đi thẳng'], street),
+        green(),
         step(
           'slow',
-          '慢一点儿。|Chậm một chút.',
+          '前面是学校，请减速。|Trước cổng trường phải giảm tốc.',
           '减速|Giảm tốc',
-          ['加速|Tăng tốc', '掉头|Quay đầu'],
+          ['加速|Tăng tốc', '保持原速|Giữ nguyên tốc độ'],
           street,
         ),
       );
@@ -111,7 +178,13 @@ export function depart(g: Game, dest: string, mode: Mode) {
 function arrive(g: Game) {
   if (g.route?.mode === 'bike')
     g.queue.push(
-      step('park', '把自行车停好。|Đỗ xe đúng chỗ.', '停车|Đỗ xe', ['加速|Tăng tốc', '骑车|Đạp xe'], street),
+      step(
+        'park',
+        '自行车应该停在哪儿？|Nên đỗ xe đạp ở đâu?',
+        '停车区|Khu đỗ xe',
+        ['路口|Giữa giao lộ', '店门口|Chặn cửa quán'],
+        street,
+      ),
       step(
         'lock-bike',
         '别忘了锁车。|Đừng quên khóa xe.',

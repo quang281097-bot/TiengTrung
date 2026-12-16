@@ -20,6 +20,7 @@
 
 .world {
   position: absolute;
+  pointer-events:none;
   isolation: isolate;
   inset: 0;
   background: no-repeat center / cover;
@@ -48,6 +49,15 @@
 .world[data-place="kitchen"] { background-position: top right; }
 .world[data-place="office"] { background-position: bottom left; }
 .world[data-place="cafe"] { background-position: bottom right; }
+.world[data-counter="true"] .atWork { bottom: 30%; width: 27%; }
+.world[data-counter="true"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: inherit;
+  clip-path: polygon(35% 46%, 100% 46%, 100% 75%, 35% 75%);
+}
 
 .world[data-night="true"] {
   filter: saturate(.67) brightness(.82);
@@ -175,7 +185,27 @@
   transform-origin: left bottom;
   animation: breathe 3s ease-in-out infinite;
 }
-.quilt[data-folding="true"] { left: 38%; width: 14%; height: 13%; bottom: 42%; }
+.quilt[data-folding="true"] {
+  animation: foldLayers 1.37s ease-in-out both;
+  clip-path:inset(0 0 0 12%);
+}
+.quilt[data-folding="true"]::before {
+  content:'';
+  position:absolute;
+  inset:7% 0 7% 51%;
+  background:inherit;
+  transform-origin:left center;
+  animation:foldEdge .68s ease-in-out alternate 2;
+}
+@keyframes foldEdge {
+  from {transform:perspective(24cqw) rotateY(0);}
+  to {transform:perspective(24cqw) rotateY(-170deg);}
+}
+@keyframes foldLayers {
+  0% {left:20.6%;width:34%;bottom:36.8%;}
+  50% {left:29%;width:24%;bottom:39%;}
+  100% {left:37%;width:15%;bottom:41%;}
+}
 .folded { width: 13%; bottom: 41%; left: 39%; animation: reward .32s ease-out; }
 .shoes { left: 43.5%; bottom: 11%; width: 10%; }
 

@@ -51,8 +51,8 @@ const sequences: Record<Action, Frame[]> = {
     [1530, 'stride', 20, 80], [1800, 'step', 27, 82], [2050, 'pajamas', 32, 84],
   ],
   fold: [
-    [0, 'pajamas', 32, 84], [250, 'reach', 33, 80], [700, 'bend', 35, 79],
-    [1120, 'reach', 38, 79], [1520, 'bend', 41, 79], [1950, 'pajamas', 41, 83],
+    [0, 'pajamas', 32, 84], [220, 'step', 30, 82, true], [530, 'reach', 29, 84],
+    [970, 'reach', 32, 83], [1450, 'reach', 35, 83], [1900, 'reach', 36, 82], [2140, 'pajamas', 37, 84],
   ],
   slippers: [
     [0, 'pajamas', 41, 83], [200, 'bend', 41, 83], [710, 'step', 44, 83],
@@ -133,14 +133,14 @@ function Character({ frame, mistakes = 0 }: { frame: Frame; mistakes?: number })
   );
 }
 
-function Bedroom({ action, at, sleeping, ringing }: {
-  action: Action; at: number; sleeping: boolean; ringing: boolean;
+function Bedroom({ action, at, sleeping, ringing, exploring }: {
+  action: Action; at: number; sleeping: boolean; ringing: boolean; exploring: boolean;
 }) {
-  const closed = action === 'sleep' || (action !== 'change' && !(action === 'curtains' && at >= 700));
+  const closed = !exploring && (action === 'sleep' || (action !== 'change' && !(action === 'curtains' && at >= 700)));
   const folded = ['slippers', 'curtains', 'change'].includes(action)
-    || (action === 'fold' && at >= 1520);
+    || (action === 'fold' && at >= 1900);
   const covered = (action === 'wake' && at === 0) || (action === 'sleep' && at >= 1380);
-  const showSlippers = ['wake', 'alarm', 'fold', 'sleep'].includes(action)
+  const showSlippers = exploring || ['wake', 'alarm', 'fold', 'sleep'].includes(action)
     || (action === 'slippers' && at < 1120);
 
   return (
@@ -156,7 +156,7 @@ function Bedroom({ action, at, sleeping, ringing }: {
       {folded
         ? <Item action="fold" className={styles.folded} />
         : <div className={styles.quilt} data-covered={covered}
-            data-folding={action === 'fold' && at >= 700} />}
+            data-folding={action === 'fold' && at >= 530} />}
       {showSlippers && <Item action="slippers" className={styles.shoes} />}
       {sleeping && <span className={styles.sleep}>z Z</span>}
     </>
@@ -172,8 +172,11 @@ type WorldProps = {
   travelling: boolean;
   mistakes: number;
   stand?: ReactNode;
+  backdrop?: ReactNode;
+  station?: ReactNode;
   activity?: string;
   campaign?: boolean;
+  counter?: boolean;
   taskPose?: number;
 };
 
@@ -184,7 +187,7 @@ const extraMoves: Record<string, Frame[]> = {
   lock: [[0,'dressed',90,88],[270,'reach',92,86],[1050,'dressed',90,88]],
 };
 
-export default function World({ moment, preview, intro, asleep, success, travelling, mistakes, stand, activity, campaign, taskPose }: WorldProps) {
+export default function World({ moment, preview, intro, asleep, success, travelling, mistakes, stand, backdrop, station, activity, campaign, taskPose, counter }: WorldProps) {
   const { action, time, trip } = moment;
   const arrived = (success || (!!stand && !campaign)) && !travelling;
   const place = trip && !arrived ? trip.from : moment.place;
@@ -192,10 +195,10 @@ export default function World({ moment, preview, intro, asleep, success, travell
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (!arrived) return;
+    if (!arrived || station) return;
     const timers = sequence.slice(1).map(([at], i) => window.setTimeout(() => setIndex(i + 1), at));
     return () => timers.forEach(window.clearTimeout);
-  }, [sequence, arrived]);
+  }, [sequence, arrived, station]);
 
   const frame: Frame = asleep ? [0, 'asleep', 21, 57]
     : action === 'shop' && !arrived ? sequences.chat[0] : sequence[index] || sequence[0];
@@ -208,18 +211,19 @@ export default function World({ moment, preview, intro, asleep, success, travell
 
   return (
     <div className={styles.stage}>
-      <div key={place} className={styles.world} data-place={place} data-night={night} data-evening={evening} aria-hidden="true">
-        {place === 'bedroom' && <Bedroom action={action} at={at} sleeping={pose === 'asleep'} ringing={ringing} />}
+      {backdrop}
+      <div key={place} className={styles.world} data-place={backdrop ? undefined : place} data-counter={counter} data-night={night} data-evening={evening && !counter} aria-hidden="true">
+        {place === 'bedroom' && <Bedroom action={action} at={at} exploring={activity === 'explore'} sleeping={pose === 'asleep'} ringing={ringing} />}
         {chatting && <Character frame={[0, 'friend', 64, 87]} />}
         {chatting && at > 0 && <Item action="chat" className={styles.conversation} />}
         {cooking && <div className={styles.steam}><i /><i /><i /></div>}
-        {taskPose === undefined ? <Character frame={frame} mistakes={success ? 0 : mistakes} /> :
+        {station || (taskPose === undefined ? <Character frame={frame} mistakes={success ? 0 : mistakes} /> :
           <div className={styles.atWork} data-moving={success}
-            style={{ left: taskPose < 4 && taskPose !== 0 ? '44%' : '22%' }}>
+            style={{ left: counter ? '40%' : taskPose < 4 && taskPose !== 0 ? '44%' : '22%' }}>
             <div key={taskPose} className={styles.dailyPose} style={{
               backgroundPosition: `${taskPose%4*100/3}% ${Math.floor(taskPose/4)*50}%`,
             }} />
-          </div>}
+          </div>)}
         {action === 'change' && at === 1150 && <span className={styles.sparkle}>✦</span>}
         {place === 'bedroom' && !night && <div className={styles.motes}><i /><i /><i /><i /></div>}
       </div>

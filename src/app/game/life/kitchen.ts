@@ -4,7 +4,7 @@ import { rooms } from './home';
 import { clamp, level, money, pick, skill, step, word, type Counts, type Game, type Step } from './model';
 import { total } from './wallet';
 
-const sections = [
+export const sections = [
   '蔬菜区|Rau củ',
   '蛋奶区|Trứng và sữa',
   '粮油区|Gạo và dầu',
@@ -42,6 +42,10 @@ const catalog: [string, number, number, string][] = [
   ['蘑菇|Nấm', 40, 0, '份'],
   ['水|Nước', 10, 4, '瓶'],
   ['牙膏|Kem đánh răng', 50, 6, '支'],
+  ['牙刷|Bàn chải', 35, 6, '把'],
+  ['肥皂|Xà phòng', 23, 6, '块'],
+  ['牛奶|Sữa tươi', 45, 1, '瓶'],
+  ['橙汁|Nước cam', 55, 4, '瓶'],
   ...fruits.map((f, i): [string, number, number, string] => [
     f.text + '|' + f.vi,
     20 + i * 5,
@@ -55,8 +59,14 @@ export const goods = Object.fromEntries(
     { name, price, section, unit, tile },
   ]),
 );
-export const cost = (items: Counts) =>
-  Object.entries(items).reduce((sum, [k, n]) => sum + goods[k].price * n, 0);
+// Price tags, shopping budget and checkout use the same daily quote in jiao.
+export function unitPrice(item: string, g?: Game) {
+  const { price, tile } = goods[item];
+  const round = g?.today.priceRound || 0;
+  return price + (round ? ((round * (1 + (tile % 6)) + tile) % 7) - 3 : 0);
+}
+export const cost = (items: Counts, g?: Game) =>
+  Object.entries(items).reduce((sum, [k, n]) => sum + unitPrice(k, g) * n, 0);
 type Recipe = [number, string, Counts, string[]];
 const egg = '打鸡蛋|Đập trứng',
   stir = '搅拌|Khuấy đều',
@@ -224,7 +234,7 @@ export function plan(g: Game, i: number) {
     const pool = [...fruits];
     g.list = {};
     g.recipe = '';
-    for (let n = 0; n < 3; n++) g.list[pool.splice(pick(g, pool.length), 1)[0].text] = 1;
+    for (let n = 0; n < 3; n++) g.list[pool.splice(pick(g, pool.length), 1)[0].text] = 1 + pick(g, 4);
   } else {
     const d = dishes[i];
     if (!d || skill(g.cooking) < d[0]) return;
@@ -241,11 +251,12 @@ export function shop(g: Game) {
     g.queue.length ||
     g.today.shopping ||
     !Object.keys(g.list).length ||
-    cost(g.list) > total(g.wallet)
+    cost(g.list, g) > total(g.wallet)
   )
     return;
   for (const [k, n] of Object.entries(g.list)) {
-    const { section, unit, name, price } = goods[k];
+    const { section, unit, name } = goods[k];
+    const price = unitPrice(k, g);
     const qty = ['', '一', '两', '三', '四'][n] + unit;
     const ask = '请拿' + qty + k + '。|Hãy lấy ' + n + ' ' + word(name).vi.toLowerCase() + '.';
     if (k === '鸡蛋')
@@ -265,25 +276,22 @@ export function shop(g: Game) {
           ? '鸡蛋在牛奶旁边。|Trứng bên cạnh sữa.'
           : '我要买' + k + '，应该去哪儿？|Muốn mua ' + word(name).vi.toLowerCase() + ' thì tới khu nào?',
         sections[section],
-        sections.filter((_, i) => i !== section).slice(0, 3),
-        vendor,
+        sections,
+        { ...vendor, shelf: section },
       ),
       step(
         'pick-' + k,
         ask,
         name,
-        catalog
-          .filter(([p, , a]) => p !== name && (section === 5 ? a === 5 : a !== 5))
-          .slice(0, section === 5 ? 5 : 3)
-          .map((a) => a[0]),
-        vendor,
+        catalog.filter(([, , a]) => a === section).map(([p]) => p),
+        { ...vendor, shelf: section, value: k },
       ),
       step(
         'qty-' + k,
         ask,
         qty + '|' + n,
         ['一', '两', '三', '四'].map((c, i) => c + unit + '|' + (i + 1)),
-        { ...vendor, type: 'quantity', effect: 'cart', value: k },
+        { ...vendor, type: 'quantity', effect: 'cart', value: k, shelf: section },
       ),
     );
     if (level(g) >= 5 && Object.keys(g.list)[0] === k) {
@@ -374,7 +382,7 @@ export function cook(g: Game) {
           s.answer + '，需要什么？|' + question,
           item,
           items.filter((t) => t !== item).slice(0, 2),
-          props,
+          { ...props, spots: level(g) >= 4 },
         ),
       );
       if (prepared) {

@@ -98,7 +98,7 @@ export default function ShoppingPanel({
       )}
       {studying && (
         <button className={shared.primary} type="button" onClick={onDepart}>
-          Lên xe đi chợ <Icon name="arrow-right" size={20} />
+          Lên xe đi siêu thị <Icon name="arrow-right" size={20} />
         </button>
       )}
       {route && <p className={styles.route}>{route}</p>}

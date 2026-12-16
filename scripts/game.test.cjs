@@ -51,7 +51,7 @@ test('Morning, retries, timeout, combo, duplicate reward, adaptive recall and re
 
 const { depart, move, board, busChoice, recover, locations } = require(root + 'travel'),
   { shift, finishShift } = require(root + 'career'),
-  { total } = require(root + 'wallet');
+  { total, change, notes } = require(root + 'wallet');
 test('Walk, wrong turn, recovery, bus overshoot and getting off early', () => {
   const g = profile(2);
   g.xp = 6000;
@@ -239,12 +239,19 @@ function choose(g, key) {
   assert.notEqual(g, p, key + ' invalid at ' + g.at + ' ' + (g.queue[0]?.id || g.xp));
   return restore(JSON.stringify(p));
 }
+function fillTill(g) {
+  const { total: price, paid } = g.queue[0].register;
+  const bills = change(paid - price);
+  for (const n of notes)
+    for (let j = 0; j < bills[n]; j++) g = choose(g, '@bill' + n);
+  return g;
+}
 function finish(g) {
   let i = 0;
   while (g.queue.length) {
     assert(i++ < 120, 'stuck at ' + g.queue[0].id);
     const q = g.queue[0];
-    if (q.effect === 'till') for (const n of [200, 100, 50, 10, 10, 10]) g = choose(g, '@bill' + n);
+    if (q.effect === 'till') g = fillTill(g);
     if (q.effect === 'pay') {
       for (const n of [1000, 500, 200, 100, 50, 10, 5, 1]) {
         while (total(g.bill.tray) < g.bill.price && (g.bill.tray[n] || 0) < g.wallet[n])
@@ -366,12 +373,12 @@ test('Cashier change comes from the shop, stays separate from the personal walle
   let g = rehearsal(11);
   const money = total(g.wallet);
   g = choose(g, g.queue[0].answer);
-  g = choose(g, '@bill500');
+  g = choose(g, '@bill1000');
   g = choose(g, '找钱');
   assert.equal(g.queue[0].id, 'till');
   assert.equal(total(g.wallet), money);
   g = choose(g, '@clear');
-  for (const n of [200, 100, 50, 10, 10, 10]) g = choose(g, '@bill' + n);
+  g = fillTill(g);
   g = choose(g, '找钱');
   assert.equal(g.queue[0].id, 'refund');
   assert.equal(total(g.wallet), money);
@@ -388,6 +395,320 @@ test('All menu choices are unique across all recipes and ingredient preparation 
     assert(p.today.cooking);
     assert.equal(p.today.rating, 5);
   }
+});
+
+const act = (g, key, seconds) => restore(JSON.stringify(play(g, g.rev, key, seconds)));
+const wrongOption = g => g.queue[0].choices.find(c => c.text !== g.queue[0].answer).text;
+function until(g, matches) {
+  for (let i = 0; i < 120 && g.queue.length; i++) {
+    if (matches(g.queue[0])) return g;
+    if (g.queue[0].effect === 'till') g = fillTill(g);
+    g = choose(g, g.queue[0].answer);
+  }
+  assert.fail('Could not reach ' + matches);
+}
+test('Retries preserve the countdown, timeout is charged once and only new seconds are measured', () => {
+  let g = start(123);
+  g = act(g, '睡觉', 4);
+  assert.equal(g.attempt.elapsed, 4);
+  assert.equal(g.attempt.budget, 15);
+  g = act(g, '洗脸', 8);
+  assert.equal(g.time, 390 + 10 + 16);
+  assert.equal(g.words.起床.elapsed, 8);
+  g = act(g, '@timeout', 15);
+  assert.equal(play(g, g.rev, '@timeout', 17), g);
+  assert.equal(g.today.late, 1);
+  g = act(g, '起床', 19);
+  assert.equal(g.words.起床.elapsed, 19);
+  assert.equal(g.today.delay, 15 + 38);
+  assert.equal(g.attempt.elapsed, 0);
+  assert.equal(g.attempt.late, false);
+  const legacy = JSON.parse(JSON.stringify(g));
+  delete legacy.today.service;
+  delete legacy.attempt.elapsed;
+  assert.equal(restore(JSON.stringify(legacy)).today.service.completed, 0);
+  assert.equal(restore(JSON.stringify(legacy)).attempt.elapsed, 0);
+});
+test('Delay from retries affects shift time, XP penalty only once and none at 09:30', () => {
+  const onTime = profile(1);
+  onTime.at = 'cafe';
+  onTime.xp = 3000;
+  onTime.time = 570;
+  assert.equal(choose(onTime, 'shift').xp, 3000);
+  let g = start(12);
+  g = act(g, '睡觉', 4);
+  g = act(g, '@timeout', 15);
+  g = finish(act(g, '起床', 80));
+  g = finish(choose(g, 'cafe:walk'));
+  assert(g.time > 570);
+  const before = g.xp;
+  g = choose(g, 'shift');
+  assert(g.today.lostXp > 0);
+  assert.equal(before - g.xp, g.today.lostXp);
+  assert.equal(g.queue[1].id, 'late');
+  assert.equal(play(g, g.rev, 'shift'), g);
+});
+test('Traffic tickets debit once per violation, never on a wrong direction or timeout', () => {
+  let g = rehearsal(6);
+  const cash = total(g.wallet);
+  g = act(g, '@timeout', 12);
+  assert.equal(total(g.wallet), cash);
+  g = choose(g, wrongOption(g));
+  assert.match(g.feedback, /Biên bản/);
+  g = choose(g, wrongOption(g));
+  assert.equal(total(g.wallet), cash - 200);
+  g = choose(g, '停车');
+  assert.equal(g.queue[0].id, 'green');
+  assert.equal(g.at, 'home');
+  g = choose(g, '安全通过');
+  g = choose(g, wrongOption(g));
+  assert.equal(total(g.wallet), cash - 300);
+  g = choose(g, '减速');
+  g = choose(g, wrongOption(g));
+  assert.equal(total(g.wallet), cash - 300);
+  g = until(g, s => s.id === 'park');
+  g = choose(g, wrongOption(g));
+  assert.equal(g.today.incidents.length, 3);
+  assert.equal(total(g.wallet), cash - 400);
+  g = until(rehearsal(2), s => s.id === 'crossing');
+  g.wallet = { 10: 1 };
+  g = choose(g, wrongOption(g));
+  assert.equal(total(g.wallet), 0);
+  assert.equal(g.unpaidFines, 40);
+  g = finish(choose(finish(g), 'shift'));
+  assert.equal(g.unpaidFines, 0);
+  assert.equal(total(g.wallet), 4500 + g.today.service.tips - 40);
+});
+test('Door and bike locks warn before a single theft, without negative balances', () => {
+  for (let g of [until(start(4), s => s.id === 'lock'), until(rehearsal(6), s => s.id === 'lock-bike')]) {
+    const cash = total(g.wallet);
+    for (let i = 0; i < 2; i++) g = choose(g, wrongOption(g));
+    assert.equal(total(g.wallet), cash);
+    assert.match(g.feedback, /mất trộm/);
+    g = choose(g, wrongOption(g));
+    const after = total(g.wallet);
+    assert(after < cash && after >= 0);
+    g = choose(g, wrongOption(g));
+    assert.equal(total(g.wallet), after);
+    assert.equal(g.today.incidents.length, 1);
+    assert.equal(g.transactions.length, 1);
+  }
+});
+test('Breakfast is a real choice, advanced home and kitchen steps use clickable objects', () => {
+  const g = until(start(7), s => s.effect === 'breakfast');
+  for (const { text } of g.queue[0].choices) {
+    const p = choose(g, text);
+    assert.equal(p.today.breakfast, text);
+    assert.equal(p.today.wrong, 0);
+    assert.equal(p.fullness, 100);
+  }
+  const p = profile(21);
+  p.xp = 5000;
+  morning(p);
+  assert(p.queue.filter(s => s.spots).length >= 3);
+  assert(rehearsal(5).queue.some(s => s.spots && s.id.startsWith('tool-')));
+});
+test('Pick up both dental items before brushing, including the memory round', () => {
+  for (const stage of [1, 8]) {
+    const g = start(51);
+    reward(g, g.queue[0], '起床', 1);
+    g.words['起床'].stage = stage;
+    morning(g);
+    const bath = g.queue.filter(s => s.room === 'bathroom');
+    assert.deepEqual(bath.slice(0,4).map(s => s.answer), ['牙刷', '牙膏', '刷牙', '洗脸']);
+    assert.equal(bath[0].choices.length, 11);
+    assert.equal(bath[1].spots, true);
+    assert.equal(bath[2].cue === 'memory', stage === 8);
+  }
+});
+test('Review three distinct words from yesterday before starting the next morning', () => {
+  let g = finish(start(11));
+  const seen = Object.keys(g.words);
+  g = finish(choose(g, 'sleep'));
+  g = choose(g, 'tomorrow');
+  assert.equal(g.queue[3].id, 'wake');
+  const quiz = g.queue.slice(0,3);
+  assert.equal(new Set(quiz.map(q => q.answer)).size,3);
+  for (const q of quiz) {
+    assert(q.id.startsWith('quiz-'));
+    assert(seen.includes(q.answer) || q.answer === '睡觉');
+    assert(q.prompt.vi.includes(g.words[q.answer].term.vi));
+    g = choose(g, wrongOption(g));
+    assert.equal(g.queue[0].answer,q.answer);
+    assert.equal(play(g,g.rev,'shift'),g);
+    g = choose(g,q.answer);
+  }
+  assert.equal(g.queue[0].id, 'wake');
+});
+test('Promotion requires 2/4/6/8 familiar terms and a job scenario, errors fail the whole exam', () => {
+  for(let career=1; career<=4; career++) {
+    const g = rehearsal(14);
+    g.career=career;
+    g.queue=[];
+    g.today.exam=false;
+    exam(g);
+    assert.equal(g.queue.length,career*2+1);
+    assert.equal(g.queue.at(-1).effect,'exam');
+    for(const q of g.queue.slice(0,-1)) {
+      assert(q.id.startsWith('exam-word-'));
+      assert(q.choices.every(c => g.words[c.text]));
+    }
+    assert.equal(finish(g).career,career+1);
+    assert.equal(finish(choose(g,wrongOption(g))).career,career);
+  }
+});
+test('Tea menu tracks paid drinks individually across reloads and resets the next day', () => {
+  let g = profile(12);
+  g.at='tea';
+  g.xp=6500;
+  const orders = g => commands(g).filter(c => c.key.startsWith('order:'));
+  const used = g => orders(g).filter(c => c.disabled === 'Đã dùng hôm nay').map(c=>c.key);
+  g=finish(choose(g,'order:1'));
+  assert.deepEqual(used(g), ['order:1']);
+  assert.equal(play(g,g.rev,'order:1'),g);
+  // Existing users only have the last purchased drink.
+  delete g.today.consumed;
+  g=restore(JSON.stringify(g));
+  assert.deepEqual(used(g), ['order:1']);
+  g=finish(choose(g,'order:0'));
+  assert.deepEqual(used(g), ['order:0','order:1']);
+  g=finish(choose(g,'order:2'));
+  assert.deepEqual(used(g), ['order:0','order:1','order:2']);
+  g.day++;
+  morning(g);
+  assert.deepEqual(used(finish(g)), []);
+});
+test('A pedestrian must see green before the next direction becomes available', () => {
+  let g=until(rehearsal(2),s=>s.id==='crossing');
+  const at=g.at;
+  g=choose(g,'等绿灯');
+  assert.equal(g.queue[0].id,'green');
+  assert.equal(g.at,at);
+  g=choose(g,wrongOption(g));
+  assert.equal(g.queue[0].id,'green');
+  assert.equal(g.at,at);
+  g=choose(g,'安全通过');
+  assert.equal(g.queue[0].effect,'move');
+});
+test('Cafe orders grow daily, pay for speed, and wrong items require an apology and correction', () => {
+  let g = until(rehearsal(3), s => s.ticket);
+  const original = g.queue[0];
+  const before = total(g.wallet);
+  assert.equal(g.today.service.guests, 2);
+  assert(original.ticket.last && original.answer.includes('蛋糕'));
+  const slow = act(g, original.answer, 11);
+  assert.equal(slow.today.service.tips, 0);
+  assert.equal(slow.today.service.first, 1);
+  const prompt = act(g, wrongOption(g), 4);
+  assert.equal(prompt.queue[0].effect, 'complaint');
+  assert.equal(prompt.queue[1].id, original.id);
+  g = choose(prompt, wrongOption(prompt));
+  assert.equal(g.queue[0].effect, 'complaint');
+  g = choose(g, g.queue[0].answer);
+  assert.equal(g.attempt.elapsed, 4);
+  g = act(g, original.answer, 5);
+  assert.equal(g.today.service.tips, 0);
+  assert.equal(g.today.service.complaints, 1);
+  assert.equal(g.queue[0].answer, '拿铁');
+  g = choose(g, '拿铁');
+  const tips = g.today.service.tips;
+  assert(tips > 0);
+  assert.equal(total(g.wallet), before + tips);
+  g = finish(g);
+  assert.equal(total(g.wallet), before + 1000 + tips);
+  assert.equal(g.today.service.completed, 2);
+  assert.equal(g.today.service.first, 1);
+  assert.match(g.history.at(-1), /2 khách/);
+  for (const [day, fields] of [[2, ['item','topping']], [3, ['item','topping','sugar','ice']], [4,['item','cups','topping','sugar','ice']]]) {
+    const p = profile(45);
+    Object.assign(p, { at: 'cafe', xp: 6000, day, shifts: day - 1 });
+    let h = until(choose(p,'shift'), s => s.customer === day + 1);
+    assert.deepEqual(h.queue.filter(s=>s.ticket).map(s=>s.ticket.field),fields);
+    if(day > 2) {
+      h = until(h, s=>s.ticket?.field === 'sugar');
+      h = choose(h,wrongOption(h));
+      assert.equal(h.queue[0].effect,'complaint');
+      assert.match(h.queue[0].prompt.text,/甜度/);
+    }
+    assert.equal(finish(h).today.service.completed,day + 1);
+  }
+});
+test('Supermarket shelves carry only matching goods, wrong quantity cannot stock the fridge', () => {
+  const { goods } = require(root+'kitchen');
+  for (const [key,item] of Object.entries(goods)) {
+    const g = profile(3);
+    g.at='market';
+    g.xp=6000;
+    g.list = { [key]: 3 };
+    shop(g);
+    let h=until(g,s=>s.id.startsWith('aisle-'));
+    assert.equal(h.queue[0].choices.length,7);
+    h=choose(h,h.queue[0].answer);
+    assert(h.queue[0].choices.every(c=>goods[c.text].section===item.section));
+    h=choose(h,key);
+    h=choose(h,wrongOption(h));
+    assert.deepEqual(h.cart,{});
+    h=choose(h,h.queue[0].answer);
+    assert.equal(h.cart[key],3);
+    assert.deepEqual(h.fridge,g.fridge);
+  }
+});
+test('Daily price variation stays consistent between shopping list, budget and final checkout', () => {
+  const sums = new Set();
+  for (let day = 2; day < 9; day++) {
+    const g = profile(day);
+    g.day = day;
+    g.xp = 6000;
+    morning(g);
+    g.queue = [];
+    g.list = { 鸡蛋: 3, 青椒: 2 };
+    const quote = cost(g.list, g);
+    sums.add(quote);
+    assert.equal(spending(g), total(g.wallet) - g.reserve - quote);
+    g.at = 'market';
+    shop(g);
+    const after = finish(g);
+    assert.equal(total(after.wallet), total(g.wallet) - quote);
+    assert.equal(after.fridge.青椒, 2);
+  }
+  assert(sums.size > 1);
+});
+test('Untimed practice does not charge for reading time or give automatic tips', () => {
+  const p = start(2);
+  assert.equal(play(p, p.rev, '@timeout', 90, false), p);
+  assert.equal(play(p, p.rev, '睡觉', 60, false).today.delay, 5);
+  const g = until(rehearsal(3), s => s.ticket);
+  assert.equal(play(g, g.rev, g.queue[0].answer, 35, false).today.service.tips, 0);
+});
+test('Custom savings respect committed purchases and reserves including the last jiao', () => {
+  const g=rehearsal(17);
+  g.list={鸡蛋:2};
+  for(const bad of ['save:0','save:-100','save:0.1','save:Infinity','save:1e3','save:'+(spending(g)+1)])
+    assert.equal(play(g,g.rev,bad),g);
+  const h=choose(g,'save:2355');
+  assert.equal(h.fund,2355);
+  const p=choose(h,'save:'+spending(h));
+  assert.equal(p.fund,spending(g));
+  assert.equal(total(p.wallet),g.reserve+cost(g.list));
+  assert.equal(p.transactions.length,2);
+  g.xp=0;
+  assert.equal(play(g,g.rev,'save:1'),g);
+});
+test('Cash register varies amounts, saves exact change and never debits the player', () => {
+  const pairs = new Set();
+  for(let seed=10;seed<25;seed++){
+    let g=rehearsal(11,seed);
+    const cash=total(g.wallet), {total:price,paid}=g.queue[0].register;
+    assert.equal(g.queue[0].answer,price/10+'元');
+    pairs.add([price,paid].join('/'));
+    g=choose(g,g.queue[0].answer);
+    g=fillTill(g);
+    assert.equal(total(g.today.till),paid-price);
+    g=choose(g,'找钱');
+    assert.equal(g.queue[0].answer,'找您'+(paid-price)/10+'元。');
+    assert.equal(total(g.wallet),cash);
+  }
+  assert(pairs.size>5);
 });
 
 const { createProgress, newId } = require(root + 'progress');

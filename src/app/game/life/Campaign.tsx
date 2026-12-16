@@ -4,8 +4,11 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import LifeGame from '../LifeGame';
+import type { Phrase } from '../story';
 import { useGameSound } from '../useGameSound';
 import { Challenge } from './Challenge';
+import { changeDue } from './counter';
+import { shiftTime } from './career';
 import { play } from './engine';
 import { start } from './home';
 import { createProgress, initialSync, newId } from './progress';
@@ -14,10 +17,11 @@ import { Drawer, Hub, Summary, Xp, type Panel } from './Panels';
 import { rehearsal, sceneNumber } from './scenes';
 import { MapView, roomNames, Scene } from './Scene';
 import { place } from './travel';
-import { notes, total } from './wallet';
+import { change, notes, total } from './wallet';
 import css from './Campaign.module.css';
 
-type Animation = { before: Game; correct: boolean; duration: number; moving: boolean };
+type Animation = { before: Game; correct: boolean; until: number; moving: boolean; reply?: Phrase };
+const practiceScene = (n: number) => rehearsal(n, Math.floor(Math.random() * 0x100000000));
 const visitTime = new Intl.DateTimeFormat('vi-VN', {
   timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'medium',
 });
@@ -48,7 +52,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     id = step?.id;
   const turn = g.day + '-' + id;
   const duration = current ? limit(g, current) : 0;
-  const paused = !!(screen !== 'play' || sync.conflict || practice || panel || animation || activeKey || hidden || !current);
+  const paused = !!(screen !== 'play' || sync.conflict || panel || animation || activeKey || hidden || !current);
   const audio = useRef({ say, chime });
   audio.current = { say, chime };
 
@@ -87,12 +91,22 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     };
   }, [player]);
   useEffect(() => {
-    if (!animation) return;
-    const handle = window.setTimeout(() => setAnimation(undefined), animation.duration);
+    if (!animation || panel) return;
+    // A fast click can arrive while the prompt is still being spoken.
+    if (activeKey) {
+      const watchdog = window.setTimeout(stop, 20000);
+      return () => window.clearTimeout(watchdog);
+    }
+    if (animation.reply) {
+      audio.current.say(animation.reply);
+      setAnimation({ ...animation, reply: undefined });
+      return;
+    }
+    const handle = window.setTimeout(() => setAnimation(undefined), Math.max(150, animation.until - performance.now()));
     return () => window.clearTimeout(handle);
-  }, [animation]);
+  }, [animation, activeKey, panel, stop]);
 
-  const speaking = screen === 'play' && !animation && !!current;
+  const speaking = screen === 'play' && !animation && !!current && !g.attempt.misses && !g.attempt.late;
   const line = current?.cue === 'memory' ? undefined : current?.prompt;
   const phrase = line?.text;
   useEffect(() => {
@@ -105,11 +119,17 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
 
   useEffect(() => {
     if (paused) return;
-    const timer = window.setInterval(() => setElapsed((t) => t + 0.1), 100);
+    let last = performance.now();
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      const seconds = (now - last) / 1000;
+      last = now;
+      setElapsed(t => t + seconds);
+    }, 100);
     return () => window.clearInterval(timer);
   }, [paused, turn]);
   useEffect(() => {
-    if (!paused && elapsed >= duration) send('@timeout');
+    if (!paused && !practice && !g.attempt.late && elapsed >= duration) send('@timeout');
   });
 
   function keep(next: Game) {
@@ -123,38 +143,39 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
   }
   function send(key: string) {
     if (!ready || sync.conflict || animation || panel || rev.current !== g.rev) return;
-    const next = play(g, g.rev, key, elapsed);
+    const next = play(g, g.rev, key, elapsed, !practice);
     if (next === g) return;
     keep(next);
     if (key === '@hint' || key.startsWith('@bill') || key === '@clear') return;
-    setView('');
-    setElapsed(0);
+    setView(key.startsWith('plan:') ? 'shopping' : '');
+    setElapsed(next.attempt.elapsed);
     if (!current) return;
     const wrong = next.today.wrong > g.today.wrong || key === '@timeout';
     const moved = next.at !== g.at || (next.route?.mode !== g.route?.mode && current.effect === 'stop');
-    stop();
-    if (!wrong) {
-      chime('reward');
-      const chosen = current.choices.find((c) => c.text === key);
-      if (chosen) say(chosen);
-    }
+    if (!wrong) chime('reward');
     const long = [
       'wake',
       'alarm',
       'fold',
       'slippers',
       'curtains',
+      'find',
+      'find-paste',
+      'chore',
+      'red',
+      'crossing',
       'brush',
       'wash',
       'change',
       'breakfast',
       'sleep',
-    ].includes(current.id);
+    ].includes(current.id) || current.art === 'cook' || ['擦桌子', '洗杯子'].includes(current.answer);
     setAnimation({
       before: g,
       correct: !wrong,
       moving: moved,
-      duration: moved ? 2100 : wrong ? 1050 : long ? 2280 : current.effect === 'shift' ? 2400 : 1450,
+      reply: wrong || muted ? undefined : current.choices.find(c => c.text === key),
+      until: performance.now() + (moved ? 2100 : wrong ? 1050 : long ? 2850 : current.effect === 'shift' ? 2400 : 1450),
     });
   }
   function open(p?: Game) {
@@ -162,7 +183,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     setView('');
     setAnimation(undefined);
     setPanel(undefined);
-    setElapsed(0);
+    setElapsed((p || saved).attempt.elapsed);
     setTrial(p);
     rev.current = (p || saved).rev;
     setScreen('play');
@@ -179,13 +200,15 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
   function skip() {
     if (!isAdmin || animation) return;
     if (!current) {
-      open(rehearsal((sceneNumber(g) % 20) + 1));
+      open(practiceScene((sceneNumber(g) % 20) + 1));
       return;
     }
     let copy = g;
     if (current.effect === 'till') {
       copy = play(copy, copy.rev, '@clear');
-      for (const n of [200, 100, 50, 10, 10, 10]) copy = play(copy, copy.rev, '@bill' + n);
+      const bills = change(changeDue(current));
+      for (const n of notes)
+        for (let i = 0; i < bills[n]; i++) copy = play(copy, copy.rev, '@bill' + n);
     }
     if (current.effect === 'pay' && g.bill) {
       for (const n of notes)
@@ -254,7 +277,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
             <select
               aria-label="Kiểm tra màn"
               value=""
-              onChange={(e) => open(rehearsal(Number(e.currentTarget.value)))}
+              onChange={(e) => open(practiceScene(Number(e.currentTarget.value)))}
             >
               <option value="" disabled>
                 Admin · Qua màn
@@ -276,7 +299,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
           type="button"
           title={muted ? 'Bật tiếng' : 'Tắt tiếng'}
           aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'}
-          onClick={() => toggleSound(!menu ? line : undefined)}
+          onClick={() => toggleSound(!menu && !animation ? line : undefined)}
         >
           <Icon name={muted ? 'muted' : 'volume'} />
         </button>
@@ -316,12 +339,14 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
               <MapView g={g} dest={view.slice(3)} go={(key) => setView('go:' + key)} />
             ) : (
               <Scene
-                key={menu ? 'intro' : turn}
+                key={menu ? 'intro' : step?.customer ? 'guest-' + step.customer : turn}
                 g={visible}
                 intro={menu}
                 success={animation?.correct}
                 moving={animation?.moving}
                 onTap={(p) => send(p.text)}
+                busy={!!animation}
+                chosen={animation && step?.effect === 'breakfast' ? g.today.breakfast : undefined}
               />
             )}
             {animation && (
@@ -341,6 +366,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
               </span>
               <span>Thể lực {g.energy}</span>
               <span>No {g.fullness}</span>
+              {!g.today.paid && !g.today.service.guests && g.career < 6 && <span className={g.time > shiftTime ? css.error : undefined}>Ca {clock(shiftTime)}</span>}
               <b>{g.xp} XP</b>
             </div>
           )}
@@ -393,7 +419,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
               type="button"
               disabled={!ready || !unlocked}
               className={css.secondary}
-              onClick={() => open(rehearsal(selected))}
+              onClick={() => open(practiceScene(selected))}
             >
               <Icon name={unlocked ? 'rotate' : 'lock'} /> {selected}. {days[selected - 1]}
               {unlocked && <Icon name="play" size={16} />}

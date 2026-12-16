@@ -3,7 +3,7 @@ import { cost } from './kitchen';
 import { available, change, notes, record, total } from './wallet';
 import { board } from './travel';
 
-export const spending = (g: Game) => available(g, cost(g.list));
+export const spending = (g: Game) => available(g, cost(g.list, g));
 export function ticketBudget(g: Game, dest: string) {
   return dest === 'cafe' && !g.today.paid && g.career < 6 ? total(g.wallet) : spending(g);
 }
@@ -94,8 +94,8 @@ export function settle(g: Game) {
   if (!b || !validTray(g) || !canPay(g, b.purpose, b.price)) return;
   if (
     b.purpose === 'groceries' &&
-    (cost(g.cart) !== b.price ||
-      cost(g.list) !== b.price ||
+    (cost(g.cart, g) !== b.price ||
+      cost(g.list, g) !== b.price ||
       Object.keys(g.list).some((k) => g.cart[k] !== g.list[k]))
   )
     return;
@@ -123,6 +123,14 @@ export function settle(g: Game) {
     g.today.shopping = true;
   }
   if (b.purpose === 'food' || b.purpose === 'tea') {
+    const d = g.today;
+    // Include the last purchase from saves made before per-item tracking.
+    d.consumed = [
+      ...new Set([
+        ...d.consumed,
+        ...[d.meal, d.tea, b.item].filter(Boolean).map((item) => item.split(' · ')[0]),
+      ]),
+    ];
     if (b.purpose === 'food') {
       g.today.meal = b.item;
       g.fullness = 100;

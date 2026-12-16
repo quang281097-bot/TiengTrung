@@ -24,7 +24,7 @@ export const actions = {
   work: { tile: 11, ...phrase('上班', 'shàngbān', 'Đi làm') },
   coffee: { tile: 12, ...phrase('喝咖啡', 'hē kāfēi', 'Uống cà phê') },
   chat: { tile: 13, ...phrase('聊天', 'liáotiān', 'Trò chuyện') },
-  shop: { tile: 14, ...phrase('去市场', 'qù shìchǎng', 'Đi chợ') },
+  shop: { tile: 14, ...phrase('去超市', 'qù chāoshì', 'Đi siêu thị') },
   cook: { tile: 15, ...phrase('做饭', 'zuòfàn', 'Nấu cơm') },
 };
 
@@ -155,11 +155,11 @@ export const chapters: Chapter[] = [
         trip: {
           from: 'cafe',
           street: 'market-street',
-          route: 'Quán cà phê → Chợ',
-          sign: '市场',
-          line: phrase('我坐公交车去市场。', 'Wǒ zuò gōngjiāochē qù shìchǎng.', 'Tôi đi xe buýt ra chợ.'),
+          route: 'Quán cà phê → Siêu thị',
+          sign: '超市',
+          line: phrase('我坐公交车去超市。', 'Wǒ zuò gōngjiāochē qù chāoshì.', 'Tôi đi xe buýt tới siêu thị.'),
         },
-        prompt: phrase('去市场买水果吧！', 'Qù shìchǎng mǎi shuǐguǒ ba!', 'Đi chợ mua trái cây nhé!'),
+        prompt: phrase('去超市买水果吧！', 'Qù chāoshì mǎi shuǐguǒ ba!', 'Đi siêu thị mua trái cây nhé!'),
         result: phrase('水果都买齐了！', 'Shuǐguǒ dōu mǎi qí le!', 'Mua đủ trái cây rồi!'),
         clue: 'Nhất Tuyết cần đến nơi có nhiều quầy bán trái cây.',
       },

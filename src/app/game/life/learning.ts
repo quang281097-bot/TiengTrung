@@ -1,6 +1,55 @@
 import { actions, type Phrase } from '../story';
-import { addTime, attempt, clamp, days, limit, rank, seconds, word, type Game, type Step } from './model';
+import {
+  addTime,
+  attempt,
+  clamp,
+  daily,
+  days,
+  limit,
+  pick,
+  rank,
+  seconds,
+  step,
+  word,
+  type Game,
+  type Step,
+} from './model';
 import { locations } from './travel';
+
+export function vocabularyQuiz(g: Game, promotion: boolean): Step[] {
+  const known = Object.values(g.words).filter(
+    (e) => e.last > 0 && e.term.vi && e.term.text.length <= 14 && !/[¥0-9]/.test(e.term.text),
+  );
+  const pool = known.filter((e) => promotion || e.last === g.day - 1);
+  const draw = (items: typeof known) => items.splice(pick(g, items.length), 1)[0];
+  const count = Math.min(pool.length, promotion ? 2 * g.career : 3);
+  const pair = (e: (typeof known)[number]) => e.term.text + '|' + e.term.vi;
+  const quiz: Step[] = [];
+  while (quiz.length < count) {
+    const entry = draw(pool);
+    const others = known.filter((e) => e.term.vi !== entry.term.vi);
+    const alternatives: string[] = [];
+    while (others.length && alternatives.length < 3) alternatives.push(pair(draw(others)));
+    if (!alternatives.length) break;
+    const title = promotion ? 'Thi C' + (g.career + 1) : 'Ôn ngày ' + (g.day - 1);
+    quiz.push(
+      step(
+        (promotion ? 'exam-word-' : 'quiz-') + quiz.length,
+        '用中文怎么说？|“' + entry.term.vi + '” nói thế nào trong tiếng Trung?',
+        pair(entry),
+        alternatives,
+        {
+          room: promotion ? 'cafe' : 'living',
+          speaker: title + ' · Từ vựng ' + (quiz.length + 1) + '/' + count,
+          clue: entry.example.vi,
+          word: entry.term.text,
+          xp: 35,
+        },
+      ),
+    );
+  }
+  return quiz;
+}
 
 function entry(g: Game, s: Step, answer: string) {
   const key = s.word || (s.free ? answer : s.answer);
@@ -27,9 +76,23 @@ function entry(g: Game, s: Step, answer: string) {
   return g.words[key];
 }
 
+// UI sends cumulative active seconds. Only charge the interval since the last attempt.
+function interval(g: Game, elapsed: number, wrong: boolean) {
+  const a = g.attempt;
+  const delta = Math.max(0, elapsed - a.elapsed);
+  if (wrong || a.misses || a.late) {
+    const minutes = (wrong ? 5 : 0) + Math.floor(2 * elapsed) - Math.floor(2 * a.elapsed);
+    g.today.delay += minutes;
+    addTime(g, minutes);
+  }
+  a.elapsed = elapsed;
+  return delta;
+}
 export function miss(g: Game, s: Step, answer: string, elapsed: number) {
   const late = answer === '@timeout';
   const a = g.attempt;
+  a.budget ||= limit(g, s);
+  const delta = interval(g, Math.max(a.elapsed, elapsed), true);
   a.late ||= late;
   if (late) g.today.late++;
   const penalty = g.today.penalty;
@@ -46,7 +109,7 @@ export function miss(g: Game, s: Step, answer: string, elapsed: number) {
     g.today.wrong++;
     const e = entry(g, s, answer);
     e.seen++;
-    e.elapsed += elapsed;
+    e.elapsed += delta;
     e.wrong++;
     e.due = g.day + 1;
     e.confused[answer] = (e.confused[answer] || 0) + 1;
@@ -60,11 +123,11 @@ export function reward(g: Game, s: Step, answer: string, elapsed: number) {
   const a = g.attempt,
     d = g.today;
   const fresh = !a.misses && !a.hint && !a.late;
-  const slow = elapsed >= limit(g, s) * 0.75;
+  const slow = elapsed >= (a.budget || limit(g, s)) * 0.75;
   const key = s.id + '/' + (s.word || s.answer);
   const e = entry(g, s, answer);
   e.seen++;
-  e.elapsed += elapsed;
+  e.elapsed += interval(g, Math.max(a.elapsed, elapsed), false);
   e.right++;
   if (a.hint) {
     e.hints++;
@@ -123,27 +186,97 @@ export function restore(raw: string): Game {
   const g = JSON.parse(raw) as Game;
   if (
     g?.version !== 1 ||
-    !Number.isSafeInteger(g.rev) || g.rev < 0 ||
-    !Number.isSafeInteger(g.day) || g.day < 1 ||
-    !Number.isSafeInteger(g.time) || g.time < 0 || g.time >= 1440 ||
-    !Number.isSafeInteger(g.career) || g.career < 1 || g.career > 6 ||
-    !Number.isSafeInteger(g.xp) || g.xp < 0 ||
+    !Number.isSafeInteger(g.rev) ||
+    g.rev < 0 ||
+    !Number.isSafeInteger(g.day) ||
+    g.day < 1 ||
+    !Number.isSafeInteger(g.time) ||
+    g.time < 0 ||
+    g.time >= 1440 ||
+    !Number.isSafeInteger(g.career) ||
+    g.career < 1 ||
+    g.career > 6 ||
+    !Number.isSafeInteger(g.xp) ||
+    g.xp < 0 ||
     !Object.hasOwn(locations, g.at) ||
     (g.route && !Object.hasOwn(locations, g.route.dest)) ||
-    ![g.words, g.today?.earned, g.business, g.attempt, g.wallet, g.friends, g.fridge, g.bag, g.list, g.cart].every(record) ||
-    !Object.values(g.words).every(e => phrase(e?.term) && phrase(e.example) && record(e.confused)) ||
-    !Array.isArray(g.history) || !g.history.every(line => typeof line === 'string') ||
-    !Array.isArray(g.transactions) || !g.transactions.every(t => typeof t?.label === 'string' && Number.isFinite(t.sum)) ||
+    ![
+      g.words,
+      g.today?.earned,
+      g.business,
+      g.attempt,
+      g.wallet,
+      g.friends,
+      g.fridge,
+      g.bag,
+      g.list,
+      g.cart,
+    ].every(record) ||
+    !Object.values(g.words).every((e) => phrase(e?.term) && phrase(e.example) && record(e.confused)) ||
+    !Array.isArray(g.history) ||
+    !g.history.every((line) => typeof line === 'string') ||
+    !Array.isArray(g.transactions) ||
+    !g.transactions.every((t) => typeof t?.label === 'string' && Number.isFinite(t.sum)) ||
     !Array.isArray(g.unlocked) ||
-    !g.unlocked.every(n => Number.isInteger(n) && n >= 1 && n <= days.length) ||
+    !g.unlocked.every((n) => Number.isInteger(n) && n >= 1 && n <= days.length) ||
     !Array.isArray(g.queue) ||
-    !g.queue.every(s => typeof s?.id === 'string' && phrase(s.prompt) && typeof s.answer === 'string'
-      && Object.hasOwn(seconds, s.type) && Array.isArray(s.choices) && s.choices.every(phrase)) ||
+    !g.queue.every(
+      (s) =>
+        typeof s?.id === 'string' &&
+        phrase(s.prompt) &&
+        typeof s.answer === 'string' &&
+        Object.hasOwn(seconds, s.type) &&
+        Array.isArray(s.choices) &&
+        s.choices.every(phrase),
+    ) ||
     !Object.values(g.wallet).every((n) => Number.isSafeInteger(n) && n >= 0)
   )
     throw Error('Bản lưu không hợp lệ');
-  g.today.penalty ||= {};
-  g.today.till ||= {};
+  g.today = { ...daily(), ...g.today };
+  // Older bathroom saves may still ask for soap or a comb, now absent from the shelf.
+  for (const s of g.queue) {
+    if (s.room === 'bathroom' && s.id === 'find' && ['肥皂', '梳子'].includes(s.answer)) {
+      s.spots = false;
+      s.id = 'legacy-bath';
+    }
+  }
+  g.attempt = { ...attempt(), ...g.attempt };
+  const d = g.today;
+  const count = (n: number) => Number.isSafeInteger(n) && n >= 0;
+  if (
+    !record(d.service) ||
+    !count(d.priceRound) ||
+    !count(g.unpaidFines ?? 0) ||
+    ![
+      d.service.guests,
+      d.service.completed,
+      d.service.first,
+      d.service.complaints,
+      d.service.tipped,
+      d.service.tips,
+      d.lostXp,
+      d.delay,
+    ].every(count) ||
+    d.service.completed > d.service.guests ||
+    !Array.isArray(d.incidents) ||
+    !Array.isArray(d.consumed) ||
+    !d.consumed.every((item) => typeof item === 'string') ||
+    !d.incidents.every((line) => typeof line === 'string') ||
+    !g.queue.every(
+      (s) =>
+        (s.effect !== 'counter' ||
+          (s.ticket && ['item', 'cups', 'ice', 'sugar', 'topping'].includes(s.ticket.field))) &&
+        (!s.register ||
+          (count(s.register.total) &&
+            count(s.register.paid) &&
+            s.register.total < s.register.paid &&
+            s.register.paid <= 1000)) &&
+        (s.shelf === undefined || (count(s.shelf) && s.shelf < 7)),
+    )
+  )
+    throw Error('Dữ liệu ca làm hoặc mua sắm không hợp lệ');
+  if (![g.attempt.elapsed, g.attempt.budget].every((n) => Number.isFinite(n) && n >= 0))
+    throw Error('Thời gian không hợp lệ');
   g.prepared ||= [];
   return g;
 }
