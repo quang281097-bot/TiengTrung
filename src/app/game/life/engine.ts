@@ -19,6 +19,7 @@ import {
   addTime,
   attempt,
   clamp,
+  elapsedTime,
   level,
   money,
   pick,
@@ -333,7 +334,12 @@ function advance(state: Game, rev: number, input: string, activeTime: number, ti
     cmd.run(g);
     return g;
   }
-  const elapsed = Math.max(timed ? activeTime : 0, g.attempt.elapsed);
+  const elapsed = Math.max(timed ? activeTime : 0, elapsedTime(g));
+  if (input === '@checkpoint' || input === '@hint' || input.startsWith('@bill') || input === '@clear') {
+    g.attempt.checkpoint = elapsed;
+    g.feedback = state.feedback;
+    if (input === '@checkpoint') return elapsed > elapsedTime(state) ? g : state;
+  }
   if (input === '@timeout' && g.attempt.late) return state;
   if (input === '@hint') {
     g.attempt.hint = true;

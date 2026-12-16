@@ -98,7 +98,7 @@ export function order(g: Game, i: number) {
     type: 'talk',
     speaker: tea ? '店员' : '服务员',
   };
-  const together = g.today.meeting;
+  const together = tea && g.today.meeting;
   if (!tea)
     g.queue.push(
       step(

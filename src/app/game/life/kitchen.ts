@@ -12,6 +12,7 @@ export const sections = [
   '饮料区|Đồ uống',
   '水果区|Trái cây',
   '日用品区|Đồ dùng',
+  '调味品区|Gia vị',
 ];
 // Name, unit cost in jiao, aisle, measure word
 const catalog: [string, number, number, string][] = [
@@ -19,7 +20,7 @@ const catalog: [string, number, number, string][] = [
   ['鸡蛋|Trứng', 15, 1, '个'],
   ['葱|Hành lá', 10, 0, '根'],
   ['油|Dầu ăn', 38, 2, '瓶'],
-  ['盐|Muối', 12, 2, '包'],
+  ['盐|Muối', 12, 7, '包'],
   ['面条|Mì', 40, 2, '包'],
   ['青菜|Rau xanh', 25, 0, '把'],
   ['米饭|Cơm', 30, 2, '碗'],
@@ -32,13 +33,13 @@ const catalog: [string, number, number, string][] = [
   ['姜|Gừng', 10, 0, '块'],
   ['豆腐|Đậu phụ', 30, 1, '块'],
   ['五花肉|Ba chỉ', 145, 3, '份'],
-  ['糖|Đường', 20, 2, '包'],
-  ['生抽|Xì dầu', 40, 2, '瓶'],
+  ['糖|Đường', 20, 7, '包'],
+  ['生抽|Xì dầu', 40, 7, '瓶'],
   ['饺子皮|Vỏ sủi cảo', 45, 2, '包'],
   ['肉馅|Thịt xay', 90, 3, '份'],
   ['白菜|Cải thảo', 30, 0, '棵'],
   ['牛肉|Thịt bò', 180, 3, '份'],
-  ['调味料|Gia vị', 25, 2, '包'],
+  ['调味料|Gia vị', 25, 7, '包'],
   ['蘑菇|Nấm', 40, 0, '份'],
   ['水|Nước', 10, 4, '瓶'],
   ['牙膏|Kem đánh răng', 50, 6, '支'],
@@ -245,6 +246,8 @@ export function plan(g: Game, i: number) {
   g.cart = {};
 }
 const vendor: Partial<Step> = { room: 'market', art: 'shop', type: 'object', speaker: '张阿姨' };
+export const quantities = ['一', '两', '三', '四', '五', '六'];
+export const checkoutSign = '收银区|Quầy thu ngân';
 export function shop(g: Game) {
   if (
     g.at !== 'market' ||
@@ -254,21 +257,26 @@ export function shop(g: Game) {
     cost(g.list, g) > total(g.wallet)
   )
     return;
+  const first = Object.keys(g.list)[0];
+  g.queue.push(
+    step(
+      'ask-staff',
+      '你好！需要帮忙吗？|Xin chào! Bạn cần giúp gì không?',
+      '我想找' + first + '。|Tôi muốn tìm ' + word(goods[first].name).vi.toLowerCase() + '.',
+      ['我想买票。|Tôi muốn mua vé.', '不用，谢谢。|Không cần, cảm ơn.'],
+      {
+        ...vendor,
+        type: 'talk',
+        value: first,
+        clue: 'Hỏi nhân viên vị trí của ' + word(goods[first].name).vi.toLowerCase() + '.',
+      },
+    ),
+  );
   for (const [k, n] of Object.entries(g.list)) {
     const { section, unit, name } = goods[k];
     const price = unitPrice(k, g);
-    const qty = ['', '一', '两', '三', '四'][n] + unit;
+    const qty = quantities[n - 1] + unit;
     const ask = '请拿' + qty + k + '。|Hãy lấy ' + n + ' ' + word(name).vi.toLowerCase() + '.';
-    if (k === '鸡蛋')
-      g.queue.push(
-        step(
-          'ask-eggs',
-          '需要帮忙吗？|Bạn cần giúp không?',
-          '请问，鸡蛋在哪儿？|Trứng ở đâu ạ?',
-          ['你叫什么名字？|Bạn tên gì?', '几点了？|Mấy giờ rồi?'],
-          { ...vendor, speaker: 'Nhất Tuyết', type: 'talk' },
-        ),
-      );
     g.queue.push(
       step(
         'aisle-' + k,
@@ -277,7 +285,7 @@ export function shop(g: Game) {
           : '我要买' + k + '，应该去哪儿？|Muốn mua ' + word(name).vi.toLowerCase() + ' thì tới khu nào?',
         sections[section],
         sections,
-        { ...vendor, shelf: section },
+        { ...vendor, shelf: section, value: k },
       ),
       step(
         'pick-' + k,
@@ -290,11 +298,11 @@ export function shop(g: Game) {
         'qty-' + k,
         ask,
         qty + '|' + n,
-        ['一', '两', '三', '四'].map((c, i) => c + unit + '|' + (i + 1)),
+        quantities.map((c, i) => c + unit + '|' + (i + 1)),
         { ...vendor, type: 'quantity', effect: 'cart', value: k, shelf: section },
       ),
     );
-    if (level(g) >= 5 && Object.keys(g.list)[0] === k) {
+    if (level(g) >= 5 && first === k) {
       const tag = (v: number) => v / 10 + '元|' + money(v);
       g.queue.push(
         step(
@@ -308,6 +316,13 @@ export function shop(g: Game) {
     }
   }
   g.queue.push(
+    step(
+      'aisle-checkout',
+      '东西都买齐了，去哪儿结账？|Đã lấy đủ hàng. Mình đến đâu để tính tiền?',
+      checkoutSign,
+      sections,
+      vendor,
+    ),
     step(
       'checkout',
       '还需要别的吗？|Bạn cần gì nữa không?',

@@ -1,6 +1,6 @@
 import { exam, operate, required, startup } from './business';
 import { prepareDrink, shift } from './career';
-import { counterOrder } from './counter';
+import { complain, counterOrder } from './counter';
 import { start } from './home';
 import { cook, plan, shop } from './kitchen';
 import { profile, word, type Game } from './model';
@@ -58,7 +58,7 @@ export function rehearsal(n: number, seed = 21) {
   if (n === 2 || n === 6 || n === 8) depart(g, 'cafe', n === 2 ? 'walk' : n === 6 ? 'bike' : 'bus');
   if (n === 4) {
     g.today.priceRound = 1 + (seed % 7);
-    plan(g, -1);
+    g.list = { 西红柿: 2, 鸡蛋: 6, 青菜: 1, 豆腐: 1, 牛奶: 1 };
     g.at = 'market';
     shop(g);
   }
@@ -83,12 +83,14 @@ export function rehearsal(n: number, seed = 21) {
       g.shifts = n === 3 ? 0 : n === 9 ? 3 : 4;
       if (n === 3) g.day = 1;
       shift(g);
-      if (n >= 9 && n <= 11) {
+      if ((n >= 9 && n <= 11) || n === 13) {
         g.queue = g.queue.filter((s) => s.id === 'finish');
         const stats = g.today.service;
         stats.completed = stats.guests - 1;
         g.queue.unshift(...counterOrder(g));
-        if (n > 9) {
+        if (n === 13) {
+          complain(g, g.queue[0]);
+        } else if (n > 9) {
           const last = g.queue.find((s) => s.drink)!;
           g.queue = g.queue.filter((s) => !s.ticket);
           stats.completed++;
@@ -96,7 +98,6 @@ export function rehearsal(n: number, seed = 21) {
         }
       }
       const first: Record<number, string> = {
-        13: 'incident',
         15: 'stock',
         16: 'manage',
       };

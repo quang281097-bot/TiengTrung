@@ -200,6 +200,11 @@
   min-height: 38px;
   padding: 5px 9px;
 }
+.headline button {
+  flex: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .heading label {
   font-size: 13px;
   display: flex;
@@ -624,7 +629,6 @@
   text-align: center;
 }
 .ticket,
-.storeSign,
 .amount,
 .stepper {
   display: flex;
@@ -632,8 +636,7 @@
   justify-content: space-between;
   gap: 6px;
 }
-.ticket,
-.storeSign {
+.ticket {
   border-radius: 12px;
   background: #316548;
   padding: 8px 12px;
@@ -674,8 +677,7 @@
 .drawer .scenery .spot .pack {
   width: 5cqw;
 }
-.game .spot[data-hint='true'],
-.game .shelves button[data-hint='true'] {
+.game .spot[data-hint='true'] {
   outline: 4px solid #3c9a56;
   background: #defbc2;
 }
@@ -728,85 +730,6 @@
 .game .quantity button:disabled {
   opacity: 0.5;
 }
-.supermarket {
-  background: linear-gradient(#bf7750, #edb872 46%, #99572c);
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  height: 100%;
-  gap: 1.6cqw;
-  padding: 2cqw;
-  position: absolute;
-  inset: 0;
-}
-.storeSign {
-  padding: 1cqw 2.4cqw;
-  font-size: 3.4cqw;
-  border: 1px solid #704427;
-  border-radius: 2cqw;
-  box-shadow: inset 0 0 0 0.5cqw #639676;
-}
-.shelves {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-content: space-around;
-  align-items: end;
-  gap: 1.7cqw;
-  padding: 1.2cqw 2cqw 2.5cqw;
-  background: repeating-linear-gradient(
-    #84502b 0%,
-    #d1904f 10%,
-    #f1c378 45%,
-    #ffe4aa 45%,
-    #ffe4aa 47%,
-    #ac632e 47%,
-    #ac632e 50%
-  );
-  border: 1cqw solid #754328;
-  border-radius: 2cqw;
-}
-.shelves[data-small='true'] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(#83502c, #ecae68 81%, #ffe4aa 81%, #ac632e 86%);
-}
-.shelves[data-dense='true'] {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-.game .shelves button {
-  flex-direction: column;
-  border-radius: 1.7cqw;
-  min-height: 0;
-  padding: 0.65cqw 0.2cqw 1.2cqw;
-  gap: 0.35cqw;
-  font-size: clamp(11px, 3.2cqw, 22px);
-  line-height: 1.18;
-  border-width: 1.5px;
-  box-shadow: 0 0.8cqw #884b26;
-}
-.game .shelves small {
-  font-size: clamp(10px, 2.6cqw, 18px);
-  font-weight: 600;
-}
-.shelves[data-small='true'] button {
-  width: 23%;
-}
-.shelves button :is(i, .pack) {
-  width: 11cqw;
-  height: 11cqw;
-}
-.shelves[data-small='true'] button :is(i, .pack) {
-  width: 18cqw;
-  height: 18cqw;
-}
-.game .shelves [data-focused='true'] {
-  background: #e2f4c6;
-  border-color: #296436;
-  outline: 0.8cqw solid #3d8046;
-}
-.shelves:has([data-focused='true']) button[data-focused='false'] {
-  opacity: 0.62;
-}
 .panel > * {
   flex-shrink: 0;
 }
@@ -835,8 +758,8 @@
   border-width: 1.5px;
   box-shadow: 0 0.6cqw #985b30;
 }
-.sign small {
-  font-size: 2.4cqw;
+.game .sign small {
+  font-size: clamp(9px, 2.5cqw, 18px);
 }
 .game .sign[data-locked='true'] {
   background: #e9dec8;
@@ -1372,6 +1295,22 @@
     font-size: 12px;
     padding: 2px 3px;
   }
+}
+@media (max-width: 380px) {
+  .game .top > button {
+    font-size: 12px;
+    padding: 5px 6px;
+    gap: 3px;
+    white-space: nowrap;
+    min-width: 34px;
+  }
+  .game .top svg { width: 16px; }
+  .game .headline h2 { font-size: 16px; }
+  .game .headline button { padding: 4px 6px; gap: 4px; }
+  .status { justify-content: space-around; }
+  .game .answers .key { top: 3px; left: 4px; }
+  .game .answers strong { font-size: 18px; }
+  .game .answers button { padding-block: 10px 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .game * {

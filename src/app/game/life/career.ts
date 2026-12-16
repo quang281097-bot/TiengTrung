@@ -73,6 +73,7 @@ export function shift(g: Game) {
   if (g.at !== 'cafe' || g.today.paid || g.career === 6 || level(g) < 2 || g.queue.length) return;
   const d = g.today,
     c = g.career;
+  g.time = Math.max(shiftTime, g.time);
   d.shiftStart = d.correct;
   d.shiftFirst = d.first;
   g.queue.push(

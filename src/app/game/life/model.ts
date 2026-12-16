@@ -1,4 +1,4 @@
-import { pinyin } from 'pinyin-pro';
+import { gamePinyin } from './pronunciation';
 import { actions, type Action, type Phrase, type Place } from '../story';
 
 export const levels = [0, 500, 1500, 3000, 5500, 9000, 14000, 21000, 30000, 45000];
@@ -111,6 +111,7 @@ export type Step = {
   register?: { total: number; paid: number };
   shelf?: number;
   spots?: boolean;
+  showMap?: boolean;
 };
 export type Entry = {
   term: Phrase;
@@ -227,6 +228,7 @@ export function daily() {
     cooking: false,
     rating: 0,
     shopping: false,
+    shoppingSeconds: 0,
     priceRound: 0,
     penalty: {} as Counts,
     till: {} as Counts,
@@ -259,7 +261,10 @@ export function daily() {
     earned: {} as Counts,
   };
 }
-export const attempt = () => ({ misses: 0, hint: false, late: false, elapsed: 0, budget: 0 });
+// elapsed has already been counted in the word statistics. A checkpoint can be
+// more recent, for example when leaving the game halfway through a retry.
+export const attempt = () => ({ misses: 0, hint: false, late: false, elapsed: 0, checkpoint: 0, budget: 0 });
+export const elapsedTime = (g: Game) => Math.max(g.attempt.elapsed, g.attempt.checkpoint ?? 0);
 export const level = (g: Game) => levels.filter((x) => g.xp >= x).length;
 export const skill = (n: number) => Math.min(8, 1 + Math.floor(n / 3));
 export const limit = (g: Game, s: Step) =>
@@ -279,7 +284,7 @@ export function pick(g: Game, n: number) {
 }
 export function word(pair: string): Phrase {
   const [text, vi = ''] = pair.split('|');
-  return { text, vi, pinyin: pinyin(text, { toneType: 'symbol' }).replace(/\s+([，。！？])/g, '$1') };
+  return { text, vi, pinyin: gamePinyin(text) };
 }
 export function step(
   id: string,

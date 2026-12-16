@@ -139,11 +139,11 @@ export function settle(g: Game) {
       g.today.tea = b.item;
       g.mood = clamp(g.mood + 15);
     }
-    if (g.today.meeting) {
+    if (b.purpose === 'tea' && g.today.meeting) {
       g.friends['小美'] = (g.friends['小美'] || 0) + 5;
       g.today.meeting = false;
       g.metDay = g.day;
-      if (b.purpose === 'tea') g.favorite = b.item.split(' · ')[0];
+      g.favorite = b.item.split(' · ')[0];
     }
   }
 }

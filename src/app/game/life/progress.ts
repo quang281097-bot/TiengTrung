@@ -30,6 +30,7 @@ export function createProgress(
 ) {
   const key = 'chinese-life:v1:' + player;
   const guest = player === 'guest';
+  let lastRead: string | null = null;
   let local: Local | undefined;
   let conflict: Save | undefined;
   let state = initialSync;
@@ -48,7 +49,9 @@ export function createProgress(
     try {
       const { game, id, base } = save;
       // Keep the original top-level game fields so existing saves remain readable.
-      localStorage.setItem(key, JSON.stringify(guest ? game : { ...game, sync: { id, base } }));
+      const raw = JSON.stringify(guest ? game : { ...game, sync: { id, base } });
+      localStorage.setItem(key, raw);
+      if (guest) lastRead = raw;
       state = { ...state, localError: false };
     } catch {
       state = { ...state, localError: true };
@@ -124,9 +127,28 @@ export function createProgress(
     }
   }
 
+  // Another guest tab may have advanced since we last read the save. Never
+  // replace that progress with a stale timer when this tab is hidden.
+  function refreshGuest() {
+    if (closed || !guest) return false;
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw || raw === lastRead) return false;
+      const game = restore(raw);
+      lastRead = raw;
+      local = { game, id: visitId, base: null };
+      apply(game);
+      update('guest');
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function init() {
     try {
       const raw = localStorage.getItem(key);
+      if (guest) lastRead = raw;
       if (raw) {
         const { sync: meta, ...data } = JSON.parse(raw);
         const game = restore(JSON.stringify(data));
@@ -141,7 +163,7 @@ export function createProgress(
   }
 
   function save(game: Game) {
-    if (closed || conflict) return;
+    if (closed || conflict || refreshGuest()) return;
     cache({ game, id: guest ? visitId : newId(), base: local?.base ?? null });
     if (guest) update('guest');
     else if (state.status !== 'session') return sync();
@@ -165,5 +187,5 @@ export function createProgress(
     clearTimeout(retry);
   }
 
-  return { init, save, choose, refresh: () => sync(true), close };
+  return { init, save, choose, refresh: () => guest ? refreshGuest() : sync(true), close };
 }

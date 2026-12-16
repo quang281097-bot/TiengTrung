@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import type { Phrase } from './story';
+import { spokenLine } from './life/pronunciation';
 
 const tones = {
   alarm: [880, 1175, 880, 1175],
@@ -38,12 +39,12 @@ export function useGameSound() {
   }
 
   const say = useCallback((...lines: Phrase[]) => {
-    if (!muted) speak(lines, { rate: .85, key: lines[0].text });
+    if (!muted) speak(lines.map(spokenLine), { rate: .85, key: lines[0].text });
   }, [muted, speak]);
 
   function toggleSound(line?: Phrase) {
     if (muted) {
-      if (line) speak([line], { rate: .85, key: line.text });
+      if (line) speak([spokenLine(line)], { rate: .85, key: line.text });
     } else {
       stop();
       void context.current?.close();

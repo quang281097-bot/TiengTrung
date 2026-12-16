@@ -176,7 +176,7 @@ export function Hub({
   show,
 }: { view: string; setView: (v: string) => void; show: (p: Panel) => void } & Props) {
   const menu = commands(g);
-  const dest = view.startsWith('go:') ? view.slice(3) : '';
+  const dest = view.split(':')[1] || '';
   const home = g.at === 'home',
     shop = g.at === 'market',
     list = Object.keys(g.list).length > 0;
@@ -218,7 +218,7 @@ export function Hub({
               setView(
                 view === 'shopping'
                   ? 'recipes'
-                  : dest === 'market' && home && list
+                  : view === 'shopping:market'
                     ? 'shopping'
                     : dest
                       ? 'map'
@@ -245,7 +245,7 @@ export function Hub({
             <>
               <b>Cần mua · {money(cost(g.list, g))}</b>
               <Inventory items={g.list} say={say} />
-              <button type="button" className={css.primary} onClick={() => setView('go:market')}>
+              <button type="button" className={css.primary} onClick={() => setView('shopping:market')}>
                 去超市 · Đi siêu thị <Icon name="arrow-right" />
               </button>
             </>

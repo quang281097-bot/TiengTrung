@@ -54,8 +54,8 @@ export function exam(g: Game) {
   );
 }
 export function promote(g: Game) {
-  if (!g.today.exam || promotion(g) || g.at !== 'cafe') return;
-  if (g.today.wrong > g.today.startErrors) {
+  if (!g.today.exam || g.at !== 'cafe') return;
+  if (g.today.wrong > g.today.startErrors || promotion(g)) {
     g.feedback = '明天再来！ Ngày mai thi lại nhé.';
     return;
   }

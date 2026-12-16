@@ -17,9 +17,31 @@ for (const ext of ['.ts'])
       f,
     );
 const root = require('node:path').resolve(__dirname, '../src/app/game/life') + '/';
-const { profile, level, limit } = require(root + 'model'),
+const { profile, level, limit, word } = require(root + 'model'),
   { morning, start } = require(root + 'home'),
   { restore, miss, reward } = require(root + 'learning');
+
+test('Game readings cover kitchen actions, service, prices and bus lines without changing answer keys', () => {
+  const { spokenText, spokenLine } = require(root + 'pronunciation');
+  assert.equal(word('店长，早上好！').pinyin, 'diàn zhǎng， zǎo shàng hǎo！');
+  assert.equal(word('洗发水').pinyin, 'xǐ fà shuǐ');
+  assert.deepEqual(spokenLine(word('洗发水')), { text: '洗发水', pinyin: undefined });
+  assert.equal(word('倒牛奶').pinyin, 'dào niú nǎi');
+  assert.equal(word('在哪儿倒茶？').pinyin, 'zài nǎr dào chá？');
+  assert.equal(word('切橙子').pinyin, 'qiē chéng zi');
+  assert.equal(word('一切').pinyin, 'yí qiè');
+  assert.equal(word('第1步，切西红柿。').pinyin, 'dì yī bù， qiē xī hóng shì。');
+  assert.equal(word('重做饺子').pinyin, 'chóng zuò jiǎo zi');
+  assert.equal(word('101路').pinyin, 'yī líng yī lù');
+  assert.equal(word('2杯').pinyin, 'liǎng bēi');
+  assert.equal(word('50.5元').pinyin, 'wǔ shí diǎn wǔ yuán');
+  assert.equal(word('50.5元').text, '50.5元');
+  assert.equal(spokenText('一共50.5元，给你100元。'), '一共五十点五元，给你一百元。');
+  assert.equal(spokenText('12元，21元，105元，110元'), '十二元，二十一元，一百零五元，一百一十元');
+  const g = start(42);
+  g.queue[0].prompt = { text: '店长', vi: 'Quản lý', pinyin: 'diàn cháng' };
+  assert.equal(restore(JSON.stringify(g)).queue[0].prompt.pinyin, 'diàn zhǎng');
+});
 
 test('Morning, retries, timeout, combo, duplicate reward, adaptive recall and resume', () => {
   const g = start(42),
@@ -429,6 +451,71 @@ test('Retries preserve the countdown, timeout is charged once and only new secon
   assert.equal(restore(JSON.stringify(legacy)).today.service.completed, 0);
   assert.equal(restore(JSON.stringify(legacy)).attempt.elapsed, 0);
 });
+test('Menu and reload keep the clock without charging a retry twice', () => {
+  const { elapsedTime } = require(root + 'model');
+  let g = act(start(16), '睡觉', 2);
+  const delay = g.today.delay;
+  const notice = g.feedback;
+  g = act(g, '@checkpoint', 6);
+  assert.equal(elapsedTime(g), 6);
+  assert.equal(g.today.delay, delay);
+  assert.equal(g.feedback, notice);
+  assert.equal(play(g, g.rev, '@checkpoint', 6), g);
+  g = act(g, '@hint', 8);
+  assert.equal(elapsedTime(g), 8);
+  assert.equal(g.words.起床.elapsed, 2);
+  const next = act(g, '起床', 9);
+  assert.equal(next.today.delay, 5 + 2 * 9);
+  assert.equal(next.words.起床.elapsed, 9);
+  assert.equal(elapsedTime(next), 0);
+  const bill = act(choose(rehearsal(11), rehearsal(11).queue[0].answer), '@bill10', 11);
+  assert.equal(elapsedTime(bill), 11);
+  assert.equal(elapsedTime(act(bill, '@clear', 12)), 12);
+});
+test('Reopening a fast order cannot reset its tip deadline', () => {
+  let g = until(rehearsal(3), s => s.ticket);
+  g = act(g, '@checkpoint', 12);
+  const after = choose(g, g.queue[0].answer);
+  assert.equal(after.today.service.tips, 0);
+  assert.equal(after.today.service.completed, 1);
+});
+test('Route recovery displays a map for the next direction and no longer after that turn', () => {
+  let g = rehearsal(2);
+  g = choose(g, wrongOption(g));
+  assert(g.route.lost);
+  g = choose(g, '查看地图');
+  assert.equal(g.queue[0].showMap, true);
+  assert.equal(g.queue[0].effect, 'move');
+  g = choose(g, g.queue[0].answer);
+  assert(!g.queue[0]?.showMap);
+  assert.equal(finish(g).at, 'cafe');
+});
+test('An early arrival starts at 09:30 and complaint practice actually starts with a complaint', () => {
+  const g = rehearsal(3);
+  assert.equal(g.time, 570);
+  assert.equal(g.today.lostXp, 0);
+  const angry = rehearsal(13);
+  assert.equal(angry.queue[0].effect, 'complaint');
+  const corrected = choose(angry, angry.queue[0].answer);
+  assert.equal(corrected.queue[0].effect, 'counter');
+  assert.equal(finish(corrected).today.service.tips, 0);
+});
+test('A solo lunch cannot consume the appointment with Xiao Mei at the tea shop', () => {
+  let g = profile(11);
+  Object.assign(g, { at: 'restaurant', xp: 6000 });
+  g.today.meeting = true;
+  g = choose(g, 'order:0');
+  assert.equal(g.queue[0].answer, '一位。');
+  assert(!g.queue.some(s => s.effect === 'meet'));
+  g = finish(g);
+  assert(g.today.meeting);
+  assert(!g.metDay);
+  g = finish(choose(g, 'tea:walk'));
+  g = finish(choose(g, 'order:2'));
+  assert(!g.today.meeting);
+  assert.equal(g.metDay, g.day);
+  assert.equal(g.favorite, '柠檬茶');
+});
 test('Delay from retries affects shift time, XP penalty only once and none at 09:30', () => {
   const onTime = profile(1);
   onTime.at = 'cafe';
@@ -633,6 +720,55 @@ test('Cafe orders grow daily, pay for speed, and wrong items require an apology 
     assert.equal(finish(h).today.service.completed,day + 1);
   }
 });
+test('Shopping trip asks for help, collects six eggs and requires a visit to the cashier', () => {
+  let g = rehearsal(4, 17);
+  const budget = total(g.wallet);
+  const price = cost(g.list, g);
+  const eggs = g.fridge['鸡蛋'] || 0;
+  assert.equal(g.queue[0].id, 'ask-staff');
+  assert.equal(g.queue[0].answer, '我想找西红柿。');
+  g = act(g, wrongOption(g), 3);
+  assert.equal(g.today.shoppingSeconds, 3);
+  g = act(g, '@checkpoint', 5);
+  g = act(g, g.queue[0].answer, 7);
+  assert.equal(g.today.shoppingSeconds, 7);
+  g = until(g, s => s.id === 'qty-鸡蛋');
+  assert.equal(g.queue[0].answer, '六个');
+  g = choose(g, '四个');
+  assert(!g.cart['鸡蛋']);
+  g = choose(g, '六个');
+  assert.equal(g.cart['鸡蛋'], 6);
+  g = until(g, s => s.id === 'aisle-checkout');
+  assert.deepEqual(g.cart, g.list);
+  g = choose(g, '蔬菜区');
+  assert.equal(g.queue[0].id, 'aisle-checkout');
+  assert.equal(total(g.wallet), budget);
+  g = choose(g, '收银区');
+  assert.equal(g.queue[0].effect, 'checkout');
+  const paid = finish(g);
+  assert(paid.today.shopping);
+  assert.equal(total(paid.wallet), budget - price);
+  assert.equal(paid.fridge['鸡蛋'], eggs + 6);
+});
+
+test('An old supermarket save retains the original shelf choices and starts with a valid clock', () => {
+  let g = profile(22);
+  g.at = 'market';
+  g.list = { 盐: 1 };
+  shop(g);
+  g = until(g, s => s.id.startsWith('aisle-'));
+  delete g.today.shoppingSeconds;
+  const aisle = g.queue[0];
+  aisle.choices = aisle.choices.filter(c => c.text !== '调味品区');
+  aisle.shelf = 2;
+  aisle.answer = '粮油区';
+  g.queue[1].shelf = g.queue[2].shelf = 2;
+  g = restore(JSON.stringify(g));
+  assert.equal(g.today.shoppingSeconds, 0);
+  assert.equal(g.queue[0].choices.length, 7);
+  assert(finish(g).today.shopping);
+});
+
 test('Supermarket shelves carry only matching goods, wrong quantity cannot stock the fridge', () => {
   const { goods } = require(root+'kitchen');
   for (const [key,item] of Object.entries(goods)) {
@@ -642,7 +778,7 @@ test('Supermarket shelves carry only matching goods, wrong quantity cannot stock
     g.list = { [key]: 3 };
     shop(g);
     let h=until(g,s=>s.id.startsWith('aisle-'));
-    assert.equal(h.queue[0].choices.length,7);
+    assert.equal(h.queue[0].choices.length,8);
     h=choose(h,h.queue[0].answer);
     assert(h.queue[0].choices.every(c=>goods[c.text].section===item.section));
     h=choose(h,key);
@@ -782,6 +918,21 @@ test('Existing journey moves to the account and resumes on another device, guest
   assert.equal(cloud.writes, 1);
 });
 
+test('A stale guest tab cannot replace progress made in a different tab with its clock', async t => {
+  const { open } = devices(t);
+  const a = open('same', 'guest');
+  await a.init();
+  const initial = start(1);
+  await a.save(initial);
+  const b = open('same', 'guest');
+  await b.init();
+  const latest = choose(initial, '起床');
+  await b.save(latest);
+  await a.save(act(initial, '@checkpoint', 6));
+  assert.equal(a.screen.game.queue[0].id, 'alarm');
+  assert.equal(JSON.parse(a.local.get('chinese-life:v1:guest')).queue[0].id, 'alarm');
+  assert.equal(a.refresh(), false);
+});
 test('Rapid moves, loss of connectivity and recovery do not drop the last completed turn', async t => {
   const { open, cloud } = devices(t);
   const a = open('phone');

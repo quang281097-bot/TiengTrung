@@ -247,6 +247,7 @@ export function recover(g: Game, answer: string) {
       ),
     );
   turns(g);
+  if (answer === '查看地图') g.queue[g.queue.length - 1].showMap = true;
   if (answer === '问路') g.queue[g.queue.length - 1].speaker = '小李';
 }
 export function board(g: Game) {

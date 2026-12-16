@@ -15,6 +15,8 @@ import {
   type Step,
 } from './model';
 import { locations } from './travel';
+import { restoreReading } from './pronunciation';
+import { sections } from './kitchen';
 
 export function vocabularyQuiz(g: Game, promotion: boolean): Step[] {
   const known = Object.values(g.words).filter(
@@ -77,9 +79,10 @@ function entry(g: Game, s: Step, answer: string) {
 }
 
 // UI sends cumulative active seconds. Only charge the interval since the last attempt.
-function interval(g: Game, elapsed: number, wrong: boolean) {
+function interval(g: Game, s: Step, elapsed: number, wrong: boolean) {
   const a = g.attempt;
   const delta = Math.max(0, elapsed - a.elapsed);
+  if (s.room === 'market') g.today.shoppingSeconds += delta;
   if (wrong || a.misses || a.late) {
     const minutes = (wrong ? 5 : 0) + Math.floor(2 * elapsed) - Math.floor(2 * a.elapsed);
     g.today.delay += minutes;
@@ -92,7 +95,7 @@ export function miss(g: Game, s: Step, answer: string, elapsed: number) {
   const late = answer === '@timeout';
   const a = g.attempt;
   a.budget ||= limit(g, s);
-  const delta = interval(g, Math.max(a.elapsed, elapsed), true);
+  const delta = interval(g, s, Math.max(a.elapsed, elapsed), true);
   a.late ||= late;
   if (late) g.today.late++;
   const penalty = g.today.penalty;
@@ -127,7 +130,7 @@ export function reward(g: Game, s: Step, answer: string, elapsed: number) {
   const key = s.id + '/' + (s.word || s.answer);
   const e = entry(g, s, answer);
   e.seen++;
-  e.elapsed += interval(g, Math.max(a.elapsed, elapsed), false);
+  e.elapsed += interval(g, s, Math.max(a.elapsed, elapsed), false);
   e.right++;
   if (a.hint) {
     e.hints++;
@@ -233,8 +236,14 @@ export function restore(raw: string): Game {
   )
     throw Error('Bản lưu không hợp lệ');
   g.today = { ...daily(), ...g.today };
+  for (const { term, example } of Object.values(g.words)) {
+    restoreReading(term);
+    restoreReading(example);
+  }
   // Older bathroom saves may still ask for soap or a comb, now absent from the shelf.
   for (const s of g.queue) {
+    restoreReading(s.prompt);
+    s.choices.forEach(restoreReading);
     if (s.room === 'bathroom' && s.id === 'find' && ['肥皂', '梳子'].includes(s.answer)) {
       s.spots = false;
       s.id = 'legacy-bath';
@@ -246,6 +255,8 @@ export function restore(raw: string): Game {
   if (
     !record(d.service) ||
     !count(d.priceRound) ||
+    !Number.isFinite(d.shoppingSeconds) ||
+    d.shoppingSeconds < 0 ||
     !count(g.unpaidFines ?? 0) ||
     ![
       d.service.guests,
@@ -271,11 +282,11 @@ export function restore(raw: string): Game {
             count(s.register.paid) &&
             s.register.total < s.register.paid &&
             s.register.paid <= 1000)) &&
-        (s.shelf === undefined || (count(s.shelf) && s.shelf < 7)),
+        (s.shelf === undefined || (count(s.shelf) && s.shelf < sections.length)),
     )
   )
     throw Error('Dữ liệu ca làm hoặc mua sắm không hợp lệ');
-  if (![g.attempt.elapsed, g.attempt.budget].every((n) => Number.isFinite(n) && n >= 0))
+  if (![g.attempt.elapsed, g.attempt.checkpoint, g.attempt.budget].every((n) => Number.isFinite(n) && n >= 0))
     throw Error('Thời gian không hợp lệ');
   g.prepared ||= [];
   return g;

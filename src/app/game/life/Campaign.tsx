@@ -6,13 +6,14 @@ import Icon from '../../../components/ui/Icon';
 import LifeGame from '../LifeGame';
 import type { Phrase } from '../story';
 import { useGameSound } from '../useGameSound';
+import { Market } from './Market';
 import { Challenge } from './Challenge';
 import { changeDue } from './counter';
 import { shiftTime } from './career';
 import { play } from './engine';
 import { start } from './home';
 import { createProgress, initialSync, newId } from './progress';
-import { clock, days, level, limit, money, type Game } from './model';
+import { clock, days, elapsedTime, level, limit, money, type Game } from './model';
 import { Drawer, Hub, Summary, Xp, type Panel } from './Panels';
 import { rehearsal, sceneNumber } from './scenes';
 import { MapView, roomNames, Scene } from './Scene';
@@ -20,7 +21,7 @@ import { place } from './travel';
 import { change, notes, total } from './wallet';
 import css from './Campaign.module.css';
 
-type Animation = { before: Game; correct: boolean; until: number; moving: boolean; reply?: Phrase };
+type Animation = { before: Game; elapsed: number; correct: boolean; until: number; moving: boolean; reply?: Phrase };
 const practiceScene = (n: number) => rehearsal(n, Math.floor(Math.random() * 0x100000000));
 const visitTime = new Intl.DateTimeFormat('vi-VN', {
   timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'medium',
@@ -55,6 +56,12 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
   const paused = !!(screen !== 'play' || sync.conflict || panel || animation || activeKey || hidden || !current);
   const audio = useRef({ say, chime });
   audio.current = { say, chime };
+  const checkpoint = useRef<() => void>(() => {});
+  checkpoint.current = () => {
+    if (screen !== 'play' || trial || practice || animation || !current || sync.conflict) return;
+    const next = play(g, rev.current, '@checkpoint', elapsed);
+    if (next !== g) keep(next);
+  };
 
   const loadSave = useRef((game: Game) => setSaved(game));
   loadSave.current = (game) => {
@@ -78,25 +85,47 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     progress.current = store;
     void store.init();
     const refresh = () => void store.refresh();
+    const onStorage = (event: StorageEvent) => {
+      if (player === 'guest' && event.key === 'chinese-life:v1:guest') refresh();
+    };
+    // A single navigation fires both pagehide and visibilitychange. Avoid
+    // submitting an old render twice while switching tabs or reloading.
+    let recorded = false;
+    const saveClock = () => {
+      if (recorded) return;
+      recorded = true;
+      checkpoint.current();
+    };
     const onHide = () => {
       setHidden(document.hidden);
-      if (!document.hidden) refresh();
+      if (document.hidden) saveClock();
+      else {
+        recorded = false;
+        refresh();
+      }
     };
+    window.addEventListener('pagehide', saveClock);
+    window.addEventListener('storage', onStorage);
     window.addEventListener('online', refresh);
     document.addEventListener('visibilitychange', onHide);
     return () => {
       store.close();
+      window.removeEventListener('pagehide', saveClock);
+      window.removeEventListener('storage', onStorage);
       window.removeEventListener('online', refresh);
       document.removeEventListener('visibilitychange', onHide);
     };
   }, [player]);
   useEffect(() => {
+    // Also release the timer if a browser voice never signals completion.
+    if (!activeKey) return;
+    const watchdog = window.setTimeout(stop, 20000);
+    return () => window.clearTimeout(watchdog);
+  }, [activeKey, stop]);
+  useEffect(() => {
     if (!animation || panel) return;
     // A fast click can arrive while the prompt is still being spoken.
-    if (activeKey) {
-      const watchdog = window.setTimeout(stop, 20000);
-      return () => window.clearTimeout(watchdog);
-    }
+    if (activeKey) return;
     if (animation.reply) {
       audio.current.say(animation.reply);
       setAnimation({ ...animation, reply: undefined });
@@ -104,7 +133,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     }
     const handle = window.setTimeout(() => setAnimation(undefined), Math.max(150, animation.until - performance.now()));
     return () => window.clearTimeout(handle);
-  }, [animation, activeKey, panel, stop]);
+  }, [animation, activeKey, panel]);
 
   const speaking = screen === 'play' && !animation && !!current && !g.attempt.misses && !g.attempt.late;
   const line = current?.cue === 'memory' ? undefined : current?.prompt;
@@ -148,7 +177,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     keep(next);
     if (key === '@hint' || key.startsWith('@bill') || key === '@clear') return;
     setView(key.startsWith('plan:') ? 'shopping' : '');
-    setElapsed(next.attempt.elapsed);
+    setElapsed(elapsedTime(next));
     if (!current) return;
     const wrong = next.today.wrong > g.today.wrong || key === '@timeout';
     const moved = next.at !== g.at || (next.route?.mode !== g.route?.mode && current.effect === 'stop');
@@ -172,35 +201,42 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     ].includes(current.id) || current.art === 'cook' || ['擦桌子', '洗杯子'].includes(current.answer);
     setAnimation({
       before: g,
+      elapsed,
       correct: !wrong,
       moving: moved,
       reply: wrong || muted ? undefined : current.choices.find(c => c.text === key),
       until: performance.now() + (moved ? 2100 : wrong ? 1050 : long ? 2850 : current.effect === 'shift' ? 2400 : 1450),
     });
   }
-  function open(p?: Game) {
+  function open(p?: Game, initialView = '') {
     stop();
-    setView('');
+    setView(initialView);
     setAnimation(undefined);
     setPanel(undefined);
-    setElapsed((p || saved).attempt.elapsed);
+    setElapsed(elapsedTime(p || saved));
     setTrial(p);
     rev.current = (p || saved).rev;
     setScreen('play');
   }
+  function practiceAt(scene: number) {
+    checkpoint.current();
+    open(practiceScene(scene), scene === 17 ? 'fund' : '');
+  }
   function back() {
+    checkpoint.current();
     stop();
+    setView('');
     setAnimation(undefined);
     setPanel(undefined);
     setTrial(undefined);
-    rev.current = saved.rev;
+    if (trial) rev.current = saved.rev;
     setSelected(sceneNumber(saved));
     setScreen('menu');
   }
   function skip() {
     if (!isAdmin || animation) return;
     if (!current) {
-      open(practiceScene((sceneNumber(g) % 20) + 1));
+      practiceAt((sceneNumber(g) % 20) + 1);
       return;
     }
     let copy = g;
@@ -240,9 +276,77 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
       </main>
     );
   }
-  const map = view === 'map' || view.startsWith('go:');
+  const map = !menu && (view === 'map' || view.startsWith('go:') || view === 'shopping:market');
   const lv = level(g);
   const unlocked = saved.unlocked.includes(selected);
+  const admin = isAdmin && (
+          <div className={css.admin}>
+            <select
+              aria-label="Kiểm tra màn"
+              value=""
+              onChange={(e) => practiceAt(Number(e.currentTarget.value))}
+            >
+              <option value="" disabled>
+                Admin · Qua màn
+              </option>
+              {days.map((t, i) => (
+                <option key={t} value={i + 1}>
+                  {i + 1}. {t}
+                </option>
+              ))}
+            </select>
+            {!menu && (
+              <button type="button" onClick={skip} disabled={!!animation}>
+                Qua cảnh
+              </button>
+            )}
+          </div>
+        );
+  const warnings = <>{failed && (
+        <div className={css.warning} role="status">
+          {sync.status === 'session' ? 'Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại đúng tài khoản.' : 'Chưa đồng bộ được. Game sẽ tự thử lại.'}
+          {!sync.localError && ' Tiến độ được giữ trên máy này.'}{' '}
+          <button type="button" onClick={() => void progress.current?.refresh()}>Thử lại</button>
+        </div>
+      )}
+      {sync.localError && <p className={css.warning} role="alert">Không thể lưu trên máy này.{(failed || player === 'guest') && ' Tiến độ mới chỉ có trong phiên chơi.'}</p>}</>;
+  const drawer = panel && (
+        <Drawer
+          g={g}
+          panel={panel}
+          close={() => {
+            stop();
+            setPanel(undefined);
+          }}
+          say={(p) => (muted ? toggleSound(p) : say(p))}
+        />
+      );
+  if (!menu && !view && !g.report && (step ? step.room === 'market' : visible.at === 'market')) {
+    return (
+      <>
+        <Market
+          g={visible}
+          after={animation && g}
+          correct={!!animation?.correct}
+          elapsed={animation?.elapsed ?? elapsed}
+          practice={practice}
+          trial={!!trial}
+          paused={!!panel}
+          muted={muted}
+          playing={!!activeKey}
+          send={send}
+          say={(phrase) => muted ? toggleSound(phrase) : say(phrase)}
+          toggleSound={() => toggleSound(!animation ? line : undefined)}
+          back={back}
+          show={show}
+          city={() => setView('map')}
+          admin={admin}
+          warnings={warnings}
+        />
+        {drawer && <div className={css.game} style={{ display: 'contents' }}>{drawer}</div>}
+      </>
+    );
+  }
   return (
     <main className={css.game}>
       <header className={css.top}>
@@ -272,29 +376,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
             </button>
           </>
         )}
-        {isAdmin && (
-          <div className={css.admin}>
-            <select
-              aria-label="Kiểm tra màn"
-              value=""
-              onChange={(e) => open(practiceScene(Number(e.currentTarget.value)))}
-            >
-              <option value="" disabled>
-                Admin · Qua màn
-              </option>
-              {days.map((t, i) => (
-                <option key={t} value={i + 1}>
-                  {i + 1}. {t}
-                </option>
-              ))}
-            </select>
-            {!menu && (
-              <button type="button" onClick={skip} disabled={!!animation}>
-                Qua cảnh
-              </button>
-            )}
-          </div>
-        )}
+        {admin}
         <button
           type="button"
           title={muted ? 'Bật tiếng' : 'Tắt tiếng'}
@@ -304,14 +386,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
           <Icon name={muted ? 'muted' : 'volume'} />
         </button>
       </header>
-      {failed && (
-        <div className={css.warning} role="status">
-          {sync.status === 'session' ? 'Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại đúng tài khoản.' : 'Chưa đồng bộ được. Game sẽ tự thử lại.'}
-          {!sync.localError && ' Tiến độ được giữ trên máy này.'}{' '}
-          <button type="button" onClick={() => void progress.current?.refresh()}>Thử lại</button>
-        </div>
-      )}
-      {sync.localError && <p className={css.warning} role="alert">Không thể lưu trên máy này.{(failed || player === 'guest') && ' Tiến độ mới chỉ có trong phiên chơi.'}</p>}
+      {warnings}
       {trial && (
         <button type="button" className={css.warning} onClick={back}>
           Chơi thử · Không ghi vào hành trình · Thoát
@@ -336,7 +411,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
           )}
           <div className={css.frame}>
             {map ? (
-              <MapView g={g} dest={view.slice(3)} go={(key) => setView('go:' + key)} />
+              <MapView g={g} dest={view.split(':')[1]} go={(key) => setView('go:' + key)} />
             ) : (
               <Scene
                 key={menu ? 'intro' : step?.customer ? 'guest-' + step.customer : turn}
@@ -419,7 +494,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
               type="button"
               disabled={!ready || !unlocked}
               className={css.secondary}
-              onClick={() => open(practiceScene(selected))}
+              onClick={() => practiceAt(selected)}
             >
               <Icon name={unlocked ? 'rotate' : 'lock'} /> {selected}. {days[selected - 1]}
               {unlocked && <Icon name="play" size={16} />}
@@ -452,7 +527,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
             busy={!!animation}
             muted={muted}
             playing={!!activeKey}
-            elapsed={elapsed}
+            elapsed={animation?.elapsed ?? elapsed}
             listen={() => (muted ? toggleSound(step.prompt) : say(step.prompt))}
           />
         ) : g.report ? (
@@ -461,17 +536,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
           <Hub g={g} send={send} say={(p) => say(p)} view={view} setView={setView} show={show} />
         )}
       </div>
-      {panel && (
-        <Drawer
-          g={g}
-          panel={panel}
-          close={() => {
-            stop();
-            setPanel(undefined);
-          }}
-          say={(p) => (muted ? toggleSound(p) : say(p))}
-        />
-      )}
+      {drawer}
     </main>
   );
 }

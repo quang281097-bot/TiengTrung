@@ -4,7 +4,7 @@ import World from '../World';
 import ride from '../BusRide.module.css';
 import { fruits } from '../shopping';
 import { rooms } from './home';
-import { dishes, goods, sections, cost, unitPrice } from './kitchen';
+import { dishes, goods } from './kitchen';
 import { artFor, clock, level, money, word, type Game, type Step } from './model';
 import { customerName } from './counter';
 import { Bathroom } from './Bathroom';
@@ -97,7 +97,7 @@ export function Product({ name }: { name: string }) {
   const art = artFor(name);
   return art ? <i className={css.goodItem} style={tile(actions[art].tile, 4, 4)} /> : <Pack name={name} />;
 }
-function activityPose(s: Step, success: boolean) {
+function activityPose(s: Step, success: boolean, career: number) {
   const { id, answer } = s;
   if (id === 'stretch' && success) return 0;
   if (id === 'comb' && success) return 1;
@@ -109,7 +109,10 @@ function activityPose(s: Step, success: boolean) {
     if (answer.includes('浓缩') || answer.includes('糖浆')) return 10;
     return answer === '拿杯子' ? 8 : 9;
   }
-  if (s.customer) return success && s.ticket?.last ? 11 : 7;
+  if (s.customer) {
+    const needsBrewing = career >= 3 && s.drink;
+    return success && s.ticket?.last && !needsBrewing ? 11 : 7;
+  }
   if (id === 'serve') return 11;
   if (
     ['order', 'ice', 'sugar', 'cups', 'manage', 'total', 'till', 'refund', 'assign', 'customer'].includes(id)
@@ -292,51 +295,6 @@ type Props = {
   busy?: boolean;
   chosen?: string;
 };
-const displays = ['西红柿', '鸡蛋', '油', '鸡翅', '可乐', '苹果', '牙膏'];
-function Supermarket({ g, onTap, busy }: Props) {
-  const s = g.queue[0];
-  const entrance = s?.shelf === undefined || s.id.startsWith('aisle-');
-  const choosingQty = s?.effect === 'cart';
-  const section = s?.shelf ?? 0;
-  const products = entrance
-    ? sections
-    : Object.values(goods)
-        .filter((item) => item.section === section)
-        .map((item) => item.name);
-  const count = Object.values(g.cart).reduce((sum, n) => sum + n, 0);
-  return (
-    <div className={css.supermarket}>
-      <div className={css.storeSign}>
-        <strong>{entrance ? '生活超市 · Siêu thị' : sections[section].replace('|', ' · ')}</strong>
-        <span>
-          Giỏ {count} · {money(cost(g.cart, g))}
-        </span>
-      </div>
-      <div className={css.shelves} data-small={products.length <= 4} data-dense={products.length > 8}>
-        {products.map((product, i) => {
-          const [key, vi] = product.split('|');
-          const p = s?.shelf !== undefined && s.choices.find((c) => c.text === key);
-          return (
-            <button
-              type="button"
-              key={key}
-              disabled={busy || choosingQty || !p}
-              data-focused={choosingQty && s.value === key}
-              data-hint={!!p && !choosingQty && (g.attempt.hint || g.attempt.misses >= 2) && s.answer === key}
-              title={vi}
-              onClick={() => p && onTap?.(p)}
-            >
-              <Product name={entrance ? displays[i] : key} />
-              <strong lang="zh-CN">{key}</strong>
-              <small>{entrance ? vi : money(unitPrice(key, g))}</small>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 export function Scene({ g, intro, success, moving, explore, onTap, busy, chosen }: Props) {
   const s = g.queue[0];
   const phone = s?.effect === 'invite';
@@ -379,10 +337,10 @@ export function Scene({ g, intro, success, moving, explore, onTap, busy, chosen 
       data-night={!intro && g.time >= 1140}
       data-design={room === 'store' ? g.business.design : ''}
     >
-      {!intro && !explore && room === 'market' ? (
-        <Supermarket g={g} onTap={onTap} busy={busy} />
-      ) : !intro && room === 'street' ? (
-        g.route || s?.room === 'street' ? (
+      {!intro && room === 'street' ? (
+        s?.showMap && !moving ? (
+          <MapView g={g} dest={g.route?.dest} />
+        ) : g.route || s?.room === 'street' ? (
           <Street g={g} moving={!!moving} />
         ) : (
           <MapView g={g} />
@@ -406,7 +364,7 @@ export function Scene({ g, intro, success, moving, explore, onTap, busy, chosen 
             )
           }
           activity={explore ? 'explore' : s?.id}
-          taskPose={!intro && !explore && s ? activityPose(s, !!success) : undefined}
+          taskPose={!intro && !explore && s ? activityPose(s, !!success, g.career) : undefined}
           preview
           intro={!!intro}
           asleep={!!intro || (art === 'wake' && !success)}
