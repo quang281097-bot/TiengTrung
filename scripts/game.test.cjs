@@ -720,6 +720,41 @@ test('Cafe orders grow daily, pay for speed, and wrong items require an apology 
     assert.equal(finish(h).today.service.completed,day + 1);
   }
 });
+test('Walking speed is consistent at different frame rates and diagonal motion respects shelves', () => {
+  const { entry, distance, steer } = require(root + 'marketMotion');
+  for (const fps of [10, 30, 60, 120]) {
+    let point = entry;
+    for (let i = 0; i < fps / 2; i++) point = steer(point, { x: 0, y: -1 }, 1 / fps);
+    assert(Math.abs(point.y - 60.5) < 0.001);
+    assert.deepEqual(steer(point, { x: 0, y: 0 }, 1 / fps), point);
+    assert(Math.abs(distance(point, steer(point, { x: 1, y: -1 }, 1 / fps)) - 41 / fps) < 0.001);
+  }
+  assert.deepEqual(steer({ x: 35, y: 80 }, { x: -1, y: 0 }, 0.1), { x: 35, y: 80 });
+  assert.deepEqual(steer({ x: 18, y: 65 }, { x: 0, y: 1 }, 0.1), { x: 18, y: 65 });
+});
+
+test('The cart can walk from every department to every other department and the register', () => {
+  const { sections } = require(root + 'kitchen');
+  const { entry, checkoutStop, stops, onFloor, routeTo, approach, distance } = require(root + 'marketMotion');
+  assert.equal(stops.length, sections.length);
+  const points = [entry, checkoutStop, ...stops];
+  for (const start of points) {
+    for (const end of points) {
+      let p = start;
+      for (const waypoint of routeTo(start, end)) {
+        for (let ticks = 0; distance(p, waypoint) > 0; ticks++) {
+          assert(ticks < 240);
+          const next = approach(p, waypoint, 1 / 60);
+          assert(distance(p, next) <= 1.1);
+          assert.deepEqual(onFloor(next), next);
+          p = next;
+        }
+      }
+      assert.deepEqual(p, end);
+    }
+  }
+});
+
 test('Shopping trip asks for help, collects six eggs and requires a visit to the cashier', () => {
   let g = rehearsal(4, 17);
   const budget = total(g.wallet);

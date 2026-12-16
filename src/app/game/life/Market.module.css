@@ -63,7 +63,7 @@
   inset: 0;
   background:
     linear-gradient(#2c1b3444, transparent 23%, transparent 74%, #612e341f),
-    url('/game/supermarket.webp') center/100% 100% no-repeat;
+    url('/game/market-aisles.webp') center/100% 100% no-repeat;
   z-index: -1;
 }
 .profile,
@@ -520,7 +520,7 @@
   top: 82% !important;
 }
 .stage[data-aisle='true'] .sign[data-area='4'] {
-  top: 50.2% !important;
+  top: 44% !important;
 }
 .stage .sign:hover,
 .stage .tillSign:hover {
@@ -574,20 +574,15 @@
 }
 .person {
   width: auto;
-  aspect-ratio: 0.56;
-  transform: translate(-50%, -100%);
-  transition:
-    left 0.6s,
-    top 0.6s,
-    height 0.6s;
+  aspect-ratio: 1;
+  transform: translate(-50%, -95%);
   pointer-events: none;
 }
 .person > div {
   width: 100%;
   height: 100%;
-  background-size: 268% 100%;
-  background-position: 21% 0;
-  animation: push 0.5s ease-out;
+  background-image: url('/game/market-walk.webp');
+  background-size: 400% 300%;
 }
 .person[data-left='true'] > div {
   scale: -1 1;
@@ -595,10 +590,10 @@
 .person:before {
   content: '';
   position: absolute;
-  width: 90%;
-  height: 21%;
-  bottom: -5%;
-  left: 2%;
+  width: 56%;
+  height: 17%;
+  bottom: -3%;
+  left: 22%;
   border-radius: 50%;
   border: 3px solid #fffef7;
   box-shadow:
@@ -607,6 +602,7 @@
   background: radial-gradient(#66311764, transparent 63%);
 }
 .path {
+  pointer-events: none;
   top: 41%;
   left: 45.5%;
   display: grid;
@@ -625,13 +621,6 @@
     translate: 0 -0.36em;
   }
 }
-@keyframes push {
-  25%,
-  75% {
-    translate: 0 -1.8%;
-  }
-}
-
 .stage .minimap {
   top: 16%;
   right: 3%;
@@ -674,7 +663,6 @@
   height: 14%;
   clip-path: polygon(50% 0, 100% 100%, 50% 72%, 0 100%);
   transform: translate(-50%, -50%);
-  transition: all 0.5s;
 }
 .minimap strong {
   position: absolute;
@@ -727,7 +715,7 @@
   background: linear-gradient(#fff9eecc, #d8cac4d9);
   box-shadow: var(--shade);
   border-radius: 50%;
-  transition: transform 0.2s;
+  transition: transform 60ms linear;
   pointer-events: none;
 }
 .pad button {
@@ -1109,7 +1097,6 @@
   .stage {
     height: 100dvh;
   }
-  .person,
   .stage .clerk {
     max-width: 14%;
     aspect-ratio: 0.53;
@@ -1582,6 +1569,24 @@
   border-radius: 0;
 }
 @media (min-width: 951px) and (min-aspect-ratio: 11/10) {
+  /* Keep the cart in view on the side aisles without covering the controls. */
+  .stage:has(.floor[data-side='left']) .left {
+    left: 33%;
+    top: auto;
+    bottom: 3%;
+    gap: 0.55em;
+    font-size: 0.94em;
+  }
+  .stage:has(.floor[data-side='right']) .dialog:not([data-expanded='true']) {
+    left: 21.7%;
+    right: auto;
+    width: 31.5%;
+  }
+  .stage:has(.floor[data-side='right'])[data-aisle='true'] .dialog {
+    left: 30%;
+    width: 28%;
+    bottom: 4%;
+  }
   .stage[data-pick='true'] .sign[data-area='4'],
   .stage[data-checkout='true'] .sign[data-area='4'] {
     visibility: hidden;
@@ -1590,6 +1595,7 @@
   .stage[data-checkout='true'] :is(.sign[data-area='2'], .tillSign) {
     visibility: hidden;
   }
+  .stage:has(.floor[data-side='right']) .minimap:not([data-zoom='true']),
   .stage[data-pick='true'] .minimap:not([data-zoom='true']),
   .stage[data-checkout='true'] .minimap:not([data-zoom='true']) {
     width: min(7vw, 12vh);
@@ -1597,6 +1603,16 @@
   }
   .stage .minimap:not([data-zoom='true']) {
     z-index: 1;
+  }
+  .stage:has(.floor[data-side='left']) .sign[data-area='7'] {
+    top: 32% !important;
+  }
+  .stage:has(.floor[data-side='left']) .left section {
+    max-height: 33vh;
+    overflow-y: auto;
+  }
+  .stage:has(.floor[data-side='right'])[data-aisle='true'] .sign[data-area='4'] {
+    top: 32% !important;
   }
   .dialog {
     z-index: 3;

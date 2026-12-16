@@ -139,7 +139,7 @@ export function Market({
           step={s}
           busy={busy}
           help={help}
-          paused={paused}
+          paused={paused || expanded}
           choose={answer}
           say={say}
           talk={talk}
@@ -370,7 +370,11 @@ export function Market({
                 </div>
               </div>
               {asking && <p className={m.tip}>{s.clue || 'Hỏi nhân viên về món cần mua.'}</p>}
-              {aisle && <p className={m.tip}>Chạm biển tên quầy hoặc di chuyển xe rồi chọn Tương tác.</p>}
+              {aisle && (
+                <p className={m.tip}>
+                  Chạm biển quầy hoặc giữ cần để đi. Dùng phím mũi tên hoặc WASD và nhấn E để tương tác.
+                </p>
+              )}
               {picking && <p className={m.tip}>Chạm vào mặt hàng trên kệ.</p>}
               {help && (
                 <p className={m.tip}>
