@@ -173,6 +173,8 @@ export function MarketFloor({
       </button>
       <div
         className={m.person}
+        role="img"
+        aria-label="Tiểu Tuyết đẩy xe mua hàng"
         style={{ ...styleAt(position), height: position.y * 0.33 + 4 + '%' }}
         data-left={left}
       >

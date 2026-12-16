@@ -540,9 +540,12 @@
   color: white;
 }
 .stage .clerk,
+.stage .face {
+  background-image: url('/game/market-characters.webp');
+}
+.stage .clerk,
 .stage .face,
 .person > div {
-  background-image: url('/game/market-characters.webp');
   background-repeat: no-repeat;
   filter: drop-shadow(0 0.22em 0.12em #52261342);
 }
@@ -581,7 +584,7 @@
 .person > div {
   width: 100%;
   height: 100%;
-  background-image: url('/game/market-walk.webp');
+  background-image: url('/game/nhat-tuyet-market.webp');
   background-size: 400% 300%;
 }
 .person[data-left='true'] > div {
