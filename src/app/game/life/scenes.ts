@@ -3,18 +3,10 @@ import { prepareDrink, shift } from './career';
 import { complain, counterOrder } from './counter';
 import { start } from './home';
 import { cook, plan, shop } from './kitchen';
-import { levels, profile, word, type Game } from './model';
+import { profile, word, type Game } from './model';
 import { invite, order } from './social';
 import { depart } from './travel';
 import { change } from './wallet';
-
-// Start on the street with shopping, meals and transit available from the first day.
-export function startCity() {
-  const g = profile(21);
-  g.time = 500;
-  g.xp = levels[4];
-  return g;
-}
 
 // Isolated exercises. None of these profiles can replace the saved campaign.
 export function cityPractice() {

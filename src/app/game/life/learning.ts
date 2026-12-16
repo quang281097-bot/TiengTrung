@@ -1,4 +1,4 @@
-import { actions, type Phrase } from '../story';
+import { actions, type Phrase } from '../gameWords';
 import {
   addTime,
   attempt,

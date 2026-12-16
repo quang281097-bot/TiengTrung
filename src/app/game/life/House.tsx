@@ -1,8 +1,7 @@
 import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
-import { canHaveBreakfast } from '../thanh-pho-dodo/cityGame';
+import { canHaveBreakfast, cityCommands } from '../thanh-pho-dodo/cityGame';
 import type { Phrase } from '../story';
-import { commands } from './engine';
 import { clock, level, type Game } from './model';
 import {
   closestStation,
@@ -14,7 +13,6 @@ import {
   roomIds,
   type Furniture,
   type HomeItem,
-  type HomeRoom,
 } from './homeMotion';
 import { useMapWalk } from './useMapWalk';
 import { distance, type Point } from './walkMap';
@@ -25,17 +23,15 @@ import h from './House.module.css';
 type Choice = { station: Furniture; item: HomeItem };
 type Props = {
   g: Game;
-  trial: boolean;
   muted: boolean;
   paused: boolean;
   start: Point;
-  task?: HomeRoom;
   savePosition: (point: Point) => void;
   toggle: () => void;
   menu: () => void;
   say: (p: Phrase) => void;
   send: (key: string) => void;
-  navigate: (where: 'street' | 'activities' | 'recipes' | 'continue' | 'words') => void;
+  navigate: (where: 'street' | 'activities' | 'recipes' | 'words') => void;
   warnings: ReactNode;
 };
 
@@ -81,7 +77,6 @@ const Objects = memo(function Objects({
 function ItemCard({
   choice,
   g,
-  inTask,
   select,
   say,
   navigate,
@@ -90,7 +85,6 @@ function ItemCard({
 }: {
   choice: Choice;
   g: Game;
-  inTask: boolean;
   select: (next: Choice) => void;
   close: () => void;
 } & Pick<Props, 'say' | 'navigate' | 'send'>) {
@@ -112,7 +106,7 @@ function ItemCard({
     盘子: 'simple',
   };
   const action =
-    !inTask && related[phrase.text] && commands(g).find((cmd) => cmd.key === related[phrase.text]);
+    related[phrase.text] && cityCommands(g).find((cmd) => cmd.key === related[phrase.text]);
   return (
     <section
       className={h.card}
@@ -150,7 +144,7 @@ function ItemCard({
               {other.phrase.text}
             </button>
           ))}
-        {!inTask && station.room === 'kitchen' && ['椅子', '碗', '盘子', '筷子'].includes(phrase.text) &&
+        {station.room === 'kitchen' && ['椅子', '碗', '盘子', '筷子'].includes(phrase.text) &&
           canHaveBreakfast(g) && (
             <button type="button" className={h.do} onClick={() => send('city-breakfast')}>
               Ăn sáng
@@ -166,12 +160,12 @@ function ItemCard({
             {action.disabled || action.label}
           </button>
         )}
-        {!inTask && phrase.text === '冰箱' && !g.today.shopping && level(g) >= 3 && (
+        {phrase.text === '冰箱' && !g.today.shopping && level(g) >= 3 && (
           <button type="button" className={h.do} onClick={() => navigate('recipes')}>
             Lập danh sách
           </button>
         )}
-        {!inTask && phrase.text === '书' && (
+        {phrase.text === '书' && (
           <button type="button" className={h.do} onClick={() => navigate('words')}>
             Sổ từ
           </button>
@@ -183,10 +177,8 @@ function ItemCard({
 
 export function House({
   g,
-  trial,
   start,
   savePosition,
-  task,
   muted,
   toggle,
   say,
@@ -210,7 +202,7 @@ export function House({
   const arrived = idle && choice && distance(p, choice.station) < 1 ? choice : undefined;
   const [showWords, setShowWords] = useState(false);
 
-  // Record only a local walking position. The campaign saves at the existing activity boundaries.
+  // Record only a local walking position. Progress is stored at activity boundaries.
   useEffect(() => {
     savePosition(p);
   }, [p, savePosition]);
@@ -254,11 +246,7 @@ export function House({
   }
   function interact() {
     if (!idle || paused) return;
-    if (task && room === task) {
-      navigate('continue');
-      return;
-    }
-    if (atExit && !task) {
+    if (atExit) {
       if (level(g) >= 2) navigate('street');
       return;
     }
@@ -282,11 +270,11 @@ export function House({
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   });
-  const canLeave = !task && level(g) >= 2;
+  const canLeave = level(g) >= 2;
   const action =
     idle &&
     !arrived &&
-    (atExit && !task ? { text: '出门', vi: canLeave ? 'Ra phố' : 'Cấp 2' } : near?.items[0].phrase);
+    (atExit ? { text: '出门', vi: canLeave ? 'Ra phố' : 'Cấp 2' } : near?.items[0].phrase);
   const target =
     goal &&
     (goal === doorstep
@@ -306,17 +294,6 @@ export function House({
       scenery={
         <>
           <Objects select={inspect} selected={arrived?.item} door={canLeave ? exit : undefined} />
-          {task && room !== task && (
-            <button
-              type="button"
-              className={h.destination}
-              style={perc(homeRooms[task])}
-              onClick={() => travel(homeRooms[task])}
-            >
-              <Icon name="target" />
-              {homeRooms[task].phrase.vi}
-            </button>
-          )}
         </>
       }
     >
@@ -334,7 +311,7 @@ export function House({
         </button>
         <div className={c.time}>
           <b>{clock(g.time)}</b>
-          <small>{trial ? 'Chơi thử' : 'Ngày ' + g.day}</small>
+          <small>Ngày {g.day}</small>
         </div>
         <button aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'} type="button" onClick={toggle}>
           <Icon name={muted ? 'muted' : 'volume'} />
@@ -344,19 +321,10 @@ export function House({
         </button>
       </header>
       {warnings && <div className={c.warnings}>{warnings}</div>}
-      {task && room !== task && (
-        <button type="button" className={h.quest} onClick={() => travel(homeRooms[task])}>
-          <Icon name="target" size={17} />
-          <b lang="zh-CN">{homeRooms[task].phrase.text}</b>
-          Đến {homeRooms[task].phrase.vi.toLowerCase()}
-          <Icon name="arrow-right" size={16} />
-        </button>
-      )}
       {arrived ? (
         <ItemCard
           g={g}
           choice={arrived}
-          inTask={!!task}
           navigate={navigate}
           send={send}
           say={say}
@@ -369,7 +337,7 @@ export function House({
             <button type="button" onClick={cancel}>
               Đang đến {target} <Icon name="x" size={15} />
             </button>
-          ) : !moved && !task ? (
+          ) : !moved ? (
             <span>
               Chạm sàn để đi · Chạm đồ vật để học <em>· WASD / ↑ ↓ ← →</em>
             </span>
@@ -377,31 +345,22 @@ export function House({
         </div>
       )}
       <nav className={c.actions} aria-label="Di chuyển trong nhà">
-        {task && room === task && idle ? (
-          <button type="button" className={c.enter} onClick={interact}>
-            <span lang="zh-CN">{label.text}</span>
-            <b>Tiếp tục</b>
-            <kbd>E</kbd>
-          </button>
-        ) : (
-          action && (
+        {action && (
             <button type="button" className={c.enter} disabled={atExit && !canLeave} onClick={interact}>
               <span lang="zh-CN">{action.text}</span>
               <b>{action.vi}</b>
               <kbd>E</kbd>
             </button>
-          )
         )}
         <button type="button" onClick={overview}>
           <Icon name="target" />
           Các phòng
         </button>
-        {!task && (
           <button type="button" onClick={() => navigate('activities')}>
             <Icon name="home" />
             Việc ở nhà
           </button>
-        )}
+
       </nav>
       <dialog ref={atlas} className={c.atlas} aria-label="Sơ đồ nhà" onClose={() => setShowWords(false)}>
         <header>
@@ -427,15 +386,10 @@ export function House({
         </div>
         <p>Chọn phòng để Tiểu Tuyết tự đi tới.</p>
         <div className={c.choices}>
-          {task ? (
-            <button type="button" onClick={() => travel(homeRooms[task])}>
-              Đến {homeRooms[task].phrase.vi.toLowerCase()}
-            </button>
-          ) : (
             <button type="button" disabled={!canLeave} onClick={exit}>
               {canLeave ? (atExit ? 'Ra phố' : 'Đi đến cửa ra phố') : 'Ra phố từ cấp 2'}
             </button>
-          )}
+
           <button type="button" aria-expanded={showWords} onClick={() => setShowWords(!showWords)}>
             Đồ vật trong nhà
           </button>

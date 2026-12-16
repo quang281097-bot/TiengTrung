@@ -5,7 +5,7 @@ import { goods, quantities } from './kitchen';
 import { lines, place, stop } from './travel';
 import { change, notes, total } from './wallet';
 import { limit, money, rank, type Game } from './model';
-import { Product } from './Scene';
+import { Product } from './Product';
 import css from './Campaign.module.css';
 
 export function Quantity({

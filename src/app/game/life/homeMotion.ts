@@ -1,5 +1,5 @@
-import { rooms } from './home';
-import { word, type Step } from './model';
+import { rooms } from './rooms';
+import { word } from './model';
 import { distance, mapSize, walkableArea, type Point, type Rect } from './walkMap';
 
 // Walkable floor in home.webp. The gaps in the central walls connect all four rooms.
@@ -132,12 +132,4 @@ export function closestStation(p: Point) {
     if (roomAt(p) === f.room && distance(p, f) <= (nearest ? distance(p, nearest) : 65)) nearest = f;
   }
   return nearest;
-}
-
-// Do not reveal answers to object-finding questions. Guide to the room, not the answer.
-export function nextRoom(before: Step | undefined, after: Step | undefined) {
-  if (!before || !after || before.room === after.room || !isHomeRoom(before.room) || !isHomeRoom(after.room))
-    return;
-  if (!['find', 'comb', 'breakfast', 'chore', 'event', 'living-object', 'leave'].includes(after.id)) return;
-  return after.room;
 }

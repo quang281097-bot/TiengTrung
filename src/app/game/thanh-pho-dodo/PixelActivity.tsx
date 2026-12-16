@@ -1,27 +1,25 @@
 import type { CSSProperties } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../story';
-import { QuestionContent } from '../life/Challenge';
+import { Interaction } from './Interaction';
 import { doors } from '../life/cityMotion';
 import { customerName } from '../life/counter';
-import { commands } from '../life/engine';
+import { cityCommands } from './cityGame';
 import { furniture } from '../life/homeMotion';
 import { cost, recipe } from '../life/kitchen';
 import { clock, level, money, word, type Game } from '../life/model';
 import { Inventory, ShiftReport, ShoppingList, Transfer } from '../life/Panels';
-import { Product } from '../life/Scene';
+import { Product } from '../life/Product';
 import { TeaMenu, TeaRoom, TeaWelcome } from '../life/TeaShop';
 import { place } from '../life/travel';
 import type { useGameSession } from '../life/useGameSession';
 import { total } from '../life/wallet';
 import shared from '../life/Campaign.module.css';
-import { canHaveBreakfast } from './cityGame';
 import s from './Pixel.module.css';
 
 type Session = ReturnType<typeof useGameSession>;
 type Speak = (p: Phrase) => void;
 const goodNight = word('晚安！|Chúc ngủ ngon!');
-const morning = word('早上好！|Chào buổi sáng!');
 const bed = { x: 145, y: 215 };
 const mapPoint = (x: number, y: number) => ({ '--x': x, '--y': y } as CSSProperties);
 
@@ -52,7 +50,7 @@ function PixelScene({ session, speak }: { session: Session; speak: Speak }) {
   const house = g.at === 'home' && !g.route && step?.room !== 'street';
   const kitchen = house && (step?.room === 'kitchen' || view === 'recipes' || view === 'shopping');
   const sleeping = g.report;
-  const bedroom = sleeping || step?.id.startsWith('quiz-');
+  const bedroom = sleeping || step?.id === 'dodo-review';
   const focus = !house ? doors[g.at] : bedroom ? bed : kitchen ? { x: 1150, y: 744 } : { x: 515, y: 782 };
   const { x, y } = focus;
   return (
@@ -117,7 +115,7 @@ function Night({ g, wake, show, speak }: { g: Game; wake: () => void; show: Sess
 function Activities({ session, speak }: { session: Session; speak: Speak }) {
   const { visible: g, view, setView, send } = session;
   const home = g.at === 'home', tea = g.at === 'tea';
-  const menu = commands(g);
+  const menu = cityCommands(g);
   const dish = recipe(g);
   const hasList = Object.keys(g.list).length > 0;
   const sub = view === 'shopping' || view === 'recipes' || view === 'fund';
@@ -126,7 +124,7 @@ function Activities({ session, speak }: { session: Session; speak: Speak }) {
   const actions = menu.filter(({ key }) => {
     if (view === 'recipes') return key.startsWith('plan:');
     if (sub) return false;
-    return !key.includes(':') || (!tea && key.startsWith('order:'));
+    return !key.includes(':') || key.startsWith('build:') || (!tea && key.startsWith('order:'));
   });
   if (view === 'drinks' && tea && g.teaTable) {
     return <TeaMenu g={g} menu={menu} send={send} say={speak} close={() => setView('')} />;
@@ -150,6 +148,7 @@ function Activities({ session, speak }: { session: Session; speak: Speak }) {
         <>
           {!sub && g.feedback && !g.feedback.startsWith('我到了') && <p role="status">{g.feedback}</p>}
           {g.at === 'cafe' && <ShiftReport g={g} />}
+          {g.at === 'cafe' && g.today.lostXp > 0 && !g.today.paid && <small>Vào ca trễ · −{g.today.lostXp} XP</small>}
           {g.at === 'store' && <p>Tồn kho {g.business.stock} · Quỹ {money(g.fund)} · Thu {money(g.business.revenue)} · Chi {money(g.business.costs)}</p>}
           {tea && <TeaWelcome g={g} say={speak} open={() => setView('drinks')} />}
           {home && dish && (
@@ -173,9 +172,6 @@ function Activities({ session, speak }: { session: Session; speak: Speak }) {
         </>
       )}
       <div className={s.options}>
-        {!sub && canHaveBreakfast(g) && (
-          <button type="button" onClick={() => send('city-breakfast')}>Ăn sáng<small>吃早饭</small></button>
-        )}
         {!sub && home && !g.today.shopping && (
           <button type="button" onClick={() => setView('recipes')}>Lập danh sách<small>Đi siêu thị</small></button>
         )}
@@ -218,7 +214,7 @@ function ToolChoices({ session }: { session: Session }) {
 export function PixelActivity({ session, speak, toggle, wake }: {
   session: Session; speak: Speak; toggle: () => void; wake: () => void;
 }) {
-  const { visible: g, show, step, muted, back, warnings, animation, activeKey, elapsed, send, view } = session;
+  const { visible: g, show, step, muted, back, warnings, view } = session;
   return (
     <main className={s.room} aria-label="Thành phố DoDo" data-sleep={g.report}
       data-tea={g.at === 'tea' && !g.route && !step && view !== 'drinks'}>
@@ -240,16 +236,12 @@ export function PixelActivity({ session, speak, toggle, wake }: {
         </button>
       </header>
       <div className={s.warnings}>{warnings}</div>
-      <div className={s.sheet} key={step?.id || view || g.at}>
+      <div className={s.sheet} key={step ? step.id + (step.value || '') : view || g.at}>
         {g.report ? <Night g={g} wake={wake} show={show} speak={speak} /> : (
           <section className={shared.game + ' ' + s.dialog} aria-label="Hoạt động ở Thành phố DoDo">
             {step ? (
               <>
-                {step.id.startsWith('quiz-') &&
-                  <button type="button" onClick={() => speak(morning)}>早上好！ · Chào buổi sáng <Icon name="volume" size={15} /></button>}
-                <QuestionContent
-                  g={g} send={send} practice={false} busy={!!animation} muted={muted} playerName="Tiểu Tuyết"
-                  playing={!!activeKey} elapsed={animation?.elapsed ?? elapsed} listen={() => speak(step.prompt)} />
+                <Interaction session={session} speak={speak} />
                 <ToolChoices session={session} />
               </>
             ) : <Activities session={session} speak={speak} />}

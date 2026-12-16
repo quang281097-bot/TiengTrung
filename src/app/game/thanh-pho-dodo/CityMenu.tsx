@@ -17,7 +17,7 @@ type Props = {
 };
 
 export function CityMenu({ game: g, sync, muted, toggle, play, warnings }: Props) {
-  const free = !g.queue.length && !g.report;
+  const free = !g.report && !g.queue.length;
   const ready = sync.status !== 'loading';
   const home = g.at === 'home';
   const status = {

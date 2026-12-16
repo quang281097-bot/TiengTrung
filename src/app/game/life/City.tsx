@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from '
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../story';
 import { cityArea, crossings, doors, nearby } from './cityMotion';
-import { commands } from './engine';
+import { cityCommands } from '../thanh-pho-dodo/cityGame';
 import { clock, level, money, word, type Game } from './model';
 import { locations, place } from './travel';
 import { useMapWalk } from './useMapWalk';
@@ -110,7 +110,6 @@ const Blocks = memo(function Blocks({
 
 type Props = {
   g: Game;
-  trial: boolean;
   initial?: string;
   paused: boolean;
   muted: boolean;
@@ -121,7 +120,7 @@ type Props = {
   menu: () => void;
   warnings: ReactNode;
 };
-export function City({ g, trial, initial, paused, muted, toggle, say, send, close, menu, warnings }: Props) {
+export function City({ g, initial, paused, muted, toggle, say, send, close, menu, warnings }: Props) {
   const map = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(initial || '');
   const [phrase, setPhrase] = useState<Phrase>();
@@ -192,7 +191,7 @@ export function City({ g, trial, initial, paused, muted, toggle, say, send, clos
     window.addEventListener('keydown', shortcut);
     return () => window.removeEventListener('keydown', shortcut);
   });
-  const options = selected && guided ? commands(g).filter((cmd) => cmd.key.startsWith(selected + ':')) : [];
+  const options = selected && guided ? cityCommands(g).filter((cmd) => cmd.key.startsWith(selected + ':')) : [];
   const active = here && !walking && !goal ? here : undefined;
   const locked = active && lv < locations[active][3];
   return (
@@ -230,7 +229,7 @@ export function City({ g, trial, initial, paused, muted, toggle, say, send, clos
         </div>
         <div className={c.time}>
           <b>{clock(g.time)}</b>
-          <small>{trial ? 'Chơi thử' : 'Ngày ' + g.day}</small>
+          <small>Ngày {g.day}</small>
         </div>
         <button aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'} type="button" onClick={toggle}>
           <Icon name={muted ? 'muted' : 'volume'} />
@@ -313,15 +312,15 @@ export function City({ g, trial, initial, paused, muted, toggle, say, send, clos
               <button type="button" onClick={() => travel(selected)}>
                 Đi tới đây
               </button>
-              {selected !== g.at && (
+              {selected !== g.at && lv >= Math.max(4, locations[selected][3]) && (
                 <button type="button" onClick={() => setGuided(!guided)} aria-expanded={guided}>
-                  Chỉ đường và xe
+                  Đi xe
                 </button>
               )}
             </div>
             {guided && (
               <>
-                <p>Khởi hành từ {name(g.at, owner).vi}</p>
+                <p>Từ {name(g.at, owner).vi} đến {name(selected, owner).vi}</p>
                 <div className={c.choices}>
                   {options.map((opt) => (
                     <button

@@ -316,6 +316,24 @@
 }
 .options button:disabled { opacity: .65; }
 .options:empty { display: none; }
+.options button:only-child { grid-column: 1 / -1; }
+.options b:lang(zh-CN) { font-size: 19px; }
+.dialog.dialog .listen {
+  padding: 15px;
+  text-align: left;
+  background: #e1eed6;
+  border-color: #608459;
+  color: #214f41;
+  box-shadow: inset 0 -3px #bcd2ac;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.listen > span {
+  display: grid;
+  gap: 4px;
+}
+.listen b { font-size: 22px; }
+.listen span { overflow-wrap: anywhere; }
 .tool {
   width: 64px;
   height: 64px;

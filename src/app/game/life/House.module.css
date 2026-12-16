@@ -62,8 +62,6 @@
   }
 }
 button.door,
-button.destination,
-button.quest,
 .card {
   border: 2px solid #553021;
   box-shadow:
@@ -77,8 +75,7 @@ button.quest,
   gap: 8px;
   align-items: center;
 }
-button.door,
-button.destination {
+button.door {
   position: absolute;
   left: 430px;
   top: 957px;
@@ -89,24 +86,11 @@ button.destination {
   min-height: 36px;
   white-space: nowrap;
 }
-.door b,
-.quest b {
+.door b {
   color: #ffea9f;
 }
 .door svg {
   rotate: -90deg;
-}
-button.destination {
-  background: #8c3c18;
-}
-button.quest {
-  position: absolute;
-  z-index: 6;
-  top: 90px;
-  left: 17px;
-  padding: 10px 12px;
-  color: #fffbe6;
-  background: linear-gradient(#397963, #194b40);
 }
 .card {
   position: absolute;
@@ -211,15 +195,6 @@ button.quest {
   }
   .card[data-dining='true'] {
     top: calc(117px + env(safe-area-inset-top));
-  }
-}
-@media (max-width: 740px), (max-height: 540px) {
-  button.quest {
-    top: 66px;
-    left: 9px;
-    gap: 4px;
-    padding: 8px 7px;
-    font-size: 12px;
   }
 }
 @media (max-height: 540px) {

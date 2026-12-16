@@ -1,55 +1,190 @@
-import { playActivity, rollDay } from '../life/engine';
-import { vocabularyQuiz } from '../life/learning';
-import { attempt, daily, pick, step, type Game } from '../life/model';
+import { gate, invest, launchStep, nextProject, sale } from '../life/business';
+import { jobs, wages } from '../life/career';
+import { cost, dishes, missing, plan, recipe } from '../life/kitchen';
+import { addTime, attempt, clamp, daily, elapsedTime, level, money, pick, profile, skill, step, teaTables, word,
+  type Command, type Game, type Mode } from '../life/model';
+import { spending, ticketBudget } from '../life/payment';
+import { consumed, meals, teas } from '../life/social';
+import { enterOnFoot, lineFor, locations } from '../life/travel';
+import { debit, total } from '../life/wallet';
+import { breakfast, currentInteraction, interact, kitchen, market, openShift, purchase, review } from './interactions';
 
-// DoDo saves from before the split may still contain a bedtime question or the
-// scripted wake-up sequence. Keep unfinished vocabulary reviews and all other jobs.
-const routine = new Set([
-  'wake', 'alarm', 'stretch', 'fold', 'slippers', 'curtains', 'find', 'find-paste',
-  'brush', 'wash', 'find-bath', 'hands', 'comb', 'change', 'breakfast', 'chore',
-  'event', 'living-object', 'leave', 'lock', 'legacy-bath',
-]);
-
-export function resumeCity(g: Game): Game {
-  if (g.at !== 'home' || g.route || !g.queue.length) return g;
-  if (g.queue[0].effect === 'sleep') {
-    return { ...g, report: true, queue: [], feedback: '', attempt: attempt() };
-  }
-  const queue = g.queue.filter(s => !routine.has(s.id) && !s.id.startsWith('review-'));
-  if (queue.length === g.queue.length) return g;
-  return { ...g, queue, ...(queue[0] !== g.queue[0] && { attempt: attempt(), feedback: '' }) };
+export function startCity() {
+  const g = profile(21);
+  g.time = 500;
+  g.xp = 5500;
+  g.unlocked = [];
+  return g;
 }
 
-export function playCity(g: Game, rev: number, key: string, elapsed = 0, timed = true): Game {
-  if (g.rev !== rev) return g;
-  if (g.report || key === 'sleep' || key === 'tomorrow' || key === 'city-breakfast') {
-    if (g.at !== 'home' || g.route || g.queue.length) return g;
-    if (g.report ? key !== 'tomorrow' : key === 'tomorrow') return g;
-    const next = structuredClone(g);
-    next.rev++;
-    next.feedback = '';
-    next.attempt = attempt();
-    if (key === 'sleep') {
-      next.time = Math.max(1320, g.time);
-      next.report = true;
-    } else if (key === 'tomorrow') {
-      rollDay(next);
-      next.report = false;
-      next.time = 390;
-      next.weather = pick(next, 6);
-      next.today = daily();
-      next.today.priceRound = next.day - 1;
-      next.queue = vocabularyQuiz(next, false);
-    } else {
-      if (!canHaveBreakfast(g)) return g;
-      next.queue = [step('dodo-breakfast', '早饭吃什么？|Ăn gì buổi sáng nhỉ?', '煎鸡蛋|Trứng ốp la',
-        ['鸡蛋面|Mì trứng', '饺子|Sủi cảo', '蛋炒饭|Cơm rang trứng'],
-        { room: 'kitchen', art: 'breakfast', type: 'order', free: true, effect: 'breakfast' })];
-    }
-    return next;
-  }
-  return playActivity(g, rev, key, elapsed, timed);
+export function resumeCity(g: Game): Game {
+  const live = !g.route && !g.report && currentInteraction(g);
+  const stale = !!(g.route || ((g.queue.length || g.bill) && !live));
+  if (!stale && !g.unlocked.length) return g;
+  const clean = { ...g, unlocked: [] };
+  if (!stale) return clean;
+  // Money and groceries are committed only on settlement. An unfinished cash
+  // tray can be dismissed safely. Keep the basket, earned wages and actual stock.
+  return {
+    ...clean, report: g.report || (g.at === 'home' && g.queue[0]?.effect === 'sleep'),
+    route: null, bill: null, queue: [], attempt: attempt(), feedback: '', prepared: [],
+    today: { ...g.today, till: {} },
+  };
 }
 
 export const canHaveBreakfast = (g: Game) =>
   g.at === 'home' && g.time < 660 && !g.today.breakfast && !g.today.meal && !g.report && !g.queue.length;
+
+function wake(g: Game) {
+  g.day++;
+  g.time = 390;
+  g.energy = 100;
+  g.fullness = clamp(g.fullness - 20);
+  g.mood = clamp(g.mood + 5);
+  g.report = false;
+  g.weather = pick(g, 6);
+  g.today = daily();
+  g.today.priceRound = g.day - 1;
+  const costs = g.transactions.filter(t => t.day >= g.day - 3 && ['购物', '车票'].includes(t.label));
+  g.reserve = level(g) >= 7 ? Math.max(1000, costs.reduce((sum, t) => sum - t.sum, 0)) : 1000;
+}
+
+// The city map is authoritative. Transport changes location directly and never
+// creates a list of street questions, directions, alarms or lock prompts.
+function ride(g: Game, dest: string, mode: Mode) {
+  const [x, y] = locations[g.at];
+  const [tx, ty] = locations[dest];
+  const blocks = Math.abs(x - tx) / 36 + Math.abs(y - ty) / 32;
+  if (mode === 'bus') debit(g, '车票', 20);
+  addTime(g, blocks * (mode === 'bus' ? 2 : 3));
+  if (mode === 'bike') g.energy = clamp(g.energy - blocks * 2);
+  delete g.teaTable;
+  g.at = dest;
+}
+
+function promotion(g: Game) {
+  const i = g.career - 1;
+  const count = Object.values(g.words).filter(e => e.term.vi && e.term.text.length < 25).length;
+  const shifts = [2, 4, 7, 10][i], xp = [750, 2200, 5500, 9000][i];
+  return g.today.exam ? 'Đã thi hôm nay' : g.shifts < shifts ? 'Cần ' + shifts + ' ca'
+    : g.work < xp ? 'Cần ' + xp + ' XP nghề' : g.rep < shifts * 4 ? 'Cần thêm uy tín'
+    : count < 2 * g.career ? 'Cần học thêm từ' : !g.served || g.accurate / g.served < .65 ? 'Cần đúng ngay 65%' : '';
+}
+
+export function cityCommands(g: Game): Command[] {
+  if (g.queue.length || g.route || g.bill) return [];
+  if (g.report) return g.at === 'home' ? [{ key: 'tomorrow', label: 'Thức dậy', run: wake }] : [];
+  const result: Command[] = [];
+  function add(key: string, label: string, run: Command['run'], note = '', disabled = '') {
+    result.push({ key, label, run, note, disabled });
+  }
+  const d = g.today;
+  const lv = level(g);
+  if (g.energy < 35) add('rest', 'Nghỉ ngơi', p => {
+    addTime(p, 30);
+    p.energy = clamp(p.energy + 40);
+  }, '休息 · 30 phút');
+  if (g.at === 'home') {
+    if (canHaveBreakfast(g)) add('city-breakfast', 'Ăn sáng', breakfast, '吃早饭');
+    if (Object.values(g.words).some(e => e.last === g.day - 1 && e.last > 0 && e.term.vi)
+      && Object.keys(g.words).length >= 2) add('review', 'Ôn từ hôm qua', p => review(p), '复习');
+    if (!d.shopping && lv >= 3) {
+      add('plan:-1', 'Tìm 3 loại quả', p => plan(p, -1), '水果');
+      add('plan:-2', 'Mua 4 món ở 4 quầy', p => plan(p, -2), '购物');
+      dishes.forEach(([k, name, needs], i) => add('plan:' + i, word(name).vi, p => plan(p, i),
+        word(name).text + ' · ' + money(cost(missing(g, needs), g)), skill(g.cooking) < k ? 'Cần bếp K' + k : ''));
+    }
+    const dish = recipe(g);
+    if (dish && !d.cooking) add('cook', 'Nấu ' + word(dish[1]).vi, kitchen, '做饭',
+      Object.keys(missing(g, dish[2])).length ? 'Cần mua nguyên liệu' : '');
+    if (!d.meal && g.fullness < 70 && !canHaveBreakfast(g)) add('simple', 'Bữa cơm gia đình', p => {
+      p.today.meal = '家常饭';
+      p.fullness = 85;
+      p.energy = clamp(p.energy + 20);
+    }, '家常饭');
+    add('sleep', 'Đi ngủ', p => {
+      p.time = Math.max(1320, p.time);
+      p.report = true;
+    }, '睡觉 · Tổng kết ngày');
+  }
+  if (g.at === 'market' && !d.shopping && lv >= 3) {
+    if (!g.recipe && !Object.keys(g.list).length) {
+      add('hunt:fruit', 'Tìm 3 loại quả', p => plan(p, -1));
+      add('hunt:mixed', 'Mua 4 món ở 4 quầy', p => plan(p, -2));
+    }
+    if (Object.keys(g.list).length) add('shop', 'Đi mua sắm', market, '', total(g.wallet) < cost(g.list, g) ? 'Không đủ tiền' : '');
+  }
+  if (g.at === 'cafe' && g.career < 6) {
+    if (!d.paid) add('shift', d.service.guests ? 'Trở lại quầy' : 'Vào ca', openShift,
+      word(jobs[g.career - 1]).vi + ' · ' + money(wages[g.career - 1]) + ' · ' + d.service.completed + '/' + (d.service.guests || g.day + 1) + ' khách',
+      g.energy < 25 ? 'Nghỉ ngơi trước ca' : '');
+    if (g.career < 5) add('exam', 'Thi thăng chức', p => {
+      p.today.exam = true;
+      p.today.startErrors = p.today.wrong;
+      review(p, true);
+    }, 'C' + (g.career + 1) + ' · ' + 2 * g.career + ' từ đã học', promotion(g));
+  }
+  if (g.at === 'tea') {
+    for (const table of teaTables) add('sit:' + table, 'Bàn ' + table, p => { p.teaTable = table; });
+    if (g.teaTable) add('stand', 'Đứng dậy', p => { delete p.teaTable; }, '离座');
+  }
+  if ((g.at === 'tea' && g.teaTable) || g.at === 'restaurant') {
+    (g.at === 'tea' ? teas : meals).forEach(([name, price], i) => {
+      const item = word(name);
+      add('order:' + i, item.vi, p => purchase(p, price, item.text), item.text + ' · ' + money(price),
+        consumed(g, item.text) ? 'Đã dùng hôm nay' : spending(g) < price ? 'Vượt ngân sách' : '');
+    });
+  }
+  if (!d.invited && !d.tea && lv >= 5 && g.at !== 'market') add('invite', 'Hẹn Tiểu Mỹ', p => {
+    p.today.meeting = p.today.invited = true;
+    p.feedback = '饮品店见！ Hẹn gặp ở quán nước!';
+  }, '一起喝茶');
+  if (g.at === 'store') {
+    const project = nextProject(g);
+    if (project) {
+      const [label, price, , primary, others] = project;
+      const options = [1, 4, 5].includes(g.business.stage) ? [primary, ...others] : [primary];
+      options.forEach((option, i) => add('build:' + i, options.length === 1 ? label : word(option).vi,
+        p => launchStep(p, step('dodo-store', '', option, [], { value: String(p.business.stage) }), word(option).text, true),
+        label + ' · ' + money(price), gate(g, true) || (g.fund < price ? 'Quỹ chưa đủ' : '')));
+    } else if (!g.business.stock) add('restock', 'Nhập 10 phần', p => {
+      p.fund -= 1000;
+      p.business.costs += 1000;
+      p.business.stock = 10;
+    }, '进货 · ¥100', g.fund < 1000 ? 'Quỹ chưa đủ' : '');
+    else add('operate', 'Mở bán', sale, '营业', lv < 10 ? 'Cần cấp 10' : d.sale ? 'Hôm nay đã bán' : '');
+  }
+  for (const [key, location] of Object.entries(locations)) {
+    if (key === g.at || lv < location[3]) continue;
+    if (lv >= 4) add(key + ':bike', 'Xe đạp', p => ride(p, key, 'bike'), '骑自行车 · Miễn phí');
+    const line = lineFor(g.at, key);
+    if (lv >= 5) add(key + ':bus', 'Xe buýt', p => ride(p, key, 'bus'), (line + 101) + '路 · ¥2',
+      line < 0 ? 'Không có tuyến thẳng' : ticketBudget(g, key) < 20 ? 'Giữ dự phòng' : '');
+  }
+  return result;
+}
+
+export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
+  if (g.rev !== rev || !Number.isFinite(elapsed) || elapsed < 0 || g.route) return g;
+  const next = structuredClone(g);
+  next.rev++;
+  if (g.queue.length) {
+    if (g.report || !interact(next, key, Math.max(elapsed, elapsedTime(g)))) return g;
+  } else {
+    next.feedback = '';
+    next.attempt = attempt();
+    if (key.startsWith('enter:')) {
+      const [, dest, x, y] = key.split(':');
+      if (!Object.hasOwn(locations, dest) || !enterOnFoot(next, dest, { x: Number(x), y: Number(y) })) return g;
+    } else if (!g.report && /^save:[1-9]\d*$/.test(key)) {
+      const amount = Number(key.slice(5));
+      if (level(g) < 7 || !Number.isSafeInteger(amount) || amount > spending(g)) return g;
+      invest(next, amount);
+    } else {
+      const cmd = cityCommands(g).find(c => c.key === key);
+      if (!cmd || cmd.disabled) return g;
+      cmd.run(next);
+    }
+  }
+  return next;
+}

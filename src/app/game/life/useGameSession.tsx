@@ -53,7 +53,7 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
   const visible = animation?.before || g;
   const step = visible.queue[0],
     id = step?.id;
-  const turn = g.day + '-' + id;
+  const turn = g.day + '-' + id + '-' + (step?.value || '');
   const duration = current ? limit(g, current) : 0;
   const paused = !!(screen !== 'play' || sync.conflict || panel || animation || activeKey || hidden || !current);
   const audio = useRef({ say, chime });
@@ -160,7 +160,7 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     return () => window.clearInterval(timer);
   }, [paused, turn]);
   useEffect(() => {
-    if (!paused && !practice && !g.attempt.late && elapsed >= duration) send('@timeout');
+    if (!paused && !practice && !(gameId === 'dodo' && current?.free) && !g.attempt.late && elapsed >= duration) send('@timeout');
   });
 
   function keep(next: Game) {
@@ -181,14 +181,17 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     const activity = key.startsWith('plan:') ? 'shopping' : key.startsWith('sit:') ? 'drinks' : '';
     setView(activity);
     setElapsed(elapsedTime(next));
-    if (!current) return;
+    if (!current || key === '@leave') {
+      stop();
+      return;
+    }
     const wrong = next.today.wrong > g.today.wrong || key === '@timeout';
     const moved =
       next.at !== g.at ||
       (next.route?.mode !== g.route?.mode && current.effect === 'stop') ||
       (current.id === 'green' && !wrong);
     if (!wrong) chime('reward');
-    const long = [
+    const long = gameId === 'life' && ([
       'wake',
       'alarm',
       'fold',
@@ -204,7 +207,7 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
       'change',
       'breakfast',
       'sleep',
-    ].includes(current.id) || current.art === 'cook' || ['擦桌子', '洗杯子'].includes(current.answer);
+    ].includes(current.id) || current.art === 'cook' || ['擦桌子', '洗杯子'].includes(current.answer));
     setAnimation({
       before: g,
       elapsed,

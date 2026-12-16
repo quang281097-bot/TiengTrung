@@ -1,53 +1,9 @@
 import { actions, chapters, type Action } from '../story';
-import { daily, level, pick, profile, step, word, type Game, type Room, type Step } from './model';
+import { daily, level, pick, profile, step, word, type Game, type Step } from './model';
 
-export const rooms: Partial<Record<Room, string[]>> = {
-  bedroom: [
-    '床|Giường',
-    '枕头|Gối',
-    '被子|Chăn',
-    '闹钟|Đồng hồ báo thức',
-    '窗户|Cửa sổ',
-    '窗帘|Rèm cửa',
-    '衣柜|Tủ quần áo',
-    '拖鞋|Dép',
-    '台灯|Đèn bàn',
-  ],
-  bathroom: [
-    '牙刷|Bàn chải đánh răng',
-    '牙膏|Kem đánh răng',
-    '毛巾|Khăn',
-    '镜子|Gương',
-    '洗手池|Bồn rửa mặt',
-    '沐浴露|Sữa tắm',
-    '洗发水|Dầu gội đầu',
-    '护发素|Dầu xả',
-    '浴缸|Bồn tắm',
-    '花洒|Vòi hoa sen',
-    '浴球|Bông tắm',
-  ],
-  kitchen: [
-    '冰箱|Tủ lạnh',
-    '锅|Nồi',
-    '碗|Bát',
-    '盘子|Đĩa',
-    '筷子|Đũa',
-    '勺子|Thìa',
-    '菜刀|Dao bếp',
-    '菜板|Thớt',
-    '炉灶|Bếp',
-    '水槽|Bồn rửa',
-  ],
-  living: [
-    '沙发|Sofa',
-    '电视|Tivi',
-    '桌子|Bàn',
-    '椅子|Ghế',
-    '手机|Điện thoại',
-    '书|Sách',
-    '垃圾桶|Thùng rác',
-  ],
-};
+import { rooms } from './rooms';
+export { rooms } from './rooms';
+
 const pair = (a: Action) => actions[a].text + '|' + actions[a].vi;
 function routine(art: Action, prompt?: string): Step {
   const moment = chapters.flatMap((c) => c.moments).find((m) => m.action === art)!;

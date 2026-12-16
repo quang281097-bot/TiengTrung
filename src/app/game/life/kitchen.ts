@@ -1,6 +1,6 @@
 import { fruits } from '../shopping';
 import { sequence } from './career';
-import { rooms } from './home';
+import { rooms } from './rooms';
 import { clamp, level, money, pick, skill, step, word, type Counts, type Game, type Step } from './model';
 import { total } from './wallet';
 

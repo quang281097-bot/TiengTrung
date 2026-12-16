@@ -3,7 +3,7 @@ import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../story';
 import { goods, orderLine, quantities, sections, unitPrice } from './kitchen';
 import { money, word, type Game } from './model';
-import { Product } from './Scene';
+import { Product } from './Product';
 import m from './Market.module.css';
 
 type Props = {

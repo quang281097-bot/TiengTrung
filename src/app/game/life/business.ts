@@ -70,8 +70,8 @@ export function invest(g: Game, amount: number) {
   record(g, 'Chuyển vào quỹ', -amount);
   g.feedback = '存款 · Đã gửi ' + money(amount);
 }
-export function gate(g: Game) {
-  const term = required.find((t) => (g.words[t]?.stage || 0) < 3);
+export function gate(g: Game, city = false) {
+  const term = !city && required.find((t) => (g.words[t]?.stage || 0) < 3);
   return level(g) < 9
     ? 'Cần cấp 9'
     : g.career < 5
@@ -143,10 +143,10 @@ export function startup(g: Game) {
     }),
   );
 }
-export function launchStep(g: Game, s: Step, a: string) {
+export function launchStep(g: Game, s: Step, a: string, city = false) {
   const b = g.business,
     i = b.stage;
-  if (g.at !== 'store' || gate(g) || !launch[i] || i !== Number(s.value) || g.fund < launch[i][1]) return;
+  if (g.at !== 'store' || gate(g, city) || !launch[i] || i !== Number(s.value) || g.fund < launch[i][1]) return;
   g.fund -= launch[i][1];
   b.costs += launch[i][1];
   if (i === 1) b.design = a;

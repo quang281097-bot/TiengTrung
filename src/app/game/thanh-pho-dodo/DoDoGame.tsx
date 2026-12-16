@@ -7,11 +7,10 @@ import { House } from '../life/House';
 import { Market } from '../life/Market';
 import { Drawer } from '../life/Panels';
 import { foyer, homeRooms } from '../life/homeMotion';
-import { startCity } from '../life/scenes';
 import { useGameSession } from '../life/useGameSession';
 import shared from '../life/Campaign.module.css';
 import { CityMenu } from './CityMenu';
-import { playCity, resumeCity } from './cityGame';
+import { cityCommands, playCity, resumeCity, startCity } from './cityGame';
 import { PixelActivity } from './PixelActivity';
 import s from './Pixel.module.css';
 
@@ -54,7 +53,6 @@ export default function DoDoGame({ player }: { player: string }) {
           {...common}
           key={visible.at}
           initial={view.split(':')[1]}
-          trial={false}
           menu={back}
           toggle={toggle}
           close={(entering) => {
@@ -73,7 +71,6 @@ export default function DoDoGame({ player }: { player: string }) {
       return (
         <House
           {...common}
-          trial={false}
           start={position.current}
           savePosition={(point) => { position.current = point; }}
           menu={back}
@@ -81,7 +78,7 @@ export default function DoDoGame({ player }: { player: string }) {
           navigate={(where) => {
             stop();
             if (where === 'words') show('Sổ từ');
-            else if (where !== 'continue') setView(where === 'street' ? 'map' : where);
+            else setView(where === 'street' ? 'map' : where);
           }}
         />
       );
@@ -93,8 +90,10 @@ export default function DoDoGame({ player }: { player: string }) {
           after={animation && g}
           correct={!!animation?.correct}
           elapsed={animation?.elapsed ?? elapsed}
-          practice={false}
           trial={false}
+          commands={cityCommands}
+          leave={() => send('@leave')}
+          practice={false}
           playing={!!activeKey}
           show={show}
           toggleSound={toggle}

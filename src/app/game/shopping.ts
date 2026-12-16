@@ -1,4 +1,4 @@
-import { shuffled, type Phrase } from './story';
+import { shuffled, type Phrase } from './gameWords';
 
 export type Fruit = Phrase & { tile: number };
 

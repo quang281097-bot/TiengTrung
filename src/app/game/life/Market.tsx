@@ -2,17 +2,18 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../story';
 import { CashTray, Quantity } from './Challenge';
-import { commands } from './engine';
 import { cost, goods, orderLine, sections, unitPrice } from './kitchen';
 import { HuntShelf } from './HuntShelf';
 import { MarketFloor } from './MarketFloor';
 import { clock, level, levels, limit, money, titles, word, type Game } from './model';
 import type { Panel } from './Panels';
-import { Product } from './Scene';
+import { Product } from './Product';
 import { total } from './wallet';
 import m from './Market.module.css';
 
 type Props = {
+  commands: (game: Game) => import('./model').Command[];
+  leave?: () => void;
   g: Game;
   after?: Game;
   elapsed: number;
@@ -53,6 +54,7 @@ function timeLeft(seconds: number) {
 }
 
 export function Market({
+  commands, leave,
   g,
   after,
   elapsed,
@@ -85,11 +87,11 @@ export function Market({
   const actions = s ? [] : commands(g);
   const shopping = actions.find((c) => c.key === 'shop');
   const tasks = actions.filter((c) => c.key.startsWith('hunt:'));
-  const aisle = !!s?.id.startsWith('aisle-');
+  const aisle = !!s?.id.startsWith('aisle-') || s?.id === 'dodo-checkout';
   const picking = !!s?.id.startsWith('pick-');
   const qty = s?.effect === 'cart';
   const hunting = s?.type === 'hunt';
-  const shelf = hunting ? browsing : qty && g.marketTask ? s.shelf : undefined;
+  const shelf = hunting ? browsing : qty && (g.marketTask || leave) ? s.shelf : undefined;
   const checkout = !!g.bill || s?.effect === 'checkout';
   const asking = !!s?.id.startsWith('ask-');
   const keys = Object.keys(g.list);
@@ -115,6 +117,7 @@ export function Market({
   const remaining = s ? limit(g, s) - elapsed : 0;
   useEffect(() => {
     setExpanded(false);
+    if (!s?.id) setBrowsing(undefined);
     if (aisle || asking || hunting) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [s?.id, aisle, asking, hunting]);
   useEffect(() => {
@@ -142,7 +145,8 @@ export function Market({
   }, [expanded]);
   const talk = () => {
     if (busy) return;
-    if (s) say(s.prompt);
+    if (leave && hunting && s) say(word(s.answer + '在' + sections[goods[s.answer].section].split('|')[0] + '。'));
+    else if (s) say(s.prompt);
     else say(word(paid ? '欢迎下次光临！|Hẹn gặp lại!' : '欢迎光临！|Xin chào quý khách!'));
   };
   function interact() {
@@ -231,6 +235,7 @@ export function Market({
             )}
           </div>
           <div className={m.mode}>
+            {leave && s && <button type="button" disabled={busy} onClick={leave}>Tạm ngừng</button>}
             {trial && (
               <button type="button" onClick={back}>
                 Chơi thử · Thoát
@@ -264,9 +269,9 @@ export function Market({
                       : 'Mua nguyên liệu'}{' '}
                   <b>{paid ? '✓' : done + '/' + keys.length}</b>
                 </p>
-                <p data-ok={asked}>
+                {!leave && <p data-ok={asked}>
                   Hỏi nhân viên <b>{asked ? 1 : 0}/1</b>
-                </p>
+                </p>}
                 <p data-ok={paid}>
                   Thanh toán tại quầy <b>{paid ? 1 : 0}/1</b>
                 </p>
@@ -467,7 +472,7 @@ export function Market({
                   ))}
                 </div>
               )}
-              {qty && !g.marketTask && (
+              {qty && !g.marketTask && !leave && (
                 <div className={m.controls}>
                   <Quantity
                     item={s.value!}

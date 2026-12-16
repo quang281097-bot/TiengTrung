@@ -9,10 +9,11 @@ import { TeaRoom } from './TeaShop';
 import { Challenge } from './Challenge';
 import { changeDue } from './counter';
 import { shiftTime } from './career';
-import { play } from './engine';
+import { commands, play } from './engine';
 import { start } from './home';
 import { clock, days, level, money, type Game } from './model';
-import { Drawer, Hub, Summary, Xp } from './Panels';
+import { Drawer, Xp } from './Panels';
+import { Hub, Summary, Explore } from './JourneyPanels';
 import { rehearsal, sceneNumber } from './scenes';
 import { MapView, roomNames, Scene } from './Scene';
 import { place } from './travel';
@@ -101,12 +102,15 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
             setPanel(undefined);
           }}
           say={(p) => (muted ? toggleSound(p) : say(p))}
-        />
+        >
+          {panel === 'Khám phá' && <Explore g={g} say={(p) => muted ? toggleSound(p) : say(p)} />}
+        </Drawer>
       );
   if (!menu && !view && !g.report && (step ? step.room === 'market' : visible.at === 'market')) {
     return (
       <>
         <Market
+          commands={commands}
           g={visible}
           after={animation && g}
           correct={!!animation?.correct}

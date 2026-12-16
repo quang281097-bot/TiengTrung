@@ -1,5 +1,5 @@
 import { gamePinyin } from './pronunciation';
-import { actions, type Action, type Phrase, type Place } from '../story';
+import { actions, type Action, type Phrase, type Place } from '../gameWords';
 
 export const levels = [0, 500, 1500, 3000, 5500, 9000, 14000, 21000, 30000, 45000];
 export const teaTables = [1, 2, 3, 4] as const;
