@@ -1,27 +1,25 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import LifeGame from '../LifeGame';
-import type { Phrase } from '../story';
-import { useGameSound } from '../useGameSound';
 import { Market } from './Market';
+import { TeaRoom } from './TeaShop';
 import { Challenge } from './Challenge';
 import { changeDue } from './counter';
 import { shiftTime } from './career';
 import { play } from './engine';
 import { start } from './home';
-import { createProgress, initialSync, newId } from './progress';
-import { clock, days, elapsedTime, level, limit, money, type Game } from './model';
-import { Drawer, Hub, Summary, Xp, type Panel } from './Panels';
+import { clock, days, level, money, type Game } from './model';
+import { Drawer, Hub, Summary, Xp } from './Panels';
 import { rehearsal, sceneNumber } from './scenes';
 import { MapView, roomNames, Scene } from './Scene';
 import { place } from './travel';
 import { change, notes, total } from './wallet';
 import css from './Campaign.module.css';
+import { useGameSession } from './useGameSession';
 
-type Animation = { before: Game; elapsed: number; correct: boolean; until: number; moving: boolean; reply?: Phrase };
 const practiceScene = (n: number, task?: Game['marketTask']) =>
   rehearsal(n, Math.floor(Math.random() * 0x100000000), task);
 const visitTime = new Intl.DateTimeFormat('vi-VN', {
@@ -29,210 +27,22 @@ const visitTime = new Intl.DateTimeFormat('vi-VN', {
 });
 
 export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player: string }) {
-  const [saved, setSaved] = useState(() => start(1));
-  const [trial, setTrial] = useState<Game>();
-  const [sync, setSync] = useState(initialSync);
-  const progress = useRef<ReturnType<typeof createProgress>>();
-  const visit = useRef('');
-  const [screen, setScreen] = useState<'menu' | 'classic' | 'play'>('menu');
-  const [panel, setPanel] = useState<Panel>();
-  const [view, setView] = useState('');
-  const [animation, setAnimation] = useState<Animation>();
+  const [classic, setClassic] = useState(false);
   const [selected, setSelected] = useState(1);
   const [practice, setPractice] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
-  const [hidden, setHidden] = useState(false);
-  const { say, stop, muted, toggleSound, chime, activeKey } = useGameSound();
-  const ready = sync.status !== 'loading';
-  const failed = sync.status === 'offline' || sync.status === 'session';
-  const rev = useRef(0);
-  const g = trial || saved,
-    current = g.queue[0],
-    menu = screen === 'menu';
-  const visible = animation?.before || g;
-  const step = visible.queue[0],
-    id = step?.id;
-  const turn = g.day + '-' + id;
-  const duration = current ? limit(g, current) : 0;
-  const paused = !!(screen !== 'play' || sync.conflict || panel || animation || activeKey || hidden || !current);
-  const audio = useRef({ say, chime });
-  audio.current = { say, chime };
-  const checkpoint = useRef<() => void>(() => {});
-  checkpoint.current = () => {
-    if (screen !== 'play' || trial || practice || animation || !current || sync.conflict) return;
-    const next = play(g, rev.current, '@checkpoint', elapsed);
-    if (next !== g) keep(next);
-  };
-
-  const loadSave = useRef((game: Game) => setSaved(game));
-  loadSave.current = (game) => {
-    setSaved(game);
-    setSelected(sceneNumber(game));
-    if (trial) return;
-    rev.current = game.rev;
-    if (screen === 'play') {
-      stop();
-      setAnimation(undefined);
-      setPanel(undefined);
-      setView('');
-      setElapsed(0);
-      setScreen('menu');
-    }
-  };
-
-  useEffect(() => {
-    visit.current ||= newId();
-    const store = createProgress(player, visit.current, game => loadSave.current(game), setSync);
-    progress.current = store;
-    void store.init();
-    const refresh = () => void store.refresh();
-    const onStorage = (event: StorageEvent) => {
-      if (player === 'guest' && event.key === 'chinese-life:v1:guest') refresh();
-    };
-    // A single navigation fires both pagehide and visibilitychange. Avoid
-    // submitting an old render twice while switching tabs or reloading.
-    let recorded = false;
-    const saveClock = () => {
-      if (recorded) return;
-      recorded = true;
-      checkpoint.current();
-    };
-    const onHide = () => {
-      setHidden(document.hidden);
-      if (document.hidden) saveClock();
-      else {
-        recorded = false;
-        refresh();
-      }
-    };
-    window.addEventListener('pagehide', saveClock);
-    window.addEventListener('storage', onStorage);
-    window.addEventListener('online', refresh);
-    document.addEventListener('visibilitychange', onHide);
-    return () => {
-      store.close();
-      window.removeEventListener('pagehide', saveClock);
-      window.removeEventListener('storage', onStorage);
-      window.removeEventListener('online', refresh);
-      document.removeEventListener('visibilitychange', onHide);
-    };
-  }, [player]);
-  useEffect(() => {
-    // Also release the timer if a browser voice never signals completion.
-    if (!activeKey) return;
-    const watchdog = window.setTimeout(stop, 20000);
-    return () => window.clearTimeout(watchdog);
-  }, [activeKey, stop]);
-  useEffect(() => {
-    if (!animation || panel) return;
-    // A fast click can arrive while the prompt is still being spoken.
-    if (activeKey) return;
-    if (animation.reply) {
-      audio.current.say(animation.reply);
-      setAnimation({ ...animation, reply: undefined });
-      return;
-    }
-    const handle = window.setTimeout(() => setAnimation(undefined), Math.max(150, animation.until - performance.now()));
-    return () => window.clearTimeout(handle);
-  }, [animation, activeKey, panel]);
-
-  const speaking = screen === 'play' && !animation && !!current && !g.attempt.misses && !g.attempt.late;
-  const line = current?.cue === 'memory' ? undefined : current?.prompt;
-  const phrase = line?.text;
-  useEffect(() => {
-    if (!speaking || !line) return;
-    if (id === 'wake') audio.current.chime('alarm');
-    audio.current.say(line);
-    // Editing the cash tray or using a hint clones the step but keeps the same line.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [turn, speaking, phrase]);
-
-  useEffect(() => {
-    if (paused) return;
-    let last = performance.now();
-    const timer = window.setInterval(() => {
-      const now = performance.now();
-      const seconds = (now - last) / 1000;
-      last = now;
-      setElapsed(t => t + seconds);
-    }, 100);
-    return () => window.clearInterval(timer);
-  }, [paused, turn]);
-  useEffect(() => {
-    if (!paused && !practice && !g.attempt.late && elapsed >= duration) send('@timeout');
+  const {
+    saved, g, visible, current, step, menu, turn, sync, ready, failed, trial,
+    view, setView, animation, panel, setPanel, elapsed,
+    activeKey, line, muted, say, stop, toggleSound, open, back, send, show,
+    checkpoint, warnings, conflict,
+  } = useGameSession({
+    player, gameId: 'life', create: () => start(1), advance: play,
+    practice, onLoad: (game) => setSelected(sceneNumber(game)),
   });
 
-  function keep(next: Game) {
-    rev.current = next.rev;
-    if (trial) {
-      setTrial(next);
-      return;
-    }
-    setSaved(next);
-    void progress.current?.save(next);
-  }
-  function send(key: string) {
-    if (!ready || sync.conflict || animation || panel || rev.current !== g.rev) return;
-    const next = play(g, g.rev, key, elapsed, !practice);
-    if (next === g) return;
-    keep(next);
-    if (key === '@hint' || key.startsWith('@bill') || key === '@clear') return;
-    setView(key.startsWith('plan:') ? 'shopping' : '');
-    setElapsed(elapsedTime(next));
-    if (!current) return;
-    const wrong = next.today.wrong > g.today.wrong || key === '@timeout';
-    const moved = next.at !== g.at || (next.route?.mode !== g.route?.mode && current.effect === 'stop');
-    if (!wrong) chime('reward');
-    const long = [
-      'wake',
-      'alarm',
-      'fold',
-      'slippers',
-      'curtains',
-      'find',
-      'find-paste',
-      'chore',
-      'red',
-      'crossing',
-      'brush',
-      'wash',
-      'change',
-      'breakfast',
-      'sleep',
-    ].includes(current.id) || current.art === 'cook' || ['擦桌子', '洗杯子'].includes(current.answer);
-    setAnimation({
-      before: g,
-      elapsed,
-      correct: !wrong,
-      moving: moved,
-      reply: wrong || muted ? undefined : current.choices.find(c => c.text === key),
-      until: performance.now() + (moved ? 2100 : wrong ? 1050 : long ? 2850 : current.effect === 'shift' ? 2400 : 1450),
-    });
-  }
-  function open(p?: Game, initialView = '') {
-    stop();
-    setView(initialView);
-    setAnimation(undefined);
-    setPanel(undefined);
-    setElapsed(elapsedTime(p || saved));
-    setTrial(p);
-    rev.current = (p || saved).rev;
-    setScreen('play');
-  }
   function practiceAt(scene: number, task?: Game['marketTask']) {
     checkpoint.current();
     open(practiceScene(scene, task), scene === 17 ? 'fund' : '');
-  }
-  function back() {
-    checkpoint.current();
-    stop();
-    setView('');
-    setAnimation(undefined);
-    setPanel(undefined);
-    setTrial(undefined);
-    if (trial) rev.current = saved.rev;
-    setSelected(sceneNumber(saved));
-    setScreen('menu');
   }
   function skip() {
     if (!isAdmin || animation) return;
@@ -254,29 +64,8 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
     }
     open(play(copy, copy.rev, current.answer));
   }
-  function show(p: Panel) {
-    stop();
-    setPanel(p);
-  }
-  if (screen === 'classic') return <LifeGame isAdmin={isAdmin} onExit={back} />;
-  if (sync.conflict) {
-    return (
-      <main className={css.game}>
-        <section className={css.drawer} aria-labelledby="save-title">
-          <h2 id="save-title">Chọn hành trình cần giữ</h2>
-          <p>Máy này và tài khoản có hai bản lưu khác nhau. Bản bạn chọn sẽ thay thế bản còn lại trên các thiết bị.</p>
-          {(['account', 'local'] as const).map(source => {
-            const game = source === 'account' ? sync.conflict! : saved;
-            return (
-              <button type="button" key={source} onClick={() => void progress.current?.choose(source)}>
-                {source === 'account' ? 'Dùng bản tài khoản' : 'Giữ bản máy này'} · Ngày {game.day} · {clock(game.time)} · {place(game.at).vi} · {game.xp} XP
-              </button>
-            );
-          })}
-        </section>
-      </main>
-    );
-  }
+  if (classic) return <LifeGame isAdmin={isAdmin} onExit={() => setClassic(false)} />;
+  if (conflict) return conflict;
   const map = !menu && (view === 'map' || view.startsWith('go:') || view === 'shopping:market');
   const lv = level(g);
   const unlocked = saved.unlocked.includes(selected);
@@ -303,14 +92,6 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
             )}
           </div>
         );
-  const warnings = <>{failed && (
-        <div className={css.warning} role="status">
-          {sync.status === 'session' ? 'Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại đúng tài khoản.' : 'Chưa đồng bộ được. Game sẽ tự thử lại.'}
-          {!sync.localError && ' Tiến độ được giữ trên máy này.'}{' '}
-          <button type="button" onClick={() => void progress.current?.refresh()}>Thử lại</button>
-        </div>
-      )}
-      {sync.localError && <p className={css.warning} role="alert">Không thể lưu trên máy này.{(failed || player === 'guest') && ' Tiến độ mới chỉ có trong phiên chơi.'}</p>}</>;
   const drawer = panel && (
         <Drawer
           g={g}
@@ -349,13 +130,14 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
       </>
     );
   }
+  const tea = !menu && !map && visible.at === 'tea' && (!step || step.room === 'tea');
   return (
-    <main className={css.game}>
+    <main className={css.game} data-tea={tea}>
       <header className={css.top}>
         {menu ? (
-          <Link href="/">
+          <Link href="/game">
             <Icon name="arrow-left" />
-            <span>Trang chủ</span>
+            <span>Chọn game</span>
           </Link>
         ) : (
           <button type="button" onClick={back} aria-label="Về menu">
@@ -412,8 +194,16 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
             </div>
           )}
           <div className={css.frame}>
-            {map ? (
+            {map && !step ? (
               <MapView g={g} dest={view.split(':')[1]} go={(key) => setView('go:' + key)} />
+            ) : tea ? (
+              <TeaRoom
+                g={visible}
+                busy={!!step || !!panel || !!animation}
+                sit={(n) => n === g.teaTable ? setView('drinks') : send('sit:' + n)}
+                menuOpen={view === 'drinks'}
+                say={(p) => muted ? toggleSound(p) : say(p)}
+              />
             ) : (
               <Scene
                 key={menu ? 'intro' : step?.customer ? 'guest-' + step.customer : turn}
@@ -423,7 +213,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
                 moving={animation?.moving}
                 onTap={(p) => send(p.text)}
                 busy={!!animation}
-                chosen={animation && step?.effect === 'breakfast' ? g.today.breakfast : undefined}
+                chosen={animation?.chosen}
               />
             )}
             {animation && (
@@ -516,7 +306,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
                 </button>
               </div>
             )}
-            <button type="button" className={css.classic} onClick={() => setScreen('classic')}>
+            <button type="button" className={css.classic} onClick={() => setClassic(true)}>
               Chơi bản cũ · Một ngày của Nhất Tuyết <Icon name="arrow-right" size={16} />
             </button>
             {sync.visits.length > 0 && (
@@ -545,7 +335,14 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
         ) : g.report ? (
           <Summary g={g} send={send} show={show} />
         ) : (
-          <Hub g={g} send={send} say={(p) => say(p)} view={view} setView={setView} show={show} />
+          <Hub
+            g={g}
+            send={send}
+            say={(p) => tea && muted ? toggleSound(p) : say(p)}
+            view={view}
+            setView={setView}
+            show={show}
+          />
         )}
       </div>
       {drawer}

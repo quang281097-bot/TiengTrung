@@ -1,5 +1,9 @@
 import { restore } from './learning';
 import type { Game } from './model';
+import type { GameId } from '../../../lib/gameRepo';
+
+export const progressKey = (gameId: GameId, player: string) =>
+  (gameId === 'dodo' ? 'dodo-city:v1:' : 'chinese-life:v1:') + player;
 
 type Save = { id: string; game: Game };
 type Local = Save & { base: string | null };
@@ -27,8 +31,10 @@ export function createProgress(
   visitId: string,
   apply: (game: Game) => void,
   notify: (state: SyncState) => void,
+  gameId: GameId = 'life',
 ) {
-  const key = 'chinese-life:v1:' + player;
+  const key = progressKey(gameId, player);
+  const endpoint = gameId === 'dodo' ? '/api/game/dodo/progress' : '/api/game/progress';
   const guest = player === 'guest';
   let lastRead: string | null = null;
   let local: Local | undefined;
@@ -80,7 +86,7 @@ export function createProgress(
 
   async function request(method: 'POST' | 'PUT', payload: object) {
     const body = JSON.stringify({ player, ...payload });
-    const response = await fetch('/api/game/progress', {
+    const response = await fetch(endpoint, {
       method,
       headers: { 'Content-Type': 'application/json' },
       body,

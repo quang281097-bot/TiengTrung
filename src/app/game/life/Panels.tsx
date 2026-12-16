@@ -11,6 +11,7 @@ import { spending } from './payment';
 import { place } from './travel';
 import { notes, total } from './wallet';
 import { Product, roomNames, Scene } from './Scene';
+import { TeaMenu, TeaWelcome } from './TeaShop';
 import css from './Campaign.module.css';
 
 export type Panel = 'Sổ từ' | 'Hành trang' | 'Hồ sơ' | 'Khám phá' | 'Tạm dừng';
@@ -63,7 +64,7 @@ export function Xp({ g }: { g: Game }) {
 function Row({ children }: { children: ReactNode }) {
   return <div className={css.row}>{children}</div>;
 }
-function ShoppingList({ g, say }: { g: Game; say: Props['say'] }) {
+export function ShoppingList({ g, say }: { g: Game; say: Props['say'] }) {
   if (!g.marketTask) return <Inventory items={g.list} say={say} />;
   return (
     <div className={css.inventory}>
@@ -106,7 +107,7 @@ export function Inventory({ items, say }: { items: Counts; say: Props['say'] }) 
     </div>
   );
 }
-function Transfer({ g, send }: Pick<Props, 'g' | 'send'>) {
+export function Transfer({ g, send }: Pick<Props, 'g' | 'send'>) {
   const [input, setInput] = useState('');
   const max = spending(g);
   const amount = /^\d+(?:[.,]\d)?$/.test(input) ? Math.round(Number(input.replace(',', '.')) * 10) : 0;
@@ -148,7 +149,7 @@ function Transfer({ g, send }: Pick<Props, 'g' | 'send'>) {
     </form>
   );
 }
-function ShiftReport({ g }: { g: Game }) {
+export function ShiftReport({ g }: { g: Game }) {
   const d = g.today,
     stat = d.service;
   if (!d.paid || !stat.guests) return null;
@@ -195,39 +196,50 @@ export function Hub({
   show,
 }: { view: string; setView: (v: string) => void; show: (p: Panel) => void } & Props) {
   const menu = commands(g);
-  const dest = view.split(':')[1] || '';
+  const dest = view.split(':')[1];
   const home = g.at === 'home',
     shop = g.at === 'market',
+    tea = g.at === 'tea',
     list = Object.keys(g.list).length > 0;
+  if (tea && g.teaTable && view === 'drinks') {
+    return (
+      <TeaMenu
+        g={g}
+        menu={menu}
+        send={send}
+        say={say}
+        close={() => {
+          setView('');
+          document.getElementById('tea-table-' + g.teaTable)?.focus();
+        }}
+      />
+    );
+  }
   const items = menu.filter((c) =>
-    view === 'map' || view === 'shopping'
+    view === 'shopping' || view === 'map'
       ? false
       : dest
         ? c.key.startsWith(dest + ':')
-        : view === 'recipes'
-          ? c.key.startsWith('plan:')
-          : view === 'fund'
-            ? c.key.startsWith('save:')
-            : !c.key.includes(':') || c.key.startsWith('order:'),
+      : view === 'recipes'
+        ? c.key.startsWith('plan:')
+        : view === 'fund'
+          ? c.key.startsWith('save:')
+          : !c.key.includes(':') || (!tea && c.key.startsWith('order:')),
   );
   const dish = recipe(g),
     at = place(g.at),
     lv = level(g);
-  const info = dest
-    ? 'Đến ' + place(dest).vi
-    : view === 'shopping'
-      ? dish
-        ? word(dish[1]).vi
-        : g.marketTask === 'mixed'
-          ? 'Mua 4 món ở 4 quầy'
-          : 'Tìm 3 loại quả'
-      : view === 'recipes'
-        ? 'Chọn thử thách hoặc món ăn'
-        : view === 'map'
-          ? 'Chọn điểm đến'
-          : view === 'fund'
-            ? 'Quỹ khởi nghiệp'
-            : at.vi;
+  const info = dest ? 'Đến ' + place(dest).vi : view === 'map' ? 'Chọn điểm đến' : view === 'shopping'
+    ? dish
+      ? word(dish[1]).vi
+      : g.marketTask === 'mixed'
+        ? 'Mua 4 món ở 4 quầy'
+        : 'Tìm 3 loại quả'
+    : view === 'recipes'
+      ? 'Chọn thử thách hoặc món ăn'
+      : view === 'fund'
+        ? 'Quỹ khởi nghiệp'
+        : at.vi;
   return (
     <section className={css.panel}>
       <div className={css.heading}>
@@ -235,11 +247,7 @@ export function Hub({
         {view ? (
           <button
             type="button"
-            onClick={() =>
-              setView(
-                view === 'shopping' ? 'recipes' : view === 'shopping:market' ? 'shopping' : dest ? 'map' : '',
-              )
-            }
+            onClick={() => setView(view === 'shopping' ? 'recipes' : view === 'shopping:market' ? 'shopping' : dest ? 'map' : '')}
           >
             <Icon name="arrow-left" /> Trở lại
           </button>
@@ -247,7 +255,7 @@ export function Hub({
           <span lang="zh-CN">{at.text}</span>
         )}
       </div>
-      {g.feedback && !(g.today.paid && g.feedback.startsWith('辛苦了')) && (
+      {g.feedback && !(tea && g.feedback.startsWith('我到了')) && !(g.today.paid && g.feedback.startsWith('辛苦了')) && (
         <p className={css.notice} role="status">
           {g.feedback}
         </p>
@@ -285,10 +293,14 @@ export function Hub({
       {!view && (
         <>
           {g.at === 'cafe' && <ShiftReport g={g} />}
-          <p className={css.objective}>
-            <Icon name="target" size={18} />
-            {objective(g)}
-          </p>
+          {tea ? (
+            <TeaWelcome g={g} say={say} open={() => setView('drinks')} />
+          ) : (
+            <p className={css.objective}>
+              <Icon name="target" size={18} />
+              {objective(g)}
+            </p>
+          )}
           {dish && (
             <details>
               <summary>
@@ -348,7 +360,6 @@ export function Hub({
           <button
             type="button"
             key={c.key}
-            data-drink={g.at === 'tea' && c.key.startsWith('order:')}
             disabled={!!c.disabled}
             onClick={() => send(c.key)}
           >
@@ -414,7 +425,7 @@ export function Summary({ g, send, show }: { g: Game; send: Props['send']; show:
     </section>
   );
 }
-export function Drawer({ g, panel, close, say }: { panel: Panel; close: () => void } & Omit<Props, 'send'>) {
+export function Drawer({ g, panel, close, say, playerName = 'Nhất Tuyết' }: { panel: Panel; close: () => void; playerName?: string } & Omit<Props, 'send'>) {
   const [room, setRoom] = useState<Place>('living');
   const [spot, setSpot] = useState<Phrase>();
   const [filter, setFilter] = useState(g.report ? 'Cần ôn' : 'Tất cả');
@@ -574,7 +585,7 @@ export function Drawer({ g, panel, close, say }: { panel: Panel; close: () => vo
           <>
             <Xp g={g} />
             <h3>
-              Nhất Tuyết · C{g.career} {word(jobs[g.career - 1]).vi}
+              {playerName} · C{g.career} {word(jobs[g.career - 1]).vi}
             </h3>
             <p>
               XP tiếng Trung {g.chinese} · Nghề {g.work} · Sinh hoạt {g.life}

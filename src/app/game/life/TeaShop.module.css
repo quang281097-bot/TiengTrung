@@ -1,0 +1,270 @@
+.room {
+  position: absolute;
+  inset: 0;
+  background: #dc9a63 url('/game/tea-shop.webp') center / cover;
+  image-rendering: pixelated;
+}
+.room button.table,
+.room button.counter,
+.room button.table:enabled:hover,
+.room button.counter:enabled:hover {
+  position: absolute;
+  min-height: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  touch-action: manipulation;
+}
+.room button:focus-visible {
+  outline-color: #fff9b1;
+  outline-offset: 0;
+}
+.room .counter {
+  inset: 17% 32% 53%;
+}
+.counter span,
+.table span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55cqw;
+  position: absolute;
+  color: #fff7d4;
+  background: #633a29;
+  border: 1.5px solid #ffd881;
+  font-size: clamp(11px, 1.85cqw, 16px);
+  line-height: 1.25;
+  padding: 0.38cqw 1.1cqw;
+  border-radius: 1.1cqw;
+  box-shadow: 0 0 0 1px #502b20, 0 0.4cqw #542c22;
+  transition: translate 160ms;
+}
+.counter span {
+  bottom: 6%;
+  letter-spacing: 0.2em;
+  padding-right: 0.9cqw;
+}
+.counter span::before {
+  content: '';
+  position: absolute;
+  inset: auto auto 100% 50%;
+  translate: -50% 0;
+  border: 0.65cqw solid transparent;
+  border-bottom-color: #ffd881;
+}
+.group {
+  position: absolute;
+  width: 25%;
+  aspect-ratio: 2;
+  translate: -50% -50%;
+}
+.table {
+  inset: 0;
+}
+.table span {
+  top: 67%;
+  white-space: nowrap;
+}
+.table[data-seated='true'] span,
+.room button:enabled:is(:hover, :focus-visible) span {
+  background: #235349;
+  border-color: #fff4ac;
+  translate: 0 -0.5cqw;
+}
+.room button:disabled span {
+  display: none;
+}
+.entrance {
+  position: absolute;
+  width: 19%;
+  aspect-ratio: 1;
+  left: 50%;
+  bottom: 5%;
+  translate: -50% 0;
+  background: url('/game/nhat-tuyet-street.webp') no-repeat 35.36% 0 / 400% 300%;
+  filter: drop-shadow(0 0.4cqw 0.25cqw #67332260);
+  animation: arrive 400ms ease-out;
+}
+.entrance::before {
+  content: '';
+  position: absolute;
+  top: -4%;
+  left: 47%;
+  width: 6%;
+  aspect-ratio: 1;
+  rotate: 45deg;
+  border: 1px solid #704523;
+  background: #ffdb57;
+  box-shadow: inset 2px 2px #fff8ac, 1px 1px #66361d;
+  animation: float 1.25s ease-in-out infinite alternate;
+}
+.player,
+.friend,
+.drink {
+  display: block;
+  flex: none;
+  aspect-ratio: 1;
+  background: url('/game/tea-sprites.webp') no-repeat 0 0 / 300% 300%;
+}
+.player,
+.friend {
+  position: absolute;
+  width: 53%;
+  top: 26%;
+  left: 17%;
+  translate: -50% -50%;
+  animation: arrive 240ms ease-out;
+}
+.friend {
+  left: 83%;
+  background-position: 50% 0;
+}
+.group .drink {
+  position: absolute;
+  width: 18%;
+  left: 36%;
+  bottom: 51%;
+  translate: -50% 0;
+  filter: drop-shadow(0 0.2cqw 0.1cqw #7c431c77);
+  animation: arrive 240ms ease-out;
+}
+@keyframes arrive {
+  from { transform: translateY(8%); opacity: 0; }
+}
+@keyframes float {
+  to { translate: 0 -40%; }
+}
+@container (max-width: 460px) {
+  .table span svg { display: none; }
+  .table span { padding: 1px 5px; }
+  .counter span { line-height: 1; }
+}
+
+/* The menu replaces the activity panel, keeping all four tables in reach. */
+button.welcome,
+.menu button.order {
+  text-align: left;
+  justify-content: flex-start;
+}
+button.welcome {
+  background: #e3efd6;
+  border-color: #78a574;
+  box-shadow: inset 0 -3px #c3dbb3;
+  padding-block: 14px;
+}
+.welcome span,
+.order > span {
+  flex: 1;
+  font-size: 13px;
+  min-width: 0;
+}
+.welcome strong,
+.order strong {
+  color: #235349;
+  font-size: 21px;
+  line-height: 1.2;
+}
+.welcome small,
+.order span span {
+  display: block;
+}
+.order strong,
+.order small,
+.order b {
+  white-space: nowrap;
+}
+.welcome small {
+  margin: 3px 0;
+}
+.welcome .drink {
+  width: 63px;
+}
+section.menu {
+  gap: 7px;
+  padding: 14px;
+}
+.menu h2:focus {
+  outline: none;
+}
+.budget,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.budget {
+  color: #fff7d4;
+  background: #235349;
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 5px 12px;
+}
+.budget b {
+  font-size: 19px;
+}
+.budget strong {
+  color: #ffdc85;
+  font-size: 16px;
+}
+.row button.order {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 9px 6px 2px;
+  gap: 3px;
+  border: 1px solid #c99660;
+  background: #fffdf0;
+  border-radius: 11px;
+}
+.order .drink {
+  width: 46px;
+}
+.row .order small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.order b {
+  font-size: 16px;
+  color: #8a3b20;
+  text-align: right;
+}
+.row .order:disabled {
+  background: #f2e5ca;
+  box-shadow: none;
+}
+.order:disabled .drink {
+  filter: grayscale(0.8);
+}
+.order small.reason {
+  display: block;
+  color: #8a3b20;
+}
+.row button:last-child {
+  width: 37px;
+  padding: 0;
+  color: #37664a;
+}
+@media (max-width: 600px) {
+  section.menu {
+    padding: 9px;
+    gap: 6px;
+  }
+  .order .drink {
+    width: 40px;
+  }
+  .order strong {
+    font-size: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .welcome .drink {
+    width: 42px;
+  }
+  .welcome strong {
+    font-size: 18px;
+  }
+  .order .drink {
+    width: 34px;
+  }
+}

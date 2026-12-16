@@ -12,6 +12,7 @@ import {
   type Step,
 } from './model';
 import { debit } from './wallet';
+import { nearby, onPath, type Point } from './cityMotion';
 
 export const locations: Record<string, [number, number, string, number]> = {
   home: [14, 23, '家|Nhà', 1],
@@ -137,6 +138,7 @@ export function depart(g: Game, dest: string, mode: Mode) {
     return;
   const line = lineFor(g.at, dest);
   if (mode === 'bus' && line < 0) return;
+  delete g.teaTable;
   g.route = { dest, mode, heading: 1, lost: false, line, boarded: false };
   if (mode === 'bus') {
     const phrase = (k: string) => '我去' + place(k).text + '。|Tôi đến ' + place(k).vi + '.';
@@ -175,6 +177,24 @@ export function depart(g: Game, dest: string, mode: Mode) {
     turns(g);
   }
 }
+// Free walking charges the same time and energy per city block as a guided walk.
+// Moving the camera or inspecting a locked door is not a journey.
+export function enterOnFoot(g: Game, dest: string, point: Point) {
+  if (
+    g.report || g.route || g.bill || g.queue.length || dest === g.at ||
+    !onPath(point) || nearby(point) !== dest || level(g) < Math.max(2, locations[dest][3])
+  ) return false;
+  const [x, y] = locations[g.at];
+  const [tx, ty] = locations[dest];
+  const blocks = Math.abs(x - tx) / 36 + Math.abs(y - ty) / 32;
+  addTime(g, blocks * 9);
+  g.energy = clamp(g.energy - blocks * 2);
+  delete g.teaTable;
+  g.at = dest;
+  arrive(g);
+  return true;
+}
+
 function arrive(g: Game) {
   if (g.route?.mode === 'bike')
     g.queue.push(

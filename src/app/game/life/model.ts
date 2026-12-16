@@ -2,6 +2,7 @@ import { gamePinyin } from './pronunciation';
 import { actions, type Action, type Phrase, type Place } from '../story';
 
 export const levels = [0, 500, 1500, 3000, 5500, 9000, 14000, 21000, 30000, 45000];
+export const teaTables = [1, 2, 3, 4] as const;
 export const titles = [
   '新手|Người mới',
   '生活新人|Làm quen cuộc sống',
@@ -151,6 +152,7 @@ export type Game = {
   day: number;
   time: number;
   at: string;
+  teaTable?: (typeof teaTables)[number];
   weather: number;
   seed: number;
   xp: number;

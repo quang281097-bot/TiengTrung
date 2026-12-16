@@ -123,16 +123,7 @@ export function CashTray({ g, send, busy }: { g: Game; send: (a: string) => void
   );
 }
 
-export function Challenge({
-  g,
-  send,
-  elapsed,
-  practice,
-  busy,
-  muted,
-  listen,
-  playing,
-}: {
+type QuestionProps = {
   g: Game;
   send: (a: string) => void;
   elapsed: number;
@@ -141,7 +132,15 @@ export function Challenge({
   muted: boolean;
   listen: () => void;
   playing: boolean;
-}) {
+};
+
+export function Challenge(props: QuestionProps) {
+  return <section className={css.panel}><QuestionContent {...props} /></section>;
+}
+
+export function QuestionContent({
+  g, send, elapsed, practice, busy, muted, listen, playing, playerName = 'Nhất Tuyết',
+}: QuestionProps & { playerName?: string }) {
   const s = g.queue[0],
     a = g.attempt,
     r = g.route,
@@ -154,9 +153,9 @@ export function Challenge({
   const percent = Math.max(0, 100 - (elapsed * 100) / duration);
   const service = g.today.service;
   return (
-    <section className={css.panel}>
+    <>
       <div className={css.heading}>
-        <b lang="zh-CN">{s.speaker}</b>
+        <b lang="zh-CN">{s.speaker === 'Nhất Tuyết' ? playerName : s.speaker}</b>
         <div>
           <button type="button" disabled={busy} onClick={listen} title="Nghe lại" aria-label="Nghe lại">
             <Icon name={playing ? 'headphones' : 'volume'} />
@@ -184,7 +183,7 @@ export function Challenge({
       )}
       <div className={css.dialogue}>
         {visual ? (
-          <h2>{s.cue === 'memory' ? 'Bước tiếp theo là gì?' : 'Quan sát Nhất Tuyết'}</h2>
+          <h2>{s.cue === 'memory' ? 'Bước tiếp theo là gì?' : 'Quan sát ' + playerName}</h2>
         ) : hidden ? (
           <h2>Nghe và chọn đáp án</h2>
         ) : (
@@ -275,6 +274,6 @@ export function Challenge({
         </div>
       )}
       {s.free && <small>Chọn theo sở thích của bạn.</small>}
-    </section>
+    </>
   );
 }

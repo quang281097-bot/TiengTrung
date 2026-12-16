@@ -256,6 +256,125 @@ test('Promotion checks, capital and real store activity', () => {
 
 const { play, commands } = require(root + 'engine'),
   { rehearsal } = require(root + 'scenes');
+
+test('Every home object is reachable through doorways, with the full 37-word vocabulary', () => {
+  const { houseArea, furniture, foyer, doorstep, homeRooms, roomAt, closestStation } = require(root + 'homeMotion');
+  const { rooms } = require(root + 'home');
+  const { distance } = require(root + 'walkMap');
+  const terms = new Set(furniture.flatMap(f => f.items.map(item => item.phrase.text)));
+  assert.deepEqual(terms, new Set(Object.values(rooms).flat().map(term => word(term).text)));
+  for (const f of furniture) {
+    assert.equal(roomAt(f), f.room);
+    assert.equal(closestStation(f), f);
+  }
+  for (const end of [...furniture, ...Object.values(homeRooms), doorstep]) {
+    const label = end.items?.[0].phrase.text || end.phrase?.text || 'exit';
+    assert(houseArea.onPath(end), label);
+    for (const [from, to] of [[foyer, end], [end, foyer]]) {
+      const route = houseArea.routeTo(from, to);
+      assert.equal(route.at(-1), to, label);
+      let p = from;
+      for (const q of route) {
+        const n = Math.ceil(distance(p, q));
+        for (let i = 1; i <= n; i++) {
+          assert(houseArea.onPath({ x: p.x + (q.x - p.x) * i / n, y: p.y + (q.y - p.y) * i / n }), label);
+        }
+        p = q;
+      }
+    }
+  }
+  for (const [x, y] of [[150, 260], [768, 605], [410, 800], [998, 680], [1300, 830], [1410, 263]]) {
+    assert(!houseArea.onPath({ x, y }));
+  }
+  assert.deepEqual(houseArea.slide({ x: 596, y: 650 }, -2, 0), { x: 596, y: 650 });
+});
+
+test('Walking between morning activities never identifies the answer or intercepts a review', () => {
+  const { nextRoom } = require(root + 'homeMotion');
+  const { queue } = start(12);
+  const stops = queue.map((s, i) => nextRoom(s, queue[i + 1])).filter(Boolean);
+  assert.deepEqual(stops, ['bathroom', 'bedroom', 'kitchen', 'living']);
+  assert.equal(nextRoom(queue[0], { id: 'review-刷牙', room: 'bathroom' }), undefined);
+});
+
+test('The walkable city connects every entrance without walking through shops or the fountain', () => {
+  const { doors, distance, nearby, onPath, routeTo, slide } = require(root + 'cityMotion');
+  const { locations } = require(root + 'travel');
+  assert.deepEqual(Object.keys(doors), Object.keys(locations));
+  for (const [from, start] of Object.entries(doors)) {
+    assert(onPath(start));
+    assert.equal(nearby(start), from);
+    for (const [to, end] of Object.entries(doors)) {
+      if (from === to) continue;
+      const path = routeTo(start, end);
+      const trip = from + ' → ' + to;
+      assert.deepEqual(path.at(-1), end, trip);
+      let p = start;
+      for (const q of path) {
+        const steps = Math.ceil(distance(p, q));
+        for (let n = 1; n <= steps; n++) {
+          const x = p.x + (q.x - p.x) * n / steps;
+          const y = p.y + (q.y - p.y) * n / steps;
+          assert(onPath({ x, y }), trip + ' at ' + x + ',' + y);
+        }
+        p = q;
+      }
+    }
+  }
+  for (const obstacle of [{ x: 768, y: 460 }, { x: 1276, y: 445 }, { x: 805, y: 655 }]) {
+    assert(!onPath(obstacle));
+    assert(onPath(routeTo(doors.home, obstacle).at(-1)));
+  }
+  assert.deepEqual(slide({ x: 320, y: 329 }, 2, 2), { x: 322, y: 329 });
+  let corner = { x: 454, y: 329 };
+  for (let i = 0; i < 6; i++) corner = slide(corner, 0, 2);
+  assert.deepEqual(corner, { x: 462, y: 333 });
+  assert.deepEqual(slide({ x: 304, y: 329 }, 0, 3), { x: 304, y: 329 });
+});
+
+test('Free roaming allows uninterrupted manual and automatic travel across both crosswalks', () => {
+  const { crossings, routeTo, slide } = require(root + 'cityMotion');
+  for (const x of crossings) {
+    for (const [from, to] of [[615, 688], [688, 615]]) {
+      let p = { x, y: from };
+      const goal = { x, y: to };
+      assert.deepEqual(routeTo(p, goal), [goal]);
+      const dy = Math.sign(to - from);
+      for (let y = from; y !== to; y += dy) {
+        p = slide(p, 0, dy);
+        assert.deepEqual(p, { x, y: y + dy });
+      }
+    }
+  }
+});
+
+test('Walking to a door respects unlocks, preserves shopping tasks and charges exactly once', () => {
+  const { cityPractice } = require(root + 'scenes');
+  const { doors } = require(root + 'cityMotion');
+  const enter = (k) => ['enter', k, doors[k].x, doors[k].y].join(':');
+  const locked = profile(1);
+  locked.xp = 500;
+  assert.equal(level(locked), 2);
+  assert.equal(play(locked, locked.rev, enter('market')), locked);
+  const g = cityPractice();
+  for (const action of ['enter:cafe:304:293', 'enter:home:304:293', 'enter:missing:NaN:0', 'enter:cafe:1276:618']) {
+    assert.equal(play(g, g.rev, action), g);
+  }
+  const busy = rehearsal(2);
+  assert.equal(play(busy, busy.rev, enter('cafe')), busy);
+  const cafe = choose(g, enter('cafe'));
+  assert.equal(cafe.at, 'cafe');
+  assert.equal(cafe.time, g.time + 27);
+  assert.equal(cafe.energy, g.energy - 6);
+  assert.equal(cafe.xp, g.xp);
+  assert.equal(play(cafe, cafe.rev, enter('cafe')), cafe);
+  const list = choose(g, 'plan:-1');
+  const market = choose(list, enter('market'));
+  assert.deepEqual(market.list, list.list);
+  assert.equal(market.at, 'market');
+  assert(choose(market, 'shop').queue.length);
+});
+
 function choose(g, key) {
   const p = play(g, g.rev, key, 2);
   assert.notEqual(g, p, key + ' invalid at ' + g.at + ' ' + (g.queue[0]?.id || g.xp));
@@ -644,6 +763,38 @@ test('Promotion requires 2/4/6/8 familiar terms and a job scenario, errors fail 
     assert.equal(finish(choose(g,wrongOption(g))).career,career);
   }
 });
+test('Tea tables allow free seating, keep the order at its table and clear on departure', () => {
+  const { startCity } = require(root + 'scenes');
+  const { doors } = require(root + 'cityMotion');
+  const enter = (k) => ['enter', k, doors[k].x, doors[k].y].join(':');
+  let g = startCity();
+  assert.equal(play(g, g.rev, 'sit:1'), g);
+  g = choose(g, enter('tea'));
+  const cash = total(g.wallet), time = g.time;
+  assert.equal(play(g, g.rev, 'sit:5'), g);
+  assert.equal(restore(JSON.stringify({ ...g, teaTable: 5 })).teaTable, undefined);
+  assert.equal(play(g, g.rev, 'stand'), g);
+  for (const n of [1, 2, 3, 4]) {
+    g = choose(g, 'sit:' + n);
+    assert.equal(g.teaTable, n);
+    assert.equal(g.queue.length, 0);
+    assert.equal(g.time, time);
+    assert.equal(total(g.wallet), cash);
+  }
+  assert.equal(choose(g, 'stand').teaTable, undefined);
+  g = choose(g, 'order:2');
+  assert.equal(g.queue[0].id, 'order-out');
+  assert.equal(g.teaTable, 4);
+  assert.equal(play(g, g.rev, 'sit:1'), g);
+  assert.equal(play(g, g.rev, 'stand'), g);
+  const legacy = { ...g, teaTable: undefined };
+  assert.equal(restore(JSON.stringify(legacy)).teaTable, 1);
+  g = finish(g);
+  assert.equal(g.teaTable, 4);
+  assert.equal(total(g.wallet), cash - 120);
+  assert.equal(choose(g, enter('home')).teaTable, undefined);
+  assert.equal(choose(g, 'home:walk').teaTable, undefined);
+});
 test('Tea menu tracks paid drinks individually across reloads and resets the next day', () => {
   let g = profile(12);
   g.at='tea';
@@ -982,6 +1133,8 @@ const { randomUUID } = require('node:crypto');
 function devices(t) {
   const sessions = [], visits = new Set(), storage = new Map();
   const cloud = { writes: 0, offline: false, save: null, status: 200 };
+  const dodo = { writes: 0, offline: false, save: null, status: 200 };
+  const cityVisits = new Set();
   const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   const originalFetch = globalThis.fetch;
   t.after(() => {
@@ -990,24 +1143,28 @@ function devices(t) {
     if (original) Object.defineProperty(globalThis, 'localStorage', original);
     else delete globalThis.localStorage;
   });
-  globalThis.fetch = async (_, { method, body }) => {
-    if (cloud.offline) throw new Error('offline');
-    if (cloud.status !== 200) return Response.json({}, { status: cloud.status });
+  globalThis.fetch = async (url, { method, body }) => {
+    assert(['/api/game/progress', '/api/game/dodo/progress'].includes(url));
+    const city = url === '/api/game/dodo/progress';
+    const remote = city ? dodo : cloud;
+    const history = city ? cityVisits : visits;
+    if (remote.offline) throw new Error('offline');
+    if (remote.status !== 200) return Response.json({}, { status: remote.status });
     const { id, player, visitId, base, game } = JSON.parse(body);
     assert.equal(player, 'account');
     if (method === 'POST') {
-      visits.add(visitId);
-      return Response.json({ visits: [...visits], save: cloud.save });
+      history.add(visitId);
+      return Response.json({ visits: [...history], save: remote.save });
     }
-    if (base !== (cloud.save?.id ?? null)) {
-      return Response.json({ ok: false, save: cloud.save }, { status: 409 });
+    if (base !== (remote.save?.id ?? null)) {
+      return Response.json({ ok: false, save: remote.save }, { status: 409 });
     }
-    cloud.save = { game, id };
-    cloud.writes++;
+    remote.save = { game, id };
+    remote.writes++;
     return Response.json({ ok: true });
   };
 
-  function open(name, player = 'account') {
+  function open(name, player = 'account', gameId = 'life') {
     const local = storage.get(name) ?? new Map();
     storage.set(name, local);
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
@@ -1015,12 +1172,135 @@ function devices(t) {
       setItem: (key, value) => local.set(key, value),
     } });
     const screen = {};
-    const store = createProgress(player, randomUUID(), g => screen.game = g, s => screen.sync = s);
+    const store = createProgress(player, randomUUID(), g => screen.game = g, s => screen.sync = s, gameId);
     sessions.push(store);
     return { ...store, screen, local };
   }
-  return { open, cloud, visits };
+  return { open, cloud, visits, dodo, cityVisits };
 }
+
+test('DoDo goes from the bed to a fresh pixel day without launching a campaign lesson', () => {
+  const { startCity } = require(root + 'scenes');
+  const { playCity, resumeCity } = require(root + '../thanh-pho-dodo/cityGame');
+  const step = (g, key) => playCity(g, g.rev, key);
+  const home = startCity();
+  home.today.paid = true;
+  home.today.consumed = ['珍珠奶茶'];
+  home.energy = 10;
+  home.list = { 苹果: 2 };
+  const night = step(home, 'sleep');
+  assert(night.report);
+  assert.deepEqual(night.queue, []);
+  assert.equal(night.day, 1);
+  assert.equal(night.time, 1320);
+  assert.equal(step(night, 'sleep'), night);
+  assert.equal(step(night, 'enter:market:770:293'), night);
+  assert.equal(playCity(night, home.rev, 'tomorrow'), night);
+  const day = step(resumeCity(restore(JSON.stringify(night))), 'tomorrow');
+  assert.equal(day.at, 'home');
+  assert.equal(day.day, 2);
+  assert.equal(day.time, 390);
+  assert.equal(day.energy, 100);
+  assert.equal(day.today.paid, false);
+  assert.deepEqual(day.today.consumed, []);
+  assert.deepEqual(day.list, home.list);
+  assert.deepEqual(day.wallet, home.wallet);
+  assert.deepEqual(day.unlocked, home.unlocked);
+  assert.equal(day.report, false);
+  assert.deepEqual(day.queue, []);
+  assert.equal(step(day, 'tomorrow'), day);
+  assert.equal(step(day, 'enter:market:770:293').at, 'market');
+  const breakfast = step(day, 'city-breakfast');
+  assert.equal(step(breakfast, 'sleep'), breakfast);
+  const fed = step(breakfast, '饺子');
+  assert.equal(fed.today.breakfast, '饺子');
+  assert.equal(step(fed, 'city-breakfast'), fed);
+  assert.deepEqual(fed.queue, []);
+  assert.deepEqual(fed.unlocked, day.unlocked);
+  assert.equal(step(step(fed, 'sleep'), 'tomorrow').day, 3);
+  assert.equal(home.report, false);
+  assert.equal(home.rev, 0);
+});
+
+test('DoDo migrates interrupted bedtime and morning saves without modifying the original game', () => {
+  const { startCity } = require(root + 'scenes');
+  const { resumeCity, playCity } = require(root + '../thanh-pho-dodo/cityGame');
+  const home = startCity();
+  const legacy = choose(home, 'sleep');
+  assert.equal(legacy.queue[0].effect, 'sleep');
+  assert.equal(legacy.report, false);
+  const city = resumeCity(restore(JSON.stringify(legacy)));
+  assert.equal(city.report, true);
+  assert.deepEqual(city.queue, []);
+  const oldDay = choose(finish(legacy), 'tomorrow');
+  assert(oldDay.queue.some(s => s.id === 'wake'));
+  assert(oldDay.queue.some(s => s.id === 'lock'));
+  const upgraded = resumeCity(oldDay);
+  assert.deepEqual(upgraded.queue, []);
+  assert.deepEqual(upgraded.words, oldDay.words);
+  assert.equal(upgraded.xp, oldDay.xp);
+  assert.equal(upgraded.day, oldDay.day);
+  assert.equal(playCity(upgraded, upgraded.rev, 'enter:market:770:293').at, 'market');
+  assert.equal(legacy.queue[0].effect, 'sleep');
+  assert(oldDay.queue.length > 10);
+  const going = choose(home, 'cafe:bike');
+  assert.equal(resumeCity(going), going);
+  const invitation = choose(home, 'invite');
+  assert.equal(resumeCity(invitation), invitation);
+});
+
+test('DoDo keeps the previous day vocabulary quiz and returns to free movement after the last word', () => {
+  const { startCity } = require(root + 'scenes');
+  const { resumeCity, playCity } = require(root + '../thanh-pho-dodo/cityGame');
+  let city = startCity();
+  for (const s of start(21).queue.slice(0, 4)) reward(city, s, s.answer, 2);
+  city = playCity(city, city.rev, 'sleep');
+  city = playCity(city, city.rev, 'tomorrow');
+  assert.equal(city.queue.length, 3);
+  for (let i = 0; i < 3; i++) {
+    const q = city.queue[0];
+    assert(q.id.startsWith('quiz-'));
+    city = playCity(city, city.rev, q.answer, 2);
+    city = resumeCity(restore(JSON.stringify(city)));
+  }
+  assert.equal(city.at, 'home');
+  assert.deepEqual(city.queue, []);
+  assert.equal(city.day, 2);
+  assert.equal(playCity(city, city.rev, 'enter:cafe:1276:599').at, 'cafe');
+});
+
+test('DoDo and the original journey have separate saves and history on a shared browser and another device', async t => {
+  const { open, cloud, dodo, visits, cityVisits } = devices(t);
+  const story = start(32);
+  const city = require(root + 'scenes').startCity();
+  assert.equal(city.day, 1);
+  assert.equal(city.queue.length, 0);
+  assert.equal(level(city), 5);
+  for (const user of ['guest', 'account']) {
+    const life = open('laptop', user);
+    life.local.set('chinese-life:v1:' + user, JSON.stringify(story));
+    await life.init();
+    const before = life.local.get('chinese-life:v1:' + user);
+    const town = open('laptop', user, 'dodo');
+    await town.init();
+    assert.equal(town.screen.game, undefined);
+    await town.save(city);
+    assert.equal(life.local.get('chinese-life:v1:' + user), before);
+    assert.equal(JSON.parse(town.local.get('dodo-city:v1:' + user)).xp, city.xp);
+    await life.refresh();
+    assert.equal(life.screen.game.queue[0].id, 'wake');
+    const reopened = open('laptop', user, 'dodo');
+    await reopened.init();
+    assert.equal(reopened.screen.game.xp, city.xp);
+    assert.equal(reopened.screen.sync.status, user === 'guest' ? 'guest' : 'synced');
+  }
+  const laptop = open('second-device', 'account', 'dodo');
+  await laptop.init();
+  assert.deepEqual(laptop.screen.game, dodo.save.game);
+  assert.equal(cloud.save.game.queue[0].id, 'wake');
+  assert.equal(visits.size, 1);
+  assert.equal(cityVisits.size, 3);
+});
 
 test('Existing journey moves to the account and resumes on another device, guests remain local', async t => {
   const { open, cloud, visits } = devices(t);

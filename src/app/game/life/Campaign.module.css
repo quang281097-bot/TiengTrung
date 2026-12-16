@@ -435,12 +435,6 @@
   flex-direction: row;
   flex-wrap: wrap;
 }
-.game .options button[data-drink='true'] {
-  flex-direction: column;
-}
-.options button[data-drink='true'] .dish {
-  clip-path: inset(3% 15% 4%);
-}
 .prepared {
   position: absolute;
   z-index: 3;
@@ -743,9 +737,8 @@
   flex-shrink: 0;
 }
 .map {
-  background: #bada93;
+  background: #bada93 url('/game/town.webp') center / cover;
 }
-.roads,
 .city,
 .rain {
   position: absolute;
@@ -755,7 +748,12 @@
 }
 .game .sign {
   position: absolute;
-  translate: -50% -90%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  background: #fff5d8f5;
+  border: 1px solid #794025;
+  color: #603a28;
   min-height: 0;
   min-width: 22%;
   padding: 1cqw;
@@ -785,18 +783,11 @@
 .sign[data-here='true'] small {
   color: #ffecb8;
 }
-.marker,
-.pedestrian {
+.marker {
   position: absolute;
-  width: 13%;
-  translate: -50% -28%;
+  width: 9%;
+  translate: -50% -80%;
   pointer-events: none;
-}
-.pedestrian {
-  width: 6%;
-  left: 24%;
-  top: 79%;
-  animation: pass 9s infinite linear;
 }
 .street {
   background: #fbd8a4;
@@ -806,78 +797,20 @@
   background-image: url(/game/city.webp);
   background-size: 100% 100%;
 }
-.skyline {
-  position: absolute;
-  inset: 0 0 60% 0;
-  background: url(/game/city.webp) 51% top / 135% auto;
-}
-.fronts,
 .people {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.shopfront {
-  position: absolute;
-  top: -4%;
-  width: 53%;
-  height: 89%;
-  left: -6%;
-  background: url(/game/market-street.webp) left 10% / 380% 156%;
-  transform-origin: left center;
-  transform: perspective(48cqw) rotateY(25deg);
-  border-right: 1cqw solid #825637;
-}
-.shopfront:last-child {
-  left: auto;
-  right: -6%;
-  transform-origin: right center;
-  transform: perspective(48cqw) rotateY(-25deg);
-  background-position: right 12%;
-}
-.shopfront b {
-  position: absolute;
-  left: 32%;
-  top: 34%;
-  font-size: 4cqw;
-  letter-spacing: 0.3cqw;
-  color: #ffefb6;
-  background: #9b4129;
-  border: 0.45cqw solid #ffda91;
-  border-radius: 1cqw;
-  padding: 0.1cqw 1.4cqw;
-  box-shadow: 0 0.45cqw 0.5cqw #54261d8f;
-}
-.shopfront:last-child b {
-  left: 25%;
-  background: #2c694f;
-}
-.street[data-moving='true'] .fronts {
-  animation: forward 2.1s ease-in-out both;
-}
-.street[data-moving='true'] .lane {
-  animation: lines 2.1s ease-in-out forwards;
-}
 .passer {
   position: absolute;
-  bottom: 15%;
-  left: 8%;
-  width: 16%;
-  animation: stroll 12s linear infinite alternate;
-}
-.passer:nth-child(even) {
-  left: auto;
-  right: 8%;
-  animation-name: returning;
+  bottom: 33%;
+  width: 11%;
+  animation: busWalk 21s linear infinite alternate;
 }
 .passer:nth-child(3),
 .passer:nth-child(4) {
   animation-direction: alternate-reverse;
-}
-.street[data-mode='bus'] .passer {
-  bottom: 33%;
-  width: 11%;
-  animation: busWalk 21s linear infinite alternate;
 }
 @keyframes busWalk {
   from {
@@ -887,93 +820,13 @@
     left: 100%;
   }
 }
-@keyframes forward {
-  to {
-    transform: scale(1.34);
-    transform-origin: center 43%;
-  }
-}
-@keyframes lines {
-  to {
-    stroke-dashoffset: -170;
-  }
-}
-@keyframes stroll {
-  to {
-    left: 29%;
-    bottom: 54%;
-    width: 7%;
-  }
-}
-@keyframes returning {
-  to {
-    right: 29%;
-    bottom: 54%;
-    width: 7%;
-  }
-}
-.traffic {
-  position: absolute;
-  left: 66%;
-  top: 15%;
-  background: #403a34;
-  padding: 1.4cqw;
-  display: grid;
-  gap: 1cqw;
-  border-radius: 2.2cqw;
-  border: 0.5cqw solid #f5d79d;
-  box-shadow: 0 1cqw 1cqw #41291359;
-}
-.traffic::before {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 44%;
-  width: 12%;
-  height: 84%;
-  background: #67524a;
-}
-.traffic i {
-  width: 5.3cqw;
-  height: 5.3cqw;
-  border-radius: 50%;
-  background: #605954;
-  box-shadow: inset 0 0.5cqw 0.6cqw #191d2099;
-}
-.traffic[data-green='true'] i:nth-child(2) {
-  background: #64fa97;
-  box-shadow: 0 0 1.6cqw #40df5c;
-}
-.traffic[data-green='false'] i:first-child {
-  background: #ff4d40;
-  box-shadow: 0 0 1.6cqw #ff614b;
-}
-.traffic b {
-  position: absolute;
-  top: 123%;
-  font-size: 2.8cqw;
-  white-space: nowrap;
-  left: 50%;
-  translate: -50% 0;
-  color: white;
-  background: #41362c;
-  border-radius: 1cqw;
-  padding: 0.1cqw 1.4cqw;
-}
 .street[data-moving='true'] .city {
   animation: drive 2.1s ease-in-out both;
 }
 .vehicle {
   position: absolute;
-  left: 50%;
   translate: -50% 0;
-  width: 23%;
   bottom: 9%;
-}
-.street[data-mode='bike'] .vehicle {
-  width: 24%;
-}
-.street[data-mode='bus'] .vehicle {
   left: 56%;
   width: 76%;
 }
@@ -1050,11 +903,6 @@
   100% {
     transform: translateX(180%);
     opacity: 0;
-  }
-}
-@keyframes pass {
-  to {
-    left: 84%;
   }
 }
 @keyframes idle {
@@ -1322,6 +1170,23 @@
   .game .answers .key { top: 3px; left: 4px; }
   .game .answers strong { font-size: 18px; }
   .game .answers button { padding-block: 10px 5px; }
+}
+@media (min-width: 951px) {
+  .game[data-tea='true'] :is(.top, .board) {
+    width: min(100%, 1340px, 480px + 112svh);
+    max-width: none;
+  }
+  .game[data-tea='true'] .board {
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 30vw, 414px);
+    padding: clamp(14px, 1.35vw, 22px);
+    gap: clamp(14px, 1.4vw, 24px);
+  }
+}
+@media (max-width: 600px) {
+  .game[data-tea='true'] .board {
+    padding: 12px 7px;
+    gap: 10px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .game * {

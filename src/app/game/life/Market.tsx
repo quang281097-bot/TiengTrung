@@ -19,7 +19,7 @@ type Props = {
   correct: boolean;
   practice: boolean;
   trial: boolean;
-  tryTask: (task: NonNullable<Game['marketTask']>) => void;
+  tryTask?: (task: NonNullable<Game['marketTask']>) => void;
   paused: boolean;
   muted: boolean;
   playing: boolean;
@@ -505,7 +505,7 @@ export function Market({
               )}
             </>
           )}
-          {trial && ((asking && !g.marketTask) || paid) && (
+          {trial && tryTask && ((asking && !g.marketTask) || paid) && (
             <div className={m.tryTasks}>
               <button type="button" disabled={busy} onClick={() => tryTask('fruit')}>
                 Tìm 3 loại quả

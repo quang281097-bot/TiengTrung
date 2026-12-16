@@ -10,6 +10,7 @@ import {
   rank,
   seconds,
   step,
+  teaTables,
   word,
   type Game,
   type Step,
@@ -236,6 +237,10 @@ export function restore(raw: string): Game {
   )
     throw Error('Bản lưu không hợp lệ');
   g.today = { ...daily(), ...g.today };
+  if (g.at !== 'tea' || !g.teaTable || !teaTables.includes(g.teaTable)) delete g.teaTable;
+  // Older saves may already be halfway through a drink order.
+  if (g.at === 'tea' && (g.bill?.purpose === 'tea' || g.queue.some((s) => s.effect === 'drink')))
+    g.teaTable ??= teaTables[0];
   for (const { term, example } of Object.values(g.words)) {
     restoreReading(term);
     restoreReading(example);

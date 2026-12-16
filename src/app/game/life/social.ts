@@ -1,4 +1,4 @@
-import { clamp, level, money, step, word, type Game, type Step } from './model';
+import { clamp, level, money, step, teaTables, word, type Game, type Step } from './model';
 import { charge, spending } from './payment';
 
 export const meals: [string, number][] = [
@@ -99,6 +99,7 @@ export function order(g: Game, i: number) {
     speaker: tea ? '店员' : '服务员',
   };
   const together = tea && g.today.meeting;
+  if (tea) g.teaTable ??= teaTables[0];
   if (!tea)
     g.queue.push(
       step(

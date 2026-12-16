@@ -1,0 +1,244 @@
+/* Locations live on the background, cards and controls stay in screen space. */
+.object {
+  position: absolute;
+  border-radius: 10px;
+}
+.object::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 10px;
+  height: 10px;
+  background: #ffe07b;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 2px #844824,
+    0 3px 7px #421900a8;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.object[data-primary='false']::before {
+  display: none;
+}
+.object[data-selected='true']::before {
+  display: none;
+}
+.object span {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  background: #3e261df2;
+  border: 1.5px solid #ffdf86;
+  border-radius: 9px;
+  color: #fff1c3;
+  text-shadow: 0 1px #35190f;
+  font-size: 17px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.object:is([data-selected='true'], :focus-visible) {
+  box-shadow:
+    0 0 0 2px #fff7ce,
+    0 0 10px 4px #ffce48;
+}
+.object:is([data-selected='true'], :focus-visible) span {
+  display: block;
+  z-index: 2;
+}
+@media (hover: hover) {
+  .object:hover {
+    box-shadow:
+      0 0 0 2px #fff7ce,
+      0 0 10px 4px #ffce48;
+  }
+  .object:hover span {
+    display: block;
+    z-index: 2;
+  }
+}
+button.door,
+button.destination,
+button.quest,
+.card {
+  border: 2px solid #553021;
+  box-shadow:
+    0 3px 0 #452512,
+    0 6px 9px #3e240f50,
+    inset 0 2px #fff7;
+  border-radius: 13px;
+  background: linear-gradient(#fffbe8, #ffebbe);
+  color: #563420;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+button.door,
+button.destination {
+  position: absolute;
+  left: 430px;
+  top: 957px;
+  translate: -50% -50%;
+  background: linear-gradient(#387862, #17473b);
+  color: white;
+  padding: 6px 10px;
+  min-height: 36px;
+  white-space: nowrap;
+}
+.door b,
+.quest b {
+  color: #ffea9f;
+}
+.door svg {
+  rotate: -90deg;
+}
+button.destination {
+  background: #8c3c18;
+}
+button.quest {
+  position: absolute;
+  z-index: 6;
+  top: 90px;
+  left: 17px;
+  padding: 10px 12px;
+  color: #fffbe6;
+  background: linear-gradient(#397963, #194b40);
+}
+.card {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: calc(23px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  width: min(344px, 36vw);
+  padding: 10px 14px;
+  flex-direction: column;
+}
+.caption {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.caption button {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  min-width: 27px;
+  gap: 10px;
+  color: #81532c;
+}
+.caption .play {
+  flex: 1;
+  text-align: left;
+}
+.play strong {
+  font-size: 24px;
+  color: #1e5445;
+  white-space: nowrap;
+}
+.play span {
+  font-size: 13px;
+}
+.play b {
+  display: block;
+  color: #44261c;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+}
+.chips:empty {
+  display: none;
+}
+.chips button {
+  padding: 5px 9px;
+  background: #fffdf2;
+  color: #603a28;
+  border: 1px solid #b27a40;
+  border-radius: 9px;
+  min-height: 33px;
+}
+.chips button[aria-pressed='true'] {
+  background: #ffdb84;
+  border-color: #744321;
+}
+.chips button.do {
+  background: #205a48;
+  color: white;
+  border-color: #183d32;
+  margin-left: auto;
+}
+.list {
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+  margin-top: 14px;
+}
+.list .chips {
+  margin-top: 5px;
+}
+.card[data-dining='true'] {
+  bottom: auto;
+  top: calc(85px + env(safe-area-inset-top));
+}
+@media (max-width: 1050px) {
+  .card {
+    left: 43%;
+    bottom: calc(15px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 740px) {
+  .card {
+    left: 50%;
+    width: min(352px, 94vw);
+    bottom: calc(130px + env(safe-area-inset-bottom));
+    padding: 7px 10px;
+    gap: 5px;
+  }
+  .play strong {
+    font-size: 21px;
+  }
+  .chips button {
+    padding: 4px 8px;
+  }
+  .card[data-dining='true'] {
+    top: calc(117px + env(safe-area-inset-top));
+  }
+}
+@media (max-width: 740px), (max-height: 540px) {
+  button.quest {
+    top: 66px;
+    left: 9px;
+    gap: 4px;
+    padding: 8px 7px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 540px) {
+  .card {
+    width: min(295px, 45vw);
+    bottom: 10px;
+    left: 41%;
+    gap: 3px;
+    padding: 5px 9px;
+  }
+  .chips button {
+    min-height: 29px;
+    font-size: 13px;
+    padding: 3px 5px;
+  }
+  .play strong {
+    font-size: 18px;
+  }
+  .play span {
+    font-size: 11px;
+  }
+}

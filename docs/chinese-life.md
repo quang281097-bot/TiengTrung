@@ -1,8 +1,17 @@
-# 我的中文人生 · Cuộc đời tiếng Trung của tôi
+# Trò chơi tiếng Trung
+
+Mở [màn hình chọn trò chơi](chon-game.webp) tại `/game`. Nút **Chọn game** trong menu của từng trò chơi đưa bạn trở lại đây.
+
+| Trò chơi | Đường dẫn | Khóa lưu trên thiết bị |
+|---|---|---|
+| Thành phố DoDo · 多多城 | `/game/thanh-pho-dodo` | `dodo-city:v1:<player>` |
+| Cuộc đời tiếng Trung của tôi · 我的中文人生 | `/game/cuoc-doi-tieng-trung` | `chinese-life:v1:<player>` |
+
+Mỗi trò chơi lưu ngày, tiền, cấp độ và nhiệm vụ riêng. Hồ sơ cũ vẫn nằm trong **Cuộc đời tiếng Trung của tôi**, cùng với 20 màn luyện tập và bản **Một ngày của Nhất Tuyết**. Khách dùng mã `guest`. Người đã đăng nhập có [bản lưu riêng cho từng game trên máy chủ](../database/DATABASE.md).
 
 ## Kiến trúc
 
-Trang /game lấy quyền quản trị và mã người chơi từ phiên Next.js. React điều khiển màn hình, đồng hồ, âm thanh và các lớp ảnh pixel. World dựng cảnh bằng sprite theo từng khung hình. Bản đồ dùng SVG để vẽ đường và đặt nhân vật theo tọa độ thực. Chế độ một ngày cũ dùng riêng bộ kịch bản có sẵn.
+Mỗi trang trò chơi lấy mã người chơi từ phiên Next.js. `DoDoGame.tsx` điều khiển bản pixel, dùng `cityGame.ts` để chuyển ngày và `PixelActivity.tsx` để hiện các hoạt động ngay trên bản đồ. `Campaign.tsx` quản lý hành trình 20 màn, chế độ quản trị và bản một ngày. Hai game dùng chung `useGameSession.tsx` để đồng bộ dữ liệu, giữ đồng hồ và phát âm. Siêu thị, quán nước và các thao tác trả lời cũng được dùng chung.
 
 Luật chơi nằm trong các mô-đun TypeScript độc lập với trình duyệt. Mỗi thao tác tạo một trạng thái mới. Hàm xử lý kiểm tra màn hiện tại, lượt, điều kiện mở khóa, tiền và nguyên liệu trước khi ghi thay đổi. Giao diện lưu trạng thái mới ngay cả khi hoạt ảnh chưa kết thúc. Khi phát âm, xem sổ tay, tạm dừng hoặc chuyển cảnh, đồng hồ câu hỏi dừng. Bản lưu localStorage có phiên bản và khóa riêng cho mỗi người dùng trên thiết bị. Chế độ kiểm tra của quản trị viên dùng bản sao trong bộ nhớ.
 
@@ -10,6 +19,19 @@ Luật chơi nằm trong các mô-đun TypeScript độc lập với trình duy�
 
 ```mermaid
 flowchart TD
+  Lobby[Chọn trò chơi] --> Story[Cuộc đời tiếng Trung của tôi]
+  Story --> Menu
+  Story --> Classic[Một ngày của Nhất Tuyết]
+  Lobby --> DoDo[Thành phố DoDo]
+  DoDo --> City[Tự đi trong thành phố]
+  DoDo --> House[Đi lại trong nhà]
+  House <--> City
+  House --> Night[Đi ngủ và tổng kết trong phòng ngủ]
+  Night --> Wake[Thức dậy lúc 06:30]
+  Wake -- Có từ để ôn --> Quiz[Ôn tối đa 3 từ]
+  Quiz --> House
+  Wake -- Không có bài ôn --> House
+  City --> Place
   Menu[Chọn màn hoặc chơi tiếp] --> Morning[Thức dậy và sinh hoạt]
   Morning --> Hub[Nhà và bản đồ thành phố]
   Hub --> Route[Chọn nơi đến và phương tiện]
@@ -21,7 +43,9 @@ flowchart TD
   Place --> Shop[Mua theo danh sách và thanh toán]
   Place --> Meet[Hẹn bạn và gọi món]
   Place --> Business[Thuê và kinh doanh]
-  Shift & Shop & Meet & Business --> Hub
+  Shift & Shop & Meet & Business --> Return{Trò chơi đang mở}
+  Return -- Hành trình --> Hub
+  Return -- DoDo --> City
   Hub --> Kitchen[Chọn món và kiểm tra tủ lạnh]
   Kitchen -- Thiếu --> Route
   Kitchen -- Đủ --> Cook[Sơ chế, nấu và ăn]
@@ -50,7 +74,7 @@ flowchart TD
 
 ## Chạy và kiểm thử
 
-Mở /game để chơi hành trình. 20 màn luyện tập mở theo hoạt động đã gặp. Mỗi màn mở một bản chơi độc lập để thử lại. Tài khoản quản trị có thể chọn bất kỳ màn nào bằng danh sách Admin, sau đó dùng Qua cảnh để thử bước tiếp theo. Bản chơi thử kết thúc khi về menu. Chế độ không tính giờ áp dụng cho cả hành trình và màn thử.
+Chọn **Cuộc đời tiếng Trung của tôi** ở trang `/game` để chơi hành trình. 20 màn luyện tập mở theo hoạt động đã gặp. Mỗi màn mở một bản chơi độc lập để thử lại. Tài khoản quản trị có thể chọn bất kỳ màn nào bằng danh sách Admin, sau đó dùng Qua cảnh để thử bước tiếp theo. Bản chơi thử kết thúc khi về menu. Chế độ không tính giờ áp dụng cho cả hành trình và màn thử.
 
 Chạy `npm run test:game` từ thư mục dự án để kiểm tra logic. Bộ kiểm thử dùng trình biên dịch TypeScript của dự án và node:test. Một kịch bản bắt đầu từ 06:30, chơi nhiều ngày, thi thăng chức, tích lũy vốn và bán hàng. Trạng thái được tuần tự hóa và đọc lại giữa các thao tác để phát hiện lỗi lưu.
 
@@ -63,7 +87,8 @@ Chạy `npm run test:game` từ thư mục dự án để kiểm tra logic. Bộ
 - Trong phòng tắm, chạm vào bàn chải rồi kem đánh răng trước khi đánh răng. Từ cấp 3 có thêm bài tìm đồ vật không hiện nhãn. Từ cấp 4 có thêm phòng khách và dụng cụ nấu ăn. Bữa sáng có bốn món tự chọn.
 - Chọn món hoặc danh sách trái cây, xem lại đồ cần mua, bấm Đi siêu thị rồi chọn phương tiện trên bản đồ. Dừng khi gặp đèn đỏ và chỉ qua đường khi đèn xanh. Tại [siêu thị](sieu-thi-tieu-tuyet.webp), hỏi nhân viên, chạm biển tên quầy, chọn món trên kệ và nhập số lượng. Khi đủ hàng, chọn 收银区 và kiểm tra tiền thối. Giữ cần điều khiển, phím mũi tên hoặc WASD để di chuyển. Thả tay để dừng. Có thể chạm sàn hoặc biển tên để xe tự đi đến vị trí đã chọn. Khi tên quầy hiện trên nút tương tác, bấm nút này hoặc phím E để chọn quầy. Xe giữ chỗ khi chuyển sang món tiếp theo. Giá trong ngày áp dụng cho cả dự toán, giỏ và thanh toán.
 - Màn luyện tập số 4 dùng danh sách mẫu gồm 2 cà chua, 6 trứng, 1 bó rau, 1 miếng đậu phụ và 1 chai sữa. Ở màn 4 đã mở khóa, bạn có thể chọn thêm một trong hai thử thách tìm hàng. Trong hành trình chính, danh sách phụ thuộc công thức hoặc thử thách đã chọn. Đồng hồ mua sắm tính tổng thời gian trả lời, sau 10 phút hiển thị phần vượt giờ. Đồng hồ từng câu vẫn áp dụng luật trả lời sai và hết giờ.
-- Tại quán nước và nhà hàng, chỉ món đã thanh toán mới được đánh dấu đã dùng trong ngày. Người chơi vẫn có thể gọi các món khác nếu đủ tiền.
+- Từ cấp 5, vào **饮品店 · Quán nước** trên bản đồ. Chạm nhân viên để nghe lời chào. Chạm vào một trong bốn bàn hoặc ghế để ngồi và mở thực đơn. Nếu đã hẹn, Tiểu Mỹ sẽ ngồi đối diện. Bấm loa để nghe tên đồ uống, chọn món để bắt đầu hội thoại về cỡ ly, đường và đá rồi thanh toán. Game lưu số bàn trong suốt lượt gọi món.
+- Đóng thực đơn để tiếp tục ngồi hoặc chọn **Đứng dậy**. Khi chưa gọi món, chạm bàn khác để đổi chỗ miễn phí. Tại quán nước và nhà hàng, chỉ món đã thanh toán mới được đánh dấu đã dùng trong ngày. Người chơi vẫn có thể gọi các món khác nếu đủ tiền.
 - Ngày đầu có 2 khách, mỗi ngày thêm 1 khách. Đơn đầu tiên là bánh. Các ca sau có thêm topping, mức đường, lượng đá và số ly. Chọn đúng ngay mỗi bước ghi đơn trong 10 giây và không dùng gợi ý sẽ nhận ¥2–5 tiền tip. Khi khách phàn nàn, hãy trả lời rồi sửa đơn. Bước sửa giữ thời gian đã dùng. Hóa đơn cuối ca thay đổi theo lượt, có thể kiểm tra lại trong bài luyện thu ngân.
 - Từ cấp 7 có thể nhập số tiền gửi theo đơn vị 0,1 tệ hoặc chọn Tất cả để chuyển phần còn lại sau dự phòng và danh sách mua sắm.
 - 10 cấp XP độc lập với 20 màn. Các bậc nghề C2 tới C5 cần lần lượt 2, 4, 7, 10 ca cùng XP nghề, uy tín, độ nhớ từ và tỷ lệ đúng ngay từ 65%. Thi sai có thể thi lại ngày tiếp theo.
@@ -81,9 +106,60 @@ Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi ch�
 4. Chọn sai sẽ hiện tên món vừa chọn, pinyin và nghĩa. Nút **Gợi ý** chỉ một món còn thiếu. Sau hai lỗi, game tự hiện gợi ý. Chọn sai số lượng sẽ giữ nguyên giỏ và thời gian đã dùng.
 5. Nếu hết kem đánh răng, nhiệm vụ trái cây có thêm một tuýp kem. Nhiệm vụ bốn quầy tính món này vào quầy đồ dùng. Đến 收银区 khi lấy đủ. Sau khi thanh toán, hàng gia dụng vào túi và thực phẩm vào tủ lạnh.
 
+## Thành phố DoDo
+
+Chọn **Vào thành phố** để cùng Tiểu Tuyết khám phá bản đồ. Hồ sơ mới bắt đầu ở cấp 5, có thể đi xe buýt, vào siêu thị và ghé quán nước ngay ngày đầu. Game lưu tiến độ sau từng hoạt động. Nếu rời game ở siêu thị, lần sau chọn **Tiếp tục · Siêu thị** để trở lại.
+
+![Tiểu Tuyết trên phố](thanh-pho.webp)
+
+- Dùng WASD, phím mũi tên hoặc cần ảo. Chạm mặt đường để tự tìm đường. Chạm biển hiệu để đi tới cửa. Bạn có thể đổi hướng bất cứ lúc nào hoặc nhấn Esc để dừng.
+- Nhấn **M** hoặc **Địa điểm** để xem toàn thành phố. Chấm xanh chỉ Tiểu Tuyết. Chọn một nơi và bấm **Đi tới đây** để đi bộ. **Chỉ đường và xe** mở bài luyện hỏi đường, đạp xe hoặc đi xe buýt từ địa điểm đã lưu.
+- Dừng trước cửa rồi bấm **Vào** hoặc **E**. Lúc đó game mới ghi nhận địa điểm. Mỗi chặng giữa hai ô liền kề mất 9 phút và 2 điểm thể lực. Chọn **Trở lại** giữa đường để hủy chuyến đi.
+- Chạm người có bong bóng hội thoại để xem câu tiếng Trung, pinyin và nghĩa. Chạm câu để nghe lại. Cả hai vạch qua đường đều có đèn đếm ngược. Tiểu Tuyết vẫn có thể băng qua khi đèn đỏ, dù bạn điều khiển trực tiếp hay để nhân vật tự tìm đường.
+- Các lối đi và cửa được khai báo trong `cityMotion.ts` theo tọa độ ảnh gốc 1536 × 1024. Khi đổi vị trí một cửa, chạy `npm run test:game` để kiểm tra lại 72 tuyến đi và về.
+
+### Đi lại trong nhà
+
+Khi Tiểu Tuyết ở nhà và đã xong nhiệm vụ, chọn **Vào nhà** từ menu Thành phố DoDo. Từ phố, đến cửa nhà và bấm **Vào Nhà** hoặc **E**. Tiểu Tuyết xuất hiện ở [phòng khách](trong-nha.webp).
+
+- Đi bộ bằng phím mũi tên, WASD, cần ảo hoặc chạm sàn. Nhấn **M** hoặc **Các phòng** để mở [sơ đồ](so-do-nha.webp). Chọn một trong bốn phòng để đi tự động.
+- Chạm đồ vật để Tiểu Tuyết tự đi đến cạnh đồ vật và mở thẻ từ. Chạm loa để nghe lại. **Các phòng → Đồ vật trong nhà** liệt kê 37 từ. Khi đứng gần một nhóm, nhấn **E** rồi chọn một từ trong nhóm.
+- Chạm giường để đi ngủ hoặc tủ lạnh để lập danh sách khi đã mở khóa. **Việc ở nhà** mở các hoạt động, hồ sơ và hành trang. Từ cấp 2, đi đến thảm đỏ và chọn **Ra phố**.
+- Để ăn sáng trước 11 giờ, chạm vào ghế, bát, đĩa hoặc đũa trong bếp rồi bấm **Ăn sáng**. Bạn cũng có thể chọn **Việc ở nhà → Ăn sáng**.
+
+Hai bản đồ dùng chung `WalkView.tsx`, `useMapWalk.ts` và `walkMap.ts`. Tọa độ điểm đứng, vùng chạm và giới hạn đi bộ trong nhà nằm trong `homeMotion.ts`.
+
+### Đi ngủ và sang ngày mới
+
+Chạm vào giường rồi bấm **Đi ngủ**, hoặc chọn **Việc ở nhà → Đi ngủ**. Tiểu Tuyết ngủ trên giường và bảng tổng kết hiện ngay trong phòng. Tải lại trang ở bước này rồi chọn **Tổng kết ngày** sẽ mở lại đúng đêm đó.
+
+![Tiểu Tuyết ngủ trong phòng và xem tổng kết ngày](dodo-di-ngu.webp)
+
+Bấm **Thức dậy** để bắt đầu ngày mới lúc 06:30 với 100 điểm thể lực. Nếu đã học đủ từ hôm qua, bạn sẽ ôn tối đa ba từ ngay trong phòng ngủ. Sau đó có thể tự đi lại hoặc ra phố. Kịch bản báo thức và chuỗi sinh hoạt buổi sáng thuộc riêng game **Cuộc đời tiếng Trung của tôi**.
+
+Khi đọc bản lưu DoDo cũ, `resumeCity` chuyển câu hỏi đi ngủ thành bảng tổng kết và bỏ các bước sinh hoạt theo kịch bản. Các câu ôn từ đang làm, hoạt động ở cửa hàng và tiến độ tài khoản được giữ lại. Bản lưu hành trình dùng đường dẫn và khóa riêng.
+
 ## Tài nguyên minh họa
 
 Các bộ ảnh mới tạo bằng ImageGen, chuyển sang WebP và lưu trong public/game. Ảnh tham chiếu lấy từ bộ hình có sẵn của dự án. Các ô được chọn bằng vị trí nền CSS.
+
+### public/game/tea-shop.webp
+
+```text
+Create an original, polished 2D PIXEL ART game map of the interior of a sunny Shanghai bubble tea shop. Single 1536x1024 landscape 3:2 game background, full bleed. Classic orthographic top-down three-quarter RPG view from the south looking north, parallel verticals and horizontals, no isometric diagonal, no vanishing point. High quality handcrafted 16-bit style with crisp square pixel clusters, chocolate plum outlines, rich warm shadows, very intentional light. Honey wood, pale jade and mint ceramic tiles, pale strawberry pink and cream striped scalloped awnings, little gold accents. Cozy and fresh with clear readable interactable silhouettes.
+Across the TOP 40 percent: an absolutely charming long wood and turquoise paneled service counter, with a cash register, glass case with colorful cakes, a few ready tea cups. Exactly TWO friendly chibi pixel workers clearly visible waist-up BEHIND this bar, wearing matching mint aprons, one young woman with a dark bun and a young man with tousled dark hair. Shelves of tea jars, fruit, cup stacks, warm pendant globe lights, a decorative wall sign with a large illustrated boba cup flanked by green leaves instead of writing, little picture menus. Tall sunlit shop windows full of green tree light on both sides with flowering planters.
+Bottom 60 percent: airy playable seating floor made of horizontal honey oak boards, flecks of sunlight. Exactly FOUR separate small ROUND wooden cafe tables, two columns by two rows aligned in a rectangle. Centers at x=24% and 76%, y=56% and 82%. Each round top about 14 percent of scene width. Exactly TWO simple light wooden side chairs with small jade green padded seats facing each other to LEFT and RIGHT of each table. Empty chairs, ALL seats visible and accessible, a tiny single flower vase on each table and otherwise clear tabletops. Generous spacing, all four table groups visible in full. Wide uninterrupted clear central vertical walking aisle from bottom entrance to bar. A small pink welcome doormat bottom center. Beautiful potted leafy plants and hydrangeas framing the outer corners. No people on the floor, no customers. No writing, no letters, no logos, no numbers, no UI, no interface elements, no border. Appealing at small size.
+```
+
+### public/game/tea-sprites.webp
+
+```text
+Create a single SQUARE 1:1 TRANSPARENT sprite sheet for an original Chinese life-sim pixel art RPG. 3 columns by 3 rows, EXACTLY NINE separate sprites. Invisible regular grid. Each object centered in its own equal square cell, generous transparent padding on ALL sides and between rows. Crisp small square pixels, strong dark chestnut pixel outlines, charming 16-bit game aesthetic with pastel highlights, readable at 48px. No ground or shadows, NO writing, no labels, no frames, no lines, no UI.
+Row 1 from left to right: 1) Full body of a cute chibi young adult woman with wavy dark brown ponytail, pearl earring, open rust cardigan over cream top, navy trousers, brown shoes, in SEATED SIDE VIEW facing RIGHT, knees bent at 90 degrees and her hands in front. Sitting on an invisible chair. 2) Full body of another chibi young adult woman with short wavy blonde bob, lavender sweater, cream skirt, lilac shoes, SEATED SIDE VIEW facing LEFT, knees bent at 90 degrees, smiling at the first girl, sitting on an invisible chair. Both characters have big heads, similar proportions, hands empty. Draw only the two seated figures, NO chairs, NO table. 3) Large cup of plain caramel milk tea, flat clear lid, pink straw, NO pearls.
+Row 2 left to right: 1) cute tapioca boba milk tea in a transparent takeaway cup with dark brown pearls at bottom, rose lid and wide pink straw. 2) Bright yellow iced lemon tea with lemon slice on rim and straw. 3) Ruby red mixed fruit iced tea in tall cup with strawberries and colorful fruit pieces inside and a mint leaf garnish.
+Row 3 left to right: 1) Green tea in a handleless pale celadon Japanese-style teacup, little green leaves, top surface of tea visible. 2) Vivid orange juice in glass, orange wedge and straw. 3) Clear plastic water bottle with a sky blue band and blue cap.
+All seven drinks are separate standalone inventory icons. Each sprite fills 75% of the height of its own cell. Keep a balanced strict 3x3 grid, center each subject.
+```
 
 ### public/game/neighborhood.webp
 
@@ -174,4 +250,78 @@ Second row — 1 whole upright napa cabbage, light green ruffled leaves with thi
 Third row — 1 mint toothpaste tube, 2 blue toothbrush, 3 pink soap bar with bubbles, 4 white milk carton with blue gable top and black cow print spots, 5 glass of bright orange juice with orange slice.
 Last row — 1 stack of folded turquoise bath towels, 2 purple pump shampoo bottle decorated with flower, 3 wooden hair comb with teeth, 4 short bulbous brown glass bottle of black vinegar with big cream paper label 醋 and gold cork, 5 clear takeaway cup of tan milk tea with dark tapioca pearls and fat straw.
 Precisely FIVE icons horizontally and FOUR rows vertically on transparent alpha.
+```
+
+## Hình ảnh thành phố
+
+Năm ảnh dưới đây được tạo bằng ImageGen tích hợp và lưu trong `public/game`. Mỗi mục ghi đường dẫn và prompt đã dùng.
+
+### public/game/town.webp
+
+```text
+One single contiguous full-bleed overhead pixel-art RPG game world map, landscape aspect ratio 3:2. Original cozy contemporary Chinese town in spring, inspired by charming classic 16-bit top-down farming RPG backgrounds. Orthographic, looking DOWN from very high, three-quarter top-down view, NO horizon, no sky, NO vanishing point, parallel roads, all same scale. Excellent crisp deliberate pixel clusters, visible hand placed square pixels, 2px dark outlines, joyful jade foliage with sunlit yellow tips, warm ivory paving, terracotta roofs, teal and peach trim, exquisite lively Chinese small-town atmosphere. A PLAYABLE town, open broad paths and intersections. Need a perfect 3-by-3 layout of nine small walkable neighborhood blocks in ONE map with roads connecting them, not panels. Include these UNIQUE landmarks, each with a distinctly clear front entrance facing DOWN toward the viewer, at these locations:
+TOP ROW centered around y=16%: left x=17% ONE cozy two-story yellow house with a red pitched roof and flower garden, center x=50% ONE bright big supermarket with striped green canopy, produce crates, shopping cart sign and open glass doors, right x=83% ONE pink bubble tea shop with a very large bubble tea cup sign.
+MIDDLE ROW y=45%: left x=17% open teal-roof BUS STOP shelter, bus stop pole and wooden benches among trees, center x=50% open town square with a lovely small circular blue fountain and gardens, right x=83% ONE two-story charming teal roof COFFEE SHOP with a big coffee cup sign, cream striped awning, sidewalk tables.
+BOTTOM ROW y=77%: left x=17% ONE small empty storefront with closed blue rolling shutter, center x=50% a lush green park with cherry blossom trees and traditional Chinese red pavilion, right x=83% ONE Chinese noodle restaurant with traditional tiled roof, bright red lanterns and giant ramen bowl sign. All nine points of interest fully visible.
+LAYOUT CRITICAL: Broad unobstructed LIGHT HONEY flagstone pedestrian paths running continuously across the entire image east-west right BELOW each row of buildings, past every front door (y=28%,55%,90%). TWO wide continuous vertical pedestrian streets at x=33% and x=67% connect ALL rows, with trees along edges. Between middle and bottom row a SINGLE narrow asphalt road running horizontally across ENTIRE image at y=62%, with yellow dashed center line and white zebra crossings at both pedestrian intersections. Keep pavement clear, no obstacles on walking paths. Crisp contrast between paths and obstacles. All houses much smaller than blocks; plenty of walkable area. Abundant lush street trees, hedges, Chinese red lanterns, little flower beds, bicycles and traditional stone details set along outer edges or behind houses. Frame edges with a continuous belt of lush green trees. High detail but readable silhouettes. No people, NO vehicles on streets, no arrows, no UI, no text, absolutely no words or lettering, labels or numbers, no frame or grid lines, no vignette. This is one seamless top-down game level.
+```
+
+### public/game/nhat-tuyet-street.webp
+
+```text
+Create a transparent walking sprite sheet for the EXACT SAME adult woman character in the BOTTOM ROW of the reference. This is a game locomotion asset, not a poster. Match the bottom row closely in face, proportions, hairstyle and charming finely detailed pixel illustration style. Full soft chestnut brown WAVY hair tied LOW with a tiny ivory tie at the nape in a loose wavy low ponytail falling to the shoulder blades, side part, round white pearl earrings, big gentle eyes, rust orange ribbed knit cardigan with sleeves and buttons, under it a plain ivory crew-neck top, dark navy wide ankle trousers and brown leather flats. No bags, no other items in her hands, no pajamas. Plain back of cardigan. Clean warm dark brown pixel outlines.
+Strictly rectangular landscape 4:3 canvas. Invisible grid of FOUR columns by THREE rows, 12 evenly spaced full body poses of same exact character. Each cell is a SQUARE with one person centered vertically and horizontally within it. Consistent character height and foot baseline within each row. Empty transparent margin on all four sides of every figure. No grid lines, no shadows, no ground, no text.
+TOP ROW of 4: Directly from BEHIND her as she walks AWAY toward top of image. Show her back and LOW ponytail, no face. All four poses MUST face directly away.
+MIDDLE ROW of 4: strict side view walking to the viewer's RIGHT, in profile showing her face.
+BOTTOM ROW of 4: front view walking straight toward the camera, seeing her smiling face.
+In each row the FOUR poses are four distinct walking animation frames: Column 1 LEFT leg forward with right heel lifted backward, RIGHT ARM swinging forward. Column 2 BOTH FEET close side by side, standing stationary, arms resting at sides, feet flat. Column 3 RIGHT leg forward with left heel lifted backward, LEFT ARM swinging forward. Column 4 legs passing pose, knee slightly lifted. Show contrasting leg stride and arms changing in each frame. Small chibi body about 3 heads tall in proportion, large head. SAME subject across all rows. Crisp true transparent alpha between figures, generous space between rows.
+```
+
+### public/game/morning-lane.webp
+
+```text
+Create a new 3:2 landscape game background, full bleed, ONE SINGLE illustration. A beautiful Chinese neighborhood pedestrian shopping lane in a cozy hand-crafted pixel art life RPG, like a postcard you can walk into. Use the supplied collage only for illustration technique and warm cozy colors, NOT for layout. This is an OUTDOOR scene. Full-screen single unbroken perspective with lovely depth and no UI. Crisp, deliberately grouped small square pixels with fine chocolate outlines, painterly dappled light and charming atmosphere, detailed but clear silhouettes even when scaled to 600x400. Daytime about 8:20 on a sunny spring morning. Camera behind the player looking straight ALONG the narrow pedestrian street, from a modestly elevated eye level, one vanishing point at center x50% y41%.
+Left foreground: inviting small Chinese bakery with warm terracotta red and cream striped fabric awning, pastry loaves and steamed buns in bamboo baskets, window display, golden window frames, flower boxes. Clearly legible authentic traditional horizontal wooden shop sign over its awning with exactly the three simplified Chinese characters 面包店 in light cream. Right foreground: charming open fresh fruit stand with jade green striped awning, stacked wooden crates of bright oranges, red apples and watermelons, a hanging scale. Its dark green traditional shop sign reads exactly 水果店. Only these two signs are legible text. Both shop facades angle naturally into the street as part of the same painting. Frame left and right edges with lush green tree branches, hanging red lanterns, elegant shikumen brickwork, tiled eaves, tiny balconies, abundant hydrangeas, one parked mint bicycle against a shop. Bright blue sky with cottony clouds, a recognizable but small hazy Shanghai skyline and Oriental Pearl Tower above the distant roofs. Several more DISTINCT colorful shops and a few tiny people only in the far distance.
+Important staging: the BOTTOM 50 percent shows a continuous lovely sunlit light honey-gray stone pedestrian walkway in perspective going to the vanishing point, no steps, no roadway, no vehicles, no markings. Plenty of OPEN SPACE in center (width 55 percent at bottom, 26 percent at mid height) for the player and flanking paths for walking NPC sprites. No people or hero in foreground or middle distance. Soft cool tree shadows, scattered tiny petals. No water, no fences, no oversized trees blocking walkway, no blur, no extra text, no HUD, no borders. One scene, not a collage.
+```
+
+### public/game/street-crossing.webp
+
+```text
+Paint ONE new full-bleed landscape 3:2 pixel art game background. The next shot of the same Chinese neighborhood as this reference, a little further down the street at a pedestrian crossing. Match its cozy detailed hand-painted pixel clusters, warm linework, lush plane trees, golden dappled morning sunlight and bright sky. Completely different location and composition. No player character.
+A small two-lane asphalt road runs LEFT TO RIGHT across the scene, absolutely straight and level, seen from the perspective of someone about to walk across, elevated camera looking a little downward. Centered directly in front of us is ONE clear large WHITE ZEBRA CROSSING leading FORWARD AWAY from us across this horizontal street to the OPPOSITE SIDEWALK and aligned with the open entrance to a beautiful pedestrian alley beyond. Even white rectangular stripes across the asphalt, long axis of each marking parallel to the horizon, becoming shorter in perspective, creating a trapezoid path. No markings on the sidewalks. Layout: near foreground lower 22 percent of picture = an open golden square-tiled SIDEWALK in welcoming warm sunlight, with tactile paving strip along the curb. On both extreme edges frame with planters full of little flowers and green leaves. Keep lower center empty for the game character and near right side open for us to add our own signal pole. Center of image about y=47% to 77% = the crosswise blue grey asphalt street with zebra crossing in center. Far side y=46% = far curb with paved sidewalk in front of the shops. Top 45% = street scene beyond. Far left a two-story old Shanghai shikumen flower shop overflowing with colorful blooms, striped lilac awning and a sign with exactly 花店. Far right a teal-and-oak Chinese bookshop, stacks of books and a board with exactly 书店. Red paper lanterns, balconies, sunny trees. Center opening between shops shows the distant continuation of the pedestrian alley receding to the skyline under blue sky and fluffy clouds. A few tiny people ONLY deep in the alley. Clean silhouettes and color shapes that read clearly at small sizes.
+Absolutely NO traffic lights or signals or stop signs in the illustration, those will be game elements. NO cars, no foreground people or bicycles, nothing on the road except the crossing. No maps, no UI, no captions, no arrows, no logo, no borders.
+```
+
+### public/game/cafe-corner.webp
+
+```text
+Create ONE new original background painting for the NEXT location in this pixel art life game. Landscape 3:2 full bleed. Match the supplied art's particular small pixel clusters, delicate dark outlines, lively sense of light and color, flower boxes, sunny morning and old Shanghai details. Different location, not a copy of it. This is the inviting corner by our destination cafe. The camera looks over a pretty open cobblestone pedestrian plaza at a FORK in the paths. Two narrower pedestrian paths fork left and right beyond a sunny little tree planter or ornate town clock in the middle distance. Very clear walkable foreground on one continuous plane, a broad paving of warm light stone flags and delicate blue shadows across the bottom 40 percent, running into the open street turning to viewer's right in front of the cafe. No roads, water, cars or zebra markings.
+RIGHT: a picturesque two-story warm ochre brick corner COFFEE SHOP, the most inviting part of the image. Large cream and teal green striped canopy, warm wood frames, light glowing amber through the windows, outdoor chairs and tiny cafe table against its wall, terracotta pots of hydrangeas, painted hanging coffee cup symbol and a legible dark walnut wood sign above the awning with exactly these three large simplified Chinese characters 咖啡店 in warm ivory. LEFT: a smaller charming light-colored pink and aqua BUBBLE TEA STORE with a round hanging bubble tea cup symbol, windows and pretty blush awning and an authentic shop sign in clear Chinese with exactly 饮品店. Frame the upper edges with the fresh greenery of two lush plane trees, ornate iron street lamps, hanging baskets and old French concession shutters and balconies. Bright blue sky and soft cotton clouds over distinctive receding rooftops of little shops in the distance with hints of the tall city skyline. Small birds dotting the sky. Nice variety in silhouette, asparagus greens and turquoise contrasting with peach architecture. Keep ALL characters out of the foreground, on both sides as well as the center. A couple of TINY distant residents only deep down the street, in the background. The main character and shopkeeper are placed by our game. No frames, no text except the shop names 咖啡店 and 饮品店, no logo, no UI. Clear open ground starting at y60%, uninterrupted from left to right. Detailed and charming even at 600x400 resolution.
+```
+
+## Hình ảnh trong nhà
+
+### public/game/home.webp
+
+Đã tạo bằng ImageGen tích hợp, chỉnh đường đi bằng ImageGen rồi chuyển sang WebP 1536 × 1024. Hai ảnh trong tài liệu được chụp từ game.
+
+#### Prompt gốc
+
+```text
+Create one beautiful original 3:2 landscape game background, edge to edge detailed top-down pixel art, a traversable cozy Chinese home interior. Authentic 16-bit farming RPG look with crisp hand-placed square pixel clusters, rich colors, dark brown outlines and bright late-morning sun. STRICT orthographic THREE QUARTER TOP DOWN camera from above, north up, straight horizontal walls, vertical side walls, NO diagonal isometric angles or perspective. One connected rectangular house, entire floor visible, NO people, NO character, absolutely no text or UI, no icons, no signs. Four large furnished rooms in a 2x2 floor plan all at the same scale, wall along the top of each room, short cutaway side walls, entire house fills canvas. About 50% of EACH room must be open uninterrupted clear walkable floor. Doors are just large OPEN GAPS IN WALLS, never closed, clearly visible paths between adjacent rooms. The dividing wall at x50% has a very wide open passage halfway down each row, so a character can walk LEFT-RIGHT. The horizontal wall at y50% has a wide gap at x37% and a matching gap x63%, so the player can walk UP-DOWN. Ensure there is no furniture in passages.
+Top LEFT bedroom, warm peach wall panels, honey wood floors, sunny window with billowing pale orange curtains looking out to trees, charming wooden double bed with a teal quilt and two white pillows against the top left wall, a pair of pink slippers on the floor beside the bed, a bedside cabinet with a yellow lamp and a little red analog alarm clock, and a tall warm wood wardrobe on the right side of the back wall. Small potted plant with trailing leaves, round woven rug on floor.
+Top RIGHT bathroom, fresh mint jade and ivory tile floor, white sink vanity with oval mirror against rear wall, toothbrush in a cup and toothpaste beside it, hanging coral towels, a white bathtub with brass shower fixture along the far right wall, three distinct pastel blue, pink and yellow bottles and bath sponge near the bathtub, open floor.
+Bottom LEFT living room, sunny warm wooden floors. A cozy sage GREEN sofa with golden cushions on the LEFT, coffee table with a couple of books and dark smartphone on an ochre rug, a television on wood console against the back wall, a wastebasket, bookshelves, a red Chinese knot tassel on wall, indoor leafy green plants framing corners. Large clear walkway to a FRONT EXIT to the street at bottom edge of living room, a red doormat centered at x37%, with an opening at the bottom to the outside.
+Bottom RIGHT kitchen and dining, cream patterned tiles. Along the back and right walls pale turquoise refrigerator, long teal and warm wood counters with sink, a metal cooking pot on stove, cutting board with a knife and vegetables. A small dining table in the lower right with two wooden chairs and clearly drawn rice bowl, plate, chopsticks and spoon. Leave left half of kitchen open floor.
+Small decorative potted plants, tactile warm wood details, lived in but tidy and uncluttered, soft golden shafts of light on floors. An inviting readable game map at all scales. NO borders around image, no margins, no sky, NO black void. One continuous unified map, NOT four separate panels, no captions.
+```
+
+#### Prompt chỉnh lối thông giữa các phòng
+
+```text
+Edit this exact game map. Fix just TWO missing doors between the upper and lower rooms. The rooms are connected by VERTICAL WALKWAYS made of FLOOR. Keep the general look, scale, exposure, pixel art, frame, size, furniture and room locations exactly as in the original. There should be TWO wide corridors going vertically (north-south) through the middle wall, leading onto visibly open floor in the rooms below.
+1. Bottom left room: remove the bookshelf to the RIGHT of the TV. REPLACE THE ENTIRE PART BETWEEN THE TV AND VERTICAL CENTER WALL with a continuous walkable corridor of warm wooden FLOOR, all the way from bedroom wood floor down into living room. Remove wall in that strip too. Make the existing wall gap align to that opening. The TV is now to the left of the passage.
+2. Bottom right room: open a direct clear vertical walkable FLOOR path through the kitchen from bathroom above. Place the refrigerator to the RIGHT of this path, just left of sink, and move the wall opening toward the left, next to the center wall. The top of the kitchen directly above this open path MUST BE FLOOR TILES as well. Remove the plant (left of the fridge) if needed. Keep sink, stove with pot, cutting board with vegetables, knife, table.
+These two new paths are in the two long vertical strips immediately flanking the center divider, between x=590 to 742 pixels and x=795 to 935 pixels, y=415 to 724. Both must show continuous empty floor between top half of house and bottom half, OPEN to the floor above. No doors, steps, or obstructions in these corridors, NO text. Keep other two side-to-side wall openings. Full 3:2 scene.
 ```

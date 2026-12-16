@@ -1,0 +1,392 @@
+.lobby,
+.city {
+  --ink: #492e20;
+  --green: #185440;
+  --wood: #6d4226;
+  display: flex;
+  min-height: 100svh;
+  position: relative;
+  color: var(--ink);
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  font-family: var(--font-ui), 'Segoe UI', sans-serif;
+}
+.lobby {
+  background: #fff3cc url('/game/countryside.webp') center bottom/cover fixed;
+  padding: 76px 24px 70px;
+  flex-direction: column;
+}
+.lobby :is(h1, h2, p),
+.city :is(h1, p) {
+  margin: 0;
+}
+.lobby a,
+.city a {
+  color: inherit;
+  text-decoration: none;
+}
+.lobby .back,
+.city .back,
+.sound {
+  position: absolute;
+  left: max(18px, env(safe-area-inset-left));
+  top: max(18px, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  min-height: 43px;
+  border: 2px solid var(--wood);
+  border-radius: 13px;
+  background: linear-gradient(#fffdf2, #ffedc6);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow:
+    inset 0 -3px #edc387,
+    0 3px #5a321c;
+}
+.city button {
+  cursor: pointer;
+  color: inherit;
+}
+.sound {
+  right: max(18px, env(safe-area-inset-right));
+  left: auto;
+  padding: 8px 11px;
+}
+.lobby h1 {
+  color: #204f38;
+  font-size: clamp(32px, 4vw, 55px);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  text-shadow: 0 3px #fff9cf;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: clamp(22px, 4vh, 40px);
+}
+.lobby h1::before,
+.lobby h1::after {
+  content: '✦';
+  font-size: 0.48em;
+  color: #dd8832;
+  vertical-align: middle;
+  margin: 0 0.75em;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 38px);
+  width: min(100%, 1020px);
+}
+.choices a,
+.sign {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(#fffef2, #fff2d3);
+  box-shadow:
+    0 5px 0 #5b351f,
+    0 12px 25px #48271142,
+    inset 0 0 0 4px #edc68e;
+  border-radius: 24px;
+  border: 3px solid var(--wood);
+  padding: 7px;
+}
+.choices a {
+  transition: transform 0.2s ease;
+}
+.choices a:hover {
+  transform: translateY(-5px);
+}
+.town,
+.sign {
+  --accent: var(--green);
+  --base: #0f3729;
+}
+.story {
+  --accent: #aa4b28;
+  --base: #70301b;
+}
+.art {
+  position: relative;
+  border: 2px solid #77472a;
+  border-radius: 16px 16px 8px 8px;
+  overflow: hidden;
+  aspect-ratio: 2.05;
+  background: center/cover;
+}
+.town .art {
+  background-image: url('/game/cafe-corner.webp');
+  background-position: 50% 66%;
+}
+.story .art {
+  background-image: url('/game/bedroom.webp');
+  background-position: 50% 67%;
+}
+.art i,
+.girl {
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  translate: -50% 0;
+  height: 58%;
+  aspect-ratio: 1;
+  background: url('/game/nhat-tuyet-street.webp') no-repeat 35.36% 98.5% / 400% 300%;
+  filter: drop-shadow(1px 3px 1px #46200047);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.story .art i {
+  left: 60%;
+  height: 68%;
+  aspect-ratio: 3/4;
+  background: url('/game/workday.webp') 0 0/400% 300%;
+}
+.description {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 18px 19px;
+}
+.description span,
+.sign > span {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font:
+    bold 19px/1.4 'Microsoft YaHei',
+    'PingFang SC',
+    sans-serif;
+  letter-spacing: 0.09em;
+}
+.description span::before,
+.description span::after,
+.sign > span::before,
+.sign > span::after {
+  content: '';
+  width: 36px;
+  height: 2px;
+  background: #deaf69;
+}
+.description h2 {
+  font-size: clamp(20px, 2.1vw, 29px);
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+  margin: 0.18em 0 0.4em;
+  font-weight: 800;
+}
+.description p {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 385px;
+  color: #704f36;
+  margin-bottom: 18px;
+}
+.description b,
+.enter,
+.second {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 14px;
+  min-height: 49px;
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 16px;
+  width: 100%;
+  background: var(--accent);
+  color: #fffbe5;
+  box-shadow:
+    0 3px var(--base),
+    inset 0 2px #ffffff42;
+  border: 2px solid var(--base);
+}
+.description b {
+  margin-top: auto;
+}
+.lobby .hint {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 14px;
+  color: #462f18;
+  font-weight: 600;
+  text-shadow:
+    0 1px 3px #fff,
+    0 0 12px #fffcde;
+}
+.city {
+  justify-content: flex-start;
+  background: #78512d url('/game/morning-lane.webp') center/cover;
+  padding: 95px 7vw;
+}
+.city::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #34160855, transparent 71%);
+  z-index: -1;
+}
+.sign {
+  width: min(435px, 100%);
+  padding: 32px;
+  gap: 14px;
+  text-align: center;
+}
+.sign > span {
+  font-size: 26px;
+}
+.sign h1 {
+  color: var(--green);
+  font-size: clamp(26px, 3.1vw, 40px);
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+  font-weight: 800;
+}
+.player {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 7px;
+}
+.player i {
+  height: 84px;
+  width: 60px;
+  background: url('/game/nhat-tuyet.webp') 0 100%/400% 300% no-repeat;
+  image-rendering: pixelated;
+}
+.player p {
+  margin-top: 3px;
+  font-size: 14px;
+  color: #715236;
+}
+.city .enter {
+  color: #fffbe5;
+}
+.city .second {
+  background: #ffe0a2;
+  box-shadow:
+    0 3px var(--wood),
+    inset 0 2px white;
+  border-color: var(--wood);
+}
+.city button:not(:disabled):hover,
+.back:hover {
+  filter: brightness(1.08);
+}
+.city button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.sign small {
+  font-size: 13px;
+  margin-top: 8px;
+  color: #68492c;
+}
+.notice:empty {
+  display: none;
+}
+.notice {
+  font-size: 13px;
+}
+.girl {
+  left: 60%;
+  height: clamp(180px, 36vh, 375px);
+  bottom: 7%;
+  z-index: -1;
+}
+.lobby a:focus-visible,
+.city :is(button, a):focus-visible {
+  outline: 3px solid #027bab;
+  outline-offset: 5px;
+}
+@media (max-width: 860px) {
+  .city {
+    justify-content: center;
+    padding: 84px 18px 40px;
+  }
+  .girl {
+    display: none;
+  }
+  .description {
+    padding: 14px 12px 17px;
+  }
+}
+@media (max-width: 700px) {
+  .lobby {
+    padding: 78px 14px 36px;
+    justify-content: flex-start;
+    background-attachment: scroll;
+  }
+  .lobby h1 {
+    font-size: 30px;
+    margin-bottom: 21px;
+  }
+  .choices {
+    width: min(435px, 100%);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .art {
+    aspect-ratio: 2.65;
+  }
+  .description {
+    padding: 9px 12px 13px;
+  }
+  .description span {
+    font-size: 15px;
+  }
+  .description h2 {
+    font-size: clamp(17px, 5vw, 21px);
+    margin-bottom: 5px;
+  }
+  .description p {
+    font-size: 13px;
+    margin-bottom: 11px;
+  }
+  .description b {
+    min-height: 40px;
+    font-size: 14px;
+    padding: 6px;
+  }
+  .lobby .back,
+  .city .back,
+  .sound {
+    left: 14px;
+    top: 13px;
+    font-size: 13px;
+    min-height: 37px;
+    padding: 7px 12px;
+  }
+  .sound {
+    left: auto;
+    right: 14px;
+  }
+  .sign {
+    padding: 24px 20px;
+  }
+  .sign > span {
+    font-size: 22px;
+  }
+  .player {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .player p {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choices a:hover {
+    transform: none;
+  }
+}

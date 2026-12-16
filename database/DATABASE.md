@@ -14,6 +14,7 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 | [2026-12-11-publish-hsk2-lessons.sql](migrations/2026-12-11-publish-hsk2-lessons.sql) | Chạy sau migration khóa các cấp HSK để mở 15 bài HSK 2 và lưu tiến độ học viên. |
 | [2026-12-13-add-google-oauth.sql](migrations/2026-12-13-add-google-oauth.sql) | Thêm Google account ID để tạo/liên kết tài khoản Google. |
 | [2026-12-14-support.sql](migrations/2026-12-14-support.sql) | Thêm nhóm góp ý và lưu chat giữa học viên với quản trị viên. |
+| [2026-12-16-dodo-city.sql](migrations/2026-12-16-dodo-city.sql) | Tạo bảng tiến độ và lịch sử vào Thành phố DoDo cho cơ sở dữ liệu hiện có. |
 
 **Hệ quản trị:** PostgreSQL 14 trở lên, cần extension `pg_trgm` (Supabase, Neon, Vercel Postgres đều có sẵn).
 
@@ -63,8 +64,10 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 | Tiến độ | `khoa_hoc_nguoi_dung` | Khóa học và trạng thái khóa của người học |
 | Tiến độ | `tien_do_bai_hoc` | Tiến độ từng bài học, gồm thời điểm hoàn thành |
 | Tiến độ | `lan_lam_bai_kiem_tra` | Kết quả từng lần làm bài kiểm tra |
-| Game | `tien_do_game` | Bản lưu hành trình mới nhất theo tài khoản |
-| Game | `lich_su_vao_game` | Thời điểm mở trang game theo tài khoản |
+| Cuộc đời tiếng Trung của tôi | `tien_do_game` | Bản lưu hành trình mới nhất theo tài khoản |
+| Cuộc đời tiếng Trung của tôi | `lich_su_vao_game` | Thời điểm mở hành trình theo tài khoản |
+| Thành phố DoDo | `tien_do_thanh_pho_dodo` | Bản lưu thành phố mới nhất theo tài khoản |
+| Thành phố DoDo | `lich_su_vao_thanh_pho_dodo` | Thời điểm mở thành phố theo tài khoản |
 | Tiến độ | `lan_luyen_noi` | Kết quả từng lần luyện nói |
 | Tiến độ | `lan_luyen_viet` | Kết quả từng lần luyện viết chữ |
 | Động lực | `hoat_dong_hang_ngay` | Thời gian và hoạt động học theo ngày |
@@ -114,6 +117,8 @@ erDiagram
   nguoi_dung ||--o{ lan_lam_bai_kiem_tra        : ""
   nguoi_dung ||--o| tien_do_game                : ""
   nguoi_dung ||--o{ lich_su_vao_game            : ""
+  nguoi_dung ||--o| tien_do_thanh_pho_dodo      : ""
+  nguoi_dung ||--o{ lich_su_vao_thanh_pho_dodo  : ""
   nguoi_dung ||--o{ lan_luyen_noi    : ""
   nguoi_dung ||--o{ lan_luyen_viet     : ""
   nguoi_dung ||--o{ hoat_dong_hang_ngay  : ""
@@ -319,11 +324,13 @@ PK (`user_id`, `course_id`), `status` ∈ `current` \| `completed`, `started_at`
 | `last_activity_at` | sắp xếp "Bài học gần đây". Index (`user_id`, `last_activity_at DESC`) |
 | `completed_at` | có giá trị = đã học xong bài |
 
-#### `tien_do_game` và `lich_su_vao_game`
+#### Tiến độ và lịch sử của hai trò chơi
 
-Mỗi tài khoản có một bản lưu hành trình `state` dạng JSONB. Khi cập nhật, thiết bị gửi mã `save_id` của phiên bản đã đọc để tránh ghi đè thay đổi từ thiết bị khác. Trò chơi thử và bản cũ không ghi vào hành trình.
+Mỗi tài khoản có một bản lưu `state` dạng JSONB cho mỗi trò chơi. Máy chủ chọn cặp bảng theo đường dẫn API. `/api/game/progress` tiếp tục dùng `tien_do_game` và `lich_su_vao_game`. `/api/game/dodo/progress` dùng `tien_do_thanh_pho_dodo` và `lich_su_vao_thanh_pho_dodo`. Khi nâng cấp cơ sở dữ liệu hiện có, chạy [migration Thành phố DoDo](migrations/2026-12-16-dodo-city.sql) trước khi triển khai ứng dụng. Bản lưu cũ được giữ nguyên.
 
-Mỗi lần mở trang game tạo một `visit_id`. Ràng buộc theo cặp `user_id` và `visit_id` giúp việc kết nối lại không tạo thêm lượt. Menu hiển thị năm lần vào gần nhất theo `entered_at`. Khách chỉ lưu trên trình duyệt.
+Khi cập nhật, thiết bị gửi mã `save_id` của phiên bản đã đọc để tránh ghi đè thay đổi từ thiết bị khác. Các màn luyện tập và bản Một ngày của Nhất Tuyết không ghi vào hành trình.
+
+Trang chọn trò chơi `/game` không ghi lượt vào. Mỗi lần mở một trò chơi tạo một `visit_id` riêng. Ràng buộc theo cặp `user_id` và `visit_id` giúp việc kết nối lại không tạo thêm lượt. Menu Cuộc đời tiếng Trung của tôi hiển thị năm lần vào gần nhất theo `entered_at`. Khách chỉ lưu trên trình duyệt.
 
 #### `lan_lam_bai_kiem_tra`
 `quiz_id`, `correct_count`, `total_count`, `answers` jsonb (`{"<question_id>": đáp án}`), `started_at`, `finished_at`. Ra "Nghe hiểu 78%" và điểm luyện tập cuối bài.

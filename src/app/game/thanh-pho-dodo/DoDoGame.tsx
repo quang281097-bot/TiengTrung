@@ -1,0 +1,131 @@
+'use client';
+
+import { useRef } from 'react';
+import type { Phrase } from '../story';
+import { City } from '../life/City';
+import { House } from '../life/House';
+import { Market } from '../life/Market';
+import { Drawer } from '../life/Panels';
+import { foyer, homeRooms } from '../life/homeMotion';
+import { startCity } from '../life/scenes';
+import { useGameSession } from '../life/useGameSession';
+import shared from '../life/Campaign.module.css';
+import { CityMenu } from './CityMenu';
+import { playCity, resumeCity } from './cityGame';
+import { PixelActivity } from './PixelActivity';
+import s from './Pixel.module.css';
+
+export default function DoDoGame({ player }: { player: string }) {
+  const session = useGameSession({
+    player, gameId: 'dodo', create: startCity, advance: playCity, restore: resumeCity,
+  });
+  const {
+    saved, g, visible, menu, panel, setPanel, view, setView, step, hidden, animation,
+    elapsed, muted, activeKey, toggleSound, stop, say, sync, warnings, conflict,
+    line, open, back, show, send,
+  } = session;
+  const position = useRef(foyer);
+  const speak = (p: Phrase) => muted ? toggleSound(p) : say(p);
+  const toggle = () => toggleSound(!menu && !animation ? line : undefined);
+  const paused = hidden || !!panel;
+  const common = { g: visible, muted, say: speak, warnings, send, paused };
+
+  if (conflict) return <div className={s.conflict}>{conflict}</div>;
+  if (menu) {
+    return (
+      <CityMenu
+        game={saved}
+        sync={sync}
+        warnings={warnings}
+        muted={muted}
+        toggle={toggle}
+        play={(initial) => {
+          position.current = saved.day > 1 && saved.time < 420 ? homeRooms.bedroom : foyer;
+          open(undefined, initial);
+        }}
+      />
+    );
+  }
+
+  function renderWorld() {
+    if (!step && !visible.report && (view === 'map' || view === 'shopping:market')) {
+      return (
+        <City
+          {...common}
+          key={visible.at}
+          initial={view.split(':')[1]}
+          trial={false}
+          menu={back}
+          toggle={toggle}
+          close={(entering) => {
+            stop();
+            if (entering && visible.at === 'home') position.current = foyer;
+            setView(!entering && view === 'shopping:market' ? 'shopping' : '');
+          }}
+          send={(key) => {
+            position.current = foyer;
+            send(key);
+          }}
+        />
+      );
+    }
+    if (!step && !visible.report && !view && visible.at === 'home') {
+      return (
+        <House
+          {...common}
+          trial={false}
+          start={position.current}
+          savePosition={(point) => { position.current = point; }}
+          menu={back}
+          toggle={toggle}
+          navigate={(where) => {
+            stop();
+            if (where === 'words') show('Sổ từ');
+            else if (where !== 'continue') setView(where === 'street' ? 'map' : where);
+          }}
+        />
+      );
+    }
+    if (step ? step.room === 'market' : visible.at === 'market') {
+      return (
+        <Market
+          {...common}
+          after={animation && g}
+          correct={!!animation?.correct}
+          elapsed={animation?.elapsed ?? elapsed}
+          practice={false}
+          trial={false}
+          playing={!!activeKey}
+          show={show}
+          toggleSound={toggle}
+          back={back}
+          city={() => setView('map')}
+          admin={null}
+        />
+      );
+    }
+    return (
+      <PixelActivity
+        session={session}
+        speak={speak}
+        toggle={toggle}
+        wake={() => {
+          position.current = homeRooms.bedroom;
+          send('tomorrow');
+        }}
+      />
+    );
+  }
+
+  return (
+    <>
+      {renderWorld()}
+      {panel && panel !== 'Khám phá' && (
+        <div className={shared.game + ' ' + s.tools}>
+          <Drawer g={g} panel={panel} playerName="Tiểu Tuyết" say={speak}
+            close={() => { stop(); setPanel(undefined); }} />
+        </div>
+      )}
+    </>
+  );
+}

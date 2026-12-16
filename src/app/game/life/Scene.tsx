@@ -1,4 +1,4 @@
-import { type CSSProperties } from 'react';
+import lane from './Street.module.css';
 import { actions, type Action, type Moment, type Phrase, type Place } from '../story';
 import World from '../World';
 import ride from '../BusRide.module.css';
@@ -11,6 +11,7 @@ import { Bathroom } from './Bathroom';
 import { Station, stationFor } from './Station';
 import { Pack } from './Pack';
 import { locations, place } from './travel';
+import { doors, town } from './cityMotion';
 import css from './Campaign.module.css';
 
 const spot: Record<string, number[][]> = {
@@ -94,10 +95,8 @@ export function Product({ name }: { name: string }) {
   if (fruit) return <i className={css.fruit} style={tile(fruit.tile, 3, 2)} />;
   const index = goods[name]?.tile;
   if (index < 16) return <i className={css.goods} style={tile(index, 4, 4)} />;
-  if (goods[name]?.extra >= 0)
-    return <i className={css.extraGoods} style={tile(goods[name].extra, 4, 4)} />;
-  if (goods[name]?.pantry >= 0)
-    return <i className={css.pantry} style={tile(goods[name].pantry, 5, 4)} />;
+  if (goods[name]?.extra >= 0) return <i className={css.extraGoods} style={tile(goods[name].extra, 4, 4)} />;
+  if (goods[name]?.pantry >= 0) return <i className={css.pantry} style={tile(goods[name].pantry, 5, 4)} />;
   const art = artFor(name);
   return art ? <i className={css.goodItem} style={tile(actions[art].tile, 4, 4)} /> : <Pack name={name} />;
 }
@@ -126,162 +125,139 @@ function activityPose(s: Step, success: boolean, career: number) {
 }
 const pos = (x: number, y: number) => ({ left: x + '%', top: y + '%' });
 export function MapView({ g, dest, go }: { g: Game; dest?: string; go?: (key: string) => void }) {
+  const point = doors[g.at];
   return (
     <div className={css.map}>
-      <svg viewBox="0 0 600 400" aria-hidden="true" className={css.roads}>
-        <defs>
-          <pattern id="grove" width="74" height="56" patternUnits="userSpaceOnUse">
-            <path d="M36 4h8v6h6v7h5v9h-4v7h-7v8h-7v-8H26v-6h-4V16h6V9h8z" fill="#77ac6b" />
-            <path d="M29 14h5V9h9v6h5v8H29z" fill="#a0cb71" />
-            <path d="M4 43h4v-4h4v4h4v4H4z" fill="#fff1aa" />
-          </pattern>
-        </defs>
-        <rect width="600" height="400" fill="url(#grove)" />
-        {[
-          ['#eec98b', 55],
-          ['#f8e5b5', 49],
-          ['#548f81', 41],
-          ['#817c73', 33],
-          ['#fff8c8', 2],
-        ].map(([color, width]) => (
-          <path
-            key={color}
-            d="M0 92H600M0 220H600M0 348H600M84 92V400M300 0V400M516 0V348"
-            fill="none"
-            stroke={String(color)}
-            strokeWidth={width}
-            strokeDasharray={width === 2 ? '11 9' : undefined}
-          />
-        ))}
-        <circle cx="300" cy="220" r="31" fill="#99bc65" stroke="#817c73" strokeWidth="19" />
-        <path
-          d="M232 206v28m7-28v28m7-28v28m7-28v28M450 78v28m7-28v28m7-28v28m7-28v28"
-          stroke="#fff3dc"
-          strokeWidth="4"
-        />
-      </svg>
-      <span className={css.pedestrian}>
-        <Character index={3} />
-      </span>
-      {Object.entries(locations).map(([id, [x, y, , min]]) => {
-        const here = id === g.at,
-          locked = level(g) < Math.max(min, 2) && !here;
+      {Object.entries(doors).map(([id, door]) => {
+        const here = id === g.at;
+        const min = locations[id][3];
+        const locked = level(g) < min && !here;
+        const owned = id === 'store' && g.career === 6;
+        const label = place(id);
         return (
           <button
             type="button"
+            disabled={!go || here || locked}
+            onClick={() => go?.(id)}
             className={css.sign}
             key={id}
-            style={pos(x, y)}
+            style={pos(100 * door.x / town.width, 100 * door.label / town.height)}
             data-active={dest === id}
             data-here={here}
             data-locked={locked}
-            disabled={!go || here || locked}
-            onClick={() => go?.(id)}
           >
-            <strong lang="zh-CN">{id === 'store' && g.career === 6 ? '我的店' : place(id).text}</strong>
-            <small>
-              {locked
-                ? 'Cấp ' + min
-                : here
-                  ? 'Bạn ở đây'
-                  : id === 'store' && g.career === 6
-                    ? 'Quán của tôi'
-                    : place(id).vi}
-            </small>
+            <strong lang="zh-CN">{owned ? '我的店' : label.text}</strong>
+            <small>{locked ? 'Cấp ' + min : here ? 'Bạn ở đây' : owned ? 'Quán của tôi' : label.vi}</small>
           </button>
         );
       })}
-      <div className={css.marker} style={pos(locations[g.at][0], locations[g.at][1])}>
+      <div className={css.marker} style={pos(100 * point.x / town.width, 100 * point.y / town.height)}>
         {g.route?.mode === 'bike' ? <Character index={0} /> : <div className={ride.walkCycle} />}
       </div>
     </div>
   );
 }
 
-function Street({ g, moving }: { g: Game; moving: boolean }) {
+const streets = {
+  lane: { label: 'Phố đi bộ giữa tiệm bánh và cửa hàng trái cây', people: [2, 3, 6, 5] },
+  crossing: { label: 'Vạch qua đường trước tiệm hoa và hiệu sách', people: [3, 5, 6] },
+  shops: { label: 'Vỉa hè giữa tiệm hoa và hiệu sách', people: [3, 5, 6] },
+  corner: { label: 'Góc phố có quán nước và quán cà phê', people: [5, 7, 2] },
+};
+
+function Street({ g, moving, chosen }: { g: Game; moving: boolean; chosen?: string }) {
+  if (g.route?.mode === 'bus') return <BusStreet g={g} moving={moving} />;
   const id = g.queue[0]?.id;
-  const mode = g.route?.mode || (id === 'park' || id === 'lock-bike' ? 'bike' : 'walk');
+  const bike = g.route?.mode === 'bike' || id === 'park' || id === 'lock-bike';
   const signal = id === 'red' || id === 'crossing' || id === 'green';
   const green = id === 'green';
-  const bus = mode === 'bus';
+  const going = moving && (!signal || green);
+  const place = signal
+    ? 'crossing'
+    : g.at === 'market'
+      ? 'shops'
+      : ['cafe', 'tea', 'road'].includes(g.at)
+        ? 'corner'
+        : 'lane';
+  const direction = green
+    ? 'cross'
+    : chosen === '向右转'
+      ? 'right'
+      : chosen === '向左转'
+        ? 'left'
+        : chosen === '掉头'
+          ? 'back'
+          : 'ahead';
   return (
-    <div className={css.street} data-moving={moving} data-mode={mode}>
-      {bus ? (
-        <div className={css.city} />
-      ) : (
-        <>
-          <div className={css.skyline} />
-          <svg viewBox="0 0 600 400" className={css.roads} aria-hidden="true">
-            <path d="M0 153h600v247H0Z" fill="#e6bf92" />
-            <path
-              d="M0 257h600M0 209h600M0 331h600M224 153 21 400M244 153 76 400M376 153l203 247M356 153l168 247"
-              stroke="#c39778"
-              strokeWidth="2"
-            />
-            <path d="M262 153h76l129 247H133Z" fill="#7a7679" stroke="#fff2d2" strokeWidth="6" />
-            <path d="M273 155 167 400M327 155 433 400" stroke="#f9d891" strokeWidth="3" />
-            <path
-              className={css.lane}
-              d="M300 157V400"
-              stroke="#f6e7cd"
-              strokeWidth="4"
-              strokeDasharray="18 16"
-            />
-            {signal && (
-              <g stroke="#fff9dd" strokeWidth="10">
-                {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-                  <path key={i} d={'M' + (242 + i * 19) + ' 204l' + (i - 3) * 3 + ' 26'} />
-                ))}
-              </g>
-            )}
-          </svg>
-          <div className={css.fronts}>
-            {['面包店', '水果店'].map((name, i) => (
-              <div className={css.shopfront} key={name}>
-                <b lang="zh-CN">{name}</b>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-      <div className={css.people}>
-        {[3, 5, 2, 6].map((index, i) => (
-          <div key={index} className={css.passer} style={{ animationDelay: -(bus ? i * 5 : i * 2.6) + 's' }}>
+    <div className={lane.scene} data-place={place}>
+      <div className={lane.backdrop} role="img" aria-label={streets[place].label} />
+      <div className={lane.crowd} aria-hidden>
+        {streets[place].people.map((index) => (
+          <div key={index} className={lane.local}>
             <Character index={index} />
           </div>
         ))}
       </div>
       {signal && (
-        <div className={css.traffic} data-green={green} role="img" aria-label={green ? 'Đèn xanh' : 'Đèn đỏ'}>
-          <i />
-          <i />
+        <div className={lane.signal} data-green={green} role="img" aria-label={green ? 'Đèn xanh' : 'Đèn đỏ'}>
+          <div className={lane.light}>
+            <svg viewBox="0 0 32 32" aria-hidden>
+              <circle cx="16" cy="6" r="3.2" />
+              <path d="M10 18v-5q0-2 2-2h8q2 0 2 2v5m-6-6v7m-2 0v9m4-9v9" />
+            </svg>
+            <svg viewBox="0 0 32 32" aria-hidden>
+              <circle cx="19" cy="5" r="3.1" />
+              <path d="M7 16l4-5 7-1 4 5h4m-8-5-4 9-7 8m7-8 6 2 2 7" />
+            </svg>
+          </div>
           <b lang="zh-CN">{green ? '绿灯' : '红灯'}</b>
         </div>
       )}
-      <div className={css.vehicle}>
-        {bus ? (
-          <div className={css.bus}>
-            {[3, 6, 5, 2].map((index, i) => (
-              <div className={css.passenger} key={index} style={{ left: 6.3 + 16 * i + '%' }}>
-                {i === 3 && g.route?.boarded ? (
-                  <div className={css.seatedHero} />
-                ) : (
-                  <Character index={index} />
-                )}
-              </div>
-            ))}
-            <span lang="zh-CN">{101 + (g.route?.line || 0)} 路</span>
-          </div>
-        ) : mode === 'bike' ? (
-          <Character index={0} />
-        ) : (
-          <div
-            className={ride.walkCycle}
-            style={{ '--play': moving ? 'running' : 'paused' } as CSSProperties}
-          />
-        )}
+      <div
+        className={lane.traveler}
+        data-bike={bike}
+        data-moving={going}
+        data-direction={direction}
+        role="img"
+        aria-label={bike ? 'Tiểu Tuyết đi xe đạp' : 'Tiểu Tuyết đi bộ'}
+      >
+        {bike ? <Character index={0} /> : <div className={lane.hero} />}
       </div>
-      {bus && !g.route?.boarded && (
+      {g.weather !== 1 && (
+        <div className={lane.petals} aria-hidden>
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function BusStreet({ g, moving }: { g: Game; moving: boolean }) {
+  return (
+    <div className={css.street} data-moving={moving}>
+      <div className={css.city} />
+      <div className={css.people}>
+        {[3, 5, 2, 6].map((index, i) => (
+          <div key={index} className={css.passer} style={{ animationDelay: -i * 5 + 's' }}>
+            <Character index={index} />
+          </div>
+        ))}
+      </div>
+      <div className={css.vehicle}>
+        <div className={css.bus}>
+          {[3, 6, 5, 2].map((index, i) => (
+            <div className={css.passenger} key={index} style={{ left: 6.3 + 16 * i + '%' }}>
+              {i === 3 && g.route?.boarded ? <div className={css.seatedHero} /> : <Character index={index} />}
+            </div>
+          ))}
+          <span lang="zh-CN">{101 + (g.route?.line || 0)} 路</span>
+        </div>
+      </div>
+      {!g.route?.boarded && (
         <div className={css.boarding}>
           <div className={ride.walkCycle} />
         </div>
@@ -289,6 +265,7 @@ function Street({ g, moving }: { g: Game; moving: boolean }) {
     </div>
   );
 }
+
 type Props = {
   g: Game;
   intro?: boolean;
@@ -345,7 +322,7 @@ export function Scene({ g, intro, success, moving, explore, onTap, busy, chosen 
         s?.showMap && !moving ? (
           <MapView g={g} dest={g.route?.dest} />
         ) : g.route || s?.room === 'street' ? (
-          <Street g={g} moving={!!moving} />
+          <Street g={g} moving={!!moving} chosen={chosen} />
         ) : (
           <MapView g={g} />
         )

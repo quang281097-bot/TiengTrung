@@ -24,6 +24,7 @@ import {
   money,
   pick,
   skill,
+  teaTables,
   word,
   type Command,
   type Game,
@@ -32,9 +33,20 @@ import {
 } from './model';
 import { charge, deposit, settle, spending, tender, ticketBudget, validTray } from './payment';
 import { consumed, invite, meals, order, respond, teas } from './social';
-import { busChoice, crossing, depart, lineFor, locations, move, onUnsafeChoice, recover } from './travel';
+import { busChoice, crossing, depart, enterOnFoot, lineFor, locations, move, onUnsafeChoice, recover } from './travel';
 import { notes, total } from './wallet';
 import { sceneNumber } from './scenes';
+
+export function rollDay(p: Game) {
+  p.day++;
+  p.energy = 100;
+  p.fullness = clamp(p.fullness - 20);
+  p.mood = clamp(p.mood + 5);
+  const essentials = p.transactions
+    .filter((t) => t.day >= p.day - 3 && ['购物', '车票'].includes(t.label))
+    .reduce((sum, t) => sum - t.sum, 0);
+  p.reserve = level(p) >= 7 ? Math.max(1000, essentials) : 1000;
+}
 
 export function commands(g: Game): Command[] {
   if (g.queue.length) return [];
@@ -44,14 +56,7 @@ export function commands(g: Game): Command[] {
         key: 'tomorrow',
         label: 'Ngày tiếp theo',
         run: (p) => {
-          p.day++;
-          p.energy = 100;
-          p.fullness = clamp(p.fullness - 20);
-          p.mood = clamp(p.mood + 5);
-          const essentials = p.transactions
-            .filter((t) => t.day >= p.day - 3 && ['购物', '车票'].includes(t.label))
-            .reduce((sum, t) => sum - t.sum, 0);
-          p.reserve = level(p) >= 7 ? Math.max(1000, essentials) : 1000;
+          rollDay(p);
           morning(p);
           const quiz = vocabularyQuiz(p, false);
           p.queue = [
@@ -168,6 +173,16 @@ export function commands(g: Game): Command[] {
     );
   if (g.at === 'tea' || g.at === 'restaurant') {
     const tea = g.at === 'tea';
+    if (tea && lv >= locations.tea[3]) {
+      for (const table of teaTables) {
+        add('sit:' + table, 'Bàn ' + table, (p) => {
+          p.teaTable = table;
+        });
+      }
+      if (g.teaTable) add('stand', 'Đứng dậy', (p) => {
+        delete p.teaTable;
+      }, '离座');
+    }
     (tea ? teas : meals).forEach(([name, price], i) =>
       add(
         'order:' + i,
@@ -304,7 +319,7 @@ function complete(g: Game, s: Step, a: string) {
       respond(g, s, a);
   }
 }
-export function play(state: Game, rev: number, input: string, elapsed = 0, timed = true): Game {
+export function playActivity(state: Game, rev: number, input: string, elapsed = 0, timed = true): Game {
   if (!Number.isFinite(elapsed) || elapsed < 0 || (!timed && input === '@timeout')) return state;
   const g = advance(state, rev, input, elapsed, timed);
   if (g !== state) {
@@ -316,6 +331,13 @@ export function play(state: Game, rev: number, input: string, elapsed = 0, timed
         [next.choices[i], next.choices[j]] = [next.choices[j], next.choices[i]];
       }
     }
+  }
+  return g;
+}
+
+export function play(state: Game, rev: number, input: string, elapsed = 0, timed = true): Game {
+  const g = playActivity(state, rev, input, elapsed, timed);
+  if (g !== state) {
     const n = sceneNumber(g);
     if (!g.unlocked.includes(n)) g.unlocked.push(n);
     if (level(g) >= 7 && !g.unlocked.includes(17)) g.unlocked.push(17);
@@ -329,6 +351,10 @@ function advance(state: Game, rev: number, input: string, activeTime: number, ti
   g.rev++;
   g.feedback = '';
   if (!s) {
+    if (input.startsWith('enter:')) {
+      const [, dest, x, y] = input.split(':');
+      return enterOnFoot(g, dest, { x: Number(x), y: Number(y) }) ? g : state;
+    }
     if (!g.report && /^save:[1-9]\d*$/.test(input)) {
       const amount = Number(input.slice(5));
       if (level(g) < 7 || !Number.isSafeInteger(amount) || amount > spending(g)) return state;

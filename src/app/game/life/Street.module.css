@@ -1,0 +1,357 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #efd3a7;
+  container-type: inline-size;
+}
+.backdrop,
+.crowd,
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.backdrop {
+  background: url('/game/morning-lane.webp') center / cover no-repeat;
+}
+.scene:is([data-place='crossing'], [data-place='shops']) .backdrop {
+  background-image: url('/game/street-crossing.webp');
+}
+.scene[data-place='shops'] .backdrop {
+  background-size: 124%;
+  background-position: center top;
+}
+.scene[data-place='corner'] .backdrop {
+  background-image: url('/game/cafe-corner.webp');
+}
+
+/* Feet are anchored on the paving, with smaller silhouettes toward the vanishing point. */
+.local,
+.traveler {
+  position: absolute;
+  translate: -50% 0;
+  transform-origin: 50% 94%;
+}
+.local::before,
+.traveler::before,
+.signal::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #47271485 10%, #63402560 47%, transparent 72%);
+  width: 73%;
+  height: 11%;
+  left: 15%;
+  bottom: 0;
+  transform: skewX(-25deg);
+}
+.local > div {
+  position: relative;
+  animation-delay: -1.1s;
+}
+.local:nth-child(1) {
+  width: 14%;
+  left: 29%;
+  bottom: 17%;
+  scale: -1 1;
+}
+.local:nth-child(2) {
+  width: 12%;
+  left: 76%;
+  bottom: 19%;
+  scale: -1 1;
+}
+.local:nth-child(3) {
+  width: 8%;
+  left: 62%;
+  bottom: 39%;
+}
+.local:nth-child(4) {
+  width: 6.5%;
+  left: 48%;
+  bottom: 43%;
+  scale: -1 1;
+}
+.scene[data-place='crossing'] .local {
+  bottom: 45%;
+  width: 8%;
+}
+.scene[data-place='crossing'] .local:nth-child(1) {
+  left: 23%;
+  scale: 1;
+}
+.scene[data-place='crossing'] .local:nth-child(2) {
+  left: 69%;
+}
+.scene[data-place='crossing'] .local:nth-child(3) {
+  left: 37%;
+}
+.scene[data-place='shops'] .local {
+  bottom: 32%;
+  width: 10%;
+}
+.scene[data-place='shops'] .local:nth-child(1) {
+  left: 16%;
+  scale: 1;
+}
+.scene[data-place='shops'] .local:nth-child(2) {
+  left: 74%;
+}
+.scene[data-place='shops'] .local:nth-child(3) {
+  left: 34%;
+}
+.scene[data-place='shops'] .traveler {
+  bottom: 31%;
+  width: 15%;
+}
+.scene[data-place='shops'] {
+  --side-stop: 33%;
+  --ahead-stop: 43%;
+}
+.scene[data-place='corner'] .local:nth-child(1) {
+  left: 16%;
+  scale: 1;
+}
+.scene[data-place='corner'] .local:nth-child(2) {
+  left: 80%;
+  bottom: 24%;
+  scale: 1;
+}
+.scene[data-place='corner'] .local:nth-child(3) {
+  left: 29%;
+  bottom: 34%;
+}
+.scene[data-place='corner'] {
+  --ahead-stop: 41%;
+}
+
+.traveler {
+  left: 50%;
+  bottom: 4%;
+  width: 28%;
+}
+.traveler::before {
+  bottom: 1%;
+  width: 49%;
+  left: 27%;
+  height: 13%;
+}
+.hero {
+  position: relative;
+  aspect-ratio: 1;
+  /* Keep feet aligned despite the extra padding around the outer columns. */
+  background: url('/game/nhat-tuyet-street.webp') 35.36% 0 / 400% 300% no-repeat;
+  filter: drop-shadow(0 0.22cqw 0.15cqw #3b1e2459);
+}
+.traveler[data-moving='true'] {
+  animation: ahead 2.05s ease-in-out both;
+}
+.traveler[data-moving='true'] .hero {
+  animation: stride 0.5s steps(1) 4;
+}
+.traveler[data-moving='true'][data-direction='right'] {
+  animation-name: right;
+}
+.traveler[data-moving='true'][data-direction='left'] {
+  animation-name: left;
+  scale: -1 1;
+}
+.traveler[data-moving='true']:is([data-direction='right'], [data-direction='left']) .hero {
+  background-position-y: 48%;
+}
+.traveler[data-moving='true'][data-direction='back'] {
+  animation-name: back;
+}
+.traveler[data-moving='true'][data-direction='back'] .hero {
+  background-position-y: 98.5%;
+}
+.traveler[data-moving='true'][data-direction='cross'] {
+  animation-name: cross;
+}
+.traveler[data-bike='true'] {
+  width: 24%;
+  bottom: 6%;
+}
+.traveler[data-bike='true']::before {
+  left: 4%;
+  width: 94%;
+  bottom: 0;
+}
+@keyframes stride {
+  0% {
+    background-position-x: 6.08%;
+  }
+  25% {
+    background-position-x: 35.36%;
+  }
+  50% {
+    background-position-x: 64.73%;
+  }
+  75% {
+    background-position-x: 93.83%;
+  }
+}
+@keyframes ahead {
+  to {
+    left: 53%;
+    bottom: var(--ahead-stop, 36%);
+    transform: scale(0.43);
+  }
+}
+@keyframes cross {
+  to {
+    bottom: 45%;
+    transform: scale(0.41);
+  }
+}
+@keyframes right {
+  to {
+    left: 72%;
+    bottom: var(--side-stop, 10%);
+    transform: scale(0.88);
+  }
+}
+@keyframes left {
+  to {
+    left: 28%;
+    bottom: var(--side-stop, 10%);
+    transform: scale(0.88);
+  }
+}
+@keyframes back {
+  to {
+    bottom: -54%;
+    transform: scale(1.26);
+  }
+}
+
+/* The active pedestrian lamp is driven exclusively by the current game step. */
+.signal {
+  position: absolute;
+  width: 10.2%;
+  right: 14%;
+  bottom: 13.5%;
+  height: 44%;
+  --on: #ff5843;
+  --rim: #ff331b;
+  filter: drop-shadow(0.45cqw 0.5cqw 0.3cqw #47281755);
+}
+.signal::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 17%;
+  height: 94%;
+  left: 41.5%;
+  background: linear-gradient(90deg, #3a3d3e, #93928a 38%, #545661 59%, #373437);
+  border-radius: 0.5cqw;
+  box-shadow: 0 0.5cqw 0 0.45cqw #39383b;
+}
+.signal::after {
+  height: 9%;
+  bottom: -8%;
+}
+.light {
+  position: relative;
+  border: 0.5cqw solid #453735;
+  border-radius: 1.6cqw;
+  padding: 0.65cqw;
+  display: grid;
+  gap: 0.55cqw;
+  background: linear-gradient(115deg, #67635d, #37363b 65%);
+  box-shadow:
+    inset 0.3cqw 0.4cqw 0.15cqw #ffefc65c,
+    0.35cqw 0.4cqw #332d32;
+}
+.light svg {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  background: #28282c;
+  color: #504e4e;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3.2;
+  box-shadow: inset 0 0.65cqw 0.42cqw #140e12;
+}
+.light path {
+  fill: none;
+}
+.light circle {
+  stroke: none;
+}
+.signal[data-green='true'] {
+  --on: #78ffac;
+  --rim: #0edd73;
+}
+.signal[data-green='false'] svg:first-child,
+.signal[data-green='true'] svg:last-child {
+  color: var(--on);
+  box-shadow:
+    inset 0 0 1.35cqw var(--rim),
+    0 0 1.6cqw var(--rim);
+}
+.signal b {
+  position: relative;
+  display: block;
+  margin: 0.55cqw -0.3cqw 0;
+  text-align: center;
+  background: #312d31;
+  color: var(--on);
+  font-size: 3.25cqw;
+  line-height: 1.3;
+  border: 0.3cqw solid #6f6357;
+  border-radius: 1cqw;
+}
+.petals i {
+  position: absolute;
+  left: 6%;
+  top: -4%;
+  width: 1.05cqw;
+  height: 0.68cqw;
+  border-radius: 75% 10% 70% 10%;
+  background: #ffc9d1;
+  box-shadow: inset 0.25cqw 0 #fff4eb;
+  animation: drift 9s linear infinite;
+}
+.petals i:nth-child(2) {
+  left: 36%;
+  animation-delay: -2s;
+}
+.petals i:nth-child(3) {
+  left: 11%;
+  animation-delay: -5s;
+}
+.petals i:nth-child(4) {
+  left: 72%;
+  animation-delay: -7s;
+}
+.petals i:nth-child(5) {
+  left: 66%;
+  animation-delay: -3s;
+}
+@keyframes drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  32% {
+    transform: translate(14cqw, 23cqw) rotate(142deg);
+  }
+  64% {
+    transform: translate(8cqw, 46cqw) rotate(222deg);
+  }
+  100% {
+    transform: translate(23cqw, 72cqw) rotate(415deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .petals i,
+  .traveler[data-moving='true'],
+  .traveler[data-moving='true'] .hero {
+    animation: none;
+  }
+}
