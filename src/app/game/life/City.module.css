@@ -47,12 +47,59 @@
 .city :lang(zh-CN) {
   font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
 }
-.city[data-house='false'] :is(.world, .mini) {
-  background:
-    url('/game/town.webp') left top / 50% 50% no-repeat,
-    url('/game/dodo-east.webp') right top / 50% 50% no-repeat,
-    url('/game/dodo-south.webp') left bottom / 50% 50% no-repeat,
-    url('/game/dodo-oldtown.webp') right bottom / 50% 50% no-repeat;
+.terrain,
+.terrain > em {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  background: no-repeat center / 100% 100%;
+  image-rendering: auto;
+}
+.terrain {
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.city[data-house='false'] .world {
+  background: #9da2ab;
+}
+.city[data-house='false'] .mini {
+  aspect-ratio: 1;
+}
+.city .landmark,
+.atlas .season {
+  background: linear-gradient(#276455, #154339);
+  border: 2px solid #ffda94;
+  border-radius: 12px;
+  box-shadow: 0 2px 0 #48281b;
+  color: #fff4cf;
+  min-height: 38px;
+  padding: 6px 9px;
+  font-size: clamp(12px, 1.15vw, 15px);
+}
+.atlas .season {
+  margin-left: auto;
+  margin-right: 10px;
+  font-size: 13px;
+}
+.atlas .season[aria-checked='false'] {
+  background: #f6dfaf;
+  color: var(--wood);
+  border-color: #ab743f;
+}
+.star {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(#fffef9ee, #ffe46966 25%, transparent 67%);
+  animation: glimmer 2.4s ease-in-out infinite alternate;
+}
+@keyframes glimmer {
+  from { opacity: 0.23; scale: 0.69; }
+  to { opacity: 0.95; scale: 1.1; }
 }
 .world {
   position: absolute;
@@ -69,14 +116,18 @@
   right: 0;
   top: 100%;
   height: 280px;
-  background:
-    linear-gradient(to top, transparent, #193a29de 14%, #193a29 24%),
-    url('/game/dodo-south.webp') left bottom / 50% 1200px no-repeat,
-    url('/game/dodo-oldtown.webp') right bottom / 50% 1200px no-repeat;
-  transform: scaleY(-1);
+  background: linear-gradient(#555d73, #182e3b 68%);
   pointer-events: none;
 }
-.city[data-night='true'] .world {
+.city[data-night='true'][data-house='false']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #16275242;
+  pointer-events: none;
+}
+.city[data-night='true'][data-house='true'] .world {
   filter: brightness(0.76) hue-rotate(14deg) saturate(0.82);
 }
 .city[data-house='true'] {
@@ -124,6 +175,7 @@
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(108deg, #c9e3ff38 0 1px, transparent 2px 23px), #4c68852c;
+  z-index: 1;
   animation: rain 0.65s infinite linear;
   pointer-events: none;
 }
@@ -135,8 +187,8 @@
 .world .building {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 200px;
-  height: 159px;
+  width: 320px;
+  height: 216px;
   display: grid;
   place-items: center;
   font-size: 11px;
@@ -261,13 +313,6 @@
 .world .npc:focus-visible {
   border-radius: 50%;
 }
-.lane {
-  position: absolute;
-  pointer-events: none;
-  background: url('/game/town.webp') -80px -287px / 1536px 1024px;
-  mask-image: linear-gradient(to right, transparent, black 13%, black 87%, transparent);
-  box-shadow: 0 -3px 0 #b98656, 0 3px 0 #9d704e;
-}
 .rider,
 .water {
   position: absolute;
@@ -277,7 +322,7 @@
   width: 76px;
   height: 76px;
   left: -78px;
-  animation: cycle 40s linear infinite;
+  animation: cycle 53s linear infinite;
 }
 .rider:nth-of-type(even) {
   scale: -1 1;
@@ -291,7 +336,7 @@
   }
   60%,
   100% {
-    translate: 3240px;
+    translate: 6300px;
   }
 }
 @keyframes cycleBack {
@@ -300,12 +345,12 @@
   }
   60%,
   100% {
-    translate: -3240px;
+    translate: -6300px;
   }
 }
 .water {
-  top: 427px;
-  left: 767px;
+  top: 700px;
+  left: 1556px;
   width: 3px;
   height: 4px;
   border-radius: 50%;
@@ -321,28 +366,25 @@
 .traffic { pointer-events: none; }
 .traffic i {
   position: absolute;
-  width: 146px;
-  height: 63px;
-  top: 604px;
+  width: 194px;
+  height: 84px;
   left: 0;
   background: url('/game/bus.webp') center / contain no-repeat;
   filter: drop-shadow(0 3px 1px #311b195e);
   animation: transit 24s linear infinite;
 }
 .traffic i + i {
-  top: 1628px;
   animation-delay: -12s;
   filter: hue-rotate(180deg) drop-shadow(0 3px 1px #311b195e);
 }
 @keyframes transit {
-  0% { translate: 210px; }
-  20% { translate: 1150px; }
-  40% { translate: 1746px; }
-  50% { translate: 1746px; }
-  70% { translate: 2686px; }
-  86% { translate: 3080px; }
-  86.01% { translate: -155px; }
-  96%, 100% { translate: 210px; }
+  0% { translate: 380px; }
+  20% { translate: 2420px; }
+  40%, 50% { translate: 3452px; }
+  70% { translate: 5492px; }
+  86% { translate: 6150px; }
+  86.01% { translate: -210px; }
+  96%, 100% { translate: 380px; }
 }
 @keyframes splash {
   from {
@@ -408,7 +450,6 @@
 }
 .signal {
   position: absolute;
-  top: 545px;
   background: #382d26;
   display: grid;
   gap: 3px;
@@ -450,10 +491,9 @@
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: #fffce1;
-  stroke-width: 4;
+  stroke-width: 6;
   stroke-linecap: round;
-  filter: drop-shadow(0 1px 2px #5e351f);
+  stroke: #176f66;
   pointer-events: none;
 }
 .track polyline {
@@ -567,16 +607,6 @@
     0 0 0 2px var(--wood),
     0 5px 6px #39180f55;
   border-radius: 12px;
-}
-.city[data-house='false'] .mini::before {
-  content: '';
-  border-radius: 9px;
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(transparent 48.5%, #fff6c9 48.5% 51.5%, transparent 51.5%),
-    linear-gradient(90deg, transparent 49%, #fff6c9 49% 51%, transparent 51%),
-    #40261830;
 }
 .navigator[data-wide='true'] .mini {
   display: none;
@@ -821,7 +851,7 @@
 }
 .districts {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, 1fr) 1.3fr;
   gap: 5px;
   margin-bottom: 10px;
 }
@@ -852,6 +882,9 @@
   position: relative;
   border-radius: 12px;
   border: 2px solid #9d703f;
+}
+.overview[data-plaza='true'] {
+  aspect-ratio: 3;
 }
 .overview button {
   position: absolute;
@@ -1060,6 +1093,15 @@
     min-width: 35px;
   }
 }
+@media (max-width: 420px) {
+  .atlas .season {
+    padding: 4px;
+    margin-right: 6px;
+    font-size: 11px;
+  }
+  .atlas h2 { font-size: 14px; }
+  .districts button { font-size: 10px; }
+}
 @media (max-height: 540px) {
   .city[data-house='true'] .info {
     max-width: 35%;
@@ -1091,6 +1133,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .traffic { display: none; }
+  .star,
   .hero[data-walking='true'] i,
   .npc > i,
   .world[data-weather='1']::before,

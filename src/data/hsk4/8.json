@@ -43,6 +43,88 @@
           "prompt": "＿＿你去哪儿，我都支持你。",
           "answer": "不管",
           "meaningVi": "Dù bạn đi đâu tôi cũng ủng hộ bạn."
+        },
+        "dialoguePractice": {
+          "page": "085",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "这个房子不太大，你还租吗？",
+                  "pinyin": "Zhège fángzi bú tài dà, nǐ hái zū ma?",
+                  "vi": "Căn nhà này không rộng lắm, bạn vẫn thuê chứ?"
+                },
+                {
+                  "zh": "不管这个房子大还是小，我_，因为这里离我的公司最近。",
+                  "pinyin": "Bùguǎn zhège fángzi dà háishi xiǎo, wǒ ___, yīnwèi zhèlǐ lí wǒ de gōngsī zuì jìn.",
+                  "vi": "Dù căn nhà này rộng hay nhỏ, tôi ___, vì đây là nơi gần công ty tôi nhất."
+                }
+              ],
+              "accepted": [
+                [
+                  "都想租",
+                  "都要租",
+                  "都租",
+                  "都会租",
+                  "也要租"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "外边雨特别大，你们还去看电影吗？",
+                  "pinyin": "Wàibian yǔ tèbié dà, nǐmen hái qù kàn diànyǐng ma?",
+                  "vi": "Ngoài trời mưa rất to, các bạn vẫn đi xem phim à?"
+                },
+                {
+                  "zh": "票都买了，所以_，我们都_。",
+                  "pinyin": "Piào dōu mǎi le, suǒyǐ ___, wǒmen dōu ___.",
+                  "vi": "Vé đã mua cả rồi, nên ___, chúng tôi đều ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "不管雨下得多大",
+                  "不管雨有多大",
+                  "不管下多大的雨",
+                  "不管下不下雨"
+                ],
+                [
+                  "要去",
+                  "去",
+                  "会去",
+                  "要去看电影"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "时间不早了，你还要回家吃晚饭吗？",
+                  "pinyin": "Shíjiān bù zǎo le, nǐ hái yào huí jiā chī wǎnfàn ma?",
+                  "vi": "Muộn rồi, bạn vẫn định về nhà ăn tối à?"
+                },
+                {
+                  "zh": "_，_。",
+                  "pinyin": "___, ___.",
+                  "vi": "___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "不管多晚",
+                  "不管时间多晚"
+                ],
+                [
+                  "我都要回家吃饭",
+                  "我都要回家吃晚饭",
+                  "我也要回家吃饭",
+                  "我都要回家"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "An Ni và Gia Nguyệt quyết định đi leo Vạn Lý Trường Thành vào hôm sau. An Ni nhắc bạn mang mũ vì trời sẽ nắng.",
@@ -81,7 +163,13 @@
           "speaker": "白家月",
           "hanzi": "是吗？那咱们明天去爬长城吧，不是说“不到长城非好汉”吗？",
           "pinyin": "Shì ma？ Nà zán men míng tiān qù pá Cháng chéng ba， bú shì shuō “bú dào Cháng chéng fēi hǎo hàn” ma？",
-          "meaningVi": "Thật à? Vậy mai mình đi leo Vạn Lý Trường Thành nhé. Chẳng phải người ta nói “Chưa đến Trường Thành chưa phải hảo hán” sao?"
+          "meaningVi": "Thật à? Vậy mai mình đi leo Vạn Lý Trường Thành nhé. Chẳng phải người ta nói “Chưa đến Trường Thành chưa phải hảo hán” sao?",
+          "xiaoyuTip": {
+            "page": 84,
+            "hanzi": "“不到长城非好汉”意思是没登上长城就算不上英雄。",
+            "pinyin": "“Bú dào Chángchéng fēi hǎohàn” yìsi shì méi dēngshàng Chángchéng jiù suànbushàng yīngxióng.",
+            "meaningVi": "Câu “Chưa đến Vạn Lý Trường Thành thì chưa phải hảo hán” dùng 非 với nghĩa 不是. Trong bài, người nói mượn câu này để rủ bạn đi leo Trường Thành."
+          }
         },
         {
           "speaker": "安妮",
@@ -195,6 +283,77 @@
           "prompt": "早点儿休息，＿＿明天会很累。",
           "answer": "否则",
           "meaningVi": "Nghỉ sớm đi, nếu không ngày mai sẽ rất mệt."
+        },
+        "dialoguePractice": {
+          "page": "087",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "妈妈，我不想吃药。",
+                  "pinyin": "Māma, wǒ bù xiǎng chī yào.",
+                  "vi": "Mẹ ơi, con không muốn uống thuốc."
+                },
+                {
+                  "zh": "快吃吧，否则_。",
+                  "pinyin": "Kuài chī ba, fǒuzé ___.",
+                  "vi": "Uống đi con, nếu không ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "你的病就好不了",
+                  "病就好不了",
+                  "病会更严重",
+                  "你的病会越来越严重"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你们一定要今天下午出发吗？",
+                  "pinyin": "Nǐmen yídìng yào jīntiān xiàwǔ chūfā ma?",
+                  "vi": "Các bạn nhất định phải xuất phát chiều nay à?"
+                },
+                {
+                  "zh": "对，_。",
+                  "pinyin": "Duì, ___.",
+                  "vi": "Đúng vậy, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "否则就赶不上明天的会议了",
+                  "否则就来不及了",
+                  "否则就赶不上火车了",
+                  "否则就迟到了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "咱们吃完饭就出去跑步吧。",
+                  "pinyin": "Zánmen chīwán fàn jiù chūqu pǎobù ba.",
+                  "vi": "Ăn xong mình ra ngoài chạy bộ luôn nhé."
+                },
+                {
+                  "zh": "刚吃完饭应该先休息半小时再运动，_。",
+                  "pinyin": "Gāng chīwán fàn yīnggāi xiān xiūxi bàn xiǎoshí zài yùndòng, ___.",
+                  "vi": "Ăn xong nên nghỉ nửa tiếng rồi mới vận động, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "否则肚子可能会不舒服",
+                  "否则对身体不好",
+                  "否则会肚子疼",
+                  "否则会不舒服"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Đồng Lạc từng làm quá nhiều dự án và thường xuyên thức khuya. Khi biết nghỉ ngơi, anh làm việc nhanh và tốt hơn.",
@@ -209,7 +368,13 @@
           "speaker": "杨同乐",
           "hanzi": "挺忙的。以前我总觉得年轻时要多学多干，所以参加了公司里的很多项目，经常加班、熬夜，身体也亮起了红灯。",
           "pinyin": "Tǐng máng de。 Yǐ qián wó zǒng jué de nián qīng shí yào duō xué duō gān， suó yǐ cān jiā le gōng sī lǐ de hěn duō xiàng mù， jīng cháng jiā bān、 áo yè， shēn tí yě liàng qǐ le hóng dēng。",
-          "meaningVi": "Khá bận. Trước đây anh luôn nghĩ còn trẻ thì phải học nhiều, làm nhiều nên tham gia rất nhiều dự án ở công ty, thường xuyên tăng ca, thức khuya. Sức khỏe cũng bắt đầu báo động."
+          "meaningVi": "Khá bận. Trước đây anh luôn nghĩ còn trẻ thì phải học nhiều, làm nhiều nên tham gia rất nhiều dự án ở công ty, thường xuyên tăng ca, thức khuya. Sức khỏe cũng bắt đầu báo động.",
+          "xiaoyuTip": {
+            "page": 86,
+            "hanzi": "“亮红灯”比喻出现了严重的问题。",
+            "pinyin": "“Liàng hóngdēng” bǐyù chūxiàn le yánzhòng de wèntí.",
+            "meaningVi": "亮红灯 nghĩa đen là “bật đèn đỏ”. Khi nói 身体也亮起了红灯, người nói ví tình trạng sức khỏe đáng lo của mình với một tín hiệu cảnh báo."
+          }
         },
         {
           "speaker": "李文",
@@ -496,7 +661,13 @@
         {
           "hanzi": "郊区有山有水，还有很多农家乐，吃、玩、住，都十分方便。",
           "pinyin": "Jiāo qū yǒu shān yóu shuǐ， hái yóu hěn duō nóng jiā lè， chī、 wán、 zhù， dōu shí fēn fāng biàn。",
-          "meaningVi": "Ngoại ô có núi có sông, còn có nhiều điểm du lịch nhà vườn, ăn uống, vui chơi, nghỉ lại đều rất tiện."
+          "meaningVi": "Ngoại ô có núi có sông, còn có nhiều điểm du lịch nhà vườn, ăn uống, vui chơi, nghỉ lại đều rất tiện.",
+          "xiaoyuTip": {
+            "page": 90,
+            "hanzi": "“农家乐”提供饭菜、住宿和体验农活的机会。",
+            "pinyin": "“Nóngjiālè” tígōng fàncài, zhùsù hé tǐyàn nónghuó de jīhuì.",
+            "meaningVi": "农家乐 là hình thức du lịch ở nông thôn do các gia đình làm nông tổ chức. Khách có thể ăn, ở và thử làm việc nhà nông. Nhiều người thành phố đến đây nghỉ cuối tuần."
+          }
         },
         {
           "hanzi": "在我看来，不管去哪里玩，实际上都是为了放松。",

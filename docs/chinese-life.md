@@ -105,15 +105,40 @@ Chạm **Xem giỏ** hoặc quầy thu ngân. Kiểm tra món sẽ nấu, bấm 
 
 ## Thử thách tìm hàng trong siêu thị
 
-Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi chưa có danh sách hay công thức. Chọn **Tìm 3 loại quả** hoặc **Mua 4 món ở 4 quầy**. Ở màn luyện tập 4 đã mở khóa, cả hai thử thách chạy độc lập với tiến độ hành trình.
+Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi chưa có danh sách hay công thức. Trong **Thành phố DoDo**, chọn **Tìm 6 loại quả**. Hành trình **Cuộc đời tiếng Trung** giữ thử thách **Tìm 3 loại quả** và màn luyện tập 4 riêng. Cả hai game đều có **Mua 4 món ở 4 quầy**.
 
-1. Hỏi nhân viên bằng tiếng Trung, sau đó nghe yêu cầu mua hàng. Ví dụ, 两串葡萄 là hai chùm nho, còn 三根香蕉 là ba quả chuối.
+1. Trong DoDo, chọn **Đi mua sắm** để nghe yêu cầu ngay. Trong Cuộc đời tiếng Trung, hỏi nhân viên trước khi tìm hàng. Ví dụ, 两串葡萄 là hai chùm nho, còn 三根香蕉 là ba quả chuối.
 2. Chạm một biển quầy trên [bản đồ](sieu-thi-ban-do.webp) để Tiểu Tuyết tự đi và mở kệ, hoặc di chuyển bằng cần, WASD hay phím mũi tên rồi nhấn E. Bạn được xem các quầy mà không bị tính sai. Bấm **Đi quầy khác** hoặc Esc để quay lại.
-3. Chạm từng cụm chữ Hán để nghe lại, chọn đúng hình trên [kệ trái cây](sieu-thi-ke-qua.webp) rồi bấm số lượng từ 1 đến 6. Có thể dùng phím số. Các món có thể lấy theo thứ tự bất kỳ. 83 mặt hàng ở 8 quầy đổi chỗ giữa các lượt và giữ nguyên trong một lượt, kể cả sau khi tải lại.
+3. Chạm từng cụm chữ Hán để nghe lại, chọn đúng hình trên [kệ trái cây](sieu-thi-ke-qua.webp) rồi bấm số lượng từ 1 đến 6. Có thể dùng phím số. Các món có thể lấy theo thứ tự bất kỳ. Siêu thị có 103 mặt hàng ở 8 quầy, trong đó có 18 loại quả.
 4. Chọn sai sẽ hiện tên món vừa chọn, pinyin và nghĩa. Nút **Gợi ý** chỉ một món còn thiếu. Sau hai lỗi, game tự hiện gợi ý. Chọn sai số lượng sẽ giữ nguyên giỏ và thời gian đã dùng.
 5. Nếu hết kem đánh răng, nhiệm vụ trái cây có thêm một tuýp kem. Nhiệm vụ bốn quầy tính món này vào quầy đồ dùng. Đến 收银区 khi lấy đủ. Sau khi thanh toán, hàng nằm trong túi. Về nhà mở **Tủ lạnh** để cất thực phẩm.
 
 ## Thành phố DoDo
+
+### Mua sắm và luyện tiếng Trung
+
+Ở cấp 3, vào siêu thị khi chưa có đơn và chọn **20 món mới**. Chuyển quầy ngay trong cửa sổ mua hàng hoặc tìm trên cả 8 quầy bằng chữ Hán, pinyin hay tiếng Việt. Ví dụ, gõ **lanmei**, **蓝莓** hoặc **viet quat** để tìm hộp việt quất.
+
+| Quầy | Mặt hàng mới |
+| --- | --- |
+| Rau củ | 玉米 ngô · 茄子 cà tím · 西兰花 bông cải xanh |
+| Trứng và sữa | 冰淇淋 kem ốc quế · 奶粉 sữa bột |
+| Lương thực | 饼干 bánh quy · 吐司 bánh mì lát |
+| Thịt, cá | 螃蟹 cua · 鸡腿 đùi gà |
+| Đồ uống | 西瓜汁 nước ép dưa hấu · 矿泉水 nước khoáng |
+| Trái cây | 樱桃 anh đào · 猕猴桃 kiwi · 蓝莓 việt quất · 椰子 dừa · 牛油果 bơ · 石榴 lựu |
+| Đồ dùng | 雨伞 ô che mưa · 口罩 khẩu trang |
+| Gia vị | 芥末 mù tạt |
+
+Từ cấp 1, mở **Dodo → Luyện tập** để nhận giỏ thử 6 món hoặc chọn một trong 10 chủ đề. Giỏ thử lưu riêng. Bạn có thể đóng bảng rồi mở lại để làm tiếp. Chọn **Chọn bài khác** để rời bài hiện tại. Bài tập không làm thay đổi XP, tiền, giờ hay kho hàng.
+
+- **Làm quen** hiện chữ Hán và pinyin. Chạm loa để nghe mẫu.
+- **Luyện nghe** ẩn yêu cầu ở siêu thị, quán cà phê và câu hỏi trong truyện. Chọn gợi ý hoặc tắt tiếng để đọc. Trong bài luyện, mở dần chữ Hán, pinyin rồi nghĩa.
+- **Tự giao tiếp** thêm cách ghép từ thành câu trả lời. Sau khi trả lời đúng, bạn có thể thu âm, nghe lại và đối chiếu giọng mẫu. Bản thu chỉ dùng trên thiết bị và không chấm điểm.
+
+Mỗi chủ đề có hai tình huống. Tự làm đúng cả hai để nhận dấu trong **Sách đỏ**. Mục ôn tập gợi ý tối đa ba chủ đề cần ôn, ưu tiên lỗi vừa gặp. Nếu nhầm số lượng khi mua sắm, hãy thử bài đếm ly ở quán.
+
+### Bắt đầu hành trình
 
 Chọn **Vào thành phố** để cùng Tiểu Tuyết khám phá bản đồ. Hồ sơ mới bắt đầu ở **cấp 1 với 0 XP**. Bạn có thể ra phố, về nhà và nhận nhiệm vụ từ Dodo ngay. Để lên cấp 2, hãy tích lũy 500 XP qua các nhiệm vụ và hoạt động hằng ngày. Bạn có thể đến trước cửa một địa điểm để hoàn thành nhiệm vụ dạo phố ngay cả khi chưa đủ cấp vào trong.
 
@@ -125,30 +150,43 @@ Quán cà phê mở ở cấp 2, siêu thị ở cấp 3, xe đạp ở cấp 4,
 
 - Dùng WASD, phím mũi tên hoặc cần ảo. Chạm mặt đường để tự tìm đường. Chạm biển hiệu để đi tới cửa. Bạn có thể đổi hướng bất cứ lúc nào hoặc nhấn Esc để dừng.
 - Nhấn **M** hoặc **Địa điểm**, chọn khu phố, chọn nơi muốn đến rồi bấm **Đi tới đây**. Tiểu Tuyết chạy nhanh khi đích ở xa và đi chậm lại gần cửa. Trên bản đồ nhỏ, chấm xanh chỉ Tiểu Tuyết, chấm vàng chỉ đích đến.
-- Bấm **Vào** hoặc **E** khi đến cửa. Trong khu Trung tâm, di chuyển giữa hai ô liền kề bằng cách đi bộ mất 9 phút và 2 điểm thể lực. Bấm **Đi xe** để chọn xe đạp hoặc xe buýt giữa các điểm trong khu này. Xe buýt cần tuyến thẳng và tốn ¥2.
+- Bấm **Vào** hoặc **E** khi đến cửa. Trong Khu nhà, di chuyển giữa hai ô liền kề bằng cách đi bộ mất 9 phút và 2 điểm thể lực. Bấm **Đi xe** để chọn xe đạp hoặc xe buýt giữa các điểm trong khu này. Xe buýt cần tuyến thẳng và tốn ¥2.
 - Chạm một trong 43 cư dân có bong bóng hội thoại để xem tên, câu tiếng Trung, pinyin và nghĩa. Mỗi người có ba câu riêng. Chạm câu để nghe lại, chạm nhân vật hoặc nút **›** để chuyển câu. [Xem các tạo hình cư dân và người đi xe đạp](../public/game/dodo-residents.webp).
-- Có tám vạch qua đường với đèn đếm ngược. Người chơi tự chọn thời điểm băng qua.
+- Có mười vạch qua đường với đèn đếm ngược. Hai vạch ở giữa bản đồ nối các khu phố với quảng trường. Giữ phím hoặc cần ảo theo hướng muốn đi, Tiểu Tuyết sẽ tự chỉnh bước khi hai vỉa hè lệch nhau. Bạn cũng có thể chạm vào vạch để băng qua đường.
 
-### Bốn khu phố
+### Bốn khu phố và quảng trường
 
 | Khu phố | Địa điểm |
 | --- | --- |
-| Trung tâm | Nhà, siêu thị, quán nước, bến xe, đường Nhân Dân, quán cà phê, mặt bằng, phố và nhà hàng |
+| Khu nhà | Nhà, siêu thị, quán nước, bến xe, đường Nhân Dân, quán cà phê, mặt bằng, phố và nhà hàng |
 | Phố Đông | Tiệm bánh, hiệu sách, tiệm hoa, tiệm quần áo, rạp phim, tiệm kem, tiệm xe đạp, cửa hàng thú cưng và điện tử |
 | Học khu | Trường học, thư viện, văn phòng phẩm, bưu điện, ngân hàng, phòng khám, nhạc cụ, công viên và cửa hàng thể thao |
 | Phố cổ | Tiệm bánh bao, nhà trọ, tiệm trà, quà lưu niệm, bảo tàng, gốm sứ, tiệm trái cây, nhà hát và tiệm kẹo |
+| Quảng trường | Cây thông Noel hoặc đài phun nước, hai vườn hoa và đường đi bộ nối hai phía thành phố |
 
-Bạn có thể ghé cả 27 điểm ngoài Trung tâm từ cấp 1. Ví dụ, chọn **Địa điểm → Phố Đông → Hiệu sách → Đi tới đây** rồi nhấn **Vào Hiệu sách**. Nghe câu tiếng Trung và chọn nghĩa của món đồ hoặc dịch vụ được nhắc đến. Trả lời đúng để ghi từ vào sổ và nhận XP một lần tại mỗi điểm trong ngày. Dấu ✓ đánh dấu nơi đã hoàn thành. Chọn **Điểm tiếp theo** để đến nơi chưa ghé. Mỗi điểm có ba câu luân phiên theo ngày. Đây là hoạt động luyện từ tại cửa, không trừ tiền trong ví.
+Từ cấp 1, bạn có thể ghé cả 27 điểm ở Phố Đông, Học khu và Phố cổ. Ví dụ, chọn **Địa điểm → Phố Đông → Hiệu sách → Đi tới đây** rồi nhấn **Vào Hiệu sách**. Nghe câu tiếng Trung và chọn nghĩa của món đồ hoặc dịch vụ được nhắc đến. Trả lời đúng để ghi từ vào sổ và nhận XP một lần tại mỗi điểm trong ngày. Dấu ✓ đánh dấu nơi đã hoàn thành. Chọn **Điểm tiếp theo** để đến nơi chưa ghé. Mỗi điểm có ba câu luân phiên theo ngày. Đây là hoạt động luyện từ tại cửa, không trừ tiền trong ví.
 
 ![Chọn một điểm ở Phố Đông](dodo-pho-dong.webp)
 
-Bản đồ DoDo rộng 3072 × 2048, ghép từ bốn khu 1536 × 1024. `districts.ts` nối các lối đi mới với khu trung tâm trong `cityMotion.ts`. Chạy `npm run test:game` sau khi đổi vị trí cửa hoặc người dân.
+Từ quán cà phê, đi sang phải theo vỉa hè để tới tiệm quần áo ở Phố Đông. Muốn xuống quảng trường, rẽ ở vạch qua đường giữa hai cửa hàng.
+
+![Mặt đường liên tục giữa quán cà phê và tiệm quần áo trong bản đồ mùa đông](dodo-pho-ca-phe.webp)
+
+Chọn **Vào thành phố → 🎄 Cây thông** để tới [quảng trường Giáng sinh](../public/game/dodo-plaza-winter.webp). Đến nơi, chạm **圣诞快乐！** để nghe lời chúc. Trong **Địa điểm → Quảng trường**, chạm **圣诞树** để nghe tên cây thông. Đổi mùa trong **Địa điểm → Giáng sinh** hoặc **Cài đặt → Giáng sinh**. Khi tắt, [quảng trường](../public/game/dodo-plaza.webp) có đài phun nước và thời tiết trở lại theo ngày trong game. Thiết bị ghi nhớ lựa chọn này.
+
+Bản đồ DoDo rộng 6144 × 6144. Mỗi khu và phần quảng trường chính rộng 3072 × 2048. Hai vườn ở hai bên rộng 1536 × 2048 mỗi vườn. `districts.ts` quản lý vị trí cửa, điểm qua đường và lối đi. `DistrictArt.tsx` hiển thị các lô nhà ở 80% kích thước cũ trong cả hai mùa và lát phần sân mở rộng bằng gạch của mỗi khu. Chạy `npm run test:game` sau khi đổi vị trí cửa hoặc cư dân. [Xem tài liệu bàn giao](../Game.md).
 
 ### Gặp Dodo và nhận nhiệm vụ
 
 [Dodo](dodo-truoc-cua.webp) là chú cú đội mũ tốt nghiệp, cầm sách đỏ, đứng bên trái cửa nhà Tiểu Tuyết. Chạm vào Dodo hoặc đến gần và nhấn **E**. Từ xa, mở **Địa điểm → Gặp Dodo · Trước cửa nhà** để tự đi tới. Đứng ngay trước cửa vẫn có thể nhấn **E** để vào nhà.
 
-Chọn một thẻ trong [bảng nhiệm vụ](dodo-nhiem-vu.webp) rồi bấm **Nhận nhiệm vụ**. Chạm vào dòng tiếng Trung để nghe. Ba nhóm đều tự chọn và có thể làm cùng lúc.
+Chọn **Câu chuyện** để bắt đầu [Chiếc bàn bên cửa sổ](dodo-nhiem-vu-1-10.md). Mỗi cấp có một nhiệm vụ chính gồm ba bước. Làm xong, quay lại gặp Dodo trước cửa nhà và chọn **Nhận thưởng**. Nhiệm vụ tiếp theo mở khi đã nhận thưởng và đủ cấp. Nếu còn thiếu XP, bạn có thể nhận việc hằng ngày, luyện từ tại các cửa tiệm hoặc đi làm.
+
+Ở nhiệm vụ đầu, chào bà Lâm, tìm tủ lạnh trong bếp rồi đến trước cửa quán cà phê. Chọn thẻ đang ghim để **Chỉ đường**. Khi có câu hỏi, chạm dòng chữ Hán để nghe lại hoặc bấm **Xem nghĩa**. Nếu chọn sai hai lần, game gợi ý đáp án. Bạn có thể tạm đóng bảng rồi trở lại câu hỏi từ bản đồ.
+
+**Sách đỏ** cho xem trước 10 trang, nghe lại hội thoại đã mở và xem kỷ niệm sau mỗi lần nhận thưởng. Loài hoa chọn ở cấp 4 xuất hiện trên bàn của bà Lâm ở cấp 10. Bạn vẫn có thể tự do khám phá sau khi nhận danh hiệu **Người giữ lời hứa**.
+
+Chọn **Hằng ngày** để xem [ba nhóm nhiệm vụ](dodo-nhiem-vu.webp). Bạn có thể nhận cùng lúc cả ba nhóm và nhiệm vụ chính. Tìm được một mục tiêu chung sẽ cập nhật cả hai tiến độ.
 
 | Nhóm | Cách thực hiện | Phần thưởng |
 | --- | --- | --- |

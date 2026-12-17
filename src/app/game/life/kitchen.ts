@@ -96,6 +96,31 @@ const freshArt: Grocery[] = [
   ['蜂蜜|Mật ong', 65, 7, '罐'],
   ['番茄酱|Sốt cà chua', 42, 7, '瓶'],
 ];
+// Keep additions after the original 83 tiles so existing daily prices are stable.
+// These illustrations are drawn in Pack, independently of the sprite sheets.
+const newStock: Grocery[] = [
+  ['玉米|Ngô', 26, 0, '根'],
+  ['茄子|Cà tím', 24, 0, '根'],
+  ['西兰花|Bông cải xanh', 39, 0, '棵'],
+  ['冰淇淋|Kem ốc quế', 45, 1, '支'],
+  ['奶粉|Sữa bột', 96, 1, '罐'],
+  ['饼干|Bánh quy', 36, 2, '包'],
+  ['吐司|Bánh mì lát', 42, 2, '袋'],
+  ['螃蟹|Cua', 89, 3, '只'],
+  ['鸡腿|Đùi gà', 59, 3, '只'],
+  ['西瓜汁|Nước ép dưa hấu', 50, 4, '杯'],
+  ['矿泉水|Nước khoáng', 18, 4, '瓶'],
+  ['樱桃|Anh đào', 12, 5, '颗'],
+  ['猕猴桃|Kiwi', 32, 5, '个'],
+  ['蓝莓|Việt quất', 45, 5, '盒'],
+  ['椰子|Dừa', 46, 5, '个'],
+  ['牛油果|Bơ', 41, 5, '个'],
+  ['石榴|Lựu', 38, 5, '个'],
+  ['雨伞|Ô che mưa', 95, 6, '把'],
+  ['口罩|Khẩu trang', 10, 6, '个'],
+  ['芥末|Mù tạt', 37, 7, '管'],
+];
+export const arrivals = newStock.map(([name]) => word(name).text);
 const catalog: Grocery[] = [
   ['西红柿|Cà chua', 25, 0, '个'],
   ['鸡蛋|Trứng', 15, 1, '个'],
@@ -123,6 +148,7 @@ const catalog: Grocery[] = [
   ...extraArt,
   ...pantryArt.slice(15),
   ...freshArt,
+  ...newStock,
 ];
 export const goods = Object.fromEntries(
   catalog.map(([name, price, section, unit], tile) => [
@@ -487,7 +513,17 @@ export function changeCart(g: Game, action: string, pay: (price: number) => void
   else delete g.cart[k];
   return true;
 }
-export function plan(g: Game, i: number) {
+export function drawFruitOrder(random: Pick<Game, 'seed'>, count: 3 | 6): Counts {
+  const fruit = [...stock[goods.苹果.section]];
+  const list: Counts = {};
+  for (let n = 0; n < count; n++) {
+    const [key] = fruit.splice(pick(random, fruit.length), 1);
+    list[key] = 1 + pick(random, 4);
+  }
+  return list;
+}
+
+export function plan(g: Game, i: number, fruitCount: 3 | 6 = 3) {
   const atEntrance = g.at === 'market' && (i === -1 || i === -2) && !g.recipe && !Object.keys(g.list).length;
   if ((!atEntrance && g.at !== 'home') || g.bill || g.queue.length || level(g) < 3 || g.today.shopping)
     return;
@@ -496,11 +532,7 @@ export function plan(g: Game, i: number) {
     g.list = {};
     g.recipe = '';
     if (g.marketTask === 'fruit') {
-      const fruit = [...stock[goods.苹果.section]];
-      for (let n = 0; n < 3; n++) {
-        const [key] = fruit.splice(pick(g, fruit.length), 1);
-        g.list[key] = 1 + pick(g, 4);
-      }
+      g.list = drawFruitOrder(g, fruitCount);
     } else {
       // Include mandatory toothpaste in one of the four aisles.
       const pool = stock.filter((items) => !g.bag.needPaste || !items.includes('牙膏'));

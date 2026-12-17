@@ -42,6 +42,76 @@
           "prompt": "你不说，我＿＿知道你在想什么。",
           "answer": "也",
           "meaningVi": "Bạn không nói tôi cũng biết bạn đang nghĩ gì."
+        },
+        "dialoguePractice": {
+          "page": "097",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "昨天你怎么没吃晚饭？",
+                  "pinyin": "Zuótiān nǐ zěnme méi chī wǎnfàn?",
+                  "vi": "Sao hôm qua bạn không ăn tối?"
+                },
+                {
+                  "zh": "我中午吃得太饱了，晚上_也不饿。",
+                  "pinyin": "Wǒ zhōngwǔ chī de tài bǎo le, wǎnshang ___ yě bú è.",
+                  "vi": "Trưa tôi ăn no quá, tối ___ cũng không đói."
+                }
+              ],
+              "accepted": [
+                [
+                  "不吃饭",
+                  "不吃",
+                  "不吃晚饭"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你不用查一下地址吗？",
+                  "pinyin": "Nǐ bú yòng chá yíxià dìzhǐ ma?",
+                  "vi": "Bạn không cần tra địa chỉ à?"
+                },
+                {
+                  "zh": "_，我上个月刚去过，还记得。",
+                  "pinyin": "___, wǒ shàng ge yuè gāng qù guo, hái jìde.",
+                  "vi": "___, tháng trước tôi vừa đến, vẫn nhớ mà."
+                }
+              ],
+              "accepted": [
+                [
+                  "不查也知道",
+                  "不查也行",
+                  "不查也可以",
+                  "不查也能找到"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你中午不休息一会儿吗？",
+                  "pinyin": "Nǐ zhōngwǔ bù xiūxi yíhuìr ma?",
+                  "vi": "Buổi trưa bạn không nghỉ một lát à?"
+                },
+                {
+                  "zh": "我早上喝了一杯咖啡，_。",
+                  "pinyin": "Wǒ zǎoshang hē le yì bēi kāfēi, ___.",
+                  "vi": "Sáng tôi đã uống một cốc cà phê, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "中午不睡也不困",
+                  "不休息也不困",
+                  "不睡觉也不困",
+                  "不休息也没关系"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Lý Văn nhớ loại sô cô la Gia Nguyệt từng để ý ở siêu thị. Món quà sinh nhật khiến cô cảm động và hai người nhắc lại chuyện quen nhau.",
@@ -183,6 +253,81 @@
           "prompt": "＿＿住得很远，我们还是常常见面。",
           "answer": "尽管",
           "meaningVi": "Dù ở xa nhau, chúng tôi vẫn thường gặp nhau."
+        },
+        "dialoguePractice": {
+          "page": "099",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "今天和老同学的聚餐怎么样？",
+                  "pinyin": "Jīntiān hé lǎo tóngxué de jùcān zěnmeyàng?",
+                  "vi": "Bữa ăn với bạn học cũ hôm nay thế nào?"
+                },
+                {
+                  "zh": "尽管很久没见了，_。",
+                  "pinyin": "Jǐnguǎn hěn jiǔ méi jiàn le, ___.",
+                  "vi": "Dù đã lâu không gặp, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "但是大家还是聊得很开心",
+                  "但是大家都很开心",
+                  "可是我们还是很亲切",
+                  "但是我们还是有说不完的话"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你们坐上飞机了吧？",
+                  "pinyin": "Nǐmen zuòshang fēijī le ba?",
+                  "vi": "Các bạn đã kịp lên máy bay rồi nhỉ?"
+                },
+                {
+                  "zh": "是的，_，但是我们最后还是坐上了飞机。",
+                  "pinyin": "Shì de, ___, dànshì wǒmen zuìhòu háishi zuòshang le fēijī.",
+                  "vi": "Đúng vậy, ___, nhưng cuối cùng chúng tôi vẫn lên được máy bay."
+                }
+              ],
+              "accepted": [
+                [
+                  "尽管路上堵车了",
+                  "尽管时间很紧",
+                  "尽管路上很堵",
+                  "尽管我们到得很晚"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你最后买那台电脑了吗？",
+                  "pinyin": "Nǐ zuìhòu mǎi nà tái diànnǎo le ma?",
+                  "vi": "Cuối cùng bạn đã mua chiếc máy tính ấy chưa?"
+                },
+                {
+                  "zh": "_，_。",
+                  "pinyin": "___, ___.",
+                  "vi": "___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "尽管价格有点儿高",
+                  "尽管那台电脑很贵",
+                  "尽管价格很高"
+                ],
+                [
+                  "可是我还是买了",
+                  "但是我还是买了",
+                  "可是我没买"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Nhất Tuyết và Lưu Minh vui vì Nhất Phi và Đồng Lạc hạnh phúc sau khi kết hôn. Họ mong hai người luôn thấu hiểu và ủng hộ nhau.",

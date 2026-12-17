@@ -7,19 +7,19 @@ import { cityArea, venues } from './districts';
 import { people, residentByKey } from './residents';
 export { people } from './residents';
 
-export const dodo = { x: 224, y: 299 };
-export const meetingPoint = { x: 263, y: 310 };
+export const dodo = { x: 456, y: 564 };
+export const meetingPoint = { x: 500, y: 570 };
 export const nearDodo = (p: Point) => distance(p, dodo) <= 51;
 
 // New tours cover the entire roster before repeating anyone. Preserve the
 // original 8- and 26-person rotations for previously accepted missions.
 const tour = [people[0], people[1], people[3], people[2], ...people.slice(4)];
 function neighbors(day: number, legacy: boolean, saved?: string[]) {
-  const keys = saved ?? [0, 1, 3].map(offset => String(people[(day - 1 + offset) % (legacy ? 8 : 26)].x));
+  const keys = saved ?? [0, 1, 3].map(offset => people[(day - 1 + offset) % (legacy ? 8 : 26)].key);
   return keys.map(key => ({ key, phrase: residentByKey.get(key)!.lines[0] }));
 }
 const dailyNeighbors = (day: number) =>
-  [0, 1, 2].map(offset => String(tour[((day - 1) * 3 + offset) % tour.length].x));
+  [0, 1, 2].map(offset => tour[((day - 1) * 3 + offset) % tour.length].key);
 const objects = new Map(furniture.flatMap(f => f.items.map(i => [i.phrase.text, i.phrase] as const)));
 const objectSets = [
   ['闹钟', '牙刷', '冰箱'], ['枕头', '手机', '碗'], ['台灯', '毛巾', '电视'],

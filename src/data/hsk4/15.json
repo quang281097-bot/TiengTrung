@@ -42,6 +42,77 @@
           "prompt": "那次面试后，我＿＿见过他。",
           "answer": "再也没",
           "meaningVi": "Sau lần phỏng vấn ấy tôi chưa từng gặp lại anh."
+        },
+        "dialoguePractice": {
+          "page": "052",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你和小王还有联系吗？",
+                  "pinyin": "Nǐ hé Xiǎo Wáng hái yǒu liánxì ma?",
+                  "vi": "Bạn và Tiểu Vương vẫn còn liên lạc chứ?"
+                },
+                {
+                  "zh": "毕业以后，_。",
+                  "pinyin": "Bìyè yǐhòu, ___.",
+                  "vi": "Sau khi tốt nghiệp, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "我们就再也没联系过",
+                  "我们再也没联系过",
+                  "我和他再也没联系了",
+                  "就再也没联系了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你以后千万要注意保护好眼睛。",
+                  "pinyin": "Nǐ yǐhòu qiānwàn yào zhùyì bǎohù hǎo yǎnjing.",
+                  "vi": "Sau này nhất định phải chú ý giữ gìn đôi mắt nhé."
+                },
+                {
+                  "zh": "知道了，我以后_。",
+                  "pinyin": "Zhīdào le, wǒ yǐhòu ___.",
+                  "vi": "Tôi biết rồi, sau này tôi ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "再也不躺着看手机了",
+                  "再也不熬夜了",
+                  "再也不躺着看书了",
+                  "再也不在车上看书了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你还常去太阳公园散步吗？",
+                  "pinyin": "Nǐ hái cháng qù Tàiyáng Gōngyuán sànbù ma?",
+                  "vi": "Bạn còn hay đến công viên Mặt Trời đi dạo không?"
+                },
+                {
+                  "zh": "搬家以后离公园太远了，_。",
+                  "pinyin": "Bānjiā yǐhòu lí gōngyuán tài yuǎn le, ___.",
+                  "vi": "Từ khi chuyển nhà, chỗ ở cách công viên xa quá, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "我再也没去过",
+                  "再也没去过了",
+                  "我再也没去过了",
+                  "再也没去过"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Lý Văn ứng tuyển vào công ty dược để có kinh nghiệm thực tập trước khi tốt nghiệp và đi xin việc.",
@@ -182,6 +253,77 @@
           "prompt": "今天的会议＿＿王经理主持。",
           "answer": "由",
           "meaningVi": "Cuộc họp hôm nay do giám đốc Vương chủ trì."
+        },
+        "dialoguePractice": {
+          "page": "054",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "这个工作是谁完成的？",
+                  "pinyin": "Zhège gōngzuò shì shéi wánchéng de?",
+                  "vi": "Ai đã hoàn thành công việc này?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "这个工作是由我们小组共同完成的",
+                  "是由小王完成的",
+                  "这个工作是由我完成的",
+                  "由我们完成的"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "这些节目是谁准备的？",
+                  "pinyin": "Zhèxiē jiémù shì shéi zhǔnbèi de?",
+                  "vi": "Ai đã chuẩn bị những tiết mục này?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "这些节目是由留学生们准备的",
+                  "是由同学们准备的",
+                  "这些节目是由我们准备的",
+                  "由学生们准备的"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "这期交流活动是谁举办的？",
+                  "pinyin": "Zhè qī jiāoliú huódòng shì shéi jǔbàn de?",
+                  "vi": "Ai đã tổ chức hoạt động giao lưu đợt này?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "这期交流活动是由北京大学举办的",
+                  "是由学校举办的",
+                  "这期交流活动是由我们学校举办的",
+                  "由我们学校举办的"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Lý Văn kể lại quy trình đăng ký trên mạng, thi viết kiến thức chuyên môn và phỏng vấn với người phụ trách bộ phận.",

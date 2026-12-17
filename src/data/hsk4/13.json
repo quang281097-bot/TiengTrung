@@ -41,6 +41,77 @@
           "prompt": "钥匙怎么找＿＿找不到。",
           "answer": "也",
           "meaningVi": "Tìm thế nào cũng không thấy chìa khóa."
+        },
+        "dialoguePractice": {
+          "page": "028",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "我一直想买这种茶，去店里买了几次，_。",
+                  "pinyin": "Wǒ yìzhí xiǎng mǎi zhè zhǒng chá, qù diàn li mǎi le jǐ cì, ___.",
+                  "vi": "Tôi vẫn muốn mua loại trà này, đã đến cửa hàng mấy lần, ___."
+                },
+                {
+                  "zh": "最近天热，买这种茶的人太多了。",
+                  "pinyin": "Zuìjìn tiān rè, mǎi zhè zhǒng chá de rén tài duō le.",
+                  "vi": "Dạo này trời nóng, nhiều người mua loại trà này lắm."
+                }
+              ],
+              "accepted": [
+                [
+                  "怎么也没买到",
+                  "怎么都没买到",
+                  "怎么也买不到",
+                  "怎么都买不到"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "我想了半天，_。",
+                  "pinyin": "Wǒ xiǎng le bàntiān, ___.",
+                  "vi": "Tôi đã nghĩ mãi, ___."
+                },
+                {
+                  "zh": "你们好长时间没见了，突然想不起来他叫什么也能理解。",
+                  "pinyin": "Nǐmen hǎo cháng shíjiān méi jiàn le, tūrán xiǎng bu qǐlai tā jiào shénme yě néng lǐjiě.",
+                  "vi": "Hai người lâu lắm rồi không gặp nhau, nhất thời không nhớ tên anh ấy cũng dễ hiểu."
+                }
+              ],
+              "accepted": [
+                [
+                  "怎么也想不起来他叫什么名字",
+                  "怎么也想不起来他叫什么",
+                  "怎么都想不起来他叫什么名字",
+                  "怎么也没想起来他叫什么"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "这道题太难了，我做了好久，_。",
+                  "pinyin": "Zhè dào tí tài nán le, wǒ zuò le hǎojiǔ, ___.",
+                  "vi": "Bài này khó quá, tôi làm rất lâu rồi, ___."
+                },
+                {
+                  "zh": "是吗？我来试试，看能不能做出来。",
+                  "pinyin": "Shì ma? Wǒ lái shìshi, kàn néng bu néng zuò chūlai.",
+                  "vi": "Thế à? Để tôi thử xem có làm được không."
+                }
+              ],
+              "accepted": [
+                [
+                  "怎么都做不出来",
+                  "怎么也做不出来",
+                  "怎么都没做出来",
+                  "怎么也没做出来"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Tiểu Minh cùng bố mẹ đến Công viên Động vật hoang dã Bắc Kinh. Bố mẹ nhắc em giữ an toàn và đi sát gia đình trong ngày lễ đông người.",
@@ -205,6 +276,76 @@
           "prompt": "月饼一年＿＿一年贵。",
           "answer": "比",
           "meaningVi": "Bánh trung thu mỗi năm một đắt."
+        },
+        "dialoguePractice": {
+          "page": "030",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "这儿的衣服怎么样？",
+                  "pinyin": "Zhèr de yīfu zěnmeyàng?",
+                  "vi": "Quần áo ở đây thế nào?"
+                },
+                {
+                  "zh": "很不错，可以说，_漂亮。",
+                  "pinyin": "Hěn búcuò, kěyǐ shuō, ___ piàoliang.",
+                  "vi": "Đẹp lắm, có thể nói là ___ đẹp."
+                }
+              ],
+              "accepted": [
+                [
+                  "一件比一件",
+                  "这里的衣服一件比一件",
+                  "衣服一件比一件"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你那里的天气怎么样？",
+                  "pinyin": "Nǐ nàli de tiānqì zěnmeyàng?",
+                  "vi": "Thời tiết chỗ bạn thế nào?"
+                },
+                {
+                  "zh": "现在进入冬天了，_。",
+                  "pinyin": "Xiànzài jìnrù dōngtiān le, ___.",
+                  "vi": "Giờ đã vào đông rồi, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "一天比一天冷",
+                  "天气一天比一天冷",
+                  "一天比一天冷了",
+                  "天气一天比一天冷了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "他们中文学得怎么样？",
+                  "pinyin": "Tāmen Zhōngwén xué de zěnmeyàng?",
+                  "vi": "Họ học tiếng Trung thế nào?"
+                },
+                {
+                  "zh": "不错，感觉_。",
+                  "pinyin": "Búcuò, gǎnjué ___.",
+                  "vi": "Khá lắm, tôi thấy ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "一个比一个说得好",
+                  "一个比一个好",
+                  "一个比一个学得好",
+                  "一个比一个努力"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Các bạn cùng thưởng trà và bánh Trung thu. Lý Văn vắng mặt vì ngày lễ trùng với sinh nhật ông nội.",

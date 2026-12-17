@@ -47,8 +47,11 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea) {
     function advance(now: number) {
       raf = 0;
       const goal = c.pose.route.at(-1);
-      const running = goal && area.bounds.width > mapSize.width && distance(c.pose.p, goal) > 320;
-      let remaining = Math.min(0.06, Math.max(0, (now - last) / 1000)) * velocity * (running ? 1.8 : 1);
+      const outside = area.bounds.width > mapSize.width;
+      const gapToEnd = goal && outside ? distance(c.pose.p, goal) : 0;
+      // Long trips accelerate, then slow down for the last few steps.
+      const pace = outside ? Math.min(3.8, 1.35 + gapToEnd / 620) : 1;
+      let remaining = Math.min(0.06, Math.max(0, (now - last) / 1000)) * velocity * pace;
       last = now;
       const prev = c.pose;
       let { p, route } = prev;
@@ -104,7 +107,8 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea) {
       } else raf = requestAnimationFrame(advance);
     };
     function key(e: KeyboardEvent) {
-      const raw = e.key.toLowerCase();
+      // Vietnamese IMEs can report "Process" instead of the held WASD key.
+      const raw = /^Key[WASD]$/.test(e.code) ? e.code.slice(3).toLowerCase() : e.key.toLowerCase();
       return aliases[raw] || raw;
     }
     function down(e: KeyboardEvent) {

@@ -41,6 +41,74 @@
           "prompt": "她在管理＿＿很有经验。",
           "answer": "方面",
           "meaningVi": "Cô ấy rất có kinh nghiệm về quản lý."
+        },
+        "dialoguePractice": {
+          "page": "073",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你建议我去医院的国际部看病吗？",
+                  "pinyin": "Nǐ jiànyì wǒ qù yīyuàn de guójìbù kànbìng ma?",
+                  "vi": "Bạn có khuyên tôi đến khoa quốc tế của bệnh viện để khám không?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "建议你去，国际部在语言服务方面做得很好",
+                  "建议，国际部在服务方面做得很好",
+                  "建议，那儿在语言方面更方便"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "为什么现在很多人都喜欢骑电动车？",
+                  "pinyin": "Wèishénme xiànzài hěn duō rén dōu xǐhuan qí diàndòngchē?",
+                  "vi": "Vì sao bây giờ nhiều người thích đi xe điện?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "因为在节省时间方面，骑电动车有一定的优势",
+                  "在交通方面，骑电动车更方便",
+                  "因为骑电动车在节省时间方面有优势"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "老师，我儿子最近在学校的表现怎么样？",
+                  "pinyin": "Lǎoshī, wǒ érzi zuìjìn zài xuéxiào de biǎoxiàn zěnmeyàng?",
+                  "vi": "Thưa thầy, dạo này con trai tôi ở trường thế nào?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "他在学习方面进步很大",
+                  "他在学习方面表现得很好",
+                  "他在学习方面有了很大的进步"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Nhất Tuyết góp ý bổ sung cửa hàng trực tuyến vào kế hoạch khảo sát và nhắc đồng nghiệp tìm hiểu kỹ suy nghĩ thực sự của khách hàng.",
@@ -192,6 +260,90 @@
           "prompt": "＿＿大家都同意了，就开始吧。",
           "answer": "既然",
           "meaningVi": "Mọi người đã đồng ý cả rồi thì bắt đầu thôi."
+        },
+        "dialoguePractice": {
+          "page": "075",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "老师，我有点儿不舒服。",
+                  "pinyin": "Lǎoshī, wǒ yǒudiǎnr bù shūfu.",
+                  "vi": "Thưa thầy, em thấy hơi khó chịu."
+                },
+                {
+                  "zh": "_，_。",
+                  "pinyin": "___, ___.",
+                  "vi": "___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "既然你不舒服",
+                  "既然你有点儿不舒服",
+                  "既然身体不舒服"
+                ],
+                [
+                  "就先回家休息吧",
+                  "就回家休息吧",
+                  "你就先回家吧",
+                  "就去医院看看吧"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "外面下雨了，咱们还出去吗？",
+                  "pinyin": "Wàimian xiàyǔ le, zánmen hái chūqu ma?",
+                  "vi": "Ngoài trời mưa rồi, mình còn đi ra ngoài không?"
+                },
+                {
+                  "zh": "_，_。",
+                  "pinyin": "___, ___.",
+                  "vi": "___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "既然下雨了",
+                  "既然外面下雨了"
+                ],
+                [
+                  "咱们就在家看电影吧",
+                  "就不出去了",
+                  "咱们就不出去了",
+                  "我们就不出去了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "我觉得这个工作没什么发展机会。",
+                  "pinyin": "Wǒ juéde zhège gōngzuò méi shénme fāzhǎn jīhuì.",
+                  "vi": "Tôi thấy công việc này chẳng có cơ hội phát triển gì."
+                },
+                {
+                  "zh": "_，_。",
+                  "pinyin": "___, ___.",
+                  "vi": "___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "既然你这么想",
+                  "既然你觉得没有发展机会",
+                  "既然没什么发展机会"
+                ],
+                [
+                  "就试着找份新工作吧",
+                  "就换个工作吧",
+                  "你就换份工作吧"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Một đồng nghiệp sắp đi Thượng Hải bốn ngày. Đồng Lạc khuyên cô chuẩn bị trước câu hỏi và sắp xếp thời gian để thu thập thông tin hữu ích.",
@@ -200,7 +352,13 @@
           "speaker": "同事",
           "hanzi": "杨哥，经理让我下周去上海出差，做市场调查，你有这方面的经验吗？",
           "pinyin": "Yáng gē， jīng lǐ ràng wǒ xià zhōu qù shàng hǎi chū chāi， zuò shì chǎng diào chá， ní yǒu zhè fāng miàn de jīng yàn ma？",
-          "meaningVi": "Anh Dương, quản lý bảo em tuần sau đi công tác ở Thượng Hải để khảo sát thị trường. Anh có kinh nghiệm về việc này không?"
+          "meaningVi": "Anh Dương, quản lý bảo em tuần sau đi công tác ở Thượng Hải để khảo sát thị trường. Anh có kinh nghiệm về việc này không?",
+          "xiaoyuTip": {
+            "page": 74,
+            "hanzi": "同事之间可以叫“杨哥”，正式场合常用“经理”“主管”等职务称呼。",
+            "pinyin": "Tóngshì zhījiān kěyǐ jiào “Yáng gē”, zhèngshì chǎnghé cháng yòng “jīnglǐ”, “zhǔguǎn” děng zhíwù chēnghu.",
+            "meaningVi": "Tùy tuổi tác, mức độ thân thiết và hoàn cảnh, đồng nghiệp có thể gọi thẳng tên hoặc thêm 哥, 姐 sau họ, như 杨哥 (anh Dương). Khi cần trang trọng, người ta thường dùng chức danh như 经理 (giám đốc) hay 主管 (quản lý)."
+          }
         },
         {
           "speaker": "杨同乐",
@@ -230,7 +388,13 @@
           "speaker": "杨同乐",
           "hanzi": "很好，既然出差时间不长，就要安排好时间，多获得有用的信息。",
           "pinyin": "Hén hǎo， jì rán chū chāi shí jiān bù cháng， jiù yào ān pái hǎo shí jiān， duō huò dé yǒu yòng de xìn xī。",
-          "meaningVi": "Tốt lắm. Đã biết thời gian công tác không dài thì phải sắp xếp cho hợp lý để thu được nhiều thông tin hữu ích."
+          "meaningVi": "Tốt lắm. Đã biết thời gian công tác không dài thì phải sắp xếp cho hợp lý để thu được nhiều thông tin hữu ích.",
+          "xiaoyuTip": {
+            "page": 75,
+            "hanzi": "杨同乐提了什么建议？这里的“提”就是“提出”。",
+            "pinyin": "Yáng Tónglè tí le shénme jiànyì? Zhèlǐ de “tí” jiù shì “tíchū”.",
+            "meaningVi": "Câu hỏi sau bài là “Dương Đồng Lạc đã đưa ra lời khuyên gì?”. Trong 提建议, 提 có nghĩa là “đưa ra, đề xuất”."
+          }
         }
       ],
       "words": [
@@ -340,7 +504,13 @@
         {
           "hanzi": "拿和客户交流来说，虽然她能把产品的优缺点说得很清楚，但实际效果并不理想。",
           "pinyin": "Ná hé kè hù jiāo liú lái shuō， suī rán tā néng bá chán pǐn de yōu quē diǎn shuō dé hěn qīng chǔ， dàn shí jì xiào guǒ bìng bù lí xiǎng。",
-          "meaningVi": "Lấy việc trao đổi với khách hàng làm ví dụ, tuy cô có thể trình bày rất rõ ưu và nhược điểm của sản phẩm, hiệu quả thực tế vẫn không như mong muốn."
+          "meaningVi": "Lấy việc trao đổi với khách hàng làm ví dụ, tuy cô có thể trình bày rất rõ ưu và nhược điểm của sản phẩm, hiệu quả thực tế vẫn không như mong muốn.",
+          "xiaoyuTip": {
+            "page": 76,
+            "hanzi": "“优缺点”是“优点和缺点”的缩写。",
+            "pinyin": "“Yōuquēdiǎn” shì “yōudiǎn hé quēdiǎn” de suōxiě.",
+            "meaningVi": "优缺点 là cách nói gọn của 优点和缺点, nghĩa là “ưu điểm và nhược điểm”. Ở đây cô đồng nghiệp đang giới thiệu cả điểm mạnh lẫn điểm yếu của sản phẩm."
+          }
         },
         {
           "hanzi": "杨同乐告诉她，这是因为她介绍的方式都一样。",

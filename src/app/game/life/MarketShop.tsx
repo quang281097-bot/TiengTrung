@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../story';
-import { cost, dishes, goods, missing, quantities, sections, stock, unitPrice } from './kitchen';
+import { arrivals, cost, dishes, goods, missing, quantities, sections, stock, unitPrice } from './kitchen';
 import { level, money, skill, word, type Counts, type Game } from './model';
 import { Product } from './Product';
 import { total } from './wallet';
@@ -20,6 +20,12 @@ type Props = {
 
 const recipes = dishes.map(([k, name, ingredients]) => ({ ...word(name), k, ingredients }));
 const catalog = Object.fromEntries(Object.values(goods).map(({ name }) => [word(name).text, word(name)]));
+const newShelf = -2;
+const aisles = [word('新品|Hàng mới'), ...sections.map(word)];
+const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g, '').replace(/đ/g, 'd');
+const searchIndex = Object.values(catalog).map(item => ({
+  key: item.text, terms: normalize([item.text, item.pinyin, item.vi].join('|')),
+}));
 
 export function shoppingNeeds(g: Game, dish: string) {
   const d = recipes.find((r) => r.text === dish);
@@ -60,7 +66,11 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
   const price = cost(g.cart, g);
   const balance = total(g.wallet);
   const review = shelf === -1;
-  const section = shelf !== undefined && !review ? word(sections[shelf]) : null;
+  const [query, setQuery] = useState('');
+  const term = normalize(query);
+  const section = shelf === newShelf ? aisles[0] : shelf !== undefined && !review ? aisles[shelf + 1] : null;
+  const products = term ? searchIndex.filter(item => item.terms.includes(term)).map(item => item.key)
+    : shelf === newShelf ? arrivals : shelf !== undefined && !review ? stock[shelf] : [];
   const available = recipes.filter((r) => r.k <= skill(g.cooking) && !g.today.cooking && level(g) >= 4);
   const ready = available.filter((r) => !Object.keys(missing(g, r.ingredients, g.cart)).length);
   const suggested = ready.find((r) => Object.keys(r.ingredients).some((k) => g.cart[k]));
@@ -74,6 +84,7 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
         ? 'Chưa đủ nguyên liệu hoặc đồ cần mua'
         : '';
   useEffect(() => {
+    setQuery('');
     if (shelf === undefined) return;
     const dialog = ref.current!;
     dialog.showModal();
@@ -132,6 +143,9 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
         <span lang="zh-CN">购物车</span> Giỏ hàng <b>{count} món</b>
       </div>
       <div className={m.basket}>
+        <button type="button" className={m.arrivals} onClick={() => browse(newShelf)}>
+          <Product name="樱桃" /> {arrivals.length} món mới · {searchIndex.length} mặt hàng <Icon name="arrow-right" size={16} />
+        </button>
         {count ? (
           <div className={m.preview}>{lines(false)}</div>
         ) : (
@@ -176,8 +190,26 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
               <p>Mỗi ngày thanh toán một lần. Về nhà, mở Túi đi chợ để cất thực phẩm vào tủ lạnh.</p>
             </div>
           ) : (
+            <>
+            <div className={m.aisles}>
+              <div role="group" aria-label="Đổi quầy">
+                {aisles.map((item, i) => {
+                  const index = i ? i - 1 : newShelf;
+                  return <button type="button" key={item.text} aria-pressed={!term && shelf === index}
+                    onClick={() => { setQuery(''); browse(index); }}>
+                    {item.vi} <small>{(i ? stock[index] : arrivals).length}</small>
+                  </button>;
+                })}
+              </div>
+              <label>
+                <input type="search" value={query} onChange={e => setQuery(e.target.value)}
+                  aria-label="Tìm hàng ở tất cả quầy" placeholder="Tìm ở mọi quầy · Táo, pingguo, 苹果…" />
+                <span role="status">{products.length} món</span>
+              </label>
+            </div>
+            {!products.length && <p className={m.empty}>Chưa tìm thấy món này. Thử tên tiếng Việt hoặc pinyin nhé.</p>}
             <div className={m.products}>
-              {stock[shelf].map((k) => {
+              {products.map((k) => {
                 const item = catalog[k];
                 return (
                   <article key={k} data-chosen={!!g.cart[k]} data-needed={!!needs[k]}>
@@ -188,6 +220,7 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
                       </strong>
                       <small>{item.pinyin}</small>
                       <span>{item.vi}</span>
+                      {(term || shelf === newShelf) && <small>{aisles[goods[k].section + 1].vi}</small>}
                       <b>
                         {money(unitPrice(k, g))} / {goods[k].unit}
                       </b>
@@ -198,6 +231,7 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
                 );
               })}
             </div>
+            </>
           )}
           <footer className={m.shopFoot}>
             <strong aria-live="polite">

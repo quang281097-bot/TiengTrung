@@ -23,6 +23,9 @@ export function WalkView({
   overview,
   walkTo,
   scenery,
+  backdrop,
+  shortcut,
+  panorama = 0,
   children,
 }: {
   walk: ReturnType<typeof useMapWalk>;
@@ -35,6 +38,9 @@ export function WalkView({
   overview: () => void;
   walkTo: (p: Point) => void;
   scenery: ReactNode;
+  backdrop?: ReactNode;
+  shortcut?: ReactNode;
+  panorama?: number;
   children: ReactNode;
 }) {
   const world = useRef<HTMLDivElement>(null);
@@ -46,7 +52,9 @@ export function WalkView({
   const dx = inspecting ? (inspecting[0] + inspecting[2]) / 2 - p.x : 0;
   const dy = inspecting ? (inspecting[1] + inspecting[3]) / 2 - p.y : 0;
   const facing = inspecting ? (Math.abs(dx) > 48 ? 1 : dy > 0 ? 2 : 0) : row;
-  const frame = house ? Math.max(size.w / 1280, size.h / 920) : Math.max(size.w / 850, size.h / 680);
+  const street = Math.max(size.w / 1550, size.h / 945);
+  const wide = Math.min(street, size.h / 1820, size.w / 930);
+  const frame = house ? Math.max(size.w / 1280, size.h / 920) : street + (wide - street) * panorama;
   // Allow space on both sides for the player and the highlighted object at high zoom.
   const fit = inspecting ? size.w / (Math.abs(dx) + 112) : Infinity;
   const scale = Math.max(
@@ -102,6 +110,7 @@ export function WalkView({
           walkTo({ x: (e.clientX - r.left) / scale, y: (e.clientY - r.top) / scale });
         }}
       >
+        {backdrop}
         {goal && (
           <svg className={c.track} viewBox={'0 0 ' + town.width + ' ' + town.height} aria-hidden>
             <polyline points={[p, ...route].map((q) => q.x + ',' + q.y).join(' ')} />
@@ -131,6 +140,7 @@ export function WalkView({
           aria-label={house ? 'Mở sơ đồ nhà' : 'Mở bản đồ toàn thành phố'}
           onClick={overview}
         >
+          {backdrop}
           <span style={perc(p, town)} />
           {goal && <i style={perc(goal, town)} />}
           <b>
@@ -155,6 +165,7 @@ export function WalkView({
             −
           </button>
         </div>
+        {shortcut}
       </aside>
 
       <div className={c.pad} aria-label="Cần di chuyển" {...pad}>

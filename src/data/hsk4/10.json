@@ -41,6 +41,77 @@
           "prompt": "外面这么冷，今天说什么也＿＿穿厚一点儿。",
           "answer": "得",
           "meaningVi": "Ngoài trời lạnh thế này, hôm nay kiểu gì cũng phải mặc dày một chút."
+        },
+        "dialoguePractice": {
+          "page": "109",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你要出去跑步吗？",
+                  "pinyin": "Nǐ yào chūqu pǎobù ma?",
+                  "vi": "Bạn định ra ngoài chạy bộ à?"
+                },
+                {
+                  "zh": "是的，我已经好几天没运动了，今天_。",
+                  "pinyin": "Shì de, wǒ yǐjīng hǎo jǐ tiān méi yùndòng le, jīntiān ___.",
+                  "vi": "Đúng vậy, mấy hôm rồi tôi chưa vận động, hôm nay ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "说什么也得出去跑跑",
+                  "说什么也得去跑步",
+                  "怎么也得出去跑步",
+                  "说什么也得运动一下"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "我这个蛋糕做得不好吃，你别吃了。",
+                  "pinyin": "Wǒ zhège dàngāo zuò de bù hǎochī, nǐ bié chī le.",
+                  "vi": "Cái bánh này tôi làm không ngon, bạn đừng ăn nữa."
+                },
+                {
+                  "zh": "那怎么行？这是你专门为我做的，_。",
+                  "pinyin": "Nà zěnme xíng? Zhè shì nǐ zhuānmén wèi wǒ zuò de, ___.",
+                  "vi": "Sao thế được? Bạn đặc biệt làm cho tôi mà, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "我怎么也得尝一尝",
+                  "我说什么也得尝尝",
+                  "说什么也得吃一口",
+                  "我怎么着也得吃一点儿"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "火车票和飞机票都卖完了，我们只能坐汽车回家过年了。",
+                  "pinyin": "Huǒchēpiào hé fēijīpiào dōu màiwán le, wǒmen zhǐ néng zuò qìchē huí jiā guònián le.",
+                  "vi": "Vé tàu và máy bay đều bán hết rồi, chúng ta chỉ còn cách đi ô tô về quê ăn Tết."
+                },
+                {
+                  "zh": "那也行。我们平时没时间，过年_。",
+                  "pinyin": "Nà yě xíng. Wǒmen píngshí méi shíjiān, guònián ___.",
+                  "vi": "Thế cũng được. Bình thường chúng ta không có thời gian, Tết thì ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "说什么也得回家看看父母",
+                  "怎么也得回家",
+                  "说什么也得回家",
+                  "怎么着也得回去看看"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Lưu Minh kể chuyện một chàng trai từ Quảng Châu đến Cáp Nhĩ Tân gặp nhiệt độ âm 29 độ. Hai vợ chồng nhắc đến chuyện xem dự báo và mặc đủ ấm.",
@@ -181,6 +252,76 @@
           "prompt": "别着急，我们＿＿时间。",
           "answer": "有的是",
           "meaningVi": "Đừng vội, chúng ta còn khối thời gian."
+        },
+        "dialoguePractice": {
+          "page": "111–112",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "今天上午你能陪孩子出去玩吗？",
+                  "pinyin": "Jīntiān shàngwǔ nǐ néng péi háizi chūqu wán ma?",
+                  "vi": "Sáng nay bạn đưa con ra ngoài chơi được không?"
+                },
+                {
+                  "zh": "没问题，我_。",
+                  "pinyin": "Méi wèntí, wǒ ___.",
+                  "vi": "Không vấn đề gì, tôi ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "有的是时间",
+                  "今天有的是时间",
+                  "有的是空儿"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "我的房子都一个多月了还没租出去呢。",
+                  "pinyin": "Wǒ de fángzi dōu yí ge duō yuè le hái méi zū chūqu ne.",
+                  "vi": "Nhà tôi đã hơn một tháng mà vẫn chưa cho thuê được."
+                },
+                {
+                  "zh": "别急，你的房子位置好，一定_。",
+                  "pinyin": "Bié jí, nǐ de fángzi wèizhi hǎo, yídìng ___.",
+                  "vi": "Đừng lo, nhà bạn ở vị trí đẹp, chắc chắn ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "有的是人想租",
+                  "有的是人租",
+                  "有的是人愿意租",
+                  "有的是人来租"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "我这次没有申请到出国交流的机会。",
+                  "pinyin": "Wǒ zhè cì méiyǒu shēnqǐng dào chūguó jiāoliú de jīhuì.",
+                  "vi": "Lần này tôi không xin được suất đi trao đổi ở nước ngoài."
+                },
+                {
+                  "zh": "没事，_。",
+                  "pinyin": "Méi shì, ___.",
+                  "vi": "Không sao, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "以后有的是机会",
+                  "机会有的是",
+                  "以后有的是这样的机会",
+                  "将来有的是机会"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Thiên Trung muốn ngắm tuyết ở Cáp Nhĩ Tân, còn Gia Nguyệt muốn đến Quảng Châu ngắm hoa trong kỳ nghỉ đông.",

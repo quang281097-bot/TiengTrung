@@ -7,6 +7,7 @@ import { canPay, deposit, settle, validTray } from '../life/payment';
 import { checkoutSign, cost, eat, goods, orderLine, quantities, recipe, sections } from '../life/kitchen';
 import { finishShift, shiftTime } from '../life/career';
 import { customerName, menuItems, tipSeconds } from '../life/counter';
+import { itemDescription, shoppingRequest } from './fruitOrder';
 
 type Interaction = 'breakfast' | 'cook' | 'basket' | 'quantity' | 'checkout' | 'cash' | 'refund'
   | 'customer' | 'apology' | 'register' | 'review' | 'exam';
@@ -68,15 +69,15 @@ export function market(g: Game) {
     return;
   }
   const first = pending[0];
-  const list = pending.map(k => orderLine(k, g.list[k])).join('、');
-  select(g, 'basket', '请买' + list + '。|Tự tìm hàng trên kệ.',
+  const request = shoppingRequest(g.list, pending);
+  select(g, 'basket', request.text + '|' + request.vi,
     [goods[first].name, ...Object.keys(goods).filter(k => k !== first).map(k => goods[k].name)],
     { room: 'market', type: 'hunt', value: first, xp: 120 });
 }
 
 function quantity(g: Game, k: string) {
   const { unit, section } = goods[k];
-  select(g, 'quantity', '请拿' + orderLine(k, g.list[k]) + '。|Lấy đúng số lượng.',
+  select(g, 'quantity', '请拿' + orderLine(k, g.list[k]) + '。|Lấy ' + itemDescription(k, g.list[k]) + '.',
     [orderLine(k, g.list[k]).slice(0, -k.length) + '|' + g.list[k],
      ...quantities.map((v, i) => v + unit + '|' + (i + 1))],
     { room: 'market', shelf: section, value: k, type: 'quantity', effect: 'cart' });
@@ -176,10 +177,11 @@ function serve(g: Game, elapsed: number, a: Game['attempt']) {
 
 export function review(g: Game, exam = false, previous: string[] = []) {
   const known = Object.values(g.words).filter(e => e.term.vi && e.term.text.length < 25);
-  const pool = known.filter(e => (exam || e.last === g.day - 1) && !previous.includes(e.term.text));
+  const pool = known.filter(e => (exam || e.due <= g.day) && !previous.includes(e.term.text));
   const target = exam ? 2 * g.career : 3;
   if (pool.length && previous.length < target && known.length >= 2) {
-    const term = pool[pick(g, pool.length)].term;
+    const term = exam ? pool[pick(g, pool.length)].term
+      : pool.sort((a, b) => b.wrong - a.wrong || a.due - b.due)[0].term;
     const others = known.filter(e => e.term.vi !== term.vi).map(e => e.term);
     if (others.length) {
       select(g, exam ? 'exam' : 'review', '怎么说？|“' + term.vi + '” trong tiếng Trung là gì?',
@@ -245,7 +247,8 @@ export function interact(g: Game, key: string, elapsed: number) {
     kind === 'basket' ? !!g.list[key] : s.free || s.answer === key;
   if (!valid || timeout) {
     miss(g, s, key, elapsed);
-    if (kind === 'basket' && choice) g.feedback = choice.text + ' · ' + choice.vi + ' · Tìm lại nhé!';
+    if (kind === 'basket' && choice) g.feedback = choice.text + ' · ' + choice.vi + ' · Thử tìm ' + s.value + ' nhé!';
+    if (kind === 'quantity' && choice) g.feedback = s.answer + '，不是' + key + '。 ' + s.prompt.vi;
     if (kind === 'cash') g.feedback = 'Chưa đủ tiền.';
     if (kind === 'register') g.feedback = 'Hãy đếm lại tiền thối.';
     if (kind === 'customer') {

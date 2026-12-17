@@ -42,6 +42,83 @@
           "prompt": "＿＿你不想去看看长城吗？",
           "answer": "难道",
           "meaningVi": "Chẳng lẽ bạn không muốn đi xem Vạn Lý Trường Thành sao?"
+        },
+        "dialoguePractice": {
+          "page": "114",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你应该向她道歉。",
+                  "pinyin": "Nǐ yīnggāi xiàng tā dàoqiàn.",
+                  "vi": "Bạn nên xin lỗi cô ấy."
+                },
+                {
+                  "zh": "为什么要道歉？_？",
+                  "pinyin": "Wèishénme yào dàoqiàn? ___?",
+                  "vi": "Tại sao phải xin lỗi? ___?"
+                }
+              ],
+              "accepted": [
+                [
+                  "难道我做错了吗",
+                  "难道是我的错吗",
+                  "难道我错了吗",
+                  "难道我说错了吗"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "这个东西不是你的。",
+                  "pinyin": "Zhège dōngxi bú shì nǐ de.",
+                  "vi": "Thứ này không phải của bạn."
+                },
+                {
+                  "zh": "_？它就是我的。",
+                  "pinyin": "___? Tā jiù shì wǒ de.",
+                  "vi": "___? Nó đúng là của tôi mà."
+                }
+              ],
+              "accepted": [
+                [
+                  "难道你比我还清楚吗",
+                  "难道是你的吗",
+                  "难道不是我的吗",
+                  "难道我还不知道吗"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "他为什么不在？_？",
+                  "pinyin": "Tā wèishénme bú zài? ___?",
+                  "vi": "Sao anh ấy không có ở đây? ___?"
+                },
+                {
+                  "zh": "对，_。",
+                  "pinyin": "Duì, ___.",
+                  "vi": "Đúng vậy, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "难道他已经走了",
+                  "难道他已经回家了",
+                  "难道他走了吗",
+                  "难道他回去了"
+                ],
+                [
+                  "他刚走",
+                  "他已经走了",
+                  "他回家了",
+                  "他刚回去"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Các bạn lên tàu đi Hàng Châu, định ngắm Tây Hồ vào buổi tối rồi đến Tô Châu thăm các khu vườn nổi tiếng.",
@@ -207,6 +284,83 @@
           "prompt": "这么美的风景，＿＿不喜欢呢？",
           "answer": "谁",
           "meaningVi": "Cảnh đẹp thế này, ai mà không thích?"
+        },
+        "dialoguePractice": {
+          "page": "116",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你看看，是不是出错了？",
+                  "pinyin": "Nǐ kànkan, shì bu shì chū cuò le?",
+                  "vi": "Bạn xem thử, có sai sót gì không?"
+                },
+                {
+                  "zh": "我已经检查好几遍了，_？",
+                  "pinyin": "Wǒ yǐjīng jiǎnchá hǎo jǐ biàn le, ___?",
+                  "vi": "Tôi đã kiểm tra mấy lần rồi, ___?"
+                }
+              ],
+              "accepted": [
+                [
+                  "怎么会出错呢",
+                  "怎么会出错",
+                  "哪儿会出错呢",
+                  "怎么可能出错呢"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你头发也不长，别理发了。",
+                  "pinyin": "Nǐ tóufa yě bù cháng, bié lǐfà le.",
+                  "vi": "Tóc bạn có dài đâu, đừng cắt nữa."
+                },
+                {
+                  "zh": "_？_。",
+                  "pinyin": "___? ___.",
+                  "vi": "___? ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "谁说不长",
+                  "谁说我的头发不长",
+                  "怎么不长呢",
+                  "哪里不长了"
+                ],
+                [
+                  "都快遮住眼睛了",
+                  "都这么长了",
+                  "都快到肩膀了",
+                  "我觉得太长了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "_？这片树林里有熊，你们不能去！",
+                  "pinyin": "___? Zhè piàn shùlín li yǒu xióng, nǐmen bù néng qù!",
+                  "vi": "___? Trong rừng này có gấu, các bạn không được đi!"
+                },
+                {
+                  "zh": "没关系，我们会非常小心的。",
+                  "pinyin": "Méi guānxi, wǒmen huì fēicháng xiǎoxīn de.",
+                  "vi": "Không sao, chúng tôi sẽ hết sức cẩn thận."
+                }
+              ],
+              "accepted": [
+                [
+                  "你们怎么能去那儿呢",
+                  "你们怎么能去呢",
+                  "你们怎么能去那里呢",
+                  "你们怎么能去这么危险的地方"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Trong lúc đợi lên máy bay, cả nhóm trò chuyện về sách, lịch sử và thơ Đường. Họ sẽ chuyển chuyến ở Tây An để đi dự Tết té nước.",
@@ -579,7 +733,13 @@
         {
           "hanzi": "安妮喜欢唐诗，就来到了西安，在那里遇到身穿唐装的“对诗人”，对诗人说上句，游客就能流利地说出下句。",
           "pinyin": "Ān nī xǐ huan táng shī， jiù lái dào le Xī ān， zài nà lǐ yù dào shēn chuān táng zhuāng de “duì shī rén”， duì shī rén shuō shàng jù， yóu kè jiù néng liú lì dì shuō chū xià jù。",
-          "meaningVi": "An Ni thích thơ Đường nên đến Tây An. Ở đó cô gặp những người đối thơ mặc trang phục thời Đường. Họ đọc câu trên, du khách liền đọc trôi chảy câu dưới."
+          "meaningVi": "An Ni thích thơ Đường nên đến Tây An. Ở đó cô gặp những người đối thơ mặc trang phục thời Đường. Họ đọc câu trên, du khách liền đọc trôi chảy câu dưới.",
+          "xiaoyuTip": {
+            "page": 119,
+            "hanzi": "对诗时，一个人说上句，另一个人接下句。",
+            "pinyin": "Duì shī shí, yí ge rén shuō shàngjù, lìng yí ge rén jiē xiàjù.",
+            "meaningVi": "对诗 là đối thơ. Một người ngâm một câu, người khác đối lại bằng câu tương ứng. Hai hay nhiều người có thể cùng tham gia. Trong bài, 对诗人 chỉ người đối thơ với khách tham quan."
+          }
         },
         {
           "hanzi": "安妮觉得在西安，唐诗活了。",

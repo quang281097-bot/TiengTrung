@@ -54,6 +54,153 @@ function glass(color: string, garnish?: ReactNode) {
   );
 }
 const art: Record<string, ReactNode> = {
+  樱桃: (
+    <>
+      <path d="M13 29Q24 16 25 5q0 10 10 23" />
+      <path fill="#7fb747" d="M25 6q13-6 17 8-13 2-17-8Z" />
+      <circle cx="14" cy="32" r="10" fill="#ea4854" />
+      <circle cx="34" cy="30" r="10" fill="#c72e4c" />
+      <path stroke="#ffb8a2" d="M9 31q0-3 4-4m16 2q0-3 4-4" />
+    </>
+  ),
+  猕猴桃: (
+    <g transform="rotate(25 24 24)">
+      <ellipse cx="24" cy="24" rx="18" ry="21" fill="#ab7745" />
+      <ellipse cx="24" cy="23" rx="15" ry="18" fill="#acdb55" stroke="none" />
+      <ellipse cx="24" cy="23" rx="9" ry="11" strokeDasharray="1 5" strokeWidth="3" />
+      <ellipse cx="24" cy="23" rx="5" ry="7" fill={cream} stroke="none" />
+    </g>
+  ),
+  蓝莓: (
+    <>
+      <path fill="#81b365" d="M25 17Q21 2 38 3q-1 13-13 14Z" />
+      {[[13, 19], [25, 14], [35, 21], [21, 24]].map(([x, y]) => (
+        <g key={x} transform={'translate(' + x + ' ' + y + ')'} stroke="#373562">
+          <circle r="9" fill="#737ac2" />
+          <path d="M-3-4l3 2 2-3" />
+        </g>
+      ))}
+      <path fill={aqua} d="M4 24h40l-5 18H9Z" />
+      <path d="M6 29h36m-27 4v5m9-5v5m9-5v5" />
+    </>
+  ),
+  椰子: (
+    <>
+      <circle cx="19" cy="21" r="17" fill="#a76840" />
+      <path d="M9 15l2-1m5-5h1m0 9h1M5 24l2 4m19-18 3 5" strokeWidth="3.5" />
+      <path fill="#905339" d="M12 27q6 25 25 15 9-6 7-21Z" />
+      <ellipse cx="28" cy="25" rx="16" ry="10" transform="rotate(-12 28 25)" fill="white" />
+      <ellipse cx="28" cy="25" rx="10" ry="5" transform="rotate(-12 28 25)" stroke="none" fill="#c6e2e6" />
+    </>
+  ),
+  牛油果: (
+    <g transform="rotate(26 24 24)">
+      <path fill="#56984c" d="M16 9q8-12 16 0l8 16C49 51-1 51 8 25Z" />
+      <path fill="#d6ea7b" stroke="none" d="M19 12q5-9 10 0l8 15C43 44 5 44 11 27Z" />
+      <circle cx="24" cy="29" r="8" fill="#b76333" />
+      <path d="M20 28q0-2 3-3" stroke="#f8bc7a" />
+    </g>
+  ),
+  石榴: (
+    <>
+      <path fill="#e9554c" d="M19 11 16 4l6 3 2-5 3 5 6-3-4 7C51 18 47 44 24 44S-3 18 19 11Z" />
+      <path fill={cream} d="M19 32q0-14 15-14 10 0 10 11T31 43Q19 43 19 32Z" />
+      <path stroke="#bd3045" strokeWidth="5" strokeDasharray="0.2 7" d="M26 27l12-2m-14 9 16-2m-11 6h8" />
+      <path stroke="#ffb983" d="M10 25q0-4 5-7" />
+    </>
+  ),
+  玉米: (
+    <g transform="rotate(31 24 24)">
+      <rect x="14" y="3" width="20" height="38" rx="10" fill="#ffdc54" />
+      <path d="M20 7v26m7-27v26M15 13h18m-18 6h18m-18 6h18" stroke="#ee942a" strokeWidth="2" />
+      <path fill="#73ab52" d="M22 44Q9 36 8 16l14 11q6-6 18-10-7 9-8 18l-6 9Z" />
+      <path d="M22 27l3 9" />
+    </g>
+  ),
+  茄子: (
+    <>
+      <path fill="#9056ba" d="M31 10q-8 2-10 11C18 27 3 23 4 35s29 10 35-16Z" />
+      <path fill="#8dbf4a" d="M23 13q4-7 11-5l5-6 4 3-5 6q6 4 3 11l-7-6-5 3 1-6Z" />
+      <path d="M10 33q2-3 7-3" stroke="#deabf0" />
+    </>
+  ),
+  西兰花: (
+    <>
+      <path fill="#a8d37a" d="m17 42 2-12L9 20l5-4 9 8 9-11 6 5-10 13 2 11Z" />
+      <path fill="#489759" d="M15 26C-1 30-2 8 14 12 17-1 35 1 34 13 49 9 49 31 33 25q-10 9-18 1Z" />
+      <path d="M9 18q1-3 5-2m6-5q2-4 7-2m3 11q2-5 7-4" stroke="#a4d77b" />
+    </>
+  ),
+  冰淇淋: (
+    <>
+      <path fill={gold} d="m11 20 13 25 13-25Z" />
+      <path d="m18 27 9 9m3-9-9 9" strokeWidth="1.5" />
+      <path fill="#ff99a8" d="M10 16C12-1 37 0 38 16q9 10-5 9-6 6-11 0-5 5-9 0-12 1-3-9Z" />
+      <path d="M17 13q1-3 5-3" stroke={cream} />
+    </>
+  ),
+  奶粉: (
+    <>
+      <rect x="9" y="7" width="30" height="36" rx="5" fill={cream} />
+      <rect x="7" y="4" width="34" height="9" rx="3" fill={gold} />
+      <path fill={blue} d="M10 30q8-7 16 0t12-4v12H10Z" />
+      <path fill="white" d="M24 16q12 14 0 15-12-1 0-15Z" />
+    </>
+  ),
+  饼干: (
+    <>
+      <path fill="#ffb869" d="M5 6h38l-3 6v24l3 6H5l3-6V12Z" />
+      <path d="M9 12h30M9 36h30" />
+      <circle cx="24" cy="24" r="12" fill="#ffe0a3" />
+      <path strokeWidth="4" strokeDasharray=".1 7" d="M18 20h13m-15 7h16m-8 4h1" />
+    </>
+  ),
+  吐司: (
+    <>
+      <path fill="#d5873a" d="M10 40V22C-7 1 54-1 40 20v17l-7 5Z" />
+      <path fill={cream} d="M8 42V25C-9 5 51 5 34 25v17Z" />
+      <path d="M11 20q8-8 18-1m-15 8h1m10 5h1" stroke="#edbb71" />
+    </>
+  ),
+  螃蟹: (
+    <g fill="#f77847">
+      <path d="M13 25 5 16m30 9 8-9M13 31l-7 1-3 5m33-6 7 1 2 5M16 36l-7 5m23-5 7 5" />
+      <path d="M5 7 4 16Q17 22 14 6l-5 6Zm38 0 1 9Q31 22 34 6l5 6Z" />
+      <ellipse cx="24" cy="28" rx="16" ry="11" />
+      <path strokeWidth="4" d="M18 23v1m12-1v1" />
+      <path d="M20 30q4 4 8 0" />
+    </g>
+  ),
+  鸡腿: (
+    <>
+      <path fill={cream} d="m24 30-10 9q1 9-7 4-8-8 2-9l10-10Z" />
+      <path fill="#e28a39" d="M13 24q0-10 13-17C43-3 54 29 30 32l-7 2q-11 2-10-10Z" />
+      <path stroke="#ffca72" strokeWidth="4" d="M21 19q4-7 10-8" />
+    </>
+  ),
+  西瓜汁: glass('#fb6f72', <g><path fill="#83c761" d="M4 5h20Q14 27 4 5Z" /><path d="M10 7h8" /></g>),
+  雨伞: (
+    <>
+      <path d="M24 3v35q-2 11-9 2" strokeWidth="4" />
+      <path fill="#ec7362" d="M3 25C3 1 45 1 45 25q-6-6-12 0-9-5-18 0-6-6-12 0Z" />
+      <path fill={gold} d="M15 25q0-12 9-18 9 6 9 18-9-5-18 0Z" />
+    </>
+  ),
+  口罩: (
+    <>
+      <path d="M12 14C-2 6 1 35 12 33m24-19c14-8 11 21 0 19" />
+      <path fill={blue} d="M9 12q15-5 30 0v22q-15 8-30 0Z" />
+      <path stroke="white" d="M15 19h18m-18 6h18m-18 6h18" />
+    </>
+  ),
+  芥末: (
+    <g transform="rotate(20 24 24)">
+      <path fill="#b4cf56" d="M11 4h26l-7 32H18Z" />
+      <path fill={cream} d="M14 14h20l-3 13H17Z" />
+      <path fill="#579754" d="M18 36h12v8H18Z" />
+      <path d="M14 9h20m-13 9 6 5m0-5-6 5" />
+    </g>
+  ),
   草莓蛋糕: cake('#ff9c96'),
   巧克力蛋糕: cake('#a86042'),
   橙汁: glass('#ffad33', <circle fill="#f78332" cx="12" cy="13" r="8" />),

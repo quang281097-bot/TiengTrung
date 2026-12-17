@@ -5,10 +5,13 @@ import { clock, level, levels, money, type Game } from '../life/model';
 import type { SyncState } from '../life/progress';
 import { place } from '../life/travel';
 import { total } from '../life/wallet';
+import { Snowfall } from './Snowfall';
 import { Dodo } from './Dodo';
 import s from '../Games.module.css';
 
 type Props = {
+  winter: boolean;
+  toggleWinter: () => void;
   game: Game;
   sync: SyncState;
   muted: boolean;
@@ -18,7 +21,7 @@ type Props = {
   restart: () => void;
 };
 
-export function CityMenu({ game: g, sync, muted, toggle, play, warnings, restart }: Props) {
+export function CityMenu({ winter, toggleWinter, game: g, sync, muted, toggle, play, warnings, restart }: Props) {
   const settings = useRef<HTMLDialogElement>(null);
   // A save arriving from another tab or device needs a fresh confirmation.
   const [pending, setPending] = useState<Game>();
@@ -38,7 +41,8 @@ export function CityMenu({ game: g, sync, muted, toggle, play, warnings, restart
     conflict: '',
   }[sync.status];
   return (
-    <main className={s.city}>
+    <main className={s.city} data-winter={winter}>
+      {winter && <Snowfall />}
       <Link className={s.back} href="/game">
         <Icon name="arrow-left" size={18} /> Chọn game
       </Link>
@@ -53,7 +57,7 @@ export function CityMenu({ game: g, sync, muted, toggle, play, warnings, restart
       <dialog ref={settings} className={s.settings} aria-labelledby="settings-title"
         onClose={() => setPending(undefined)}>
         <header>
-          <div className={s.owl}><Dodo /></div>
+          <div className={s.owl}><Dodo winter={winter} /></div>
           <div>
             <small>Thành phố DoDo</small>
             <h2 id="settings-title">{confirming ? 'Chơi lại từ đầu?' : 'Cài đặt'}</h2>
@@ -84,6 +88,10 @@ export function CityMenu({ game: g, sync, muted, toggle, play, warnings, restart
               <Icon name={muted ? 'muted' : 'volume'} size={19} />
               Âm thanh <b>{muted ? 'Tắt' : 'Bật'}</b>
             </button>
+            <button type="button" className={s.second} role="switch" aria-label="Giáng sinh"
+              aria-checked={winter} onClick={toggleWinter}>
+              <span aria-hidden>❄</span> Giáng sinh <b>{winter ? 'Bật' : 'Tắt'}</b>
+            </button>
             <button type="button" className={s.reset} disabled={!ready} onClick={() => setPending(g)}>
               <Icon name="rotate" size={19} /> Chơi lại từ đầu
             </button>
@@ -91,7 +99,7 @@ export function CityMenu({ game: g, sync, muted, toggle, play, warnings, restart
         )}
       </dialog>
       <section className={s.sign}>
-        <span lang="zh-CN">多多城</span>
+        <span lang="zh-CN">{winter ? '圣诞快乐' : '多多城'}</span>
         <h1>Thành phố DoDo</h1>
         <div className={s.player}>
           <i aria-hidden />

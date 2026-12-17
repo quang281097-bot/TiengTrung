@@ -1,16 +1,25 @@
-import { doors as centerDoors, paths as centerPaths, crossings } from '../life/cityMotion';
 import { distance, mapSize, walkableArea, type Point, type Rect } from '../life/walkMap';
 
-const { width, height } = mapSize;
+// One block covers four original map tiles. Gardens flank the central square.
+export const block = { width: mapSize.width * 2, height: mapSize.height * 2 };
+const { width, height } = block;
+const district = (name: string, slug: string, x: number, y: number) => ({
+  name, x, y, image: '/game/dodo-' + slug + '.webp', winter: '/game/dodo-' + slug + '-winter.webp',
+});
 export const districts = [
-  { name: 'Trung tâm', image: '/game/town.webp', x: 0, y: 0 },
-  { name: 'Phố Đông', image: '/game/dodo-east.webp', x: width, y: 0 },
-  { name: 'Học khu', image: '/game/dodo-south.webp', x: 0, y: height },
-  { name: 'Phố cổ', image: '/game/dodo-oldtown.webp', x: width, y: height },
+  district('Khu nhà', 'town', 0, 0),
+  district('Phố Đông', 'east', width, 0),
+  district('Học khu', 'south', 0, height * 2),
+  district('Phố cổ', 'oldtown', width, height * 2),
+  district('Quảng trường', 'plaza', width / 2, height),
 ];
-export const districtAt = (p: Point) => (p.x >= width ? 1 : 0) + (p.y >= height ? 2 : 0);
+export const garden = district('Vườn hoa', 'garden', 0, height);
+export const plaza = { x: width, y: height + 1280 };
+export const districtAt = (p: Point) => p.y >= height && p.y < height * 2
+  ? 4 : (p.x >= width ? 1 : 0) + (p.y >= height * 2 ? 2 : 0);
+// Atlas and activity backgrounds use the original 1536 × 1024 coordinate space.
 export const inDistrict = (p: Point, zone: number) => ({
-  x: p.x - districts[zone].x, y: p.y - districts[zone].y,
+  x: (p.x - districts[zone].x) / 2, y: (p.y - districts[zone].y) / 2,
 });
 
 // A visitor asks for a different item or service each day.
@@ -53,11 +62,35 @@ export const venues: Record<string, Venue> = {
   candy: { name: '糖果店|Tiệm kẹo', request: buy, terms: ['糖葫芦|kẹo hồ lô', '棒棒糖|kẹo mút', '巧克力|sô cô la'] },
 };
 
-// Keep the original game's 3 × 3 map and travel rules independent of the pixel districts.
-export const doors = { ...centerDoors };
-const paths: Rect[] = [...centerPaths];
-const streets = [306, 600, 962];
-const labels = [81, 368, 747];
+// The painted lots shrink around their door's x coordinate. Top-row roofs
+// meet the map edge, middle lots meet the curb, bottom lots meet the gardens.
+export const buildingScale = 0.8;
+// Recess the clothing shop and its planters from the crossing.
+export const fashionSetback = 80;
+
+// Feet and labels are aligned with the shop fronts in both seasons.
+export const doors: Record<string, Point & { label: number }> = {
+  home: { x: 580, y: 550, label: 158 },
+  market: { x: 1628, y: 550, label: 152 },
+  tea: { x: 2616, y: 550, label: 152 },
+  station: { x: 476, y: 1088, label: 692 },
+  road: { x: 1556, y: 1088, label: 678 },
+  cafe: { x: 2636, y: 1088, label: 672 },
+  store: { x: 430, y: 1960, label: 1590 },
+  street: { x: 1432, y: 1960, label: 1560 },
+  restaurant: { x: 2600, y: 1960, label: 1590 },
+};
+const paths: Rect[] = [
+  [40, 416, 3072, 608], [40, 1032, 3072, 1232], [40, 1936, 3072, 2032],
+  [940, 48, 1190, 560], [2072, 48, 2296, 560],
+  [888, 552, 1032, 1104], [2040, 552, 2200, 1104],
+  [862, 1088, 988, 1504], [2016, 1088, 2136, 1504],
+  [40, 1408, 3056, 1560],
+  [904, 1432, 1064, 1968], [2024, 1432, 2192, 1976],
+  [1352, 1880, 1504, 1976],
+];
+const streets = [306, 604, 966];
+const labels = [76, 376, 752];
 const localDoors = [
   [['bakery', 264], ['books', 767], ['florist', 1278],
     ['fashion', 257], ['cinema', 769], ['ice', 1281],
@@ -73,28 +106,91 @@ for (const [index, lots] of localDoors.entries()) {
   const { x, y } = districts[index + 1];
   lots.forEach(([id, offset], i) => {
     const row = Math.floor(i / 3);
-    doors[id] = { x: x + offset, y: y + streets[row], label: y + labels[row] };
+    const stop = streets[row] * 2 - (id === 'fashion' ? fashionSetback / 2 : 0);
+    doors[id] = { x: x + offset * 2, y: y + stop, label: y + labels[row] * 2 };
   });
-  // Leave shop walls solid. The links below join these sidewalks across district boundaries.
+  if (index === 0) {
+    // Move the rear walkway clear of the roof and open the new forecourt.
+    paths.push([x + 80, 480, x + 980, 704 - fashionSetback], [x, 1208 - fashionSetback, x + 980, 1232]);
+  }
   paths.push(
-    [x + 42, y + 298, x + 1494, y + 318],
-    [x + 118, y + 597, x + 1420, y + 613],
-    [x + 46, y + 953, x + 1485, y + 970],
-    [x + 462, y + 46, x + 520, y + 984],
-    [x + 1015, y + 46, x + 1069, y + 984],
+    [x + (index === 0 ? 856 : 80), y + 480, x + 2992, y + 704],
+    [x + 200, y + 1188, x + 2872, y + 1232],
+    [x + 84, y + 1908, x + 2980, y + 1956],
+    [x + 72, y + 1400, x + 3000, y + 1480],
+    [x + 932, y + 52, x + 1040, y + 1960],
+    [x + 2036, y + 52, x + 2136, y + 1960],
+    ...[980, 2086].flatMap((center): Rect[] => [
+      [x + center - 124, y + 52, x + center + 124, y + 1220],
+      [x + center - 124, y + 1400, x + center + 124, y + 1956],
+    ]),
   );
 }
-export const links: Rect[] = [0, height].flatMap((y): Rect[] => [
-  [1470, y + 299, 1600, y + 317],
-  [1410, y + 598, 1665, y + 613],
-  [1470, y + 956, 1600, y + 969],
-]);
-paths.push(...links);
-for (const x of [0, width]) {
-  paths.push([x + 470, 978, x + 512, 1080], [x + 1023, 978, x + 1063, 1080]);
-}
 
-export const signals = districts.flatMap(d => crossings.map(x => ({ x: x + d.x, y: d.y + 545 })));
+// Keep one continuous north/south path between the two pairs of storefronts.
+// Its crossings align with the same open strip on the plaza's north and south sides.
+export const centralCrossings: Rect[] = [
+  [3000, 1232, 3144, 1392], [3000, 5332, 3144, 5468],
+];
+// These rectangles describe collision geometry only. The painted paving and
+// road run across both districts independently of the shapes used for walking.
+const links: Rect[] = [
+  [3000, 544, 3144, 2072], [3000, 4064, 3144, 6044],
+  [2952, 480, 3192, 636], [2880, 1136, 3304, 1232],
+  [2912, 1920, 3264, 2048],
+  [2960, 4576, 3184, 4800], [2840, 5288, 3304, 5324], [2944, 6012, 3192, 6044],
+  [5120, 1936, 5200, 2072], [944, 4064, 1020, 4184], [5120, 4064, 5200, 4184],
+];
+paths.push(...links,
+  [848, 1984, 1000, 4100], [5140, 2048, 5304, 4100],
+  [48, 2916, 2704, 3196], [3440, 2916, 6096, 3196],
+  // Leave room for the entire silhouette of the tree, including the star.
+  [2896, 2048, 3248, 2312], [2896, 3320, 3248, 4096],
+  [2504, 2304, 3640, 2344], [2472, 3272, 3672, 3592],
+  [2384, 2344, 2920, 2496], [3224, 2344, 3760, 2496],
+  [2224, 2480, 2816, 3432], [3328, 2480, 3920, 3432],
+  [1960, 2704, 2752, 3360], [3392, 2704, 4184, 3360],
+  [1536, 2784, 2728, 3264], [3416, 2784, 4608, 3264],
+);
+
+// A shared road spans the west and east sides. All stripes, lights and bus
+// positions use the same elevations, even when the storefronts are offset.
+export const roads = centralCrossings.map(([left, top, right, bottom], row) => {
+  const west = row === 0 ? [[862, 988], [2016, 2136]] : [[932, 1040], [2036, 2136]];
+  const east = [[width + 932, width + 1040], [width + 2036, width + 2136]];
+  return { top, bottom, crossings: [...west, [left, right], ...east] };
+});
+export const signals = roads.flatMap(({ top, crossings }) => crossings.map(([left, right]) => ({
+  x: right + 8, y: top - 92,
+  // The buses reach the center of each road about seven seconds into the cycle.
+  delay: left < width && right > width ? 5 : 0,
+})));
 export const sites = Object.keys(doors);
-export const nearby = (p: Point) => sites.find(id => distance(p, doors[id]) <= 54);
-export const cityArea = walkableArea({ width: width * 2, height: height * 2 }, paths);
+export const districtSites = districts.map((_, i) => sites.filter(key => districtAt(doors[key]) === i));
+export const nearby = (p: Point) => sites.find(id => {
+  const door = doors[id];
+  // The first row now has a deeper forecourt. Allow interaction all the way
+  // from the original navigation stop to the new threshold.
+  const localY = door.y % height;
+  const threshold = localY < 700 ? door.y - localY * (1 - buildingScale) : door.y;
+  return distance(p, { x: door.x, y: Math.max(threshold, Math.min(door.y, p.y)) }) <= 60;
+});
+// Follow changes in sidewalk depth while a direction is held at a join.
+const turnAssist = (p: Point) => {
+  if (Math.abs(p.x - width) <= 256) return 128;
+  if (Math.abs(p.x - (width + 980)) <= 128 && p.y < 1232) return fashionSetback;
+  return 18;
+};
+export const cityArea = walkableArea({ width: width * 2, height: height * 3 }, paths, 16, turnAssist);
+// A tap on the asphalt beside a crossing should not snap back to the curb
+// the player is standing on. Aim for the painted stripes on the same row.
+export function streetTarget(point: Point) {
+  if (!cityArea.onPath(point)) {
+    for (const [left, top, right, bottom] of centralCrossings) {
+      if (point.y > top && point.y < bottom && point.x >= left - 128 && point.x <= right + 128)
+        return { x: (left + right) / 2, y: point.y };
+    }
+  }
+  return point;
+}
+export const entranceAt = (p: Point) => cityArea.onPath(p) ? nearby(p) : undefined;

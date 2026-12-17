@@ -133,8 +133,8 @@
   background: center/cover;
 }
 .town .art {
-  background-image: url('/game/cafe-corner.webp');
-  background-position: 50% 66%;
+  background-image: url('/game/dodo-town.webp');
+  background-position: 50% 14%;
 }
 .story .art {
   background-image: url('/game/bedroom.webp');
@@ -239,8 +239,38 @@
 }
 .city {
   justify-content: flex-start;
-  background: #78512d url('/game/morning-lane.webp') center/cover;
+  background: #78512d url('/game/dodo-town.webp') center top / cover;
   padding: 95px 7vw;
+}
+.city[data-winter='true'] {
+  background: #314562;
+  overflow: hidden;
+}
+.city > canvas {
+  z-index: -1;
+}
+.city[data-winter='true']::before {
+  right: -34%;
+  background:
+    linear-gradient(90deg, #1a1d30a6, #43241715 46%, transparent 80%),
+    url('/game/dodo-plaza-winter.webp') center 22% / cover;
+}
+.city[data-winter='true'] .girl {
+  height: clamp(120px, 23vh, 235px);
+  bottom: 11%;
+  left: 76%;
+}
+@media (max-width: 860px) {
+  .city[data-winter='true']::before {
+    right: 0;
+    background: linear-gradient(#1924451c, #19244550), url('/game/dodo-town-winter.webp') 27% top / cover;
+  }
+}
+.city[data-winter='true'] .sign > span {
+  color: #a93427;
+}
+.city[data-winter='true'] .enter {
+  background: linear-gradient(#347360, #144838);
 }
 .city::before {
   content: '';
@@ -475,4 +505,49 @@
   .choices a:hover {
     transform: none;
   }
+}
+
+.seoSection {
+  max-width: 820px;
+  margin: 28px auto 0;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: rgba(255, 253, 247, 0.85);
+  border: 1px solid rgba(146, 46, 33, 0.14);
+  color: #3f342c;
+  text-align: left;
+  line-height: 1.75;
+}
+
+.seoSection h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #7c2217;
+}
+
+.seoSection p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.seoLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.seoLinks a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8f2a1e;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fdf2e3;
+  border: 1px solid rgba(146, 46, 33, 0.18);
+  text-decoration: none;
+}
+
+.seoLinks a:hover {
+  background: #f8e4c8;
 }

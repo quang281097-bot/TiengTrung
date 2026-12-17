@@ -41,6 +41,76 @@
           "prompt": "这两件衣服，你＿＿更喜欢哪一件？",
           "answer": "究竟",
           "meaningVi": "Rốt cuộc bạn thích chiếc nào hơn trong hai chiếc áo này?"
+        },
+        "dialoguePractice": {
+          "page": "040",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "这件衣服她究竟_呢？",
+                  "pinyin": "Zhè jiàn yīfu tā jiūjìng ___ ne?",
+                  "vi": "Bộ đồ này rốt cuộc cô ấy ___ nhỉ?"
+                },
+                {
+                  "zh": "她说她很喜欢。",
+                  "pinyin": "Tā shuō tā hěn xǐhuan.",
+                  "vi": "Cô ấy nói rất thích."
+                }
+              ],
+              "accepted": [
+                [
+                  "喜不喜欢",
+                  "喜欢不喜欢",
+                  "喜不喜欢穿"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你_？",
+                  "pinyin": "Nǐ ___?",
+                  "vi": "Bạn ___?"
+                },
+                {
+                  "zh": "我快写完了，请再等两天。",
+                  "pinyin": "Wǒ kuài xiěwán le, qǐng zài děng liǎng tiān.",
+                  "vi": "Tôi sắp viết xong rồi, xin đợi thêm hai ngày nữa."
+                }
+              ],
+              "accepted": [
+                [
+                  "究竟什么时候能写完报告",
+                  "究竟什么时候能写完",
+                  "究竟什么时候写完",
+                  "究竟还要写多久"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "_？",
+                  "pinyin": "___?",
+                  "vi": "___?"
+                },
+                {
+                  "zh": "我还没决定，我再想想吧。",
+                  "pinyin": "Wǒ hái méi juédìng, wǒ zài xiǎngxiang ba.",
+                  "vi": "Tôi vẫn chưa quyết định, để tôi nghĩ thêm nhé."
+                }
+              ],
+              "accepted": [
+                [
+                  "你究竟想选哪个专业",
+                  "你究竟去不去",
+                  "你究竟想买哪件",
+                  "你究竟想去哪儿"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "An Ni mua sáu lạng trà xanh, nhờ người bán đóng hộp nửa cân để tặng và gói riêng phần còn lại.",
@@ -182,6 +252,81 @@
           "prompt": "首先看质量，＿＿再比较价格。",
           "answer": "然后",
           "meaningVi": "Trước tiên xem chất lượng, sau đó so sánh giá."
+        },
+        "dialoguePractice": {
+          "page": "042",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "请说说你们的计划。",
+                  "pinyin": "Qǐng shuōshuo nǐmen de jìhuà.",
+                  "vi": "Hãy nói về kế hoạch của các bạn."
+                },
+                {
+                  "zh": "我们的计划是，首先去做市场调查，_。",
+                  "pinyin": "Wǒmen de jìhuà shì, shǒuxiān qù zuò shìchǎng diàochá, ___.",
+                  "vi": "Kế hoạch của chúng tôi là trước tiên đi khảo sát thị trường, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "然后根据调查结果设计新产品",
+                  "然后分析调查结果",
+                  "然后制定计划",
+                  "然后再设计产品"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你们寒假是怎么安排的？",
+                  "pinyin": "Nǐmen hánjià shì zěnme ānpái de?",
+                  "vi": "Các bạn sắp xếp kỳ nghỉ đông thế nào?"
+                },
+                {
+                  "zh": "_；其次，_。",
+                  "pinyin": "___, qícì, ___.",
+                  "vi": "___, tiếp theo là ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "首先，我们打算回家陪父母",
+                  "首先我们要完成作业",
+                  "首先我们打算回家过年"
+                ],
+                [
+                  "我们想去南方旅行",
+                  "我们打算出去旅游",
+                  "我们要复习功课"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "能谈谈你为什么觉得自己适合这份工作吗？",
+                  "pinyin": "Néng tántan nǐ wèishénme juéde zìjǐ shìhé zhè fèn gōngzuò ma?",
+                  "vi": "Bạn có thể cho biết vì sao bạn thấy mình phù hợp với công việc này không?"
+                },
+                {
+                  "zh": "好的。首先我的专业是儿童教育，_。",
+                  "pinyin": "Hǎo de. Shǒuxiān wǒ de zhuānyè shì értóng jiàoyù, ___.",
+                  "vi": "Vâng. Trước hết, chuyên ngành của tôi là giáo dục trẻ em, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "其次我有三年的教学经验",
+                  "其次我很喜欢孩子",
+                  "其次我有丰富的工作经验",
+                  "其次我有教学经验"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Hai chị em nghe thông báo giảm giá giày. Họ xem kiểu dáng, chất lượng và giá trước khi quyết định mua.",

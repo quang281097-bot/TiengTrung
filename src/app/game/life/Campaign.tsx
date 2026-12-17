@@ -303,7 +303,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
             {selected === 4 && unlocked && (
               <div className={css.options}>
                 <button type="button" disabled={!ready} onClick={() => practiceAt(4, 'fruit')}>
-                  Tìm 3 loại quả <small>水果 · 12 loại trên kệ</small>
+                  Tìm 3 loại quả <small>水果 · 18 loại trên kệ</small>
                 </button>
                 <button type="button" disabled={!ready} onClick={() => practiceAt(4, 'mixed')}>
                   Mua 4 món ở 4 quầy <small>购物 · 8 quầy hàng</small>

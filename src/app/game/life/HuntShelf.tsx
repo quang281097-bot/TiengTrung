@@ -8,6 +8,7 @@ import m from './Market.module.css';
 
 type Props = {
   cancelItem?: () => void;
+  listen?: boolean;
   g: Game;
   shelf: number;
   help: boolean;
@@ -20,7 +21,7 @@ type Props = {
   close: () => void;
 };
 
-export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, choose, close, cancelItem }: Props) {
+export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, choose, close, cancelItem, listen }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const s = g.queue[0];
   const qty = s.effect === 'cart';
@@ -84,10 +85,10 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
           <>
             <button className={m.readOrder} type="button" onClick={() => say(s.prompt)} disabled={busy}>
               <Product name={target} />
-              <span>
+              {listen ? <span>Nghe số lượng</span> : <span>
                 <b lang="zh-CN">{s.prompt.text}</b>
                 <small>{s.prompt.pinyin}</small>
-              </span>
+              </span>}
               <Icon name="volume" size={20} />
             </button>
             <p>
@@ -96,12 +97,12 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
           </>
         ) : (
           <div className={m.requests}>
-            {pending.map((k) => {
+            {pending.map((k, i) => {
               const line = word(orderLine(k, g.list[k]));
               return (
                 <button key={k} type="button" disabled={busy} onClick={() => say(line)}>
                   <Icon name="volume" size={15} />
-                  <b lang="zh-CN">{line.text}</b>
+                  {listen ? 'Món ' + (i + 1) : <b lang="zh-CN">{line.text}</b>}
                 </button>
               );
             })}
@@ -123,6 +124,11 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
         {shown && (
           <p role="status" className={m.notice} data-error={error}>
             {shown}
+            {s.id.startsWith('dodo-') && error && !busy && /^[\u4e00-\u9fff]/.test(shown) &&
+              <button type="button" aria-label="Nghe lời sửa" onClick={() =>
+                say(word(qty ? shown.split('。')[0] + '。' : shown.split(' ')[0] + '，' + target))}>
+                <Icon name="volume" size={18} />
+              </button>}
           </p>
         )}
         {qty ? (

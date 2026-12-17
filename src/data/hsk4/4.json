@@ -42,6 +42,77 @@
           "prompt": "这么多菜，我一个人吃＿＿。",
           "answer": "不了",
           "meaningVi": "Nhiều món thế này một mình tôi ăn không hết."
+        },
+        "dialoguePractice": {
+          "page": "037",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "咱们点的菜多不多？",
+                  "pinyin": "Zánmen diǎn de cài duō bu duō?",
+                  "vi": "Chúng ta gọi nhiều món không?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "太多了，咱们俩吃不了",
+                  "太多了，吃不了",
+                  "太多了，我们吃不了",
+                  "不多，吃得了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "老师，我病了，_。",
+                  "pinyin": "Lǎoshī, wǒ bìng le, ___.",
+                  "vi": "Thưa thầy, em bị ốm, ___."
+                },
+                {
+                  "zh": "好的，那你在家好好休息。",
+                  "pinyin": "Hǎo de, nà nǐ zài jiā hǎohāo xiūxi.",
+                  "vi": "Được, vậy em ở nhà nghỉ ngơi cho khỏe nhé."
+                }
+              ],
+              "accepted": [
+                [
+                  "今天上不了课了",
+                  "今天来不了学校了",
+                  "今天去不了学校了",
+                  "上不了课了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "我突然有点儿事，_。",
+                  "pinyin": "Wǒ tūrán yǒudiǎnr shì, ___.",
+                  "vi": "Tôi đột nhiên có việc, ___."
+                },
+                {
+                  "zh": "好，你需要什么就告诉我，我帮你买。",
+                  "pinyin": "Hǎo, nǐ xūyào shénme jiù gàosu wǒ, wǒ bāng nǐ mǎi.",
+                  "vi": "Được, bạn cần gì cứ nói, tôi mua giúp."
+                }
+              ],
+              "accepted": [
+                [
+                  "去不了超市了，想请你帮我买点儿东西",
+                  "去不了超市了",
+                  "今天去不了超市了",
+                  "买不了东西了"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Điện thoại Thiên Trung bị ngừng dịch vụ vì chưa đóng cước. Anh không có tiền mặt nên một người đi đường mua giúp vé tàu.",
@@ -50,13 +121,25 @@
           "speaker": "陈天中",
           "hanzi": "啊，我的手机停机了！怎么办啊？",
           "pinyin": "A， wǒ de shǒu jī tíng jī le！ Zěn me bàn a？",
-          "meaningVi": "Ôi, điện thoại của mình bị khóa dịch vụ rồi! Làm sao đây?"
+          "meaningVi": "Ôi, điện thoại của mình bị khóa dịch vụ rồi! Làm sao đây?",
+          "xiaoyuTip": {
+            "page": 36,
+            "hanzi": "“停机”指电信公司暂停为用户提供服务。",
+            "pinyin": "“Tíngjī” zhǐ diànxìn gōngsī zàntíng wèi yònghù tígōng fúwù.",
+            "meaningVi": "手机停机了 nghĩa là nhà mạng đã tạm ngừng dịch vụ của thuê bao. Ở đây, Thiên Trung quên đóng tiền điện thoại."
+          }
         },
         {
           "speaker": "路人",
           "hanzi": "你好，你看上去很着急，需要帮忙吗？",
           "pinyin": "Ní hǎo， nǐ kàn shàng qù hěn zháo jí， xū yào bāng máng ma？",
-          "meaningVi": "Chào bạn, trông bạn có vẻ rất sốt ruột, cần giúp gì không?"
+          "meaningVi": "Chào bạn, trông bạn có vẻ rất sốt ruột, cần giúp gì không?",
+          "xiaoyuTip": {
+            "page": 36,
+            "hanzi": "“路人”是走在路上的陌生人。",
+            "pinyin": "“Lùrén” shì zǒu zài lùshang de mòshēngrén.",
+            "meaningVi": "路人 chỉ một người qua đường mà ta không quen biết. Đó là người chủ động hỏi xem Thiên Trung có cần giúp đỡ không."
+          }
         },
         {
           "speaker": "陈天中",
@@ -177,6 +260,74 @@
           "prompt": "现在太晚了，＿＿外面还下着雨。",
           "answer": "再说",
           "meaningVi": "Giờ muộn quá rồi, vả lại bên ngoài vẫn đang mưa."
+        },
+        "dialoguePractice": {
+          "page": "039",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你今天还出门吗？",
+                  "pinyin": "Nǐ jīntiān hái chūmén ma?",
+                  "vi": "Hôm nay bạn còn ra ngoài không?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "不出去了，天太晚了，再说外面还下着雨",
+                  "不去了，太晚了，再说我也累了",
+                  "不出门了，外面很冷，再说我还有作业"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "咱们要在这个小区租房子吗？",
+                  "pinyin": "Zánmen yào zài zhège xiǎoqū zū fángzi ma?",
+                  "vi": "Chúng ta có thuê nhà trong khu này không?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "就租这儿吧，这里很安静，再说离学校也近",
+                  "租吧，这里很安静，再说交通也方便",
+                  "不租了，这里太贵，再说离学校也远"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你觉得这条裤子怎么样？买不买？",
+                  "pinyin": "Nǐ juéde zhè tiáo kùzi zěnmeyàng? Mǎi bu mǎi?",
+                  "vi": "Bạn thấy chiếc quần này thế nào? Có mua không?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "不买了，颜色太深，再说也有点儿贵",
+                  "不买，太贵了，再说我也不喜欢这个颜色",
+                  "买吧，挺好看的，再说也不贵"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Gia Nguyệt chủ động xách giúp những túi đồ nặng của người hàng xóm. Cô coi đó là cách vừa vận động vừa giúp đỡ nhau.",

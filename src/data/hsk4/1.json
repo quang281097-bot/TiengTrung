@@ -42,6 +42,77 @@
           "prompt": "有＿＿问题都可以问我。",
           "answer": "任何",
           "meaningVi": "Có bất cứ thắc mắc nào bạn đều có thể hỏi tôi."
+        },
+        "dialoguePractice": {
+          "page": "003",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "听说王老师特别热情？",
+                  "pinyin": "Tīngshuō Wáng lǎoshī tèbié rèqíng?",
+                  "vi": "Nghe nói thầy Vương rất nhiệt tình phải không?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "是啊，有任何问题他都会耐心地帮你解决",
+                  "对，有任何问题都可以去找他",
+                  "是的，任何人找他帮忙他都会答应",
+                  "是的，有任何问题都可以问他"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "外国学生能参加学校运动会吗？",
+                  "pinyin": "Wàiguó xuésheng néng cānjiā xuéxiào yùndònghuì ma?",
+                  "vi": "Sinh viên nước ngoài có thể tham gia hội thao của trường không?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "当然，任何学生都可以参加",
+                  "可以，任何人都能参加",
+                  "任何学生都可以参加",
+                  "当然可以，任何学生都能参加"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "明天的会议，不会有变化了吧？",
+                  "pinyin": "Míngtiān de huìyì, bú huì yǒu biànhuà le ba?",
+                  "vi": "Cuộc họp ngày mai chắc không thay đổi gì nữa đâu nhỉ?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "放心吧，不会有任何变化",
+                  "不会有任何变化了",
+                  "不会有任何变化",
+                  "不会了，有任何变化我都会通知你"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Gia Nguyệt và Thiên Trung nộp hộ chiếu, thị thực và giấy báo nhập học. Cô giáo trao thẻ sinh viên, hẹn thứ Hai tuần sau bắt đầu học và dặn học thử hai tuần rồi mới chọn môn trên mạng.",
@@ -167,6 +238,84 @@
           "prompt": "＿＿明天不下雨，我们就去爬山。",
           "answer": "要是",
           "meaningVi": "Nếu ngày mai trời không mưa thì chúng ta đi leo núi."
+        },
+        "dialoguePractice": {
+          "page": "005",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你不开心的时候会做什么？",
+                  "pinyin": "Nǐ bù kāixīn de shíhou huì zuò shénme?",
+                  "vi": "Khi không vui, bạn thường làm gì?"
+                },
+                {
+                  "zh": "我要是不开心，_。",
+                  "pinyin": "Wǒ yàoshi bù kāixīn, ___.",
+                  "vi": "Nếu không vui, tôi ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "就去公园散散步",
+                  "就听音乐",
+                  "就去散步",
+                  "就去跑步",
+                  "就会听音乐"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "_，咱们就去看电影。",
+                  "pinyin": "___, zánmen jiù qù kàn diànyǐng.",
+                  "vi": "___, chúng ta sẽ đi xem phim."
+                },
+                {
+                  "zh": "好啊，没问题。",
+                  "pinyin": "Hǎo a, méi wèntí.",
+                  "vi": "Được đấy, không vấn đề gì."
+                }
+              ],
+              "accepted": [
+                [
+                  "要是你明天有空",
+                  "要是你有时间",
+                  "你要是有时间",
+                  "要是明天不下雨",
+                  "要是你有空"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "谢谢你帮助了我。要是_，_。",
+                  "pinyin": "Xièxie nǐ bāngzhù le wǒ. Yàoshi ___, ___.",
+                  "vi": "Cảm ơn bạn đã giúp tôi. Nếu ___, ___."
+                },
+                {
+                  "zh": "不客气。",
+                  "pinyin": "Bú kèqi.",
+                  "vi": "Không có gì."
+                }
+              ],
+              "accepted": [
+                [
+                  "没有你",
+                  "你不帮我",
+                  "没有你的帮助"
+                ],
+                [
+                  "我就赶不上火车了",
+                  "我就做不完了",
+                  "我就不能按时完成任务了",
+                  "我就完不成这个任务了"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Hai bạn tham quan khuôn viên trường. Sinh viên có kết quả học tập tốt và thể hiện tốt có cơ hội nhận học bổng để giảm áp lực tài chính.",

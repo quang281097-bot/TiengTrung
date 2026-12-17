@@ -1,3 +1,5 @@
+import type { DialoguePractice } from './hsk2Types';
+
 // Hai tập dùng số trang riêng. Chỉ nạp nội dung của bài được yêu cầu.
 export type Hsk4Word = {
   hanzi: string;
@@ -16,6 +18,7 @@ export type Hsk4Section = {
     explanation: string[];
     markers: string[];
     lineIndex: number;
+    dialoguePractice?: DialoguePractice & { editorNote?: string };
     practice: {
       prompt: string;
       choices: string[];
@@ -27,7 +30,14 @@ export type Hsk4Section = {
   };
   summaryVi: string;
   comprehension: { prompt: string; options: string[]; answer: number };
-  lines: { speaker?: string; hanzi: string; pinyin: string; meaningVi: string; sourceNote?: string }[];
+  lines: {
+    speaker?: string;
+    hanzi: string;
+    pinyin: string;
+    meaningVi: string;
+    sourceNote?: string;
+    xiaoyuTip?: { page: number; hanzi: string; pinyin: string; meaningVi: string; editorNote?: string };
+  }[];
   words: Hsk4Word[];
 };
 

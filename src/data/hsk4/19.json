@@ -43,6 +43,88 @@
           "prompt": "周末他不是去剧院，＿＿去书店。",
           "answer": "就是",
           "meaningVi": "Cuối tuần anh ấy hoặc đến nhà hát hoặc đến hiệu sách."
+        },
+        "dialoguePractice": {
+          "page": "101",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "明天天气看起来不太好啊。",
+                  "pinyin": "Míngtiān tiānqì kàn qǐlai bú tài hǎo a.",
+                  "vi": "Xem ra thời tiết ngày mai không tốt lắm."
+                },
+                {
+                  "zh": "是啊，估计_，就是下雨。",
+                  "pinyin": "Shì a, gūjì ___, jiùshì xiàyǔ.",
+                  "vi": "Ừ, chắc là ___, hoặc là mưa."
+                }
+              ],
+              "accepted": [
+                [
+                  "不是刮风",
+                  "不是下雪",
+                  "不是刮大风"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "听说老张病好了以后，开始天天锻炼身体了。",
+                  "pinyin": "Tīngshuō Lǎo Zhāng bìng hǎo le yǐhòu, kāishǐ tiāntiān duànliàn shēntǐ le.",
+                  "vi": "Nghe nói từ khi khỏi bệnh, ông Trương bắt đầu tập thể dục mỗi ngày."
+                },
+                {
+                  "zh": "是的，他_，_。",
+                  "pinyin": "Shì de, tā ___, ___.",
+                  "vi": "Đúng vậy, ông ấy ___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "不是去游泳",
+                  "不是跑步",
+                  "不是去公园散步",
+                  "不是打球"
+                ],
+                [
+                  "就是去跑步",
+                  "就是游泳",
+                  "就是打太极拳",
+                  "就是去健身房"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你明天去哪儿？",
+                  "pinyin": "Nǐ míngtiān qù nǎr?",
+                  "vi": "Ngày mai bạn đi đâu?"
+                },
+                {
+                  "zh": "我明天_，_。",
+                  "pinyin": "Wǒ míngtiān ___, ___.",
+                  "vi": "Ngày mai tôi ___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "不是去图书馆",
+                  "不是去学校",
+                  "不是去公园",
+                  "不是去电影院"
+                ],
+                [
+                  "就是去书店",
+                  "就是去超市",
+                  "就是去同学家",
+                  "就是去商场"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Tiểu Tuyết lo quên lời và động tác khi đóng vai mẹ của một ca sĩ trẻ. Mẹ động viên em tự tin và hứa cả bố mẹ sẽ đến cổ vũ.",
@@ -173,6 +255,82 @@
           "prompt": "时间不多了，能看一页＿＿一页。",
           "answer": "是",
           "meaningVi": "Thời gian còn ít, đọc được trang nào hay trang ấy."
+        },
+        "dialoguePractice": {
+          "page": "103–104",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "我们_，最后一定都能学会。",
+                  "pinyin": "Wǒmen ___, zuìhòu yídìng dōu néng xuéhuì.",
+                  "vi": "Chúng ta ___, cuối cùng chắc chắn sẽ học được hết."
+                },
+                {
+                  "zh": "是的，现在就开始吧。",
+                  "pinyin": "Shì de, xiànzài jiù kāishǐ ba.",
+                  "vi": "Đúng vậy, giờ bắt đầu thôi."
+                }
+              ],
+              "accepted": [
+                [
+                  "能学一个是一个",
+                  "学一个是一个",
+                  "学一点儿是一点儿",
+                  "能学一点是一点"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "事情实在太多了，你能做完吗？",
+                  "pinyin": "Shìqing shízài tài duō le, nǐ néng zuòwán ma?",
+                  "vi": "Nhiều việc quá, bạn có làm hết được không?"
+                },
+                {
+                  "zh": "慢慢做，_。",
+                  "pinyin": "Mànmàn zuò, ___.",
+                  "vi": "Cứ làm từ từ, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "做一件是一件",
+                  "能做一件是一件",
+                  "做一点儿是一点儿",
+                  "能做一点是一点"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "这么多问题能解决完吗？",
+                  "pinyin": "Zhème duō wèntí néng jiějuéwán ma?",
+                  "vi": "Nhiều vấn đề như vậy có thể giải quyết hết không?"
+                },
+                {
+                  "zh": "_，_。",
+                  "pinyin": "___, ___.",
+                  "vi": "___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "先解决最重要的",
+                  "别着急",
+                  "慢慢来",
+                  "不一定"
+                ],
+                [
+                  "能解决一个是一个",
+                  "解决一个是一个",
+                  "能解决一点是一点"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Lý Văn mời các bạn xem Kinh kịch ở Nhà hát Lớn Quốc gia. Cả nhóm định tìm hiểu trước câu chuyện để xem dễ hiểu hơn.",

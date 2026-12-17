@@ -3,10 +3,12 @@ import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
 import type { Game } from '../life/model';
 import { districtAt, districts, doors, inDistrict } from './districts';
+import { DistrictArt } from './DistrictArt';
 import { lesson, visitXp } from './visits';
 import s from './VenueVisit.module.css';
 
 type Props = {
+  winter: boolean;
   g: Game;
   id: string;
   name: Phrase;
@@ -14,9 +16,10 @@ type Props = {
   answer: (text: string) => void;
   close: () => void;
   next: () => void;
+  story: boolean;
 };
 
-export function VenueVisit({ g, id, name, say, answer, close, next }: Props) {
+export function VenueVisit({ winter, g, id, name, say, answer, close, next, story }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [wrong, setWrong] = useState<string[]>([]);
   const item = useMemo(() => lesson(id, g.day), [id, g.day]);
@@ -31,8 +34,9 @@ export function VenueVisit({ g, id, name, say, answer, close, next }: Props) {
   }, []);
   return (
     <dialog ref={dialog} className={s.visit} aria-label={name.vi} onCancel={close}>
-      <header style={{ backgroundImage: 'url(' + district.image + ')',
+      <header style={id === 'fashion' ? undefined : { backgroundImage: 'url(' + (winter ? district.winter : district.image) + ')',
         backgroundPosition: (100 * (door.x / 1536 * 3.1 - 0.5) / 2.1) + '% ' + (door.y > 800 ? '100%' : door.y > 500 ? '44%' : '0%') }}>
+        {id === 'fashion' && <div className={s.fashion}><DistrictArt zone={zone} winter={winter} /></div>}
         <button type="button" aria-label="Đóng địa điểm" onClick={close}><Icon name="x" /></button>
         <span>{district.name}</span>
       </header>
@@ -65,7 +69,7 @@ export function VenueVisit({ g, id, name, say, answer, close, next }: Props) {
         {xp > 0 && (
           <footer>
             <b>✓ Hôm nay +{xp} XP</b>
-            <button type="button" onClick={next}>Điểm tiếp theo <Icon name="arrow-right" size={16} /></button>
+            <button type="button" onClick={next}>{story ? 'Tiếp tục câu chuyện' : 'Điểm tiếp theo'} <Icon name="arrow-right" size={16} /></button>
           </footer>
         )}
       </section>

@@ -18,6 +18,8 @@ export function Interaction({ session, speak }: Props) {
   const busy = !!animation;
   const quiz = item.id === 'dodo-review' || item.id === 'dodo-exam';
   const hint = g.attempt.hint || g.attempt.misses >= 2;
+  const listen = !!g.dodoStudy && g.dodoStudy.mode !== 'read' && !session.muted && !hint &&
+    (item.id === 'dodo-customer' || item.id === 'dodo-apology');
   const time = Math.max(0, Math.ceil(limit(g, item) - (animation?.elapsed ?? elapsed)));
   const message = item.id === 'dodo-cash' && g.bill && g.bill.purpose !== 'groceries' ? g.bill.item : '';
   return (
@@ -31,11 +33,11 @@ export function Interaction({ session, speak }: Props) {
       {message && <strong lang="zh-CN">{message}</strong>}
       <button type="button" className={s.listen} onClick={() => speak(item.prompt)} aria-label="Nghe lại">
         <Icon name="volume" size={20}/>
-        <span>
+        {listen ? <span>请再说一遍 · Nghe khách nói lại</span> : <span>
           <b lang="zh-CN">{item.prompt.text}</b>
           <small>{item.prompt.pinyin}</small>
           <span>{item.prompt.vi}</span>
-        </span>
+        </span>}
       </button>
       {!item.free && (
         <div className={s.heading}>
@@ -59,7 +61,7 @@ export function Interaction({ session, speak }: Props) {
                 ? <CafeItem name={choice.text.split('，')[0]} />
                 : <Product name={choice.text.split('，')[0]} />)}
               <b lang="zh-CN">{choice.text}</b>
-              {!quiz && <small>{choice.vi}</small>}
+              {!quiz && !listen && <small>{choice.vi}</small>}
             </button>
           ))}
         </div>

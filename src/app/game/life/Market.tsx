@@ -100,6 +100,7 @@ export function Market({
   const keys = Object.keys(g.list);
   const done = keys.filter((k) => g.cart[k] === g.list[k]).length;
   const help = a.hint || a.misses >= 2;
+  const listen = !!leave && !!g.marketTask && !!g.dodoStudy && g.dodoStudy.mode !== 'read' && !muted && !help;
   const target = s?.value || keys.find((k) => !g.cart[k]);
   const learned = paid
     ? Object.keys(g.words).filter(
@@ -133,7 +134,7 @@ export function Market({
   }, [qty, s, g.marketTask, g.cart, g.list]);
   const talk = () => {
     if (busy) return;
-    if (leave && hunting && s)
+    if (leave && hunting && s && help)
       say(word(s.answer + '在' + sections[goods[s.answer].section].split('|')[0] + '。'));
     else if (s) say(s.prompt);
     else say(word(paid ? '欢迎下次光临！|Hẹn gặp lại!' : '欢迎光临！|Xin chào quý khách!'));
@@ -292,11 +293,14 @@ export function Market({
                       data-playing={playing}
                       onClick={talk}
                     />
-                    <div>
+                    {listen && (hunting || qty) ? <div>
+                      <h2 lang="zh-CN">请再说一遍。</h2>
+                      <p>Chạm ảnh để nghe lại · Còn {keys.length - done} món</p>
+                    </div> : <div>
                       <h2 lang="zh-CN">{s.prompt.text}</h2>
                       <span>{s.prompt.pinyin}</span>
                       {!hunting && !(g.marketTask && qty) && <p>{s.prompt.vi}</p>}
-                    </div>
+                    </div>}
                     <div className={m.toolsMini}>
                       {!practice && (
                         <b>
@@ -430,7 +434,7 @@ export function Market({
               </button>
               {listOpen && (
                 <div className={m.list}>
-                  {keys.map((k) => {
+                  {keys.map((k, index) => {
                     const item = shoppingWords[k];
                     const n = g.cart[k] || 0;
                     const hidden = !!g.marketTask && !n;
@@ -446,10 +450,10 @@ export function Market({
                       >
                         <i>{n === g.list[k] ? '✓' : ''}</i>
                         {hidden ? <Icon name="volume" /> : <Product name={k} />}
-                        <span>
+                        {hidden && listen ? <span>Nghe món {index + 1}</span> : <span>
                           <b lang="zh-CN">{line.text}</b>{' '}
                           <small>{hidden ? line.pinyin : '(' + item.vi + ')'}</small>
-                        </span>
+                        </span>}
                         {!hidden && (
                           <strong>
                             {n}/{g.list[k]}
@@ -511,6 +515,7 @@ export function Market({
         {shelf !== undefined && (
           <HuntShelf
             g={g}
+            listen={listen}
             shelf={shelf}
             busy={busy}
             help={help}

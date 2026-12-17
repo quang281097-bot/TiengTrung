@@ -1,12 +1,10 @@
 import { getSessionUser } from '../../../lib/auth';
+import { publicMetadata } from '../../../lib/seo';
 import Campaign from '../life/Campaign';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
-  title: '我的中文人生 – Cuộc đời tiếng Trung của tôi',
-  description: 'Cùng Nhất Tuyết học tiếng Trung qua những hoạt động từ sáng đến tối.',
-};
+export const metadata = publicMetadata('/game/cuoc-doi-tieng-trung');
 
 export default async function GamePage() {
   const user = await getSessionUser();

@@ -1025,7 +1025,7 @@ test('Fruit hunt accepts any order, preserves the rack on reload and never adds 
   const { stock, goods, orderLine } = require(root + 'kitchen');
   assert.equal(stock.length, 8);
   assert(stock.every(items => items.length >= 10 && items.length <= 20));
-  assert.equal(stock[5].length, 12);
+  assert.equal(stock[5].length, 18);
   assert.equal(orderLine('葡萄', 2), '两串葡萄');
   assert.equal(orderLine('香蕉', 1), '一根香蕉');
   let g = rehearsal(4, 8903, 'fruit');
@@ -1241,7 +1241,7 @@ test('DoDo goes from the bed to a fresh pixel day without launching a campaign l
   assert.equal(night.day, 1);
   assert.equal(night.time, 1320);
   assert.equal(step(night, 'sleep'), night);
-  assert.equal(step(night, 'enter:market:770:293'), night);
+  assert.equal(step(night, 'enter:market:1628:550'), night);
   assert.equal(playCity(night, home.rev, 'tomorrow'), night);
   const day = step(resumeCity(restore(JSON.stringify(night))), 'tomorrow');
   assert.equal(day.at, 'home');
@@ -1256,7 +1256,7 @@ test('DoDo goes from the bed to a fresh pixel day without launching a campaign l
   assert.equal(day.report, false);
   assert.deepEqual(day.queue, []);
   assert.equal(step(day, 'tomorrow'), day);
-  assert.equal(step(day, 'enter:market:770:293').at, 'market');
+  assert.equal(step(day, 'enter:market:1628:550').at, 'market');
   const breakfast = step(day, 'city-breakfast');
   assert.equal(step(breakfast, 'sleep'), breakfast);
   const fed = step(breakfast, '饺子');
@@ -1286,7 +1286,7 @@ test('DoDo migrates interrupted bedtime and morning saves without modifying the 
   assert.deepEqual(upgraded.words, oldDay.words);
   assert.equal(upgraded.xp, oldDay.xp);
   assert.equal(upgraded.day, oldDay.day);
-  assert.equal(playCity(upgraded, upgraded.rev, 'enter:market:770:293').at, 'market');
+  assert.equal(playCity(upgraded, upgraded.rev, 'enter:market:1628:550').at, 'market');
   assert.equal(legacy.queue[0].effect, 'sleep');
   assert(oldDay.queue.length > 10);
   const going = choose(home, 'cafe:bike');
@@ -1314,7 +1314,7 @@ test('DoDo starts each day in free movement and offers previous-day review on de
   assert.equal(city.at, 'home');
   assert.deepEqual(city.queue, []);
   assert.equal(city.day, 2);
-  assert.equal(playCity(city, city.rev, 'enter:cafe:1276:599').at, 'cafe');
+  assert.equal(playCity(city, city.rev, 'enter:cafe:2636:1088').at, 'cafe');
 });
 
 const pixel = require(root + '../thanh-pho-dodo/cityGame');
@@ -1334,19 +1334,257 @@ function cityAction(g, key, seconds = 0) {
   return loaded;
 }
 
+test('DoDo story plays all ten pages from a new save, with no scripted queue or free level grants', () => {
+  const { storyView } = require(root + '../thanh-pho-dodo/windowStory');
+  const { pages } = require(root + '../thanh-pho-dodo/storyPages');
+  const { quest, questIds } = require(root + '../thanh-pho-dodo/quests');
+  const { doors } = require(root + '../thanh-pho-dodo/districts');
+  const { lesson } = require(root + '../thanh-pho-dodo/visits');
+  let g = pixel.startCity();
+  const run = key => { g = cityAction(g, key); };
+  const reject = key => assert.equal(pixel.playCity(g, g.rev, key), g, key);
+  const enter = place => {
+    if (place !== g.at) run(['enter', place, doors[place].x, doors[place].y].join(':'));
+  };
+  const visit = place => run(['dodo', 'visit', place, doors[place].x, doors[place].y, lesson(place, g.day).answer].join(':'));
+  const answer = (id, question, text) => run(['dodo','story','answer',id,question,text].join(':'));
+  const claim = id => {
+    const key = 'dodo:story:claim:' + id + ':500:570';
+    const page = pages[id - 1];
+    assert.equal(storyView(g).status, 'ready', JSON.stringify(storyView(g).tasks));
+    const { xp, work, wallet, today } = g;
+    reject('dodo:story:claim:' + id + ':580:550');
+    run(key);
+    assert.equal(g.dodoStory.claimed, id);
+    assert.equal(g.xp, xp + page.xp);
+    assert.equal(g.today.xp, today.xp + page.xp);
+    assert.equal(total(g.wallet), total(wallet) + page.coins);
+    assert.equal(g.work, work);
+    reject(key);
+  };
+  const pay = () => {
+    run('@bill1000');
+    run('付款');
+    if (g.bill) run(g.queue[0].answer);
+  };
+  const work = () => {
+    if (g.today.paid) {
+      enter('home');
+      run('sleep');
+      run('tomorrow');
+    }
+    enter('cafe');
+    while (!g.today.paid) {
+      if (!g.queue.length) run('shift');
+      if (g.queue[0].register) {
+        const { paid, total: price } = g.queue[0].register;
+        for (const [n,count] of Object.entries(change(paid - price)))
+          for (let i = 0; i < count; i++) run('@bill' + n);
+      }
+      run(g.queue[0].answer);
+    }
+    if (pixel.cityCommands(g).some(c => c.key === 'exam' && !c.disabled)) {
+      run('exam');
+      while (g.queue.length) run(g.queue[0].answer);
+    }
+    assert(g.day < 50, 'should be able to save enough before day 50');
+  };
+  const accept = id => {
+    const key = 'dodo:story:accept:' + id + ':500:570';
+    while (level(g) < id) {
+      reject(key);
+      work();
+    }
+    run(key);
+    reject(key);
+  };
+
+  reject('dodo:story:accept:2:500:570');
+  reject('dodo:story:accept:1:580:550');
+  accept(1);
+  for (const key of questIds) run('dodo:accept:' + key + ':500:570');
+  reject('dodo:story:answer:1:greet:早上好！');
+  run('dodo:find:neighbors:389');
+  assert.equal(quest(g,'neighbors').found, 1);
+  answer(1,'greet','晚安！');
+  assert.equal(g.dodoStory.mistakes, 1);
+  assert.equal(storyView(g).found, 0);
+  answer(1,'greet','早上好！');
+  run('dodo:find:items:冰箱');
+  assert.equal(quest(g,'items').found, 1);
+  run('dodo:find:places:cafe');
+  assert.equal(quest(g,'places').found, 1);
+  claim(1);
+  for (const key of questIds) {
+    for (const item of quest(g, key).targets.filter(t => !t.done)) run('dodo:find:' + key + ':' + item.key);
+    run('dodo:claim:' + key + ':500:570');
+  }
+  assert.equal(g.xp, 500);
+  accept(2);
+  work();
+  claim(2);
+
+  accept(3);
+  enter('market');
+  run('hunt:fruit');
+  const list = { ...g.list };
+  run('shop');
+  for (const key of Object.keys(list)) {
+    run(key);
+    run(g.queue[0].answer);
+  }
+  run('收银区');
+  run('@leave');
+  assert.equal(storyView(g).found, 1);
+  assert.equal(g.dodoStory.receipt, undefined);
+  run('shop');
+  run('收银区');
+  pay();
+  assert.deepEqual(g.dodoStory.receipt, list);
+  enter('home');
+  run('stow:' + Object.keys(list)[0]);
+  assert.equal(storyView(g).found, 2);
+  run('sleep');
+  run('tomorrow');
+  run('stow:all');
+  claim(3);
+
+  accept(4);
+  if (g.at === 'cafe') run('home:bike');
+  reject('dodo:find:neighbors:2703');
+  run('cafe:bike');
+  run('dodo:find:neighbors:2703');
+  answer(4,'gift','送给林奶奶。');
+  reject('dodo:story:answer:4:flower:百合花');
+  visit('florist');
+  answer(4,'flower','百合花');
+  claim(4);
+  accept(5);
+  run('invite');
+  answer(5,'meet','饮品店见！');
+  run('tea:bike');
+  run('sit:1');
+  run('order:1');
+  run('@leave');
+  assert.equal(storyView(g).found, 2);
+  run('home:bike');
+  run('sleep');
+  run('tomorrow');
+  assert.equal(storyView(g).found, 0);
+  run('invite');
+  answer(5,'meet','饮品店见！');
+  run('tea:bike');
+  run('sit:1');
+  run('order:1');
+  pay();
+  claim(5);
+
+  accept(6);
+  visit('teashop');
+  run('dodo:find:neighbors:2933');
+  reject('dodo:story:answer:6:ice:少冰');
+  answer(6,'error','去冰');
+  answer(6,'ice','少冰');
+  answer(6,'confirm','确认订单');
+  claim(6);
+  while (level(g) < 7) work();
+  visit('bank');
+  accept(7);
+  assert.equal(storyView(g).quiz, 'deposit');
+  answer(7,'deposit','存钱');
+  assert.equal(g.fund, 0);
+  run('save:2000');
+  run('save:3000');
+  claim(7);
+  accept(8);
+  while (!g.managed) work();
+  claim(8);
+  accept(9);
+  while (spending(g) < 95000 || g.rep < 60) work();
+  run('save:95000');
+  run('store:bike');
+  for (let i = 0; i < 6; i++) run('build:0');
+  assert.equal(g.fund, 29000);
+  claim(9);
+  accept(10);
+  if (g.at !== 'store') run('store:bike');
+  run('build:0');
+  answer(10,'welcome','林奶奶，请坐！');
+  reject('dodo:story:answer:10:profit:十五元');
+  run('operate');
+  const balance = total(g.wallet);
+  answer(10,'profit','二十五元');
+  answer(10,'profit','十五元');
+  assert.equal(g.business.stock, 9);
+  assert.equal(g.business.revenue, 350);
+  assert.equal(total(g.wallet), balance);
+  claim(10);
+  assert.equal(storyView(g).status, 'complete');
+  assert.equal(g.dodoStory.flower, '百合花');
+  assert.equal(g.dodoStory.openingDay, g.day);
+  assert.equal(pixel.restartCity(g).dodoStory, undefined);
+});
+
+test('Every fruit on the market shelves counts after payment, but old inventory and toothpaste do not', () => {
+  const { storyView } = require(root + '../thanh-pho-dodo/windowStory');
+  const { goods, stock } = require(root + 'kitchen');
+  const names = stock[goods.苹果.section];
+  for (let index = 0; index < names.length; index++) {
+    let g = cityAtLevel(4);
+    g.dodoStory = { claimed: 2, active: false, marks: [], mistakes: 0 };
+    g = cityAction(g, 'dodo:story:accept:3:500:570');
+    g = cityAction(g, 'market:bike');
+    g = cityAction(g, 'hunt:fruit');
+    const fruit = Object.fromEntries([0,1,2].map(i => [names[(index + i) % names.length], i + 1]));
+    g.fridge = { ...fruit };
+    g.cart = { ...fruit, 牙膏: 1 };
+    g.list = { ...g.cart };
+    assert.equal(storyView(g).found, 1);
+    for (const key of ['shop', '收银区', '@bill1000', '付款']) g = cityAction(g, key);
+    if (g.bill) g = cityAction(g, g.queue[0].answer);
+    assert.deepEqual(g.dodoStory.receipt, fruit);
+    assert.equal(storyView(g).found, 2);
+    g = cityAction(cityAction(g, 'home:bike'), 'stow:all');
+    assert.equal(g.bag.牙膏, 1);
+    assert.equal(storyView(g).status, 'ready');
+  }
+});
+
+test('DoDo veterans retain prior work, paid rent and sales, even after a damaged page', () => {
+  const { storyView } = require(root + '../thanh-pho-dodo/windowStory');
+  const owner = cityAtLevel(10);
+  owner.business = { stage: 7, stock: 9, costs: 71100, revenue: 350, staff: '小美', menu: '拿铁', design: '暖色' };
+  owner.career = 6;
+  for (const id of [2,8,9,10]) {
+    const saved = { ...owner, dodoStory: { claimed: id - 1, marks: null, flower: '向日葵' } };
+    const restored = pixel.resumeCity(saved);
+    assert.equal(restored.dodoStory.claimed, id - 1);
+    assert.equal(restored.dodoStory.active, false);
+    assert.equal(restored.dodoStory.flower, '向日葵');
+    let g = cityAction(restored, 'dodo:story:accept:' + id + ':500:570');
+    if (id === 10) {
+      g = cityAction(g, 'dodo:story:answer:10:welcome:林奶奶，请坐！');
+      g = cityAction(g, 'dodo:story:answer:10:profit:十五元');
+    }
+    assert.equal(storyView(g).status, 'ready');
+    assert.deepEqual(g.business, owner.business);
+    assert.equal(g.fund, 0);
+  }
+});
+
 test('A new DoDo player starts at level 1 and can reach level 2 without entering locked venues', () => {
   const { quest, questIds } = require(root + '../thanh-pho-dodo/quests');
   let g = pixel.startCity();
   assert.equal(g.xp, 0);
   assert.equal(level(g), 1);
   assert.equal(g.at, 'home');
-  for (const key of ['enter:cafe:1276:599', 'enter:market:770:293', 'market:bike', 'tea:bus', 'invite', 'plan:-1']) {
+  for (const key of ['enter:cafe:2636:1088', 'enter:market:1628:550', 'market:bike', 'tea:bus', 'invite', 'plan:-1']) {
     assert.equal(pixel.playCity(g, g.rev, key), g, key);
   }
   function complete(id) {
-    g = cityAction(g, 'dodo:accept:' + id + ':263:310');
+    g = cityAction(g, 'dodo:accept:' + id + ':500:570');
     for (const target of quest(g, id).targets) g = cityAction(g, 'dodo:find:' + id + ':' + target.key);
-    g = cityAction(g, 'dodo:claim:' + id + ':263:310');
+    g = cityAction(g, 'dodo:claim:' + id + ':500:570');
   }
   for (const id of questIds) complete(id);
   assert.equal(g.xp, 300);
@@ -1355,8 +1593,8 @@ test('A new DoDo player starts at level 1 and can reach level 2 without entering
   complete('neighbors');
   complete('places');
   assert.equal(level(g), 2);
-  assert.equal(cityAction(g, 'enter:cafe:1276:599').at, 'cafe');
-  assert.equal(pixel.playCity(g, g.rev, 'enter:market:770:293'), g);
+  assert.equal(cityAction(g, 'enter:cafe:2636:1088').at, 'cafe');
+  assert.equal(pixel.playCity(g, g.rev, 'enter:market:1628:550'), g);
   const veteran = cityAction(cityAtLevel(5), 'invite');
   const reloaded = pixel.resumeCity(restore(JSON.stringify(veteran)));
   assert.equal(reloaded.xp, veteran.xp);
@@ -1364,15 +1602,23 @@ test('A new DoDo player starts at level 1 and can reach level 2 without entering
 });
 
 test('Four connected districts have 36 distinct doors, reachable residents and continuous sidewalks', () => {
-  const { cityArea, doors, districtAt, districts, nearby, sites } = require(root + '../thanh-pho-dodo/districts');
+  const { block, cityArea, doors, districtAt, districts, garden, plaza, nearby, sites } = require(root + '../thanh-pho-dodo/districts');
   const { people, meetingPoint } = require(root + '../thanh-pho-dodo/quests');
   const { onPath, routeTo } = cityArea;
-  assert.deepEqual(cityArea.bounds, { width: 3072, height: 2048 });
+  assert.deepEqual(cityArea.bounds, { width: 6144, height: 6144 });
+  assert.equal(block.width * block.height, 4 * 1536 * 1024);
+  assert.equal(districtAt(plaza), 4);
+  assert(!onPath({ x: 3072, y: 3072 }), 'tree / fountain is solid');
+  for (const tile of [...districts, garden]) {
+    for (const asset of [tile.image, tile.winter]) {
+      assert(fs.existsSync(require('node:path').resolve(__dirname, '../public' + asset)), asset);
+    }
+  }
   assert.equal(sites.length, 36);
-  for (const [i, district] of districts.entries()) {
+  for (const [i, district] of districts.slice(0, 4).entries()) {
     assert.equal(sites.filter(key => districtAt(doors[key]) === i).length, 9);
-    assert(fs.existsSync(require('node:path').resolve(__dirname, '../public' + district.image)));
-    assert(!onPath({ x: district.x + 790, y: district.y + 650 }));
+    assert(!onPath({ x: district.x + 500, y: district.y + 900 }), 'the middle storefront stays solid');
+    assert(onPath({ x: district.x + 500, y: district.y + 490 }), 'new front pavement is walkable');
   }
   function verify(start, end) {
     const path = routeTo(start, end);
@@ -1391,14 +1637,69 @@ test('Four connected districts have 36 distinct doors, reachable residents and c
     assert.equal(nearby(door), key);
     assert(onPath(door));
     verify(door, meetingPoint);
+    verify(door, plaza);
     verify(doors.home, door);
     verify(door, doors.candy);
   }
-  assert.equal(new Set(people.map(p => p.x)).size, people.length);
+  for (const garden of [{ x: 920, y: 3072 }, { x: 5200, y: 3072 }]) {
+    verify(plaza, garden);
+    verify(garden, doors.home);
+  }
+  assert.equal(new Set(people.map(p => p.key)).size, people.length);
   for (const p of people) {
     assert(onPath(p));
     verify(doors.home, { x: p.x - 34, y: p.y });
   }
+});
+
+test('Held arrows and joystick traverse the six street joins and both central crossings in either direction', () => {
+  const { cityArea, doors, plaza, streetTarget } = require(root + '../thanh-pho-dodo/districts');
+  const { onPath, slide, routeTo } = cityArea;
+  // A key or joystick sends short repeated steps. A successful click route alone
+  // does not guarantee that holding one direction can follow an offset sidewalk.
+  function hold(start, axis, end, step) {
+    let p = start;
+    const delta = Math.sign(end - p[axis]) * step;
+    for (let n = 0; n < 4000 && (end - p[axis]) * delta > 0; n++) {
+      const q = slide(p, axis === 'x' ? delta : 0, axis === 'y' ? delta : 0);
+      assert(onPath(q), 'outside pavement at ' + JSON.stringify(q));
+      assert(Math.hypot(q.x - p.x, q.y - p.y) <= step + 1e-6, 'unexpected jump');
+      assert.notDeepEqual(p, q, 'stuck at ' + JSON.stringify(p) + ' heading to ' + axis + '=' + end);
+      p = q;
+    }
+    assert((end - p[axis]) * delta <= 0, 'cannot finish ' + axis + '=' + end);
+  }
+  // At the lower edge of the old connector beside the cafe.
+  const seam = { x: 2947, y: 1224 };
+  assert(onPath(seam));
+  for (const step of [3, 1.7]) {
+    hold(seam, 'x', 2600, step);
+    hold(seam, 'x', 3586, step);
+    hold(seam, 'y', 600, step);
+    hold(seam, 'y', 2180, step);
+    hold({ x: 2600, y: 2032 }, 'x', 3592, step);
+    hold({ x: 2636, y: 1032 }, 'x', 3586, step);
+    for (const [west, east] of [['tea', 'bakery'], ['cafe', 'fashion'], ['fashion', 'cinema'], ['restaurant', 'bikes'],
+      ['stationery', 'buns'], ['clinic', 'gifts'], ['sports', 'fruit']]) {
+      hold(doors[west], 'x', doors[east].x, step);
+      hold(doors[east], 'x', doors[west].x, step);
+    }
+    for (const [north, south] of [[600, 2180], [3980, 6020]]) {
+      hold({ x: 3072, y: north }, 'y', south, step);
+      hold({ x: 3072, y: south }, 'y', north, step);
+    }
+  }
+  for (const target of [doors.cafe, doors.fashion, plaza, { x: 3072, y: 1440 }]) {
+    const path = routeTo(seam, target);
+    assert.deepEqual(path.at(-1), target);
+    assert(path.every(p => p.x > 2450 && p.x < 3700), 'unnecessary detour around the crossing');
+  }
+  const tap = streetTarget({ x: 2947, y: 1280 });
+  assert.deepEqual(tap, { x: 3072, y: 1280 });
+  assert.deepEqual(routeTo(seam, tap).at(-1), tap);
+  assert.equal(streetTarget(doors.cafe), doors.cafe);
+  assert(!onPath({ x: 2600, y: 1280 }), 'traffic lane outside the crossing stays closed');
+  assert(!onPath({ x: 3500, y: 960 }), 'shop walls stay closed');
 });
 
 test('Street lessons rotate, require the right door and reward once even across reloads', () => {
@@ -1418,7 +1719,7 @@ test('Street lessons rotate, require the right door and reward once even across 
       const { x, y } = doors[id];
       const key = 'dodo:visit:' + id + ':' + x + ':' + y + ':';
       let g = { ...pixel.startCity(), day };
-      assert.equal(play(g, 'dodo:visit:' + id + ':304:293:' + task.answer), g);
+      assert.equal(play(g, 'dodo:visit:' + id + ':580:550:' + task.answer), g);
       assert.equal(play(g, key + 'other'), g);
       g = cityAction(g, key + task.choices.find(c => c.text !== task.answer).text);
       assert.equal(g.xp, 0);
@@ -1441,7 +1742,7 @@ test('Dodo sends players beyond the center from day two and keeps old unfinished
   const legacy = quest(pixel.resumeCity(restore(JSON.stringify(old))), 'places');
   assert.deepEqual(legacy.targets.map(t => t.key), ['tea', 'road', 'restaurant']);
   assert.equal(legacy.found, 1);
-  let g = cityAction(day, 'dodo:accept:places:263:310');
+  let g = cityAction(day, 'dodo:accept:places:500:570');
   assert.deepEqual(quest(g, 'places').targets.map(t => t.key), ['bakery', 'books', 'florist']);
   for (const id of ['bakery', 'books', 'florist']) g = cityAction(g, 'dodo:find:places:' + id);
   assert.equal(quest(g, 'places').status, 'ready');
@@ -1477,7 +1778,7 @@ test('Neighbor tours cover the roster before repeating and preserve both earlier
   const sequence = [];
   for (let day = 1; day <= 15; day++) {
     const g = { ...pixel.startCity(), day };
-    const accepted = cityAction(g, 'dodo:accept:neighbors:263:310');
+    const accepted = cityAction(g, 'dodo:accept:neighbors:500:570');
     assert.deepEqual(targets(accepted), targets(g));
     sequence.push(...targets(g));
   }
@@ -1491,13 +1792,13 @@ test('Neighbor tours cover the roster before repeating and preserve both earlier
     assert.deepEqual(targets(resumed), expected);
     assert.equal(quest(resumed, 'neighbors').found, 1);
   }
-  const g = cityAction(pixel.startCity(), 'dodo:accept:neighbors:263:310');
+  const g = cityAction(pixel.startCity(), 'dodo:accept:neighbors:500:570');
   g.dodoQuests.neighbors.residents = ['389', '633', 'missing'];
   assert.equal(pixel.resumeCity(g).dodoQuests.neighbors, undefined);
 });
 
 test('Dodo waits beside the front door without taking over the home entrance', () => {
-  const { cityArea, doors, nearby } = require(root + 'cityMotion');
+  const { cityArea, doors, nearby } = require(root + '../thanh-pho-dodo/districts');
   const { dodo, meetingPoint, nearDodo } = require(root + '../thanh-pho-dodo/quests');
   assert.equal(nearby(doors.home), 'home');
   assert(!nearDodo(doors.home));
@@ -1513,10 +1814,10 @@ test('Dodo rewards a quest once, only in person, and does not replace an unfinis
   const { total } = require(root + 'wallet');
   let g = pixel.startCity();
   const refuse = key => assert.equal(pixel.playCity(g, g.rev, key), g, key);
-  const accept = 'dodo:accept:items:263:310', claim = 'dodo:claim:items:263:310';
+  const accept = 'dodo:accept:items:500:570', claim = 'dodo:claim:items:500:570';
   const item = key => 'dodo:find:items:' + key;
-  refuse('dodo:accept:items:770:293');
-  refuse('dodo:accept:unknown:263:310');
+  refuse('dodo:accept:items:1628:550');
+  refuse('dodo:accept:unknown:500:570');
   refuse(item('牙刷'));
   g = cityAction(g, accept);
   const ids = quest(g, 'items').targets.map(t => t.key);
@@ -1533,7 +1834,7 @@ test('Dodo rewards a quest once, only in person, and does not replace an unfinis
   g = cityAction(cityAction(g, item(ids[2])), item(ids[0]));
   const q = quest(g, 'items');
   assert.equal(q.status, 'ready');
-  refuse('dodo:claim:items:304:293');
+  refuse('dodo:claim:items:580:550');
   const prior = g;
   g = cityAction(g, claim);
   assert.equal(quest(g, 'items').status, 'claimed');
@@ -1551,7 +1852,7 @@ test('Dodo rewards a quest once, only in person, and does not replace an unfinis
 });
 
 test('A damaged Dodo task does not prevent opening a save or discard another objective', () => {
-  const g = cityAction(pixel.startCity(), 'dodo:accept:items:263:310');
+  const g = cityAction(pixel.startCity(), 'dodo:accept:items:500:570');
   g.dodoQuests.neighbors = { day: 0, found: null };
   const restored = pixel.resumeCity(restore(JSON.stringify(g)));
   assert.deepEqual(restored.dodoQuests, { items: { day: 1, found: [] } });
@@ -1562,9 +1863,9 @@ test('A damaged Dodo task does not prevent opening a save or discard another obj
 test('Dodo tracks separate objectives for neighbors and destinations without launching a script', () => {
   const { quest } = require(root + '../thanh-pho-dodo/quests');
   let g = cityAtLevel(4);
-  for (const id of ['places', 'neighbors']) g = cityAction(g, 'dodo:accept:' + id + ':263:310');
+  for (const id of ['places', 'neighbors']) g = cityAction(g, 'dodo:accept:' + id + ':500:570');
   g = cityAction(g, 'market:bike');
-  g = cityAction(g, 'enter:station:280:599');
+  g = cityAction(g, 'enter:station:476:1088');
   assert.equal(quest(g, 'places').found, 2);
   assert.equal(quest(g, 'neighbors').found, 0);
   g = cityAction(g, 'dodo:find:places:cafe');
@@ -1626,8 +1927,8 @@ test('DoDo has direct transit and optional activities. Cancelling a drink never 
 
 test('Free cart persists across visits, checks stock and charges only on settlement in both games', () => {
   const { missing, goods, stock } = require(root + 'kitchen');
-  assert.equal(Object.keys(goods).length, 83);
-  assert.equal(new Set(stock.flat()).size, 83);
+  assert.equal(Object.keys(goods).length, 103);
+  assert.equal(new Set(stock.flat()).size, 103);
   for (const city of [true, false]) {
     const advance = city ? pixel.playCity : play;
     const act = city ? cityAction : choose;
@@ -1721,10 +2022,315 @@ test('Old fridge stock remains intact. Only paid food transfers and replanning c
   }
 });
 
+function withGameComponents(run) {
+  const { createElement } = require('react');
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const oldStyle = require.extensions['.css'], oldComponent = require.extensions['.tsx'];
+  require.extensions['.css'] = m => { m.exports = {}; };
+  require.extensions['.tsx'] = require.extensions['.ts'];
+  try {
+    run((component, props) => renderToStaticMarkup(createElement(component, props)));
+  } finally {
+    if (oldStyle) require.extensions['.css'] = oldStyle;
+    else delete require.extensions['.css'];
+    if (oldComponent) require.extensions['.tsx'] = oldComponent;
+    else delete require.extensions['.tsx'];
+  }
+}
+
+test('DoDo buildings render at 80% with signs above the same entrances and an unscaled fountain', () => {
+  withGameComponents(render => {
+    const { districts, districtSites, doors, entranceAt } = require(root + '../thanh-pho-dodo/districts');
+    const { lots, DistrictArt } = require(root + '../thanh-pho-dodo/DistrictArt');
+    for (let zone = 0; zone < 4; zone++) {
+      const district = districts[zone];
+      for (const winter of [true, false]) {
+        const html = render(DistrictArt, { zone, winter });
+        assert(html.includes(winter ? district.winter : district.image));
+        assert.equal((html.match(/scale\(0\.8\)/g) ?? []).length, zone === 0 ? 8 : 9);
+      }
+      for (const id of districtSites[zone]) {
+        const lot = lots[id];
+        const door = doors[id];
+        const center = door.x - district.x;
+        assert(Math.abs(lot.left + (center - lot.x) * lot.scale - center) < 0.001);
+        assert(lot.label > district.y + lot.top && lot.label < district.y + lot.top + lot.h * lot.scale);
+        assert.equal(entranceAt(door), id);
+        if (lot.y === 0) assert.equal(entranceAt({ x: door.x, y: district.y + 490 }), id);
+      }
+    }
+    assert.equal(lots.road.scale, 1);
+  });
+});
+
+test('The dress shop has two complete gardens and a walkable forecourt clear of the road', () => {
+  withGameComponents(render => {
+    const { cityArea, doors, entranceAt, roads } = require(root + '../thanh-pho-dodo/districts');
+    const { DistrictArt, lots } = require(root + '../thanh-pho-dodo/DistrictArt');
+    const lot = lots.fashion;
+    const edge = lot.top + lot.h * lot.scale;
+    assert(roads[0].top - edge >= 80);
+    for (const x of [3300, 3860]) {
+      assert(!cityArea.onPath({ x, y: edge - 42 }), 'planter must block walking');
+      assert(!cityArea.onPath({ x, y: lot.top + 50 }), 'roof must block walking');
+    }
+    for (let x = 3072; x <= 4000; x += 4) assert(cityArea.onPath({ x, y: edge + 12 }));
+    assert.equal(entranceAt({ x: doors.fashion.x, y: edge + 12 }), 'fashion');
+    for (const winter of [true, false]) {
+      const html = render(DistrictArt, { zone: 1, winter });
+      assert(html.includes('translate(1024 0) scale(-1 1)'));
+      assert(html.includes('-garden'));
+    }
+  });
+});
+
+test('Each pair of districts shares one continuous road and five walkable crossings in either season', () => {
+  withGameComponents(render => {
+    const { block, cityArea, districts, roads } = require(root + '../thanh-pho-dodo/districts');
+    const { DistrictArt } = require(root + '../thanh-pho-dodo/DistrictArt');
+    for (const [index, road] of roads.entries()) {
+      const zone = index * 2;
+      for (const winter of [true, false]) {
+        const html = render(DistrictArt, { zone, winter, paired: true });
+        assert(html.includes('viewBox="0 0 6144 2048"'));
+        for (const tile of districts.slice(zone, zone + 2)) assert(html.includes(winter ? tile.winter : tile.image));
+        const strips = html.match(/<rect [^>]*fill="url\(#[^"]+-asphalt\)"[^>]*>/g);
+        assert.equal(strips.length, 1);
+        assert(strips[0].includes('width="' + 2 * block.width + '"'));
+        assert(strips[0].includes('height="' + (road.bottom - road.top) + '"'));
+      }
+      assert.equal(road.crossings.length, 5);
+      for (const [left, right] of road.crossings) {
+        const x = (left + right) / 2;
+        for (let y = road.top - 4; y <= road.bottom + 4; y++) assert(cityArea.onPath({ x, y }));
+      }
+    }
+    // A continuous curbside walk past the cafe, crossing and clothing shop.
+    for (let x = 2636; x <= 3586; x++) assert(cityArea.onPath({ x, y: 1224 }));
+  });
+});
+
+test('Christmas mode switches all city tiles and snowfall without moving residents or modifying progress', () => {
+  withGameComponents(render => {
+    const { City } = require(root + 'City');
+    const { CityMenu } = require(root + '../thanh-pho-dodo/CityMenu');
+    const { districts, garden } = require(root + '../thanh-pho-dodo/districts');
+    const g = pixel.startCity();
+    g.weather = 1;
+    const saved = JSON.stringify(g);
+    for (const winter of [true, false]) {
+      const html = render(City, { g, winter, pin: 'story', muted: true, paused: false });
+      const menu = render(CityMenu, { game: g, winter, sync: { status: 'guest' } });
+      for (const tile of [...districts, garden]) {
+        assert(html.includes(winter ? tile.winter : tile.image));
+        assert(!html.includes(winter ? tile.image : tile.winter));
+      }
+      assert.equal(html.includes('data-weather="1"'), !winter);
+      assert.equal(html.includes('🎄 Cây thông'), winter);
+      assert.equal((html.match(/aria-label="Trò chuyện/g) ?? []).length, 43);
+      for (const scene of [menu, html]) {
+        assert.equal(scene.includes('<canvas'), winter);
+        assert(scene.includes('aria-checked="' + winter + '"'));
+      }
+    }
+    assert.equal(JSON.stringify(g), saved);
+  });
+});
+
+test('Market renders every new illustration and hides the active order until the learner asks for text', () => {
+  withGameComponents(render => {
+    const { MarketShop } = require(root + 'MarketShop');
+    const { Product } = require(root + 'Product');
+    const { arrivals, goods } = require(root + 'kitchen');
+    const { StoryPanel } = require(root + '../thanh-pho-dodo/StoryBook');
+    const { storyView } = require(root + '../thanh-pho-dodo/windowStory');
+    const { StudyPanel } = require(root + '../thanh-pho-dodo/StudyPanel');
+    const { shoppingRequest } = require(root + '../thanh-pho-dodo/fruitOrder');
+    let g = cityAction(cityAtLevel(4), 'market:bike');
+    const html = render(MarketShop, { g, shelf: -2, needs: {}, dish: '' });
+    assert.equal((html.match(/<article/g) || []).length, 20);
+    const art = new Set();
+    for (const name of arrivals) {
+      const image = render(Product, { name });
+      assert(image.includes('<svg') || image.includes('<i '), name);
+      art.add(image);
+      assert(html.includes(word(goods[name].name).vi));
+    }
+    assert.equal(art.size, 20);
+    g.dodoStory = { claimed: 2, active: true, marks: [], mistakes: 0 };
+    g = cityAction(cityAction(g, 'hunt:fruit'), 'dodo:study:mode:listen');
+    const story = storyView(g);
+    const line = shoppingRequest(g.list).text;
+    assert(!render(StoryPanel, { g, story, muted: false }).includes(line));
+    assert(render(StoryPanel, { g, story, muted: true }).includes(line));
+    g = cityAction(g, 'dodo:study:basket');
+    const prompt = shoppingRequest(g.dodoStudy.basket.list).text;
+    assert(!render(StudyPanel, { g, muted: false }).includes(prompt));
+    assert(render(StudyPanel, { g, muted: true }).includes(prompt));
+  });
+});
+
+test('20 new products cover all eight aisles and can be paid, reloaded and stored together', () => {
+  const { arrivals, goods, stock, orderLine } = require(root + 'kitchen');
+  assert.equal(arrivals.length, 20);
+  assert.equal(new Set(arrivals.map(k => goods[k].section)).size, 8);
+  let g = cityAction(cityAtLevel(4), 'market:bike');
+  const before = total(g.wallet);
+  for (const k of arrivals) {
+    const item = goods[k];
+    assert(stock[item.section].includes(k));
+    assert(word(item.name).vi && word(item.name).pinyin);
+    assert.equal(orderLine(k, 2), '两' + item.unit + k);
+    assert(item.price > 0 && item.tile >= 83);
+    g = cityAction(g, 'cart:+' + k);
+  }
+  const price = cost(g.cart, g);
+  for (const key of ['cart:pay:', '@bill1000', '付款']) g = cityAction(g, key);
+  if (g.bill) g = cityAction(g, g.queue[0].answer);
+  assert.equal(total(g.wallet), before - price);
+  g = cityAction(cityAction(g, 'home:bike'), 'stow:all');
+  for (const k of arrivals) assert.equal((goods[k].section === 6 ? g.bag : g.fridge)[k], 1, k);
+});
+
+test('DoDo uses one six-fruit order for both entrances, speech, cart, receipt and partial storage', () => {
+  const { fruitNames, shoppingRequest } = require(root + '../thanh-pho-dodo/fruitOrder');
+  const { storyView } = require(root + '../thanh-pho-dodo/windowStory');
+  const { orderLine, drawFruitOrder } = require(root + 'kitchen');
+  const seeds = { seed: 321 };
+  const all = new Set();
+  for (let i = 0; i < 80; i++) {
+    const list = drawFruitOrder(seeds, 6);
+    assert.equal(Object.keys(list).length, 6);
+    for (const [k, n] of Object.entries(list)) {
+      all.add(k);
+      assert(n >= 1 && n <= 4);
+      assert(shoppingRequest(list).text.includes(orderLine(k, n)));
+    }
+  }
+  assert.deepEqual(all, new Set(fruitNames));
+  for (const place of ['home', 'market']) {
+    let g = cityAtLevel(4);
+    g.dodoStory = { claimed: 2, active: true, marks: [], mistakes: 0 };
+    g.bag.needPaste = 1;
+    g.at = place;
+    g = cityAction(g, place === 'home' ? 'plan:-1' : 'hunt:fruit');
+    const list = { ...g.list };
+    assert.equal(Object.keys(list).length, 7);
+    assert.equal(list.牙膏, 1);
+    if (place === 'home') g = cityAction(g, 'market:bike');
+    g = cityAction(g, 'shop');
+    assert.equal(g.queue[0].prompt.text, shoppingRequest(list).text);
+    for (const k of Object.keys(list)) {
+      g = cityAction(g, k);
+      const correct = g.queue[0].answer;
+      if (!Object.keys(g.cart).length) {
+        const wrong = g.queue[0].choices.find(c => c.text !== correct).text;
+        g = cityAction(g, wrong);
+        assert(g.feedback.includes(correct + '，不是' + wrong));
+        assert.equal(g.queue[0].value, k);
+        assert.deepEqual(g.cart, {});
+        assert(g.dodoStudy.pages[2].retry);
+      }
+      g = cityAction(g, correct);
+    }
+    for (const key of ['收银区', '@bill1000', '付款']) g = cityAction(g, key);
+    if (g.bill) g = cityAction(g, g.queue[0].answer);
+    delete list.牙膏;
+    assert.deepEqual(g.dodoStory.receipt, list);
+    g = cityAction(g, 'home:bike');
+    for (const k of Object.keys(list).slice(0, 5)) g = cityAction(g, 'stow:' + k);
+    assert(storyView(g).note.includes('5/6'));
+    assert.equal(storyView(g).status, 'active');
+    g = cityAction(g, 'stow:all');
+    assert.equal(storyView(g).status, 'ready');
+    assert.equal(g.bag.牙膏, 1);
+  }
+});
+
+test('DoDo practice basket works at level one, keeps errors and never touches the city inventory or RNG', () => {
+  const { duePages } = require(root + '../thanh-pho-dodo/cityStudy');
+  const { fruitNames } = require(root + '../thanh-pho-dodo/fruitOrder');
+  const initial = pixel.startCity();
+  let g = initial;
+  const run = action => { g = cityAction(g, 'dodo:study:' + action); };
+  run('mode:listen');
+  run('basket');
+  const list = g.dodoStudy.basket.list;
+  assert.equal(Object.keys(list).length, 6);
+  run('pick:' + fruitNames.find(k => !list[k]));
+  for (const [k, n] of Object.entries(list).reverse()) {
+    run('heard');
+    run('pick:' + k);
+    if (!g.dodoStudy.basket.picked.length) {
+      run('count:6');
+      assert.equal(g.dodoStudy.basket.selected, k);
+    }
+    run('count:' + n);
+    assert.equal(pixel.playCity(g, g.rev, 'dodo:study:pick:' + k), g);
+  }
+  assert.equal(g.dodoStudy.basket.first, 5);
+  assert.equal(g.dodoStudy.listen, 5);
+  assert.deepEqual(duePages(g), [2, 3]);
+  run('basket');
+  assert.notDeepEqual(g.dodoStudy.basket.list, list);
+  run('back');
+  const { rev, dodoStudy, ...world } = g;
+  assert.deepEqual({ ...world, rev: initial.rev }, initial);
+  assert.equal(pixel.resumeCity({ ...g, dodoStudy: { ...dodoStudy, basket: {} } }).dodoStudy, undefined);
+  assert.equal(pixel.restartCity(g).dodoStudy, undefined);
+});
+
+test('DoDo distinguishes a wrong amount from a wrong word or classifier in dialogues', () => {
+  const cases = [[2, '两杯橙汁', 'word'], [3, '三个苹果', 'number'], [3, '两根苹果', 'unit'],
+    [5, '三点在银行见', 'word'], [7, '取五百元', 'word'], [7, '存五十元', 'number'],
+    [9, '月租三千元', 'number'], [10, '赚了六十元', 'number']];
+  for (const [id, response, type] of cases) {
+    let g = cityAction(pixel.startCity(), 'dodo:study:open:' + id);
+    for (let i = 0; i < 2; i++) g = cityAction(g, 'dodo:study:answer:' + response);
+    assert.equal(g.dodoStudy.errors[type], 1, response);
+    assert.equal(g.dodoStudy.pages[id].retry, true);
+  }
+});
+
+test('Study reviews mistakes without sleeping and awards stamps only for two independent variants', () => {
+  const { duePages } = require(root + '../thanh-pho-dodo/cityStudy');
+  const { practiceCards } = require(root + '../thanh-pho-dodo/practiceCards');
+  let g = pixel.startCity();
+  const run = action => { g = cityAction(g, 'dodo:study:' + action); };
+  run('open:3');
+  run('answer:两根苹果');
+  assert.equal(g.dodoStudy.errors.unit, 1);
+  run('answer:两个苹果');
+  assert.deepEqual(duePages(g), [3]);
+  assert.equal(g.dodoStudy.pages[3].learned, 0);
+  run('back');
+  run('mode:speak');
+  for (let id = 1; id <= 10; id++) {
+    for (let turn = 0; turn < 2; turn++) {
+      run('open:' + id);
+      const q = practiceCards[id - 1][g.dodoStudy.card.variant];
+      assert.equal(new Set(q.choices.map(c => c.text)).size, q.choices.length);
+      const answer = 'answer:' + q.parts.join('/');
+      run(answer);
+      assert.equal(pixel.playCity(g, g.rev, 'dodo:study:' + answer), g);
+      assert.equal(g.dodoStudy.pages[id].learned === 3, turn === 1);
+    }
+    run('back');
+  }
+  assert.deepEqual(duePages(g), []);
+  assert.equal(duePages({ ...g, day: g.day + 4 }).length, 3);
+  run('open:1');
+  run('answer:里/冰箱/在/放');
+  assert.equal(g.dodoStudy.errors.order, 1);
+  assert.equal(g.xp, 0);
+  assert.equal(g.dodoStory, undefined);
+});
+
 test('DoDo fruit hunt is free-order, can be paused and paid once without a scripted conversation', () => {
   let g = cityAction(cityAtLevel(4), 'market:bike');
   g = cityAction(cityAction(g, 'hunt:fruit'), 'shop');
   const list = { ...g.list };
+  assert.equal(Object.keys(list).length, 6);
   const due = require(root + 'kitchen').cost(list, g);
   const cash = total(g.wallet);
   assert.equal(g.queue[0].type, 'hunt');
@@ -1860,7 +2466,7 @@ test('DoDo and the original journey have separate saves and history on a shared 
 test('Restarting DoDo replaces a pending order and quests with a fresh city, preserving the other game', async t => {
   const { open, dodo } = devices(t);
   let run = { ...cityAtLevel(5), day: 8 };
-  for (const key of ['dodo:accept:items:263:310', 'tea:bus', 'sit:2', 'order:1', '@bill500']) {
+  for (const key of ['dodo:accept:items:500:570', 'tea:bus', 'sit:2', 'order:1', '@bill500']) {
     run = cityAction(run, key);
   }
   assert(run.dodoQuests.items && run.bill && run.queue.length);
@@ -1880,7 +2486,7 @@ test('Restarting DoDo replaces a pending order and quests with a fresh city, pre
     const reopened = open(player === 'guest' ? 'phone' : 'laptop', player, 'dodo');
     await reopened.init();
     assert.deepEqual(reopened.screen.game, fresh);
-    assert(cityAction(reopened.screen.game, 'dodo:accept:items:263:310').dodoQuests.items);
+    assert(cityAction(reopened.screen.game, 'dodo:accept:items:500:570').dodoQuests.items);
   }
 });
 

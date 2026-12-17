@@ -41,6 +41,76 @@
           "prompt": "你忙＿＿吧，不用等我。",
           "answer": "你的",
           "meaningVi": "Bạn cứ làm việc của bạn đi, không cần đợi tôi."
+        },
+        "dialoguePractice": {
+          "page": "076",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你几点回来？我等你一起吃饭吧。",
+                  "pinyin": "Nǐ jǐ diǎn huílai? Wǒ děng nǐ yìqǐ chīfàn ba.",
+                  "vi": "Mấy giờ bạn về? Để tôi đợi bạn cùng ăn nhé."
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "我很晚才回来，你吃你的吧",
+                  "你吃你的吧",
+                  "你吃你的吧，不用等我",
+                  "不用等我，你吃你的吧"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "我有点儿累了，不想继续看这个电影了。",
+                  "pinyin": "Wǒ yǒudiǎnr lèi le, bù xiǎng jìxù kàn zhège diànyǐng le.",
+                  "vi": "Tôi hơi mệt, không muốn xem tiếp phim này nữa."
+                },
+                {
+                  "zh": "好，_。",
+                  "pinyin": "Hǎo, ___.",
+                  "vi": "Được, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "你休息你的吧，我再看一会儿",
+                  "你睡你的吧",
+                  "你休息你的吧",
+                  "你忙你的吧"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你_，我去接个电话。",
+                  "pinyin": "Nǐ ___, wǒ qù jiē ge diànhuà.",
+                  "vi": "Bạn ___, tôi đi nghe điện thoại."
+                },
+                {
+                  "zh": "好，我写完告诉你。",
+                  "pinyin": "Hǎo, wǒ xiěwán gàosu nǐ.",
+                  "vi": "Được, viết xong tôi sẽ báo bạn."
+                }
+              ],
+              "accepted": [
+                [
+                  "写你的吧",
+                  "写你的",
+                  "忙你的吧"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Đồng Lạc từ chối lời đề nghị đi nhờ xe vì còn ghé phòng tập gần cơ quan. Anh đã đăng ký hội viên để vận động thường xuyên.",
@@ -161,6 +231,75 @@
           "prompt": "他一边跑，肩膀一上＿＿下地动。",
           "answer": "一",
           "meaningVi": "Khi anh ấy chạy, vai nhấp nhô lên xuống."
+        },
+        "dialoguePractice": {
+          "page": "078",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你怎么没去医院看病？",
+                  "pinyin": "Nǐ zěnme méi qù yīyuàn kànbìng?",
+                  "vi": "Sao bạn không đi khám?"
+                },
+                {
+                  "zh": "只是点儿小问题，而且_，所以就没去。",
+                  "pinyin": "Zhǐ shì diǎnr xiǎo wèntí, érqiě ___, suǒyǐ jiù méi qù.",
+                  "vi": "Chỉ là vấn đề nhỏ, hơn nữa ___, nên tôi không đi."
+                }
+              ],
+              "accepted": [
+                [
+                  "去医院一来一回得两个小时",
+                  "一来一回太麻烦了",
+                  "一来一回要花很多时间",
+                  "去医院一来一回很费时间"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "这两个房间怎么安排？",
+                  "pinyin": "Zhè liǎng ge fángjiān zěnme ānpái?",
+                  "vi": "Hai phòng này chia thế nào?"
+                },
+                {
+                  "zh": "_，你们两个人住大的，我自己住小的。",
+                  "pinyin": "___, nǐmen liǎng ge rén zhù dà de, wǒ zìjǐ zhù xiǎo de.",
+                  "vi": "___, hai bạn ở phòng lớn, tôi ở phòng nhỏ một mình."
+                }
+              ],
+              "accepted": [
+                [
+                  "两个房间一大一小",
+                  "一大一小",
+                  "这两个房间一大一小"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "您看这条裤子，怎么左腿和右腿_？",
+                  "pinyin": "Nín kàn zhè tiáo kùzi, zěnme zuǒ tuǐ hé yòu tuǐ ___?",
+                  "vi": "Anh xem chiếc quần này, sao ống trái và ống phải ___?"
+                },
+                {
+                  "zh": "实在抱歉，我现在就给您换一条。",
+                  "pinyin": "Shízài bàoqiàn, wǒ xiànzài jiù gěi nín huàn yì tiáo.",
+                  "vi": "Thật xin lỗi, tôi đổi ngay cho anh chiếc khác."
+                }
+              ],
+              "accepted": [
+                [
+                  "一长一短",
+                  "一短一长",
+                  "一长一短的"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Đồng Lạc mang đồ ăn nhẹ để đi tập ngay sau giờ làm. Nghe anh kể về huấn luyện viên, Nhất Tuyết cũng muốn thử tập đúng kỹ thuật.",

@@ -119,6 +119,7 @@
 .indexLink { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--accent); text-decoration: none; }
 .lessonLink { display: flex; align-items: center; gap: 16px; height: 100%; padding: 14px; background: white; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; }
 .lessonLink:hover, .lessonLink:focus-visible { border-color: var(--accent); }
+.completed { display: flex; align-items: center; gap: 4px; margin: 6px 0 0; color: var(--teal); font-size: 14px; font-weight: 650; }
 .lessonLink strong { display: block; margin: 6px 0; line-height: 1.3; font-size: 20px; }
 .thumbnail { width: 30%; flex: none; border-radius: 10px; overflow: hidden; }
 @media (max-width: 540px) {
@@ -139,6 +140,10 @@
 .card mark { background: #ffdf99; color: #6c250d; border-radius: 2px; }
 .inlineNote { border-left: 3px solid #d58a2f; padding: 12px 14px; margin-top: 14px; background: #fff2d7; border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.65; }
 .inlineNote strong { color: #823913; }
+.tip { display: grid; gap: 6px; margin-top: 16px; padding: 14px; border-radius: 14px; background: #eef7f4; line-height: 1.6; overflow-wrap: anywhere; }
+.tipHeader { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; color: var(--teal); }
+.tipHeader small { display: block; font-size: 13px; }
+.tip p[lang] { font-size: 19px; }
 .grammarSource { display: flex; flex-direction: column; gap: 3px; }
 .grammarSource strong { color: var(--accent); }
 .grammarSource small { font-size: 13px; line-height: 1.5; }
@@ -280,6 +285,11 @@
 .grammarPanel { margin-top: 20px; }
 .grammarColumns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 24px; }
 .grammarColumns .grammar { margin-top: 0; min-width: 0; }
+.dialogues { margin-top: 24px; }
+.dialogues > small { display: block; margin-top: 10px; line-height: 1.5; }
+@container lesson (min-width: 930px) {
+  .dialogues :global(.tb-gp-items) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
 .practice { min-width: 0; line-height: 1.6; }
 .practice .wordHeading strong { color: var(--teal); font-size: 15px; }
 .task { padding: 0; margin: 0; border: 0; min-width: 0; }

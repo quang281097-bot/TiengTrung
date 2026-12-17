@@ -26,6 +26,24 @@ const PassageQuiz = require('../src/components/practice/PassageQuiz').default;
 const GrammarDialogues = require('../src/components/practice/GrammarDialogues').default;
 const ComprehensiveExercises = require('../src/components/practice/ComprehensiveExercises').default;
 
+test('Listening opens without a preselected video and keeps the other suggestions', () => {
+  const Studio = require('../src/components/practice/YoutubeListeningStudio').default;
+  const { YOUTUBE_LISTENING_PRESETS, extractYoutubeVideoId } = require('../src/lib/youtubeListening');
+  const render = initialVideoParam => renderToStaticMarkup(React.createElement(Studio, {
+    initialVideoParam, classicTracks: [], classicTips: [],
+  }));
+  const initial = render();
+  assert.match(initial, /aria-label="Link video YouTube" value=""/);
+  assert.doesNotMatch(initial, /yt-player-mount|yt-main-grid/);
+  assert.equal(YOUTUBE_LISTENING_PRESETS.length, 3);
+  for (const { title, videoId } of YOUTUBE_LISTENING_PRESETS) {
+    assert.ok(initial.includes(title));
+    assert.equal(extractYoutubeVideoId(`https://youtu.be/${videoId}`), videoId);
+  }
+  const link = 'https://www.youtube.com/watch?v=' + YOUTUBE_LISTENING_PRESETS[0].videoId;
+  assert.ok(render(link).includes(`value="${link}"`));
+});
+
 test('Slide 7 covers each textbook word bank and picture in print order', () => {
   const pages = {
     2: [[8,8], [17,17], [26,26], [35,36], [44,44], [53,53], [62,63], [71,71],
@@ -95,28 +113,32 @@ test('Slide 7 covers each textbook word bank and picture in print order', () => 
   assert.deepEqual([questions, photos, gaps], [255, 114, 259]);
 });
 
-test('Complete the dialogues follows the HSK2 and HSK3 textbook pages and keeps answers private', () => {
+test('Complete the dialogues follows the HSK2–4 textbook pages and keeps answers private', () => {
   const pages = {
     2: [[3,5,6], [12,14,16], [21,23,25], [31,33,34], [39,41,43], [48,50,52], [58,60,61],
       [66,68,70], [75,77,79], [86,88,90], [95,97,99], [104,106,108], [114,116,118], [123,125,127], [132,134,136]],
     3: [[,5], [,,15], [,,24], [], [,42], [], [,61,,64], [,,72], [,80], [], [97,,100,102], [],
       [117,,121], [126,128,129], [,137], [,,150,151], [,158,,161], [,,169]],
+    4: [[3,5], [14,16], [25,27], [37,39], [49,51], [61,63], [73,75], [85,87], [97,99], [109,111],
+      [3,5], [15,17], [28,30], [40,42], [52,54], [64,66], [76,78], [88,91], [101,103], [114,116]],
   };
   let exercises = 0, gaps = 0;
-  for (const level of [2, 3]) {
+  for (const level of [2, 3, 4]) {
     for (const [i, expected] of pages[level].entries()) {
       const lesson = i + 1;
-      const data = require(`../src/data/hsk${level}Lesson${lesson}Data.ts`);
-      const { textSlides } = data[`HSK${level}_LESSON_${lesson}_BUNDLE`];
-      for (const slide of textSlides) {
-        const page = expected[slide.textNumber - 1];
-        const practice = slide.grammarPoints?.[0]?.dialoguePractice;
-        const id = `HSK${level} L${lesson} T${slide.textNumber}`;
+      const points = level === 4
+        ? require(`../src/data/hsk4/${lesson}.json`).sections.map((section, index) => [index + 1, section.grammar])
+        : require(`../src/data/hsk${level}Lesson${lesson}Data.ts`)[`HSK${level}_LESSON_${lesson}_BUNDLE`]
+          .textSlides.map(slide => [slide.textNumber, slide.grammarPoints?.[0]]);
+      for (const [number, point] of points) {
+        const page = expected[number - 1];
+        const practice = point?.dialoguePractice;
+        const id = `HSK${level} L${lesson} T${number}`;
         assert.equal(Boolean(practice), Boolean(page), id);
         if (!practice) continue;
         assert.equal(parseInt(practice.page, 10), page, id);
         assert.equal(practice.items.length, 3, id);
-        assert.doesNotMatch(slide.grammarPoints[0].extraNoteZh || '', /完成对话|回答例/, id);
+        assert.doesNotMatch(point.extraNoteZh || '', /完成对话|回答例/, id);
         const fields = {};
         for (const [row, { turns, accepted }] of practice.items.entries()) {
           assert.ok(turns.length >= 2 && accepted.length > 0, id);
@@ -155,7 +177,7 @@ test('Complete the dialogues follows the HSK2 and HSK3 textbook pages and keeps 
       }
     }
   }
-  assert.deepEqual([exercises, gaps], [67, 216]);
+  assert.deepEqual([exercises, gaps], [107, 354]);
 });
 
 test('HSK1 follow-up answers and tone keys are separate from visible instructions', () => {

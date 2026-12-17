@@ -209,6 +209,16 @@ export type Game = {
   unlocked: number[];
   favorite?: string;
   metDay?: number;
+  dodoStudy?: import('../thanh-pho-dodo/cityStudy').Study;
+  dodoStory?: {
+    claimed: number;
+    active: boolean;
+    marks: string[];
+    mistakes: number;
+    flower?: string;
+    receipt?: Counts;
+    openingDay?: number;
+  };
   dodoQuests?: Partial<Record<QuestId, {
     day: number; found: string[]; claimed?: number; expanded?: boolean; residents?: string[];
   }>>;
@@ -290,7 +300,7 @@ export const addTime = (g: Game, minutes: number) => {
   g.time = Math.min(1439, g.time + minutes);
 };
 export const money = (amount: number) => '¥' + (amount / 10).toFixed(amount % 10 ? 1 : 0);
-export function pick(g: Game, n: number) {
+export function pick(g: Pick<Game, 'seed'>, n: number) {
   g.seed = (Math.imul(g.seed, 1664525) + 1013904223) >>> 0;
   return Math.floor((g.seed / 4294967296) * n);
 }

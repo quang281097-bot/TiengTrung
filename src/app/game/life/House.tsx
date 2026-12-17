@@ -2,8 +2,9 @@ import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from '
 import Icon from '../../../components/ui/Icon';
 import { canHaveBreakfast, cityCommands } from '../thanh-pho-dodo/cityGame';
 import { quest } from '../thanh-pho-dodo/quests';
+import { storyView } from '../thanh-pho-dodo/windowStory';
 import type { Phrase } from '../story';
-import { clock, level, type Game } from './model';
+import { clock, level, word, type Game } from './model';
 import { bagFood } from './kitchen';
 import { Product } from './Product';
 import {
@@ -210,7 +211,10 @@ export function House({
   const food = bagFood(g);
   const task = g.dodoQuests?.items && quest(g, 'items');
   const itemName = arrived?.item.phrase.text;
-  const needsItem = task?.status === 'active' && task.targets.some(t => !t.done && t.key === itemName);
+  const story = g.dodoStory?.active && storyView(g);
+  const findFridge = story && story.id === 1 && story.next?.target === 'home';
+  const needsItem = (findFridge && itemName === '冰箱') ||
+    (task?.status === 'active' && task.targets.some(t => !t.done && t.key === itemName));
   useEffect(() => {
     if (!paused && needsItem && itemName) send('dodo:find:items:' + itemName);
   }, [paused, needsItem, itemName, send]);
@@ -338,7 +342,19 @@ export function House({
         )}
       </header>
       {warnings && <div className={c.warnings}>{warnings}</div>}
-      {task && (task.status === 'active' || task.status === 'ready') && (
+      {findFridge ? (
+        <button type="button" className={h.quest} onClick={() => {
+          travel(homeRooms.kitchen);
+          if (!muted) say(word('菜放在哪儿？|Rau để ở đâu?'));
+        }}>
+          <b>Dodo · 1/3</b> Vào bếp · 菜放在哪儿？
+        </button>
+      ) : story && story.id === 1 && story.next?.target === 'cafe' ? (
+        <button type="button" className={h.quest} onClick={exit}>
+          <b>Dodo · 2/3</b> {atExit && idle ? 'Ra phố' : 'Đến cửa ra phố'}
+          <Icon name="arrow-right" size={15} />
+        </button>
+      ) : task && (task.status === 'active' || task.status === 'ready') && (
         <button type="button" className={h.quest}
           onClick={() => {
             if (task.status === 'ready') return exit();

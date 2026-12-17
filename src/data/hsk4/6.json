@@ -41,6 +41,77 @@
           "prompt": "昨天夜里我头疼得＿＿。",
           "answer": "厉害",
           "meaningVi": "Tối qua tôi đau đầu dữ dội."
+        },
+        "dialoguePractice": {
+          "page": "061",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "外面刮风了，咱们是现在走还是过一会儿再走？",
+                  "pinyin": "Wàimian guāfēng le, zánmen shì xiànzài zǒu háishi guò yíhuìr zài zǒu?",
+                  "vi": "Ngoài trời nổi gió rồi, mình đi bây giờ hay đợi một lát nữa?"
+                },
+                {
+                  "zh": "我看_，咱们等会儿再走吧。",
+                  "pinyin": "Wǒ kàn ___, zánmen děng huìr zài zǒu ba.",
+                  "vi": "Tôi thấy ___, mình đợi lát nữa hãy đi."
+                }
+              ],
+              "accepted": [
+                [
+                  "风刮得挺厉害",
+                  "风刮得很厉害",
+                  "风刮得厉害",
+                  "外面风刮得太厉害了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "我已经咳嗽好几天了，今天还有点儿发烧。",
+                  "pinyin": "Wǒ yǐjīng késou hǎo jǐ tiān le, jīntiān hái yǒudiǎnr fāshāo.",
+                  "vi": "Tôi đã ho mấy ngày rồi, hôm nay còn hơi sốt."
+                },
+                {
+                  "zh": "我看你_，快去医院看看吧。",
+                  "pinyin": "Wǒ kàn nǐ ___, kuài qù yīyuàn kànkan ba.",
+                  "vi": "Tôi thấy bạn ___, mau đến bệnh viện khám đi."
+                }
+              ],
+              "accepted": [
+                [
+                  "咳嗽得很厉害",
+                  "咳得很厉害",
+                  "咳得厉害",
+                  "咳嗽得厉害"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你怎么了？哪儿不舒服吗？",
+                  "pinyin": "Nǐ zěnme le? Nǎr bù shūfu ma?",
+                  "vi": "Bạn sao vậy? Thấy khó chịu ở đâu à?"
+                },
+                {
+                  "zh": "我刚吃完冰激凌，现在_。",
+                  "pinyin": "Wǒ gāng chīwán bīngjīlíng, xiànzài ___.",
+                  "vi": "Tôi vừa ăn kem xong, bây giờ ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "肚子疼得厉害",
+                  "肚子疼得很厉害",
+                  "牙疼得厉害",
+                  "胃疼得厉害"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Gia Nguyệt bị sốt và ho nhiều. Vì cô chưa từng đi khám ở Trung Quốc, Lý Văn đề nghị đến đón, đi cùng và giúp phiên dịch.",
@@ -172,6 +243,78 @@
           "prompt": "都是朋友，有什么好＿＿的？",
           "answer": "客气",
           "meaningVi": "Bạn bè cả mà, có gì phải khách sáo?"
+        },
+        "dialoguePractice": {
+          "page": "063",
+          "editorNote": "Câu 3 được hiệu đính từ “你找一个人” thành “你一个人” cho phù hợp với lời đề nghị đi xem phim cùng nhau.",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你怎么这么快就打扫完房间了？",
+                  "pinyin": "Nǐ zěnme zhème kuài jiù dǎsǎowán fángjiān le?",
+                  "vi": "Sao bạn dọn phòng xong nhanh thế?"
+                },
+                {
+                  "zh": "前天刚打扫过，还很干净，_。",
+                  "pinyin": "Qiántiān gāng dǎsǎo guo, hái hěn gānjìng, ___.",
+                  "vi": "Hôm kia tôi vừa dọn rồi, phòng vẫn còn sạch, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "没什么好打扫的",
+                  "没什么好收拾的",
+                  "没什么可打扫的",
+                  "没什么要打扫的"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你的病严重吗？我特别担心。",
+                  "pinyin": "Nǐ de bìng yánzhòng ma? Wǒ tèbié dānxīn.",
+                  "vi": "Bệnh của bạn có nặng không? Tôi lo lắm."
+                },
+                {
+                  "zh": "放心吧，我得的只是小感冒，_。",
+                  "pinyin": "Fàngxīn ba, wǒ dé de zhǐ shì xiǎo gǎnmào, ___.",
+                  "vi": "Yên tâm đi, tôi chỉ bị cảm nhẹ, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "没什么好担心的",
+                  "没有什么好担心的",
+                  "没什么好担心的啊",
+                  "没什么好怕的"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你一个人看这个电影吗？我陪你一起看吧。",
+                  "pinyin": "Nǐ yí ge rén kàn zhège diànyǐng ma? Wǒ péi nǐ yìqǐ kàn ba.",
+                  "vi": "Bạn xem phim này một mình à? Để tôi xem cùng bạn nhé."
+                },
+                {
+                  "zh": "谢谢你，_。",
+                  "pinyin": "Xièxie nǐ, ___.",
+                  "vi": "Cảm ơn bạn, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "一个人看也没什么好怕的",
+                  "没什么好怕的",
+                  "一个人看没什么好怕的",
+                  "没什么好担心的"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Y tá hướng dẫn Lý Văn điền thông tin của Gia Nguyệt và mang hộ chiếu đi đăng ký khám. Cô ngồi đợi ở sảnh.",

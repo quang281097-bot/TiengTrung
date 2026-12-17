@@ -41,6 +41,77 @@
           "prompt": "她把明天的会议取消＿＿。",
           "answer": "了",
           "meaningVi": "Cô ấy đã hủy cuộc họp ngày mai."
+        },
+        "dialoguePractice": {
+          "page": "064",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                },
+                {
+                  "zh": "好，我也觉得房间里挺热的。",
+                  "pinyin": "Hǎo, wǒ yě juéde fángjiān li tǐng rè de.",
+                  "vi": "Được, tôi cũng thấy trong phòng khá nóng."
+                }
+              ],
+              "accepted": [
+                [
+                  "咱们把空调开了吧",
+                  "请把窗户开了",
+                  "你把空调开了吧",
+                  "把窗户打开吧"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                },
+                {
+                  "zh": "放心吧，我一会儿就去图书馆。",
+                  "pinyin": "Fàngxīn ba, wǒ yíhuìr jiù qù túshūguǎn.",
+                  "vi": "Yên tâm đi, lát nữa tôi sẽ đến thư viện."
+                }
+              ],
+              "accepted": [
+                [
+                  "别忘了把这本书还了",
+                  "请把书还了",
+                  "别忘了把书还了",
+                  "记得把书还了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "快_，这样你才能快点儿好。",
+                  "pinyin": "Kuài ___, zhèyàng nǐ cái néng kuài diǎnr hǎo.",
+                  "vi": "Mau ___, như vậy bạn mới nhanh khỏe được."
+                },
+                {
+                  "zh": "好的，吃完药我再睡一觉。",
+                  "pinyin": "Hǎo de, chīwán yào wǒ zài shuì yí jiào.",
+                  "vi": "Được, uống thuốc xong tôi sẽ ngủ thêm một giấc."
+                }
+              ],
+              "accepted": [
+                [
+                  "把药吃了",
+                  "把药喝了",
+                  "把这些药吃了",
+                  "把药吃了吧"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Gia Nguyệt hoãn chuyến đi Nam Kinh vì trường đột xuất thông báo có bài thi. Cô đã hủy vé máy bay và phòng khách sạn.",
@@ -176,6 +247,74 @@
           "prompt": "他改变了计划，＿＿通知了所有人。",
           "answer": "并且",
           "meaningVi": "Anh ấy thay đổi kế hoạch và đã thông báo cho tất cả mọi người."
+        },
+        "dialoguePractice": {
+          "page": "066",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你觉得小王这个人怎么样？",
+                  "pinyin": "Nǐ juéde Xiǎo Wáng zhège rén zěnmeyàng?",
+                  "vi": "Bạn thấy Tiểu Vương là người thế nào?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "他工作很认真，并且乐于帮助同事",
+                  "他很热情，并且乐于助人",
+                  "他很聪明，并且很努力"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "为什么你建议我看这本书？",
+                  "pinyin": "Wèishénme nǐ jiànyì wǒ kàn zhè běn shū?",
+                  "vi": "Vì sao bạn khuyên tôi đọc cuốn sách này?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "这本书的内容很有意思，并且语言也很简单",
+                  "这本书很有意思，并且很有用",
+                  "这本书很有用，并且不难懂"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "明天的会议，你做好准备了吗？",
+                  "pinyin": "Míngtiān de huìyì, nǐ zuòhǎo zhǔnbèi le ma?",
+                  "vi": "Bạn đã chuẩn bị xong cho cuộc họp ngày mai chưa?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "我已经准备好了材料，并且通知了大家开会的时间",
+                  "我准备好了，并且已经通知了大家",
+                  "我已经准备好了，并且检查了一遍"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Cuộc họp được lùi sang tuần sau. Đồng Lạc và Nhất Tuyết dùng thời gian có thêm để kiểm tra tài liệu và bổ sung ví dụ.",
@@ -190,7 +329,13 @@
           "speaker": "王一雪",
           "hanzi": "啊？时间都安排好了，怎么说变就变了？",
           "pinyin": "A？ Shí jiān dōu ān pái hǎo le， zěn me shuō biàn jiù biàn le？",
-          "meaningVi": "Ơ? Thời gian đã sắp xếp xong hết, sao nói đổi là đổi vậy?"
+          "meaningVi": "Ơ? Thời gian đã sắp xếp xong hết, sao nói đổi là đổi vậy?",
+          "xiaoyuTip": {
+            "page": 65,
+            "hanzi": "说去就去，说冷就冷，说变就变。",
+            "pinyin": "Shuō qù jiù qù, shuō lěng jiù lěng, shuō biàn jiù biàn.",
+            "meaningVi": "Trong mẫu 说 X 就 X, hãy lặp lại cùng một động từ hoặc tính từ để diễn tả hành động hay thay đổi xảy ra rất nhanh, bất ngờ. Nói đi là đi ngay, trời đột ngột trở lạnh, lịch vừa sắp xếp xong đã thay đổi."
+          }
         },
         {
           "speaker": "杨同乐",

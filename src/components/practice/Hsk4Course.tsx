@@ -1,6 +1,7 @@
 ﻿import Link from 'next/link';
 import { hsk4LessonNumbers, loadHsk4Lesson } from '../../data/hsk4Catalog';
 import Hsk4Scene from './Hsk4Scene';
+import Hsk4Progress from './Hsk4Progress';
 import styles from './Hsk4Lesson.module.css';
 
 export default async function Hsk4Course() {
@@ -12,6 +13,7 @@ export default async function Hsk4Course() {
           <span className={styles.kicker}>Khóa học · Trung cấp</span>
           <h1>Giáo trình HSK 4 <span lang="zh-CN">新HSK教程</span></h1>
           <p>2 tập · 20 bài học · 160 bản nghe</p>
+          <Hsk4Progress />
         </div>
         <Link className="lx-button lx-button-ghost" href="/review?deck=hsk-4">Ôn từ vựng HSK 4</Link>
       </header>
@@ -27,6 +29,7 @@ export default async function Hsk4Course() {
                   <span className={styles.kicker}>Bài {String(item.lessonNumber).padStart(2, '0')} · Trang {item.pageRange}</span>
                   <strong lang="zh-CN">{item.titleZh}</strong>
                   <span>{item.titleVi}</span>
+                  <Hsk4Progress lessonNumber={item.lessonNumber} />
                 </div>
               </Link>
             ))}

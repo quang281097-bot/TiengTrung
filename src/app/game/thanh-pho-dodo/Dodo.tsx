@@ -1,7 +1,7 @@
 import s from './Dodo.module.css';
 
 // The school's owl on a 40 × 44 pixel grid. The eyes blink independently of the book.
-export function Dodo() {
+export function Dodo({ winter = false }: { winter?: boolean }) {
   const ink = '#362136';
   return (
     <svg className={s.owl} aria-hidden viewBox="0 0 40 44" shapeRendering="crispEdges">
@@ -49,11 +49,20 @@ export function Dodo() {
           <path fill="#eea066" d="M4 29h2v1h1v2H5v-1H4z" />
         </g>
       ))}
-      <g className={s.tassel}>
+      {winter ? (
+        <g>
+          <path fill={ink} d="M2 9h3V7h4V5h4V2h4V0h11v2h4v2h3v4h3v7h-7v-2H7v-1H2z"/>
+          <path fill="#b41f38" d="M6 9h4V7h4V4h4V2h9v1h4v2h2v2h2v3h-3V8h-3V6h-2v4H6z"/>
+          <path fill="#fa4950" d="M11 8h4V6h3V4h9v2h-5v2h-6v1h-5z"/>
+          <path fill={ink} d="M5 9h24v1h2v5H7v-1H5zM33 9h5v2h2v5h-2v2h-6v-2h-1v-5h2z"/>
+          <path fill="#ffe9d7" d="M7 10h21v1h2v3H8v-1H7zM34 10h3v2h2v3h-2v2h-4v-2h-1v-3h2z"/>
+          <path fill="white" d="M8 10h19v2H8zM34 11h3v3h-3z"/>
+        </g>
+      ) : <g className={s.tassel}>
         <path fill={ink} d="M30 6h3v1h2v2h2v6h2v6h-6v-5h1v-6h-2V8h-2z"/>
         <path fill="#ffae29" d="M31 7h2v1h1v1h2v7h1v4h-3v-4h1v-6h-2V9h-1V8h-1z"/>
         <path fill="#fff29c" d="M35 14h2v2h-2zm0 3h1v2h-1z"/>
-      </g>
+      </g>}
     </svg>
   );
 }

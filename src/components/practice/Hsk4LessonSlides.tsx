@@ -7,12 +7,16 @@ import { useEffect, useRef, useState } from 'react';
 import type { Hsk4Lesson, Hsk4Section, Hsk4Word } from '../../data/hsk4Catalog';
 import { courseAccessChanged } from '../../data/homeData';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
+import { useCourseProgress } from '../dashboard/CourseProgress';
 import Icon from '../ui/Icon';
 import { Comprehensive, Warmup } from './Hsk4Exercises';
 import Hsk4WordGuide from './Hsk4WordGuide';
 import Hsk4Scene from './Hsk4Scene';
 import Hsk4Speaker from './Hsk4Speaker';
 import Hsk4GrammarPractice, { type GrammarAttempt } from './Hsk4GrammarPractice';
+import GrammarDialogues, { type DialogueAttempts } from './GrammarDialogues';
+import '../../styles/hsk1TextbookExtras.css';
+import IllustrationPanel from './IllustrationPanel';
 import { PassageParagraph, PassageText } from './LessonPassage';
 import { initialFilters, VocabularyGroups } from './LessonVocabulary';
 import SpeakButton from './SpeakButton';
@@ -90,8 +94,11 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
   const [meaning, setMeaning] = useState(true);
   const [vocabFilters, setVocabFilters] = useState(initialFilters);
   const [attempts, setAttempts] = useState<Record<number, GrammarAttempt>>({});
+  const [dialogueAttempts, setDialogueAttempts] = useState<DialogueAttempts>({});
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [completed, setCompleted] = useState(false);
+  const progress = useCourseProgress();
+  const completed = progress.lessons.has(`hsk-4:${number}`);
+  const [guestDone, setGuestDone] = useState(false);
   const [saving, setSaving] = useState(false);
   const [note, setNote] = useState('');
   const section = sections[tab];
@@ -106,18 +113,15 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
   const writing = Array.from(new Set(allWords.flatMap((w) => Array.from(w.hanzi).filter((c) => /[\u3400-\u9fff]/.test(c))))).join('');
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch(progressUrl, { signal: controller.signal, cache: 'no-store' })
-      .then(async (response) => {
-        const done = response.ok ? (await response.json()).completed === true : localStorage.getItem(localKey) === '1';
-        if (!controller.signal.aborted) setCompleted(done);
-      })
-      .catch(() => {});
-    return () => {
-      controller.abort();
-      player.current?.pause();
-    };
-  }, [progressUrl, localKey]);
+    if (progress.status !== 'guest') return;
+    try {
+      setGuestDone(localStorage.getItem(localKey) === '1');
+    } catch {
+      setGuestDone(false);
+    }
+  }, [localKey, progress.status]);
+
+  useEffect(() => () => { player.current?.pause(); }, []);
 
   useEffect(() => {
     if (selectedWord) {
@@ -158,26 +162,29 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
   }
 
   async function saveDone() {
+    if (saving || completed) return;
     setSaving(true);
+    setNote('');
     try {
       const response = await fetch(progressUrl, { method: 'POST' });
+      if (response.status === 401) {
+        if (progress.status === 'guest') {
+          localStorage.setItem(localKey, '1');
+          setGuestDone(true);
+        } else {
+          setNote('Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại để lưu tiến độ.');
+        }
+        return;
+      }
       if (response.status === 423) {
         setNote('Khóa học đang tạm khóa.');
         window.dispatchEvent(new Event(courseAccessChanged));
         return;
       }
-      if (!response.ok) throw new Error();
+      if (!response.ok || (await response.json()).completed !== true) throw new Error();
       window.dispatchEvent(new CustomEvent('course-progress-updated', { detail: { courseSlug: 'hsk-4', lessonNumber: number } }));
-      setCompleted(true);
-      setNote('Đã lưu tiến độ học tập.');
     } catch {
-      try {
-        localStorage.setItem(localKey, '1');
-        setCompleted(true);
-        setNote('Tiến độ chỉ được lưu trên thiết bị này. Chưa đồng bộ được với tài khoản.');
-      } catch {
-        setNote('Chưa lưu được tiến độ. Vui lòng thử lại.');
-      }
+      setNote('Chưa lưu được tiến độ. Vui lòng thử lại.');
     } finally {
       setSaving(false);
     }
@@ -267,7 +274,7 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
           <Track number={number} track={tab * 2 + 1} onPlay={play} />
           <Comprehension key={tab} question={section.comprehension} />
           <Hsk4Scene lesson={number} section={tab} title={section.title} className={styles.picture} />
-          {section.lines.map(({ speaker, hanzi, pinyin: reading, meaningVi, sourceNote }, i) => {
+          {section.lines.map(({ speaker, hanzi, pinyin: reading, meaningVi, sourceNote, xiaoyuTip: tip }, i) => {
             const marked = section.grammar.lineIndex === i;
             const key = `hsk4-${number}-${tab}-${i}`;
             const chinese = <PassageText text={hanzi} words={section.words} level={4}
@@ -276,6 +283,21 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
               speakKey={key} label={`Nghe ${speaker ? 'câu' : 'đoạn'} ${i + 1}`} small />;
             const note = <>
               {sourceNote && <aside className={styles.inlineNote}>{sourceNote}</aside>}
+              {tip && <aside className={styles.tip} aria-label="Mẹo của Tiểu Ngữ">
+                <div className={styles.tipHeader}>
+                  <IllustrationPanel level={4} tile={['cast', 16]} rounded />
+                  <div>
+                    <strong>Mẹo của Tiểu Ngữ</strong>
+                    <small><span lang="zh-CN">小语助力</span> · {lesson.volume} · tr. {String(tip.page).padStart(3, '0')}</small>
+                  </div>
+                  <SpeakButton speech={speech} text={tip.hanzi} pinyin={tip.pinyin}
+                    speakKey={`${key}-tip`} small label="Nghe giải thích của Tiểu Ngữ" />
+                </div>
+                <p lang="zh-CN">{tip.hanzi}</p>
+                {pinyin && <p className={styles.pinyin}>{tip.pinyin}</p>}
+                {meaning && <p>{tip.meaningVi}</p>}
+                {meaning && tip.editorNote && <small>{tip.editorNote}</small>}
+              </aside>}
               {marked && <aside className={styles.inlineNote}>
                 <strong>Ngữ pháp · <span lang="zh-CN">{section.grammar.form}</span></strong>
                 <button type="button" className={styles.returnLink} onClick={() => jumpTo('hsk4-grammar')}>Xem giải thích và bài tập ↓</button>
@@ -346,6 +368,13 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
           <Hsk4GrammarPractice grammar={section.grammar} meaning={meaning} attempt={attempts[tab] ?? { order: [] }}
             update={value => setAttempts(current => ({ ...current, [tab]: value }))} />
         </div>
+        {section.grammar.dialoguePractice && <div className={styles.dialogues}>
+          <GrammarDialogues practice={section.grammar.dialoguePractice}
+            showPinyin={pinyin} showMeaning={meaning} attempt={dialogueAttempts[tab]}
+            onChange={value => setDialogueAttempts(current => ({ ...current, [tab]: value }))} />
+          {meaning && section.grammar.dialoguePractice.editorNote &&
+            <small>{section.grammar.dialoguePractice.editorNote}</small>}
+        </div>}
       </section>
       </>}
 
@@ -378,9 +407,13 @@ export default function Hsk4LessonSlides({ lesson }: { lesson: Hsk4Lesson }) {
         {finished && <p role="status">Bạn trả lời đúng {score}/{questions.length} câu.</p>}
         <div className={styles.actions}>
           <button type="button" className="lx-button lx-button-ghost" onClick={() => { setAnswers({}); changeTab(6); }}>Làm lại</button>
-          {!completed && <button type="button" className="lx-button" disabled={saving} onClick={saveDone}>Hoàn thành bài {number}</button>}
-          {completed && <strong>Đã hoàn thành bài {number}</strong>}
+          {completed ? <strong role="status">Đã hoàn thành bài {number} · Đã lưu vào tài khoản</strong>
+            : progress.status === 'guest' && guestDone
+              ? <span role="status">Đã hoàn thành trên thiết bị này. Sau khi <Link href="/login">đăng nhập</Link>, mở lại bài và chọn “Hoàn thành” để lưu vào tài khoản.</span>
+              : <button type="button" className="lx-button" disabled={saving || progress.status === 'loading'}
+                onClick={saveDone}>Hoàn thành bài {number}</button>}
         </div>
+        {!completed && progress.status === 'error' && <p role="status">Chưa tải được tiến độ tài khoản. Hãy kiểm tra kết nối.</p>}
       </article>}
       {note && <p role="status">{note}</p>}
       <footer className={styles.footer}>

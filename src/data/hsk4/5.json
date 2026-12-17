@@ -41,6 +41,77 @@
           "prompt": "周末聚餐，＿＿有十个人来。",
           "answer": "至少",
           "meaningVi": "Bữa ăn cuối tuần sẽ có ít nhất mười người đến."
+        },
+        "dialoguePractice": {
+          "page": "049–050",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "这个房子是不是有点儿旧？",
+                  "pinyin": "Zhège fángzi shì bu shì yǒudiǎnr jiù?",
+                  "vi": "Căn nhà này có hơi cũ không?"
+                },
+                {
+                  "zh": "旧是旧，不过_。",
+                  "pinyin": "Jiù shì jiù, búguò ___.",
+                  "vi": "Cũ thì có cũ, nhưng ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "至少离学校很近",
+                  "至少很干净",
+                  "至少房租便宜",
+                  "至少交通很方便"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "老师，我刚入学，不知道应该选几门课。",
+                  "pinyin": "Lǎoshī, wǒ gāng rùxué, bù zhīdào yīnggāi xuǎn jǐ mén kè.",
+                  "vi": "Thưa thầy, em mới nhập học, chưa biết nên chọn mấy môn."
+                },
+                {
+                  "zh": "研究生一年级的时候，_。",
+                  "pinyin": "Yánjiūshēng yì niánjí de shíhou, ___.",
+                  "vi": "Năm đầu cao học, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "每学期至少要选三门课",
+                  "至少要选三门课",
+                  "至少选三门课",
+                  "你至少要选四门课"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你现在怎么不坐公交车，每天骑电动车了？",
+                  "pinyin": "Nǐ xiànzài zěnme bú zuò gōngjiāochē, měitiān qí diàndòngchē le?",
+                  "vi": "Sao gần đây ngày nào bạn cũng đi xe điện thay vì đi xe buýt vậy?"
+                },
+                {
+                  "zh": "骑电动车_，我早上就不用太早出发了。",
+                  "pinyin": "Qí diàndòngchē ___, wǒ zǎoshang jiù bú yòng tài zǎo chūfā le.",
+                  "vi": "Đi xe điện ___, nên buổi sáng tôi không phải xuất phát quá sớm."
+                }
+              ],
+              "accepted": [
+                [
+                  "至少能节省二十分钟",
+                  "至少能省半个小时",
+                  "至少快二十分钟",
+                  "至少能节省半个小时"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Nhất Tuyết mời Gia Nguyệt ăn cá luộc Tứ Xuyên và giải thích vì sao bên trên có một lớp dầu ớt.",
@@ -73,7 +144,14 @@
           "speaker": "王一雪",
           "hanzi": "这道菜是先用水把鱼煮熟，最后再倒上辣椒油，其实只有最上面那一层是油。你尝尝，对你来说辣不辣？",
           "pinyin": "Zhè dào cài shì xiān yòng shuí bǎ yú zhǔ shú， zuì hòu zài dǎo shàng là jiāo yóu， qí shí zhí yǒu zuì shàng miàn nà yì céng shì yóu。 Nǐ cháng cháng， duì nǐ lái shuō là bu là？",
-          "meaningVi": "Món này trước tiên luộc cá chín trong nước, cuối cùng mới rưới dầu ớt lên. Thật ra chỉ có lớp trên cùng là dầu thôi. Em nếm thử xem, với em có cay không?"
+          "meaningVi": "Món này trước tiên luộc cá chín trong nước, cuối cùng mới rưới dầu ớt lên. Thật ra chỉ có lớp trên cùng là dầu thôi. Em nếm thử xem, với em có cay không?",
+          "xiaoyuTip": {
+            "page": 48,
+            "hanzi": "“熟”读 shú，口语里也读 shóu。“辣”读 là。",
+            "pinyin": "“Shú” dú shú, kǒuyǔ li yě dú shóu. “Là” dú là.",
+            "meaningVi": "Trong 煮熟 (nấu chín), 熟 đọc là shú, trong khẩu ngữ cũng có thể đọc shóu. Chữ 辣 trong 辣椒油 (dầu ớt) đọc là “là”, nghĩa là “cay”.",
+            "editorNote": "Bản in gán nhầm âm shóu cho 辣. DoDo đã đối chiếu hai mục 熟 và 辣 trong 汉典."
+          }
         },
         {
           "speaker": "白家月",
@@ -195,6 +273,75 @@
           "prompt": "这碗汤还不＿＿热。",
           "answer": "够",
           "meaningVi": "Bát canh này vẫn chưa đủ nóng."
+        },
+        "dialoguePractice": {
+          "page": "051",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "这个箱子_，放不下这么多东西。",
+                  "pinyin": "Zhège xiāngzi ___, fàng bu xià zhème duō dōngxi.",
+                  "vi": "Chiếc va li này ___, không chứa hết từng ấy đồ."
+                },
+                {
+                  "zh": "那我再看看有没有别的箱子。",
+                  "pinyin": "Nà wǒ zài kànkan yǒu méiyǒu bié de xiāngzi.",
+                  "vi": "Vậy để tôi xem còn chiếc nào khác không."
+                }
+              ],
+              "accepted": [
+                [
+                  "不够大",
+                  "够小的",
+                  "确实不够大"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你家房子_，不仅有上下两层，还有一个小花园。",
+                  "pinyin": "Nǐ jiā fángzi ___, bùjǐn yǒu shàngxià liǎng céng, hái yǒu yí ge xiǎo huāyuán.",
+                  "vi": "Nhà bạn ___, có cả hai tầng và một khu vườn nhỏ."
+                },
+                {
+                  "zh": "我买房的时候就想着要能住下一家五口人。",
+                  "pinyin": "Wǒ mǎi fáng de shíhou jiù xiǎngzhe yào néng zhùxia yì jiā wǔ kǒu rén.",
+                  "vi": "Lúc mua nhà tôi đã tính sao cho cả nhà năm người ở vừa."
+                }
+              ],
+              "accepted": [
+                [
+                  "够大的",
+                  "真够大的",
+                  "可真够大的"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "完成这个工作需要三天，现在只有两天，时间_。",
+                  "pinyin": "Wánchéng zhège gōngzuò xūyào sān tiān, xiànzài zhǐ yǒu liǎng tiān, shíjiān ___.",
+                  "vi": "Công việc này cần ba ngày, giờ chỉ có hai ngày, thời gian ___."
+                },
+                {
+                  "zh": "那我再去跟经理说一下。",
+                  "pinyin": "Nà wǒ zài qù gēn jīnglǐ shuō yíxià.",
+                  "vi": "Vậy tôi sẽ nói lại với giám đốc."
+                }
+              ],
+              "accepted": [
+                [
+                  "不够",
+                  "不够了",
+                  "肯定不够",
+                  "不太够"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Nhóm bạn phân biệt “không sợ cay” với “sợ không cay”. Gia Nguyệt chỉ thích ăn cay chứ chưa đến mức sợ món ăn không đủ cay.",
@@ -338,7 +485,13 @@
         {
           "hanzi": "白家月想吃辣的，要了辣子鸡；陈天中爱吃甜的，想尝尝松鼠鳜鱼；李文更喜欢吃咸的，选了红烧羊肉和一道凉菜；安妮听说贵州酸汤很有名，点了酸汤米线。",
           "pinyin": "Bái Jiā yuè xiǎng chī là de， yào le là zi jī； Chén Tiān zhōng ài chī tián de， xiǎng cháng cháng sōng shǔ guì yú； Lǐ Wén gèng xǐ huan chī xián de， xuǎn le hóng shāo yáng ròu hé yí dào liáng cài； Ān nī tīng shuō guì zhōu suān tāng hén yǒu míng， diǎn le suān tāng mǐ xiàn。",
-          "meaningVi": "Gia Nguyệt muốn ăn cay nên gọi gà xào ớt. Thiên Trung thích ngọt, muốn thử cá quế tạo hình con sóc. Lý Văn thích vị mặn hơn nên chọn thịt cừu kho và một món nguội. An Ni nghe nói canh chua Quý Châu rất nổi tiếng nên gọi bún canh chua."
+          "meaningVi": "Gia Nguyệt muốn ăn cay nên gọi gà xào ớt. Thiên Trung thích ngọt, muốn thử cá quế tạo hình con sóc. Lý Văn thích vị mặn hơn nên chọn thịt cừu kho và một món nguội. An Ni nghe nói canh chua Quý Châu rất nổi tiếng nên gọi bún canh chua.",
+          "xiaoyuTip": {
+            "page": 47,
+            "hanzi": "松鼠鳜鱼是苏州名菜，形状像松鼠，味道酸甜。",
+            "pinyin": "Sōngshǔ guìyú shì Sūzhōu míngcài, xíngzhuàng xiàng sōngshǔ, wèidào suāntián.",
+            "meaningVi": "松鼠鳜鱼 là món cá quế nổi tiếng của Tô Châu. Người ta tạo hình cá giống một chú sóc xù lông rồi dùng với xốt chua ngọt."
+          }
         },
         {
           "hanzi": "他们边吃边聊，非常愉快。",
@@ -353,7 +506,13 @@
         {
           "hanzi": "于是，李文付完钱后，大家把钱转给了他，还笑着说下次再一起聚餐。",
           "pinyin": "Yú shì， Lǐ Wén fù wán qián hòu， dà jiā bǎ qián zhuán gěi le tā， hái xiào zhe shuō xià cì zài yì qǐ jù cān。",
-          "meaningVi": "Thế là sau khi Lý Văn trả tiền, mọi người chuyển khoản lại cho cậu, còn cười nói hẹn lần sau lại cùng đi ăn."
+          "meaningVi": "Thế là sau khi Lý Văn trả tiền, mọi người chuyển khoản lại cho cậu, còn cười nói hẹn lần sau lại cùng đi ăn.",
+          "xiaoyuTip": {
+            "page": 52,
+            "hanzi": "这里的“转”指用手机转账。",
+            "pinyin": "Zhèlǐ de “zhuǎn” zhǐ yòng shǒujī zhuǎnzhàng.",
+            "meaningVi": "转 có thể chỉ việc chuyển đồ vật hoặc chuyển lời từ người này sang người khác. Trong 把钱转给了他, mọi người dùng điện thoại chuyển khoản cho Lý Văn."
+          }
         }
       ],
       "words": [

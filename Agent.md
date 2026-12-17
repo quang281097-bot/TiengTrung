@@ -4,6 +4,13 @@ Tài liệu này là **hướng dẫn chuẩn bắt buộc** dành cho AI Agent 
 
 ---
 
+## 0. QUY TẮC TUYỆT ĐỐI KHÔNG ĐƯỢC VI PHẠM
+
+- **TUYỆT ĐỐI KHÔNG** được tự ý viết các từ/nhãn **"nguồn"**, **"mẫu"**, **"trích dẫn"** (hoặc dẫn link nguồn gốc, nguồn sách, nguồn audio, trích dẫn từ sách/trang ngoài) ở bất kỳ đâu trên giao diện người dùng, nội dung bài học, đề thi hay dữ liệu hiển thị.
+- Nếu có bất kỳ trường hợp nào dự định viết **"nguồn"**, **"mẫu"**, hoặc **"trích dẫn"**, **BẮT BUỘC phải dừng lại và hỏi người dùng xác nhận có cho viết không** trước khi thêm vào code hoặc nội dung.
+
+---
+
 ## 1. Kiến trúc tổng quan khóa học HSK
 
 - **Giáo trình tham chiếu:** Bộ 《新HSK教程》 (chuẩn HSK 3.0).

@@ -135,6 +135,7 @@ export async function POST(_request: Request, { params }: RouteContext) {
     revalidatePath('/');
     revalidatePath('/dashboard');
     revalidatePath('/learn');
+    revalidatePath('/lessons');
     revalidatePath('/profile');
     revalidatePath('/achievements');
     return NextResponse.json({ completed: true, completedAt });

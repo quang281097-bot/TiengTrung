@@ -4,7 +4,9 @@ export type Rect = [number, number, number, number];
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 export const clamp = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
 
-export function walkableArea(bounds: { width: number; height: number }, paths: Rect[]) {
+export function walkableArea(
+  bounds: { width: number; height: number }, paths: Rect[], cell = 8, turnAssist?: (p: Point) => number,
+) {
   const onPath = ({ x, y }: Point) => paths.some(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b);
   function pavement(p: Point) {
     if (onPath(p)) return p;
@@ -24,20 +26,23 @@ export function walkableArea(bounds: { width: number; height: number }, paths: R
     if (dy && onPath({ x: p.x, y: q.y })) return { x: p.x, y: q.y };
     // At a narrow turn, steer a slightly mistimed key press towards the opening.
     // Approach the corner one normal step at a time, never snap through the wall.
-    let offset = 19;
+    const reach = turnAssist?.(p) ?? 18;
+    let offset = Infinity;
     for (const [l, t, r, b] of paths) {
       if (dx ? q.x < l || q.x > r : q.y < t || q.y > b) continue;
       const delta = dx ? clamp(p.y, t, b) - p.y : clamp(p.x, l, r) - p.x;
-      if (Math.abs(delta) < Math.abs(offset)) offset = delta;
+      if (Math.abs(delta) > reach || Math.abs(delta) >= Math.abs(offset)) continue;
+      // Ignore openings separated by a wall, even if they are within steering range.
+      const corner = dx ? { x: p.x, y: p.y + delta } : { x: p.x + delta, y: p.y };
+      if (visible(p, corner)) offset = delta;
     }
-    if (offset === 19) return p;
+    if (!Number.isFinite(offset)) return p;
     const step = Math.hypot(dx, dy);
     const shift = clamp(offset, -step, step);
     const side = dx ? { x: p.x, y: p.y + shift } : { x: p.x + shift, y: p.y };
     return onPath(side) ? side : p;
   }
 
-  const cell = 8;
   const columns = bounds.width / cell;
   const size = columns * (bounds.height / cell);
   const point = (id: number) => ({ x: (id % columns) * cell, y: Math.floor(id / columns) * cell });

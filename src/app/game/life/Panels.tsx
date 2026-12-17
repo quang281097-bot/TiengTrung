@@ -35,18 +35,18 @@ export function Xp({ g }: { g: Game }) {
 export function Row({ children }: { children: ReactNode }) {
   return <div className={css.row}>{children}</div>;
 }
-export function ShoppingList({ g, say }: { g: Game; say: Props['say'] }) {
+export function ShoppingList({ g, say, listen }: { g: Game; say: Props['say']; listen?: boolean }) {
   if (!g.marketTask) return <Inventory items={g.list} say={say} />;
   return (
     <div className={css.inventory}>
-      {Object.entries(g.list).map(([key, n]) => {
+      {Object.entries(g.list).map(([key, n], i) => {
         const line = word(orderLine(key, n));
         return (
           <button type="button" key={key} onClick={() => say(line)}>
-            <span>
+            {listen ? <span>Nghe món {i + 1}</span> : <span>
               <strong lang="zh-CN">{line.text}</strong>
               <small>{line.pinyin}</small>
-            </span>
+            </span>}
             <Icon name="volume" size={15} />
           </button>
         );
@@ -158,7 +158,7 @@ export function Incidents({ g }: { g: Game }) {
     </>
   );
 }
-export function Drawer({ g, panel, close, say, children, playerName = 'Nhất Tuyết' }: { panel: Panel; children?: ReactNode; close: () => void; playerName?: string } & Omit<Props, 'send'>) {
+export function Drawer({ g, panel, close, say, children, playerName = 'Nhất Tuyết', muted }: { panel: Panel; children?: ReactNode; close: () => void; playerName?: string; muted?: boolean } & Omit<Props, 'send'>) {
   const [filter, setFilter] = useState(g.report ? 'Cần ôn' : 'Tất cả');
   const b = g.business;
   const terms = Object.values(g.words)
@@ -246,7 +246,7 @@ export function Drawer({ g, panel, close, say, children, playerName = 'Nhất Tu
             </Row>
             <Incidents g={g} />
             <b>Danh sách · {money(cost(g.list, g))}</b>
-            <ShoppingList g={g} say={say} />
+            <ShoppingList g={g} say={say} listen={!muted && !!g.dodoStudy && g.dodoStudy.mode !== 'read'} />
             <b>Giỏ hàng · {money(cost(g.cart, g))}</b>
             <Inventory items={g.cart} say={say} />
             <b>Túi đồ</b>

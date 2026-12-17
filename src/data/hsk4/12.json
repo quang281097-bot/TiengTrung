@@ -41,6 +41,82 @@
           "prompt": "妈妈平时＿＿喝咖啡。",
           "answer": "不怎么",
           "meaningVi": "Ngày thường mẹ ít uống cà phê."
+        },
+        "dialoguePractice": {
+          "page": "015",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "今天天气怎么样了？",
+                  "pinyin": "Jīntiān tiānqì zěnmeyàng le?",
+                  "vi": "Hôm nay thời tiết thế nào rồi?"
+                },
+                {
+                  "zh": "挺不错的，_。",
+                  "pinyin": "Tǐng búcuò de, ___.",
+                  "vi": "Khá dễ chịu, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "不怎么冷了",
+                  "不怎么冷",
+                  "不怎么热",
+                  "不怎么刮风"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你看起来好像_。",
+                  "pinyin": "Nǐ kàn qǐlai hǎoxiàng ___.",
+                  "vi": "Trông bạn có vẻ ___."
+                },
+                {
+                  "zh": "是的，_。",
+                  "pinyin": "Shì de, ___.",
+                  "vi": "Đúng vậy, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "不怎么高兴",
+                  "不怎么开心",
+                  "不怎么舒服"
+                ],
+                [
+                  "我这次考得不怎么好",
+                  "我昨天没睡好",
+                  "我最近不怎么舒服",
+                  "我有点儿累"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你常去体育馆打球吗？",
+                  "pinyin": "Nǐ cháng qù tǐyùguǎn dǎ qiú ma?",
+                  "vi": "Bạn có thường đến nhà thi đấu chơi bóng không?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "我最近不怎么去",
+                  "我不怎么去",
+                  "我不怎么去打球",
+                  "我不怎么去体育馆打球"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Nhất Phi và Đồng Lạc chọn áo len cho mẹ. Sau khi cân nhắc màu sắc và chất lượng, họ biết cửa hàng còn đang giảm giá cuối năm.",
@@ -49,7 +125,13 @@
           "speaker": "王一飞",
           "hanzi": "你觉得老妈穿这件毛衣怎么样？",
           "pinyin": "Nǐ jué de lǎo mā chuān zhè jiàn máo yī zěn me yàng？",
-          "meaningVi": "Anh thấy mẹ mặc chiếc áo len này thế nào?"
+          "meaningVi": "Anh thấy mẹ mặc chiếc áo len này thế nào?",
+          "xiaoyuTip": {
+            "page": 14,
+            "hanzi": "“老妈”是口语中对母亲的亲昵称呼。",
+            "pinyin": "“Lǎomā” shì kǒuyǔ zhōng duì mǔqīn de qīnnì chēnghu.",
+            "meaningVi": "老妈 là cách gọi mẹ thân mật, trìu mến trong lời nói hằng ngày. Chữ 老 ở đây thể hiện sự gần gũi."
+          }
         },
         {
           "speaker": "杨同乐",
@@ -182,6 +264,77 @@
           "prompt": "我不是＿＿想回家，只是没有时间。",
           "answer": "不",
           "meaningVi": "Tôi có muốn về nhà, chỉ là không có thời gian."
+        },
+        "dialoguePractice": {
+          "page": "017–018",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "家里的东西太多了，_。",
+                  "pinyin": "Jiā li de dōngxi tài duō le, ___.",
+                  "vi": "Trong nhà có nhiều đồ quá, ___."
+                },
+                {
+                  "zh": "是啊，搬家是很不容易。",
+                  "pinyin": "Shì a, bānjiā shì hěn bù róngyì.",
+                  "vi": "Đúng thế, chuyển nhà quả là vất vả."
+                }
+              ],
+              "accepted": [
+                [
+                  "我们不得不请搬家公司来帮忙",
+                  "不得不请人帮忙",
+                  "我们不得不请人帮忙",
+                  "不得不找搬家公司"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "这么重要的活动你不参加吗？",
+                  "pinyin": "Zhème zhòngyào de huódòng nǐ bù cānjiā ma?",
+                  "vi": "Hoạt động quan trọng như thế mà bạn không tham gia à?"
+                },
+                {
+                  "zh": "_，是实在没有时间。",
+                  "pinyin": "___, shì shízài méiyǒu shíjiān.",
+                  "vi": "___, quả thực là tôi không có thời gian."
+                }
+              ],
+              "accepted": [
+                [
+                  "我不是不想参加",
+                  "不是不想参加",
+                  "我不是不参加",
+                  "不是我不想参加"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你们学校真大啊！楼与楼之间距离那么远。",
+                  "pinyin": "Nǐmen xuéxiào zhēn dà a! Lóu yǔ lóu zhījiān jùlí nàme yuǎn.",
+                  "vi": "Trường các bạn rộng thật! Các tòa nhà cách nhau xa quá."
+                },
+                {
+                  "zh": "是啊，为了能准时上课，_。",
+                  "pinyin": "Shì a, wèile néng zhǔnshí shàngkè, ___.",
+                  "vi": "Đúng vậy, để vào lớp đúng giờ, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "我们不得不骑自行车",
+                  "我不得不早点儿出发",
+                  "我们不能不早点儿出发",
+                  "我们不得不早点儿出门"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Tiểu Minh cáu với bà vì áp lực thi cử. Sau khi được mẹ nhắc nhở, cậu hứa sẽ xin lỗi bà khi đi học về.",
@@ -190,7 +343,13 @@
           "speaker": "刘明",
           "hanzi": "爷爷、奶奶还没回来呢？",
           "pinyin": "Yé ye、 nǎi nai hái méi huí lái ne？",
-          "meaningVi": "Ông bà nội vẫn chưa về à?"
+          "meaningVi": "Ông bà nội vẫn chưa về à?",
+          "xiaoyuTip": {
+            "page": 16,
+            "hanzi": "家里人常按孩子的辈分称呼家人。",
+            "pinyin": "Jiālǐrén cháng àn háizi de bèifen chēnghu jiārén.",
+            "meaningVi": "Trong gia đình Trung Quốc, người lớn thường gọi người thân theo vai vế của con trẻ. Chẳng hạn, bố mẹ gọi ông bà nội của con là 爷爷、奶奶. Cách gọi này tạo cảm giác gần gũi và giúp trẻ hiểu quan hệ gia đình."
+          }
         },
         {
           "speaker": "王一雪",
@@ -512,7 +671,13 @@
         {
           "hanzi": "都说“儿行千里母担忧”，父母总对她说：“遇到困难别害怕，要勇敢面对，任何时候都可以和父母商量。”",
           "pinyin": "Dōu shuō “ér xíng qiān lí mǔ dān yōu”， fù mú zǒng duì tā shuō：“yù dào kùn nán bié hài pà， yào yóng gǎn miàn duì， rèn hé shí hou dōu ké yǐ hé fù mǔ shāng liáng。”",
-          "meaningVi": "Người ta vẫn nói “Con đi ngàn dặm, mẹ lo âu”. Bố mẹ luôn dặn cô rằng gặp khó khăn đừng sợ, hãy dũng cảm đối mặt, lúc nào cũng có thể bàn bạc với bố mẹ."
+          "meaningVi": "Người ta vẫn nói “Con đi ngàn dặm, mẹ lo âu”. Bố mẹ luôn dặn cô rằng gặp khó khăn đừng sợ, hãy dũng cảm đối mặt, lúc nào cũng có thể bàn bạc với bố mẹ.",
+          "xiaoyuTip": {
+            "page": 20,
+            "hanzi": "儿行千里母担忧。",
+            "pinyin": "Ér xíng qiānlǐ mǔ dānyōu.",
+            "meaningVi": "“Con đi ngàn dặm, mẹ lo âu.” Dù con đã trưởng thành và đi đâu xa, cha mẹ vẫn luôn nhớ thương, lo lắng cho con."
+          }
         },
         {
           "hanzi": "尽管在大城市生活压力有些大，但每当想到父母的这些话，尝到来自老家熟悉的味道，她就觉得又能笑着面对生活了。",

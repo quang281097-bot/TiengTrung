@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { QuestId } from '../life/model';
 import type { Phrase } from '../story';
 import { City } from '../life/City';
 import { House } from '../life/House';
@@ -23,7 +24,20 @@ export default function DoDoGame({ player }: { player: string }) {
     elapsed, muted, activeKey, toggleSound, stop, say, sync, warnings, conflict,
     line, open, restart, back, show, send,
   } = session;
+  const [winter, setWinter] = useState(true);
+  useEffect(() => {
+    try {
+      setWinter(localStorage.getItem('dodo:season') !== 'regular');
+    } catch { /* The game also works when device storage is disabled. */ }
+  }, []);
+  function toggleWinter() {
+    setWinter(!winter);
+    try {
+      localStorage.setItem('dodo:season', winter ? 'regular' : 'winter');
+    } catch { /* Keep the preference for this session. */ }
+  }
   const position = useRef(foyer);
+  const [pin, setPin] = useState<'story' | QuestId>('story');
   const speak = (p: Phrase) => muted ? toggleSound(p) : say(p);
   const toggle = () => toggleSound(!menu && !animation ? line : undefined);
   const paused = hidden || !!panel;
@@ -33,12 +47,15 @@ export default function DoDoGame({ player }: { player: string }) {
   if (menu) {
     return (
       <CityMenu
+        winter={winter}
+        toggleWinter={toggleWinter}
         game={saved}
         sync={sync}
         warnings={warnings}
         muted={muted}
         toggle={toggle}
         restart={() => {
+          setPin('story');
           position.current = foyer;
           restart(restartCity(saved), 'map');
         }}
@@ -54,7 +71,11 @@ export default function DoDoGame({ player }: { player: string }) {
     if (!step && !visible.report && (view === 'map' || view === 'shopping:market')) {
       return (
         <City
+          winter={winter}
+          toggleWinter={toggleWinter}
           {...common}
+          pin={pin}
+          setPin={setPin}
           key={visible.at}
           initial={view.split(':')[1]}
           menu={back}
@@ -109,6 +130,7 @@ export default function DoDoGame({ player }: { player: string }) {
     }
     return (
       <PixelActivity
+        winter={winter}
         session={session}
         speak={speak}
         toggle={toggle}
@@ -125,7 +147,7 @@ export default function DoDoGame({ player }: { player: string }) {
       {renderWorld()}
       {panel && panel !== 'Khám phá' && (
         <div className={shared.game + ' ' + s.tools}>
-          <Drawer g={g} panel={panel} playerName="Tiểu Tuyết" say={speak}
+          <Drawer g={g} panel={panel} playerName="Tiểu Tuyết" say={speak} muted={muted}
             close={() => { stop(); setPanel(undefined); }} />
         </div>
       )}

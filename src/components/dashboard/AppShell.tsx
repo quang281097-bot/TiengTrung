@@ -13,6 +13,7 @@ import { usePathname } from 'next/navigation';
 import { mobileNav } from '../../data/homeData';
 import FloatingDictionaryChat from '../vocabulary/FloatingDictionaryChat';
 import MobileBottomNav from './MobileBottomNav';
+import { CourseProgressProvider } from './CourseProgress';
 import Sidebar from './Sidebar';
 import TopHeader from './TopHeader';
 import { SidebarProvider, useSidebar } from './SidebarContext';
@@ -94,7 +95,9 @@ function ShellLayout({ children }: { children: ReactNode }) {
 export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider>
-      <ShellLayout>{children}</ShellLayout>
+      <CourseProgressProvider>
+        <ShellLayout>{children}</ShellLayout>
+      </CourseProgressProvider>
     </SidebarProvider>
   );
 }

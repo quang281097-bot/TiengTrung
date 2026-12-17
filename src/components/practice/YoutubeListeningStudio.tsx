@@ -6,7 +6,6 @@ import type { ListeningTrack } from '../../data/practiceData';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import {
-  CURATED_YOUTUBE_LESSONS,
   extractYoutubeVideoId,
   formatTimeMmSs,
   YOUTUBE_LISTENING_PRESETS,
@@ -116,12 +115,12 @@ export default function YoutubeListeningStudio({
   classicTracks: ListeningTrack[];
   classicTips: string[];
 }) {
-  const defaultLesson = CURATED_YOUTUBE_LESSONS.Id6UkrKkhsE;
   const speech = useChineseSpeech();
 
   const [activeTab, setActiveTab] = useState<'youtube' | 'classic' | 'passages'>(openPassages ? 'passages' : 'youtube');
-  const [urlInput, setUrlInput] = useState('https://www.youtube.com/watch?v=Id6UkrKkhsE');
-  const [lesson, setLesson] = useState<YoutubeListeningLesson>(defaultLesson);
+  const [urlInput, setUrlInput] = useState(initialVideoParam ?? '');
+  const [lesson, setLesson] = useState<YoutubeListeningLesson | null>(null);
+  const hasVideo = Boolean(lesson);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [needsCustomSub, setNeedsCustomSub] = useState(false);
@@ -146,7 +145,7 @@ export default function YoutubeListeningStudio({
 
   const playerMountRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
-  const loadedVideoIdRef = useRef<string>(defaultLesson.videoId);
+  const loadedVideoIdRef = useRef('');
   const transcriptListRef = useRef<HTMLUListElement>(null);
   const itemRefs = useRef<Map<number, HTMLLIElement>>(new Map());
 
@@ -206,15 +205,6 @@ export default function YoutubeListeningStudio({
       setLoopLineIndex(null);
       speech.stop();
 
-      // Nếu là bài dựng sẵn (như Id6UkrKkhsE), mở tức thì không cần chờ mạng
-      if (CURATED_YOUTUBE_LESSONS[videoId]) {
-        const curated = CURATED_YOUTUBE_LESSONS[videoId];
-        setLesson(curated);
-        setActiveLineIndex(0);
-        setUrlInput(`https://www.youtube.com/watch?v=${videoId}`);
-        return;
-      }
-
       setIsLoading(true);
       try {
         const res = await fetch(`/api/listening/youtube?url=${encodeURIComponent(videoId)}`, {
@@ -267,7 +257,7 @@ export default function YoutubeListeningStudio({
   useEffect(() => {
     if (initialVideoParam) {
       const id = extractYoutubeVideoId(initialVideoParam);
-      if (id && id !== defaultLesson.videoId) {
+      if (id) {
         void fetchYoutubeLesson(id);
       }
     }
@@ -276,12 +266,12 @@ export default function YoutubeListeningStudio({
 
   // Khởi tạo YouTube IFrame Player
   useEffect(() => {
-    if (activeTab !== 'youtube') return;
+    if (activeTab !== 'youtube' || !hasVideo) return;
     let cancelled = false;
 
     loadYoutubeIframeApi()
       .then((YT) => {
-        if (cancelled || !playerMountRef.current) return;
+        if (cancelled || !playerMountRef.current || !lessonRef.current) return;
         if (playerRef.current) return;
 
         const innerDiv = document.createElement('div');
@@ -302,7 +292,7 @@ export default function YoutubeListeningStudio({
           },
           events: {
             onReady: (ev) => {
-              if (cancelled) return;
+              if (cancelled || !lessonRef.current) return;
               playerRef.current = ev.target;
               setIsPlayerReady(true);
               ev.target.setPlaybackRate(playbackRateRef.current);
@@ -340,18 +330,18 @@ export default function YoutubeListeningStudio({
         setIsPlaying(false);
       }
     };
-  }, [activeTab]);
+  }, [activeTab, hasVideo]);
 
-  // Chuyển sang video mới khi lesson.videoId đổi
+  const videoId = lesson?.videoId;
   useEffect(() => {
     const player = playerRef.current;
-    if (!player || !isPlayerReady) return;
-    if (loadedVideoIdRef.current !== lesson.videoId) {
-      loadedVideoIdRef.current = lesson.videoId;
-      player.cueVideoById(lesson.videoId);
+    if (!player || !isPlayerReady || !videoId) return;
+    if (loadedVideoIdRef.current !== videoId) {
+      loadedVideoIdRef.current = videoId;
+      player.cueVideoById(videoId);
       setIsPlaying(false);
     }
-  }, [lesson.videoId, isPlayerReady]);
+  }, [videoId, isPlayerReady]);
 
   // Đồng bộ phụ đề theo thời gian thực + xử lý Nghe từng câu / Tự dừng cuối câu / Lặp lại 1 câu
   useEffect(() => {
@@ -359,8 +349,8 @@ export default function YoutubeListeningStudio({
 
     const timer = window.setInterval(() => {
       const player = playerRef.current;
-      const lines = lessonRef.current.lines;
-      if (!player || lines.length === 0) return;
+      const lines = lessonRef.current?.lines;
+      if (!player || !lines?.length) return;
 
       let currentTime = 0;
       try {
@@ -442,13 +432,13 @@ export default function YoutubeListeningStudio({
   }, [activeLineIndex, autoScroll]);
 
   const activeLine: ListeningSubtitleLine | null = useMemo(
-    () => lesson.lines[activeLineIndex] ?? lesson.lines[0] ?? null,
-    [lesson.lines, activeLineIndex],
+    () => lesson?.lines[activeLineIndex] ?? lesson?.lines[0] ?? null,
+    [lesson?.lines, activeLineIndex],
   );
 
   const playSpecificSentence = useCallback(
     (lineIndex: number, stopAtSentenceEnd: boolean) => {
-      const target = lesson.lines[lineIndex];
+      const target = lesson?.lines[lineIndex];
       const player = playerRef.current;
       if (!target) return;
 
@@ -463,12 +453,12 @@ export default function YoutubeListeningStudio({
         player.playVideo();
       }
     },
-    [lesson.lines, isPlayerReady, playbackRate, speech],
+    [lesson?.lines, isPlayerReady, playbackRate, speech],
   );
 
   const toggleLoopSentence = useCallback(
     (lineIndex: number) => {
-      const target = lesson.lines[lineIndex];
+      const target = lesson?.lines[lineIndex];
       const player = playerRef.current;
       if (!target) return;
 
@@ -488,7 +478,7 @@ export default function YoutubeListeningStudio({
         player.playVideo();
       }
     },
-    [lesson.lines, loopLineIndex, isPlayerReady, playbackRate, speech],
+    [lesson?.lines, loopLineIndex, isPlayerReady, playbackRate, speech],
   );
 
   const toggleMainPlayPause = useCallback(() => {
@@ -534,9 +524,11 @@ export default function YoutubeListeningStudio({
     [isPlayerReady, isPlaying],
   );
 
+  const lineCount = lesson?.lines.length ?? 0;
+
   // Phím tắt tiện lợi khi luyện nghe: Space (Phát/Dừng), ← (Câu trước), → (Câu tiếp), R (Nghe lại câu)
   useEffect(() => {
-    if (activeTab !== 'youtube') return;
+    if (activeTab !== 'youtube' || !hasVideo) return;
     const onKeyDown = (ev: KeyboardEvent) => {
       const tag = (ev.target as HTMLElement | null)?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target as HTMLElement | null)?.isContentEditable) {
@@ -545,22 +537,22 @@ export default function YoutubeListeningStudio({
       if (ev.code === 'Space') {
         ev.preventDefault();
         toggleMainPlayPause();
-      } else if (ev.key === 'ArrowLeft' && lesson.lines.length > 0) {
+      } else if (ev.key === 'ArrowLeft' && lineCount > 0) {
         ev.preventDefault();
         const prevIdx = Math.max(0, activeLineIndex - 1);
         playSpecificSentence(prevIdx, playMode === 'pause_each');
-      } else if (ev.key === 'ArrowRight' && lesson.lines.length > 0) {
+      } else if (ev.key === 'ArrowRight' && lineCount > 0) {
         ev.preventDefault();
-        const nextIdx = Math.min(lesson.lines.length - 1, activeLineIndex + 1);
+        const nextIdx = Math.min(lineCount - 1, activeLineIndex + 1);
         playSpecificSentence(nextIdx, playMode === 'pause_each');
-      } else if ((ev.key === 'r' || ev.key === 'R') && lesson.lines.length > 0) {
+      } else if ((ev.key === 'r' || ev.key === 'R') && lineCount > 0) {
         ev.preventDefault();
         playSpecificSentence(activeLineIndex, true);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTab, activeLineIndex, lesson.lines.length, playMode, playSpecificSentence, toggleMainPlayPause]);
+  }, [activeTab, hasVideo, activeLineIndex, lineCount, playMode, playSpecificSentence, toggleMainPlayPause]);
 
   async function handleSubmitUrl(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -569,7 +561,7 @@ export default function YoutubeListeningStudio({
   }
 
   async function handleSubmitCustomSubtitles() {
-    if (!customSubText.trim() || isSubmittingCustomSub) return;
+    if (!lesson || !customSubText.trim() || isSubmittingCustomSub) return;
     setIsSubmittingCustomSub(true);
     setErrorMsg('');
     try {
@@ -665,7 +657,7 @@ export default function YoutubeListeningStudio({
                   className="yt-url-input"
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
-                  placeholder="Dán link YouTube tiếng Trung vào đây (VD: https://www.youtube.com/watch?v=Id6UkrKkhsE)..."
+                  placeholder="Dán link video YouTube tiếng Trung…"
                   aria-label="Link video YouTube"
                 />
                 {urlInput && (
@@ -679,7 +671,7 @@ export default function YoutubeListeningStudio({
                   </button>
                 )}
               </div>
-              <button type="submit" className="yt-url-submit" disabled={isLoading}>
+              <button type="submit" className="yt-url-submit" disabled={isLoading || !urlInput.trim()}>
                 <Icon name="headphones" size={16} />
                 {isLoading ? 'Đang trích xuất phụ đề…' : 'Bắt đầu luyện nghe'}
               </button>
@@ -688,7 +680,7 @@ export default function YoutubeListeningStudio({
             <div className="yt-presets-row">
               <span className="yt-presets-label">Bài mẫu gợi ý:</span>
               {YOUTUBE_LISTENING_PRESETS.map((preset) => {
-                const isCurrent = lesson.videoId === preset.videoId;
+                const isCurrent = videoId === preset.videoId;
                 return (
                   <button
                     key={preset.videoId}
@@ -711,7 +703,7 @@ export default function YoutubeListeningStudio({
                   <button
                     key={rv.videoId}
                     type="button"
-                    className={`yt-preset-chip${lesson.videoId === rv.videoId ? ' is-active' : ''}`}
+                    className={`yt-preset-chip${videoId === rv.videoId ? ' is-active' : ''}`}
                     onClick={() => void fetchYoutubeLesson(rv.videoId)}
                     disabled={isLoading}
                   >
@@ -752,8 +744,7 @@ export default function YoutubeListeningStudio({
             )}
           </section>
 
-          {/* Giao diện 2 cột chuẩn Baolingo: Trái (Video + Sub trực tiếp + Tốc độ/Từng câu) | Phải (Danh sách câu) */}
-          <div className="yt-main-grid">
+          {lesson && <div className="yt-main-grid">
             <div className="yt-left-col">
               {/* Khung Video YouTube */}
               <div className="yt-video-card">
@@ -1079,7 +1070,7 @@ export default function YoutubeListeningStudio({
                 })}
               </ul>
             </aside>
-          </div>
+          </div>}
         </>
       )}
     </div>

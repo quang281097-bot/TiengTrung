@@ -40,6 +40,78 @@
           "prompt": "不知道怎么走，问问他＿＿。",
           "answer": "就是了",
           "meaningVi": "Không biết đường thì cứ hỏi anh ấy là được."
+        },
+        "dialoguePractice": {
+          "page": "014",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "这个房子很干净，小区也安静，我租不租呢？",
+                  "pinyin": "Zhège fángzi hěn gānjìng, xiǎoqū yě ānjìng, wǒ zū bu zū ne?",
+                  "vi": "Căn nhà này rất sạch sẽ, khu dân cư cũng yên tĩnh. Tôi có nên thuê không nhỉ?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "租下来就是了",
+                  "租就是了",
+                  "你租下来就是了",
+                  "租了就是了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "这里离地铁站比较远，我怎么去好呢？",
+                  "pinyin": "Zhèlǐ lí dìtiězhàn bǐjiào yuǎn, wǒ zěnme qù hǎo ne?",
+                  "vi": "Từ đây đến ga tàu điện ngầm khá xa, tôi nên đi thế nào nhỉ?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "你坐公交车去就是了",
+                  "坐公交车就是了",
+                  "打车去就是了",
+                  "你打车就是了",
+                  "坐出租车去就是了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你觉得这件衣服怎么样？我要不要买？",
+                  "pinyin": "Nǐ juéde zhè jiàn yīfu zěnmeyàng? Wǒ yào bu yào mǎi?",
+                  "vi": "Bạn thấy bộ đồ này thế nào? Tôi có nên mua không?"
+                },
+                {
+                  "zh": "我觉得很漂亮，_。",
+                  "pinyin": "Wǒ juéde hěn piàoliang, ___.",
+                  "vi": "Tôi thấy rất đẹp, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "买下来就是了",
+                  "买就是了",
+                  "你买就是了",
+                  "买了就是了"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Chủ nhà cho thuê căn phòng lớn với giá 5.500 tệ mỗi tháng. Phòng đã dọn xong, sáng sủa, gần trường và gần ga tàu điện ngầm.",
@@ -158,6 +230,80 @@
           "prompt": "房间很大，＿＿离学校有点儿远。",
           "answer": "不过",
           "meaningVi": "Phòng rất rộng, nhưng hơi xa trường."
+        },
+        "dialoguePractice": {
+          "page": "016",
+          "editorNote": "Câu 3 được hiệu đính từ “我们可以去看去那里吗？” thành “我们可以去那里吗？” để bỏ phần lặp trong bản in.",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你觉得这个手机怎么样？",
+                  "pinyin": "Nǐ juéde zhège shǒujī zěnmeyàng?",
+                  "vi": "Bạn thấy điện thoại này thế nào?"
+                },
+                {
+                  "zh": "还可以，不过_。",
+                  "pinyin": "Hái kěyǐ, búguò ___.",
+                  "vi": "Cũng được, nhưng ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "价格有点儿高",
+                  "有点儿贵",
+                  "有点贵",
+                  "太贵了",
+                  "价格太高了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你生病了？",
+                  "pinyin": "Nǐ shēngbìng le?",
+                  "vi": "Bạn ốm à?"
+                },
+                {
+                  "zh": "没有，_。",
+                  "pinyin": "Méiyǒu, ___.",
+                  "vi": "Không, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "不过昨天晚上没睡好",
+                  "不过有点儿累",
+                  "不过有点累",
+                  "不过有点儿不舒服",
+                  "不过有点儿头疼"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "我们可以去那里吗？",
+                  "pinyin": "Wǒmen kěyǐ qù nàli ma?",
+                  "vi": "Chúng ta có thể đến đó không?"
+                },
+                {
+                  "zh": "可以，_。",
+                  "pinyin": "Kěyǐ, ___.",
+                  "vi": "Được, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "不过得提前买票",
+                  "不过要早点儿出发",
+                  "不过有点儿远",
+                  "不过得早点儿去"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Lý Văn lo cuối tuần khu nhà có thể ồn. Gia Nguyệt lại muốn làm quen với bạn mới. Cô quyết định thuê và chuyển vào hôm sau.",

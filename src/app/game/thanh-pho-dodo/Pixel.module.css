@@ -40,6 +40,10 @@
   top: clamp(calc(100cqh - 1024 * var(--u)), calc(64cqh - var(--y) * var(--u)), 0px);
   background: url('/game/town.webp') center / cover;
 }
+.map[data-house='false'] {
+  background-size: 100% 100%;
+  image-rendering: auto;
+}
 .map::after {
   content: '';
   position: absolute;

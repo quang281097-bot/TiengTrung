@@ -42,6 +42,78 @@
           "prompt": "他喝了一＿＿杯水。",
           "answer": "大",
           "meaningVi": "Anh ấy uống một cốc nước lớn."
+        },
+        "dialoguePractice": {
+          "page": "088",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "这_，够热闹的。",
+                  "pinyin": "Zhè ___, gòu rènao de.",
+                  "vi": "Thế này ___, náo nhiệt thật đấy."
+                },
+                {
+                  "zh": "今天是我生日，请朋友们来家里一起聚聚，热闹热闹。",
+                  "pinyin": "Jīntiān shì wǒ shēngrì, qǐng péngyoumen lái jiā li yìqǐ jùju, rènao rènao.",
+                  "vi": "Hôm nay là sinh nhật tôi, tôi mời bạn bè đến nhà tụ họp cho vui."
+                }
+              ],
+              "accepted": [
+                [
+                  "一大屋子人",
+                  "一大群人",
+                  "一大屋人",
+                  "一大帮人"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "最近天气有些热，我天天喝绿茶。",
+                  "pinyin": "Zuìjìn tiānqì yǒuxiē rè, wǒ tiāntiān hē lǜchá.",
+                  "vi": "Dạo này trời hơi nóng, ngày nào tôi cũng uống trà xanh."
+                },
+                {
+                  "zh": "我也是，昨天又买了_。",
+                  "pinyin": "Wǒ yě shì, zuótiān yòu mǎi le ___.",
+                  "vi": "Tôi cũng vậy, hôm qua lại mua ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "一大包绿茶",
+                  "一大包",
+                  "一大盒绿茶",
+                  "一大袋绿茶",
+                  "一大瓶绿茶"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "您太客气了，怎么做了_。",
+                  "pinyin": "Nín tài kèqi le, zěnme zuò le ___.",
+                  "vi": "Anh chu đáo quá, sao lại làm ___ thế này."
+                },
+                {
+                  "zh": "不客气，你们好不容易来一次，我特别开心。",
+                  "pinyin": "Bú kèqi, nǐmen hǎobùróngyì lái yí cì, wǒ tèbié kāixīn.",
+                  "vi": "Đừng khách sáo, hiếm khi các bạn mới đến chơi, tôi vui lắm."
+                }
+              ],
+              "accepted": [
+                [
+                  "一大桌子菜",
+                  "一大桌菜",
+                  "这么一大桌子菜",
+                  "这么一大桌菜"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "An Ni kết hợp xe buýt với xe đạp dùng chung. Thiên Trung giải thích cách quét mã và đăng ký sử dụng xe.",
@@ -190,6 +262,78 @@
           "prompt": "我的自行车＿＿弟弟骑走了。",
           "answer": "让",
           "meaningVi": "Xe đạp của tôi bị em trai lấy đi rồi."
+        },
+        "dialoguePractice": {
+          "page": "091",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "那双鞋你没买到吗？",
+                  "pinyin": "Nà shuāng xié nǐ méi mǎidào ma?",
+                  "vi": "Bạn không mua được đôi giày ấy à?"
+                },
+                {
+                  "zh": "对，_买去了。",
+                  "pinyin": "Duì, ___ mǎi qù le.",
+                  "vi": "Đúng vậy, ___ mua mất rồi."
+                }
+              ],
+              "accepted": [
+                [
+                  "让别人",
+                  "叫别人",
+                  "让别人给",
+                  "叫别人给",
+                  "让一个人"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "杯子在哪儿呢？",
+                  "pinyin": "Bēizi zài nǎr ne?",
+                  "vi": "Cái cốc đâu rồi?"
+                },
+                {
+                  "zh": "杯子_。",
+                  "pinyin": "Bēizi ___.",
+                  "vi": "Cái cốc ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "叫弟弟拿走了",
+                  "让我打破了",
+                  "叫我打碎了",
+                  "让他拿走了"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你的手机呢？",
+                  "pinyin": "Nǐ de shǒujī ne?",
+                  "vi": "Điện thoại của bạn đâu?"
+                },
+                {
+                  "zh": "_。",
+                  "pinyin": "___.",
+                  "vi": "___."
+                }
+              ],
+              "accepted": [
+                [
+                  "我的手机让我妹妹借走了",
+                  "让朋友借走了",
+                  "叫弟弟拿走了",
+                  "我的手机让人偷了"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Nhóm An Ni làm video giới thiệu món ăn Trung Quốc với Tiểu Ngữ đóng vai đầu bếp. Video được nhiều lượt thích nên nhóm muốn làm tiếp.",
@@ -353,7 +497,13 @@
         {
           "hanzi": "安妮骑共享单车到了白家月、陈天中的学校，三人从共享单车聊到AI眼镜和3D打印机，从绿色经济聊到上门经济。",
           "pinyin": "Ān nī qí gòng xiǎng dān chē dào le Bái Jiā yuè、 Chén Tiān zhōng de xué xiào， sān rén cóng gòng xiǎng dān chē liáo dào AI yǎn jìng hé 3D dǎ yìn jī， cóng lǜ sè jīng jì liáo dào shàng mén jīng jì。",
-          "meaningVi": "An Ni đạp xe công cộng đến trường của Bạch Gia Nguyệt và Trần Thiên Trung. Ba người trò chuyện từ xe đạp công cộng đến kính AI và máy in 3D, từ kinh tế xanh đến kinh tế dịch vụ tận nhà."
+          "meaningVi": "An Ni đạp xe công cộng đến trường của Bạch Gia Nguyệt và Trần Thiên Trung. Ba người trò chuyện từ xe đạp công cộng đến kính AI và máy in 3D, từ kinh tế xanh đến kinh tế dịch vụ tận nhà.",
+          "xiaoyuTip": {
+            "page": 91,
+            "hanzi": "绿色经济兼顾经济发展、节约资源和环境保护。",
+            "pinyin": "Lǜsè jīngjì jiāngù jīngjì fāzhǎn, jiéyuē zīyuán hé huánjìng bǎohù.",
+            "meaningVi": "绿色经济 là “kinh tế xanh”. Mô hình này kết hợp phát triển kinh tế với tiết kiệm tài nguyên và bảo vệ môi trường."
+          }
         },
         {
           "hanzi": "科技到底对世界产生了怎样的影响？",

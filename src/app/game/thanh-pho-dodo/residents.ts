@@ -1,6 +1,6 @@
 import { word } from '../life/model';
 
-// The x coordinate also identifies each resident in existing DoDo saves.
+// Keep the legacy x as an ID, independent of screen positions and map size.
 // Keep the original 8 and the first expansion's 26 in their saved order.
 type ResidentRow = [x: number, y: number, tile: number, name: string, ...lines: [string, string, string]];
 const residents: ResidentRow[] = [
@@ -56,11 +56,17 @@ const residents: ResidentRow[] = [
   [1689, 1626, 41, '白先生|Ông Bạch', '我喜欢写毛笔字。|Tôi thích viết chữ bằng bút lông.', '这是你的名字吗？|Đây có phải tên bạn không?', '墨还没干。|Mực còn chưa khô.'],
 ];
 
+function streetY(x: number, y: number) {
+  const south = y >= 1024;
+  const local = south ? y - 1024 : y;
+  if (!south && x < 1536) return local < 400 ? 568 : local < 800 ? 1112 : 1976;
+  return (south ? 4096 : 0) + (local < 400 ? 612 : local < 800 ? 1208 : 1932);
+}
 export const people = residents.map(([x, y, tile, name, ...lines]) => ({
-  x, y, tile, name: word(name), lines: lines.map(word),
+  key: String(x), x: x * 2, y: streetY(x, y), tile, name: word(name), lines: lines.map(word),
 }));
 export type Resident = typeof people[number];
-export const residentByKey = new Map(people.map(p => [String(p.x), p]));
+export const residentByKey = new Map(people.map(p => [p.key, p]));
 
 // The atlas contains 43 residents and 5 cyclists. Every frame is a square with feet on the same baseline.
 export const spritePosition = (tile: number) => ((tile % 8) * 100) / 7 + '% ' + Math.floor(tile / 8) * 20 + '%';

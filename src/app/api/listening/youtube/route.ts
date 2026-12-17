@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import {
   buildSubtitleLinesFromRaw,
-  CURATED_YOUTUBE_LESSONS,
   extractYoutubeVideoId,
   parseUserPastedSubtitles,
   type YoutubeListeningLesson,
@@ -482,18 +481,13 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  // 1. Bài mẫu có sẵn chuẩn hóa từng mili-giây (như Id6UkrKkhsE)
-  if (CURATED_YOUTUBE_LESSONS[videoId]) {
-    return NextResponse.json({ lesson: CURATED_YOUTUBE_LESSONS[videoId] });
-  }
-
-  // 2. Kiểm tra bộ nhớ đệm RAM
+  // Kiểm tra bộ nhớ đệm RAM
   const cached = lessonCache.get(videoId);
   if (cached) {
     return NextResponse.json({ lesson: cached });
   }
 
-  // 3. Tải phụ đề trực tiếp từ YouTube
+  // Tải phụ đề trực tiếp từ YouTube
   const { title, channelTitle, durationSeconds, zhCues, viCues } = await fetchYoutubeTracksAndMeta(videoId);
 
   if (zhCues.length === 0) {

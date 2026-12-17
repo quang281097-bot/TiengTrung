@@ -7,6 +7,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { adminNav, courseLevels, examNav, primaryNav, skillNav } from '../../data/homeData';
 import type { NavLink } from '../../data/homeData';
 import Icon from '../ui/Icon';
+import { useCourseProgress } from './CourseProgress';
 import { useSidebar } from './SidebarContext';
 
 function isActive(pathname: string, href: string) {
@@ -31,8 +32,6 @@ function NavItem({ item, pathname }: { item: NavLink; pathname: string }) {
     </Link>
   );
 }
-
-type CompletedLesson = { courseSlug: string; lessonNumber: number };
 
 function AdminMenu({ pathname }: { pathname: string }) {
   const active = adminNav.some(item => isActive(pathname, item.href));
@@ -69,7 +68,7 @@ function SidebarInner() {
   const lessonLevel = pathname === '/learn' ? searchParams.get('level') : null;
   const lessonNumber = pathname === '/learn' ? searchParams.get('lesson') : null;
   const [openLessonLevel, setOpenLessonLevel] = useState<string | null>(null);
-  const [completedLessons, setCompletedLessons] = useState<Set<string>>(() => new Set());
+  const { lessons: completedLessons } = useCourseProgress();
   const { user, lockedSlugs, isCollapsed, closeSidebar, beginNavigation } = useSidebar();
   const isAdmin = user?.role === 'admin';
   const coursesActive = pathname === '/lessons' || pathname === '/learn';
@@ -84,54 +83,6 @@ function SidebarInner() {
     const secure = window.location.protocol === 'https:' ? '; Secure' : '';
     document.cookie = `dodo_recent_lesson=${lessonLevel}-${parsedLessonNumber}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
   }, [lessonLevel, lessonNumber, lockedSlugs, isAdmin]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const loadCompletedLessons = async () => {
-      const response = await fetch('/api/courses/progress', {
-        cache: 'no-store',
-        signal: controller.signal,
-      });
-      if (response.status === 401) {
-        setCompletedLessons(new Set());
-        return;
-      }
-      const result = (await response.json()) as { completedLessons?: unknown; error?: string };
-      if (!response.ok) throw new Error(result.error ?? 'Không thể tải tiến độ khóa học.');
-      if (!Array.isArray(result.completedLessons)) {
-        throw new Error('Dữ liệu tiến độ khóa học không hợp lệ.');
-      }
-      const completed = result.completedLessons
-        .filter(
-          (lesson): lesson is CompletedLesson =>
-            typeof lesson === 'object'
-            && lesson !== null
-            && 'courseSlug' in lesson
-            && typeof lesson.courseSlug === 'string'
-            && 'lessonNumber' in lesson
-            && typeof lesson.lessonNumber === 'number',
-        )
-        .map(({ courseSlug, lessonNumber }) => `${courseSlug}:${lessonNumber}`);
-      setCompletedLessons(new Set(completed));
-    };
-
-    void loadCompletedLessons().catch((error: unknown) => {
-      if (error instanceof Error && error.name === 'AbortError') return;
-      console.error('[Sidebar] Không thể tải tiến độ khóa học:', error);
-    });
-
-    const handleLessonCompleted = (event: Event) => {
-      const detail = (event as CustomEvent<CompletedLesson>).detail;
-      if (!detail?.courseSlug || !Number.isInteger(detail.lessonNumber)) return;
-      setCompletedLessons((current) => new Set(current).add(`${detail.courseSlug}:${detail.lessonNumber}`));
-    };
-    window.addEventListener('course-progress-updated', handleLessonCompleted);
-
-    return () => {
-      controller.abort();
-      window.removeEventListener('course-progress-updated', handleLessonCompleted);
-    };
-  }, [pathname]);
 
   return (
     <aside className={`lx-sidebar${isCollapsed ? ' is-collapsed' : ''}`} aria-label="Điều hướng chính">
@@ -231,7 +182,7 @@ function SidebarInner() {
                           const isLessonCompleted =
                             Number.isInteger(lessonNumber)
                             && completedLessons.has(`${courseSlug}:${lessonNumber}`);
-                          const isLessonCurrent = lessonItem.href.endsWith(`lesson=${activeLesson}`);
+                          const isLessonCurrent = level.id === `hsk${activeLevel}` && lessonItem.href.endsWith(`lesson=${activeLesson}`);
                           return (
                             <li key={lessonItem.id}>
                               <Link

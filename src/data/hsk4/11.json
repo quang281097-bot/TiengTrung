@@ -42,6 +42,84 @@
           "prompt": "＿＿工作再忙，我也要坚持学习。",
           "answer": "即使",
           "meaningVi": "Dù bận đến đâu tôi cũng phải kiên trì học tập."
+        },
+        "dialoguePractice": {
+          "page": "003",
+          "editorNote": "Trong câu 1, 缺 (quē) có nghĩa là “thiếu”.",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "门前的花长得真不错！",
+                  "pinyin": "Mén qián de huā zhǎng de zhēn búcuò!",
+                  "vi": "Hoa trước cửa đẹp thật!"
+                },
+                {
+                  "zh": "是的，即使缺水，_。",
+                  "pinyin": "Shì de, jíshǐ quē shuǐ, ___.",
+                  "vi": "Đúng vậy, ngay cả khi thiếu nước, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "这些花也能长得很好",
+                  "也长得很好",
+                  "它们也能长得很好",
+                  "也不会死"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "即使不在一个学校了，_。",
+                  "pinyin": "Jíshǐ bú zài yí ge xuéxiào le, ___.",
+                  "vi": "Dù không còn học cùng trường nữa, ___."
+                },
+                {
+                  "zh": "当然！平时没时间，假期也要多聚聚。",
+                  "pinyin": "Dāngrán! Píngshí méi shíjiān, jiàqī yě yào duō jùju.",
+                  "vi": "Tất nhiên! Ngày thường không có thời gian thì nghỉ lễ cũng phải gặp nhau nhiều hơn."
+                }
+              ],
+              "accepted": [
+                [
+                  "我们也要常联系",
+                  "我们也要经常见面",
+                  "我们也要经常联系",
+                  "也要常联系"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "任务这么重，你们能完成吗？",
+                  "pinyin": "Rènwu zhème zhòng, nǐmen néng wánchéng ma?",
+                  "vi": "Nhiệm vụ nặng nề như vậy, các bạn có hoàn thành được không?"
+                },
+                {
+                  "zh": "_，_。",
+                  "pinyin": "___, ___.",
+                  "vi": "___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "即使每天都得加班",
+                  "即使任务很重",
+                  "即使任务这么重",
+                  "即使时间很紧"
+                ],
+                [
+                  "我们也一定能按时完成",
+                  "我们也能完成",
+                  "我们也会按时完成",
+                  "也要努力完成"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Khi dạo công viên, hai bạn thấy nhiều người lớn tuổi tập thể dục. Ông của Lý Văn vẫn đến lớp học máy tính mỗi tuần.",
@@ -185,6 +263,82 @@
           "prompt": "就是下大雨，我＿＿要去上课。",
           "answer": "也",
           "meaningVi": "Dù trời mưa to tôi cũng sẽ đi học."
+        },
+        "dialoguePractice": {
+          "page": "005–006",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "经理不来，我们怎么办呢？",
+                  "pinyin": "Jīnglǐ bù lái, wǒmen zěnme bàn ne?",
+                  "vi": "Nếu giám đốc không đến thì chúng ta làm sao đây?"
+                },
+                {
+                  "zh": "经理就是不来，_。",
+                  "pinyin": "Jīnglǐ jiùshì bù lái, ___.",
+                  "vi": "Giám đốc dù không đến, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "我们也得按计划开会",
+                  "我们也要开会",
+                  "我们也得开会",
+                  "我们也能完成任务"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "外边下小雨呢，我们还去吗？",
+                  "pinyin": "Wàibian xià xiǎoyǔ ne, wǒmen hái qù ma?",
+                  "vi": "Bên ngoài đang mưa nhỏ, chúng ta vẫn đi chứ?"
+                },
+                {
+                  "zh": "_，我们也得去。",
+                  "pinyin": "___, wǒmen yě děi qù.",
+                  "vi": "___, chúng ta cũng phải đi."
+                }
+              ],
+              "accepted": [
+                [
+                  "就是下大雨",
+                  "就是下雨",
+                  "就是下大雨了",
+                  "就是外边下大雨"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "李教授不在北京，这个问题咱们怎么解决呢？",
+                  "pinyin": "Lǐ jiàoshòu bú zài Běijīng, zhège wèntí zánmen zěnme jiějué ne?",
+                  "vi": "Giáo sư Lý không ở Bắc Kinh, chúng ta giải quyết vấn đề này thế nào đây?"
+                },
+                {
+                  "zh": "_，_。咱们可以和他在线上交流。",
+                  "pinyin": "___, ___. Zánmen kěyǐ hé tā zài xiànshang jiāoliú.",
+                  "vi": "___, ___. Chúng ta có thể trao đổi trực tuyến với thầy."
+                }
+              ],
+              "accepted": [
+                [
+                  "李教授就是不在北京",
+                  "就是李教授不在北京",
+                  "他就是不在北京"
+                ],
+                [
+                  "也能帮咱们解决问题",
+                  "也没关系",
+                  "也能解决这个问题",
+                  "咱们也有办法"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Các bạn trao đổi về điểm danh trực tuyến, video ghi lại bài giảng và việc tự học với nguồn tài liệu trên mạng.",

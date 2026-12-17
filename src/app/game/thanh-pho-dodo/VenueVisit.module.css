@@ -15,9 +15,18 @@ dialog.visit {
 .visit::backdrop { background: #21182485; }
 .visit header {
   position: relative;
+  overflow: hidden;
   background-size: 310% auto;
   height: clamp(95px, 21dvh, 185px);
   border-bottom: 3px solid var(--wood);
+}
+.visit .fashion {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 300%;
+  aspect-ratio: 3 / 2;
+  transform: translateY(-44%);
 }
 .visit header button,
 .visit header span {

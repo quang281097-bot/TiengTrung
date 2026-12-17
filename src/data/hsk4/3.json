@@ -42,6 +42,80 @@
           "prompt": "这件衣服好看＿＿好看，就是太贵了。",
           "answer": "是",
           "meaningVi": "Chiếc áo này đẹp thì đẹp thật, chỉ có điều đắt quá."
+        },
+        "dialoguePractice": {
+          "page": "025",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "你们那里凉快了吧？",
+                  "pinyin": "Nǐmen nàli liángkuai le ba?",
+                  "vi": "Chỗ các bạn mát rồi nhỉ?"
+                },
+                {
+                  "zh": "_，不过夏天还没结束，过几天又会热起来了。",
+                  "pinyin": "___, búguò xiàtiān hái méi jiéshù, guò jǐ tiān yòu huì rè qǐlai le.",
+                  "vi": "___, nhưng mùa hè vẫn chưa hết, mấy hôm nữa trời lại nóng lên thôi."
+                }
+              ],
+              "accepted": [
+                [
+                  "凉快是凉快了",
+                  "凉快是凉快",
+                  "凉快倒是凉快"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "网购真是太方便了！",
+                  "pinyin": "Wǎnggòu zhēn shì tài fāngbiàn le!",
+                  "vi": "Mua sắm trực tuyến đúng là tiện quá!"
+                },
+                {
+                  "zh": "方便是方便，_。",
+                  "pinyin": "Fāngbiàn shì fāngbiàn, ___.",
+                  "vi": "Tiện thì có tiện, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "就是容易乱花钱",
+                  "不过容易乱花钱",
+                  "就是太容易花钱了",
+                  "不过有时候质量不好"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你们的作业写完了吗？",
+                  "pinyin": "Nǐmen de zuòyè xiěwán le ma?",
+                  "vi": "Các bạn làm xong bài tập chưa?"
+                },
+                {
+                  "zh": "_，_。",
+                  "pinyin": "___, ___.",
+                  "vi": "___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "写完是写完了",
+                  "写是写完了"
+                ],
+                [
+                  "不过还没检查",
+                  "就是还没检查",
+                  "不过有些地方不太懂",
+                  "就是不知道对不对"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Thiên Trung hỏi đường đến khu Hoa Viên. Một bạn cùng trường chỉ anh rẽ phải ở ngã tư và gợi ý dùng bản đồ trên điện thoại.",
@@ -170,6 +244,81 @@
           "prompt": "这款手机＿＿能拍照，还能翻译。",
           "answer": "不仅",
           "meaningVi": "Điện thoại này không chỉ chụp ảnh được mà còn có thể dịch."
+        },
+        "dialoguePractice": {
+          "page": "027",
+          "items": [
+            {
+              "turns": [
+                {
+                  "zh": "她中文怎么说得这么好了？",
+                  "pinyin": "Tā Zhōngwén zěnme shuō de zhème hǎo le?",
+                  "vi": "Sao cô ấy nói tiếng Trung giỏi thế rồi?"
+                },
+                {
+                  "zh": "她不仅每天认真听课，_。",
+                  "pinyin": "Tā bùjǐn měitiān rènzhēn tīngkè, ___.",
+                  "vi": "Cô ấy không chỉ chăm chú nghe giảng mỗi ngày, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "还常常跟中国朋友聊天儿",
+                  "还经常练习口语",
+                  "还每天练习说中文",
+                  "而且经常跟中国人聊天"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你妹妹一年前就开始学唱中文歌，现在已经会唱了吧？",
+                  "pinyin": "Nǐ mèimei yì nián qián jiù kāishǐ xué chàng Zhōngwén gē, xiànzài yǐjīng huì chàng le ba?",
+                  "vi": "Em gái bạn bắt đầu học hát tiếng Trung từ một năm trước, giờ biết hát rồi nhỉ?"
+                },
+                {
+                  "zh": "她_，而且唱得很好。",
+                  "pinyin": "Tā ___, érqiě chàng de hěn hǎo.",
+                  "vi": "Em ấy ___, hơn nữa còn hát rất hay."
+                }
+              ],
+              "accepted": [
+                [
+                  "不仅会唱",
+                  "不光会唱",
+                  "不仅会唱中文歌",
+                  "不光会唱中文歌"
+                ]
+              ]
+            },
+            {
+              "turns": [
+                {
+                  "zh": "你们都去看了这个电影，觉得怎么样？",
+                  "pinyin": "Nǐmen dōu qù kàn le zhège diànyǐng, juéde zěnmeyàng?",
+                  "vi": "Các bạn đều đã đi xem phim này rồi, thấy thế nào?"
+                },
+                {
+                  "zh": "_，_。",
+                  "pinyin": "___, ___.",
+                  "vi": "___, ___."
+                }
+              ],
+              "accepted": [
+                [
+                  "这个电影不光故事有意思",
+                  "不仅故事很有意思",
+                  "这个电影不仅很好看"
+                ],
+                [
+                  "而且音乐也很好听",
+                  "而且演员演得也很好",
+                  "还很感人"
+                ]
+              ]
+            }
+          ]
         }
       },
       "summaryVi": "Lý Văn đã chỉ hai bạn cách dùng WeChat và Alipay. Thiên Trung phải về ngay vì chiếc máy tính đặt trên mạng sắp được giao.",
@@ -322,7 +471,13 @@
         {
           "hanzi": "在李文的帮助下，白家月和陈天中也都学会了用手机支付、网购、寄快递等等。",
           "pinyin": "Zài Lǐ Wén de bāng zhù xià， Bái Jiā yuè hé Chén Tiān zhōng yě dōu xué huì le yòng shǒu jī zhī fù、 wǎng gòu、 jì kuài dì déng děng。",
-          "meaningVi": "Nhờ Lý Văn giúp đỡ, cả hai cũng học được cách thanh toán bằng điện thoại, mua sắm trực tuyến, gửi hàng chuyển phát nhanh và nhiều việc khác."
+          "meaningVi": "Nhờ Lý Văn giúp đỡ, cả hai cũng học được cách thanh toán bằng điện thoại, mua sắm trực tuyến, gửi hàng chuyển phát nhanh và nhiều việc khác.",
+          "xiaoyuTip": {
+            "page": 28,
+            "hanzi": "“等”也可以重叠成“等等”。",
+            "pinyin": "“Děng” yě kěyǐ chóngdié chéng “děngděng”.",
+            "meaningVi": "Ở cuối danh sách, có thể lặp 等 thành 等等, nghĩa là “vân vân”. Trong bài, 寄快递等等 ngụ ý còn nhiều việc khác nữa."
+          }
         },
         {
           "hanzi": "在中国网购，不仅选择多、价格不高，而且送货很快，很多留学生甚至改变了自己购物的习惯。",

@@ -9,6 +9,40 @@ const shapes = JSON.parse(readFileSync(join(writing, 'components.json'), 'utf8')
 const covered = new Set();
 const extra = { lines: 0, prompts: 0, photos: 0, blanks: 0, writing: 0, grammarExercises: 0 };
 const questions = new Set();
+const supplements = { tips: 0, dialogues: 0, blanks: 0 };
+const dialoguePrompts = new Set();
+
+function checkDialogues({ page, items, editorNote }, lastGrammarPage, nextPage, label) {
+  const pages = page.split('–').map(Number);
+  assert.ok(pages.length === 1 || pages.length === 2, label);
+  assert.ok(pages.every((p, i) => Number.isInteger(p) && p >= lastGrammarPage
+    && p === pages[0] + i && p <= nextPage), label);
+  if (editorNote !== undefined) validText(editorNote, label);
+  assert.equal(items.length, 3, label);
+  for (const { turns, accepted } of items) {
+    assert.equal(turns.length, 2, label);
+    const prompt = turns.map(turn => turn.zh).join('');
+    for (const { zh, pinyin, vi } of turns) {
+      assert.match(zh, /[。？！]$/, label);
+      assert.doesNotMatch(zh, /[~＿]/, label);
+      for (const text of [pinyin, vi]) {
+        validText(text, label);
+        assert.equal(text.split('___').length, zh.split('_').length, label);
+      }
+    }
+    assert.ok(!dialoguePrompts.has(prompt), label);
+    dialoguePrompts.add(prompt);
+    assert.equal(accepted.length, prompt.split('_').length - 1, label);
+    assert.ok(accepted.length > 0, label);
+    for (const choices of accepted) {
+      assert.ok(choices.length > 0, label);
+      for (const choice of choices) assert.match(choice, /\p{Script=Han}/u, label);
+    }
+    supplements.blanks += accepted.length;
+    supplements.dialogues++;
+  }
+}
+
 function checkGrammar(practice, label) {
   const { prompt, choices, answer, parts, meaningVi } = practice;
   assert.equal(prompt.split('＿＿').length, 2, label);
@@ -97,6 +131,8 @@ for (let lesson = 1; lesson <= 20; lesson++) {
       && page >= part.page && page <= end && page === sourcePages[0] + offset), label);
     const nextPart = book.sections[i + 1];
     if (nextPart) assert.ok(sourcePages.at(-1) <= nextPart.page, label);
+    if (i < 2) checkDialogues(part.grammar.dialoguePractice, sourcePages.at(-1), nextPart.page, label);
+    else assert.equal(part.grammar.dialoguePractice, undefined, label);
     assert.match(part.grammar.drill.prompt, /＿＿/, label);
     validText(part.grammar.drill.answer, label);
     validText(part.grammar.drill.meaningVi, label);
@@ -104,6 +140,15 @@ for (let lesson = 1; lesson <= 20; lesson++) {
     assert.ok(markers.length && markers.every(m => m && part.lines[lineIndex]?.hanzi.includes(m)), label);
     for (const line of part.lines) {
       validText(line.meaningVi, label);
+      if (line.xiaoyuTip) {
+        const { page, hanzi, pinyin, meaningVi, editorNote } = line.xiaoyuTip;
+        assert.ok(Number.isInteger(page) && page >= start && page <= end, label);
+        assert.match(hanzi, /\p{Script=Han}/u, label);
+        validText(pinyin, label);
+        validText(meaningVi, label);
+        if (editorNote !== undefined) validText(editorNote, label);
+        supplements.tips++;
+      }
       extra.lines++;
     }
     if (i < 2) assert.ok(part.lines.some((line) => line.speaker), label);
@@ -140,5 +185,6 @@ for (let lesson = 1; lesson <= 20; lesson++) {
   }
 }
 assert.deepEqual(counts, { sections: 80, words: 796, names: 26, audio: 160 });
-console.log('HSK 4', counts, extra, { characters: covered.size });
+assert.deepEqual(supplements, { tips: 18, dialogues: 120, blanks: 138 });
+console.log('HSK 4', counts, extra, supplements, { characters: covered.size });
 

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { activeCourseLevels } from '../../../../data/homeData';
 import { getSessionUser } from '../../../../lib/auth';
 import { getPool } from '../../../../lib/db';
 
@@ -21,10 +22,11 @@ export async function GET() {
        JOIN khoa_hoc AS course ON course.id = lesson.course_id
        WHERE progress.user_id = $1
          AND progress.completed_at IS NOT NULL
-         AND course.slug IN ('hsk-1', 'hsk-2')`,
-      [user.id],
+         AND course.is_published AND lesson.is_published
+         AND course.slug = ANY($2::text[])`,
+      [user.id, activeCourseLevels.map(course => course.slug)],
     );
-    return NextResponse.json({ completedLessons: result.rows });
+    return NextResponse.json({ completedLessons: result.rows }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (error) {
     console.error('[api/courses/progress] Không thể tải tiến độ khóa học:', error);
     return NextResponse.json({ error: 'Không thể tải tiến độ khóa học.' }, { status: 500 });

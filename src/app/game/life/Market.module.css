@@ -835,7 +835,7 @@
 .hunt {
   margin: auto;
   padding: 0;
-  width: min(96vw, 570px);
+  width: min(96vw, 740px);
   max-width: 96vw;
   max-height: 95dvh;
   overflow-y: auto;
@@ -977,6 +977,9 @@
 .rack[data-wide='false'] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+@media (min-width: 640px) {
+  .rack[data-wide='true'] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 .rack button:is(:hover, :focus-visible):not(:disabled),
 .amounts button:is(:hover, :focus-visible):not(:disabled) {
   background: #fff2b7;
@@ -1063,7 +1066,7 @@
 }
 
 .shop {
-  width: min(96vw, 820px);
+  width: min(96vw, 1060px);
   border: 3px solid #633b25;
   border-radius: 15px;
   background: #fff5d9;
@@ -1078,6 +1081,56 @@
 }
 .shop .shopTitle span {
   margin-left: auto;
+}
+.market .arrivals {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 4px 7px;
+  min-height: 44px;
+  color: #174531;
+  background: #e5f2ce;
+  border: 1px solid #7fa87a;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.arrivals svg:first-child { width: 32px; height: 32px; }
+.aisles { padding: 10px; }
+.aisles > div {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 5px;
+}
+.aisles button {
+  min-height: 39px;
+  padding: 4px 2px;
+  border-radius: 8px;
+  background: #f6dfab;
+  color: #603820;
+  font-size: clamp(12px, 2vw, 14px);
+  font-weight: 700;
+}
+.aisles button[aria-pressed=true] { background: #236044; color: white; }
+.aisles label { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 14px; }
+.aisles input {
+  min-width: 0;
+  flex: 1;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #b48754;
+  border-radius: 8px;
+  color: #462e1e;
+  font-size: 16px;
+  background: #fffdf8;
+}
+.shop .empty { padding: 12px; }
+@media (min-width: 940px) {
+  .aisles > div { grid-template-columns: repeat(9,minmax(0,1fr)); }
+  .shop .products { grid-template-columns: repeat(6,minmax(0,1fr)); }
 }
 .products {
   display: grid;
@@ -1115,8 +1168,9 @@
   line-height: 1.32;
   gap: 1px;
 }
-.products article i {
+.products article :is(i, button > svg) {
   width: clamp(42px, 8dvh, 72px);
+  height: auto;
   margin: 2px auto;
   filter: drop-shadow(0 2px 1px #6c40183b);
 }
@@ -1313,7 +1367,7 @@
   .products article > button {
     font-size: 13px;
   }
-  .products article i {
+  .products article :is(i, button > svg) {
     width: 47px;
   }
   .stepper {

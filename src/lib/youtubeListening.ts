@@ -24,7 +24,7 @@ export type YoutubeListeningLesson = {
   durationSeconds: number;
   thumbnailUrl: string;
   hskBadge?: string;
-  captionSource: 'youtube-cc' | 'curated' | 'custom';
+  captionSource: 'youtube-cc' | 'custom';
   lines: ListeningSubtitleLine[];
 };
 
@@ -38,7 +38,7 @@ export const YOUTUBE_LISTENING_PRESETS: YoutubePresetMeta[] = [
   {
     videoId: 'Id6UkrKkhsE',
     title: '凯丽老师的课堂 18：你要什么？',
-    badge: 'HSK 1 · Mẫu Baolingo',
+    badge: 'HSK 1 · Hội thoại',
   },
   {
     videoId: 'rwnyaH6cTDE',
@@ -60,15 +60,6 @@ export const YOUTUBE_LISTENING_PRESETS: YoutubePresetMeta[] = [
 const HANZI_CHAR_RE = /[\u3400-\u9fff\uF900-\uFAFF]/;
 const HANZI_RUN_RE = /[\u3400-\u9fff\uF900-\uFAFF]+/g;
 
-/**
- * Trích xuất mã video YouTube 11 ký tự từ mọi định dạng link phổ biến:
- * - https://www.youtube.com/watch?v=Id6UkrKkhsE
- * - https://youtu.be/Id6UkrKkhsE
- * - https://www.youtube.com/shorts/Id6UkrKkhsE
- * - https://www.youtube.com/embed/Id6UkrKkhsE
- * - https://baolingo.app/vi/listening/Id6UkrKkhsE
- * - Id6UkrKkhsE (nhập trực tiếp ID)
- */
 export function extractYoutubeVideoId(rawInput: string): string | null {
   const input = rawInput.trim();
   if (!input) return null;
@@ -94,14 +85,6 @@ export function extractYoutubeVideoId(rawInput: string): string | null {
       const markerIdx = parts.findIndex((p) => ['shorts', 'embed', 'live', 'v'].includes(p));
       if (markerIdx !== -1 && parts[markerIdx + 1] && /^[a-zA-Z0-9_-]{11}$/.test(parts[markerIdx + 1])) {
         return parts[markerIdx + 1];
-      }
-    }
-
-    if (host.endsWith('baolingo.app')) {
-      const parts = url.pathname.split('/').filter(Boolean);
-      const listenIdx = parts.indexOf('listening');
-      if (listenIdx !== -1 && parts[listenIdx + 1] && /^[a-zA-Z0-9_-]{11}$/.test(parts[listenIdx + 1])) {
-        return parts[listenIdx + 1];
       }
     }
   } catch {
@@ -446,96 +429,6 @@ export function buildSubtitleLinesFromRaw(
     };
   });
 }
-
-/**
- * Dữ liệu chuẩn hóa sẵn cho video mẫu mặc định Id6UkrKkhsE (Little Fox Chinese - 凯丽老师的课堂 18: 你要什么?)
- * khớp chính xác từng mốc thời gian của video trên YouTube & Baolingo.
- */
-export const CURATED_YOUTUBE_LESSONS: Record<string, YoutubeListeningLesson> = {
-  Id6UkrKkhsE: {
-    videoId: 'Id6UkrKkhsE',
-    title: '凯丽老师的课堂 18：你要什么？ (Mrs. Kelly’s Class 18: What Do You Want?)',
-    channelTitle: 'Little Fox Chinese',
-    durationSeconds: 70,
-    thumbnailUrl: 'https://i.ytimg.com/vi/Id6UkrKkhsE/hqdefault.jpg',
-    hskBadge: 'HSK 1',
-    captionSource: 'curated',
-    lines: buildSubtitleLinesFromRaw([
-      {
-        start: 0.7,
-        end: 3.9,
-        hanzi: '凯丽老师的课堂十八：',
-        meaningVi: 'Lớp học của cô Kelly – Bài 18:',
-      },
-      {
-        start: 3.92,
-        end: 7.4,
-        hanzi: '你要什么？',
-        meaningVi: 'Em muốn dùng gì nào?',
-      },
-      {
-        start: 10.45,
-        end: 14.5,
-        hanzi: '早上好！',
-        meaningVi: 'Chào buổi sáng!',
-      },
-      {
-        start: 15.8,
-        end: 18.05,
-        hanzi: '你要什么？',
-        meaningVi: 'Con muốn uống gì?',
-      },
-      {
-        start: 18.1,
-        end: 21.8,
-        hanzi: '牛奶还是果汁？',
-        meaningVi: 'Sữa bò hay là nước trái cây?',
-      },
-      {
-        start: 22.25,
-        end: 26.3,
-        hanzi: '请给我牛奶。',
-        meaningVi: 'Làm ơn cho con sữa bò ạ.',
-      },
-      {
-        start: 29.35,
-        end: 31.02,
-        hanzi: '你要什么？',
-        meaningVi: 'Thế em muốn ăn gì?',
-      },
-      {
-        start: 31.05,
-        end: 34.0,
-        hanzi: '煎饼还是麦片？',
-        meaningVi: 'Bánh kếp hay là ngũ cốc?',
-      },
-      {
-        start: 34.03,
-        end: 39.8,
-        hanzi: '请给我煎饼。',
-        meaningVi: 'Làm ơn cho em bánh kếp ạ.',
-      },
-      {
-        start: 42.8,
-        end: 47.2,
-        hanzi: '好的，给你！',
-        meaningVi: 'Được thôi, của em đây!',
-      },
-      {
-        start: 48.25,
-        end: 52.2,
-        hanzi: '我也要煎饼！',
-        meaningVi: 'Em cũng muốn ăn bánh kếp nữa!',
-      },
-      {
-        start: 52.32,
-        end: 57.8,
-        hanzi: '谢谢你！',
-        meaningVi: 'Cảm ơn bạn nhé!',
-      },
-    ]),
-  },
-};
 
 function parseTimestampToSeconds(ts: string): number {
   const clean = ts.trim().replace(',', '.');

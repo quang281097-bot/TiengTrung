@@ -24,6 +24,10 @@ export const SITE_KEYWORDS = [
   'luyện nói tiếng trung',
   'luyện thi hsk',
   'thi thử hsk online miễn phí',
+  'game học tiếng trung',
+  'chơi game học tiếng trung',
+  'trò chơi học tiếng trung',
+  'game học tiếng trung online',
   'DoDo Tiếng Trung',
 ];
 
@@ -40,6 +44,30 @@ export const publicPageKeywords: Partial<Record<keyof typeof publicPages, string
   '/review': ['flashcard tiếng trung', 'ôn từ vựng hsk', 'học từ vựng hsk'],
   '/dialogues': ['hội thoại tiếng trung giao tiếp', 'giao tiếp tiếng trung hàng ngày'],
   '/hsk': ['đề thi thử hsk 5 online', 'thi thử hsk online miễn phí', 'luyện thi hsk 5'],
+  '/game': [
+    'game học tiếng trung',
+    'chơi game học tiếng trung',
+    'trò chơi học tiếng trung',
+    'game học tiếng trung online',
+    'game học tiếng trung miễn phí',
+    'game học từ vựng tiếng trung',
+    'game giao tiếp tiếng trung',
+    'game học hsk',
+  ],
+  '/game/thanh-pho-dodo': [
+    'game học tiếng trung',
+    'Thành phố DoDo',
+    'game nhập vai học tiếng trung',
+    'game đi siêu thị học tiếng trung',
+    'chơi game giao tiếp tiếng trung',
+  ],
+  '/game/cuoc-doi-tieng-trung': [
+    'game học tiếng trung',
+    'Cuộc đời tiếng Trung của tôi',
+    'game cốt truyện học tiếng trung',
+    'chơi game học từ vựng tiếng trung',
+    'game luyện nghe nói tiếng trung',
+  ],
 };
 
 // Only public destinations belong in the sitemap. Each entry also owns its canonical URL.
@@ -73,6 +101,18 @@ export const publicPages = {
   '/hsk': [
     'Luyện thi HSK & Thi thử HSK 5 online',
     'Luyện thi HSK với bộ đề thi thử HSK 5 online đầy đủ Nghe, Đọc, Viết, đồng hồ đếm ngược và chấm điểm ngay sau khi nộp bài.',
+  ],
+  '/game': [
+    'Game học tiếng Trung online miễn phí · Thành phố DoDo & Cuộc đời tiếng Trung',
+    'Chơi game học tiếng Trung trực tiếp trên web: nhập vai khám phá Thành phố DoDo, đi siêu thị, trò chuyện giao tiếp và luyện từ vựng HSK qua 20 màn chơi.',
+  ],
+  '/game/thanh-pho-dodo': [
+    'Thành phố DoDo (多多城) · Game nhập vai học tiếng Trung online',
+    'Chơi game học tiếng Trung Thành phố DoDo: tự do đi dạo cùng Tiểu Tuyết, ghé siêu thị, quán trà và trò chuyện tiếng Trung với người dân.',
+  ],
+  '/game/cuoc-doi-tieng-trung': [
+    'Cuộc đời tiếng Trung của tôi (我的中文人生) · Game học tiếng Trung 20 màn',
+    'Trò chơi học tiếng Trung theo cốt truyện cùng Nhất Tuyết qua 20 màn chơi từ sáng đến tối, luyện nghe, từ vựng và giao tiếp thực tế.',
   ],
 } as const;
 

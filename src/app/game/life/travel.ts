@@ -179,10 +179,11 @@ export function depart(g: Game, dest: string, mode: Mode) {
 }
 // Free walking charges the same time and energy per city block as a guided walk.
 // Moving the camera or inspecting a locked door is not a journey.
-export function enterOnFoot(g: Game, dest: string, point: Point) {
+const entranceAt = (p: Point) => onPath(p) ? nearby(p) : undefined;
+export function enterOnFoot(g: Game, dest: string, point: Point, findDoor = entranceAt) {
   if (
     g.report || g.route || g.bill || g.queue.length || dest === g.at ||
-    !onPath(point) || nearby(point) !== dest || level(g) < Math.max(2, locations[dest][3])
+    findDoor(point) !== dest || level(g) < Math.max(2, locations[dest][3])
   ) return false;
   const [x, y] = locations[g.at];
   const [tx, ty] = locations[dest];

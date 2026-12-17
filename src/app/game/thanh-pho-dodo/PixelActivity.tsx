@@ -2,9 +2,13 @@ import type { CSSProperties } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../story';
 import { Interaction } from './Interaction';
-import { doors } from '../life/cityMotion';
+import { DistrictArt } from './DistrictArt';
+import { doors, inDistrict } from './districts';
+import { Snowfall } from './Snowfall';
 import { Cafe } from './Cafe';
 import { cityCommands } from './cityGame';
+import { storyView } from './windowStory';
+import { Keepsake, StoryQuiz } from './StoryBook';
 import { furniture, homeRooms, homeSpriteSize } from '../life/homeMotion';
 import { bagFood, cost, recipe } from '../life/kitchen';
 import { Fridge } from '../life/Fridge';
@@ -26,7 +30,7 @@ const mapPoint = (x: number, y: number) => ({ '--x': x, '--y': y } as CSSPropert
 
 // The art uses the same coordinate system as the walkable maps. Focus the camera
 // on the active room or storefront, even when resuming an unfinished interaction.
-function PixelScene({ session, speak }: { session: Session; speak: Speak }) {
+function PixelScene({ session, speak, winter }: { winter: boolean; session: Session; speak: Speak }) {
   const { visible: g, step, view, setView, send, panel, animation } = session;
   const tea = g.at === 'tea' && !g.route;
   const store = g.at === 'store' && g.career === 6 && !g.route;
@@ -34,12 +38,13 @@ function PixelScene({ session, speak }: { session: Session; speak: Speak }) {
   const kitchen = house && (step?.room === 'kitchen' || view === 'recipes' || view === 'shopping' || view === 'fridge');
   const sleeping = g.report;
   const bedroom = sleeping || step?.id === 'dodo-review';
-  const focus = !house ? doors[g.at] : sleeping ? bed : bedroom ? homeRooms.bedroom
+  const focus = !house ? inDistrict(doors[g.at], 0) : sleeping ? bed : bedroom ? homeRooms.bedroom
     : kitchen ? homeRooms.kitchen : homeRooms.living;
   const { x, y } = focus;
   return (
     <div className={s.stage} data-night={g.time >= 1140} data-sleep={sleeping}>
       <div className={s.map} data-house={house} data-bedroom={!!sleeping} style={mapPoint(x, y)} aria-hidden={tea || store}>
+        {!house && <DistrictArt zone={0} winter={winter} />}
         {sleeping ? (
           <div className={s.asleep} role="img" aria-label="Tiểu Tuyết đang ngủ trên giường">
             <span aria-hidden>Z z z</span>
@@ -49,6 +54,7 @@ function PixelScene({ session, speak }: { session: Session; speak: Speak }) {
             style={house ? { width: `calc(${homeSpriteSize} * var(--u))` } : undefined} />
         )}
       </div>
+      {winter && !house && !store && !tea && <Snowfall />}
       {store && <div className={s.cafe} role="img" aria-label="Cửa hàng của tôi"><b>我的店</b></div>}
       {tea && (
         <div className={s.tea + ' ' + shared.game}>
@@ -100,6 +106,7 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
   const { visible: g, view, setView, send } = session;
   const home = g.at === 'home', tea = g.at === 'tea';
   const menu = cityCommands(g);
+  const story = g.dodoStory?.active ? storyView(g) : undefined;
   const dish = recipe(g);
   const hasList = Object.keys(g.list).length > 0;
   const pending = bagFood(g).length;
@@ -136,6 +143,13 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
           <Icon name="arrow-left" size={17} /> {sub ? 'Trở lại' : close ? 'Rời quầy' : home ? 'Về nhà' : 'Ra phố'}
         </button>
       </div>
+      {story?.id === 10 && g.at === 'store' && !sub && g.business.stage === 7 && <Keepsake g={g} id={10} />}
+      {story && !sub && (story.quiz ? (
+        <StoryQuiz key={story.quiz} g={g} quiz={story.quiz} send={send} say={speak} muted={session.muted} />
+      ) : (
+        <small>Dodo · {story.status === 'ready' ? 'Ra phố gặp Dodo nhận thưởng' : story.next?.label}
+          {story.note && ' · ' + story.note}</small>
+      ))}
       {view === 'fund' ? <Transfer g={g} send={send} /> : view === 'recipes' ? (
         <>
           <b>Tủ lạnh</b>
@@ -160,7 +174,7 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
           {home && hasList && (
             <>
               <b>Cần mua · {money(cost(g.list, g))}</b>
-              <ShoppingList g={g} say={speak} />
+              <ShoppingList g={g} say={speak} listen={!session.muted && !!g.dodoStudy && g.dodoStudy.mode !== 'read'} />
               <button type="button" className={s.primary} onClick={() => setView('shopping:market')}>
                 去超市 · Đi siêu thị <Icon name="arrow-right" size={18} />
               </button>
@@ -215,7 +229,8 @@ function ToolChoices({ session }: { session: Session }) {
   );
 }
 
-export function PixelActivity({ session, speak, toggle, wake }: {
+export function PixelActivity({ session, speak, toggle, wake, winter }: {
+  winter: boolean;
   session: Session; speak: Speak; toggle: () => void; wake: () => void;
 }) {
   const { visible: g, show, step, muted, back, warnings, view } = session;
@@ -247,7 +262,7 @@ export function PixelActivity({ session, speak, toggle, wake }: {
   return (
     <main className={s.room} aria-label="Thành phố DoDo" data-sleep={g.report}
       data-tea={g.at === 'tea' && !g.route && !step && view !== 'drinks'}>
-      <PixelScene session={session} speak={speak} />
+      <PixelScene winter={winter} session={session} speak={speak} />
       {hud}
       <div className={s.sheet} key={step ? step.id + (step.value || step.answer) : view || g.at}>
         {g.report ? <Night g={g} wake={wake} show={show} speak={speak} /> : (
