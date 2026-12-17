@@ -115,9 +115,13 @@ Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi ch�
 
 ## Thành phố DoDo
 
-Chọn **Vào thành phố** để cùng Tiểu Tuyết khám phá bản đồ. Hồ sơ mới bắt đầu ở cấp 5, có thể đi xe buýt, vào siêu thị và ghé quán nước ngay ngày đầu. Game lưu tiến độ sau từng hoạt động. Nếu rời game ở siêu thị, lần sau chọn **Tiếp tục · Siêu thị** để trở lại.
+Chọn **Vào thành phố** để cùng Tiểu Tuyết khám phá bản đồ. Hồ sơ mới bắt đầu ở **cấp 1 với 0 XP**. Bạn có thể ra phố, về nhà và nhận nhiệm vụ từ Dodo ngay. Để lên cấp 2, hãy tích lũy 500 XP qua các nhiệm vụ và hoạt động hằng ngày. Bạn có thể đến trước cửa một địa điểm để hoàn thành nhiệm vụ dạo phố ngay cả khi chưa đủ cấp vào trong.
 
-![Tiểu Tuyết trên phố](thanh-pho.webp)
+Quán cà phê mở ở cấp 2, siêu thị ở cấp 3, xe đạp ở cấp 4, xe buýt và quán nước ở cấp 5. Game giữ nguyên XP và cấp độ của hồ sơ đã chơi.
+
+![Màn hình bắt đầu của Tiểu Tuyết ở cấp 1 với 0 trên 500 XP](thanh-pho.webp)
+
+Để chơi lại, chọn **Về menu → Cài đặt → Chơi lại từ đầu**. Kiểm tra ngày, cấp và XP rồi chọn **Xác nhận chơi lại** để bắt đầu ở ngày 1, cấp 1 với 0 XP. Bản lưu DoDo cũ sẽ bị thay thế trên thiết bị này nếu chơi khách hoặc trên các thiết bị đồng bộ với tài khoản nếu đã đăng nhập. Chọn **Hủy** để giữ tiến độ. Bản lưu Cuộc đời tiếng Trung vẫn được giữ nguyên.
 
 - Dùng WASD, phím mũi tên hoặc cần ảo. Chạm mặt đường để tự tìm đường. Chạm biển hiệu để đi tới cửa. Bạn có thể đổi hướng bất cứ lúc nào hoặc nhấn Esc để dừng.
 - Nhấn **M** hoặc **Địa điểm** để xem toàn thành phố. Chấm xanh chỉ Tiểu Tuyết. Chọn một nơi và bấm **Đi tới đây** để đi bộ. Chọn **Đi xe** để đến thẳng nơi đã chọn bằng xe đạp hoặc xe buýt. Xe buýt cần tuyến thẳng và tốn ¥2.
@@ -145,7 +149,7 @@ Chọn **Vào nhà** từ menu Thành phố DoDo. Từ phố, đến cửa nhà 
 
 - Đi bộ bằng phím mũi tên, WASD, cần ảo hoặc chạm sàn. Nhấn **M** hoặc **Các phòng** để mở [sơ đồ](so-do-nha.webp). Chọn một trong bốn phòng để đi tự động.
 - Chạm một món đồ để Tiểu Tuyết đến cạnh và quay về phía món đó. Trên điện thoại, góc nhìn tự điều chỉnh để bạn thấy cả nhân vật và [món đang chọn](dodo-tu-lanh.webp). Chạm loa trên thẻ từ để nghe lại. **Các phòng → Đồ vật trong nhà** liệt kê 37 từ. Khi đứng gần một nhóm, nhấn **E** rồi chọn một từ trong nhóm.
-- Chạm giường để đi ngủ. Chạm tủ lạnh trong bếp rồi chọn **Mở tủ lạnh** để kiểm tra thực phẩm bất cứ lúc nào. Các lượt chơi cũ đã tự cất đồ sau khi mua vẫn giữ nguyên số lượng trong tủ. **Việc ở nhà** mở các hoạt động, hồ sơ và hành trang. Từ cấp 2, đi đến thảm đỏ và chọn **Ra phố**.
+- Chạm giường để đi ngủ. Chạm tủ lạnh trong bếp rồi chọn **Mở tủ lạnh** để kiểm tra thực phẩm bất cứ lúc nào. Các lượt chơi cũ đã tự cất đồ sau khi mua vẫn giữ nguyên số lượng trong tủ. **Việc ở nhà** mở các hoạt động, hồ sơ và hành trang. Đi đến thảm đỏ và chọn **Ra phố** hoặc nhấn **E** ở bất kỳ cấp nào.
 - Để ăn sáng trước 11 giờ, chạm vào ghế, bát, đĩa hoặc đũa trong bếp rồi bấm **Ăn sáng**. Bạn cũng có thể chọn **Việc ở nhà → Ăn sáng**.
 
 Hai bản đồ dùng chung `WalkView.tsx`, `useMapWalk.ts` và `walkMap.ts`. Tọa độ điểm đứng, vùng chạm và giới hạn đi bộ trong nhà nằm trong `homeMotion.ts`. Biến `homeSpriteSize` trong tệp này giữ cùng tỷ lệ nhân vật khi đi bộ và khi mở các hoạt động trong nhà.

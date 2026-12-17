@@ -995,8 +995,11 @@
   .profile i {
     display: none;
   }
-  .profile small {
-    display: none;
+  .profile {
+    padding-inline: 5px;
+  }
+  .profile b {
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

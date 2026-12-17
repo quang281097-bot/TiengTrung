@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
-import { clock, level, money, type Game } from '../life/model';
+import { clock, level, levels, money, type Game } from '../life/model';
 import type { SyncState } from '../life/progress';
 import { place } from '../life/travel';
 import { total } from '../life/wallet';
+import { Dodo } from './Dodo';
 import s from '../Games.module.css';
 
 type Props = {
@@ -14,12 +15,19 @@ type Props = {
   toggle: () => void;
   warnings: ReactNode;
   play: (view: '' | 'map') => void;
+  restart: () => void;
 };
 
-export function CityMenu({ game: g, sync, muted, toggle, play, warnings }: Props) {
+export function CityMenu({ game: g, sync, muted, toggle, play, warnings, restart }: Props) {
+  const settings = useRef<HTMLDialogElement>(null);
+  // A save arriving from another tab or device needs a fresh confirmation.
+  const [pending, setPending] = useState<Game>();
+  const confirming = pending === g;
   const free = !g.report && !g.queue.length;
   const ready = sync.status !== 'loading';
   const home = g.at === 'home';
+  const lv = level(g);
+  const next = levels[lv];
   const status = {
     guest: 'Chơi khách · Lưu trên thiết bị này',
     saving: 'Đang lưu tiến độ…',
@@ -34,21 +42,62 @@ export function CityMenu({ game: g, sync, muted, toggle, play, warnings }: Props
       <Link className={s.back} href="/game">
         <Icon name="arrow-left" size={18} /> Chọn game
       </Link>
-      <button
-        className={s.sound}
-        type="button"
-        onClick={toggle}
-        aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'}
-      >
-        <Icon name={muted ? 'muted' : 'volume'} />
-      </button>
+      <div className={s.controls}>
+        <button type="button" onClick={toggle} aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'}>
+          <Icon name={muted ? 'muted' : 'volume'} />
+        </button>
+        <button type="button" aria-haspopup="dialog" onClick={() => settings.current?.showModal()}>
+          <Icon name="settings" size={19} /> Cài đặt
+        </button>
+      </div>
+      <dialog ref={settings} className={s.settings} aria-labelledby="settings-title"
+        onClose={() => setPending(undefined)}>
+        <header>
+          <div className={s.owl}><Dodo /></div>
+          <div>
+            <small>Thành phố DoDo</small>
+            <h2 id="settings-title">{confirming ? 'Chơi lại từ đầu?' : 'Cài đặt'}</h2>
+          </div>
+          <button type="button" aria-label="Đóng cài đặt" onClick={() => settings.current?.close()}>
+            <Icon name="x" size={19} />
+          </button>
+        </header>
+        {confirming ? (
+          <>
+            <strong>Ngày {g.day} · Cấp {lv} · {g.xp.toLocaleString('vi-VN')} XP</strong>
+            <p id="restart-description">
+              Tiểu Tuyết sẽ trở về <b>ngày 1, cấp 1 với 0 XP</b>. Toàn bộ tiến độ, tiền,
+              vật phẩm và nhiệm vụ của DoDo sẽ được đặt lại{sync.status === 'guest'
+                ? ' trên thiết bị này' : ' trên các thiết bị dùng tài khoản này'}.
+            </p>
+            <p id="restart-warning">Thao tác này không thể hoàn tác.</p>
+            <div className={s.confirm}>
+              <button type="button" autoFocus aria-describedby="restart-description restart-warning"
+                className={s.second} onClick={() => setPending(undefined)}>Hủy</button>
+              <button type="button" className={s.reset} onClick={restart}>Xác nhận chơi lại</button>
+            </div>
+          </>
+        ) : (
+          <>
+            <button type="button" className={s.second} role="switch" aria-label="Âm thanh"
+              aria-checked={!muted} onClick={toggle}>
+              <Icon name={muted ? 'muted' : 'volume'} size={19} />
+              Âm thanh <b>{muted ? 'Tắt' : 'Bật'}</b>
+            </button>
+            <button type="button" className={s.reset} disabled={!ready} onClick={() => setPending(g)}>
+              <Icon name="rotate" size={19} /> Chơi lại từ đầu
+            </button>
+          </>
+        )}
+      </dialog>
       <section className={s.sign}>
         <span lang="zh-CN">多多城</span>
         <h1>Thành phố DoDo</h1>
         <div className={s.player}>
           <i aria-hidden />
           <div>
-            <strong>Tiểu Tuyết · Cấp {level(g)}</strong>
+            <strong>Tiểu Tuyết · Cấp {lv}</strong>
+            <p>{g.xp.toLocaleString('vi-VN')}{next ? ' / ' + next.toLocaleString('vi-VN') : ''} XP</p>
             <p>
               Ngày {g.day} · {clock(g.time)} · {money(total(g.wallet))}
             </p>

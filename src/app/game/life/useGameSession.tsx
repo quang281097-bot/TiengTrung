@@ -233,15 +233,25 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
       until: performance.now() + (moved ? 2100 : wrong ? 1050 : long ? 2850 : current.effect === 'shift' ? 2400 : 1450),
     });
   }
-  function open(p?: Game, initialView = '') {
+  function enter(game: Game, initialView: string) {
     stop();
     setView(initialView);
     setAnimation(undefined);
     setPanel(undefined);
-    setElapsed(elapsedTime(p || saved));
-    setTrial(p);
-    rev.current = (p || saved).rev;
+    setElapsed(elapsedTime(game));
+    rev.current = game.rev;
     setScreen('play');
+  }
+
+  function open(p?: Game, initialView = '') {
+    setTrial(p);
+    enter(p || saved, initialView);
+  }
+
+  function restart(next: Game, initialView: string) {
+    if (!menu || !ready || trial || sync.conflict || rev.current !== saved.rev || next.rev !== saved.rev + 1) return;
+    enter(next, initialView);
+    keep(next);
   }
 
   function back() {
@@ -290,7 +300,7 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
   return {
     saved, g, visible, current, step, menu, turn, sync, ready, failed, trial,
     view, setView, animation, panel, setPanel, elapsed, hidden,
-    activeKey, line, muted, say, stop, toggleSound, open, back, send, show,
+    activeKey, line, muted, say, stop, toggleSound, open, restart, back, send, show,
     checkpoint, warnings, conflict,
   };
 }

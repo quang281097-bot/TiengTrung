@@ -17,7 +17,7 @@ for (const ext of ['.ts'])
       f,
     );
 const root = require('node:path').resolve(__dirname, '../src/app/game/life') + '/';
-const { profile, level, limit, word } = require(root + 'model'),
+const { profile, level, levels, limit, word } = require(root + 'model'),
   { morning, start } = require(root + 'home'),
   { restore, miss, reward } = require(root + 'learning');
 
@@ -797,10 +797,9 @@ test('Promotion requires 2/4/6/8 familiar terms and a job scenario, errors fail 
   }
 });
 test('Tea tables allow free seating, keep the order at its table and clear on departure', () => {
-  const { startCity } = require(root + '../thanh-pho-dodo/cityGame');
   const { doors } = require(root + 'cityMotion');
   const enter = (k) => ['enter', k, doors[k].x, doors[k].y].join(':');
-  let g = startCity();
+  let g = cityAtLevel(5);
   assert.equal(play(g, g.rev, 'sit:1'), g);
   g = choose(g, enter('tea'));
   const cash = total(g.wallet), time = g.time;
@@ -1229,10 +1228,9 @@ function devices(t) {
 }
 
 test('DoDo goes from the bed to a fresh pixel day without launching a campaign lesson', () => {
-  const { startCity } = require(root + '../thanh-pho-dodo/cityGame');
   const { playCity, resumeCity } = require(root + '../thanh-pho-dodo/cityGame');
   const step = (g, key) => playCity(g, g.rev, key);
-  const home = startCity();
+  const home = cityAtLevel(3);
   home.today.paid = true;
   home.today.consumed = ['珍珠奶茶'];
   home.energy = 10;
@@ -1272,9 +1270,8 @@ test('DoDo goes from the bed to a fresh pixel day without launching a campaign l
 });
 
 test('DoDo migrates interrupted bedtime and morning saves without modifying the original game', () => {
-  const { startCity } = require(root + '../thanh-pho-dodo/cityGame');
   const { resumeCity, playCity } = require(root + '../thanh-pho-dodo/cityGame');
-  const home = startCity();
+  const home = cityAtLevel(5);
   const legacy = choose(home, 'sleep');
   assert.equal(legacy.queue[0].effect, 'sleep');
   assert.equal(legacy.report, false);
@@ -1300,9 +1297,8 @@ test('DoDo migrates interrupted bedtime and morning saves without modifying the 
 });
 
 test('DoDo starts each day in free movement and offers previous-day review on demand', () => {
-  const { startCity } = require(root + '../thanh-pho-dodo/cityGame');
   const { resumeCity, playCity } = require(root + '../thanh-pho-dodo/cityGame');
-  let city = startCity();
+  let city = cityAtLevel(2);
   for (const s of start(21).queue.slice(0, 4)) reward(city, s, s.answer, 2);
   city = playCity(city, city.rev, 'sleep');
   city = playCity(city, city.rev, 'tomorrow');
@@ -1322,6 +1318,10 @@ test('DoDo starts each day in free movement and offers previous-day review on de
 });
 
 const pixel = require(root + '../thanh-pho-dodo/cityGame');
+function cityAtLevel(lv) {
+  return { ...pixel.startCity(), xp: levels[lv - 1] };
+}
+
 function cityAction(g, key, seconds = 0) {
   const next = pixel.playCity(g, g.rev, key, seconds);
   assert.notEqual(next, g, 'city action ' + key);
@@ -1333,6 +1333,35 @@ function cityAction(g, key, seconds = 0) {
   assert.equal(pixel.resumeCity(loaded), loaded);
   return loaded;
 }
+
+test('A new DoDo player starts at level 1 and can reach level 2 without entering locked venues', () => {
+  const { quest, questIds } = require(root + '../thanh-pho-dodo/quests');
+  let g = pixel.startCity();
+  assert.equal(g.xp, 0);
+  assert.equal(level(g), 1);
+  assert.equal(g.at, 'home');
+  for (const key of ['enter:cafe:1276:599', 'enter:market:770:293', 'market:bike', 'tea:bus', 'invite', 'plan:-1']) {
+    assert.equal(pixel.playCity(g, g.rev, key), g, key);
+  }
+  function complete(id) {
+    g = cityAction(g, 'dodo:accept:' + id + ':263:310');
+    for (const target of quest(g, id).targets) g = cityAction(g, 'dodo:find:' + id + ':' + target.key);
+    g = cityAction(g, 'dodo:claim:' + id + ':263:310');
+  }
+  for (const id of questIds) complete(id);
+  assert.equal(g.xp, 300);
+  g = cityAction(cityAction(g, 'sleep'), 'tomorrow');
+  assert.equal(g.xp, 300);
+  complete('neighbors');
+  complete('places');
+  assert.equal(level(g), 2);
+  assert.equal(cityAction(g, 'enter:cafe:1276:599').at, 'cafe');
+  assert.equal(pixel.playCity(g, g.rev, 'enter:market:770:293'), g);
+  const veteran = cityAction(cityAtLevel(5), 'invite');
+  const reloaded = pixel.resumeCity(restore(JSON.stringify(veteran)));
+  assert.equal(reloaded.xp, veteran.xp);
+  assert.equal(level(reloaded), 5);
+});
 
 test('Dodo waits beside the front door without taking over the home entrance', () => {
   const { cityArea, doors, nearby } = require(root + 'cityMotion');
@@ -1399,7 +1428,7 @@ test('A damaged Dodo task does not prevent opening a save or discard another obj
 
 test('Dodo tracks separate objectives for neighbors and destinations without launching a script', () => {
   const { quest } = require(root + '../thanh-pho-dodo/quests');
-  let g = pixel.startCity();
+  let g = cityAtLevel(4);
   for (const id of ['places', 'neighbors']) g = cityAction(g, 'dodo:accept:' + id + ':263:310');
   g = cityAction(g, 'market:bike');
   g = cityAction(g, 'enter:station:280:599');
@@ -1430,7 +1459,7 @@ test('All old activities are retired from DoDo saves at every location, includin
     assert.equal(fresh.route, null);
     assert.equal(fresh.bill, null);
   }
-  const start = pixel.startCity();
+  const start = cityAtLevel(5);
   const tea = { ...start, at: 'tea', teaTable: 1 };
   const billing = choose(tea, 'order:1');
   const clean = pixel.resumeCity(billing);
@@ -1440,7 +1469,7 @@ test('All old activities are retired from DoDo saves at every location, includin
 });
 
 test('DoDo has direct transit and optional activities. Cancelling a drink never charges the wallet', () => {
-  const start = pixel.startCity();
+  const start = cityAtLevel(5);
   const ride = cityAction(start, 'tea:bus');
   assert.equal(ride.at, 'tea');
   assert.equal(total(ride.wallet), total(start.wallet) - 20);
@@ -1469,7 +1498,7 @@ test('Free cart persists across visits, checks stock and charges only on settlem
   for (const city of [true, false]) {
     const advance = city ? pixel.playCity : play;
     const act = city ? cityAction : choose;
-    let g = pixel.startCity();
+    let g = cityAtLevel(4);
     assert.equal(advance(g, g.rev, 'cart:+胡萝卜'), g);
     g.at = 'market';
     const cash = total(g.wallet);
@@ -1531,7 +1560,7 @@ test('Free cart persists across visits, checks stock and charges only on settlem
 test('Old fridge stock remains intact. Only paid food transfers and replanning counts the bag', () => {
   const { bagFood } = require(root + 'kitchen');
   for (const advance of [play, pixel.playCity]) {
-    const old = pixel.startCity();
+    const old = cityAtLevel(4);
     old.today.shopping = true;
     old.fridge.鸡蛋 = 7;
     old.bag = { 牙膏: 1, 手机: 1 };
@@ -1560,7 +1589,7 @@ test('Old fridge stock remains intact. Only paid food transfers and replanning c
 });
 
 test('DoDo fruit hunt is free-order, can be paused and paid once without a scripted conversation', () => {
-  let g = cityAction(pixel.startCity(), 'market:bike');
+  let g = cityAction(cityAtLevel(4), 'market:bike');
   g = cityAction(cityAction(g, 'hunt:fruit'), 'shop');
   const list = { ...g.list };
   const due = require(root + 'kitchen').cost(list, g);
@@ -1606,7 +1635,7 @@ test('DoDo cafe has four seats and clear paths to the counter and exit', () => {
 });
 
 test('DoDo cafe orders require a seat and keep the tea date and shift independent', () => {
-  let g = cityAction(cityAction(pixel.startCity(), 'cafe:bike'), 'invite');
+  let g = cityAction(cityAction(cityAtLevel(5), 'cafe:bike'), 'invite');
   const cash = total(g.wallet);
   assert.equal(pixel.playCity(g, g.rev, 'order:1'), g);
   assert.equal(restore(JSON.stringify({ ...g, cafeTable: 9 })).cafeTable, undefined);
@@ -1637,7 +1666,7 @@ test('DoDo cafe orders require a seat and keep the tea date and shift independen
 });
 
 test('DoDo serves one customer at a time and resumes an interrupted shift at the counter', () => {
-  let g = cityAction(cityAction(pixel.startCity(),'cafe:bike'), 'shift');
+  let g = cityAction(cityAction(cityAtLevel(4),'cafe:bike'), 'shift');
   assert.equal(g.queue[0].id,'dodo-customer');
   g = cityAction(g, g.queue[0].answer, 2);
   assert(g.today.service.tips > 0);
@@ -1668,7 +1697,7 @@ test('DoDo and the original journey have separate saves and history on a shared 
   const city = require(root + '../thanh-pho-dodo/cityGame').startCity();
   assert.equal(city.day, 1);
   assert.equal(city.queue.length, 0);
-  assert.equal(level(city), 5);
+  assert.equal(level(city), 1);
   for (const user of ['guest', 'account']) {
     const life = open('laptop', user);
     life.local.set('chinese-life:v1:' + user, JSON.stringify(story));
@@ -1693,6 +1722,33 @@ test('DoDo and the original journey have separate saves and history on a shared 
   assert.equal(cloud.save.game.queue[0].id, 'wake');
   assert.equal(visits.size, 1);
   assert.equal(cityVisits.size, 3);
+});
+
+test('Restarting DoDo replaces a pending order and quests with a fresh city, preserving the other game', async t => {
+  const { open, dodo } = devices(t);
+  let run = { ...cityAtLevel(5), day: 8 };
+  for (const key of ['dodo:accept:items:263:310', 'tea:bus', 'sit:2', 'order:1', '@bill500']) {
+    run = cityAction(run, key);
+  }
+  assert(run.dodoQuests.items && run.bill && run.queue.length);
+  for (const player of ['guest', 'account']) {
+    const town = open('phone', player, 'dodo');
+    const otherKey = 'chinese-life:v1:' + player;
+    const story = JSON.stringify(start(32));
+    town.local.set(otherKey, story);
+    await town.init();
+    await town.save(run);
+    const fresh = pixel.restartCity(run);
+    assert.deepEqual(fresh, { ...pixel.startCity(), rev: run.rev + 1 });
+    assert.equal(pixel.playCity(fresh, run.rev, 'sleep'), fresh);
+    await town.save(fresh);
+    assert.equal(town.local.get(otherKey), story);
+    if (player === 'guest') assert.equal(dodo.save, null);
+    const reopened = open(player === 'guest' ? 'phone' : 'laptop', player, 'dodo');
+    await reopened.init();
+    assert.deepEqual(reopened.screen.game, fresh);
+    assert(cityAction(reopened.screen.game, 'dodo:accept:items:263:310').dodoQuests.items);
+  }
 });
 
 test('Existing journey moves to the account and resumes on another device, guests remain local', async t => {

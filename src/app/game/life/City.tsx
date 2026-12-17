@@ -5,7 +5,7 @@ import { cityArea, crossings, doors, nearby } from './cityMotion';
 import { cityCommands } from '../thanh-pho-dodo/cityGame';
 import { QuestBoard, QuestGiver, QuestTracker } from '../thanh-pho-dodo/DodoBoard';
 import { meetingPoint, nearDodo, people, quest, questIds } from '../thanh-pho-dodo/quests';
-import { clock, level, money, word, type Game } from './model';
+import { clock, level, levels, money, word, type Game } from './model';
 import { locations, place } from './travel';
 import { useMapWalk } from './useMapWalk';
 import { WalkView, perc } from './WalkView';
@@ -370,7 +370,10 @@ export function City({ g, initial, paused, muted, toggle, say, send, close, menu
               {name(selected, owner).pinyin} · {name(selected, owner).vi}
             </button>
             {lv < locations[selected][3] && (
-              <p>Bạn có thể đi tới đây. Mở cửa ở cấp {locations[selected][3]}.</p>
+              <p>
+                Bạn có thể đi tới đây. Cần thêm {(levels[locations[selected][3] - 1] - g.xp).toLocaleString('vi-VN')} XP
+                {' '}để vào ở cấp {locations[selected][3]}.
+              </p>
             )}
             <div className={c.choices}>
               <button type="button" onClick={() => travel(selected)}>

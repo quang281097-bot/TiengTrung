@@ -176,7 +176,7 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
             <small>{pending ? 'Cất đồ · ' + pending + ' loại' : 'Xem nguyên liệu'}</small>
           </button>
         )}
-        {!sub && home && !g.today.shopping && (
+        {!sub && home && menu.some(cmd => cmd.key.startsWith('plan:')) && (
           <button type="button" onClick={() => setView('recipes')}>Lập danh sách<small>Đi siêu thị</small></button>
         )}
         {actions.map(cmd => (

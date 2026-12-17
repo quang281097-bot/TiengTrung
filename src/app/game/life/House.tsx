@@ -45,7 +45,7 @@ const Objects = memo(function Objects({
 }: {
   select: (choice: Choice) => void;
   selected?: HomeItem;
-  door?: () => void;
+  door: () => void;
 }) {
   return (
     <>
@@ -68,11 +68,9 @@ const Objects = memo(function Objects({
           );
         }),
       )}
-      {door && (
-        <button type="button" className={h.door} onClick={door}>
-          <Icon name="arrow-left" size={16} /> <b lang="zh-CN">出门</b> Ra phố
-        </button>
-      )}
+      <button type="button" className={h.door} onClick={door}>
+        <Icon name="arrow-left" size={16} /> <b lang="zh-CN">出门</b> Ra phố
+      </button>
     </>
   );
 });
@@ -261,10 +259,7 @@ export function House({
   }
   function interact() {
     if (!idle || paused) return;
-    if (atExit) {
-      if (level(g) >= 2) navigate('street');
-      return;
-    }
+    if (atExit) return navigate('street');
     if (arrived) {
       say(arrived.item.phrase);
       return;
@@ -285,11 +280,10 @@ export function House({
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   });
-  const canLeave = level(g) >= 2;
   const action =
     idle &&
     !arrived &&
-    (atExit ? { text: '出门', vi: canLeave ? 'Ra phố' : 'Cấp 2' } : near?.items[0].phrase);
+    (atExit ? { text: '出门', vi: 'Ra phố' } : near?.items[0].phrase);
   const target =
     goal &&
     (goal === doorstep
@@ -306,11 +300,7 @@ export function House({
       paused={paused}
       overview={overview}
       walkTo={travel}
-      scenery={
-        <>
-          <Objects select={inspect} selected={arrived?.item} door={canLeave ? exit : undefined} />
-        </>
-      }
+      scenery={<Objects select={inspect} selected={arrived?.item} door={exit} />}
     >
       <header className={c.hud}>
         <button type="button" className={c.profile} onClick={overview} aria-label="Xem các phòng">
@@ -385,7 +375,7 @@ export function House({
       )}
       <nav className={c.actions} aria-label="Di chuyển trong nhà">
         {action && (
-          <button type="button" className={c.enter} disabled={atExit && !canLeave} onClick={interact}>
+          <button type="button" className={c.enter} onClick={interact}>
             <span lang="zh-CN">{action.text}</span>
             <b>{action.vi}</b>
             <kbd>E</kbd>
@@ -424,10 +414,9 @@ export function House({
         </div>
         <p>Chọn phòng để Tiểu Tuyết tự đi tới.</p>
         <div className={c.choices}>
-            <button type="button" disabled={!canLeave} onClick={exit}>
-              {canLeave ? (atExit ? 'Ra phố' : 'Đi đến cửa ra phố') : 'Ra phố từ cấp 2'}
-            </button>
-
+          <button type="button" onClick={exit}>
+            {atExit ? 'Ra phố' : 'Đi đến cửa ra phố'}
+          </button>
           <button type="button" aria-expanded={showWords} onClick={() => setShowWords(!showWords)}>
             Đồ vật trong nhà
           </button>

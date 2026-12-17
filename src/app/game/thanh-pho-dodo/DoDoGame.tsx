@@ -10,7 +10,7 @@ import { foyer, homeRooms } from '../life/homeMotion';
 import { useGameSession } from '../life/useGameSession';
 import shared from '../life/Campaign.module.css';
 import { CityMenu } from './CityMenu';
-import { cityCommands, playCity, resumeCity, startCity } from './cityGame';
+import { cityCommands, playCity, restartCity, resumeCity, startCity } from './cityGame';
 import { PixelActivity } from './PixelActivity';
 import s from './Pixel.module.css';
 
@@ -21,7 +21,7 @@ export default function DoDoGame({ player }: { player: string }) {
   const {
     saved, g, visible, menu, panel, setPanel, view, setView, step, hidden, animation,
     elapsed, muted, activeKey, toggleSound, stop, say, sync, warnings, conflict,
-    line, open, back, show, send,
+    line, open, restart, back, show, send,
   } = session;
   const position = useRef(foyer);
   const speak = (p: Phrase) => muted ? toggleSound(p) : say(p);
@@ -38,6 +38,10 @@ export default function DoDoGame({ player }: { player: string }) {
         warnings={warnings}
         muted={muted}
         toggle={toggle}
+        restart={() => {
+          position.current = foyer;
+          restart(restartCity(saved), 'map');
+        }}
         play={(initial) => {
           position.current = saved.day > 1 && saved.time < 420 ? homeRooms.bedroom : foyer;
           open(undefined, initial);

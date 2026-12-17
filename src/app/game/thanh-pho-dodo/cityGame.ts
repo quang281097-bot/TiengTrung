@@ -20,9 +20,13 @@ export const cafeMenu: [string, number][] = [
 export function startCity() {
   const g = profile(21);
   g.time = 500;
-  g.xp = 5500;
   g.unlocked = [];
   return g;
+}
+
+export function restartCity(previous: Game): Game {
+  // Invalidate any pending input from the previous run, even on its first day.
+  return { ...startCity(), rev: previous.rev + 1 };
 }
 
 export function resumeCity(saved: Game): Game {
