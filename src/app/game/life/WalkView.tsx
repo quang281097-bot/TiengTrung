@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
-import { clamp, mapSize as town, type Point } from './walkMap';
+import { homeSpriteSize } from './homeMotion';
+import { clamp, mapSize as town, type Point, type Rect } from './walkMap';
 import type { useMapWalk } from './useMapWalk';
 import c from './City.module.css';
 
@@ -14,7 +15,7 @@ export const perc = (p: Point) => ({
 export function WalkView({
   walk,
   house = false,
-  inspecting = false,
+  inspecting,
   night,
   weather,
   paused,
@@ -25,7 +26,7 @@ export function WalkView({
 }: {
   walk: ReturnType<typeof useMapWalk>;
   house?: boolean;
-  inspecting?: boolean;
+  inspecting?: Rect;
   night: boolean;
   weather?: number;
   paused: boolean;
@@ -39,13 +40,23 @@ export function WalkView({
   const goal = route.at(-1);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [zoom, setZoom] = useState(1);
+  // At a station face the item, regardless of the last turn on the way there.
+  const dx = inspecting ? (inspecting[0] + inspecting[2]) / 2 - p.x : 0;
+  const dy = inspecting ? (inspecting[1] + inspecting[3]) / 2 - p.y : 0;
+  const facing = inspecting ? (Math.abs(dx) > 48 ? 1 : dy > 0 ? 2 : 0) : row;
+  const frame = house ? Math.max(size.w / 1280, size.h / 920) : Math.max(size.w / 850, size.h / 680);
+  // Allow space on both sides for the player and the highlighted object at high zoom.
+  const fit = inspecting ? size.w / (Math.abs(dx) + 112) : Infinity;
   const scale = Math.max(
     size.w / town.width,
     size.h / (town.height + 75),
-    Math.min(2.2, house ? Math.max(size.w / 1050, size.h / 770) : Math.max(size.w / 850, size.h / 680)) *
-      zoom,
+    Math.min(Math.min(2.2, frame) * zoom, fit),
   );
-  const cameraX = clamp(p.x * scale - size.w * 0.5, 0, Math.max(0, town.width * scale - size.w));
+  // Pan only as far as needed to keep the inspected item beside the player on narrow screens.
+  const half = size.w / 2;
+  const margin = Math.min(92, half - Math.abs(dx) * scale / 2);
+  const pan = Math.sign(dx) * Math.max(0, Math.abs(dx) * scale + margin - half);
+  const cameraX = clamp(p.x * scale + pan - half, 0, Math.max(0, town.width * scale - size.w));
   // Leave enough room to see the player above the touch controls at the southern edge.
   const maxY =
     Math.max(
@@ -72,7 +83,7 @@ export function WalkView({
       aria-label={house ? 'Nhà của Tiểu Tuyết' : 'Thành phố DoDo'}
       data-night={night}
       data-house={house}
-      data-inspecting={inspecting}
+      data-inspecting={inspecting !== undefined}
     >
       <div
         className={c.world}
@@ -101,10 +112,10 @@ export function WalkView({
           aria-label="Tiểu Tuyết"
           className={c.hero}
           data-walking={walking}
-          data-left={row === 1 && flip}
-          style={at(p)}
+          data-left={facing === 1 && (inspecting ? dx < 0 : flip)}
+          style={{ ...at(p), width: house ? homeSpriteSize : undefined }}
         >
-          <i style={{ backgroundPositionY: [0, 48, 98.5][row] + '%' }} />
+          <i style={{ backgroundPositionY: [0, 48, 98.5][facing] + '%' }} />
         </div>
       </div>
       <aside

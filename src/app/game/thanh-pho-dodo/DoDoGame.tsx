@@ -61,7 +61,7 @@ export default function DoDoGame({ player }: { player: string }) {
             setView(!entering && view === 'shopping:market' ? 'shopping' : '');
           }}
           send={(key) => {
-            position.current = foyer;
+            if (!key.startsWith('dodo:')) position.current = foyer;
             send(key);
           }}
         />

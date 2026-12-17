@@ -5,7 +5,8 @@ import { jobs } from './career';
 import { gate, promotion } from './business';
 import { commands } from './engine';
 import { rooms } from './home';
-import { cost, recipe } from './kitchen';
+import { bagFood, cost, recipe } from './kitchen';
+import { Fridge } from './Fridge';
 import { level, money, skill, word, type Game } from './model';
 import { spending } from './payment';
 import { place } from './travel';
@@ -55,6 +56,20 @@ export function Hub({
     shop = g.at === 'market',
     tea = g.at === 'tea',
     list = Object.keys(g.list).length > 0;
+  const pending = bagFood(g).length;
+  if (home && view === 'fridge') {
+    return (
+      <section className={css.panel}>
+        <div className={css.heading}>
+          <h2>Tủ lạnh</h2>
+          <button type="button" onClick={() => setView('')}>
+            <Icon name="arrow-left" /> Về nhà
+          </button>
+        </div>
+        <Fridge g={g} menu={menu} say={say} send={send} />
+      </section>
+    );
+  }
   if (tea && g.teaTable && view === 'drinks') {
     return (
       <TeaMenu
@@ -130,7 +145,7 @@ export function Hub({
               </button>
             </>
           ) : (
-            <p>Đã có đủ nguyên liệu trong tủ lạnh.</p>
+            <p>Đã có đủ nguyên liệu để nấu.</p>
           )}
           <button type="button" onClick={() => setView('')}>
             Về nhà
@@ -141,6 +156,7 @@ export function Hub({
         <>
           <p>Tủ lạnh · Bếp K{skill(g.cooking)}</p>
           <Inventory items={g.fridge} say={say} />
+          {pending > 0 && <button type="button" onClick={() => setView('fridge')}>Cất đồ trong túi đi chợ · {pending} loại</button>}
           <p>Giá bên dưới chỉ tính những thứ còn thiếu.</p>
         </>
       )}
@@ -200,6 +216,9 @@ export function Hub({
       <div className={css.options}>
         {!view && home && (
           <>
+            <button type="button" onClick={() => setView('fridge')}>
+              Tủ lạnh<small>{pending ? 'Cất đồ · ' + pending + ' loại' : 'Xem nguyên liệu'}</small>
+            </button>
             <button type="button" onClick={() => show('Khám phá')}>
               Khám phá nhà<small>Chạm đồ vật để nghe</small>
             </button>

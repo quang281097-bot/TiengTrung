@@ -21,9 +21,32 @@ export function Product({ name }: { name: string }) {
             ? 4
             : dishes.slice(0, 14).findIndex((d) => d[1].split('|')[0] === name);
   if (dish >= 0) return <i className={css.dish} style={tile(dish, 4, 4)} />;
+  const meal = dishes.findIndex((d, i) => i >= 16 && d[1].split('|')[0] === name);
+  if (meal >= 16)
+    return (
+      <i
+        className={css.dish}
+        style={{
+          ...tile(meal - 16, 3, 3),
+          backgroundImage: "url('/game/market-dishes.webp')",
+          backgroundSize: '300% 300%',
+        }}
+      />
+    );
   const fruit = fruits.find((f) => f.text === name);
   if (fruit) return <i className={css.fruit} style={tile(fruit.tile, 3, 2)} />;
   const index = goods[name]?.tile;
+  if (goods[name]?.fresh >= 0)
+    return (
+      <i
+        className={css.goods}
+        style={{
+          ...tile(goods[name].fresh, 5, 5),
+          backgroundImage: "url('/game/market-fresh.webp')",
+          backgroundSize: '500% 500%',
+        }}
+      />
+    );
   if (index < 16) return <i className={css.goods} style={tile(index, 4, 4)} />;
   if (goods[name]?.extra >= 0) return <i className={css.extraGoods} style={tile(goods[name].extra, 4, 4)} />;
   if (goods[name]?.pantry >= 0) return <i className={css.pantry} style={tile(goods[name].pantry, 5, 4)} />;

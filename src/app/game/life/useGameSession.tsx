@@ -65,8 +65,11 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     if (next !== g) keep(next);
   };
 
+  const migration = useRef<Game>();
   const loadSave = useRef((game: Game) => setSaved(game));
-  loadSave.current = (game) => {
+  loadSave.current = (raw) => {
+    const game = restore ? restore(raw) : raw;
+    migration.current = game === raw ? undefined : game;
     setSaved(game);
     onLoad?.(game);
     if (trial) return;
@@ -83,7 +86,7 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
 
   useEffect(() => {
     visit.current ||= newId();
-    const store = createProgress(player, visit.current, game => loadSave.current(restore ? restore(game) : game), setSync, gameId);
+    const store = createProgress(player, visit.current, game => loadSave.current(game), setSync, gameId);
     progress.current = store;
     void store.init();
     const refresh = () => void store.refresh();
@@ -117,7 +120,15 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
       window.removeEventListener('online', refresh);
       document.removeEventListener('visibilitychange', onHide);
     };
-  }, [gameId, player, restore]);
+  }, [gameId, player]);
+
+  // Wait for the server's revision before persisting a cleaned save. If there
+  // is a conflict, let the player resolve it before writing anything.
+  useEffect(() => {
+    if (migration.current !== saved || !['guest', 'synced'].includes(sync.status)) return;
+    migration.current = undefined;
+    void progress.current?.save(saved);
+  }, [saved, sync.status]);
   useEffect(() => {
     // Also release the timer if a browser voice never signals completion.
     if (!activeKey) return;
@@ -177,11 +188,15 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     const next = advance(g, g.rev, key, elapsed, !practice);
     if (next === g) return;
     keep(next);
-    if (key === '@hint' || key.startsWith('@bill') || key === '@clear') return;
+    if (gameId === 'dodo' && key.startsWith('dodo:')) {
+      if (key.startsWith('dodo:claim:')) chime('reward');
+      return;
+    }
+    if (key === '@hint' || key.startsWith('@bill') || key === '@clear' || key.startsWith('stow:')) return;
     const activity = key.startsWith('plan:') ? 'shopping' : key.startsWith('sit:') ? 'drinks' : '';
     setView(activity);
     setElapsed(elapsedTime(next));
-    if (!current || key === '@leave') {
+    if (!current || key === '@leave' || key === '@shelf') {
       stop();
       return;
     }

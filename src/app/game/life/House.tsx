@@ -1,8 +1,11 @@
 import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { canHaveBreakfast, cityCommands } from '../thanh-pho-dodo/cityGame';
+import { quest } from '../thanh-pho-dodo/quests';
 import type { Phrase } from '../story';
 import { clock, level, type Game } from './model';
+import { bagFood } from './kitchen';
+import { Product } from './Product';
 import {
   closestStation,
   doorstep,
@@ -31,7 +34,7 @@ type Props = {
   menu: () => void;
   say: (p: Phrase) => void;
   send: (key: string) => void;
-  navigate: (where: 'street' | 'activities' | 'recipes' | 'words') => void;
+  navigate: (where: 'street' | 'activities' | 'recipes' | 'fridge' | 'words') => void;
   warnings: ReactNode;
 };
 
@@ -160,6 +163,11 @@ function ItemCard({
             {action.disabled || action.label}
           </button>
         )}
+        {phrase.text === '冰箱' && (
+          <button type="button" className={h.do} onClick={() => navigate('fridge')}>
+            Mở tủ lạnh
+          </button>
+        )}
         {phrase.text === '冰箱' && !g.today.shopping && level(g) >= 3 && (
           <button type="button" className={h.do} onClick={() => navigate('recipes')}>
             Lập danh sách
@@ -201,6 +209,13 @@ export function House({
   const atlas = useRef<HTMLDialogElement>(null);
   const arrived = idle && choice && distance(p, choice.station) < 1 ? choice : undefined;
   const [showWords, setShowWords] = useState(false);
+  const food = bagFood(g);
+  const task = g.dodoQuests?.items && quest(g, 'items');
+  const itemName = arrived?.item.phrase.text;
+  const needsItem = task?.status === 'active' && task.targets.some(t => !t.done && t.key === itemName);
+  useEffect(() => {
+    if (!paused && needsItem && itemName) send('dodo:find:items:' + itemName);
+  }, [paused, needsItem, itemName, send]);
 
   // Record only a local walking position. Progress is stored at activity boundaries.
   useEffect(() => {
@@ -285,7 +300,7 @@ export function House({
   return (
     <WalkView
       house
-      inspecting={!!arrived}
+      inspecting={arrived?.item.box}
       night={g.time >= 1140}
       walk={walk}
       paused={paused}
@@ -319,8 +334,32 @@ export function House({
         <button aria-label="Về menu" type="button" onClick={menu}>
           <Icon name="menu" />
         </button>
+        {(food.length > 0 || g.today.shopping) && (
+          <button type="button" className={h.delivery} onClick={() => navigate('fridge')}>
+            {food.length ? (
+              <>
+                <Product name={food[0]} />
+                <span>Túi đi chợ · {food.length} loại<small>Cất vào tủ lạnh</small></span>
+              </>
+            ) : (
+              <><Icon name="layers" size={17} /> Tủ lạnh</>
+            )}
+          </button>
+        )}
       </header>
       {warnings && <div className={c.warnings}>{warnings}</div>}
+      {task && (task.status === 'active' || task.status === 'ready') && (
+        <button type="button" className={h.quest}
+          onClick={() => {
+            if (task.status === 'ready') return exit();
+            overview();
+            setShowWords(true);
+          }}>
+          <b>Dodo · {task.found}/{task.targets.length}</b>
+          {task.status === 'ready' ? 'Ra phố nhận thưởng' :
+            task.targets.filter(t => !t.done).map(t => <span lang="zh-CN" key={t.key}>{t.key}</span>)}
+        </button>
+      )}
       {arrived ? (
         <ItemCard
           g={g}
@@ -346,21 +385,20 @@ export function House({
       )}
       <nav className={c.actions} aria-label="Di chuyển trong nhà">
         {action && (
-            <button type="button" className={c.enter} disabled={atExit && !canLeave} onClick={interact}>
-              <span lang="zh-CN">{action.text}</span>
-              <b>{action.vi}</b>
-              <kbd>E</kbd>
-            </button>
+          <button type="button" className={c.enter} disabled={atExit && !canLeave} onClick={interact}>
+            <span lang="zh-CN">{action.text}</span>
+            <b>{action.vi}</b>
+            <kbd>E</kbd>
+          </button>
         )}
         <button type="button" onClick={overview}>
           <Icon name="target" />
           Các phòng
         </button>
-          <button type="button" onClick={() => navigate('activities')}>
-            <Icon name="home" />
-            Việc ở nhà
-          </button>
-
+        <button type="button" onClick={() => navigate('activities')}>
+          <Icon name="home" />
+          Việc ở nhà
+        </button>
       </nav>
       <dialog ref={atlas} className={c.atlas} aria-label="Sơ đồ nhà" onClose={() => setShowWords(false)}>
         <header>

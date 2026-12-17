@@ -13,7 +13,7 @@ import {
 import { finishShift, jobs, prepareDrink, shift, wages } from './career';
 import { changeDue, complain, fillTicket, guestCount } from './counter';
 import { morning, sleep } from './home';
-import { cook, cost, dishes, eat, missing, plan, recipe, selectGrocery, shop } from './kitchen';
+import { changeCart, cook, cost, dishes, eat, missing, plan, recipe, selectGrocery, shop, storageCommands } from './kitchen';
 import { miss, reward, vocabularyQuiz } from './learning';
 import {
   addTime,
@@ -86,6 +86,7 @@ export function commands(g: Game): Command[] {
       '休息 · 30 phút',
     );
   if (g.at === 'home') {
+    result.push(...storageCommands(g));
     if (!d.shopping) {
       add('plan:-1', 'Tìm 3 loại quả', (p) => plan(p, -1), '水果 · Nghe và tìm', lock(3));
       add('plan:-2', 'Mua 4 món ở 4 quầy', (p) => plan(p, -2), '购物 · Tự tìm quầy', lock(3));
@@ -351,6 +352,8 @@ function advance(state: Game, rev: number, input: string, activeTime: number, ti
   g.rev++;
   g.feedback = '';
   if (!s) {
+    if (input.startsWith('cart:'))
+      return changeCart(g, input.slice(5), (price) => charge(g, 'groceries', price, '购物')) ? g : state;
     if (input.startsWith('enter:')) {
       const [, dest, x, y] = input.split(':');
       return enterOnFoot(g, dest, { x: Number(x), y: Number(y) }) ? g : state;

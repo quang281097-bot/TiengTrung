@@ -110,6 +110,8 @@ export type Step = {
   drink?: Drink;
   customer?: number;
   resume?: ReturnType<typeof attempt>;
+  retryOrder?: Step;
+  reviewed?: string[];
   register?: { total: number; paid: number };
   shelf?: number;
   spots?: boolean;
@@ -140,12 +142,13 @@ export type Route = {
   boarded: boolean;
 };
 export type Bill = {
-  purpose: 'groceries' | 'ticket' | 'food' | 'tea';
+  purpose: 'groceries' | 'ticket' | 'food' | 'tea' | 'cafe';
   price: number;
   tray: Counts;
   offered: number;
   item: string;
 };
+export type QuestId = 'items' | 'neighbors' | 'places';
 export type Game = {
   version: 1;
   rev: number;
@@ -153,6 +156,7 @@ export type Game = {
   time: number;
   at: string;
   teaTable?: (typeof teaTables)[number];
+  cafeTable?: (typeof teaTables)[number];
   weather: number;
   seed: number;
   xp: number;
@@ -205,6 +209,7 @@ export type Game = {
   unlocked: number[];
   favorite?: string;
   metDay?: number;
+  dodoQuests?: Partial<Record<QuestId, { day: number; found: string[]; claimed?: number }>>;
 };
 export type Command = {
   key: string;
@@ -257,6 +262,7 @@ export function daily() {
     meeting: false,
     invited: false,
     tea: '',
+    coffee: '',
     consumed: [] as string[],
     meal: '',
     preference: '',

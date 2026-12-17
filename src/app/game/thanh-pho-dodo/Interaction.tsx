@@ -1,8 +1,9 @@
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
-import { CashTray } from '../life/Challenge';
+import { CashTray } from '../life/CashTray';
 import { limit, word } from '../life/model';
 import { Product } from '../life/Product';
+import { CafeItem } from './CafeArt';
 import type { useGameSession } from '../life/useGameSession';
 import s from './Pixel.module.css';
 
@@ -54,7 +55,9 @@ export function Interaction({ session, speak }: Props) {
         <div className={s.options}>
           {item.choices.map(choice => (
             <button type="button" key={choice.text} disabled={busy} onClick={() => send(choice.text)}>
-              {!quiz && item.type === 'order' && <Product name={choice.text.split('，')[0]} />}
+              {!quiz && item.type === 'order' && (g.at === 'cafe'
+                ? <CafeItem name={choice.text.split('，')[0]} />
+                : <Product name={choice.text.split('，')[0]} />)}
               <b lang="zh-CN">{choice.text}</b>
               {!quiz && <small>{choice.vi}</small>}
             </button>

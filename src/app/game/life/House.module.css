@@ -1,4 +1,15 @@
 /* Locations live on the background, cards and controls stay in screen space. */
+button.delivery {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+  text-align: left;
+}
+.delivery i { width: 32px; }
+.delivery small { display: block; color: #236048; font-size: 13px; }
+
 .object {
   position: absolute;
   border-radius: 10px;
@@ -168,6 +179,33 @@ button.door {
 }
 .list .chips {
   margin-top: 5px;
+}
+button.quest {
+  position: absolute;
+  top: calc(86px + env(safe-area-inset-top));
+  left: 17px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  padding: 7px 9px;
+  border: 1.5px solid #ffdc80;
+  background: #442723ee;
+  color: #fff7da;
+  border-radius: 10px;
+  box-shadow: 0 3px #482615;
+  z-index: 4;
+}
+.quest b { color: #ffdb7f; }
+header:has(.delivery) ~ .quest { top: calc(143px + env(safe-area-inset-top)); }
+@media (max-width: 740px), (max-height: 540px) {
+  button.quest {
+    left: 8px;
+    top: calc(63px + env(safe-area-inset-top));
+    gap: 5px;
+    font-size: 12px;
+  }
+  header:has(.delivery) ~ .quest { top: calc(117px + env(safe-area-inset-top)); }
 }
 .card[data-dining='true'] {
   bottom: auto;

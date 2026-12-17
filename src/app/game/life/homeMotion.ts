@@ -2,6 +2,9 @@ import { rooms } from './rooms';
 import { word } from './model';
 import { distance, mapSize, walkableArea, type Point, type Rect } from './walkMap';
 
+// A standing pose fills about 85% of its frame. The fridge is 198 map pixels tall.
+export const homeSpriteSize = 206;
+
 // Walkable floor in home.webp. The gaps in the central walls connect all four rooms.
 export const houseArea = walkableArea(mapSize, [
   // Bedroom, and the passage past the wardrobe
@@ -48,7 +51,7 @@ export const homeRooms = {
   bedroom: { phrase: word('卧室|Phòng ngủ'), x: 423, y: 355 },
   bathroom: { phrase: word('卫生间|Phòng tắm'), x: 1058, y: 359 },
   living: { phrase: word('客厅|Phòng khách'), x: 566, y: 813 },
-  kitchen: { phrase: word('厨房|Nhà bếp'), x: 981, y: 822 },
+  kitchen: { phrase: word('厨房|Nhà bếp'), x: 1012, y: 879 },
 };
 export type HomeRoom = keyof typeof homeRooms;
 export const roomIds = Object.keys(homeRooms) as HomeRoom[];
@@ -71,47 +74,47 @@ function station(room: HomeRoom, x: number, y: number, ...items: [number | strin
   };
 }
 export const furniture = [
-  station('bedroom', 269, 390, [0, [43, 105, 251, 357]], [1, [56, 134, 243, 187]], [2, [48, 203, 245, 286]]),
-  station('bedroom', 323, 290, [3, [302, 148, 354, 209]], [8, [252, 87, 323, 194]]),
-  station('bedroom', 447, 261, [4, [366, 30, 530, 191]], [5, [515, 30, 565, 208]], [5, [337, 29, 379, 168]]),
-  station('bedroom', 642, 311, [6, [576, 59, 731, 278]]),
-  station('bedroom', 212, 416, [7, [181, 350, 246, 397]]),
+  station('bedroom', 305, 400, [0, [43, 105, 251, 357]], [1, [56, 134, 243, 187]], [2, [48, 203, 245, 286]]),
+  station('bedroom', 404, 330, [3, [302, 148, 354, 209]], [8, [252, 87, 323, 194]]),
+  station('bedroom', 447, 399, [4, [366, 30, 530, 191]], [5, [515, 30, 565, 208]], [5, [337, 29, 379, 168]]),
+  station('bedroom', 528, 355, [6, [576, 59, 731, 278]]),
+  station('bedroom', 292, 426, [7, [181, 350, 246, 397]]),
   station(
     'bathroom',
-    992,
-    303,
+    1146,
+    385,
     [4, [909, 147, 1099, 273]],
     [3, [936, 31, 1085, 145]],
     [0, [911, 112, 962, 190]],
     [1, [1045, 148, 1097, 196]],
   ),
-  station('bathroom', 1193, 272, [2, [1144, 61, 1267, 176]]),
-  station('bathroom', 1264, 314, [8, [1290, 183, 1499, 352]], [9, [1382, 38, 1500, 143]]),
+  station('bathroom', 1193, 371, [2, [1144, 61, 1267, 176]]),
+  station('bathroom', 1242, 354, [8, [1290, 183, 1499, 352]], [9, [1382, 38, 1500, 143]]),
   station(
     'bathroom',
-    1268,
-    251,
+    1258,
+    287,
     [5, [1309, 129, 1346, 192]],
     [6, [1346, 128, 1375, 192]],
     [7, [1375, 124, 1405, 192]],
     [10, [1405, 143, 1450, 195]],
   ),
   station('living', 253, 795, [0, [30, 615, 202, 898]]),
-  station('living', 259, 707, [5, [68, 503, 246, 617]]),
-  station('living', 496, 713, [1, [379, 523, 571, 693]]),
+  station('living', 292, 700, [5, [68, 503, 246, 617]]),
+  station('living', 621, 713, [1, [379, 523, 571, 693]]),
   station(
     'living',
-    423,
-    878,
+    538,
+    809,
     [2, [317, 728, 485, 849]],
     [4, [418, 730, 478, 799]],
     [5, [336, 733, 413, 796]],
   ),
-  station('living', 346, 714, [6, [313, 622, 375, 697]]),
-  station('kitchen', 898, 673, [0, [943, 508, 1042, 711]]),
-  station('kitchen', 1145, 738, [9, [1097, 542, 1216, 695]]),
-  station('kitchen', 1252, 732, [8, [1224, 579, 1365, 700]], [1, [1236, 545, 1317, 609]]),
-  station('kitchen', 1372, 753, [7, [1375, 579, 1506, 661]], [6, [1437, 589, 1505, 650]]),
+  station('living', 265, 724, [6, [313, 622, 375, 697]]),
+  station('kitchen', 895, 746, [0, [943, 508, 1042, 711]]),
+  station('kitchen', 1051, 754, [9, [1097, 542, 1216, 695]]),
+  station('kitchen', 1176, 744, [8, [1224, 579, 1365, 700]], [1, [1236, 545, 1317, 609]]),
+  station('kitchen', 1325, 737, [7, [1375, 579, 1506, 661]], [6, [1437, 589, 1505, 650]]),
   station(
     'kitchen',
     1210,
@@ -121,8 +124,8 @@ export const furniture = [
     [4, [1167, 830, 1224, 891]],
     [5, [1300, 815, 1356, 890]],
   ),
-  station('kitchen', 1045, 908, [rooms.living![3], [1071, 780, 1150, 937]]),
-  station('kitchen', 1466, 905, [rooms.living![3], [1356, 776, 1431, 935]]),
+  station('kitchen', 1022, 908, [rooms.living![3], [1071, 780, 1150, 937]]),
+  station('kitchen', 1478, 905, [rooms.living![3], [1356, 776, 1431, 935]]),
 ];
 export type Furniture = (typeof furniture)[number];
 export type HomeItem = Furniture['items'][number];

@@ -89,9 +89,11 @@
     linear-gradient(#4c211a65, #301b1bee),
     repeating-linear-gradient(#713d2a 0 3px, #99552f 3px 6px, #86452b 6px 32px);
 }
-.city[data-house='true'] .hero {
-  width: 114px;
-  height: 114px;
+.city[data-house='true'] .hero::before {
+  left: 29%;
+  width: 42%;
+  height: 12%;
+  bottom: 2%;
 }
 .city[data-house='true'] .profile {
   padding: 5px 11px 5px 6px;
@@ -185,7 +187,8 @@
 }
 .hero {
   width: 76px;
-  height: 76px;
+  height: auto;
+  aspect-ratio: 1;
   z-index: 3;
   pointer-events: none;
   transform: translate(-50%, -92%);
@@ -343,6 +346,12 @@
   padding: 0 4px 1px;
   font-size: 10px;
   box-shadow: 0 1px #37190d;
+}
+.npc span[data-goal='true'] {
+  background: #ffdc68;
+  color: #824310;
+  font-size: 16px;
+  border: 2px solid #673919;
 }
 .hero > i {
   background: url('/game/nhat-tuyet-street.webp') no-repeat 35.36% 0 / 400% 300%;

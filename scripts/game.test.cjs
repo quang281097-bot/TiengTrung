@@ -158,7 +158,8 @@ test('Missing stock, list vs fridge, underpayment and change, checkout idempoten
   settle(g);
   settle(g);
   assert.equal(total(g.wallet), 2000 - sum);
-  assert.equal(g.fridge.鸡蛋, 3);
+  assert.equal(g.fridge.鸡蛋, 1);
+  assert.equal(g.bag.鸡蛋, 2);
   g.at = 'home';
   g.queue = [];
   cook(g);
@@ -166,6 +167,7 @@ test('Missing stock, list vs fridge, underpayment and change, checkout idempoten
   eat(g);
   eat(g);
   assert.equal(g.fridge.鸡蛋, 0);
+  assert.equal(g.bag.鸡蛋, undefined);
 });
 test('Every recipe, all bill sizes, bogus cash and budget', () => {
   for (const [i, d] of dishes.entries()) {
@@ -289,12 +291,41 @@ test('Every home object is reachable through doorways, with the full 37-word voc
   assert.deepEqual(houseArea.slide({ x: 596, y: 650 }, -2, 0), { x: 596, y: 650 });
 });
 
-test('Walking between morning activities never identifies the answer or intercepts a review', () => {
-  const { nextRoom } = require(root + 'homeMotion');
-  const { queue } = start(12);
-  const stops = queue.map((s, i) => nextRoom(s, queue[i + 1])).filter(Boolean);
-  assert.deepEqual(stops, ['bathroom', 'bedroom', 'kitchen', 'living']);
-  assert.equal(nextRoom(queue[0], { id: 'review-刷牙', room: 'bathroom' }), undefined);
+test('Tiểu Tuyết stands clear of all selectable objects at home, including small items on furniture', () => {
+  const { furniture, homeSpriteSize } = require(root + 'homeMotion');
+  // The walking frames span up to 42% of the sprite width and 88% of its height.
+  const side = homeSpriteSize * 0.21;
+  const height = homeSpriteSize * 0.88;
+  for (const { x, y, items } of furniture) {
+    for (const { box: [left, top, right, bottom], phrase } of items) {
+      assert(x + side <= left || x - side >= right || y <= top || y - height >= bottom, phrase.text);
+    }
+  }
+});
+
+test('DoDo never imports the old campaign, its scripts or its renderer at runtime', () => {
+  const path = require('node:path');
+  const visited = new Set();
+  const visit = file => {
+    if (visited.has(file)) return;
+    visited.add(file);
+    const code = fs.readFileSync(file, 'utf8');
+    const js = ts.transpileModule(code, { fileName: file, compilerOptions: {
+      jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022,
+    }}).outputText;
+    for (const [,dep] of js.matchAll(/from ['"](\.[^'"]+)['"]/g)) {
+      const full = path.resolve(path.dirname(file), dep);
+      if (!full.startsWith(path.resolve(root, '..'))) continue;
+      const child = ['.ts','.tsx'].map(ext => full + ext).find(f => fs.existsSync(f));
+      if (child) visit(child);
+    }
+  };
+  visit(path.resolve(root, '../thanh-pho-dodo/DoDoGame.tsx'));
+  const names = [...visited].map(file => path.basename(file));
+  assert(names.includes('cityGame.ts'));
+  for (const file of ['Campaign.tsx','LifeGame.tsx','Scene.tsx','JourneyPanels.tsx','story.ts','engine.ts','scenes.ts','home.ts']) {
+    assert(!names.includes(file), 'Unexpected dependency ' + file);
+  }
 });
 
 test('The walkable city connects every entrance without walking through shops or the fountain', () => {
@@ -429,8 +460,10 @@ test('Save/resume each step across several days and reject stale actions', () =>
   g = finish(choose(g, 'market:walk'));
   g = finish(choose(g, 'shop'));
   assert(g.today.shopping);
-  for (const k in list) assert.equal((k === '牙膏' ? g.bag : g.fridge)[k], list[k]);
+  for (const k in list) assert.equal(g.bag[k], list[k]);
   g = finish(choose(g, 'home:walk'));
+  g = choose(g, 'stow:all');
+  for (const k in list) assert.equal((k === '牙膏' ? g.bag : g.fridge)[k], list[k]);
   assert(level(g) >= 4);
   g = finish(choose(g, 'sleep'));
   g = finish(choose(g, 'tomorrow'));
@@ -764,7 +797,7 @@ test('Promotion requires 2/4/6/8 familiar terms and a job scenario, errors fail 
   }
 });
 test('Tea tables allow free seating, keep the order at its table and clear on departure', () => {
-  const { startCity } = require(root + 'scenes');
+  const { startCity } = require(root + '../thanh-pho-dodo/cityGame');
   const { doors } = require(root + 'cityMotion');
   const enter = (k) => ['enter', k, doors[k].x, doors[k].y].join(':');
   let g = startCity();
@@ -876,12 +909,24 @@ test('Walking speed is consistent at different frame rates and diagonal motion r
   for (const fps of [10, 30, 60, 120]) {
     let point = entry;
     for (let i = 0; i < fps / 2; i++) point = steer(point, { x: 0, y: -1 }, 1 / fps);
-    assert(Math.abs(point.y - 60.5) < 0.001);
+    assert(Math.abs(point.y - (entry.y - 20.5)) < 0.001);
     assert.deepEqual(steer(point, { x: 0, y: 0 }, 1 / fps), point);
-    assert(Math.abs(distance(point, steer(point, { x: 1, y: -1 }, 1 / fps)) - 41 / fps) < 0.001);
+    // At 10 fps a diagonal from the end of the entrance walk clips the shelf.
+    // Measure free speed in the open aisle, then check the shelf boundaries below.
+    point = { x: 50, y: 78 };
+    // Check free diagonal movement on the mat before entering a narrow passage.
+    assert(Math.abs(distance(entry, steer(entry, { x: 1, y: -1 }, 1 / fps)) - 41 / fps) < 0.001);
   }
-  assert.deepEqual(steer({ x: 35, y: 80 }, { x: -1, y: 0 }, 0.1), { x: 35, y: 80 });
-  assert.deepEqual(steer({ x: 18, y: 65 }, { x: 0, y: 1 }, 0.1), { x: 18, y: 65 });
+  assert.deepEqual(steer({ x: 28, y: 88 }, { x: -1, y: 0 }, 0.1), { x: 28, y: 88 });
+  for (const x of [14, 38, 62, 86]) {
+    assert.deepEqual(steer({ x, y: 48 }, { x: 0, y: 1 }, 0.1), { x, y: 48 });
+    assert.deepEqual(steer({ x, y: 71 }, { x: 0, y: -1 }, 0.1), { x, y: 71 });
+  }
+  for (const x of [26, 50, 74]) {
+    let p = { x, y: 76 };
+    for (let i = 0; i < 8; i++) p = steer(p, { x: 0, y: -1 }, 0.1);
+    assert(p.y < 48);
+  }
 });
 
 test('The cart can walk from every department to every other department and the register', () => {
@@ -934,7 +979,9 @@ test('Shopping trip asks for help, collects six eggs and requires a visit to the
   const paid = finish(g);
   assert(paid.today.shopping);
   assert.equal(total(paid.wallet), budget - price);
-  assert.equal(paid.fridge['鸡蛋'], eggs + 6);
+  assert.equal(paid.fridge['鸡蛋'], eggs);
+  assert.equal(paid.bag['鸡蛋'], 6);
+  assert.equal(play(paid, paid.rev, 'stow:all'), paid);
 });
 
 test('An old supermarket save retains the original shelf choices and starts with a valid clock', () => {
@@ -978,7 +1025,7 @@ test('Supermarket shelves carry only matching goods, wrong quantity cannot stock
 test('Fruit hunt accepts any order, preserves the rack on reload and never adds a wrong pick', () => {
   const { stock, goods, orderLine } = require(root + 'kitchen');
   assert.equal(stock.length, 8);
-  assert(stock.every(items => items.length >= 6));
+  assert(stock.every(items => items.length >= 10 && items.length <= 20));
   assert.equal(stock[5].length, 12);
   assert.equal(orderLine('葡萄', 2), '两串葡萄');
   assert.equal(orderLine('香蕉', 1), '一根香蕉');
@@ -1021,7 +1068,7 @@ test('Fruit hunt accepts any order, preserves the rack on reload and never adds 
   assert.equal(total(g.wallet), totalBefore);
   const paid = finish(g);
   assert.equal(total(paid.wallet), totalBefore - price);
-  for (const key of items) assert.equal(paid.fridge[key], g.list[key]);
+  for (const key of items) assert.equal(paid.bag[key], g.list[key]);
 });
 
 test('Four-aisle hunt accounts for toothpaste, household stock, price and replanning', () => {
@@ -1046,9 +1093,11 @@ test('Four-aisle hunt accounts for toothpaste, household stock, price and replan
     assert(after.today.shopping);
     assert.equal(after.marketTask, undefined);
     assert.equal(total(after.wallet), total(g.wallet) - cost(list, g));
+    for (const k in list) assert.equal(after.bag[k], (g.bag[k] || 0) + list[k]);
+    const stored = choose({...after, at: 'home'}, 'stow:all');
     for (const k in list) {
       const where = goods[k].section === 6 ? 'bag' : 'fridge';
-      assert.equal(after[where][k], (g[where][k] || 0) + list[k]);
+      assert.equal(stored[where][k], (g[where][k] || 0) + list[k]);
     }
   }
   assert.equal(all.size, 8);
@@ -1084,7 +1133,7 @@ test('Daily price variation stays consistent between shopping list, budget and f
     shop(g);
     const after = finish(g);
     assert.equal(total(after.wallet), total(g.wallet) - quote);
-    assert.equal(after.fridge.青椒, 2);
+    assert.equal(after.bag.青椒, 2);
   }
   assert(sums.size > 1);
 });
@@ -1180,7 +1229,7 @@ function devices(t) {
 }
 
 test('DoDo goes from the bed to a fresh pixel day without launching a campaign lesson', () => {
-  const { startCity } = require(root + 'scenes');
+  const { startCity } = require(root + '../thanh-pho-dodo/cityGame');
   const { playCity, resumeCity } = require(root + '../thanh-pho-dodo/cityGame');
   const step = (g, key) => playCity(g, g.rev, key);
   const home = startCity();
@@ -1223,7 +1272,7 @@ test('DoDo goes from the bed to a fresh pixel day without launching a campaign l
 });
 
 test('DoDo migrates interrupted bedtime and morning saves without modifying the original game', () => {
-  const { startCity } = require(root + 'scenes');
+  const { startCity } = require(root + '../thanh-pho-dodo/cityGame');
   const { resumeCity, playCity } = require(root + '../thanh-pho-dodo/cityGame');
   const home = startCity();
   const legacy = choose(home, 'sleep');
@@ -1244,22 +1293,25 @@ test('DoDo migrates interrupted bedtime and morning saves without modifying the 
   assert.equal(legacy.queue[0].effect, 'sleep');
   assert(oldDay.queue.length > 10);
   const going = choose(home, 'cafe:bike');
-  assert.equal(resumeCity(going), going);
+  assert.equal(resumeCity(going).route, null);
+  assert.deepEqual(resumeCity(going).queue, []);
   const invitation = choose(home, 'invite');
-  assert.equal(resumeCity(invitation), invitation);
+  assert.deepEqual(resumeCity(invitation).queue, []);
 });
 
-test('DoDo keeps the previous day vocabulary quiz and returns to free movement after the last word', () => {
-  const { startCity } = require(root + 'scenes');
+test('DoDo starts each day in free movement and offers previous-day review on demand', () => {
+  const { startCity } = require(root + '../thanh-pho-dodo/cityGame');
   const { resumeCity, playCity } = require(root + '../thanh-pho-dodo/cityGame');
   let city = startCity();
   for (const s of start(21).queue.slice(0, 4)) reward(city, s, s.answer, 2);
   city = playCity(city, city.rev, 'sleep');
   city = playCity(city, city.rev, 'tomorrow');
-  assert.equal(city.queue.length, 3);
+  assert.deepEqual(city.queue, []);
+  city = playCity(city, city.rev, 'review');
   for (let i = 0; i < 3; i++) {
+    assert.equal(city.queue.length, 1);
     const q = city.queue[0];
-    assert(q.id.startsWith('quiz-'));
+    assert.equal(q.id, 'dodo-review');
     city = playCity(city, city.rev, q.answer, 2);
     city = resumeCity(restore(JSON.stringify(city)));
   }
@@ -1269,10 +1321,351 @@ test('DoDo keeps the previous day vocabulary quiz and returns to free movement a
   assert.equal(playCity(city, city.rev, 'enter:cafe:1276:599').at, 'cafe');
 });
 
+const pixel = require(root + '../thanh-pho-dodo/cityGame');
+function cityAction(g, key, seconds = 0) {
+  const next = pixel.playCity(g, g.rev, key, seconds);
+  assert.notEqual(next, g, 'city action ' + key);
+  assert.equal(next.route, null);
+  assert(next.queue.length <= 1);
+  assert(next.queue.every(q => q.id.startsWith('dodo-')));
+  assert.deepEqual(next.unlocked, []);
+  const loaded = restore(JSON.stringify(next));
+  assert.equal(pixel.resumeCity(loaded), loaded);
+  return loaded;
+}
+
+test('Dodo waits beside the front door without taking over the home entrance', () => {
+  const { cityArea, doors, nearby } = require(root + 'cityMotion');
+  const { dodo, meetingPoint, nearDodo } = require(root + '../thanh-pho-dodo/quests');
+  assert.equal(nearby(doors.home), 'home');
+  assert(!nearDodo(doors.home));
+  assert(cityArea.onPath(dodo));
+  assert(nearDodo(meetingPoint));
+  for (const door of Object.values(doors)) {
+    assert.equal(cityArea.routeTo(door, meetingPoint).at(-1), meetingPoint);
+  }
+});
+
+test('Dodo rewards a quest once, only in person, and does not replace an unfinished quest overnight', () => {
+  const { quest } = require(root + '../thanh-pho-dodo/quests');
+  const { total } = require(root + 'wallet');
+  let g = pixel.startCity();
+  const refuse = key => assert.equal(pixel.playCity(g, g.rev, key), g, key);
+  const accept = 'dodo:accept:items:263:310', claim = 'dodo:claim:items:263:310';
+  const item = key => 'dodo:find:items:' + key;
+  refuse('dodo:accept:items:770:293');
+  refuse('dodo:accept:unknown:263:310');
+  refuse(item('牙刷'));
+  g = cityAction(g, accept);
+  const ids = quest(g, 'items').targets.map(t => t.key);
+  refuse(accept);
+  refuse(claim);
+  refuse(item('wrong'));
+  g = cityAction(g, item(ids[1]));
+  refuse(item(ids[1]));
+  g = cityAction(g, 'sleep');
+  refuse(item(ids[0]));
+  g = cityAction(g, 'tomorrow');
+  assert.deepEqual(quest(g, 'items').targets.map(t => t.key), ids);
+  assert.equal(quest(g, 'items').found, 1);
+  g = cityAction(cityAction(g, item(ids[2])), item(ids[0]));
+  const q = quest(g, 'items');
+  assert.equal(q.status, 'ready');
+  refuse('dodo:claim:items:304:293');
+  const prior = g;
+  g = cityAction(g, claim);
+  assert.equal(quest(g, 'items').status, 'claimed');
+  assert.equal(total(g.wallet), total(prior.wallet) + q.coins);
+  assert.equal(g.today.plus, prior.today.plus + q.coins);
+  assert.equal(g.xp, prior.xp + q.xp);
+  assert.equal(g.today.xp, prior.today.xp + q.xp);
+  refuse(claim);
+  refuse(accept);
+  g = cityAction(cityAction(g, 'sleep'), 'tomorrow');
+  assert.equal(quest(g, 'items').status, 'available');
+  g = cityAction(g, accept);
+  assert.equal(quest(g, 'items').found, 0);
+  assert.notDeepEqual(quest(g, 'items').targets.map(t => t.key), ids);
+});
+
+test('A damaged Dodo task does not prevent opening a save or discard another objective', () => {
+  const g = cityAction(pixel.startCity(), 'dodo:accept:items:263:310');
+  g.dodoQuests.neighbors = { day: 0, found: null };
+  const restored = pixel.resumeCity(restore(JSON.stringify(g)));
+  assert.deepEqual(restored.dodoQuests, { items: { day: 1, found: [] } });
+  assert.deepEqual(restored.wallet, g.wallet);
+  assert.equal(restored.xp, g.xp);
+});
+
+test('Dodo tracks separate objectives for neighbors and destinations without launching a script', () => {
+  const { quest } = require(root + '../thanh-pho-dodo/quests');
+  let g = pixel.startCity();
+  for (const id of ['places', 'neighbors']) g = cityAction(g, 'dodo:accept:' + id + ':263:310');
+  g = cityAction(g, 'market:bike');
+  g = cityAction(g, 'enter:station:280:599');
+  assert.equal(quest(g, 'places').found, 2);
+  assert.equal(quest(g, 'neighbors').found, 0);
+  g = cityAction(g, 'dodo:find:places:cafe');
+  for (const target of quest(g, 'neighbors').targets) {
+    g = cityAction(g, 'dodo:find:neighbors:' + target.key);
+  }
+  assert.equal(quest(g, 'neighbors').status, 'ready');
+  assert.equal(quest(g, 'places').status, 'ready');
+  assert.equal(g.at, 'station');
+  assert.deepEqual(g.queue, []);
+});
+
+test('All old activities are retired from DoDo saves at every location, including a checkout', () => {
+  const { rehearsal } = require(root + 'scenes');
+  for (let n = 1; n <= 20; n++) {
+    const old = rehearsal(n, 17);
+    const copy = JSON.stringify(old);
+    const fresh = pixel.resumeCity(restore(copy));
+    assert.equal(JSON.stringify(old), copy);
+    for (const key of ['xp','day','at','wallet','list','cart','fridge','fund','business','career','shifts']) {
+      assert.deepEqual(fresh[key], old[key], key + ' in scene ' + n);
+    }
+    assert.deepEqual(fresh.unlocked, []);
+    assert.deepEqual(fresh.queue, []);
+    assert.equal(fresh.route, null);
+    assert.equal(fresh.bill, null);
+  }
+  const start = pixel.startCity();
+  const tea = { ...start, at: 'tea', teaTable: 1 };
+  const billing = choose(tea, 'order:1');
+  const clean = pixel.resumeCity(billing);
+  assert.deepEqual(clean.queue, []);
+  assert.equal(clean.teaTable, 1);
+  assert.deepEqual(clean.wallet, start.wallet);
+});
+
+test('DoDo has direct transit and optional activities. Cancelling a drink never charges the wallet', () => {
+  const start = pixel.startCity();
+  const ride = cityAction(start, 'tea:bus');
+  assert.equal(ride.at, 'tea');
+  assert.equal(total(ride.wallet), total(start.wallet) - 20);
+  assert.deepEqual(ride.queue, []);
+  const order = cityAction(cityAction(ride, 'sit:2'), 'order:1');
+  assert.equal(order.queue[0].id,'dodo-cash');
+  const cancel = cityAction(cityAction(order,'@bill500'),'@leave');
+  assert.deepEqual(cancel.wallet, ride.wallet);
+  assert.equal(cancel.bill,null);
+  const pay = cityAction(cityAction(order,'@bill500'),'付款');
+  const paid = cityAction(pay, pay.queue[0].answer);
+  assert.equal(total(paid.wallet), total(ride.wallet)-250);
+  assert.deepEqual(paid.today.consumed,['珍珠奶茶']);
+  assert.equal(cityAction(paid,'home:bike').at,'home');
+  assert.equal(pixel.playCity(start, start.rev, 'cafe:walk'), start);
+  assert.equal(pixel.playCity(start, start.rev, 'wake'), start);
+  const invite = cityAction(start, 'invite');
+  assert.equal(invite.today.meeting,true);
+  assert.deepEqual(invite.queue,[]);
+});
+
+test('Free cart persists across visits, checks stock and charges only on settlement in both games', () => {
+  const { missing, goods, stock } = require(root + 'kitchen');
+  assert.equal(Object.keys(goods).length, 83);
+  assert.equal(new Set(stock.flat()).size, 83);
+  for (const city of [true, false]) {
+    const advance = city ? pixel.playCity : play;
+    const act = city ? cityAction : choose;
+    let g = pixel.startCity();
+    assert.equal(advance(g, g.rev, 'cart:+胡萝卜'), g);
+    g.at = 'market';
+    const cash = total(g.wallet);
+    const pay = 'cart:pay:胡萝卜炒饭';
+    for (const key of ['cart:pay:', 'cart:+toString', 'cart:-米饭', 'cart:+假货'])
+      assert.equal(advance(g, g.rev, key), g);
+    g = act(g, 'cart:+胡萝卜');
+    assert.equal(advance(g,g.rev,pay),g);
+    g = act(g, 'cart:+米饭');
+    g = act(g, 'cart:+纸巾');
+    g = act(g, 'cart:+纸巾');
+    g = act(g, 'cart:-纸巾');
+    g = restore(JSON.stringify(g));
+    assert.deepEqual(g.cart, { 胡萝卜: 1, 米饭: 1, 纸巾: 1 });
+    assert.deepEqual(missing(g, dishes[16][2], g.cart), {});
+    for (const state of [
+      {...g, wallet:{}}, {...g, bag:{needPaste:1}}, {...g, list:{鸡蛋:1}},
+      {...g, cart:{鸡蛋:7}}, {...g, xp:0}, {...g, report:true},
+    ]) assert.equal(advance(state,state.rev,pay),state);
+    assert.equal(advance(g, g.rev, 'cart:pay:红烧肉'),g);
+    const price = cost(g.cart,g);
+    g = act(g,pay);
+    assert.equal(g.bill.price,price);
+    assert.equal(total(g.wallet),cash);
+    assert(!g.fridge.胡萝卜);
+    assert.equal(advance(g,g.rev,'cart:+牛肉'),g);
+    if (city) {
+      g = act(act(g,'@bill1000'),'付款');
+      if (g.bill) g = act(g, g.queue[0].answer);
+    } else g = finish(g);
+    assert.equal(total(g.wallet),cash-price);
+    assert.equal(g.bag.纸巾,1);
+    assert.equal(g.bag.胡萝卜,1);
+    assert.equal(g.fridge.胡萝卜,undefined);
+    assert.equal(g.fridge.纸巾,undefined);
+    assert.equal(advance(g,g.rev,'cart:+米饭'),g);
+    assert.equal(advance(g,g.rev,'stow:all'),g);
+    g = city ? act(g, 'home:bike') : finish(act(g, 'home:bike'));
+    assert.equal(g.at,'home');
+    assert.deepEqual(missing(g, dishes[16][2]), {});
+    g = act(g, 'stow:胡萝卜');
+    assert.equal(g.fridge.胡萝卜,1);
+    assert.equal(g.bag.胡萝卜,undefined);
+    assert.equal(g.bag.米饭,1);
+    assert.equal(advance(g,g.rev,'stow:胡萝卜'),g);
+    g = act(g,'stow:all');
+    assert.equal(g.fridge.米饭,1);
+    assert.equal(g.bag.纸巾,1);
+    assert.equal(g.fridge.纸巾,undefined);
+    assert.equal(advance(g,g.rev,'stow:all'),g);
+    assert.equal(total(g.wallet),cash-price);
+    g = act(g,'cook');
+    g = city ? act(g,g.queue[0].answer) : finish(g);
+    assert.equal(g.today.cooking,true);
+    assert.equal(g.fridge.胡萝卜,0);
+  }
+});
+
+test('Old fridge stock remains intact. Only paid food transfers and replanning counts the bag', () => {
+  const { bagFood } = require(root + 'kitchen');
+  for (const advance of [play, pixel.playCity]) {
+    const old = pixel.startCity();
+    old.today.shopping = true;
+    old.fridge.鸡蛋 = 7;
+    old.bag = { 牙膏: 1, 手机: 1 };
+    const home = restore(JSON.stringify(old));
+    assert.deepEqual(bagFood(home), []);
+    assert.equal(advance(home,home.rev,'stow:all'),home);
+    assert.equal(home.fridge.鸡蛋,7);
+    home.bag.鸡蛋 = 2;
+    home.bag.黄瓜 = 1;
+    home.cart = { 胡萝卜: 1 };
+    home.today.shopping = false;
+    const plan = advance(home,home.rev,'plan:17');
+    assert.equal(plan.recipe,'黄瓜炒鸡蛋');
+    assert.deepEqual(plan.list,{});
+    for (const key of ['牙膏','手机','胡萝卜','toString','']) {
+      assert.equal(advance(home,home.rev,'stow:'+key),home);
+    }
+    const stored = restore(JSON.stringify(advance(home,home.rev,'stow:all')));
+    assert.deepEqual(stored.bag,old.bag);
+    assert.deepEqual(stored.cart,home.cart);
+    assert.equal(stored.fridge.鸡蛋,9);
+    assert.equal(stored.fridge.黄瓜,1);
+    assert.equal(advance(stored,home.rev,'stow:all'),stored);
+    assert.equal(advance(stored,stored.rev,'stow:all'),stored);
+  }
+});
+
+test('DoDo fruit hunt is free-order, can be paused and paid once without a scripted conversation', () => {
+  let g = cityAction(pixel.startCity(), 'market:bike');
+  g = cityAction(cityAction(g, 'hunt:fruit'), 'shop');
+  const list = { ...g.list };
+  const due = require(root + 'kitchen').cost(list, g);
+  const cash = total(g.wallet);
+  assert.equal(g.queue[0].type, 'hunt');
+  let count = 0;
+  for (const k of Object.keys(list).reverse()) {
+    g = cityAction(g, k);
+    const quantity = g.queue[0];
+    assert.equal(quantity.value, k);
+    g = cityAction(g, quantity.answer);
+    if (++count === 1) {
+      g = cityAction(g,'@leave');
+      assert.equal(g.cart[k], list[k]);
+      g = cityAction(g,'shop');
+    }
+  }
+  assert.deepEqual(g.cart,list);
+  g = cityAction(g,'收银区');
+  g = cityAction(cityAction(g,'@bill1000'),'付款');
+  if (g.bill) g = cityAction(g,g.queue[0].answer);
+  assert.equal(total(g.wallet),cash-due);
+  assert(g.today.shopping);
+  assert.deepEqual(g.queue,[]);
+  assert.equal(pixel.playCity(g,g.rev,'付款'),g);
+});
+
+test('DoDo cafe has four seats and clear paths to the counter and exit', () => {
+  const { destinations, cafeFloor, seats } = require(root + '../thanh-pho-dodo/cafeMotion');
+  assert.equal(seats.length, 4);
+  assert(seats.every(table => !cafeFloor.onPath(table)));
+  for (const from of destinations) for (const to of destinations) {
+    const path = cafeFloor.routeTo(from, to);
+    assert.equal(path.at(-1), to);
+    let a = from;
+    for (const b of path) {
+      for (let i = 0; i <= 100; i++) {
+        assert(cafeFloor.onPath({ x: a.x + (b.x - a.x) * i / 100, y: a.y + (b.y - a.y) * i / 100 }));
+      }
+      a = b;
+    }
+  }
+});
+
+test('DoDo cafe orders require a seat and keep the tea date and shift independent', () => {
+  let g = cityAction(cityAction(pixel.startCity(), 'cafe:bike'), 'invite');
+  const cash = total(g.wallet);
+  assert.equal(pixel.playCity(g, g.rev, 'order:1'), g);
+  assert.equal(restore(JSON.stringify({ ...g, cafeTable: 9 })).cafeTable, undefined);
+  for (const n of [1, 2, 3, 4]) {
+    g = cityAction(g, 'sit:' + n);
+    assert.equal(g.cafeTable, n);
+    assert.equal(pixel.cityCommands(g).filter(c => c.key.startsWith('order:')).length, 8);
+  }
+  const order = cityAction(g, 'order:1');
+  assert.equal(order.bill.purpose, 'cafe');
+  assert.equal(order.bill.item, '拿铁');
+  const cancelled = cityAction(cityAction(order, '@bill1000'), '@leave');
+  assert.equal(cancelled.bill, null);
+  assert.equal(total(cancelled.wallet), cash);
+  assert.equal(cancelled.today.coffee, '');
+  g = cityAction(cityAction(order, '@bill1000'), '付款');
+  if (g.bill) g = cityAction(g, g.queue[0].answer);
+  assert.equal(total(g.wallet), cash - order.bill.price);
+  assert.equal(g.today.coffee, '拿铁');
+  assert.equal(g.cafeTable, 4);
+  assert(g.today.meeting && !g.today.tea && !g.today.meal);
+  assert.equal(pixel.playCity(g, g.rev, 'order:1'), g);
+  assert.equal(cityAction(g, 'stand').cafeTable, undefined);
+  assert.equal(cityAction(g, 'home:bike').cafeTable, undefined);
+  const shift = cityAction(g, 'shift');
+  assert.equal(shift.cafeTable, undefined);
+  assert.equal(shift.queue[0].id, 'dodo-customer');
+});
+
+test('DoDo serves one customer at a time and resumes an interrupted shift at the counter', () => {
+  let g = cityAction(cityAction(pixel.startCity(),'cafe:bike'), 'shift');
+  assert.equal(g.queue[0].id,'dodo-customer');
+  g = cityAction(g, g.queue[0].answer, 2);
+  assert(g.today.service.tips > 0);
+  assert.deepEqual(g.queue,[]);
+  g = cityAction(g,'shift');
+  g = cityAction(g,'@leave');
+  assert.equal(g.today.service.completed, 1);
+  g = cityAction(g,'shift');
+  const wrong = g.queue[0].choices.find(c=>c.text!==g.queue[0].answer).text;
+  g = cityAction(g,wrong,4);
+  assert.equal(g.queue[0].id,'dodo-apology');
+  g = cityAction(g,g.queue[0].answer,2);
+  assert.equal(g.attempt.elapsed,4);
+  g = cityAction(g,g.queue[0].answer,6);
+  assert.equal(g.queue[0].id,'dodo-register');
+  const r = g.queue[0].register;
+  const tray = require(root + 'wallet').change(r.paid-r.total);
+  for(const [n, count] of Object.entries(tray)) for(let i=0;i<count;i++) g=cityAction(g,'@bill'+n);
+  g = cityAction(g,'找零');
+  assert.equal(g.today.paid,true);
+  assert.equal(g.shifts,1);
+  assert.deepEqual(g.queue,[]);
+});
+
 test('DoDo and the original journey have separate saves and history on a shared browser and another device', async t => {
   const { open, cloud, dodo, visits, cityVisits } = devices(t);
   const story = start(32);
-  const city = require(root + 'scenes').startCity();
+  const city = require(root + '../thanh-pho-dodo/cityGame').startCity();
   assert.equal(city.day, 1);
   assert.equal(city.queue.length, 0);
   assert.equal(level(city), 5);

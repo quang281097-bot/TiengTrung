@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../story';
 import { jobs } from './career';
-import { cost, goods, orderLine } from './kitchen';
+import { bagFood, cost, goods, orderLine } from './kitchen';
 import { level, levels, money, skill, titles, word, type Counts, type Game } from './model';
 import { spending } from './payment';
 import { notes, total } from './wallet';
@@ -249,10 +249,13 @@ export function Drawer({ g, panel, close, say, children, playerName = 'Nhất Tu
             <ShoppingList g={g} say={say} />
             <b>Giỏ hàng · {money(cost(g.cart, g))}</b>
             <Inventory items={g.cart} say={say} />
+            <b>Túi đồ</b>
+            {bagFood(g).length > 0 && (
+              <p>Về nhà, mở Tủ lạnh để cất thực phẩm trong túi.</p>
+            )}
+            <Inventory items={g.bag} say={say} />
             <b>Tủ lạnh</b>
             <Inventory items={g.fridge} say={say} />
-            <b>Túi đồ</b>
-            <Inventory items={g.bag} say={say} />
             {g.transactions
               .slice()
               .reverse()

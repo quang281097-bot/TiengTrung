@@ -11,7 +11,7 @@ Mỗi trò chơi lưu ngày, tiền, cấp độ và nhiệm vụ riêng. Hồ s
 
 ## Kiến trúc
 
-Mỗi trang trò chơi lấy mã người chơi từ phiên Next.js. `DoDoGame.tsx` điều khiển bản pixel, dùng `cityGame.ts` để chuyển ngày và `PixelActivity.tsx` để hiện các hoạt động ngay trên bản đồ. `Campaign.tsx` quản lý hành trình 20 màn, chế độ quản trị và bản một ngày. Hai game dùng chung `useGameSession.tsx` để đồng bộ dữ liệu, giữ đồng hồ và phát âm. Siêu thị, quán nước và các thao tác trả lời cũng được dùng chung.
+Mỗi trang lấy mã người chơi từ phiên Next.js. `Campaign.tsx` và `JourneyPanels.tsx` quản lý riêng hành trình 20 màn, chế độ quản trị và bản một ngày. Thành phố DoDo mở `DoDoGame.tsx`, lấy thao tác từ `cityCommands` và xử lý chúng bằng `playCity`. Các hoạt động trong `interactions.ts` chỉ giữ một tương tác đang diễn ra. Hai game dùng chung đồng hồ, âm thanh, đồng bộ, từ vựng, hình ảnh, ví tiền và các thành phần giao diện như kệ hàng. Bộ kiểm thử kiểm tra cả các mô-đun được nạp khi mở DoDo để phát hiện việc vô tình gọi lại kịch bản cũ.
 
 Luật chơi nằm trong các mô-đun TypeScript độc lập với trình duyệt. Mỗi thao tác tạo một trạng thái mới. Hàm xử lý kiểm tra màn hiện tại, lượt, điều kiện mở khóa, tiền và nguyên liệu trước khi ghi thay đổi. Giao diện lưu trạng thái mới ngay cả khi hoạt ảnh chưa kết thúc. Khi phát âm, xem sổ tay, tạm dừng hoặc chuyển cảnh, đồng hồ câu hỏi dừng. Bản lưu localStorage có phiên bản và khóa riêng cho mỗi người dùng trên thiết bị. Chế độ kiểm tra của quản trị viên dùng bản sao trong bộ nhớ.
 
@@ -28,10 +28,11 @@ flowchart TD
   House <--> City
   House --> Night[Đi ngủ và tổng kết trong phòng ngủ]
   Night --> Wake[Thức dậy lúc 06:30]
-  Wake -- Có từ để ôn --> Quiz[Ôn tối đa 3 từ]
+  Wake --> House
+  House -- Tự chọn --> Quiz[Ôn tối đa 3 từ]
   Quiz --> House
-  Wake -- Không có bài ôn --> House
-  City --> Place
+  City --> Visit[Chọn hoạt động tại địa điểm]
+  Visit --> City
   Menu[Chọn màn hoặc chơi tiếp] --> Morning[Thức dậy và sinh hoạt]
   Morning --> Hub[Nhà và bản đồ thành phố]
   Hub --> Route[Chọn nơi đến và phương tiện]
@@ -43,9 +44,7 @@ flowchart TD
   Place --> Shop[Mua theo danh sách và thanh toán]
   Place --> Meet[Hẹn bạn và gọi món]
   Place --> Business[Thuê và kinh doanh]
-  Shift & Shop & Meet & Business --> Return{Trò chơi đang mở}
-  Return -- Hành trình --> Hub
-  Return -- DoDo --> City
+  Shift & Shop & Meet & Business --> Hub
   Hub --> Kitchen[Chọn món và kiểm tra tủ lạnh]
   Kitchen -- Thiếu --> Route
   Kitchen -- Đủ --> Cook[Sơ chế, nấu và ăn]
@@ -78,7 +77,7 @@ Chọn **Cuộc đời tiếng Trung của tôi** ở trang `/game` để chơi 
 
 Chạy `npm run test:game` từ thư mục dự án để kiểm tra logic. Bộ kiểm thử dùng trình biên dịch TypeScript của dự án và node:test. Một kịch bản bắt đầu từ 06:30, chơi nhiều ngày, thi thăng chức, tích lũy vốn và bán hàng. Trạng thái được tuần tự hóa và đọc lại giữa các thao tác để phát hiện lỗi lưu.
 
-### Quy ước của bản web
+### Quy ước của hành trình 20 màn
 
 - Hồ sơ đăng nhập đồng bộ với tài khoản. Hồ sơ khách lưu trong trình duyệt. Mỗi lần chọn sai lưu lại thời gian đã dùng và giới hạn của câu đó. Hết giờ chỉ tính một lần, người chơi vẫn có thể sửa đáp án.
 - Mỗi lần sai hoặc hết giờ tốn 5 phút trong game. Với câu phải thử lại, mỗi giây suy nghĩ cộng thêm 2 phút. Khi tắt tính giờ, thời gian suy nghĩ không làm trễ ca. Ca bắt đầu lúc 09:30. Cứ trễ thêm 15 phút hoặc một phần của 15 phút sẽ mất 25 XP, tối đa 150 XP mỗi ca.
@@ -96,15 +95,23 @@ Chạy `npm run test:game` từ thư mục dự án để kiểm tra logic. Bộ
 - Đơn vị tiền nhỏ nhất là 0,1 tệ. Có thể trả dư và đếm tiền thối. Trong ca làm, két quán dùng cho bài tập trả lại tiền khách, tách khỏi tiền cá nhân.
 - Bếp có 14 món, một bài nấu hai món ở K7 và một yêu cầu riêng của Tiểu Mỹ ở K8.
 
+## Tự mua nguyên liệu
+
+Từ cấp 3, vào siêu thị khi chưa có danh sách. Bản đồ có 8 quầy, mỗi quầy 10–12 mặt hàng. Chạm vào quầy hoặc dùng phím di chuyển và nhấn E. Chạm hình hàng để nghe tiếng Trung, dùng + và − để lấy hoặc trả từng đơn vị. Giỏ hàng được lưu cùng tiến độ.
+
+Từ cấp 4, chọn **Món sẽ nấu** để đánh dấu quầy còn thiếu nguyên liệu. Game tính cả thực phẩm đang có trong tủ lạnh, trong túi và trong giỏ hàng. Chạm tên nguyên liệu còn thiếu để mở kệ tương ứng. Bếp K1 có thêm cơm rang cà rốt, dưa leo xào trứng, cháo yến mạch sữa, bún xúc xích và gà xào tiêu đen. Bếp K2 có thêm cá hồi áp chảo, mì Ý sốt thịt, súp kem nấm và đậu hũ dầu hành.
+
+Chạm **Xem giỏ** hoặc quầy thu ngân. Kiểm tra món sẽ nấu, bấm **Thanh toán** rồi chọn tiền và kiểm tra tiền thối. Mỗi ngày thanh toán một lần. Hàng đã trả tiền vào túi. Về nhà, mở **Túi đi chợ** hoặc **Việc ở nhà → Tủ lạnh**. Chọn **Cất** để chuyển toàn bộ số lượng của một loại hoặc **Cất tất cả vào tủ lạnh** để chuyển hết thực phẩm. Đồ gia dụng vẫn nằm trong túi. Có thể nấu ngay bằng nguyên liệu trong tủ và trong túi. Chọn **Chỉ mua hàng** khi muốn để dành nguyên liệu cho ngày sau.
+
 ## Thử thách tìm hàng trong siêu thị
 
 Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi chưa có danh sách hay công thức. Chọn **Tìm 3 loại quả** hoặc **Mua 4 món ở 4 quầy**. Ở màn luyện tập 4 đã mở khóa, cả hai thử thách chạy độc lập với tiến độ hành trình.
 
 1. Hỏi nhân viên bằng tiếng Trung, sau đó nghe yêu cầu mua hàng. Ví dụ, 两串葡萄 là hai chùm nho, còn 三根香蕉 là ba quả chuối.
 2. Chạm một biển quầy trên [bản đồ](sieu-thi-ban-do.webp) để Tiểu Tuyết tự đi và mở kệ, hoặc di chuyển bằng cần, WASD hay phím mũi tên rồi nhấn E. Bạn được xem các quầy mà không bị tính sai. Bấm **Đi quầy khác** hoặc Esc để quay lại.
-3. Chạm từng cụm chữ Hán để nghe lại, chọn đúng hình trên [kệ trái cây](sieu-thi-ke-qua.webp) rồi bấm số lượng từ 1 đến 6. Có thể dùng phím số. Các món có thể lấy theo thứ tự bất kỳ. 58 mặt hàng ở 8 quầy đổi chỗ giữa các lượt và giữ nguyên trong một lượt, kể cả sau khi tải lại.
+3. Chạm từng cụm chữ Hán để nghe lại, chọn đúng hình trên [kệ trái cây](sieu-thi-ke-qua.webp) rồi bấm số lượng từ 1 đến 6. Có thể dùng phím số. Các món có thể lấy theo thứ tự bất kỳ. 83 mặt hàng ở 8 quầy đổi chỗ giữa các lượt và giữ nguyên trong một lượt, kể cả sau khi tải lại.
 4. Chọn sai sẽ hiện tên món vừa chọn, pinyin và nghĩa. Nút **Gợi ý** chỉ một món còn thiếu. Sau hai lỗi, game tự hiện gợi ý. Chọn sai số lượng sẽ giữ nguyên giỏ và thời gian đã dùng.
-5. Nếu hết kem đánh răng, nhiệm vụ trái cây có thêm một tuýp kem. Nhiệm vụ bốn quầy tính món này vào quầy đồ dùng. Đến 收银区 khi lấy đủ. Sau khi thanh toán, hàng gia dụng vào túi và thực phẩm vào tủ lạnh.
+5. Nếu hết kem đánh răng, nhiệm vụ trái cây có thêm một tuýp kem. Nhiệm vụ bốn quầy tính món này vào quầy đồ dùng. Đến 收银区 khi lấy đủ. Sau khi thanh toán, hàng nằm trong túi. Về nhà mở **Tủ lạnh** để cất thực phẩm.
 
 ## Thành phố DoDo
 
@@ -113,21 +120,35 @@ Chọn **Vào thành phố** để cùng Tiểu Tuyết khám phá bản đồ. 
 ![Tiểu Tuyết trên phố](thanh-pho.webp)
 
 - Dùng WASD, phím mũi tên hoặc cần ảo. Chạm mặt đường để tự tìm đường. Chạm biển hiệu để đi tới cửa. Bạn có thể đổi hướng bất cứ lúc nào hoặc nhấn Esc để dừng.
-- Nhấn **M** hoặc **Địa điểm** để xem toàn thành phố. Chấm xanh chỉ Tiểu Tuyết. Chọn một nơi và bấm **Đi tới đây** để đi bộ. **Chỉ đường và xe** mở bài luyện hỏi đường, đạp xe hoặc đi xe buýt từ địa điểm đã lưu.
+- Nhấn **M** hoặc **Địa điểm** để xem toàn thành phố. Chấm xanh chỉ Tiểu Tuyết. Chọn một nơi và bấm **Đi tới đây** để đi bộ. Chọn **Đi xe** để đến thẳng nơi đã chọn bằng xe đạp hoặc xe buýt. Xe buýt cần tuyến thẳng và tốn ¥2.
 - Dừng trước cửa rồi bấm **Vào** hoặc **E**. Lúc đó game mới ghi nhận địa điểm. Mỗi chặng giữa hai ô liền kề mất 9 phút và 2 điểm thể lực. Chọn **Trở lại** giữa đường để hủy chuyến đi.
 - Chạm người có bong bóng hội thoại để xem câu tiếng Trung, pinyin và nghĩa. Chạm câu để nghe lại. Cả hai vạch qua đường đều có đèn đếm ngược. Tiểu Tuyết vẫn có thể băng qua khi đèn đỏ, dù bạn điều khiển trực tiếp hay để nhân vật tự tìm đường.
 - Các lối đi và cửa được khai báo trong `cityMotion.ts` theo tọa độ ảnh gốc 1536 × 1024. Khi đổi vị trí một cửa, chạy `npm run test:game` để kiểm tra lại 72 tuyến đi và về.
 
+### Gặp Dodo và nhận nhiệm vụ
+
+[Dodo](dodo-truoc-cua.webp) là chú cú đội mũ tốt nghiệp, cầm sách đỏ, đứng bên trái cửa nhà Tiểu Tuyết. Chạm vào Dodo hoặc đến gần và nhấn **E**. Từ xa, mở **Địa điểm → Gặp Dodo · Trước cửa nhà** để tự đi tới. Đứng ngay trước cửa vẫn có thể nhấn **E** để vào nhà.
+
+Chọn một thẻ trong [bảng nhiệm vụ](dodo-nhiem-vu.webp) rồi bấm **Nhận nhiệm vụ**. Chạm vào dòng tiếng Trung để nghe. Ba nhóm đều tự chọn và có thể làm cùng lúc.
+
+| Nhóm | Cách thực hiện | Phần thưởng |
+| --- | --- | --- |
+| Trong nhà | Chạm vào ba đồ vật được giao để mở thẻ từ. | 80 XP và ¥5 |
+| Hàng xóm | Chạm vào ba người có dấu sao để nghe lời chào. | 100 XP và ¥6 |
+| Dạo phố | Đến ba địa điểm được giao. | 120 XP và ¥8 |
+
+Nhấn vào tiến độ trên bản đồ để xem mục tiêu còn thiếu và chọn **Chỉ đường**. Dấu **!** báo có nhiệm vụ mới. Khi thấy dấu **✓**, quay lại gặp Dodo và bấm **Nhận thưởng**. Mỗi nhóm được nhận thưởng một lần mỗi ngày trong game. Nhiệm vụ chưa trả vẫn giữ tiến độ sau khi ngủ hoặc tải lại.
+
 ### Đi lại trong nhà
 
-Khi Tiểu Tuyết ở nhà và đã xong nhiệm vụ, chọn **Vào nhà** từ menu Thành phố DoDo. Từ phố, đến cửa nhà và bấm **Vào Nhà** hoặc **E**. Tiểu Tuyết xuất hiện ở [phòng khách](trong-nha.webp).
+Chọn **Vào nhà** từ menu Thành phố DoDo. Từ phố, đến cửa nhà và bấm **Vào Nhà** hoặc **E**. Tiểu Tuyết xuất hiện ở [phòng khách](trong-nha.webp). Khi vừa thức dậy, cô ấy đứng trong phòng ngủ.
 
 - Đi bộ bằng phím mũi tên, WASD, cần ảo hoặc chạm sàn. Nhấn **M** hoặc **Các phòng** để mở [sơ đồ](so-do-nha.webp). Chọn một trong bốn phòng để đi tự động.
-- Chạm đồ vật để Tiểu Tuyết tự đi đến cạnh đồ vật và mở thẻ từ. Chạm loa để nghe lại. **Các phòng → Đồ vật trong nhà** liệt kê 37 từ. Khi đứng gần một nhóm, nhấn **E** rồi chọn một từ trong nhóm.
-- Chạm giường để đi ngủ hoặc tủ lạnh để lập danh sách khi đã mở khóa. **Việc ở nhà** mở các hoạt động, hồ sơ và hành trang. Từ cấp 2, đi đến thảm đỏ và chọn **Ra phố**.
+- Chạm một món đồ để Tiểu Tuyết đến cạnh và quay về phía món đó. Trên điện thoại, góc nhìn tự điều chỉnh để bạn thấy cả nhân vật và [món đang chọn](dodo-tu-lanh.webp). Chạm loa trên thẻ từ để nghe lại. **Các phòng → Đồ vật trong nhà** liệt kê 37 từ. Khi đứng gần một nhóm, nhấn **E** rồi chọn một từ trong nhóm.
+- Chạm giường để đi ngủ. Chạm tủ lạnh trong bếp rồi chọn **Mở tủ lạnh** để kiểm tra thực phẩm bất cứ lúc nào. Các lượt chơi cũ đã tự cất đồ sau khi mua vẫn giữ nguyên số lượng trong tủ. **Việc ở nhà** mở các hoạt động, hồ sơ và hành trang. Từ cấp 2, đi đến thảm đỏ và chọn **Ra phố**.
 - Để ăn sáng trước 11 giờ, chạm vào ghế, bát, đĩa hoặc đũa trong bếp rồi bấm **Ăn sáng**. Bạn cũng có thể chọn **Việc ở nhà → Ăn sáng**.
 
-Hai bản đồ dùng chung `WalkView.tsx`, `useMapWalk.ts` và `walkMap.ts`. Tọa độ điểm đứng, vùng chạm và giới hạn đi bộ trong nhà nằm trong `homeMotion.ts`.
+Hai bản đồ dùng chung `WalkView.tsx`, `useMapWalk.ts` và `walkMap.ts`. Tọa độ điểm đứng, vùng chạm và giới hạn đi bộ trong nhà nằm trong `homeMotion.ts`. Biến `homeSpriteSize` trong tệp này giữ cùng tỷ lệ nhân vật khi đi bộ và khi mở các hoạt động trong nhà.
 
 ### Đi ngủ và sang ngày mới
 
@@ -135,9 +156,15 @@ Chạm vào giường rồi bấm **Đi ngủ**, hoặc chọn **Việc ở nhà
 
 ![Tiểu Tuyết ngủ trong phòng và xem tổng kết ngày](dodo-di-ngu.webp)
 
-Bấm **Thức dậy** để bắt đầu ngày mới lúc 06:30 với 100 điểm thể lực. Nếu đã học đủ từ hôm qua, bạn sẽ ôn tối đa ba từ ngay trong phòng ngủ. Sau đó có thể tự đi lại hoặc ra phố. Kịch bản báo thức và chuỗi sinh hoạt buổi sáng thuộc riêng game **Cuộc đời tiếng Trung của tôi**.
+Bấm **Thức dậy** để bắt đầu ngày mới lúc 06:30 với 100 điểm thể lực. Bạn có thể ra phố ngay. Khi có đủ từ đã học, chọn **Việc ở nhà → Ôn từ hôm qua** để ôn tối đa ba từ.
 
-Khi đọc bản lưu DoDo cũ, `resumeCity` chuyển câu hỏi đi ngủ thành bảng tổng kết và bỏ các bước sinh hoạt theo kịch bản. Các câu ôn từ đang làm, hoạt động ở cửa hàng và tiến độ tài khoản được giữ lại. Bản lưu hành trình dùng đường dẫn và khóa riêng.
+### Hoạt động tự chọn
+
+- Trong **Quán cà phê**, chạm vào bàn hoặc ghế để Tiểu Tuyết đi tới chỗ ngồi và mở thực đơn. Có tám món, mỗi món có nút nghe tên tiếng Trung. Chọn món rồi thanh toán để thấy món trên bàn. Đóng thực đơn để ngồi lại, mở lại bằng **Thực đơn** hoặc bấm **Đứng dậy**. Cuộc hẹn ở quán nước vẫn được giữ.
+- Chạm **Quầy phục vụ** rồi bấm **Vào ca** để đón khách đầu tiên. Chọn món khách gọi, xử lý phàn nàn nếu có, rồi chọn **Phục vụ khách tiếp** khi sẵn sàng. Sau khách cuối cùng, dùng két để trả tiền thối và nhận lương. Bấm **Rời quầy** để đi lại trong quán.
+- Tại quán nước, chọn bàn rồi chọn món. Tại nhà hàng, chọn món trực tiếp. Bấm **Trở lại** khi đang trả tiền sẽ hủy khoản chưa thanh toán. Đồ đã mua và số dư trước lần thanh toán này được giữ nguyên.
+- Trong thử thách siêu thị, bạn tự chọn quầy, món và số lượng. Hàng đã lấy vẫn ở trong giỏ khi tạm dừng. Đến quầy thu ngân khi đã đủ đồ.
+- `resumeCity` loại bỏ các màn, lộ trình, câu hỏi và khay tiền chưa thanh toán của phiên bản cũ trong bản lưu DoDo. Trạng thái chờ đi ngủ được chuyển sang tổng kết đêm. Tiến độ đã ghi nhận và bản lưu riêng của game cũ được giữ nguyên.
 
 ## Tài nguyên minh họa
 
@@ -195,7 +222,65 @@ Use the uploaded game screenshot as the edit target. Reconstruct ONLY its gorgeo
 Use the uploaded game screenshot as the edit target. Extract and redraw only TWO separate full-body game sprites side by side on a transparent background. Left sprite is the original heroine seen FROM BEHIND pushing her small metal wire shopping cart, brown high ponytail, loose warm off-white hoodie, small beige backpack with coral trim, blue jeans, white sneakers. Show whole girl AND her trolley with red handle to her right as a single sprite, seen from the same slightly elevated rear 3/4 viewpoint as the center player in the reference, walking away toward upper right. Right sprite is the completely separate friendly adult female supermarket employee seen from FRONT facing the camera with brown hair in high bun, white short sleeve polo, dark green apron with small name badge, dark trousers and brown shoes, gesturing welcomingly, just as in screenshot. Original lively chibi anime 3D painted game artwork, softly outlined detailed illustration, rosy cheeks, polished highlights, warm soft shop lighting. Landscape canvas, each character with their props centered completely within their own HALF of the canvas, equal standing heights, both entirely visible from top of hair to soles with small transparent padding, separated by a generous gap at vertical midline. No ground, no background, no shadow, no HUD or signage or words or arrows or icons or panels, no extra items, no overlap, transparent alpha.
 ```
 
-### public/game/market-aisles.webp
+### public/game/cafe-hall.webp
+
+Nền quán cà phê DoDo 3:2. Các lối đi, bàn và điểm phục vụ dùng hệ tọa độ 480 × 320 trong `cafeMotion.ts`. Tạo bằng ImageGen tích hợp.
+
+```text
+Create a beautiful ORIGINAL PLAYABLE INTERIOR LEVEL for a classic 2D multiplayer pixel art life sim, the welcoming little Chinese coffee house "Chestnut Cafe". Full bleed landscape 3:2 edge-to-edge 1536x1024. It is a game map asset! Very distinct chunky square pixels like a handcrafted 384x256 RPG game map scaled 4 times nearest neighbor. Crisp dark plum-brown pixel contours, clustered pixel highlights, stepped shadows, strong graphic silhouettes. True 16-bit pixel art. A strictly orthogonal overhead RPG view looking down from above with all horizontal and vertical lines parallel to image edges. See tops and fronts of furniture equally. No converging perspective, no diagonal or isometric, no illustration or smooth 3D render. Warm rich honey wood, oxblood red, muted teal green, turquoise glass and creamy linen. Especially high craft world building. Light through tall sunny windows onto honey plank floor, cozy and full of life.
+Top 36%: back wall espresso bar along the north edge, exquisite tightly arranged bar shelves of earthenware mugs, jars and coffee beans, dark forest green tiles, carved wood, little copper pendant lamps with warm glow. Central handsome round chestnut medallion with only a cream steaming coffee cup symbol and laurel. Large glass windows reveal sunlit leafy trees and trailing plants. In front of the wall ONE long horizontal mint teal counter with a honey polished wood top, brass trims, fluted paneled front, from x=15% to 85%. Its front ends at y=36% of entire image. To left a large glass pastry display case with three tiers of lovely colorful cakes and croissants. To right a red professional espresso machine, coffee grinder, stacked porcelain cups, cash register. In the MIDDLE of this counter, a totally clear work station, NO decorations there, room for a player sprite to stand behind it later. ONE adorable tiny brown haired barista wearing a teal green apron and round glasses working BEHIND the counter on the LEFT at x=32%. Only this one character. A chalkboard with little drawings of drinks at far left, tall bookcase at far right, a couple of lush large houseplants, all against the walls. Clear horizontal walking aisle y=37 to 50%.
+Lower 60% of canvas: big cozy wooden floor with FOUR freely accessible café seating groups, in a perfect 2 by 2 square grid. Positions of table centers are (25%,56%), (75%,56%), (25%,80%), (75%,80%) of image. Each has ONE small square solid oak cafe table with rounded corners, small paper menu and a single bud vase in its back corner, plus exactly TWO empty dark red cushioned wooden chairs facing each other on its left and right. Each group on its own small patterned Persian rug, terracotta or teal with cream trim and tiny motifs. Furniture SMALL, ALL FOUR groups same size and fully visible. Keep a very clear wide empty vertical walking lane down the middle of the whole image. Large empty entry mat and south door threshold in bottom center y=96%. Small plants and leafy flower boxes in corners and against side edges. Absolutely no other tables, no other people, no players, no HUD, no text or letters, no numbers, no speech bubbles or icons or labels. Walkable level design takes priority. A joyful professional 2D pixel-art game world.
+```
+
+### public/game/cafe-sprites.webp
+
+Hai hàng đầu là Tiểu Tuyết và khách, hai hàng cuối là tám món theo thứ tự trong `cafeMenu`. Tạo bằng ImageGen tích hợp.
+
+```text
+An original game sprite atlas. Square sprite sheet, 4 columns by 4 rows, EXACTLY 16 individual sprites on a TRANSPARENT BACKGROUND in invisible equal-sized square cells. Crisp genuine 16-bit JRPG pixel art with strong dark plum pixel outline, cozy copper, jade, reds and amber. Visible square pixels grouped as if each character is 48x48 pixels. Above and slightly front view, NOT isometric. Leave generous transparent margins on ALL sides inside each cell. Every sprite centered within its cell, centers at 12.5%,37.5%,62.5%,87.5% on both axes. Fill only 78-82% of cell height or width. NO props outside the sprites, NO flat background, NO text or letters, no numbers, no grid lines, no shadows or floor. High quality charming expressions. Top two rows are eight cute adult chibi characters two and a half heads tall:
+ROW 1 left to right: (1) front view smiling young barista woman, long dark chestnut hair in a loose low ponytail, cream shirt, green apron with a gold badge, carrying a white latte in two hands, full body standing. (2) SAME brown-haired woman with ponytail now wearing a rust cardigan and dark navy pants, in a SEATED pose facing RIGHT in strict side view, on an invisible chair, bent knees, hands in front. (3) grey-haired elderly man in glasses and cream cardigan reading a newspaper seated facing LEFT in side view on an invisible chair. (4) woman with dark bob in blue blouse working with a small open laptop on lap, seated facing LEFT in side view on an invisible chair. NO chair art. Each person isolated.
+ROW 2: EXACTLY FOUR different standing customer characters, all full body seen from BEHIND looking directly UP SCREEN (backs towards viewer, no faces visible), back of head, back of jacket and shoes, standing neutral. Left to right: a man with short black hair, olive vest over cream shirt and brown pants; an elderly woman with grey bun wearing plum dress; a woman with long black hair wearing pale yellow dress, carrying a small handbag; a young man with messy brown hair and denim jacket, red backpack.
+ROW 3 four individual food inventory icons: slice of strawberry cream layer cake with fresh berry on small white plate, white ceramic coffee cup with fern latte art on saucer, slice of dark chocolate cake with chocolate curls on plate, tall glass orange juice with straw and orange slice.
+ROW 4 four individual food inventory icons: transparent brown boba milk tea cup with black pearls and straw, tall glass iced lemon tea with lemon and mint, espresso in small brick red ceramic demitasse with brown crema on red saucer, golden freshly baked croissant on cream plate.
+Align to EXACT 4x4 grid. Every character and individual dish has its own cell.
+```
+
+### public/game/market-hall.webp
+
+Nền siêu thị 3:2, hai lối đi ngang và ba lối đi dọc. Vị trí các kệ và quầy thu ngân được khai báo trong `marketMotion.ts`. Tạo bằng ImageGen tích hợp.
+
+```text
+Design an ORIGINAL playable game map of a large cheerful Chinese neighborhood supermarket as detailed handcrafted 16-bit pixel art. One full bleed 1536x1024 landscape image 3:2. Orthographic SNES RPG view from above, 3/4 overhead looking down towards the north wall so we see tops and fronts. ABSOLUTELY parallel vertical and horizontal tile grid, NO perspective, NO diagonal isometric. Vibrant crisp pixels, tidy clusters, dark chestnut outlines, visible stepped edges, sunbeams across large pale cream square floor tiles with soft apricot grout, mint green wainscoting, honey oak, hanging plants, touches of coral.
+Precise level layout: EIGHT distinct stalls laid out in TWO straight rows of FOUR, with extra broad empty aisles suitable for walking. Top row across the back wall: four equal shops in a row with pretty colorful striped scalloped market awnings of different colors. Each has a big illustrated product icon on the awning, neatly stacked multilevel colorful goods below it, resting against shop windows looking onto sunlit trees outside. From far left to far right: GREEN vegetable stall with many crates of cabbages, carrots and tomatoes; ORANGE fruit stall full of bananas apples and tropical fruits; BLUE refrigerated dairy shop with eggs milk cartons and cheese; CORAL RED fresh butcher and fish counter full of meat trays and fish on ice. All top stalls end at 29% image height.
+MIDDLE ROW y=48-63%: Exactly FOUR wide standalone low rectangular islands evenly spaced horizontally, each about 16% of image width, aligned below their corresponding top stall. From left to right: 1. island full of rice sacks, bread loaves and jars of golden oil; 2. island of condiments, brown soy sauce bottles with red tops, spice jars and sauces; 3. island of colorful drink bottles, soda, juice cans; 4. island of cleaning supplies, tissue packs, detergents and soaps. Uniformly sized and shaped. Clear generous gaps between them. Keep center vertical corridor clear floor the whole way through, and HUGE long horizontal aisle of uninterrupted empty tiled floor between the two rows AND another one below them.
+Bottom edge, lowest 18%: only here at bottom right a charming jade cashier checkout with a POS screen, conveyor belt, paper bags and ONE smiling chibi woman employee in a green apron behind register. At bottom left a tidy nest of red shopping carts and a large potted plant. Empty entrance mat in bottom center. Leave substantial continuous open floor in front of everything. No people anywhere except the cashier, no players, no floating objects, NO numbers or text or letters anywhere, no interface elements, no labels, no signage except illustrated icons, no border. Every single shelf visible, do not crop away the floor. High craft and atmosphere, a beautiful welcoming game world.
+```
+
+### public/game/market-fresh.webp
+
+25 mặt hàng mới, lưới 5 × 5 theo thứ tự `freshArt` trong `kitchen.ts`. Giữ nguyên vị trí của 58 mặt hàng cũ để tính giá và đọc lượt chơi đã lưu. Tạo bằng ImageGen tích hợp.
+
+```text
+One square sprite atlas. EXACT 5 columns x 5 rows rectangular grid, 25 cute detailed 16-bit RPG pixel art inventory icons, TRANSPARENT BACKGROUND. Each sprite is individually centered in its invisible equal-sized square cell, centers at 10%, 30%, 50%, 70%, 90% on both axes, margin of transparent space all around each object. Each sprite fills about 72% of one cell. Clean dark brown pixel outline, bright pastel colors, crisp highlights and selective shading, charming handheld pixel art farming game style, each object by itself. No captions, letters, labels, numbers, text, floor, frames, dividers or drop shadows. EXACT order left to right:
+Row 1: orange carrot with green leaves, whole green cucumber with slices, cream carton of soy milk with soybean picture, tub of whipping cream with cream swirl, two pale blue duck eggs.
+Row 2: silken white tofu block on a blue plate, flour sack with wheat picture, bundle of golden uncooked spaghetti noodles, bowl of oat flakes, nest of white rice noodles.
+Row 3: raw pink chicken breast fillet, fresh orange salmon fillet, pair of red sausages, takeaway coffee cup, purple grape juice bottle.
+Row 4: green coconut with drinking straw, glass of lemonade with lemon slice, turquoise tissue box, purple laundry detergent jug, yellow dish soap squeeze bottle.
+Row 5: pink hand wash pump bottle, pepper grinder, dark sesame oil bottle with seeds, amber honey jar with little dipper, red ketchup squeeze bottle.
+```
+
+### public/game/market-dishes.webp
+
+9 món ăn mới trên lưới 3 × 3, theo thứ tự công thức từ vị trí 16 trong `dishes`. Tạo bằng ImageGen tích hợp.
+
+```text
+A single square transparent sprite sheet for an original pixel-art cooking game. Nine separate 16-bit pixel art inventory icons on a precise invisible grid, EXACTLY 3 columns, 3 rows. Each icon is an entire single dish on a white plate with turquoise blue rim (or a bowl for soup), seen slightly from above, delicious cute chunky pixel clusters with rich colors, dark warm outline, bright highlights. Each dish centered in its invisible square cell, on centers at 16.67%, 50%, 83.33% both axes. Equal size, each fully visible with blank transparent space on all sides, each icon fills 80% of cell width, no overlap or clipping, no background, no words, frames, letters, numbers, props or drop shadows.
+Row 1 left to right: golden fried rice dotted with bright orange diced carrot and egg; stir-fried cucumber slices with fluffy scrambled eggs; bowl of creamy oatmeal with honey drizzle.
+Row 2 left to right: bowl of white rice noodles with sliced sausages and bok choy; stir fried chicken cubes with carrot and black pepper; seared salmon steak with butter and lemon slice.
+Row 3 left to right: spaghetti with red tomato meat sauce; bowl of creamy mushroom soup with mushroom slices; silken white tofu cubes in soy sauce with sesame and green onions.
+```
+
+### public/game/market-aisles.webp (bản cũ)
 
 Nền siêu thị có lối đi ngang. Dùng imagegen tích hợp với nền gốc làm tham chiếu.
 

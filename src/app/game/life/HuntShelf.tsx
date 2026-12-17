@@ -7,6 +7,7 @@ import { Product } from './Product';
 import m from './Market.module.css';
 
 type Props = {
+  cancelItem?: () => void;
   g: Game;
   shelf: number;
   help: boolean;
@@ -19,7 +20,7 @@ type Props = {
   close: () => void;
 };
 
-export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, choose, close }: Props) {
+export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, choose, close, cancelItem }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const s = g.queue[0];
   const qty = s.effect === 'cart';
@@ -52,7 +53,7 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
       }}
       onCancel={(e) => {
         e.preventDefault();
-        if (!qty && !busy) close();
+        if (!busy) { if (qty) cancelItem?.(); else close(); }
       }}
     >
       <div className={m.shopTitle}>
@@ -64,8 +65,8 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
             <Icon name="clock" size={14} /> {timer}
           </span>
         )}
-        {!qty && (
-          <button type="button" disabled={busy} onClick={close} aria-label="Trở lại siêu thị">
+        {(!qty || cancelItem) && (
+          <button type="button" disabled={busy} onClick={qty ? cancelItem : close} aria-label="Trở lại siêu thị">
             <Icon name="x" size={22} />
           </button>
         )}

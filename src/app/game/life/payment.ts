@@ -1,5 +1,5 @@
 import { clamp, level, money, pick, step, type Bill, type Game, type Step } from './model';
-import { cost, goods } from './kitchen';
+import { cost } from './kitchen';
 import { available, change, notes, record, total } from './wallet';
 import { board } from './travel';
 
@@ -20,6 +20,7 @@ const atCounter: Record<Bill['purpose'], Partial<Step>> = {
   groceries: { room: 'market', speaker: '张阿姨', art: 'shop' },
   ticket: { room: 'street', speaker: '陈师傅' },
   tea: { room: 'tea', speaker: '店员', art: 'coffee' },
+  cafe: { room: 'cafe', speaker: '咖啡师', art: 'coffee' },
   food: { room: 'restaurant', speaker: '服务员', art: 'eat' },
 };
 export function charge(g: Game, purpose: Bill['purpose'], price: number, item: string) {
@@ -114,8 +115,7 @@ export function settle(g: Game) {
   if (b.purpose === 'ticket') board(g);
   if (b.purpose === 'groceries') {
     for (const [k, n] of Object.entries(g.cart)) {
-      const inventory = goods[k].section === goods.牙膏.section ? g.bag : g.fridge;
-      inventory[k] = (inventory[k] || 0) + n;
+      g.bag[k] = (g.bag[k] || 0) + n;
       if (k === '牙膏') delete g.bag.needPaste;
     }
     g.list = {};
@@ -123,7 +123,7 @@ export function settle(g: Game) {
     delete g.marketTask;
     g.today.shopping = true;
   }
-  if (b.purpose === 'food' || b.purpose === 'tea') {
+  if (b.purpose === 'food' || b.purpose === 'tea' || b.purpose === 'cafe') {
     const d = g.today;
     // Include the last purchase from saves made before per-item tracking.
     d.consumed = [
@@ -132,7 +132,10 @@ export function settle(g: Game) {
         ...[d.meal, d.tea, b.item].filter(Boolean).map((item) => item.split(' · ')[0]),
       ]),
     ];
-    if (b.purpose === 'food') {
+    if (b.purpose === 'cafe') {
+      d.coffee = b.item;
+      g.mood = clamp(g.mood + 5);
+    } else if (b.purpose === 'food') {
       g.today.meal = b.item;
       g.fullness = 100;
       g.energy = clamp(g.energy + 25);

@@ -13,7 +13,7 @@ type Interaction = 'breakfast' | 'cook' | 'basket' | 'quantity' | 'checkout' | '
 
 const rooms: Record<Interaction, string[]> = {
   breakfast: ['home'], cook: ['home'], basket: ['market'], quantity: ['market'],
-  checkout: ['market'], cash: ['market', 'tea', 'restaurant'], refund: ['market', 'tea', 'restaurant'],
+  checkout: ['market'], cash: ['market', 'tea', 'restaurant', 'cafe'], refund: ['market', 'tea', 'restaurant', 'cafe'],
   customer: ['cafe'], apology: ['cafe'], register: ['cafe'], review: ['home'], exam: ['cafe'],
 };
 
@@ -25,9 +25,13 @@ export function currentInteraction(g: Game): Interaction | undefined {
   const kind = item.id.slice(5) as Interaction;
   if (!Object.hasOwn(rooms, kind) || !rooms[kind].includes(g.at)) return;
   if ((kind === 'cash' || kind === 'refund') !== !!g.bill) return;
-  if (g.bill && g.bill.purpose !== (g.at === 'market' ? 'groceries' : g.at === 'tea' ? 'tea' : 'food')) return;
+  if (g.bill && g.bill.purpose !== purchasePurpose(g.at)) return;
+  if (g.bill?.purpose === 'cafe' && !g.cafeTable) return;
   if ((kind === 'basket' || kind === 'quantity') && (!item.value || !goods[item.value] || !g.list[item.value])) return;
   if (kind === 'register' && !item.register) return;
+  if (kind === 'apology' && (!item.resume || item.retryOrder?.id !== 'dodo-customer' ||
+      !Array.isArray(item.retryOrder.choices) || !item.retryOrder.prompt?.text)) return;
+  if ((kind === 'review' || kind === 'exam') && !Array.isArray(item.reviewed)) return;
   return kind;
 }
 
@@ -78,8 +82,12 @@ function quantity(g: Game, k: string) {
     { room: 'market', shelf: section, value: k, type: 'quantity', effect: 'cart' });
 }
 
+function purchasePurpose(at: string) {
+  return at === 'market' ? 'groceries' : at === 'tea' ? 'tea' : at === 'cafe' ? 'cafe' : 'food';
+}
+
 export function purchase(g: Game, price: number, item: string) {
-  const purpose = g.at === 'market' ? 'groceries' : g.at === 'tea' ? 'tea' : 'food';
+  const purpose = purchasePurpose(g.at);
   if (g.bill || !canPay(g, purpose, price)) return;
   g.bill = { purpose, price, item, tray: {}, offered: 0 };
   select(g, 'cash', '一共' + price / 10 + '元。|Chọn tiền trong ví để trả ' + money(price) + '.',
@@ -176,7 +184,7 @@ export function review(g: Game, exam = false, previous: string[] = []) {
     if (others.length) {
       select(g, exam ? 'exam' : 'review', '怎么说？|“' + term.vi + '” trong tiếng Trung là gì?',
         [term, ...others.slice(-3)].map(p => p.text + '|' + p.vi), {
-          room: exam ? 'cafe' : 'bedroom', value: JSON.stringify(previous),
+          room: exam ? 'cafe' : 'bedroom', reviewed: previous,
           speaker: (exam ? 'Thi thăng chức' : 'Ôn từ') + ' · ' + (previous.length + 1) + '/' +
             Math.min(target, previous.length + pool.length), xp: 45,
         });
@@ -195,6 +203,12 @@ export function interact(g: Game, key: string, elapsed: number) {
   const kind = currentInteraction(g);
   if (!kind) return false;
   const s = g.queue[0], a = g.attempt;
+  if (key === '@shelf' && kind === 'quantity') {
+    g.attempt = attempt();
+    g.feedback = '';
+    market(g);
+    return true;
+  }
   if (key === '@leave') {
     if (kind === 'customer' || kind === 'apology') g.today.service.slow = true;
     g.bill = null;
@@ -240,7 +254,7 @@ export function interact(g: Game, key: string, elapsed: number) {
         g.today.service.complaints++;
         select(g, 'apology', '这不是我点的。|Món này không đúng.', [
           '对不起，我换一下。|Xin lỗi, tôi đổi ngay.', '没错。|Đúng rồi mà.',
-        ], { room: 'cafe', customer: s.customer, speaker: s.speaker, value: JSON.stringify(s), resume: a, xp: 0 });
+        ], { room: 'cafe', customer: s.customer, speaker: s.speaker, retryOrder: s, resume: a, xp: 0 });
         g.attempt = attempt();
       }
     }
@@ -263,7 +277,7 @@ export function interact(g: Game, key: string, elapsed: number) {
     case 'refund': settle(g); break;
     case 'customer': serve(g, elapsed, a); break;
     case 'apology':
-      g.queue = [JSON.parse(s.value!)];
+      g.queue = [s.retryOrder!];
       g.attempt = s.resume!;
       break;
     case 'register':
@@ -272,7 +286,7 @@ export function interact(g: Game, key: string, elapsed: number) {
       if (g.career === 5) g.managed = true;
       break;
     case 'review':
-    case 'exam': review(g, kind === 'exam', [...JSON.parse(s.value!), key]); break;
+    case 'exam': review(g, kind === 'exam', [...s.reviewed!, key]); break;
   }
   return true;
 }

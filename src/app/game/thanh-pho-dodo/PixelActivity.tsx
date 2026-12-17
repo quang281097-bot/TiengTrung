@@ -3,10 +3,11 @@ import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../story';
 import { Interaction } from './Interaction';
 import { doors } from '../life/cityMotion';
-import { customerName } from '../life/counter';
+import { Cafe } from './Cafe';
 import { cityCommands } from './cityGame';
-import { furniture } from '../life/homeMotion';
-import { cost, recipe } from '../life/kitchen';
+import { furniture, homeRooms, homeSpriteSize } from '../life/homeMotion';
+import { bagFood, cost, recipe } from '../life/kitchen';
+import { Fridge } from '../life/Fridge';
 import { clock, level, money, word, type Game } from '../life/model';
 import { Inventory, ShiftReport, ShoppingList, Transfer } from '../life/Panels';
 import { Product } from '../life/Product';
@@ -23,49 +24,32 @@ const goodNight = word('晚安！|Chúc ngủ ngon!');
 const bed = { x: 145, y: 215 };
 const mapPoint = (x: number, y: number) => ({ '--x': x, '--y': y } as CSSProperties);
 
-function Counter({ g }: { g: Game }) {
-  const guest = g.queue[0]?.customer;
-  const tile = guest ? [6, 3, 5, 1][(guest - 1) % 4] : 1;
-  return (
-    <div className={s.cafe} role="group" aria-label="Quầy cà phê">
-      <b>{g.at === 'store' ? '我的店' : '咖啡店'}</b>
-      <i className={s.barista} role="img" aria-label="Tiểu Tuyết đứng quầy" />
-      <div className={s.counter}><i /></div>
-      {guest && (
-        <div className={s.customer} key={guest}>
-          <span>{customerName(guest)} · {guest}/{g.today.service.guests}</span>
-          <i style={{ backgroundPosition: ((tile % 4) * 100) / 3 + '% ' + Math.floor(tile / 4) * 100 + '%' }} />
-        </div>
-      )}
-    </div>
-  );
-}
-
 // The art uses the same coordinate system as the walkable maps. Focus the camera
 // on the active room or storefront, even when resuming an unfinished interaction.
 function PixelScene({ session, speak }: { session: Session; speak: Speak }) {
   const { visible: g, step, view, setView, send, panel, animation } = session;
   const tea = g.at === 'tea' && !g.route;
-  const cafe = (g.at === 'cafe' || (g.at === 'store' && g.career === 6)) && !g.route;
+  const store = g.at === 'store' && g.career === 6 && !g.route;
   const house = g.at === 'home' && !g.route && step?.room !== 'street';
-  const kitchen = house && (step?.room === 'kitchen' || view === 'recipes' || view === 'shopping');
+  const kitchen = house && (step?.room === 'kitchen' || view === 'recipes' || view === 'shopping' || view === 'fridge');
   const sleeping = g.report;
   const bedroom = sleeping || step?.id === 'dodo-review';
-  const focus = !house ? doors[g.at] : bedroom ? bed : kitchen ? { x: 1150, y: 744 } : { x: 515, y: 782 };
+  const focus = !house ? doors[g.at] : sleeping ? bed : bedroom ? homeRooms.bedroom
+    : kitchen ? homeRooms.kitchen : homeRooms.living;
   const { x, y } = focus;
   return (
     <div className={s.stage} data-night={g.time >= 1140} data-sleep={sleeping}>
-      <div className={s.map} data-house={house} data-bedroom={!!bedroom} style={mapPoint(x, y)} aria-hidden={tea || cafe}>
+      <div className={s.map} data-house={house} data-bedroom={!!sleeping} style={mapPoint(x, y)} aria-hidden={tea || store}>
         {sleeping ? (
           <div className={s.asleep} role="img" aria-label="Tiểu Tuyết đang ngủ trên giường">
             <span aria-hidden>Z z z</span>
           </div>
         ) : (
           <div className={s.hero} role="img" aria-label="Tiểu Tuyết"
-            style={mapPoint(bedroom ? 310 : x, bedroom ? 355 : y)} />
+            style={house ? { width: `calc(${homeSpriteSize} * var(--u))` } : undefined} />
         )}
       </div>
-      {cafe && <Counter g={g} />}
+      {store && <div className={s.cafe} role="img" aria-label="Cửa hàng của tôi"><b>我的店</b></div>}
       {tea && (
         <div className={s.tea + ' ' + shared.game}>
           <TeaRoom g={g} busy={!!step || !!panel || !!animation} playerName="Tiểu Tuyết"
@@ -112,15 +96,29 @@ function Night({ g, wake, show, speak }: { g: Game; wake: () => void; show: Sess
   );
 }
 
-function Activities({ session, speak }: { session: Session; speak: Speak }) {
+function Activities({ session, speak, close }: { session: Session; speak: Speak; close?: () => void }) {
   const { visible: g, view, setView, send } = session;
   const home = g.at === 'home', tea = g.at === 'tea';
   const menu = cityCommands(g);
   const dish = recipe(g);
   const hasList = Object.keys(g.list).length > 0;
+  const pending = bagFood(g).length;
+  if (home && view === 'fridge') {
+    return (
+      <>
+        <div className={s.heading}>
+          <h2>Tủ lạnh</h2>
+          <button type="button" onClick={() => setView('')}>
+            <Icon name="arrow-left" size={17} /> Về nhà
+          </button>
+        </div>
+        <Fridge g={g} menu={menu} say={speak} send={send} />
+      </>
+    );
+  }
   const sub = view === 'shopping' || view === 'recipes' || view === 'fund';
   const title = view === 'shopping' ? 'Danh sách cần mua' : view === 'recipes' ? 'Lập danh sách'
-    : view === 'fund' ? 'Gửi tiết kiệm' : home ? 'Việc ở nhà' : place(g.at).vi;
+    : view === 'fund' ? 'Gửi tiết kiệm' : close ? 'Quầy phục vụ' : home ? 'Việc ở nhà' : place(g.at).vi;
   const actions = menu.filter(({ key }) => {
     if (view === 'recipes') return key.startsWith('plan:');
     if (sub) return false;
@@ -133,15 +131,16 @@ function Activities({ session, speak }: { session: Session; speak: Speak }) {
     <>
       <div className={s.heading}>
         <h2>{title}</h2>
-        <button type="button" aria-label={sub ? 'Trở lại' : home ? 'Đi lại trong nhà' : 'Ra phố'}
-          onClick={() => setView(sub ? view === 'shopping' ? 'recipes' : home ? 'activities' : '' : home ? '' : 'map')}>
-          <Icon name="arrow-left" size={17} /> {sub ? 'Trở lại' : home ? 'Về nhà' : 'Ra phố'}
+        <button type="button" aria-label={sub ? 'Trở lại' : close ? 'Rời quầy' : home ? 'Đi lại trong nhà' : 'Ra phố'}
+          onClick={() => close && !sub ? close() : setView(sub ? view === 'shopping' ? 'recipes' : home ? 'activities' : '' : home ? '' : 'map')}>
+          <Icon name="arrow-left" size={17} /> {sub ? 'Trở lại' : close ? 'Rời quầy' : home ? 'Về nhà' : 'Ra phố'}
         </button>
       </div>
       {view === 'fund' ? <Transfer g={g} send={send} /> : view === 'recipes' ? (
         <>
           <b>Tủ lạnh</b>
           <Inventory items={g.fridge} say={speak} />
+          {pending > 0 && <button type="button" onClick={() => setView('fridge')}>Cất đồ trong túi đi chợ · {pending} loại</button>}
           <small>Chọn thử thách hoặc món ăn. Giá chỉ tính nguyên liệu còn thiếu.</small>
         </>
       ) : (
@@ -167,11 +166,16 @@ function Activities({ session, speak }: { session: Session; speak: Speak }) {
               </button>
             </>
           )}
-          {view === 'shopping' && !hasList && <p>Đã có đủ nguyên liệu trong tủ lạnh.</p>}
+          {view === 'shopping' && !hasList && <p>Đã có đủ nguyên liệu để nấu.</p>}
           {view === 'shopping' && <button type="button" onClick={() => setView('')}>Về nhà</button>}
         </>
       )}
       <div className={s.options}>
+        {!sub && home && (
+          <button type="button" onClick={() => setView('fridge')}>Tủ lạnh
+            <small>{pending ? 'Cất đồ · ' + pending + ' loại' : 'Xem nguyên liệu'}</small>
+          </button>
+        )}
         {!sub && home && !g.today.shopping && (
           <button type="button" onClick={() => setView('recipes')}>Lập danh sách<small>Đi siêu thị</small></button>
         )}
@@ -215,10 +219,8 @@ export function PixelActivity({ session, speak, toggle, wake }: {
   session: Session; speak: Speak; toggle: () => void; wake: () => void;
 }) {
   const { visible: g, show, step, muted, back, warnings, view } = session;
-  return (
-    <main className={s.room} aria-label="Thành phố DoDo" data-sleep={g.report}
-      data-tea={g.at === 'tea' && !g.route && !step && view !== 'drinks'}>
-      <PixelScene session={session} speak={speak} />
+  const hud = (
+    <>
       <header className={s.hud}>
         <button type="button" onClick={back} aria-label="Về menu"><Icon name="menu" size={19} /></button>
         <button type="button" aria-label="Tạm dừng" onClick={() => show('Tạm dừng')}>
@@ -236,7 +238,18 @@ export function PixelActivity({ session, speak, toggle, wake }: {
         </button>
       </header>
       <div className={s.warnings}>{warnings}</div>
-      <div className={s.sheet} key={step ? step.id + (step.value || '') : view || g.at}>
+    </>
+  );
+  if (g.at === 'cafe' && !g.route && !g.report) {
+    return <Cafe session={session} speak={speak} hud={hud}
+      activities={close => <Activities session={session} speak={speak} close={close} />} />;
+  }
+  return (
+    <main className={s.room} aria-label="Thành phố DoDo" data-sleep={g.report}
+      data-tea={g.at === 'tea' && !g.route && !step && view !== 'drinks'}>
+      <PixelScene session={session} speak={speak} />
+      {hud}
+      <div className={s.sheet} key={step ? step.id + (step.value || step.answer) : view || g.at}>
         {g.report ? <Night g={g} wake={wake} show={show} speak={speak} /> : (
           <section className={shared.game + ' ' + s.dialog} aria-label="Hoạt động ở Thành phố DoDo">
             {step ? (

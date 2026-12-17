@@ -1,13 +1,25 @@
 import { fruits } from '../shopping';
 import { sequence } from './career';
 import { rooms } from './rooms';
-import { clamp, level, money, pick, skill, step, word, type Counts, type Game, type Step } from './model';
+import {
+  clamp,
+  level,
+  money,
+  pick,
+  skill,
+  step,
+  word,
+  type Command,
+  type Counts,
+  type Game,
+  type Step,
+} from './model';
 import { total } from './wallet';
 
 export const sections = [
   '蔬菜区|Rau củ',
   '蛋奶区|Trứng và sữa',
-  '粮油区|Gạo và dầu',
+  '粮油区|Lương thực',
   '肉类区|Thịt, cá',
   '饮料区|Đồ uống',
   '水果区|Trái cây',
@@ -56,6 +68,34 @@ const pantryArt: Grocery[] = [
   ['醋|Giấm', 28, 7, '瓶'],
   ['奶茶|Trà sữa', 54, 4, '杯'],
 ];
+// Row-major order of market-fresh.webp.
+const freshArt: Grocery[] = [
+  ['胡萝卜|Cà rốt', 18, 0, '根'],
+  ['黄瓜|Dưa leo', 22, 0, '根'],
+  ['豆浆|Sữa đậu nành', 32, 1, '盒'],
+  ['奶油|Kem sữa', 62, 1, '盒'],
+  ['鸭蛋|Trứng vịt', 23, 1, '个'],
+  ['嫩豆腐|Đậu hũ non', 36, 1, '盒'],
+  ['面粉|Bột mì', 46, 2, '袋'],
+  ['意大利面|Mì Ý', 58, 2, '包'],
+  ['燕麦片|Yến mạch', 52, 2, '包'],
+  ['米粉|Bún gạo', 36, 2, '包'],
+  ['鸡胸肉|Ức gà', 75, 3, '块'],
+  ['三文鱼|Cá hồi', 155, 3, '块'],
+  ['香肠|Xúc xích', 42, 3, '根'],
+  ['咖啡|Cà phê', 65, 4, '杯'],
+  ['葡萄汁|Nước nho', 45, 4, '瓶'],
+  ['椰子水|Nước dừa', 49, 4, '杯'],
+  ['柠檬水|Nước chanh', 33, 4, '杯'],
+  ['纸巾|Khăn giấy', 25, 6, '盒'],
+  ['洗衣液|Nước giặt', 98, 6, '瓶'],
+  ['洗洁精|Nước rửa chén', 53, 6, '瓶'],
+  ['洗手液|Nước rửa tay', 38, 6, '瓶'],
+  ['黑胡椒|Tiêu đen', 36, 7, '瓶'],
+  ['香油|Dầu mè', 46, 7, '瓶'],
+  ['蜂蜜|Mật ong', 65, 7, '罐'],
+  ['番茄酱|Sốt cà chua', 42, 7, '瓶'],
+];
 const catalog: Grocery[] = [
   ['西红柿|Cà chua', 25, 0, '个'],
   ['鸡蛋|Trứng', 15, 1, '个'],
@@ -82,6 +122,7 @@ const catalog: Grocery[] = [
   ]),
   ...extraArt,
   ...pantryArt.slice(15),
+  ...freshArt,
 ];
 export const goods = Object.fromEntries(
   catalog.map(([name, price, section, unit], tile) => [
@@ -94,6 +135,7 @@ export const goods = Object.fromEntries(
       tile,
       extra: extraArt.indexOf(catalog[tile]),
       pantry: pantryArt.indexOf(catalog[tile]),
+      fresh: freshArt.indexOf(catalog[tile]),
     },
   ]),
 );
@@ -260,12 +302,190 @@ export const dishes: Recipe[] = [
       '撒葱花|Rắc hành',
     ],
   ],
+  [
+    1,
+    '胡萝卜炒饭|Cơm rang cà rốt',
+    { 胡萝卜: 1, 鸡蛋: 1, 米饭: 1, 油: 1 },
+    [wash, cut, egg, hot, oil, '炒鸡蛋|Đảo trứng', '放胡萝卜|Thêm cà rốt', '放米饭|Thêm cơm', fry],
+  ],
+  [
+    1,
+    '黄瓜炒鸡蛋|Dưa leo xào trứng',
+    { 黄瓜: 1, 鸡蛋: 1, 油: 1, 盐: 1 },
+    [wash, '切黄瓜|Thái dưa leo', egg, stir, hot, oil, '炒鸡蛋|Đảo trứng', '放黄瓜|Thêm dưa leo', fry, salt],
+  ],
+  [
+    1,
+    '牛奶燕麦粥|Cháo yến mạch sữa',
+    { 燕麦片: 1, 牛奶: 1, 蜂蜜: 1 },
+    ['倒牛奶|Rót sữa', hot, '放燕麦片|Cho yến mạch', stir, '煮粥|Nấu cháo', '加蜂蜜|Thêm mật ong'],
+  ],
+  [
+    1,
+    '香肠米粉|Bún xúc xích',
+    { 米粉: 1, 香肠: 1, 青菜: 1 },
+    [wash, '切香肠|Thái xúc xích', boil, '放香肠|Cho xúc xích', '下米粉|Thả bún', '放青菜|Thêm rau'],
+  ],
+  [
+    1,
+    '黑椒鸡丁|Gà xào tiêu đen',
+    { 鸡胸肉: 1, 胡萝卜: 1, 黑胡椒: 1, 油: 1 },
+    [
+      wash,
+      cut,
+      '切鸡丁|Thái gà hạt lựu',
+      hot,
+      oil,
+      '炒鸡丁|Xào gà',
+      '放胡萝卜|Thêm cà rốt',
+      '撒黑胡椒|Rắc tiêu đen',
+      fry,
+    ],
+  ],
+  [
+    2,
+    '香煎三文鱼|Cá hồi áp chảo',
+    { 三文鱼: 1, 黄油: 1, 柠檬: 1 },
+    [
+      '切柠檬|Cắt chanh',
+      hot,
+      '放黄油|Cho bơ',
+      '煎三文鱼|Áp chảo cá hồi',
+      '翻面|Lật mặt cá',
+      '挤柠檬汁|Vắt chanh',
+    ],
+  ],
+  [
+    2,
+    '肉酱意大利面|Mì Ý sốt thịt',
+    { 意大利面: 1, 肉馅: 1, 番茄酱: 1, 油: 1 },
+    [
+      boil,
+      '煮意大利面|Luộc mì Ý',
+      '捞出面条|Vớt mì',
+      hot,
+      oil,
+      '炒肉馅|Xào thịt xay',
+      '加番茄酱|Thêm sốt cà chua',
+      '拌面|Trộn mì',
+    ],
+  ],
+  [
+    2,
+    '奶油蘑菇汤|Súp kem nấm',
+    { 蘑菇: 1, 奶油: 1, 面粉: 1, 牛奶: 1 },
+    [
+      '洗蘑菇|Rửa nấm',
+      '切蘑菇|Thái nấm',
+      '倒牛奶|Rót sữa',
+      '加面粉|Cho bột mì',
+      stir,
+      hot,
+      '放蘑菇|Thêm nấm',
+      '加奶油|Thêm kem sữa',
+      '煮汤|Nấu súp',
+    ],
+  ],
+  [
+    2,
+    '葱油豆腐|Đậu hũ dầu hành',
+    { 嫩豆腐: 1, 香油: 1, 生抽: 1, 葱: 1 },
+    [
+      '切豆腐|Thái đậu',
+      '切葱|Thái hành',
+      hot,
+      '蒸豆腐|Hấp đậu',
+      '加生抽|Thêm xì dầu',
+      '淋香油|Rưới dầu mè',
+      '撒葱花|Rắc hành',
+    ],
+  ],
 ];
 export const recipe = (g: Game) => dishes.find((d) => word(d[1]).text === g.recipe);
-export function missing(g: Game, needs: Counts) {
+
+// Paid items travel in the bag. Older saves already have the food in the fridge.
+export function bagFood(g: Game) {
+  return Object.keys(g.bag).filter(
+    (k) =>
+      Object.hasOwn(goods, k) &&
+      goods[k].section !== goods.牙膏.section &&
+      Number.isSafeInteger(g.bag[k]) &&
+      g.bag[k] > 0,
+  );
+}
+
+export function storageCommands(g: Game): Command[] {
+  if (g.at !== 'home' || g.bill || g.route || g.report || g.queue.length) return [];
+  const food = bagFood(g);
+  if (!food.length) return [];
+  return ['all', ...food].map((item) => ({
+    key: 'stow:' + item,
+    label: item === 'all' ? 'Cất tất cả' : 'Cất ' + word(goods[item].name).vi.toLowerCase(),
+    run(p) {
+      const items = item === 'all' ? food : [item];
+      for (const k of items) {
+        p.fridge[k] = (p.fridge[k] || 0) + p.bag[k];
+        delete p.bag[k];
+      }
+      const name =
+        item === 'all' ? items.length + ' loại thực phẩm' : word(goods[item].name).vi.toLowerCase();
+      p.feedback = 'Đã cất ' + name + ' vào tủ lạnh.';
+    },
+  }));
+}
+
+export function missing(g: Game, needs: Counts, basket: Counts = {}) {
   const list: Counts = {};
-  for (const [k, n] of Object.entries(needs)) if ((g.fridge[k] || 0) < n) list[k] = n - (g.fridge[k] || 0);
+  for (const [k, n] of Object.entries(needs)) {
+    const remaining = n - (g.fridge[k] || 0) - (g.bag[k] || 0) - (basket[k] || 0);
+    if (remaining > 0) list[k] = remaining;
+  }
   return list;
+}
+
+export function canBrowse(g: Game) {
+  return (
+    g.at === 'market' &&
+    level(g) >= 3 &&
+    !g.today.shopping &&
+    !g.report &&
+    !g.route &&
+    !g.bill &&
+    !g.queue.length &&
+    !g.marketTask &&
+    !Object.keys(g.list).length
+  );
+}
+
+// While shopping freely the cart is saved between visits. Lock the list only when
+// the player confirms the bill. Both game modes settle it via payment.settle.
+export function changeCart(g: Game, action: string, pay: (price: number) => void) {
+  if (!canBrowse(g)) return false;
+  if (action.startsWith('pay:')) {
+    const dish = action.slice(4);
+    if (!Object.keys(g.cart).length || (g.bag.needPaste && !g.cart.牙膏)) return false;
+    for (const [k, n] of Object.entries(g.cart)) {
+      if (!Object.hasOwn(goods, k) || !Number.isInteger(n) || n < 1 || n > quantities.length) return false;
+    }
+    const price = cost(g.cart, g);
+    if (price > total(g.wallet)) return false;
+    if (dish) {
+      const d = dishes.find((item) => word(item[1]).text === dish);
+      if (!d || g.today.cooking || skill(g.cooking) < d[0] || Object.keys(missing(g, d[2], g.cart)).length)
+        return false;
+    }
+    g.recipe = dish;
+    g.list = { ...g.cart };
+    pay(price);
+    return true;
+  }
+  const k = action.slice(1);
+  if (!Object.hasOwn(goods, k) || !['+', '-'].includes(action[0])) return false;
+  const n = (g.cart[k] || 0) + (action[0] === '+' ? 1 : -1);
+  if (n < 0 || n > quantities.length) return false;
+  if (n) g.cart[k] = n;
+  else delete g.cart[k];
+  return true;
 }
 export function plan(g: Game, i: number) {
   const atEntrance = g.at === 'market' && (i === -1 || i === -2) && !g.recipe && !Object.keys(g.list).length;
@@ -533,7 +753,16 @@ export function cook(g: Game) {
 export function eat(g: Game) {
   const d = recipe(g);
   if (!d || g.today.cooking || Object.keys(missing(g, d[2])).length) return;
-  for (const [k, n] of Object.entries(d[2])) g.fridge[k] -= n;
+  // The player can also cook straight from the shopping bag.
+  for (const [k, n] of Object.entries(d[2])) {
+    const stored = g.fridge[k] || 0;
+    if (stored >= n) g.fridge[k] = stored - n;
+    else {
+      g.fridge[k] = 0;
+      g.bag[k] -= n - stored;
+      if (!g.bag[k]) delete g.bag[k];
+    }
+  }
   g.today.cooking = true;
   const score = 100 - Object.values(g.today.penalty).reduce((sum, n) => sum + n, 0);
   const stars = (g.today.rating = Math.max(1, Math.ceil(score / 20)));

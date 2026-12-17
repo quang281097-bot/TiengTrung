@@ -56,7 +56,7 @@ const readings: Record<string, string> = {
 };
 const specific = new RegExp(
   Object.keys(readings).map((key) => {
-    if (key === '切') return '切(?=菜|西红柿|葱|丝|肉|姜|牛肉|豆腐|橙子|好)';
+    if (key === '切') return '切(?=菜|西红柿|葱|丝|肉|姜|牛肉|豆腐|橙子|好|黄瓜|香肠|鸡丁|柠檬|蘑菇)';
     if (key === '倒') return '倒(?=茶|水|热牛奶|牛奶|油|入|可乐|掉)';
     return key;
   }).join('|'),
