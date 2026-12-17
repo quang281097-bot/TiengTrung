@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import Icon from '../../../components/ui/Icon';
+import { MusicControl } from '../MusicControl';
 import type { Phrase } from '../story';
 import { Interaction } from './Interaction';
 import { DistrictArt } from './DistrictArt';
@@ -248,6 +249,7 @@ export function PixelActivity({ session, speak, toggle, wake, winter }: {
           <Icon name="layers" size={17} /><span>{money(total(g.wallet))}</span>
         </button>
         <button type="button" aria-label="Sổ từ" onClick={() => show('Sổ từ')}><Icon name="book" size={19} /></button>
+        <MusicControl />
         <button type="button" aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'} onClick={toggle}>
           <Icon name={muted ? 'muted' : 'volume'} size={19} />
         </button>

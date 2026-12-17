@@ -21,6 +21,18 @@ const { profile, level, levels, limit, word } = require(root + 'model'),
   { morning, start } = require(root + 'home'),
   { restore, miss, reward } = require(root + 'learning');
 
+test('Background music loops without clipping, a sharp seam or silent bars', () => {
+  const { gameMusic, rate } = require(root + '../gameMusic');
+  const track = gameMusic();
+  assert.ok(track.length >= rate * 60);
+  assert.ok(Math.abs(track[0] - track[track.length - 1]) < .01);
+  for (let i = 0; i < track.length; i += rate) {
+    const second = track.subarray(i, i + rate);
+    const peak = second.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
+    assert.ok(peak > .01 && peak < 1);
+  }
+});
+
 test('Game readings cover kitchen actions, service, prices and bus lines without changing answer keys', () => {
   const { spokenText, spokenLine } = require(root + 'pronunciation');
   assert.equal(word('店长，早上好！').pinyin, 'diàn zhǎng， zǎo shàng hǎo！');
@@ -1652,10 +1664,48 @@ test('Four connected districts have 36 distinct doors, reachable residents and c
   }
 });
 
-test('Held arrows and joystick traverse the six street joins and both central crossings in either direction', () => {
-  const { cityArea, doors, plaza, streetTarget } = require(root + '../thanh-pho-dodo/districts');
+test('The alleys beside the supermarket clear the trees and stay open to the sidewalk', () => {
+  const { cityArea: { onPath } } = require(root + '../thanh-pho-dodo/districts');
+  for (const x of [1000, 1070, 1136, 2176, 2240]) {
+    for (let y = 48; y <= 480; y++) assert(onPath({ x, y }), 'blocked alley at ' + x + ',' + y);
+  }
+  for (const [x, y] of [[950, 290], [1180, 186], [2100, 80], [1206, 568], [1874, 568]]) {
+    assert(!onPath({ x, y }), 'tree inside the walkway at ' + x + ',' + y);
+  }
+  for (let x = 580; x <= 2616; x++) assert(onPath({ x, y: 464 }));
+});
+
+test('Street trees stand outside the lanes, with a continuous path from the tea shop to the bakery', () => {
+  withGameComponents(render => {
+    const { block, cityArea, districts } = require(root + '../thanh-pho-dodo/districts');
+    const { streetTrees } = require(root + '../thanh-pho-dodo/StreetTrees');
+    const { DistrictArt } = require(root + '../thanh-pho-dodo/DistrictArt');
+    for (const [zone, trees] of streetTrees.entries()) {
+      for (const { x, y, size, kind } of trees) {
+        const radius = Math.ceil((kind === 'planter' ? 20 : 36) * size);
+        for (const dx of [-radius, 0, radius]) {
+          const base = { x: districts[zone].x + x + dx, y: districts[zone].y + y };
+          assert(!cityArea.onPath(base), 'tree in a walking lane at ' + JSON.stringify(base));
+        }
+      }
+      for (const winter of [true, false]) {
+        const html = render(DistrictArt, { zone, winter });
+        assert.equal((html.match(/<use href="[^"]+-(?:tree|fir|planter)"/g) ?? []).length, trees.length);
+        const firstBuilding = html.indexOf('scale(0.8)');
+        assert(html.indexOf('data-trees="back"') >= 0 && html.indexOf('data-trees="back"') < firstBuilding);
+        assert(html.indexOf('data-trees="front"') > html.lastIndexOf('scale(0.8)'));
+      }
+    }
+    for (const x of [block.width - 56, block.width, block.width + 56]) {
+      for (let y = 48; y <= 612; y++) assert(cityArea.onPath({ x, y }));
+    }
+  });
+});
+
+test('Held arrows and joystick traverse the street joins and both central crossings in either direction', () => {
+  const { cityArea, doors, plaza } = require(root + '../thanh-pho-dodo/districts');
   const { onPath, slide, routeTo } = cityArea;
-  // A key or joystick sends short repeated steps. A successful click route alone
+  // A key or joystick sends short repeated steps. A successful automatic route alone
   // does not guarantee that holding one direction can follow an offset sidewalk.
   function hold(start, axis, end, step) {
     let p = start;
@@ -1679,7 +1729,8 @@ test('Held arrows and joystick traverse the six street joins and both central cr
     hold(seam, 'y', 2180, step);
     hold({ x: 2600, y: 2032 }, 'x', 3592, step);
     hold({ x: 2636, y: 1032 }, 'x', 3586, step);
-    for (const [west, east] of [['tea', 'bakery'], ['cafe', 'fashion'], ['fashion', 'cinema'], ['restaurant', 'bikes'],
+    for (const [west, east] of [['home', 'market'], ['market', 'tea'], ['tea', 'bakery'],
+      ['cafe', 'fashion'], ['fashion', 'cinema'], ['restaurant', 'bikes'],
       ['stationery', 'buns'], ['clinic', 'gifts'], ['sports', 'fruit']]) {
       hold(doors[west], 'x', doors[east].x, step);
       hold(doors[east], 'x', doors[west].x, step);
@@ -1689,15 +1740,12 @@ test('Held arrows and joystick traverse the six street joins and both central cr
       hold({ x: 3072, y: south }, 'y', north, step);
     }
   }
-  for (const target of [doors.cafe, doors.fashion, plaza, { x: 3072, y: 1440 }]) {
+  for (const target of [doors.cafe, doors.fashion, plaza, { x: 3072, y: 1280 }, { x: 3072, y: 1440 }]) {
     const path = routeTo(seam, target);
     assert.deepEqual(path.at(-1), target);
     assert(path.every(p => p.x > 2450 && p.x < 3700), 'unnecessary detour around the crossing');
   }
-  const tap = streetTarget({ x: 2947, y: 1280 });
-  assert.deepEqual(tap, { x: 3072, y: 1280 });
-  assert.deepEqual(routeTo(seam, tap).at(-1), tap);
-  assert.equal(streetTarget(doors.cafe), doors.cafe);
+  assert(!onPath({ x: 2947, y: 1280 }), 'asphalt beside the crossing stays closed');
   assert(!onPath({ x: 2600, y: 1280 }), 'traffic lane outside the crossing stays closed');
   assert(!onPath({ x: 3500, y: 960 }), 'shop walls stay closed');
 });
@@ -2047,6 +2095,9 @@ test('DoDo buildings render at 80% with signs above the same entrances and an un
       for (const winter of [true, false]) {
         const html = render(DistrictArt, { zone, winter });
         assert(html.includes(winter ? district.winter : district.image));
+        for (const id of districtSites[zone]) {
+          assert(html.includes('-' + (id === 'fashion' ? 'front' : id) + ')"'), 'missing contour for ' + id);
+        }
         assert.equal((html.match(/scale\(0\.8\)/g) ?? []).length, zone === 0 ? 8 : 9);
       }
       for (const id of districtSites[zone]) {
@@ -2093,6 +2144,9 @@ test('Each pair of districts shares one continuous road and five walkable crossi
       for (const winter of [true, false]) {
         const html = render(DistrictArt, { zone, winter, paired: true });
         assert(html.includes('viewBox="0 0 6144 2048"'));
+        const paving = html.match(/<rect [^>]*fill="url\(#[^"]+-paving\)"[^>]*>/g);
+        assert.equal(paving.length, 1);
+        assert(paving[0].includes('width="' + 2 * block.width + '"'));
         for (const tile of districts.slice(zone, zone + 2)) assert(html.includes(winter ? tile.winter : tile.image));
         const strips = html.match(/<rect [^>]*fill="url\(#[^"]+-asphalt\)"[^>]*>/g);
         assert.equal(strips.length, 1);

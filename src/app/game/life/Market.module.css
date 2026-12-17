@@ -193,7 +193,6 @@
   aspect-ratio: 3 / 2;
   background: #edc48b url('/game/market-hall.webp') center/100% 100% no-repeat;
   user-select: none;
-  cursor: crosshair;
 }
 .floor :is(.sign, .tillSign) {
   position: absolute;

@@ -9,6 +9,7 @@ const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30;
 
 export type SessionUser = {
   id: string;
+  sessionId: string;
   email: string;
   displayName: string;
   role: 'admin' | 'learner';
@@ -80,7 +81,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     if (!token || !pool) return null;
 
     const result = await pool.query<SessionUser>(
-      `SELECT u.id, u.email, u.display_name AS "displayName", u.role, u.avatar_url AS "avatarUrl"
+      `SELECT u.id, s.id AS "sessionId", u.email, u.display_name AS "displayName", u.role, u.avatar_url AS "avatarUrl"
        FROM nguoi_dung u
        JOIN phien_dang_nhap s ON s.user_id = u.id
        WHERE s.token_hash = $1 AND s.expires_at > now() AND u.locked_at IS NULL

@@ -57,6 +57,8 @@ const residents: ResidentRow[] = [
 ];
 
 function streetY(x: number, y: number) {
+  // Keep Tiểu Châu beside the market, clear of the fountain's west tree.
+  if (x === 633) return 488;
   const south = y >= 1024;
   const local = south ? y - 1024 : y;
   if (!south && x < 1536) return local < 400 ? 568 : local < 800 ? 1112 : 1976;

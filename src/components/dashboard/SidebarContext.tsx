@@ -6,10 +6,11 @@ import { usePathname } from 'next/navigation';
 import { courseAccessChanged } from '../../data/homeData';
 import type { SessionUser } from '../../lib/auth';
 
-type HeaderUser = Pick<SessionUser, 'displayName' | 'role' | 'avatarUrl'>;
+type HeaderUser = Pick<SessionUser, 'sessionId' | 'displayName' | 'role' | 'avatarUrl'>;
 
 type SidebarContextType = {
   user: HeaderUser | null;
+  userReady: boolean;
   lockedSlugs: string[] | null;
   setUser: Dispatch<SetStateAction<HeaderUser | null>>;
   isCollapsed: boolean;
@@ -21,6 +22,7 @@ type SidebarContextType = {
 
 const SidebarContext = createContext<SidebarContextType>({
   user: null,
+  userReady: false,
   lockedSlugs: null,
   setUser: () => {},
   isCollapsed: true,
@@ -33,6 +35,7 @@ const SidebarContext = createContext<SidebarContextType>({
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? '/';
   const [user, setUser] = useState<HeaderUser | null>(null);
+  const [userReady, setUserReady] = useState(false);
   const [lockedSlugs, setLockedSlugs] = useState<string[] | null>(null);
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
@@ -53,13 +56,17 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
         if (window.innerWidth >= 901 && !userToggledRef.current && !data?.user) setIsCollapsed(false);
       } catch {
         if (!signal.aborted) setUser(null);
+      } finally {
+        if (!signal.aborted) setUserReady(true);
       }
     }
     void refreshUser();
     window.addEventListener('focus', refreshUser);
+    window.addEventListener('pageshow', refreshUser);
     return () => {
       controller?.abort();
       window.removeEventListener('focus', refreshUser);
+      window.removeEventListener('pageshow', refreshUser);
     };
   }, []);
 
@@ -123,7 +130,7 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
 
   return (
     <SidebarContext.Provider
-      value={{ user, setUser, lockedSlugs, isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation }}
+      value={{ user, userReady, setUser, lockedSlugs, isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation }}
     >
       {children}
     </SidebarContext.Provider>

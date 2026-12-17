@@ -81,12 +81,17 @@ export const doors: Record<string, Point & { label: number }> = {
   restaurant: { x: 2600, y: 1960, label: 1590 },
 };
 const paths: Rect[] = [
-  [40, 416, 3072, 608], [40, 1032, 3072, 1232], [40, 1936, 3072, 2032],
-  [940, 48, 1190, 560], [2072, 48, 2296, 560],
-  [888, 552, 1032, 1104], [2040, 552, 2200, 1104],
+  // A continuous lane below the steps, with room for the two trees in
+  // front of the market. Both seasons use the same clearances.
+  [40, 424, 3072, 488],
+  [40, 480, 1096, 608], [1336, 480, 1744, 608], [2000, 480, 3072, 608],
+  [984, 48, 1152, 488], [2160, 48, 2280, 488],
+  [888, 552, 1000, 1104], [2056, 552, 2200, 1104],
+  [40, 1048, 3072, 1232], [2496, 1032, 2736, 1056],
   [862, 1088, 988, 1504], [2016, 1088, 2136, 1504],
   [40, 1408, 3056, 1560],
   [904, 1432, 1064, 1968], [2024, 1432, 2192, 1976],
+  [40, 1960, 3072, 2032],
   [1352, 1880, 1504, 1976],
 ];
 const streets = [306, 604, 966];
@@ -115,14 +120,15 @@ for (const [index, lots] of localDoors.entries()) {
   }
   paths.push(
     [x + (index === 0 ? 856 : 80), y + 480, x + 2992, y + 704],
-    [x + 200, y + 1188, x + 2872, y + 1232],
-    [x + 84, y + 1908, x + 2980, y + 1956],
+    [x + 264, y + 1200, x + 2832, y + 1232],
+    [x + 80, y + 1224, x + 2992, y + 1232],
+    [x + 84, y + 1932, x + 2980, y + 1956],
     [x + 72, y + 1400, x + 3000, y + 1480],
     [x + 932, y + 52, x + 1040, y + 1960],
     [x + 2036, y + 52, x + 2136, y + 1960],
     ...[980, 2086].flatMap((center): Rect[] => [
-      [x + center - 124, y + 52, x + center + 124, y + 1220],
-      [x + center - 124, y + 1400, x + center + 124, y + 1956],
+      [x + center - 92, y + 52, x + center + 92, y + 1220],
+      [x + center - 92, y + 1400, x + center + 92, y + 1956],
     ]),
   );
 }
@@ -135,10 +141,10 @@ export const centralCrossings: Rect[] = [
 // These rectangles describe collision geometry only. The painted paving and
 // road run across both districts independently of the shapes used for walking.
 const links: Rect[] = [
-  [3000, 544, 3144, 2072], [3000, 4064, 3144, 6044],
+  [3000, 48, 3144, 2072], [3000, 4064, 3144, 6044],
   [2952, 480, 3192, 636], [2880, 1136, 3304, 1232],
   [2912, 1920, 3264, 2048],
-  [2960, 4576, 3184, 4800], [2840, 5288, 3304, 5324], [2944, 6012, 3192, 6044],
+  [2960, 4576, 3184, 4800], [2960, 5320, 3192, 5328], [2944, 6012, 3192, 6044],
   [5120, 1936, 5200, 2072], [944, 4064, 1020, 4184], [5120, 4064, 5200, 4184],
 ];
 paths.push(...links,
@@ -177,20 +183,10 @@ export const nearby = (p: Point) => sites.find(id => {
 });
 // Follow changes in sidewalk depth while a direction is held at a join.
 const turnAssist = (p: Point) => {
+  if (p.x < width && p.y >= 424 && p.y <= 608) return 128;
   if (Math.abs(p.x - width) <= 256) return 128;
   if (Math.abs(p.x - (width + 980)) <= 128 && p.y < 1232) return fashionSetback;
   return 18;
 };
 export const cityArea = walkableArea({ width: width * 2, height: height * 3 }, paths, 16, turnAssist);
-// A tap on the asphalt beside a crossing should not snap back to the curb
-// the player is standing on. Aim for the painted stripes on the same row.
-export function streetTarget(point: Point) {
-  if (!cityArea.onPath(point)) {
-    for (const [left, top, right, bottom] of centralCrossings) {
-      if (point.y > top && point.y < bottom && point.x >= left - 128 && point.x <= right + 128)
-        return { x: (left + right) / 2, y: point.y };
-    }
-  }
-  return point;
-}
 export const entranceAt = (p: Point) => cityArea.onPath(p) ? nearby(p) : undefined;

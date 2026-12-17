@@ -1,10 +1,12 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
+import { MusicControl } from '../MusicControl';
 import type { Phrase } from '../story';
 import { DistrictArt, lots } from '../thanh-pho-dodo/DistrictArt';
+import { PlazaArt } from '../thanh-pho-dodo/PlazaArt';
 import { Snowfall } from '../thanh-pho-dodo/Snowfall';
 import { clamp, distance } from './walkMap';
-import { block, cityArea, districtAt, districts, districtSites, doors, garden, inDistrict, nearby, plaza, roads, signals, sites, streetTarget, venues } from '../thanh-pho-dodo/districts';
+import { block, cityArea, districtAt, districts, districtSites, doors, inDistrict, nearby, plaza, roads, signals, sites, venues } from '../thanh-pho-dodo/districts';
 import { VenueVisit } from '../thanh-pho-dodo/VenueVisit';
 import { lesson, visitXp } from '../thanh-pho-dodo/visits';
 import { cityCommands } from '../thanh-pho-dodo/cityGame';
@@ -32,7 +34,6 @@ const square = word('广场|Quảng trường');
 
 const Terrain = memo(function Terrain({ winter, belt = false }: { winter: boolean; belt?: boolean }) {
   const bounds = cityArea.bounds;
-  const season = winter ? 'winter' : 'image';
   return (
     <em className={c.terrain} aria-hidden>
       {!belt && [0, 2].map(zone => (
@@ -40,16 +41,9 @@ const Terrain = memo(function Terrain({ winter, belt = false }: { winter: boolea
           <DistrictArt zone={zone} winter={winter} paired />
         </em>
       ))}
-      <em style={{
-        left: '25%', top: belt ? 0 : '33.33333%', width: '50%', height: belt ? '100%' : '33.33334%',
-        backgroundImage: 'url(' + districts[4][season] + ')',
-      }} />
-      {['left', 'right'].map(side => (
-        <em key={side} style={{
-          [side]: 0, top: belt ? 0 : '33.33333%', width: '25%', height: belt ? '100%' : '33.33334%',
-          backgroundImage: 'url(' + garden[season] + ')', backgroundSize: '200% 100%', backgroundPosition: side,
-        }} />
-      ))}
+      <em style={{ left: 0, top: belt ? 0 : '33.33333%', width: '100%', height: belt ? '100%' : '33.33334%' }}>
+        <PlazaArt winter={winter} atlas={belt} />
+      </em>
     </em>
   );
 });
@@ -345,14 +339,8 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
       shortcut={<button type="button" className={c.landmark} onClick={visitPlaza}>
         {winter ? '🎄 Cây thông' : 'Quảng trường'}
       </button>}
-      paused={paused || !!board || !!venue}
       district={districts[currentZone].name}
       overview={overview}
-      walkTo={(point) => {
-        setMeeting(false);
-        setPhrase(undefined);
-        go(streetTarget(point));
-      }}
       scenery={
         <>
           {winter && <i aria-hidden className={c.star} style={{ left: plaza.x, top: block.height + 354 }} />}
@@ -382,6 +370,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
           <b>{clock(g.time)}</b>
           <small>Ngày {g.day}</small>
         </div>
+        <MusicControl />
         <button aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'} type="button" onClick={toggle}>
           <Icon name={muted ? 'muted' : 'volume'} />
         </button>
@@ -479,7 +468,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
           <span>Chạm Dodo để nhận nhiệm vụ · Mở Địa điểm để khám phá thành phố</span>
         ) : !visited && !walking && here === g.at ? (
           <span>
-            Chạm đường hoặc dùng cần để đi <em>· WASD / ↑ ↓ ← →</em>
+            Dùng cần để di chuyển <em>· WASD / ↑ ↓ ← →</em>
           </span>
         ) : null}
       </div>

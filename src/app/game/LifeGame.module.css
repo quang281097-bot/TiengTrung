@@ -493,7 +493,7 @@
   .modeTip { font-size: 12px; }
   .tool, .score { min-height: 39px; min-width: 39px; font-size: 13px; border-radius: 13px; }
   .tool:first-child { padding-inline: 12px; }
-  .toolbar { gap: 8px; }
+  .toolbar { gap: 8px; flex-wrap: wrap; }
   .chapter { gap: 6px; }
   .chapter h1 { font-size: clamp(18px, 5vw, 24px); gap: 2px 8px; }
   .progress { font-size: 12px; gap: 3px; }

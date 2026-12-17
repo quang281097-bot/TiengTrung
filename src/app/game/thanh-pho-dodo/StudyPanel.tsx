@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
+import { MusicContext } from '../MusicControl';
 import { usePronunciationRecording } from '../../../lib/usePronunciationRecording';
 import type { Phrase } from '../gameWords';
 import { goods, orderLine, quantities } from '../life/kitchen';
@@ -49,6 +50,11 @@ function Prompt({ line, state, muted, say, act }: Round & { line: Phrase }) {
 }
 
 function Repeat({ line, say }: { line: Phrase; say: Voice['say'] }) {
+  const { setQuiet } = useContext(MusicContext);
+  useEffect(() => {
+    setQuiet(true);
+    return () => setQuiet(false);
+  }, [setQuiet]);
   const mic = usePronunciationRecording(line.text, true);
   return <div className={s.repeat}>
     <button type="button" onClick={() => say(line)}>

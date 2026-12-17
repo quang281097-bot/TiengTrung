@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
+import { MusicControl } from '../MusicControl';
 import type { Phrase } from '../story';
 import { CashTray, Quantity } from './CashTray';
 import { bagFood, canBrowse, cost, goods, recipe, orderLine, sections, unitPrice } from './kitchen';
@@ -182,6 +183,7 @@ export function Market({
               <Icon name="clock" size={17} />
               {clock(g.time)}
             </button>
+            <MusicControl />
             <button type="button" aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'} onClick={toggleSound}>
               <Icon name={muted ? 'muted' : 'volume'} />
             </button>

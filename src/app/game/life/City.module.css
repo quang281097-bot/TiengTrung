@@ -107,7 +107,6 @@
   transform-origin: 0 0;
   will-change: transform;
   image-rendering: pixelated;
-  cursor: crosshair;
 }
 .world::after {
   content: '';
@@ -1120,7 +1119,13 @@
     display: none;
   }
 }
-@media (max-width: 355px) {
+@media (max-width: 375px) {
+  .hud {
+    gap: 3px;
+  }
+  .time {
+    padding-inline: 4px;
+  }
   .profile i {
     display: none;
   }

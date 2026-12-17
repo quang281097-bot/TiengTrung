@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
+import { MusicControl } from '../MusicControl';
 import { clock, level, levels, money, type Game } from '../life/model';
 import type { SyncState } from '../life/progress';
 import { place } from '../life/travel';
@@ -88,6 +89,7 @@ export function CityMenu({ winter, toggleWinter, game: g, sync, muted, toggle, p
               <Icon name={muted ? 'muted' : 'volume'} size={19} />
               Âm thanh <b>{muted ? 'Tắt' : 'Bật'}</b>
             </button>
+            <MusicControl className={s.second} label />
             <button type="button" className={s.second} role="switch" aria-label="Giáng sinh"
               aria-checked={winter} onClick={toggleWinter}>
               <span aria-hidden>❄</span> Giáng sinh <b>{winter ? 'Bật' : 'Tắt'}</b>

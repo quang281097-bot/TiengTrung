@@ -19,9 +19,7 @@ export function WalkView({
   inspecting,
   night,
   weather,
-  paused,
   overview,
-  walkTo,
   scenery,
   backdrop,
   shortcut,
@@ -34,9 +32,7 @@ export function WalkView({
   inspecting?: Rect;
   night: boolean;
   weather?: number;
-  paused: boolean;
   overview: () => void;
-  walkTo: (p: Point) => void;
   scenery: ReactNode;
   backdrop?: ReactNode;
   shortcut?: ReactNode;
@@ -102,12 +98,6 @@ export function WalkView({
           width: town.width,
           height: town.height,
           transform: 'translate3d(' + -cameraX + 'px,' + -cameraY + 'px,0) scale(' + scale + ')',
-        }}
-        onClick={(e) => {
-          if (e.target !== e.currentTarget || paused) return;
-          const r = e.currentTarget.getBoundingClientRect();
-
-          walkTo({ x: (e.clientX - r.left) / scale, y: (e.clientY - r.top) / scale });
         }}
       >
         {backdrop}

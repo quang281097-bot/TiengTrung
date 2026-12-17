@@ -84,7 +84,7 @@ Chạy `npm run test:game` từ thư mục dự án để kiểm tra logic. Bộ
 - Trò chơi phạt ¥5 khi đi bộ vượt đèn đỏ, ¥20 khi đạp xe vượt đèn đỏ, ¥10 khi không giảm tốc trước trường hoặc đỗ sai. Mỗi tình huống lập một biên bản, phần còn thiếu trừ từ thu nhập kế tiếp. Sai lần ba khi khóa nhà hoặc xe làm mất tối đa ¥15 và giảm 10 điểm tâm trạng.
 - Từ ngày 2, trước khi bắt đầu buổi sáng, hãy ôn 3 từ đã gặp hôm trước. Thi lên C2, C3, C4 và C5 gồm lần lượt 2, 4, 6 và 8 từ đã học, sau đó là một tình huống nghề nghiệp.
 - Trong phòng tắm, chạm vào bàn chải rồi kem đánh răng trước khi đánh răng. Từ cấp 3 có thêm bài tìm đồ vật không hiện nhãn. Từ cấp 4 có thêm phòng khách và dụng cụ nấu ăn. Bữa sáng có bốn món tự chọn.
-- Chọn món hoặc danh sách trái cây, xem lại đồ cần mua, bấm Đi siêu thị rồi chọn phương tiện trên bản đồ. Dừng khi gặp đèn đỏ và chỉ qua đường khi đèn xanh. Tại [siêu thị](sieu-thi-tieu-tuyet.webp), hỏi nhân viên, chạm biển tên quầy, chọn món trên kệ và nhập số lượng. Khi đủ hàng, chọn 收银区 và kiểm tra tiền thối. Giữ cần điều khiển, phím mũi tên hoặc WASD để di chuyển. Thả tay để dừng. Có thể chạm sàn hoặc biển tên để xe tự đi đến vị trí đã chọn. Khi tên quầy hiện trên nút tương tác, bấm nút này hoặc phím E để chọn quầy. Xe giữ chỗ khi chuyển sang món tiếp theo. Giá trong ngày áp dụng cho cả dự toán, giỏ và thanh toán.
+- Chọn món hoặc danh sách trái cây, xem lại đồ cần mua, bấm Đi siêu thị rồi chọn phương tiện trên bản đồ. Dừng khi gặp đèn đỏ và chỉ qua đường khi đèn xanh. Tại [siêu thị](sieu-thi-tieu-tuyet.webp), hỏi nhân viên, chạm biển tên quầy, chọn món trên kệ và nhập số lượng. Khi đủ hàng, chọn 收银区 và kiểm tra tiền thối. Giữ cần điều khiển, phím mũi tên hoặc WASD để di chuyển. Thả tay để dừng. Chạm biển tên để xe tự đi đến quầy. Khi tên quầy hiện trên nút tương tác, bấm nút này hoặc phím E để chọn quầy. Xe giữ chỗ khi chuyển sang món tiếp theo. Giá trong ngày áp dụng cho cả dự toán, giỏ và thanh toán.
 - Màn luyện tập số 4 dùng danh sách mẫu gồm 2 cà chua, 6 trứng, 1 bó rau, 1 miếng đậu phụ và 1 chai sữa. Ở màn 4 đã mở khóa, bạn có thể chọn thêm một trong hai thử thách tìm hàng. Trong hành trình chính, danh sách phụ thuộc công thức hoặc thử thách đã chọn. Đồng hồ mua sắm tính tổng thời gian trả lời, sau 10 phút hiển thị phần vượt giờ. Đồng hồ từng câu vẫn áp dụng luật trả lời sai và hết giờ.
 - Từ cấp 5, vào **饮品店 · Quán nước** trên bản đồ. Chạm nhân viên để nghe lời chào. Chạm vào một trong bốn bàn hoặc ghế để ngồi và mở thực đơn. Nếu đã hẹn, Tiểu Mỹ sẽ ngồi đối diện. Bấm loa để nghe tên đồ uống, chọn món để bắt đầu hội thoại về cỡ ly, đường và đá rồi thanh toán. Game lưu số bàn trong suốt lượt gọi món.
 - Đóng thực đơn để tiếp tục ngồi hoặc chọn **Đứng dậy**. Khi chưa gọi món, chạm bàn khác để đổi chỗ miễn phí. Tại quán nước và nhà hàng, chỉ món đã thanh toán mới được đánh dấu đã dùng trong ngày. Người chơi vẫn có thể gọi các món khác nếu đủ tiền.
@@ -148,11 +148,11 @@ Quán cà phê mở ở cấp 2, siêu thị ở cấp 3, xe đạp ở cấp 4,
 
 Để chơi lại, chọn **Về menu → Cài đặt → Chơi lại từ đầu**. Kiểm tra ngày, cấp và XP rồi chọn **Xác nhận chơi lại** để bắt đầu ở ngày 1, cấp 1 với 0 XP. Bản lưu DoDo cũ sẽ bị thay thế trên thiết bị này nếu chơi khách hoặc trên các thiết bị đồng bộ với tài khoản nếu đã đăng nhập. Chọn **Hủy** để giữ tiến độ. Bản lưu Cuộc đời tiếng Trung vẫn được giữ nguyên.
 
-- Dùng WASD, phím mũi tên hoặc cần ảo. Chạm mặt đường để tự tìm đường. Chạm biển hiệu để đi tới cửa. Bạn có thể đổi hướng bất cứ lúc nào hoặc nhấn Esc để dừng.
+- Dùng WASD, phím mũi tên hoặc cần ảo để di chuyển. Chạm biển hiệu để đi tới cửa. Bạn có thể đổi hướng bất cứ lúc nào hoặc nhấn Esc để dừng.
 - Nhấn **M** hoặc **Địa điểm**, chọn khu phố, chọn nơi muốn đến rồi bấm **Đi tới đây**. Tiểu Tuyết chạy nhanh khi đích ở xa và đi chậm lại gần cửa. Trên bản đồ nhỏ, chấm xanh chỉ Tiểu Tuyết, chấm vàng chỉ đích đến.
 - Bấm **Vào** hoặc **E** khi đến cửa. Trong Khu nhà, di chuyển giữa hai ô liền kề bằng cách đi bộ mất 9 phút và 2 điểm thể lực. Bấm **Đi xe** để chọn xe đạp hoặc xe buýt giữa các điểm trong khu này. Xe buýt cần tuyến thẳng và tốn ¥2.
 - Chạm một trong 43 cư dân có bong bóng hội thoại để xem tên, câu tiếng Trung, pinyin và nghĩa. Mỗi người có ba câu riêng. Chạm câu để nghe lại, chạm nhân vật hoặc nút **›** để chuyển câu. [Xem các tạo hình cư dân và người đi xe đạp](../public/game/dodo-residents.webp).
-- Có mười vạch qua đường với đèn đếm ngược. Hai vạch ở giữa bản đồ nối các khu phố với quảng trường. Giữ phím hoặc cần ảo theo hướng muốn đi, Tiểu Tuyết sẽ tự chỉnh bước khi hai vỉa hè lệch nhau. Bạn cũng có thể chạm vào vạch để băng qua đường.
+- Có mười vạch qua đường với đèn đếm ngược. Hai vạch ở giữa bản đồ nối các khu phố với quảng trường. Giữ phím hoặc cần ảo theo hướng muốn đi, Tiểu Tuyết sẽ tự chỉnh bước khi hai vỉa hè lệch nhau.
 
 ### Bốn khu phố và quảng trường
 
@@ -200,7 +200,7 @@ Nhấn vào tiến độ trên bản đồ để xem mục tiêu còn thiếu v�
 
 Chọn **Vào nhà** từ menu Thành phố DoDo. Từ phố, đến cửa nhà và bấm **Vào Nhà** hoặc **E**. Tiểu Tuyết xuất hiện ở [phòng khách](trong-nha.webp). Khi vừa thức dậy, cô ấy đứng trong phòng ngủ.
 
-- Đi bộ bằng phím mũi tên, WASD, cần ảo hoặc chạm sàn. Nhấn **M** hoặc **Các phòng** để mở [sơ đồ](so-do-nha.webp). Chọn một trong bốn phòng để đi tự động.
+- Đi bộ bằng phím mũi tên, WASD hoặc cần ảo. Nhấn **M** hoặc **Các phòng** để mở [sơ đồ](so-do-nha.webp). Chọn một trong bốn phòng để đi tự động.
 - Chạm một món đồ để Tiểu Tuyết đến cạnh và quay về phía món đó. Trên điện thoại, góc nhìn tự điều chỉnh để bạn thấy cả nhân vật và [món đang chọn](dodo-tu-lanh.webp). Chạm loa trên thẻ từ để nghe lại. **Các phòng → Đồ vật trong nhà** liệt kê 37 từ. Khi đứng gần một nhóm, nhấn **E** rồi chọn một từ trong nhóm.
 - Chạm giường để đi ngủ. Chạm tủ lạnh trong bếp rồi chọn **Mở tủ lạnh** để kiểm tra thực phẩm bất cứ lúc nào. Các lượt chơi cũ đã tự cất đồ sau khi mua vẫn giữ nguyên số lượng trong tủ. **Việc ở nhà** mở các hoạt động, hồ sơ và hành trang. Đi đến thảm đỏ và chọn **Ra phố** hoặc nhấn **E** ở bất kỳ cấp nào.
 - Để ăn sáng trước 11 giờ, chạm vào ghế, bát, đĩa hoặc đũa trong bếp rồi bấm **Ăn sáng**. Bạn cũng có thể chọn **Việc ở nhà → Ăn sáng**.

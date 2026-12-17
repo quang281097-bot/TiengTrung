@@ -7,16 +7,45 @@ import '../../styles/writing.css';
 import '../../styles/review.css';
 import '../../styles/vocabulary.css';
 
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 
 import { mobileNav } from '../../data/homeData';
 import FloatingDictionaryChat from '../vocabulary/FloatingDictionaryChat';
+import FloatingNotes from './FloatingNotes';
 import MobileBottomNav from './MobileBottomNav';
 import { CourseProgressProvider } from './CourseProgress';
 import Sidebar from './Sidebar';
 import TopHeader from './TopHeader';
 import { SidebarProvider, useSidebar } from './SidebarContext';
+
+function FloatingStudyTools() {
+  const { user, userReady } = useSidebar();
+  const [active, setActive] = useState<'dictionary' | 'notes' | null>(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.isComposing) setActive(null);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [active]);
+
+  return (
+    <div className="lx-dictionary-chat">
+      {userReady && (
+        <FloatingNotes
+          key={user?.sessionId}
+          sessionId={user?.sessionId}
+          isOpen={active === 'notes'}
+          onToggle={() => setActive(active === 'notes' ? null : 'notes')}
+        />
+      )}
+      <FloatingDictionaryChat isOpen={active === 'dictionary'} setActive={setActive} />
+    </div>
+  );
+}
 
 function ShellLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -86,7 +115,7 @@ function ShellLayout({ children }: { children: ReactNode }) {
       </div>
 
       <MobileBottomNav items={mobileNav} />
-      {pathname !== '/support' && !pathname?.startsWith('/admin/') && <FloatingDictionaryChat />}
+      {pathname !== '/support' && !pathname?.startsWith('/admin/') && <FloatingStudyTools />}
     </div>
   );
 }

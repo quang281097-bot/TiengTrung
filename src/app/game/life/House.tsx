@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
+import { MusicControl } from '../MusicControl';
 import { canHaveBreakfast, cityCommands } from '../thanh-pho-dodo/cityGame';
 import { quest } from '../thanh-pho-dodo/quests';
 import { storyView } from '../thanh-pho-dodo/windowStory';
@@ -301,9 +302,7 @@ export function House({
       inspecting={arrived?.item.box}
       night={g.time >= 1140}
       walk={walk}
-      paused={paused}
       overview={overview}
-      walkTo={travel}
       scenery={<Objects select={inspect} selected={arrived?.item} door={exit} />}
     >
       <header className={c.hud}>
@@ -322,6 +321,7 @@ export function House({
           <b>{clock(g.time)}</b>
           <small>Ngày {g.day}</small>
         </div>
+        <MusicControl />
         <button aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'} type="button" onClick={toggle}>
           <Icon name={muted ? 'muted' : 'volume'} />
         </button>
@@ -384,7 +384,7 @@ export function House({
             </button>
           ) : !moved ? (
             <span>
-              Chạm sàn để đi · Chạm đồ vật để học <em>· WASD / ↑ ↓ ← →</em>
+              Dùng cần để đi · Chạm đồ vật để học <em>· WASD / ↑ ↓ ← →</em>
             </span>
           ) : null}
         </div>

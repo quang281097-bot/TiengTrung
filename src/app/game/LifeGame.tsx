@@ -7,6 +7,7 @@ import { actions, chapters, morningRetry, shuffleChoices, type Action, type Phra
 import { listIntro, pickFruit, prepareShopping, requestFruit, type Fruit, type Shopping } from './shopping';
 import ShoppingPanel, { FruitIcon, FruitStand } from './ShoppingPanel';
 import { useGameSound } from './useGameSound';
+import { MusicControl } from './MusicControl';
 import World, { Item, rideDuration } from './World';
 import styles from './LifeGame.module.css';
 
@@ -105,7 +106,7 @@ export default function LifeGame({ isAdmin, onExit }: { isAdmin: boolean; onExit
   const [hint, setHint] = useState(false);
   const [animationDone, setAnimationDone] = useState(false);
   const [shop, setShop] = useState<Shopping | null>(null);
-  const { muted, toggleSound, say, stop, activeKey, chime } = useGameSound();
+  const { muted, toggleSound, say, stop, activeKey, chime, prepareAudio } = useGameSound(phase !== 'intro');
 
   const chapter = chapters[chapterIndex];
   const moment = chapter.moments[step];
@@ -292,6 +293,7 @@ export default function LifeGame({ isAdmin, onExit }: { isAdmin: boolean; onExit
   function jumpTo(value: string) {
     if (!isAdmin) return;
     if (value === 'menu') return returnToMenu();
+    if (!muted) prepareAudio();
     const entry = value === 'list' || value === 'market' ? value : undefined;
     const scene = scenes.find(item => item.action === (entry ? 'shop' : value));
     if (!scene) return;
@@ -359,6 +361,7 @@ export default function LifeGame({ isAdmin, onExit }: { isAdmin: boolean; onExit
         {!intro && <span className={styles.score} aria-live="polite">
           {preview ? 'Xem thử' : <><Icon name="star" size={21} />{earned * 10} XP</>}
         </span>}
+        <MusicControl className={styles.tool} />
         <button className={styles.tool} type="button" aria-pressed={!muted}
           title={muted ? 'Bật âm thanh' : 'Tắt âm thanh'} aria-label={muted ? 'Bật âm thanh' : 'Tắt âm thanh'}
           onClick={() => toggleSound(phase === 'playing' || travelling || phase === 'list' || phase === 'market' ? line : undefined)}>

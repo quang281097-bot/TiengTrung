@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import LifeGame from '../LifeGame';
+import { MusicControl } from '../MusicControl';
 import { Market } from './Market';
 import { TeaRoom } from './TeaShop';
 import { Challenge } from './Challenge';
@@ -165,6 +166,7 @@ export default function Campaign({ isAdmin, player }: { isAdmin: boolean; player
           </>
         )}
         {admin}
+        <MusicControl />
         <button
           type="button"
           title={muted ? 'Bật tiếng' : 'Tắt tiếng'}

@@ -32,8 +32,10 @@ type DictionaryResponse = {
   error?: string;
 };
 
-export default function FloatingDictionaryChat() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function FloatingDictionaryChat({ isOpen, setActive }: {
+  isOpen: boolean;
+  setActive: (tool: 'dictionary' | null) => void;
+}) {
   const [query, setQuery] = useState('');
   const [words, setWords] = useState<DictionaryWord[]>([]);
   const [fallbackEntry, setFallbackEntry] = useState<QuickLookupFallback | null>(null);
@@ -49,7 +51,7 @@ export default function FloatingDictionaryChat() {
     const term = rawTerm.trim();
     if (!term) return;
 
-    setIsOpen(true);
+    setActive('dictionary');
     setQuery(term);
     setFallbackEntry(fallback ?? null);
     setIsLoading(true);
@@ -70,7 +72,7 @@ export default function FloatingDictionaryChat() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [setActive]);
 
   useEffect(() => {
     const handleCustomLookup = (event: Event) => {
@@ -182,15 +184,6 @@ export default function FloatingDictionaryChat() {
     if (isOpen && !searchedQuery) inputRef.current?.focus();
   }, [isOpen, searchedQuery]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false);
-    };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [isOpen]);
-
   async function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const term = query.trim();
@@ -237,7 +230,7 @@ export default function FloatingDictionaryChat() {
         </button>
       )}
 
-      <div className="lx-dictionary-chat">
+      <div>
         {isOpen && (
           <section className="lx-dictionary-chat-panel" aria-label="Tra từ trực tiếp">
             <header className="lx-dictionary-chat-header">
@@ -251,7 +244,7 @@ export default function FloatingDictionaryChat() {
               <button
                 type="button"
                 className="lx-dictionary-chat-close"
-                onClick={() => setIsOpen(false)}
+                onClick={() => setActive(null)}
                 aria-label="Đóng cửa sổ tra từ"
               >
                 <Icon name="x" size={18} />
@@ -341,7 +334,7 @@ export default function FloatingDictionaryChat() {
                           </button>
                           <Link
                             href={`/writing?chars=${encodeURIComponent(word.hanzi)}`}
-                            onClick={() => setIsOpen(false)}
+                            onClick={() => setActive(null)}
                             style={{ fontSize: 11, fontWeight: 600, color: '#700900', marginLeft: 'auto' }}
                             title={`Luyện viết từ ${word.hanzi}`}
                           >
@@ -393,7 +386,7 @@ export default function FloatingDictionaryChat() {
         <button
           type="button"
           className={`lx-dictionary-chat-launcher${isOpen ? ' is-open' : ''}`}
-          onClick={() => setIsOpen((open) => !open)}
+          onClick={() => setActive(isOpen ? null : 'dictionary')}
           aria-expanded={isOpen}
           aria-label={isOpen ? 'Đóng tra từ trực tiếp' : 'Mở tra từ trực tiếp'}
           title="Tra từ điển trực tiếp"

@@ -3,7 +3,7 @@
 --
 --  Nhóm bảng
 --    1. Tài khoản        nguoi_dung, cai_dat_nguoi_dung, phien_dang_nhap, thong_bao,
---                        phan_hoi, tin_nhan_ho_tro
+--                        phan_hoi, tin_nhan_ho_tro, ghi_chu_phien
 --    2. Nội dung học     khoa_hoc, chu_de, bai_hoc, tu_vung, tu_vung_nghia, bai_doc_tu_vung,
 --                        cau_tieng_trung, vi_du_tu_vung,
 --                        mau_ngu_phap, nguoi_noi, hoi_thoai, loi_thoai_hoi_thoai,
@@ -82,6 +82,14 @@ CREATE TABLE phien_dang_nhap (
   created_at  timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX sessions_user_idx ON phien_dang_nhap (user_id);
+
+CREATE TABLE ghi_chu_phien (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  session_id  uuid NOT NULL REFERENCES phien_dang_nhap (id) ON DELETE CASCADE,
+  content     text NOT NULL CHECK (char_length(btrim(content)) BETWEEN 1 AND 2000),
+  updated_at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX ghi_chu_phien_recent ON ghi_chu_phien (session_id, updated_at DESC);
 
 CREATE TABLE thong_bao (
   id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

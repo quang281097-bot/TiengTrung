@@ -141,21 +141,6 @@ export function Cafe({
             } as CSSProperties
           }
         >
-          <button
-            type="button"
-            className={c.floor}
-            tabIndex={-1}
-            aria-label="Đi trong quán"
-            disabled={paused}
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              setTarget(undefined);
-              go({
-                x: ((e.clientX - r.left) / r.width) * cafeSize.width,
-                y: ((e.clientY - r.top) / r.height) * cafeSize.height,
-              });
-            }}
-          />
           <i className={c.steam} aria-hidden />
           <button
             type="button"

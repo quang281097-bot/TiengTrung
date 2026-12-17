@@ -113,17 +113,7 @@ export function MarketFloor({
   });
   return (
     <div className={m.world}>
-      <div
-        className={m.floor}
-        onClick={(event) => {
-          if (event.target !== event.currentTarget) return;
-          const rect = event.currentTarget.getBoundingClientRect();
-          goTo({
-            x: (100 * (event.clientX - rect.left)) / rect.width,
-            y: (100 * (event.clientY - rect.top)) / rect.height,
-          });
-        }}
-      >
+      <div className={m.floor}>
         {[...signs, cashier].map((sign) => {
           const till = sign.index < 0;
           const needed = free && Object.keys(needs).some((k) => goods[k].section === sign.index);

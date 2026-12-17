@@ -101,9 +101,9 @@ export function walkableArea(
     return false;
   }
 
-  // Flood only on a new click. Smooth the grid path so the avatar can walk diagonally.
-  function routeTo(start: Point, click: Point): Point[] {
-    const goal = pavement(click);
+  // Smooth the grid path so the avatar can walk diagonally.
+  function routeTo(start: Point, destination: Point): Point[] {
+    const goal = pavement(destination);
     if (visible(start, goal)) return [goal];
     const walkable = (grid ??= makeGrid());
     const from = closest(start, walkable),

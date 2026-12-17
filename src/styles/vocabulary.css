@@ -174,8 +174,7 @@
   bottom: 24px;
   z-index: 45;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 12px;
 }
 
@@ -210,11 +209,13 @@
 }
 
 .lx-dictionary-chat-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
   display: flex;
   flex-direction: column;
   width: min(390px, calc(100vw - 32px));
   height: min(560px, calc(100dvh - 116px));
-  min-height: 300px;
   overflow: hidden;
   border: 1px solid var(--lx-line);
   border-radius: 18px;
@@ -479,16 +480,38 @@
   .lx-dictionary-tools {
     grid-template-columns: 1fr;
   }
+}
 
+@media (max-width: 860px) {
   .lx-dictionary-chat {
     right: 14px;
     bottom: calc(78px + env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+
+  .lx-dictionary-chat-launcher,
+  .lx-dictionary-chat-launcher.is-open {
+    min-width: 46px;
+    height: 46px;
+  }
+
+  .lx-dictionary-chat-launcher.is-open {
+    width: 46px;
   }
 
   .lx-dictionary-chat-panel {
-    width: min(390px, calc(100vw - 28px));
-    height: min(520px, calc(100dvh - 170px));
+    width: min(390px, calc(100vw - 32px));
+    height: min(520px, calc(100dvh - 150px - env(safe-area-inset-bottom)));
   }
+}
+
+@media (max-width: 480px) {
+  .lx-dictionary-chat-launcher { padding: 0; }
+  .lx-dictionary-chat-launcher span { display: none; }
+}
+
+@media print {
+  .lx-dictionary-chat { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

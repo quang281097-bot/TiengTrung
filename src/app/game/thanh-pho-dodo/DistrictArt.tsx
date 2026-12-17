@@ -1,5 +1,7 @@
 import { memo, useId } from 'react';
 import { block, buildingScale, districts, districtSites, doors, fashionSetback, roads } from './districts';
+import { shopFront, summerFountain, townFronts } from './fronts';
+import { StreetTrees, TreeSprites } from './StreetTrees';
 
 const { width, height } = block;
 
@@ -8,12 +10,10 @@ const { width, height } = block;
 const town = {
   alleys: [[1070, 2192], [960, 2096], [1000, 2112]],
   rows: [0, 524, 1104, 1432, height],
-  pavement: [120, 1096, 700, 64],
 };
 const shops = {
   alleys: [[980, 2086], [980, 2086], [980, 2086]],
   rows: [0, 600, 1220, 1368, height],
-  pavement: [1210, 1192, 640, 36],
 };
 
 export const lots = Object.fromEntries(districtSites.flatMap((ids, zone) => ids.map((id, index) => {
@@ -32,7 +32,7 @@ export const lots = Object.fromEntries(districtSites.flatMap((ids, zone) => ids.
   const label = doors[id].label;
   const setback = id === 'fashion' ? fashionSetback : 0;
   return [id, {
-    x, y: top, w, h, scale,
+    x, y: top, w, h, scale, row, col,
     left: anchorX + (x - anchorX) * scale,
     top: anchorY + (top - anchorY) * scale - setback,
     label: label + (anchorY + districts[zone].y - label) * (1 - scale) - setback,
@@ -68,38 +68,25 @@ function FashionFront({ uid, source }: { uid: string; source: string }) {
   );
 }
 
-function Front({ uid, id, source }: { uid: string; id: string; source: string }) {
+function Front({ uid, id, source, winter }: { uid: string; id: string; source: string; winter: boolean }) {
   if (id === 'fashion') return <FashionFront uid={uid} source={source} />;
-  const { x, y, w, h } = lots[id];
-  const art = <use href={source} x={-x} y={-y} />;
-  // A few leaves touch the opposite tile edge. Extend their tips before
-  // blending the shadow beside the cafe into the same pedestrian alley.
-  if (id === 'cafe') return (
-    <>
-      <mask id={uid + '-cafe'} maskUnits="userSpaceOnUse" x={0} y={0} width={w + 24} height={h}>
-        <path fill="white" filter={'url(#' + uid + '-soften)'}
-          d="M65 513 L52 264 Q-18 230 82 114 H168 L170 58 L216 50 L224 26
-            L366 4 H684 L695 38 Q910 -58 986 92 L972 139 Q1014 191 950 204
-            L955 241 L908 269 L908 319 Q1029 346 956 453 L944 504
-            Q938 524 890 524 H102 Z" />
-      </mask>
-      <g mask={'url(#' + uid + '-cafe)'}>
-        {art}
-        <g transform={`translate(${2 * w} 0) scale(-1 1)`}>{art}</g>
-      </g>
-    </>
-  );
+  const { x, y, w, h, row, col } = lots[id];
+  // Map the silhouette and pixels together before applying the lot's door pivot.
+  const mask = uid + '-' + id;
+  const outline = id === 'road' && !winter ? summerFountain : townFronts[id];
   return (
-    <>
-      <clipPath id={uid + '-' + id}>
-        <rect width={w} height={h} rx={58} />
-      </clipPath>
-      <g clipPath={'url(#' + uid + '-' + id + ')'}>{art}</g>
-    </>
+    <g transform={`translate(${-x} ${-y})`}>
+      <mask id={mask} maskUnits="userSpaceOnUse" x={x - 96} y={y - 56} width={w + 192} height={h + 100}>
+        <path d={outline ?? shopFront(id, row, col, winter)}
+          transform={outline ? `scale(${width / 1448} ${height / 1086})` : 'scale(2)'}
+          filter={`url(#${uid}-soften)`} fill="white" />
+      </mask>
+      <use href={source} mask={`url(#${mask})`} />
+    </g>
   );
 }
 
-function Storefronts({ uid, zone }: { uid: string; zone: number }) {
+function Storefronts({ uid, zone, winter }: { uid: string; zone: number; winter: boolean }) {
   const source = '#' + uid + '-art-' + zone;
   return (
     <g transform={`translate(${districts[zone].x} 0)`}>
@@ -107,7 +94,7 @@ function Storefronts({ uid, zone }: { uid: string; zone: number }) {
         const { left, top, scale } = lots[id];
         return (
           <g key={id} transform={`translate(${left} ${top}) scale(${scale})`}>
-            <Front uid={uid} id={id} source={source} />
+            <Front uid={uid} id={id} source={source} winter={winter} />
           </g>
         );
       })}
@@ -115,37 +102,37 @@ function Storefronts({ uid, zone }: { uid: string; zone: number }) {
   );
 }
 
-// Overlap the two stone textures only within the shared pedestrian alley.
-// Each texture continues in its own coordinate space through the blend.
-function Pavement({ uid, zones }: { uid: string; zones: number[] }) {
-  const blend = 240;
-  const [west, east] = zones;
+// Reflect each run of stone or asphalt so adjoining ends share the same pixels.
+function Strip({ id, source, x, y, w, h, displayHeight = h }: {
+  id: string; source: string; x: number; y: number; w: number; h: number; displayHeight?: number;
+}) {
+  return (
+    <pattern id={id} width={2 * w} height={displayHeight} patternUnits="userSpaceOnUse">
+      <svg id={id + '-tile'} width={w + 2} height={displayHeight} viewBox={`${x} ${y} ${w + 2} ${h}`}
+        preserveAspectRatio="none" overflow="hidden">
+        <use href={source} />
+      </svg>
+      <use href={`#${id}-tile`} transform={`translate(${w * 2} 0) scale(-1 1)`} />
+    </pattern>
+  );
+}
+
+// One uninterrupted course of stones under both districts and their garden
+// entrances. The town painting also supplies the asphalt in both seasons.
+function Pavement({ uid, zones, winter }: { uid: string; zones: number[]; winter: boolean }) {
+  const apron = zones.length === 2 ? 160 : 0;
+  const bounds = {
+    x: districts[zones[0]].x, y: zones[0] === 2 ? -apron : 0,
+    width: width * zones.length, height: height + apron,
+  };
   return (
     <>
       <defs>
-        {zones.map(zone => {
-          const [px, py, pw, ph] = (zone === 0 ? town : shops).pavement;
-          return (
-            <pattern key={zone} id={uid + '-paving-' + zone} width={pw} height={ph} patternUnits="userSpaceOnUse">
-              <use href={'#' + uid + '-art-' + zone} x={-px} y={-py} />
-            </pattern>
-          );
-        })}
-        <linearGradient id={uid + '-fade'}>
-          <stop stopColor="white" stopOpacity={0} />
-          <stop offset="1" stopColor="white" />
-        </linearGradient>
-        <mask id={uid + '-edge'} maskUnits="userSpaceOnUse" x={width - blend} y={0} width={2 * blend} height={height}>
-          <rect x={width - blend} width={2 * blend} height={height} fill={'url(#' + uid + '-fade)'} />
-        </mask>
+        <Strip id={uid + '-paving'} source={'#' + uid + '-art-0'} x={580} y={1052} w={1680} h={100} />
       </defs>
-      <rect width={width * 2} height={height} fill={'url(#' + uid + '-paving-' + west + ')'} />
-      {east !== undefined && (
-        <g fill={'url(#' + uid + '-paving-' + east + ')'}>
-          <rect x={width - blend} width={2 * blend} height={height} mask={'url(#' + uid + '-edge)'} />
-          <rect x={width + blend - 1} width={width - blend + 1} height={height} />
-        </g>
-      )}
+      <rect {...bounds} fill={'url(#' + uid + '-paving)'} />
+      {/* Match the warm paving at the shop thresholds without changing tile size. */}
+      {!winter && <rect {...bounds} fill="#ffdb76" opacity=".32" />}
     </>
   );
 }
@@ -160,10 +147,7 @@ function Street({ uid, row }: { uid: string; row: number }) {
   return (
     <g transform={`translate(0 ${top - row * height * 2})`}>
       <defs>
-        <pattern id={uid + '-asphalt'} width={640} height={roadHeight} patternUnits="userSpaceOnUse"
-          viewBox="10 1174 640 220" preserveAspectRatio="none">
-          <use href={source} />
-        </pattern>
+        <Strip id={uid + '-asphalt'} source={source} x={40} y={1174} w={640} h={220} displayHeight={roadHeight} />
       </defs>
       <rect width={width * 2} height={roadHeight} fill={'url(#' + uid + '-asphalt)'} />
       {crossings.map(([left, right]) => (
@@ -184,16 +168,20 @@ export const DistrictArt = memo(function DistrictArt({ zone, winter, paired = fa
   const sources = zones.includes(0) ? zones : [0, ...zones];
   return (
     <svg viewBox={[districts[zone].x, 0, width * zones.length, height].join(' ')} preserveAspectRatio="none" aria-hidden
+      overflow={paired ? 'visible' : 'hidden'}
       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', borderRadius: 'inherit' }}>
       <defs>
-        <filter id={uid + '-soften'}><feGaussianBlur stdDeviation={6} /></filter>
+        <filter id={uid + '-soften'}><feGaussianBlur stdDeviation={3.5} /></filter>
         {sources.map(i => (
           <image key={i} id={uid + '-art-' + i} href={winter ? districts[i].winter : districts[i].image}
             width={width} height={height} preserveAspectRatio="none" />
         ))}
       </defs>
-      <Pavement uid={uid} zones={zones} />
-      {zones.map(i => <Storefronts key={i} uid={uid} zone={i} />)}
+      <TreeSprites uid={uid} winter={winter} />
+      <Pavement uid={uid} zones={zones} winter={winter} />
+      <StreetTrees uid={uid} zones={zones} winter={winter} />
+      {zones.map(i => <Storefronts key={i} uid={uid} zone={i} winter={winter} />)}
+      <StreetTrees uid={uid} zones={zones} winter={winter} front />
       <Street uid={uid} row={Math.floor(zone / 2)} />
     </svg>
   );

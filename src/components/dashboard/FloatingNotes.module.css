@@ -1,0 +1,121 @@
+.launcher:global(.lx-dictionary-chat-launcher) {
+  position: relative;
+  background: var(--lx-sage-soft);
+  color: var(--lx-forest);
+  border: 1px solid var(--lx-sage);
+}
+
+.count {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  min-width: 22px;
+  padding: 0 5px;
+  border: 2px solid var(--lx-surface);
+  border-radius: 999px;
+  color: var(--lx-surface);
+  background: var(--lx-forest);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  max-width: 225px;
+  margin: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--lx-ink-soft);
+}
+
+.empty svg,
+.empty strong {
+  color: var(--lx-forest);
+}
+
+.note p,
+.form textarea {
+  font-family: 'DoDo KaiTi', var(--dodo-font);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note footer,
+.form footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--lx-ink-soft);
+}
+
+.note footer > :first-child,
+.form footer > span {
+  margin-right: auto;
+}
+
+.action,
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  color: var(--lx-forest);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--lx-sage-soft);
+}
+
+.primary {
+  padding-inline: 14px;
+  background: var(--lx-forest);
+  color: var(--lx-surface);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--lx-forest-deep);
+}
+
+.action:disabled,
+.primary:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.form {
+  padding: 12px 15px;
+  border-top: 1px solid var(--lx-line);
+}
+
+.form textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--lx-line);
+  border-radius: 10px;
+  color: var(--lx-ink);
+  resize: none;
+}
+
+@media (max-width: 860px) {
+  .form textarea { font-size: 16px; }
+}
+
+@media (max-height: 520px) {
+  .form { padding-block: 7px; }
+  .form textarea { height: 46px; }
+  .empty svg { display: none; }
+}

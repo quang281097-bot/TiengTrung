@@ -568,8 +568,10 @@
   .hsk-exam-row { grid-template-columns: 1.2fr 1fr .8fr 17px; }
 }
 
-/* Keep the dictionary available without covering a row or the start button. */
+/* Keep the study tools clear of the rows and start button. */
 @media (max-width: 1680px) {
+  .hsk-library-head { padding-right: 118px; }
+
   .lx-shell:has(.hsk-library) .lx-dictionary-chat:not(:has(.is-open)) {
     position: absolute;
     inset: 80px 16px auto auto;
@@ -586,7 +588,6 @@
 }
 
 @media (min-width: 761px) and (max-width: 1680px) {
-  .hsk-library-head { padding-right: 68px; }
   .lx-shell:has(.hsk-library) .lx-dictionary-chat:not(:has(.is-open)) {
     top: 124px;
     right: 28px;

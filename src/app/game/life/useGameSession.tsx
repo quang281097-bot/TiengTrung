@@ -43,7 +43,8 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
   const [animation, setAnimation] = useState<Animation>();
   const [elapsed, setElapsed] = useState(0);
   const [hidden, setHidden] = useState(false);
-  const { say, stop, muted, toggleSound, chime, activeKey } = useGameSound();
+  const { say, stop, muted, toggleSound, chime, activeKey, prepareAudio } =
+    useGameSound(screen === 'play' && !sync.conflict && panel !== 'Tạm dừng');
   const ready = sync.status !== 'loading';
   const failed = sync.status === 'offline' || sync.status === 'session';
   const rev = useRef(0);
@@ -234,6 +235,7 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     });
   }
   function enter(game: Game, initialView: string) {
+    if (!muted) prepareAudio();
     stop();
     setView(initialView);
     setAnimation(undefined);
