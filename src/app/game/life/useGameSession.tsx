@@ -189,7 +189,7 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     if (next === g) return;
     keep(next);
     if (gameId === 'dodo' && key.startsWith('dodo:')) {
-      if (key.startsWith('dodo:claim:')) chime('reward');
+      if (next.xp > g.xp) chime('reward');
       return;
     }
     if (key === '@hint' || key.startsWith('@bill') || key === '@clear' || key.startsWith('stow:')) return;

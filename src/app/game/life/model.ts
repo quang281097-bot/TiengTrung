@@ -209,7 +209,9 @@ export type Game = {
   unlocked: number[];
   favorite?: string;
   metDay?: number;
-  dodoQuests?: Partial<Record<QuestId, { day: number; found: string[]; claimed?: number }>>;
+  dodoQuests?: Partial<Record<QuestId, {
+    day: number; found: string[]; claimed?: number; expanded?: boolean; residents?: string[];
+  }>>;
 };
 export type Command = {
   key: string;

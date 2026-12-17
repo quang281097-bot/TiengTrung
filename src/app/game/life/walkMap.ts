@@ -42,6 +42,20 @@ export function walkableArea(bounds: { width: number; height: number }, paths: R
   const size = columns * (bounds.height / cell);
   const point = (id: number) => ({ x: (id % columns) * cell, y: Math.floor(id / columns) * cell });
   let grid: Uint8Array | undefined;
+  // Rasterize only the walkable rectangles. Each cell caches the edges that lie
+  // entirely inside a rectangle. At seams we still check the union below.
+  const floor = 1, right = 2, down = 4;
+  function makeGrid() {
+    const cells = new Uint8Array(size);
+    for (const [l, t, r, b] of paths) {
+      for (let y = Math.ceil(t / cell); y * cell <= b; y++) {
+        for (let x = Math.ceil(l / cell); x * cell <= r; x++) {
+          cells[y * columns + x] |= floor | ((x + 1) * cell <= r ? right : 0) | ((y + 1) * cell <= b ? down : 0);
+        }
+      }
+    }
+    return cells;
+  }
   function closest(p: Point, walkable: Uint8Array) {
     const base = Math.round(p.y / cell) * columns + Math.round(p.x / cell);
     let best = -1;
@@ -86,7 +100,7 @@ export function walkableArea(bounds: { width: number; height: number }, paths: R
   function routeTo(start: Point, click: Point): Point[] {
     const goal = pavement(click);
     if (visible(start, goal)) return [goal];
-    const walkable = (grid ??= Uint8Array.from({ length: size }, (_, id) => Number(onPath(point(id)))));
+    const walkable = (grid ??= makeGrid());
     const from = closest(start, walkable),
       to = closest(goal, walkable);
     if (from < 0 || to < 0) return [];
@@ -96,7 +110,11 @@ export function walkableArea(bounds: { width: number; height: number }, paths: R
     for (let i = 0; i < queue.length && prev[to] === -1; i++) {
       const id = queue[i];
       for (const n of [id - 1, id + 1, id - columns, id + columns]) {
-        if (walkable[n] && prev[n] === -1 && visible(point(id), point(n))) {
+        if (!walkable[n] || prev[n] !== -1) continue;
+        const startCell = Math.min(n, id);
+        const direction = Math.abs(id - n) === 1 ? right : down;
+        if ((walkable[startCell] & direction) || visible(point(id), point(n))) {
+          walkable[startCell] |= direction;
           prev[n] = id;
           queue.push(n);
         }
@@ -117,6 +135,6 @@ export function walkableArea(bounds: { width: number; height: number }, paths: R
     }
     return path;
   }
-  return { onPath, pavement, slide, routeTo };
+  return { bounds, onPath, pavement, slide, routeTo };
 }
 export type WalkArea = ReturnType<typeof walkableArea>;

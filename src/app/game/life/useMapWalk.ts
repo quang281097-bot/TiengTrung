@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
-import { distance, type WalkArea, type Point } from './walkMap';
+import { distance, mapSize, type WalkArea, type Point } from './walkMap';
 
 const zero = { x: 0, y: 0 };
 const keys: Record<string, Point> = {
@@ -46,7 +46,9 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea) {
       last = 0;
     function advance(now: number) {
       raf = 0;
-      let remaining = Math.min(0.06, Math.max(0, (now - last) / 1000)) * velocity;
+      const goal = c.pose.route.at(-1);
+      const running = goal && area.bounds.width > mapSize.width && distance(c.pose.p, goal) > 320;
+      let remaining = Math.min(0.06, Math.max(0, (now - last) / 1000)) * velocity * (running ? 1.8 : 1);
       last = now;
       const prev = c.pose;
       let { p, route } = prev;
@@ -137,7 +139,7 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea) {
       window.removeEventListener('blur', stop);
       document.removeEventListener('visibilitychange', stop);
     };
-  }, [paused, stop, slide]);
+  }, [paused, stop, slide, area]);
   const go = useCallback(
     (point: Point) => {
       const c = input.current;
@@ -166,6 +168,7 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea) {
   }
   return {
     ...pose,
+    bounds: area.bounds,
     stop,
     go,
     pad: {

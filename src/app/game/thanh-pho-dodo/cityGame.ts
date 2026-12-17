@@ -9,6 +9,7 @@ import { consumed, meals, teas } from '../life/social';
 import { enterOnFoot, lineFor, locations } from '../life/travel';
 import { debit, total } from '../life/wallet';
 import { markTarget, questAction, restoreQuests } from './quests';
+import { answerVisit } from './visits';
 import { breakfast, currentInteraction, interact, kitchen, market, openShift, purchase, review } from './interactions';
 
 // The counter's six orders plus two house specials, in cafe-sprites.webp order.
@@ -191,7 +192,9 @@ export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
   } else {
     next.feedback = '';
     next.attempt = attempt();
-    if (key.startsWith('dodo:')) {
+    if (key.startsWith('dodo:visit:')) {
+      if (!answerVisit(next, key)) return g;
+    } else if (key.startsWith('dodo:')) {
       if (!questAction(next, key)) return g;
     } else if (key.startsWith('cart:')) {
       if (!changeCart(next, key.slice(5), price => purchase(next, price, '购物'))) return g;

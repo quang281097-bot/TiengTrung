@@ -3,23 +3,23 @@ import { place } from '../life/travel';
 import { receive } from '../life/wallet';
 import { furniture } from '../life/homeMotion';
 import { distance, type Point } from '../life/walkMap';
-import { cityArea } from '../life/cityMotion';
+import { cityArea, venues } from './districts';
+import { people, residentByKey } from './residents';
+export { people } from './residents';
 
 export const dodo = { x: 224, y: 299 };
 export const meetingPoint = { x: 263, y: 310 };
 export const nearDodo = (p: Point) => distance(p, dodo) <= 51;
 
-const locals: [number, number, number, string][] = [
-  [389, 307, 3, '早上好！|Chào buổi sáng!'],
-  [633, 288, 2, '超市在这儿。|Siêu thị ở đây.'],
-  [1155, 308, 5, '你想喝什么？|Bạn muốn uống gì?'],
-  [182, 574, 6, '我在等公交车。|Tôi đang đợi xe buýt.'],
-  [797, 555, 4, '这是喷泉。|Đây là đài phun nước.'],
-  [1388, 595, 7, '欢迎来喝咖啡！|Mời bạn ghé uống cà phê!'],
-  [606, 956, 5, '我们去公园吧！|Mình ra công viên nhé!'],
-  [1180, 947, 1, '来吃碗面吧！|Ghé ăn một bát mì nhé!'],
-];
-export const people = locals.map(([x, y, tile, text]) => ({ x, y, tile, phrase: word(text) }));
+// New tours cover the entire roster before repeating anyone. Preserve the
+// original 8- and 26-person rotations for previously accepted missions.
+const tour = [people[0], people[1], people[3], people[2], ...people.slice(4)];
+function neighbors(day: number, legacy: boolean, saved?: string[]) {
+  const keys = saved ?? [0, 1, 3].map(offset => String(people[(day - 1 + offset) % (legacy ? 8 : 26)].x));
+  return keys.map(key => ({ key, phrase: residentByKey.get(key)!.lines[0] }));
+}
+const dailyNeighbors = (day: number) =>
+  [0, 1, 2].map(offset => String(tour[((day - 1) * 3 + offset) % tour.length].x));
 const objects = new Map(furniture.flatMap(f => f.items.map(i => [i.phrase.text, i.phrase] as const)));
 const objectSets = [
   ['闹钟', '牙刷', '冰箱'], ['枕头', '手机', '碗'], ['台灯', '毛巾', '电视'],
@@ -28,7 +28,12 @@ const objectSets = [
 const placeSets = [
   ['market', 'station', 'cafe'], ['tea', 'road', 'restaurant'], ['street', 'cafe', 'market'],
 ];
-const places = new Map(placeSets.flat().map(key => [key, place(key)]));
+const visitSets = [
+  ['bakery', 'books', 'florist'], ['school', 'library', 'stationery'], ['buns', 'hotel', 'teashop'],
+  ['fashion', 'cinema', 'ice'], ['post', 'bank', 'clinic'], ['gifts', 'museum', 'pottery'],
+  ['bikes', 'pets', 'tech'], ['music', 'park', 'sports'], ['fruit', 'opera', 'candy'],
+];
+const places = new Map([...placeSets, ...visitSets].flat().map(key => [key, venues[key] ? word(venues[key].name) : place(key)]));
 export const questIds: QuestId[] = ['items', 'neighbors', 'places'];
 const quests = {
   items: {
@@ -39,15 +44,13 @@ const quests = {
   neighbors: {
     name: 'Hàng xóm', title: 'Lời chào đầu phố', xp: 100, coins: 60,
     line: word('跟邻居打个招呼吧！|Chạm vào ba người có dấu sao để nghe họ nói.'),
-    targets: (day: number) => [0, 1, 3].map(offset => {
-      const person = people[(day - 1 + offset) % people.length];
-      return { key: String(person.x), phrase: person.phrase };
-    }),
+    targets: neighbors,
   },
   places: {
     name: 'Dạo phố', title: 'Khám phá thành phố', xp: 120, coins: 80,
     line: word('去这三个地方看看吧！|Đến trước cửa ba địa điểm này trên bản đồ.'),
-    targets: (day: number) => placeSets[(day - 1) % placeSets.length].map(key => ({ key, phrase: places.get(key)! })),
+    targets: (day: number, legacy: boolean) => (day === 1 || legacy ? placeSets[(day - 1) % placeSets.length]
+      : visitSets[(day - 2) % visitSets.length]).map(key => ({ key, phrase: places.get(key)! })),
   },
 };
 
@@ -55,7 +58,8 @@ export function quest(g: Game, id: QuestId) {
   const config = quests[id];
   const saved = g.dodoQuests?.[id];
   const progress = saved?.claimed && saved.claimed < g.day ? undefined : saved;
-  const targets = config.targets(progress?.day ?? g.day).map(item => ({
+  const keys = id === 'neighbors' && !progress ? dailyNeighbors(g.day) : progress?.residents;
+  const targets = config.targets(progress?.day ?? g.day, !!progress && !progress.expanded, keys).map(item => ({
     ...item, done: !!progress?.found.includes(item.key),
   }));
   const found = targets.filter(item => item.done).length;
@@ -76,6 +80,8 @@ export function restoreQuests(game: Game) {
     if (entry === undefined) continue;
     if (entry && Number.isSafeInteger(entry.day) && entry.day > 0 && entry.day <= game.day &&
         Array.isArray(entry.found) && entry.found.every(key => typeof key === 'string') &&
+        (entry.residents === undefined || (Array.isArray(entry.residents) && entry.residents.length === 3 &&
+          new Set(entry.residents).size === 3 && entry.residents.every(key => residentByKey.has(key)))) &&
         (entry.claimed === undefined ||
           (Number.isSafeInteger(entry.claimed) && entry.claimed >= entry.day && entry.claimed <= game.day))) continue;
     if (cleaned === saved) cleaned = { ...saved };
@@ -107,7 +113,10 @@ export function questAction(g: Game, key: string) {
   const q = quest(g, kind);
   if (action === 'accept' && q.status === 'available') {
     g.dodoQuests ??= {};
-    g.dodoQuests[kind] = { day: g.day, found: [] };
+    g.dodoQuests[kind] = { day: g.day, found: [],
+      ...(kind === 'places' ? { expanded: true } : {}),
+      ...(kind === 'neighbors' ? { residents: q.targets.map(t => t.key) } : {}),
+    };
     return true;
   }
   const progress = g.dodoQuests?.[kind];

@@ -47,10 +47,16 @@
 .city :lang(zh-CN) {
   font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
 }
+.city[data-house='false'] :is(.world, .mini) {
+  background:
+    url('/game/town.webp') left top / 50% 50% no-repeat,
+    url('/game/dodo-east.webp') right top / 50% 50% no-repeat,
+    url('/game/dodo-south.webp') left bottom / 50% 50% no-repeat,
+    url('/game/dodo-oldtown.webp') right bottom / 50% 50% no-repeat;
+}
 .world {
   position: absolute;
   inset: 0 auto auto 0;
-  background: url('/game/town.webp') center/100% 100% no-repeat;
   transform-origin: 0 0;
   will-change: transform;
   image-rendering: pixelated;
@@ -64,11 +70,9 @@
   top: 100%;
   height: 280px;
   background:
-    linear-gradient(to top, transparent, #193a29c9 40%, #193a29 76%),
-    url('/game/town.webp') center bottom;
-  background-size:
-    auto,
-    1536px 4096px;
+    linear-gradient(to top, transparent, #193a29de 14%, #193a29 24%),
+    url('/game/dodo-south.webp') left bottom / 50% 1200px no-repeat,
+    url('/game/dodo-oldtown.webp') right bottom / 50% 1200px no-repeat;
   transform: scaleY(-1);
   pointer-events: none;
 }
@@ -167,6 +171,12 @@
   font-size: 15px;
   letter-spacing: 0.04em;
 }
+.building[data-done='true'] span,
+.overview button[data-done='true']:not([data-selected='true']) {
+  background: #20594b;
+  border-color: #fff39c;
+  color: #fff9da;
+}
 .building:is(:hover, [data-selected='true']) span {
   background: linear-gradient(#307867, #1b493c);
   translate: 0 -4px;
@@ -234,10 +244,16 @@
   width: 100%;
   height: 100%;
   position: relative;
-  background: url('/game/neighbors.webp') no-repeat 0 0 / 400% 200%;
   filter: drop-shadow(0 1px 1px #49281655);
 }
+.npc > i,
+.rider {
+  background: url('/game/dodo-residents.webp') no-repeat 0 0 / 800% 600%;
+}
 .npc > i {
+  width: 70px;
+  left: 50%;
+  translate: -50% 0;
   animation: idle 3s infinite ease-in-out;
   transform-origin: 50% 100%;
   clip-path: inset(0 5%);
@@ -245,46 +261,29 @@
 .world .npc:focus-visible {
   border-radius: 50%;
 }
+.lane {
+  position: absolute;
+  pointer-events: none;
+  background: url('/game/town.webp') -80px -287px / 1536px 1024px;
+  mask-image: linear-gradient(to right, transparent, black 13%, black 87%, transparent);
+  box-shadow: 0 -3px 0 #b98656, 0 3px 0 #9d704e;
+}
 .rider,
 .water {
   position: absolute;
   pointer-events: none;
 }
 .rider {
-  width: 58px;
+  width: 76px;
   height: 76px;
-  background: url('/game/neighbors.webp') no-repeat 0 0 /400% 200%;
-  top: 254px;
-  left: -60px;
-  animation: cycle 25s linear infinite;
+  left: -78px;
+  animation: cycle 40s linear infinite;
 }
-.rider + .rider {
-  top: 896px;
+.rider:nth-of-type(even) {
   scale: -1 1;
   left: auto;
-  right: -60px;
+  right: -78px;
   animation-name: cycleBack;
-  animation-delay: -5s;
-}
-.rider::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  clip-path: polygon(28% 36%, 50% 35%, 60% 39%, 64% 45%, 72% 47%, 71% 52%, 55% 52%, 32% 59%, 21% 56%);
-  filter: hue-rotate(154deg) brightness(1.4);
-}
-.rider::after {
-  content: '';
-  position: absolute;
-  left: 30%;
-  top: 8%;
-  width: 39%;
-  height: 11%;
-  background: linear-gradient(#96f3ea, #2f988e 72%, #ffe69c 72%);
-  border: 1px solid #473b28;
-  border-radius: 14px 14px 2px 2px;
-  rotate: -13deg;
 }
 @keyframes cycle {
   0% {
@@ -292,7 +291,7 @@
   }
   60%,
   100% {
-    translate: 1600px;
+    translate: 3240px;
   }
 }
 @keyframes cycleBack {
@@ -301,7 +300,7 @@
   }
   60%,
   100% {
-    translate: -1600px;
+    translate: -3240px;
   }
 }
 .water {
@@ -318,6 +317,32 @@
     17px 13px white,
     1px 0 white;
   animation: splash 0.74s ease-in infinite;
+}
+.traffic { pointer-events: none; }
+.traffic i {
+  position: absolute;
+  width: 146px;
+  height: 63px;
+  top: 604px;
+  left: 0;
+  background: url('/game/bus.webp') center / contain no-repeat;
+  filter: drop-shadow(0 3px 1px #311b195e);
+  animation: transit 24s linear infinite;
+}
+.traffic i + i {
+  top: 1628px;
+  animation-delay: -12s;
+  filter: hue-rotate(180deg) drop-shadow(0 3px 1px #311b195e);
+}
+@keyframes transit {
+  0% { translate: 210px; }
+  20% { translate: 1150px; }
+  40% { translate: 1746px; }
+  50% { translate: 1746px; }
+  70% { translate: 2686px; }
+  86% { translate: 3080px; }
+  86.01% { translate: -155px; }
+  96%, 100% { translate: 210px; }
 }
 @keyframes splash {
   from {
@@ -420,6 +445,7 @@
 }
 .track {
   position: absolute;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -536,14 +562,21 @@
   width: clamp(122px, 10vw, 180px);
   aspect-ratio: 1.5;
   position: relative;
-  background:
-    linear-gradient(#55392130, #55392130),
-    url('/game/town.webp') center/cover;
   border: 3px solid #ffe4a4;
   box-shadow:
     0 0 0 2px var(--wood),
     0 5px 6px #39180f55;
   border-radius: 12px;
+}
+.city[data-house='false'] .mini::before {
+  content: '';
+  border-radius: 9px;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 48.5%, #fff6c9 48.5% 51.5%, transparent 51.5%),
+    linear-gradient(90deg, transparent 49%, #fff6c9 49% 51%, transparent 51%),
+    #40261830;
 }
 .navigator[data-wide='true'] .mini {
   display: none;
@@ -554,6 +587,10 @@
 }
 .city[data-house='true'] .overview button {
   width: 32%;
+}
+.city[data-house='false'] .overview {
+  max-width: min(100%, max(370px, 82dvh));
+  margin-inline: auto;
 }
 .mini span,
 .mini i,
@@ -573,6 +610,7 @@
   box-shadow: 0 0 0 2px var(--wood);
 }
 .mini b {
+  white-space: nowrap;
   position: absolute;
   left: 50%;
   bottom: -13px;
@@ -720,6 +758,29 @@
 .info em {
   font-style: normal;
 }
+.conversation {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.conversation button:first-child {
+  text-align: left;
+  line-height: 1.45;
+}
+.conversation small {
+  display: block;
+  color: #afe8cd;
+  font-size: 13px;
+}
+.conversation strong {
+  font-size: 17px;
+}
+.info .conversation button:last-child {
+  padding: 0;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+}
 .warnings {
   top: 78px;
   left: 12px;
@@ -757,6 +818,32 @@
   margin: 12px 0 0;
   text-align: center;
   font-size: 14px;
+}
+.districts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.districts button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: clamp(11px, 2.7vw, 15px);
+  padding: 7px 1px;
+  background: #f6dfaf;
+  border: 1px solid #bb8853;
+  border-radius: 10px;
+  min-height: 40px;
+}
+.districts button[aria-pressed='true'] {
+  color: var(--cream);
+  background: var(--jade);
+  border-color: #163930;
+}
+@media (max-width: 490px) {
+  .districts button { flex-direction: column; gap: 1px; padding: 3px 0; }
 }
 .overview {
   width: 100%;
@@ -1003,6 +1090,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .traffic { display: none; }
   .hero[data-walking='true'] i,
   .npc > i,
   .world[data-weather='1']::before,

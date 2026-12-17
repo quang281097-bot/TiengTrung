@@ -1363,6 +1363,139 @@ test('A new DoDo player starts at level 1 and can reach level 2 without entering
   assert.equal(level(reloaded), 5);
 });
 
+test('Four connected districts have 36 distinct doors, reachable residents and continuous sidewalks', () => {
+  const { cityArea, doors, districtAt, districts, nearby, sites } = require(root + '../thanh-pho-dodo/districts');
+  const { people, meetingPoint } = require(root + '../thanh-pho-dodo/quests');
+  const { onPath, routeTo } = cityArea;
+  assert.deepEqual(cityArea.bounds, { width: 3072, height: 2048 });
+  assert.equal(sites.length, 36);
+  for (const [i, district] of districts.entries()) {
+    assert.equal(sites.filter(key => districtAt(doors[key]) === i).length, 9);
+    assert(fs.existsSync(require('node:path').resolve(__dirname, '../public' + district.image)));
+    assert(!onPath({ x: district.x + 790, y: district.y + 650 }));
+  }
+  function verify(start, end) {
+    const path = routeTo(start, end);
+    assert.deepEqual(path.at(-1), end);
+    let p = start;
+    for (const q of path) {
+      const length = Math.ceil(Math.hypot(q.x - p.x, q.y - p.y));
+      for (let n = 1; n < length; n++) {
+        assert(onPath({ x: p.x + (q.x - p.x) * n / length, y: p.y + (q.y - p.y) * n / length }));
+      }
+      p = q;
+    }
+  }
+  for (const key of sites) {
+    const door = doors[key];
+    assert.equal(nearby(door), key);
+    assert(onPath(door));
+    verify(door, meetingPoint);
+    verify(doors.home, door);
+    verify(door, doors.candy);
+  }
+  assert.equal(new Set(people.map(p => p.x)).size, people.length);
+  for (const p of people) {
+    assert(onPath(p));
+    verify(doors.home, { x: p.x - 34, y: p.y });
+  }
+});
+
+test('Street lessons rotate, require the right door and reward once even across reloads', () => {
+  const { doors, venues } = require(root + '../thanh-pho-dodo/districts');
+  const { lesson, visitXp } = require(root + '../thanh-pho-dodo/visits');
+  assert.match(lesson('library', 2).prompt.pinyin, /huán shū/);
+  assert.equal(word(venues.music.name).pinyin, 'qín háng');
+  assert.equal(word(venues.buns.name).pinyin, 'bāo zi pù');
+  const play = (g, key) => pixel.playCity(g, g.rev, key);
+  for (const id of Object.keys(venues)) {
+    const answers = new Set();
+    for (const day of [1, 2, 3]) {
+      const task = lesson(id, day);
+      answers.add(task.answer);
+      assert(task.prompt.pinyin && task.prompt.vi && task.prompt.text.includes(task.answer));
+      assert.equal(task.choices.length, 3);
+      const { x, y } = doors[id];
+      const key = 'dodo:visit:' + id + ':' + x + ':' + y + ':';
+      let g = { ...pixel.startCity(), day };
+      assert.equal(play(g, 'dodo:visit:' + id + ':304:293:' + task.answer), g);
+      assert.equal(play(g, key + 'other'), g);
+      g = cityAction(g, key + task.choices.find(c => c.text !== task.answer).text);
+      assert.equal(g.xp, 0);
+      g = cityAction(g, key + task.answer);
+      assert.equal(g.at, 'home');
+      assert.equal(g.queue.length, 0);
+      assert.equal(g.words[task.answer].right, 1);
+      assert.equal(g.xp, 14);
+      assert.equal(visitXp(g, id), g.xp);
+      assert.equal(play(g, key + task.answer), g);
+    }
+    assert.equal(answers.size, 3);
+  }
+});
+
+test('Dodo sends players beyond the center from day two and keeps old unfinished routes', () => {
+  const { quest } = require(root + '../thanh-pho-dodo/quests');
+  const day = { ...pixel.startCity(), day: 2 };
+  const old = { ...day, dodoQuests: { places: { day: 2, found: ['tea'] } } };
+  const legacy = quest(pixel.resumeCity(restore(JSON.stringify(old))), 'places');
+  assert.deepEqual(legacy.targets.map(t => t.key), ['tea', 'road', 'restaurant']);
+  assert.equal(legacy.found, 1);
+  let g = cityAction(day, 'dodo:accept:places:263:310');
+  assert.deepEqual(quest(g, 'places').targets.map(t => t.key), ['bakery', 'books', 'florist']);
+  for (const id of ['bakery', 'books', 'florist']) g = cityAction(g, 'dodo:find:places:' + id);
+  assert.equal(quest(g, 'places').status, 'ready');
+});
+
+test('Each resident has their own name, sprite and three distinct bilingual lines', () => {
+  const { people, spritePosition } = require(root + '../thanh-pho-dodo/residents');
+  const { districtAt } = require(root + '../thanh-pho-dodo/districts');
+  assert.equal(people.length, 43);
+  for (const getKey of [p => p.name.vi, p => p.name.text, p => spritePosition(p.tile)]) {
+    assert.equal(new Set(people.map(getKey)).size, people.length);
+  }
+  for (let district = 0; district < 4; district++) {
+    assert(people.filter(p => districtAt(p) === district).length >= 10);
+  }
+  const texts = new Set();
+  for (const person of people) {
+    assert(person.tile >= 1 && person.tile <= 43);
+    assert.equal(person.lines.length, 3);
+    for (const line of person.lines) {
+      assert(line.vi && line.pinyin && line.text);
+      assert(!texts.has(line.text), line.text);
+      texts.add(line.text);
+    }
+  }
+  assert.match(people[0].lines[2].pinyin, /yǒu kòng/);
+  assert.match(people[15].lines[2].pinyin, /huán shū/);
+});
+
+test('Neighbor tours cover the roster before repeating and preserve both earlier save formats', () => {
+  const { people, quest } = require(root + '../thanh-pho-dodo/quests');
+  const targets = g => quest(g, 'neighbors').targets.map(t => t.key);
+  const sequence = [];
+  for (let day = 1; day <= 15; day++) {
+    const g = { ...pixel.startCity(), day };
+    const accepted = cityAction(g, 'dodo:accept:neighbors:263:310');
+    assert.deepEqual(targets(accepted), targets(g));
+    sequence.push(...targets(g));
+  }
+  assert.equal(new Set(sequence.slice(0, people.length)).size, people.length);
+  assert.deepEqual(sequence.slice(people.length), sequence.slice(0, 2));
+  // Day 26 wraps around to the first resident in the previous 26-person list.
+  for (const [expanded, expected] of [[false, ['633', '1155', '797']], [true, ['2771', '389', '1155']]]) {
+    const neighbors = { day: 26, expanded, found: [expected[1]] };
+    const g = { ...pixel.startCity(), day: 27, dodoQuests: { neighbors } };
+    const resumed = pixel.resumeCity(restore(JSON.stringify(g)));
+    assert.deepEqual(targets(resumed), expected);
+    assert.equal(quest(resumed, 'neighbors').found, 1);
+  }
+  const g = cityAction(pixel.startCity(), 'dodo:accept:neighbors:263:310');
+  g.dodoQuests.neighbors.residents = ['389', '633', 'missing'];
+  assert.equal(pixel.resumeCity(g).dodoQuests.neighbors, undefined);
+});
+
 test('Dodo waits beside the front door without taking over the home entrance', () => {
   const { cityArea, doors, nearby } = require(root + 'cityMotion');
   const { dodo, meetingPoint, nearDodo } = require(root + '../thanh-pho-dodo/quests');

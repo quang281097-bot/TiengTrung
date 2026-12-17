@@ -15,7 +15,7 @@ export const doors: Record<string, Point & { label: number }> = {
   restaurant: { x: 1292, y: 954, label: 779 },
 };
 export const crossings = [490, 1043];
-const paths: Rect[] = [
+export const paths: Rect[] = [
   [49, 289, 1485, 329],
   [114, 597, 1422, 613],
   [46, 953, 1485, 970],

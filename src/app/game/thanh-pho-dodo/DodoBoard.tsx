@@ -4,6 +4,7 @@ import { money, word, type QuestId } from '../life/model';
 import type { Phrase } from '../gameWords';
 import { dodo, type Quest } from './quests';
 import { Dodo } from './Dodo';
+import { residentByKey } from './residents';
 import s from './Dodo.module.css';
 
 const greeting = word('你好，我是多多！|Chào bạn, mình là Dodo!');
@@ -88,7 +89,8 @@ export function QuestBoard({ quests, talking, say, close, act, guide, meet }: {
           {q.targets.map(({ key, phrase, done }, i) => (
             <button key={key} type="button" onClick={() => say(phrase)} data-done={done}>
               <i>{done ? '✓' : i + 1}</i>
-              <span><b lang="zh-CN">{phrase.text}</b> <small>{phrase.pinyin}</small>
+              <span>{q.id === 'neighbors' && <small>{residentByKey.get(key)?.name.vi} · </small>}
+                <b lang="zh-CN">{phrase.text}</b> <small>{phrase.pinyin}</small>
                 <em>{phrase.vi}</em>
               </span>
               <Icon name="volume" size={17} />

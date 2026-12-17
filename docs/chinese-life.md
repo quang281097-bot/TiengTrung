@@ -124,10 +124,25 @@ Quán cà phê mở ở cấp 2, siêu thị ở cấp 3, xe đạp ở cấp 4,
 Để chơi lại, chọn **Về menu → Cài đặt → Chơi lại từ đầu**. Kiểm tra ngày, cấp và XP rồi chọn **Xác nhận chơi lại** để bắt đầu ở ngày 1, cấp 1 với 0 XP. Bản lưu DoDo cũ sẽ bị thay thế trên thiết bị này nếu chơi khách hoặc trên các thiết bị đồng bộ với tài khoản nếu đã đăng nhập. Chọn **Hủy** để giữ tiến độ. Bản lưu Cuộc đời tiếng Trung vẫn được giữ nguyên.
 
 - Dùng WASD, phím mũi tên hoặc cần ảo. Chạm mặt đường để tự tìm đường. Chạm biển hiệu để đi tới cửa. Bạn có thể đổi hướng bất cứ lúc nào hoặc nhấn Esc để dừng.
-- Nhấn **M** hoặc **Địa điểm** để xem toàn thành phố. Chấm xanh chỉ Tiểu Tuyết. Chọn một nơi và bấm **Đi tới đây** để đi bộ. Chọn **Đi xe** để đến thẳng nơi đã chọn bằng xe đạp hoặc xe buýt. Xe buýt cần tuyến thẳng và tốn ¥2.
-- Dừng trước cửa rồi bấm **Vào** hoặc **E**. Lúc đó game mới ghi nhận địa điểm. Mỗi chặng giữa hai ô liền kề mất 9 phút và 2 điểm thể lực. Chọn **Trở lại** giữa đường để hủy chuyến đi.
-- Chạm người có bong bóng hội thoại để xem câu tiếng Trung, pinyin và nghĩa. Chạm câu để nghe lại. Cả hai vạch qua đường đều có đèn đếm ngược. Tiểu Tuyết vẫn có thể băng qua khi đèn đỏ, dù bạn điều khiển trực tiếp hay để nhân vật tự tìm đường.
-- Các lối đi và cửa được khai báo trong `cityMotion.ts` theo tọa độ ảnh gốc 1536 × 1024. Khi đổi vị trí một cửa, chạy `npm run test:game` để kiểm tra lại 72 tuyến đi và về.
+- Nhấn **M** hoặc **Địa điểm**, chọn khu phố, chọn nơi muốn đến rồi bấm **Đi tới đây**. Tiểu Tuyết chạy nhanh khi đích ở xa và đi chậm lại gần cửa. Trên bản đồ nhỏ, chấm xanh chỉ Tiểu Tuyết, chấm vàng chỉ đích đến.
+- Bấm **Vào** hoặc **E** khi đến cửa. Trong khu Trung tâm, di chuyển giữa hai ô liền kề bằng cách đi bộ mất 9 phút và 2 điểm thể lực. Bấm **Đi xe** để chọn xe đạp hoặc xe buýt giữa các điểm trong khu này. Xe buýt cần tuyến thẳng và tốn ¥2.
+- Chạm một trong 43 cư dân có bong bóng hội thoại để xem tên, câu tiếng Trung, pinyin và nghĩa. Mỗi người có ba câu riêng. Chạm câu để nghe lại, chạm nhân vật hoặc nút **›** để chuyển câu. [Xem các tạo hình cư dân và người đi xe đạp](../public/game/dodo-residents.webp).
+- Có tám vạch qua đường với đèn đếm ngược. Người chơi tự chọn thời điểm băng qua.
+
+### Bốn khu phố
+
+| Khu phố | Địa điểm |
+| --- | --- |
+| Trung tâm | Nhà, siêu thị, quán nước, bến xe, đường Nhân Dân, quán cà phê, mặt bằng, phố và nhà hàng |
+| Phố Đông | Tiệm bánh, hiệu sách, tiệm hoa, tiệm quần áo, rạp phim, tiệm kem, tiệm xe đạp, cửa hàng thú cưng và điện tử |
+| Học khu | Trường học, thư viện, văn phòng phẩm, bưu điện, ngân hàng, phòng khám, nhạc cụ, công viên và cửa hàng thể thao |
+| Phố cổ | Tiệm bánh bao, nhà trọ, tiệm trà, quà lưu niệm, bảo tàng, gốm sứ, tiệm trái cây, nhà hát và tiệm kẹo |
+
+Bạn có thể ghé cả 27 điểm ngoài Trung tâm từ cấp 1. Ví dụ, chọn **Địa điểm → Phố Đông → Hiệu sách → Đi tới đây** rồi nhấn **Vào Hiệu sách**. Nghe câu tiếng Trung và chọn nghĩa của món đồ hoặc dịch vụ được nhắc đến. Trả lời đúng để ghi từ vào sổ và nhận XP một lần tại mỗi điểm trong ngày. Dấu ✓ đánh dấu nơi đã hoàn thành. Chọn **Điểm tiếp theo** để đến nơi chưa ghé. Mỗi điểm có ba câu luân phiên theo ngày. Đây là hoạt động luyện từ tại cửa, không trừ tiền trong ví.
+
+![Chọn một điểm ở Phố Đông](dodo-pho-dong.webp)
+
+Bản đồ DoDo rộng 3072 × 2048, ghép từ bốn khu 1536 × 1024. `districts.ts` nối các lối đi mới với khu trung tâm trong `cityMotion.ts`. Chạy `npm run test:game` sau khi đổi vị trí cửa hoặc người dân.
 
 ### Gặp Dodo và nhận nhiệm vụ
 
@@ -138,8 +153,8 @@ Chọn một thẻ trong [bảng nhiệm vụ](dodo-nhiem-vu.webp) rồi bấm *
 | Nhóm | Cách thực hiện | Phần thưởng |
 | --- | --- | --- |
 | Trong nhà | Chạm vào ba đồ vật được giao để mở thẻ từ. | 80 XP và ¥5 |
-| Hàng xóm | Chạm vào ba người có dấu sao để nghe lời chào. | 100 XP và ¥6 |
-| Dạo phố | Đến ba địa điểm được giao. | 120 XP và ¥8 |
+| Hàng xóm | Chạm vào ba người có dấu sao để nghe lời chào. Dodo đổi nhóm theo ngày và giữ nguyên những người đã giao cho đến khi bạn hoàn thành. | 100 XP và ¥6 |
+| Dạo phố | Đến ba địa điểm được giao. Từ ngày 2, Dodo hướng dẫn khám phá các khu mới. | 120 XP và ¥8 |
 
 Nhấn vào tiến độ trên bản đồ để xem mục tiêu còn thiếu và chọn **Chỉ đường**. Dấu **!** báo có nhiệm vụ mới. Khi thấy dấu **✓**, quay lại gặp Dodo và bấm **Nhận thưởng**. Mỗi nhóm được nhận thưởng một lần mỗi ngày trong game. Nhiệm vụ chưa trả vẫn giữ tiến độ sau khi ngủ hoặc tải lại.
 

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { homeSpriteSize } from './homeMotion';
-import { clamp, mapSize as town, type Point, type Rect } from './walkMap';
+import { clamp, mapSize, type Point, type Rect } from './walkMap';
 import type { useMapWalk } from './useMapWalk';
 import c from './City.module.css';
 
-// Both maps use the same image coordinates and avatar.
+// House and district previews each cover a single tile. The minimap covers the world.
 const at = (p: Point) => ({ left: p.x, top: p.y });
-export const perc = (p: Point) => ({
+export const perc = (p: Point, town = mapSize) => ({
   left: (p.x * 100) / town.width + '%',
   top: (p.y * 100) / town.height + '%',
 });
@@ -15,6 +15,7 @@ export const perc = (p: Point) => ({
 export function WalkView({
   walk,
   house = false,
+  district,
   inspecting,
   night,
   weather,
@@ -26,6 +27,7 @@ export function WalkView({
 }: {
   walk: ReturnType<typeof useMapWalk>;
   house?: boolean;
+  district?: string;
   inspecting?: Rect;
   night: boolean;
   weather?: number;
@@ -36,7 +38,7 @@ export function WalkView({
   children: ReactNode;
 }) {
   const world = useRef<HTMLDivElement>(null);
-  const { p, row, flip, walking, route, stick, pad } = walk;
+  const { p, row, flip, walking, route, stick, pad, bounds: town } = walk;
   const goal = route.at(-1);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [zoom, setZoom] = useState(1);
@@ -61,7 +63,7 @@ export function WalkView({
   const maxY =
     Math.max(
       town.height * scale,
-      (house ? 969 : 970) * scale + Math.min(house && size.w <= 740 ? 223 : 185, size.h * 0.38),
+      (town.height - (house ? 55 : 54)) * scale + Math.min(house && size.w <= 740 ? 223 : 185, size.h * 0.38),
     ) - size.h;
   const cameraY = clamp(p.y * scale - size.h * 0.62, 0, Math.max(0, maxY));
 
@@ -101,7 +103,7 @@ export function WalkView({
         }}
       >
         {goal && (
-          <svg className={c.track} viewBox="0 0 1536 1024" aria-hidden>
+          <svg className={c.track} viewBox={'0 0 ' + town.width + ' ' + town.height} aria-hidden>
             <polyline points={[p, ...route].map((q) => q.x + ',' + q.y).join(' ')} />
             <ellipse cx={goal.x} cy={goal.y} rx="14" ry="8" />
           </svg>
@@ -129,10 +131,10 @@ export function WalkView({
           aria-label={house ? 'Mở sơ đồ nhà' : 'Mở bản đồ toàn thành phố'}
           onClick={overview}
         >
-          <span style={perc(p)} />
-          {goal && <i style={perc(goal)} />}
+          <span style={perc(p, town)} />
+          {goal && <i style={perc(goal, town)} />}
           <b>
-            <Icon name="target" size={14} /> {house ? 'Sơ đồ' : 'Bản đồ'}
+            <Icon name="target" size={14} /> {house ? 'Sơ đồ' : district || 'Bản đồ'}
           </b>
         </button>
         <div className={c.zooms}>
