@@ -387,6 +387,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
       walk={walk}
       waypoint={destination?.point}
       coat={g.dodoLife?.worn.includes('coat')}
+      cat={g.dodoLife?.worn.includes('cat')}
       night={g.time >= 1140}
       weather={winter ? undefined : g.weather}
       panorama={winter ? clamp((1100 - distanceToPlaza) / 850, 0, 1) : 0}

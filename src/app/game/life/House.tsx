@@ -313,6 +313,7 @@ export function House({
     <WalkView
       house
       coat={g.dodoLife?.worn.includes('coat')}
+      cat={g.dodoLife?.worn.includes('cat')}
       inspecting={shown?.item.box}
       night={g.time >= 1140}
       walk={walk}

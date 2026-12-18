@@ -33,15 +33,5 @@ export function Furnishings({ g }: { g: Game }) {
       <rect width="115" height="51" rx="3" fill="#d5984a"/>
       <image x="6" y="6" width="103" height="39" preserveAspectRatio="xMidYMid slice" href="/game/dodo-plaza-winter.webp"/>
     </g>}
-    {worn.includes('cat') && <g transform="translate(290,839)">
-      <ellipse cx="5" cy="25" rx="36" ry="9" fill="#763903" opacity=".35" stroke="none"/>
-      <path d="M18 16Q56 35 48 1" strokeWidth="12" fill="none"/><path d="M18 16Q56 35 48 1" stroke="#f3a645" strokeWidth="7" fill="none"/>
-      <ellipse cx="9" cy="4" rx="24" ry="22" fill="#e6943b"/>
-      <path d="M-30 -18L-33 -38L-16 -29Q-6 -32 2 -28L17 -36L14 -13Q18 6 -7 8Q-36 9 -30 -18Z" fill="#ffbf61"/>
-      <path d="M-20 -10L-16 -13L-12 -10M0 -10L4 -13L8 -10M-8 -7H-5" fill="none" />
-      <path d="M-6 -29V-22M-16 -28L-14 -24M3 -27L1 -23M20 -12L15 -3M27 -6L23 1" stroke="#aa5422" strokeWidth="4"/>
-      <path d="M-15 23Q-18 13 -4 18Q7 12 9 23Z" fill="#fff1d7"/>
-      <circle cy="9" r="4" fill="#ffde60"/>
-    </g>}
   </svg>;
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { homeSpriteSize } from './homeMotion';
+import { PixelCat } from './PixelCat';
 import { clamp, mapSize, type Point, type Rect, type WalkArea } from './walkMap';
 import type { useMapWalk } from './useMapWalk';
 import c from './City.module.css';
@@ -34,6 +35,7 @@ export function WalkView({
   walk,
   waypoint,
   coat,
+  cat = false,
   house = false,
   district,
   inspecting,
@@ -49,6 +51,7 @@ export function WalkView({
   walk: ReturnType<typeof useMapWalk>;
   waypoint?: Point;
   coat?: boolean;
+  cat?: boolean;
   house?: boolean;
   district?: string;
   inspecting?: Rect;
@@ -123,6 +126,7 @@ export function WalkView({
       >
         {backdrop}
         {scenery}
+        {cat && <PixelCat target={p} house={house} />}
         <div
           role="img"
           aria-label="Tiểu Tuyết"
