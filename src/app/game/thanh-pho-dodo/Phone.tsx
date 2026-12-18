@@ -33,12 +33,50 @@ export function PhoneButton({ g, winter, atScene, open }: Base & { atScene: bool
   const scene = currentScene(g);
   const first = !g.dodoLife?.runs['story-1'];
   const event = todayIncidents(g, winter).find(e => !progressOf(g, e));
-  return <button type="button" className={s.launch} data-here={atScene} onClick={open} aria-label="Điện thoại Tiểu Tuyết" title="Điện thoại (P)">
-    <span className={s.callIcon}><Icon name={atScene ? 'chat' : 'bell'} size={16} /></span>
-    <span><b>{scene ? atScene ? 'Đã đến nơi' : location(scene.at).name.vi : 'Điện thoại'}</b>
-      <small>{scene?.task ?? (first ? 'Bà Lâm nhắn bạn' : event?.title ?? 'Xem tin nhắn')}</small></span>
-    {(!scene && (first || event)) && <i />}
-  </button>;
+  const attention = atScene || (!scene && (first || !!event));
+  const title = scene
+    ? atScene
+      ? 'Đã đến nơi · Bấm mở'
+      : 'Nhiệm vụ · ' + location(scene.at).name.vi
+    : first
+      ? 'Nhiệm vụ mới!'
+      : event
+        ? 'Có sự kiện mới!'
+        : 'Nhiệm vụ & Tin nhắn';
+  const subtitle = scene
+    ? scene.task
+    : first
+      ? 'Bà Lâm nhắn bạn · Bấm để xem'
+      : event
+        ? event.title + ' · Bấm để xem'
+        : 'Mở điện thoại (phím P)';
+  return (
+    <div className={s.launchWrap}>
+      <button
+        type="button"
+        className={s.launch}
+        data-here={atScene}
+        data-alert={attention}
+        onClick={open}
+        aria-label="Nhiệm vụ và điện thoại Tiểu Tuyết"
+        title="Nhiệm vụ & Điện thoại (P)"
+      >
+        <span className={s.callIcon} data-ring={attention}>
+          <Icon name={atScene ? 'chat' : 'bell'} size={17} />
+        </span>
+        <span>
+          <b>{title}</b>
+          <small>{subtitle}</small>
+        </span>
+        {attention && <i aria-hidden>{atScene ? '!' : '1'}</i>}
+      </button>
+      {!scene && first && (
+        <button type="button" className={s.firstHint} onClick={open}>
+          Bấm chuông để nhận nhiệm vụ đầu tiên ↑
+        </button>
+      )}
+    </div>
+  );
 }
 
 function entries(g: Game, kind: Kind, winter: boolean) {

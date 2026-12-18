@@ -1,16 +1,52 @@
-button.launch.launch {
+.launchWrap {
   position: absolute; z-index: 4; top: calc(135px + env(safe-area-inset-top)); left: 18px;
-  display: flex; align-items: center; gap: 8px; max-width: min(224px, 50vw);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+}
+button.launch.launch {
+  position: relative;
+  display: flex; align-items: center; gap: 8px; max-width: min(252px, 58vw);
   color: #fffbec; background: #184e46; border: 2px solid #ffda86; border-radius: 14px;
-  text-align: left; padding: 6px 12px 6px 7px; box-shadow: 0 3px 0 #3b211a9c;
+  text-align: left; padding: 7px 13px 7px 8px; box-shadow: 0 3px 0 #3b211a9c;
 }
 .launch.launch[data-here=true] { background: #9a4123; }
+.launch.launch[data-alert=true] {
+  animation: dodoBellGlow 2s ease-in-out infinite;
+}
 .launch span { min-width: 0; }
 .launch b, .launch small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .launch b { font-size: 14px; }
 .launch small { color: #ffe6ad; font-size: 12px; }
-.launch .callIcon { flex: none; display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; background: #ffdc88; color: #533020; }
-.launch i { width: 12px; height: 12px; border-radius: 50%; background: #f04d36; border: 2px solid #ffecb1; position: absolute; top: -3px; right: -3px; }
+.launch .callIcon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #ffdc88; color: #533020; }
+.launch .callIcon[data-ring=true] svg { animation: dodoBellRing 2.2s ease-in-out infinite; transform-origin: 50% 15%; }
+.launch i {
+  min-width: 19px; height: 19px; padding: 0 4px; border-radius: 999px;
+  display: grid; place-items: center; font: 800 11px/1 var(--dodo-font), 'Segoe UI', sans-serif;
+  color: #fffdf5; background: #e83b28; border: 2px solid #ffecb1;
+  position: absolute; top: -6px; right: -6px; box-shadow: 0 2px 6px #2a120a66;
+}
+.firstHint {
+  position: relative;
+  padding: 6px 11px; border-radius: 10px; border: 1.5px solid #ffda86;
+  background: #fff7dc; color: #6a2814; font: 700 12px/1.35 var(--dodo-font), 'Segoe UI', sans-serif;
+  box-shadow: 0 4px 12px #2c160c44; max-width: min(252px, 64vw); text-align: left;
+  animation: dodoHintBob 1.8s ease-in-out infinite;
+}
+@keyframes dodoBellRing {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  66% { transform: rotate(18deg); }
+  72% { transform: rotate(-16deg); }
+  78% { transform: rotate(12deg); }
+  84% { transform: rotate(-8deg); }
+  90% { transform: rotate(4deg); }
+}
+@keyframes dodoBellGlow {
+  0%, 100% { box-shadow: 0 3px 0 #3b211a9c, 0 0 0 0 rgba(255, 218, 134, 0.72); }
+  55% { box-shadow: 0 3px 0 #3b211a9c, 0 0 0 9px rgba(255, 218, 134, 0); }
+}
+@keyframes dodoHintBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
 .phone {
   width: min(438px, 95vw); height: min(730px, 94dvh); max-width: 95vw; max-height: 94dvh;
   padding: 0; margin: auto; color: #4b3022; background: #fff6df;
@@ -97,10 +133,12 @@ button.launch.launch {
 .log span { font-size: 13px; font-weight: 500; color: #67563c; }
 .search { border: 1px solid #dbbc8b; border-radius: 14px; background: #fffdf5; padding: 10px 14px; min-width: 0; width: 100%; color: #472a16; }
 @media (max-width:740px),(max-height:540px) {
-  button.launch.launch { top: calc(108px + env(safe-area-inset-top)); left: 9px; max-width: 49vw; padding: 5px 8px; }
+  .launchWrap { top: calc(108px + env(safe-area-inset-top)); left: 9px; }
+  button.launch.launch { max-width: 56vw; padding: 5px 9px; }
   .launch b { font-size: 12px; }
   .launch small { font-size: 11px; }
   .launch .callIcon { width: 25px; height: 25px; }
+  .firstHint { font-size: 11px; padding: 5px 9px; }
   .phone header { padding: 9px 13px; }
   .phone header b { font-size: 17px; }
   .phone nav button { padding: 6px 1px; }
