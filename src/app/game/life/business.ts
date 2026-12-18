@@ -1,68 +1,7 @@
-import { brew, drinks, jobs } from './career';
-import { clamp, level, money, step, word, type Game, type Step } from './model';
+import { clamp, level, money, type Game } from './model';
 import { spending } from './payment';
-import { vocabularyQuiz } from './learning';
 import { change, receive, record, total } from './wallet';
 
-export const required = ['擦桌子', '洗杯子', '拿铁', '拿杯子', '进货'];
-const exams = [
-  ['客人来了。|Khách đến.', '欢迎光临！|Chào mừng quý khách!', '我下班了。|Tôi tan ca.'],
-  ['拿铁里有什么？|Latte có gì?', '牛奶和浓缩咖啡|Sữa và espresso', '水和柠檬|Nước và chanh'],
-  [
-    '客人说咖啡太甜了。|Khách chê cà phê ngọt quá.',
-    '我给您重做。|Tôi làm lại cho anh.',
-    '请加糖。|Hãy thêm đường.',
-  ],
-  ['牛奶快用完了。|Sữa sắp hết.', '安排进货|Sắp xếp nhập hàng', '提前下班|Tan ca sớm'],
-];
-export function promotion(g: Game) {
-  const i = g.career - 1;
-  if (i >= 4) return 'Đã đạt cấp quản lý';
-  const goals = [3, 5, 7, 8],
-    xp = [750, 2200, 5500, 9000],
-    shifts = [2, 4, 7, 10];
-  const term = required[i];
-  return level(g) < goals[i]
-    ? 'Cần cấp ' + goals[i]
-    : g.shifts < shifts[i]
-      ? 'Cần ' + shifts[i] + ' ca'
-      : g.work < xp[i]
-        ? 'Cần ' + xp[i] + ' XP nghề'
-        : g.rep < shifts[i] * 4
-          ? 'Cần uy tín ' + shifts[i] * 4
-          : !g.served || g.accurate / g.served < 0.65
-            ? 'Cần đúng ngay 65%'
-            : (g.words[term]?.stage || 0) < 2
-              ? 'Cần nhớ ' + term + ' ở D2'
-              : '';
-}
-export function exam(g: Game) {
-  if (g.at !== 'cafe' || promotion(g) || g.today.exam || g.queue.length) return;
-  const [p, a, b] = exams[g.career - 1];
-  g.today.exam = true;
-  g.today.startErrors = g.today.wrong;
-  g.queue.push(
-    ...vocabularyQuiz(g, true),
-    step('exam-' + g.career, p, a, [b, '不知道。|Không biết.'], {
-      room: 'cafe',
-      art: 'work',
-      type: 'talk',
-      speaker: '王店长',
-      effect: 'exam',
-      xp: 150,
-    }),
-  );
-}
-export function promote(g: Game) {
-  if (!g.today.exam || g.at !== 'cafe') return;
-  if (g.today.wrong > g.today.startErrors || promotion(g)) {
-    g.feedback = '明天再来！ Ngày mai thi lại nhé.';
-    return;
-  }
-  g.career++;
-  g.feedback = '恭喜！ Thăng chức · ' + word(jobs[g.career - 1]).vi;
-  g.history.push('Ngày ' + g.day + ' · ' + g.feedback);
-}
 export function invest(g: Game, amount: number) {
   if (amount <= 0 || !Number.isSafeInteger(amount) || spending(g) < amount || level(g) < 7) return;
   g.wallet = change(total(g.wallet) - amount);
@@ -70,24 +9,16 @@ export function invest(g: Game, amount: number) {
   record(g, 'Chuyển vào quỹ', -amount);
   g.feedback = '存款 · Đã gửi ' + money(amount);
 }
-export function gate(g: Game, city = false) {
-  const term = !city && required.find((t) => (g.words[t]?.stage || 0) < 3);
-  return level(g) < 9
-    ? 'Cần cấp 9'
-    : g.career < 5
-      ? 'Cần chức quản lý C5'
-      : !g.managed
-        ? 'Hoàn thành ca quản lý'
-        : g.rep < 60
-          ? 'Cần 60 uy tín'
-          : term
-            ? 'Cần nhớ ' + term + ' ở D3'
-            : total(g.wallet) < g.reserve
-              ? 'Cần đủ tiền dự phòng'
-              : !g.business.stage && g.fund < 100000
-                ? 'Cần quỹ ¥10.000'
-                : '';
+export function gate(g: Game) {
+  if (level(g) < 9) return 'Cần cấp 9';
+  if (g.career < 5) return 'Cần chức quản lý C5';
+  if (!g.managed) return 'Hoàn thành ca quản lý';
+  if (g.rep < 60) return 'Cần 60 uy tín';
+  if (total(g.wallet) < g.reserve) return 'Cần đủ tiền dự phòng';
+  if (!g.business.stage && g.fund < 100000) return 'Cần quỹ ¥10.000';
+  return '';
 }
+
 const launch: [string, number, string, string, string[]][] = [
   [
     'Thuê mặt bằng',
@@ -117,7 +48,8 @@ const launch: [string, number, string, string, string[]][] = [
     '进货|Nhập hàng',
     ['关门|Đóng cửa', '打折|Giảm giá'],
   ],
-  ['Chọn đồ uống chủ đạo', 0, '主打饮品是什么？|Món chủ đạo là gì?', drinks[0], drinks.slice(1, 4)],
+  ['Chọn đồ uống chủ đạo', 0, '主打饮品是什么？|Món chủ đạo là gì?', '拿铁|Latte',
+    ['美式咖啡|Americano', '卡布奇诺|Cappuccino', '摩卡|Mocha']],
   ['Tuyển nhân viên', 0, '你想招聘谁？|Bạn muốn tuyển ai?', '小李|Tiểu Lý', ['小美|Tiểu Mỹ']],
   [
     'Khai trương',
@@ -128,25 +60,10 @@ const launch: [string, number, string, string, string[]][] = [
   ],
 ];
 export const nextProject = (g: Game) => launch[g.business.stage];
-const owner: Partial<Step> = { room: 'store', art: 'work', type: 'talk', speaker: '刘老板' };
-export function startup(g: Game) {
-  const i = g.business.stage;
-  if (g.at !== 'store' || gate(g) || !launch[i] || g.queue.length) return;
-  const [, price, p, a, others] = launch[i];
-  if (g.fund < price) return;
-  g.queue.push(
-    step('start' + i, p, a, others, {
-      ...owner,
-      free: [1, 4, 5].includes(i),
-      effect: 'startup',
-      value: String(i),
-    }),
-  );
-}
-export function launchStep(g: Game, s: Step, a: string, city = false) {
+export function launchStep(g: Game, a: string) {
   const b = g.business,
     i = b.stage;
-  if (g.at !== 'store' || gate(g, city) || !launch[i] || i !== Number(s.value) || g.fund < launch[i][1]) return;
+  if (g.at !== 'store' || gate(g) || !launch[i] || g.fund < launch[i][1]) return;
   g.fund -= launch[i][1];
   b.costs += launch[i][1];
   if (i === 1) b.design = a;
@@ -160,46 +77,7 @@ export function launchStep(g: Game, s: Step, a: string, city = false) {
     g.feedback = '开业大吉！ Chúc khai trương hồng phát!';
   }
 }
-export function operate(g: Game) {
-  const b = g.business;
-  if (g.at !== 'store' || g.career !== 6 || b.stage !== 7 || g.today.sale || g.queue.length || level(g) < 10)
-    return;
-  if (!b.stock) {
-    if (g.fund >= 1000)
-      g.queue.push(
-        step('restock', '库存不足。|Hết hàng.', '进货|Nhập hàng', ['打折|Giảm giá', '发工资|Trả lương'], {
-          ...owner,
-          effect: 'restock',
-        }),
-      );
-    return;
-  }
-  const i = drinks.findIndex((t) => word(t).text === b.menu);
-  g.queue.push(
-    step(
-      'assign',
-      '谁负责收银？|Ai phụ trách thu ngân?',
-      b.staff + '|Nhân viên đã tuyển',
-      ['顾客|Khách hàng', '房东|Chủ nhà'],
-      owner,
-    ),
-    step(
-      'customer',
-      '我要一杯' + b.menu + '。|Cho tôi một ly ' + word(drinks[i]).vi + '.',
-      drinks[i],
-      drinks.filter((_, j) => i !== j).slice(0, 3),
-      { ...owner, speaker: '林先生' },
-    ),
-    ...brew(i, false, false).map((s) => ({ ...s, room: 'store' as const, speaker: b.staff })),
-    step(
-      'salary',
-      '营业额三十五元，工资十元。|Thu ¥35, trả ¥10 tiền công.',
-      '发工资|Trả lương',
-      ['关门|Đóng cửa', '退租|Trả mặt bằng'],
-      { ...owner, effect: 'sale' },
-    ),
-  );
-}
+
 export function sale(g: Game) {
   const b = g.business;
   if (g.career !== 6 || g.at !== 'store' || b.stock <= 0 || g.today.sale || level(g) < 10) return;

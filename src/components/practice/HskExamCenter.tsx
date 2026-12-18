@@ -27,7 +27,9 @@ import {
 } from '../../data/hsk5ExamsData';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
+import { useSidebar } from '../dashboard/SidebarContext';
 import Icon from '../ui/Icon';
+import ExamNotebookDialog from './ExamNotebookDialog';
 import PracticeHeader from './PracticeHeader';
 
 type ExamMode = 'full' | Hsk5SectionKey;
@@ -119,6 +121,8 @@ function getSectionOfQuestion(qNum: number): Hsk5SectionKey {
 }
 
 export default function HskExamCenter() {
+  const { user, userReady } = useSidebar();
+  const [notebookWord, setNotebookWord] = useState('');
   const { speak, stop: stopSpeech, activeKey: speakingKey } = useChineseSpeech();
 
   // Lobby setup state
@@ -685,7 +689,8 @@ export default function HskExamCenter() {
     const qNumAttr = qContainer?.getAttribute('data-question-number');
     const questionNumber = qNumAttr ? Number.parseInt(qNumAttr, 10) : null;
 
-    const x = Math.min(window.innerWidth - 150, Math.max(150, rect.left + rect.width / 2));
+    const margin = Math.min(222, window.innerWidth / 2);
+    const x = Math.min(window.innerWidth - margin, Math.max(margin, rect.left + rect.width / 2));
     const placeBelow = rect.top < 155;
     const y = placeBelow
       ? Math.min(window.innerHeight - 56, rect.bottom + 10)
@@ -1179,6 +1184,10 @@ export default function HskExamCenter() {
         title={selectedSummary.shortTitle}
         titleHanzi="汉语水平考试"
       />
+      {notebookWord && userReady && (
+        <ExamNotebookDialog key={user?.sessionId} word={notebookWord} session={user?.sessionId}
+          onClose={() => setNotebookWord('')} />
+      )}
       {/* Floating Selection Highlight Popover */}
       {selectionPop && (
         <div
@@ -1208,6 +1217,14 @@ export default function HskExamCenter() {
             }}
           >
             🔍 Tra từ
+          </button>
+          <button type="button" className="hsk-sel-notebook-btn" onClick={() => {
+            addHighlightWord(selectionPop.word, selectionPop.questionNumber);
+            setNotebookWord(selectionPop.word);
+            window.getSelection()?.removeAllRanges();
+            setSelectionPop(null);
+          }}>
+            Thêm vào sổ tay
           </button>
         </div>
       )}
@@ -2494,8 +2511,7 @@ export default function HskExamCenter() {
 
             {highlights.length === 0 ? (
               <p style={{ margin: 0, fontSize: 12.5, color: 'var(--lx-muted, #64748b)', lineHeight: 1.5 }}>
-                Bôi đen bất kỳ từ tiếng Trung nào bạn chưa rõ trong đề thi để highlight. Sau khi nộp
-                bài, bấm <strong>Tra từ</strong> để xem Pinyin + nghĩa Việt ngay.
+                Bôi đen từ trong đề để đánh dấu, tra từ hoặc chọn <strong>Thêm vào sổ tay</strong>.
               </p>
             ) : (
               <div className="hsk-hl-list">
@@ -2512,6 +2528,10 @@ export default function HskExamCenter() {
                       </span>
                     </div>
                     <div className="hsk-hl-actions">
+                      <button type="button" className="hsk-hl-icon-btn"
+                        aria-label={`Thêm ${item.word} vào sổ tay`} onClick={() => setNotebookWord(item.word)}>
+                        + Sổ tay
+                      </button>
                       {phase === 'review' ? (
                         <>
                           <button

@@ -27,7 +27,31 @@ export default function DictionaryBrowser() {
   const [words, setWords] = useState<DictionaryWord[]>([]);
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [error, setError] = useState('');
+
+  const handleLoadMore = async () => {
+    if (isLoadingMore || words.length >= total) return;
+    setIsLoadingMore(true);
+    const params = new URLSearchParams();
+    if (query.trim()) params.set('q', query.trim());
+    if (level) params.set('level', level);
+    params.set('offset', String(words.length));
+    params.set('limit', '100');
+    try {
+      const response = await fetch(`/api/vocabulary?${params}`, { cache: 'no-store' });
+      const result = await response.json();
+      if (response.ok && Array.isArray(result.words)) {
+        setWords((prev) => {
+          const seen = new Set(prev.map((w) => w.hanzi));
+          const next = result.words.filter((w: DictionaryWord) => !seen.has(w.hanzi));
+          return [...prev, ...next];
+        });
+      }
+    } finally {
+      setIsLoadingMore(false);
+    }
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -78,7 +102,7 @@ export default function DictionaryBrowser() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Ví dụ: 朋友, péngyou, bạn bè"
+            placeholder="Ví dụ: 朋友, peng you, bạn bè, trí tuệ nhân tạo..."
             maxLength={100}
           />
         </label>
@@ -125,6 +149,19 @@ export default function DictionaryBrowser() {
             </li>
           ))}
         </ul>
+      )}
+
+      {!isLoading && !error && words.length > 0 && words.length < total && (
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 20 }}>
+          <button
+            type="button"
+            className="lx-button lx-button-ghost"
+            onClick={handleLoadMore}
+            disabled={isLoadingMore}
+          >
+            {isLoadingMore ? 'Đang tải thêm...' : `Xem thêm kết quả (${words.length}/${total})`}
+          </button>
+        </div>
       )}
     </div>
   );

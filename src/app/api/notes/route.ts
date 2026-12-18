@@ -17,7 +17,7 @@ async function handleNotes(request: Request) {
   const user = await getSessionUser();
   if (!user) return privateJson({ error: 'Vui lòng đăng nhập lại để mở sổ ghi chú.' }, 401);
   // Một tab cũ có thể vẫn đang soạn ghi chú khi tab khác đã đổi tài khoản.
-  const { sessionId } = user;
+  const { sessionId, id: userId } = user;
   if (request.headers.get('x-session-id') !== sessionId) {
     return privateJson({ error: 'Phiên đăng nhập đã thay đổi. Hãy tải lại trang.' }, 403);
   }
@@ -28,12 +28,12 @@ async function handleNotes(request: Request) {
     if (method === 'GET') {
       if (new URL(request.url).searchParams.has('count')) {
         const { rows } = await db.query(
-          'SELECT count(*)::int AS count FROM ghi_chu_phien WHERE session_id = $1', [sessionId],
+          'SELECT count(*)::int AS count FROM ghi_chu_tai_khoan WHERE user_id = $1', [userId],
         );
         return privateJson(rows[0]);
       }
       const { rows } = await db.query(
-        `SELECT ${noteFields} FROM ghi_chu_phien WHERE session_id = $1 ORDER BY updated_at DESC`, [sessionId],
+        `SELECT ${noteFields} FROM ghi_chu_tai_khoan WHERE user_id = $1 ORDER BY updated_at DESC`, [userId],
       );
       return privateJson({ notes: rows });
     }
@@ -51,17 +51,17 @@ async function handleNotes(request: Request) {
 
     if (method === 'POST') {
       const { rows } = await db.query(
-        `INSERT INTO ghi_chu_phien (session_id, content) VALUES ($1, $2) RETURNING ${noteFields}`,
-        [sessionId, content],
+        `INSERT INTO ghi_chu_tai_khoan (user_id, content) VALUES ($1, $2) RETURNING ${noteFields}`,
+        [userId, content],
       );
       return privateJson({ note: rows[0] }, 201);
     }
     const result = method === 'DELETE'
-      ? await db.query('DELETE FROM ghi_chu_phien WHERE session_id = $1 AND id = $2', [sessionId, id])
+      ? await db.query('DELETE FROM ghi_chu_tai_khoan WHERE user_id = $1 AND id = $2', [userId, id])
       : await db.query(
-        `UPDATE ghi_chu_phien SET content = $3, updated_at = now()
-         WHERE session_id = $1 AND id = $2 RETURNING ${noteFields}`,
-        [sessionId, id, content],
+        `UPDATE ghi_chu_tai_khoan SET content = $3, updated_at = now()
+         WHERE user_id = $1 AND id = $2 RETURNING ${noteFields}`,
+        [userId, id, content],
       );
     if (!result.rowCount) return privateJson({ error: 'Ghi chú này không còn trong sổ.' }, 404);
     return privateJson(method === 'DELETE' ? { ok: true } : { note: result.rows[0] });

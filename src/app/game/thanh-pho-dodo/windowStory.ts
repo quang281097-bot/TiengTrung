@@ -3,17 +3,19 @@ import { receive, total } from '../life/wallet';
 import { fruitCount, fruitNames, fruitTask } from './fruitOrder';
 import { cityArea } from './districts';
 import { nearDodo } from './quests';
+import { townVisitors } from './residents';
 import { pages, questions, type QuestionId } from './storyPages';
 import { visitXp } from './visits';
+import { recallKey } from '../life/recall';
 
 type Progress = NonNullable<Game['dodoStory']>;
 const flowers = questions.flower.choices.map(c => c.text);
 const storyVenues: Partial<Record<number, string>> = { 4: 'florist', 6: 'teashop', 7: 'bank' };
-// Reuse the same stable resident keys as daily quests, including for older saves.
+// Keep the original progress marks when the meeting place changes.
 const conversations = {
   1: { key: '389', name: 'lam', question: 'greet' },
-  4: { key: '2703', name: 'lan', question: 'gift' },
-  6: { key: '2933', name: 'tea', question: 'error' },
+  4: { key: 'flowerCart', name: 'lan', question: 'gift' },
+  6: { key: 'teaStand', name: 'tea', question: 'error' },
 } as const;
 const events = ['lam', 'fridge', 'cafe', 'bike', 'lan', 'florist', 'date', 'tea', 'teashop', 'bank',
   ...Object.keys(questions), ...fruitNames];
@@ -89,8 +91,8 @@ export function storyView(g: Game) {
     }
     case 4:
       tasks.push(step('Đạp xe đến quán cà phê', has('bike'), 'bike'),
-        step('Gặp Tiểu Lan ở Phố Đông', has('gift'), conversations[4].key),
-        step(has('florist') ? 'Chọn hoa cho bà Lâm' : 'Luyện từ tại tiệm hoa rồi chọn hoa', !!s?.flower, 'florist'));
+        step('Gặp Tiểu Lan gần siêu thị ở Khu nhà', has('gift'), conversations[4].key),
+        step(has('florist') ? 'Chọn hoa cho bà Lâm' : 'Luyện từ với Tiểu Lan rồi chọn hoa', !!s?.flower, conversations[4].key));
       if (has('lan') && !has('gift')) quiz = 'gift';
       else if (has('gift') && has('florist') && !s?.flower) quiz = 'flower';
       if (!has('bike') && g.at === 'cafe') note = 'Đạp xe về nhà trước rồi chọn xe đạp đến quán.';
@@ -106,14 +108,14 @@ export function storyView(g: Game) {
       break;
     }
     case 6:
-      tasks.push(step('Luyện từ tại tiệm trà Phố cổ', has('teashop'), 'teashop'),
+      tasks.push(step('Luyện từ với Thanh Nguyệt cạnh quán nước ở Khu nhà', has('teashop'), conversations[6].key),
         step('Gặp Thanh Nguyệt và tìm lỗi', has('error'), conversations[6].key),
         step('Sửa và xác nhận phiếu', has('confirm')));
       if (has('teashop') && has('tea') && !has('confirm'))
         quiz = !has('error') ? 'error' : !has('ice') ? 'ice' : 'confirm';
       break;
     case 7:
-      tasks.push(step('Luyện từ ở ngân hàng Học khu', has('bank'), 'bank'),
+      tasks.push(step('Gặp An Na ở quầy tiết kiệm gần nhà', has('bank'), 'bankDesk'),
         step('Chọn giao dịch gửi tiền', has('deposit')),
         step('Tích đủ ¥500 trong quỹ', g.fund >= 5000 || b.stage > 0, 'home'));
       if (has('bank') && !has('deposit')) quiz = 'deposit';
@@ -149,8 +151,12 @@ export function storyView(g: Game) {
     : level(g) >= id ? 'available' : 'locked';
   const remaining = Math.max(0, levels[id - 1] - g.xp);
   const person = id === 1 || id === 4 || id === 6 ? conversations[id] : undefined;
-  return { id, page: pages[id - 1], claimed, status, tasks, next, remaining, note, venue: storyVenues[id],
-    conversation: person && person.key === next?.target ? person : undefined,
+  const venue = storyVenues[id];
+  const conversation = person && person.key === next?.target && !has(person.question) &&
+    (id !== 6 || has('teashop')) ? person : undefined;
+  const lessonAt = status === 'active' && !quiz && !conversation && venue && !has(venue) && next?.target
+    ? townVisitors.get(next.target) : undefined;
+  return { id, page: pages[id - 1], claimed, status, tasks, next, remaining, note, venue, conversation, lessonAt,
     quiz: status === 'active' ? quiz : undefined, found: tasks.filter(t => t.done).length };
 }
 export type StoryView = ReturnType<typeof storyView>;
@@ -168,7 +174,11 @@ export function storyFind(g: Game, key: string) {
   const view = storyView(g);
   if (view.quiz) return false;
   const target = view.next?.target;
-  if (view.conversation && key === 'dodo:find:neighbors:' + target) return mark(s, view.conversation.name);
+  if (view.conversation && target) {
+    const original = townVisitors.get(target)?.resident;
+    if (key === 'dodo:find:neighbors:' + target || (original && key === 'dodo:find:neighbors:' + original))
+      return mark(s, view.conversation.name);
+  }
   if (view.id !== 1) return false;
   if (target === 'home' && g.at === 'home' && key === 'dodo:find:items:冰箱') return mark(s, 'fridge');
   return target === 'cafe' && key === 'dodo:find:places:cafe' && mark(s, 'cafe');
@@ -206,6 +216,7 @@ export function updateStory(before: Game, g: Game, key: string) {
       if (before.day !== g.day && !s.marks.includes('date')) {
         s.marks = [];
         s.mistakes = 0;
+        delete s.recall;
       }
       break;
   }
@@ -221,10 +232,16 @@ export function storyAction(g: Game, key: string) {
   if (action === 'answer') {
     if (!s || !view.quiz || x !== view.quiz) return false;
     const q = questions[view.quiz];
+    if (s.recall) {
+      if (y !== recallKey(q.prompt)) return false;
+      delete s.recall;
+      return true;
+    }
     const index = q.choices.findIndex(c => c.text === y);
     if (index < 0) return false;
     if (q.correct !== null && index !== q.correct) {
       s.mistakes++;
+      s.recall = true;
       return true;
     }
     if (view.quiz === 'flower') s.flower = y;

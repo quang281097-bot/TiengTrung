@@ -39,7 +39,7 @@ export default function FloatingNotes({ sessionId, isOpen, onToggle }: Props) {
             <span className="lx-dictionary-chat-avatar" aria-hidden="true"><Icon name="pen" size={18} /></span>
             <div>
               <h2>Sổ ghi chú{count !== null && ` (${count})`}</h2>
-              <p>{sessionId ? 'Ghi chú sẽ bị xóa khi đăng xuất.' : 'Chỉ lưu trong tab này đến khi đóng tab.'}</p>
+              <p>{sessionId ? 'Ghi chú được lưu theo tài khoản, kể cả khi đăng xuất.' : 'Chỉ lưu trong tab này đến khi đóng tab.'}</p>
             </div>
             <button type="button" className="lx-dictionary-chat-close" onClick={onToggle} aria-label="Đóng sổ ghi chú">
               <Icon name="x" size={18} />

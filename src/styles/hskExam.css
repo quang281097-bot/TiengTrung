@@ -1604,6 +1604,7 @@
 
 .hsk-hl-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -1621,6 +1622,7 @@
 }
 
 .hsk-hl-word {
+  overflow-wrap: anywhere;
   font-size: 15px;
   font-weight: 800;
   color: #713f12;
@@ -1634,6 +1636,8 @@
 
 .hsk-hl-actions {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
@@ -1687,7 +1691,7 @@
   background: #17251f;
   color: #ffffff;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-  max-width: calc(100vw - 24px);
+  max-width: min(420px, calc(100vw - 24px));
   white-space: nowrap;
 }
 
@@ -1705,7 +1709,9 @@
   flex-shrink: 0;
 }
 
-.hsk-sel-hl-btn {
+.hsk-selection-pop .hsk-sel-hl-btn {
+  flex-shrink: 1;
+  min-width: 0;
   background: #facc15;
   color: #422006;
   max-width: 240px;
@@ -1716,6 +1722,53 @@
 .hsk-sel-lookup-btn {
   background: #34d399;
   color: #064e3b;
+}
+
+.hsk-sel-notebook-btn {
+  background: #fff;
+  color: #1f4334;
+}
+
+.hsk-notebook {
+  width: min(390px, calc(100vw - 28px));
+  max-height: 90dvh;
+  margin: auto;
+  padding: 22px;
+  border: none;
+  border-radius: 18px;
+  color: var(--lx-ink, #17251f);
+  box-shadow: 0 20px 50px #17251f33;
+  overflow-wrap: anywhere;
+}
+
+.hsk-notebook::backdrop { background: rgba(15, 23, 20, .52); }
+.hsk-notebook form { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.hsk-notebook h3, .hsk-notebook p { margin: 0; }
+.hsk-notebook strong { font-size: 24px; }
+.hsk-notebook label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.hsk-notebook input, .hsk-notebook select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+.hsk-notebook [role="alert"] { color: #b91c1c; }
+.hsk-notebook a { text-decoration: underline; }
+.hsk-notebook form > div { display: flex; gap: 10px; justify-content: flex-end; }
+.hsk-notebook button[type="button"] {
+  padding: 9px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: white;
+}
+
+@media (max-width: 390px) {
+  .hsk-selection-pop { flex-wrap: wrap; justify-content: center; width: calc(100vw - 24px); }
+  .hsk-selection-pop .hsk-sel-hl-btn { flex-basis: 100%; }
 }
 
 .hsk-timer-pill.is-waiting {

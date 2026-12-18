@@ -64,8 +64,8 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 | Tiến độ | `khoa_hoc_nguoi_dung` | Khóa học và trạng thái khóa của người học |
 | Tiến độ | `tien_do_bai_hoc` | Tiến độ từng bài học, gồm thời điểm hoàn thành |
 | Tiến độ | `lan_lam_bai_kiem_tra` | Kết quả từng lần làm bài kiểm tra |
-| Cuộc đời tiếng Trung của tôi | `tien_do_game` | Bản lưu hành trình mới nhất theo tài khoản |
-| Cuộc đời tiếng Trung của tôi | `lich_su_vao_game` | Thời điểm mở hành trình theo tài khoản |
+| Lưu trữ lịch sử | `tien_do_game` | Bản lưu hành trình mới nhất theo tài khoản |
+| Lưu trữ lịch sử | `lich_su_vao_game` | Thời điểm mở hành trình theo tài khoản |
 | Thành phố DoDo | `tien_do_thanh_pho_dodo` | Bản lưu thành phố mới nhất theo tài khoản |
 | Thành phố DoDo | `lich_su_vao_thanh_pho_dodo` | Thời điểm mở thành phố theo tài khoản |
 | Tiến độ | `lan_luyen_noi` | Kết quả từng lần luyện nói |
@@ -324,13 +324,11 @@ PK (`user_id`, `course_id`), `status` ∈ `current` \| `completed`, `started_at`
 | `last_activity_at` | sắp xếp "Bài học gần đây". Index (`user_id`, `last_activity_at DESC`) |
 | `completed_at` | có giá trị = đã học xong bài |
 
-#### Tiến độ và lịch sử của hai trò chơi
+#### Tiến độ và lịch sử vào Thành phố DoDo
 
-Mỗi tài khoản có một bản lưu `state` dạng JSONB cho mỗi trò chơi. Máy chủ chọn cặp bảng theo đường dẫn API. `/api/game/progress` tiếp tục dùng `tien_do_game` và `lich_su_vao_game`. `/api/game/dodo/progress` dùng `tien_do_thanh_pho_dodo` và `lich_su_vao_thanh_pho_dodo`. Khi nâng cấp cơ sở dữ liệu hiện có, chạy [migration Thành phố DoDo](migrations/2026-12-16-dodo-city.sql) trước khi triển khai ứng dụng. Bản lưu cũ được giữ nguyên.
+API `/api/game/dodo/progress` dùng `tien_do_thanh_pho_dodo` và `lich_su_vao_thanh_pho_dodo`. Khi nâng cấp cơ sở dữ liệu hiện có, chạy [migration Thành phố DoDo](migrations/2026-12-16-dodo-city.sql) trước khi triển khai ứng dụng. Hai bảng `tien_do_game` và `lich_su_vao_game` được giữ để lưu trữ dữ liệu trước đây. Ứng dụng đã ngừng đọc và ghi hai bảng này.
 
-Khi cập nhật, thiết bị gửi mã `save_id` của phiên bản đã đọc để tránh ghi đè thay đổi từ thiết bị khác. Các màn luyện tập và bản Một ngày của Nhất Tuyết không ghi vào hành trình.
-
-Trang chọn trò chơi `/game` không ghi lượt vào. Mỗi lần mở một trò chơi tạo một `visit_id` riêng. Ràng buộc theo cặp `user_id` và `visit_id` giúp việc kết nối lại không tạo thêm lượt. Menu Cuộc đời tiếng Trung của tôi hiển thị năm lần vào gần nhất theo `entered_at`. Khách chỉ lưu trên trình duyệt.
+Mỗi tài khoản có một bản lưu `state` dạng JSONB. Khi cập nhật, thiết bị gửi mã `save_id` của phiên bản đã đọc để tránh ghi đè thay đổi từ thiết bị khác. Mỗi lần mở Thành phố DoDo tạo một `visit_id` riêng. Ràng buộc theo cặp `user_id` và `visit_id` giúp việc kết nối lại không tạo thêm lượt. Khách chỉ lưu trên trình duyệt.
 
 #### `lan_lam_bai_kiem_tra`
 `quiz_id`, `correct_count`, `total_count`, `answers` jsonb (`{"<question_id>": đáp án}`), `started_at`, `finished_at`. Ra "Nghe hiểu 78%" và điểm luyện tập cuối bài.

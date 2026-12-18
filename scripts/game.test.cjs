@@ -17,9 +17,13 @@ for (const ext of ['.ts'])
       f,
     );
 const root = require('node:path').resolve(__dirname, '../src/app/game/life') + '/';
-const { profile, level, levels, limit, word } = require(root + 'model'),
-  { morning, start } = require(root + 'home'),
-  { restore, miss, reward } = require(root + 'learning');
+const { profile, level, levels, step, word } = require(root + 'model');
+const { restore, reward } = require(root + 'learning');
+const { total, change } = require(root + 'wallet');
+const { dishes, cost } = require(root + 'kitchen');
+const { spending } = require(root + 'payment');
+const { recallKey, recallLine, needsRecall, recallTiles, recallText } = require(root + 'recall');
+const pixel = require(root + '../thanh-pho-dodo/cityGame');
 
 test('Background music loops without clipping, a sharp seam or silent bars', () => {
   const { gameMusic, rate } = require(root + '../gameMusic');
@@ -50,230 +54,72 @@ test('Game readings cover kitchen actions, service, prices and bus lines without
   assert.equal(word('50.5元').text, '50.5元');
   assert.equal(spokenText('一共50.5元，给你100元。'), '一共五十点五元，给你一百元。');
   assert.equal(spokenText('12元，21元，105元，110元'), '十二元，二十一元，一百零五元，一百一十元');
-  const g = start(42);
+  const g = cityAction(pixel.startCity(), 'city-breakfast');
   g.queue[0].prompt = { text: '店长', vi: 'Quản lý', pinyin: 'diàn cháng' };
   assert.equal(restore(JSON.stringify(g)).queue[0].prompt.pinyin, 'diàn zhǎng');
 });
 
-test('Morning, retries, timeout, combo, duplicate reward, adaptive recall and resume', () => {
-  const g = start(42),
-    s = g.queue[0];
-  assert.equal(g.time, 390);
-  assert.deepEqual(
-    s.choices.map((c) => c.text),
-    ['睡觉', '起床', '吃饭', '洗脸'],
-  );
-  assert.equal(limit(g, s), 15);
-  assert(g.queue.length >= 10);
-  miss(g, s, '睡觉', 4);
-  miss(g, s, '@timeout', 15);
-  reward(g, s, s.answer, 3);
-  assert.equal(g.xp, 17);
-  reward(g, s, s.answer, 2);
-  assert.equal(g.xp, 17);
-  for (const q of g.queue.slice(1)) reward(g, q, q.answer, 1);
-  assert(level(g) >= 2);
-  assert.equal(JSON.stringify(restore(JSON.stringify(g))), JSON.stringify(g));
-  for (let day = 2; day < 14; day++) {
-    g.day = day;
-    morning(g);
-    const q = g.queue[0];
-    reward(g, q, q.answer, 1);
+test('The game menu and bookmarked journey open the same DoDo page', async () => {
+  const config = require('../next.config.js')();
+  const redirects = await config.redirects();
+  for (const source of ['/game', '/game/cuoc-doi-tieng-trung']) {
+    const redirect = redirects.find(rule => rule.source === source);
+    assert.equal(redirect?.destination, '/game/thanh-pho-dodo');
+    assert.equal(redirect.permanent, true);
   }
-  assert.equal(g.words['起床'].stage, 8);
+  assert(fs.existsSync(root + '../thanh-pho-dodo/page.tsx'));
+  assert(!fs.existsSync(root + '../cuoc-doi-tieng-trung/page.tsx'));
+  assert(!fs.existsSync(root + '../../api/game/progress/route.ts'));
 });
 
-const { depart, move, board, busChoice, recover, locations } = require(root + 'travel'),
-  { shift, finishShift } = require(root + 'career'),
-  { total, change, notes } = require(root + 'wallet');
-test('Walk, wrong turn, recovery, bus overshoot and getting off early', () => {
-  const g = profile(2);
-  g.xp = 6000;
-  depart(g, 'cafe', 'walk');
-  const q = g.queue.shift();
-  move(g, q.choices.find((x) => x.text !== q.answer).text, false);
-  assert.notEqual(g.at, 'home');
-  assert(g.route.lost);
-  g.queue.shift();
-  recover(g, '掉头');
-  assert.equal(g.at, 'home');
-  for (const from in locations)
-    for (const to in locations)
-      if (from !== to) {
-        const h = profile(2);
-        h.xp = 45000;
-        h.at = from;
-        depart(h, to, 'walk');
-        for (let i = 0; i < 6 && h.route; i++) move(h, h.queue.shift().answer, true);
-        assert.equal(h.at, to);
-      }
-  for (const dest of ['market', 'cafe']) {
-    const b = profile(1);
-    b.xp = 5600;
-    depart(b, dest, 'bus');
-    b.queue = [];
-    board(b);
-    assert.equal(b.at, 'market');
-    busChoice(b, dest === 'market' ? '@timeout' : '下车');
-    assert.equal(b.at, dest === 'market' ? 'road' : 'market');
-    assert(b.route.lost);
-  }
-});
-test('Wages once, all five career levels', () => {
+test('Wages are paid once at all five career levels', () => {
+  const { finishShift, wages } = require(root + 'career');
   for (let c = 1; c <= 5; c++) {
-    const g = profile(c);
-    g.xp = 45000;
+    const g = cityAtLevel(8);
     g.career = c;
     g.at = 'cafe';
-    assert.equal(total(g.wallet), 2000);
-    shift(g);
-    assert(g.queue.length >= 7);
-    for (const s of g.queue) reward(g, s, s.answer, 2);
+    g.today.first = g.today.correct = 4;
+    const initial = total(g.wallet);
     finishShift(g);
-    const cash = total(g.wallet);
-    assert(cash > 2000);
     finishShift(g);
-    assert.equal(total(g.wallet), cash);
+    assert.equal(total(g.wallet), initial + wages[c - 1]);
     assert.equal(g.shifts, 1);
   }
 });
 
-const { plan, cook, eat, dishes, cost, shop } = require(root + 'kitchen'),
-  { deposit, charge, tender, settle, validTray, spending } = require(root + 'payment');
-test('Missing stock, list vs fridge, underpayment and change, checkout idempotence', () => {
-  const g = profile(11);
-  g.xp = 3500;
-  g.cooking = 3;
-  plan(g, 2);
-  assert.deepEqual(g.list, { 西红柿: 2, 鸡蛋: 2, 葱: 1 });
-  cook(g);
-  assert.equal(g.queue.length, 0);
-  eat(g);
-  assert.equal(g.fridge.鸡蛋, 1);
-  g.at = 'market';
-  shop(g);
-  assert(g.queue.length >= 10);
-  g.queue = [];
-  g.cart = { ...g.list };
-  const sum = cost(g.cart);
-  charge(g, 'groceries', sum, 'Đi chợ');
-  deposit(g, 10);
-  tender(g);
-  assert.equal(total(g.wallet), 2000);
-  assert.equal(g.bill.tray[10], 1);
-  deposit(g, 100);
-  deposit(g, 100);
-  assert.equal(g.bill.tray[100], 1);
-  assert(validTray(g));
-  tender(g);
-  assert.equal(total(g.wallet), 2000);
-  settle(g);
-  settle(g);
-  assert.equal(total(g.wallet), 2000 - sum);
-  assert.equal(g.fridge.鸡蛋, 1);
-  assert.equal(g.bag.鸡蛋, 2);
-  g.at = 'home';
-  g.queue = [];
-  cook(g);
-  assert(g.queue.length > 12);
-  eat(g);
-  eat(g);
-  assert.equal(g.fridge.鸡蛋, 0);
-  assert.equal(g.bag.鸡蛋, undefined);
-});
-test('Every recipe, all bill sizes, bogus cash and budget', () => {
-  for (const [i, d] of dishes.entries()) {
-    const g = profile(1);
-    g.xp = 5000;
+test('DoDo cooks every recipe from paid stock exactly once', () => {
+  for (const [index, dish] of dishes.entries()) {
+    let g = cityAtLevel(8);
     g.cooking = 24;
-    g.fridge = { ...d[2] };
-    plan(g, i);
-    cook(g);
-    assert(g.queue.length > 3);
-    eat(g);
-    assert(Object.values(g.fridge).every((q) => q === 0));
+    g.fridge = { ...dish[2] };
+    g = cityAction(g, 'plan:' + index);
+    g = cityAction(g, 'cook');
+    g = cityAction(g, g.queue[0].answer);
+    assert(Object.values(g.fridge).every(q => q === 0));
+    assert.equal(pixel.playCity(g, g.rev, 'cook'), g);
   }
-  const g = profile(7);
-  charge(g, 'tea', 1001, 'x');
+});
+
+test('The counter rejects forged notes, protects the budget and settles once', () => {
+  const { purchase } = require(root + '../thanh-pho-dodo/interactions');
+  const { settle } = require(root + 'payment');
+  const g = cityAtLevel(5);
+  g.at = 'restaurant';
+  purchase(g, spending(g) + 1, 'food');
   assert(!g.bill);
-  charge(g, 'food', 380, 'food');
+  purchase(g, 380, 'food');
   g.bill.tray = { 1000: 2 };
   settle(g);
   assert.equal(total(g.wallet), 2000);
   g.bill.tray = { 500: 1 };
-  tender(g);
-  assert.equal(g.bill.offered, 120);
+  settle(g);
   settle(g);
   assert.equal(total(g.wallet), 1620);
 });
 
-const { invite, answerInvite, order, respond } = require(root + 'social');
-test('Friend reacts to unfinished shift and committed funds limit nonessential orders', () => {
-  const g = profile(5);
-  g.xp = 6500;
-  invite(g);
-  assert(!g.queue[0].choices.some((c) => c.text.startsWith('好啊')));
-  g.queue = [];
-  answerInvite(g, '还没下班。');
-  assert(!g.today.invited);
-  g.today.paid = true;
-  invite(g);
-  assert(g.queue[0].choices.some((c) => c.text.startsWith('好啊')));
-  g.queue = [];
-  g.at = 'tea';
-  g.wallet = { 1000: 1, 100: 1, 50: 1 };
-  order(g, 1);
-  assert.equal(g.queue.length, 0);
-  g.list = { 鸡蛋: 1 };
-  order(g, 0);
-  assert.equal(g.queue.length, 0);
-  g.list = {};
-  order(g, 0);
-  assert(g.queue.length > 0);
-  assert(!g.queue.find((q) => q.effect === 'size').choices.some((c) => c.text === '大杯'));
-});
-
-const { gate, required, exam, startup, launchStep, operate, sale } = require(root + 'business');
-test('Promotion checks, capital and real store activity', () => {
-  const g = profile(9);
-  g.at = 'cafe';
-  exam(g);
-  assert.equal(g.queue.length, 0);
-  g.career = 5;
-  g.xp = 45000;
-  g.at = 'store';
-  g.fund = 100000;
-  startup(g);
-  assert.equal(g.queue.length, 0);
-  g.managed = true;
-  g.rep = 65;
-  assert(gate(g));
-  for (const k of required) g.words[k] = { stage: 3 };
-  assert.equal(gate(g), '');
-  for (let i = 0; i < 7; i++) {
-    startup(g);
-    const q = g.queue.shift();
-    launchStep(g, q, q.answer);
-    launchStep(g, q, q.answer);
-    assert.equal(g.business.stage, i + 1);
-  }
-  assert.equal(g.career, 6);
-  assert.equal(g.fund, 29000);
-  assert.equal(g.business.revenue, 0);
-  operate(g);
-  assert(g.queue.length > 3);
-  sale(g);
-  sale(g);
-  assert.equal(g.business.stock, 9);
-  assert.equal(total(g.wallet), 2250);
-});
-
-const { play, commands } = require(root + 'engine'),
-  { rehearsal } = require(root + 'scenes');
-
 test('Every home object is reachable through doorways, with the full 37-word vocabulary', () => {
   const { houseArea, furniture, foyer, doorstep, homeRooms, roomAt, closestStation } = require(root + 'homeMotion');
-  const { rooms } = require(root + 'home');
+  const { rooms } = require(root + 'rooms');
   const { distance } = require(root + 'walkMap');
   const terms = new Set(furniture.flatMap(f => f.items.map(item => item.phrase.text)));
   assert.deepEqual(terms, new Set(Object.values(rooms).flat().map(term => word(term).text)));
@@ -315,606 +161,6 @@ test('Tiểu Tuyết stands clear of all selectable objects at home, including s
   }
 });
 
-test('DoDo never imports the old campaign, its scripts or its renderer at runtime', () => {
-  const path = require('node:path');
-  const visited = new Set();
-  const visit = file => {
-    if (visited.has(file)) return;
-    visited.add(file);
-    const code = fs.readFileSync(file, 'utf8');
-    const js = ts.transpileModule(code, { fileName: file, compilerOptions: {
-      jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022,
-    }}).outputText;
-    for (const [,dep] of js.matchAll(/from ['"](\.[^'"]+)['"]/g)) {
-      const full = path.resolve(path.dirname(file), dep);
-      if (!full.startsWith(path.resolve(root, '..'))) continue;
-      const child = ['.ts','.tsx'].map(ext => full + ext).find(f => fs.existsSync(f));
-      if (child) visit(child);
-    }
-  };
-  visit(path.resolve(root, '../thanh-pho-dodo/DoDoGame.tsx'));
-  const names = [...visited].map(file => path.basename(file));
-  assert(names.includes('cityGame.ts'));
-  for (const file of ['Campaign.tsx','LifeGame.tsx','Scene.tsx','JourneyPanels.tsx','story.ts','engine.ts','scenes.ts','home.ts']) {
-    assert(!names.includes(file), 'Unexpected dependency ' + file);
-  }
-});
-
-test('The walkable city connects every entrance without walking through shops or the fountain', () => {
-  const { doors, distance, nearby, onPath, routeTo, slide } = require(root + 'cityMotion');
-  const { locations } = require(root + 'travel');
-  assert.deepEqual(Object.keys(doors), Object.keys(locations));
-  for (const [from, start] of Object.entries(doors)) {
-    assert(onPath(start));
-    assert.equal(nearby(start), from);
-    for (const [to, end] of Object.entries(doors)) {
-      if (from === to) continue;
-      const path = routeTo(start, end);
-      const trip = from + ' → ' + to;
-      assert.deepEqual(path.at(-1), end, trip);
-      let p = start;
-      for (const q of path) {
-        const steps = Math.ceil(distance(p, q));
-        for (let n = 1; n <= steps; n++) {
-          const x = p.x + (q.x - p.x) * n / steps;
-          const y = p.y + (q.y - p.y) * n / steps;
-          assert(onPath({ x, y }), trip + ' at ' + x + ',' + y);
-        }
-        p = q;
-      }
-    }
-  }
-  for (const obstacle of [{ x: 768, y: 460 }, { x: 1276, y: 445 }, { x: 805, y: 655 }]) {
-    assert(!onPath(obstacle));
-    assert(onPath(routeTo(doors.home, obstacle).at(-1)));
-  }
-  assert.deepEqual(slide({ x: 320, y: 329 }, 2, 2), { x: 322, y: 329 });
-  let corner = { x: 454, y: 329 };
-  for (let i = 0; i < 6; i++) corner = slide(corner, 0, 2);
-  assert.deepEqual(corner, { x: 462, y: 333 });
-  assert.deepEqual(slide({ x: 304, y: 329 }, 0, 3), { x: 304, y: 329 });
-});
-
-test('Free roaming allows uninterrupted manual and automatic travel across both crosswalks', () => {
-  const { crossings, routeTo, slide } = require(root + 'cityMotion');
-  for (const x of crossings) {
-    for (const [from, to] of [[615, 688], [688, 615]]) {
-      let p = { x, y: from };
-      const goal = { x, y: to };
-      assert.deepEqual(routeTo(p, goal), [goal]);
-      const dy = Math.sign(to - from);
-      for (let y = from; y !== to; y += dy) {
-        p = slide(p, 0, dy);
-        assert.deepEqual(p, { x, y: y + dy });
-      }
-    }
-  }
-});
-
-test('Walking to a door respects unlocks, preserves shopping tasks and charges exactly once', () => {
-  const { cityPractice } = require(root + 'scenes');
-  const { doors } = require(root + 'cityMotion');
-  const enter = (k) => ['enter', k, doors[k].x, doors[k].y].join(':');
-  const locked = profile(1);
-  locked.xp = 500;
-  assert.equal(level(locked), 2);
-  assert.equal(play(locked, locked.rev, enter('market')), locked);
-  const g = cityPractice();
-  for (const action of ['enter:cafe:304:293', 'enter:home:304:293', 'enter:missing:NaN:0', 'enter:cafe:1276:618']) {
-    assert.equal(play(g, g.rev, action), g);
-  }
-  const busy = rehearsal(2);
-  assert.equal(play(busy, busy.rev, enter('cafe')), busy);
-  const cafe = choose(g, enter('cafe'));
-  assert.equal(cafe.at, 'cafe');
-  assert.equal(cafe.time, g.time + 27);
-  assert.equal(cafe.energy, g.energy - 6);
-  assert.equal(cafe.xp, g.xp);
-  assert.equal(play(cafe, cafe.rev, enter('cafe')), cafe);
-  const list = choose(g, 'plan:-1');
-  const market = choose(list, enter('market'));
-  assert.deepEqual(market.list, list.list);
-  assert.equal(market.at, 'market');
-  assert(choose(market, 'shop').queue.length);
-});
-
-function choose(g, key) {
-  const p = play(g, g.rev, key, 2);
-  assert.notEqual(g, p, key + ' invalid at ' + g.at + ' ' + (g.queue[0]?.id || g.xp));
-  return restore(JSON.stringify(p));
-}
-function fillTill(g) {
-  const { total: price, paid } = g.queue[0].register;
-  const bills = change(paid - price);
-  for (const n of notes)
-    for (let j = 0; j < bills[n]; j++) g = choose(g, '@bill' + n);
-  return g;
-}
-function finish(g) {
-  let i = 0;
-  while (g.queue.length) {
-    assert(i++ < 120, 'stuck at ' + g.queue[0].id);
-    const q = g.queue[0];
-    if (q.effect === 'till') g = fillTill(g);
-    if (q.effect === 'pay') {
-      for (const n of [1000, 500, 200, 100, 50, 10, 5, 1]) {
-        while (total(g.bill.tray) < g.bill.price && (g.bill.tray[n] || 0) < g.wallet[n])
-          g = choose(g, '@bill' + n);
-      }
-    }
-    assert.equal(new Set(q.choices.map((c) => c.text)).size, q.choices.length, q.id);
-    g = choose(g, q.answer);
-  }
-  assert(!g.bill);
-  assert(!g.route);
-  return g;
-}
-test('20 practice scenes play independently to completion', () => {
-  for (let i = 1; i <= 20; i++) finish(rehearsal(i));
-});
-test('Save/resume each step across several days and reject stale actions', () => {
-  let g = start(1);
-  assert.equal(play(g, 42, '起床'), g);
-  assert.equal(play(g, 0, 'shift'), g);
-  g = finish(g);
-  assert(level(g) >= 2);
-  g = finish(choose(g, 'cafe:walk'));
-  assert.equal(g.at, 'cafe');
-  g = finish(choose(g, 'shift'));
-  assert.equal(play(g, g.rev, 'shift'), g);
-  g = finish(choose(g, 'home:walk'));
-  g = finish(choose(g, 'sleep'));
-  assert(g.report);
-  g = finish(choose(g, 'tomorrow'));
-  assert.equal(g.day, 2);
-  g = choose(g, 'plan:-1');
-  const list = { ...g.list };
-  g = finish(choose(g, 'market:walk'));
-  g = finish(choose(g, 'shop'));
-  assert(g.today.shopping);
-  for (const k in list) assert.equal(g.bag[k], list[k]);
-  g = finish(choose(g, 'home:walk'));
-  g = choose(g, 'stow:all');
-  for (const k in list) assert.equal((k === '牙膏' ? g.bag : g.fridge)[k], list[k]);
-  assert(level(g) >= 4);
-  g = finish(choose(g, 'sleep'));
-  g = finish(choose(g, 'tomorrow'));
-  g = choose(g, 'plan:0');
-  g = finish(choose(g, 'cook'));
-  assert.equal(g.today.rating, 5);
-  g = finish(choose(g, 'cafe:bike'));
-  g = finish(choose(g, 'shift'));
-  g = finish(choose(g, 'exam'));
-  assert.equal(g.career, 2);
-  g = finish(choose(g, 'home:bus'));
-  assert.equal(g.at, 'home');
-  g = finish(choose(g, 'invite'));
-  assert(g.today.meeting);
-  g = finish(choose(g, 'tea:walk'));
-  g = finish(choose(g, 'order:1'));
-  assert(g.today.tea);
-  assert(g.friends['小美']);
-});
-
-test('Full career campaign from day 1 without admin or seeded stats', () => {
-  let g = finish(start(5));
-  const run = (key) => {
-    g = finish(choose(g, key));
-  };
-  for (let day = 1; day <= 45; day++) {
-    run('cafe:walk');
-    run('shift');
-    if (commands(g).find((c) => c.key === 'exam' && !c.disabled)) run('exam');
-    if (level(g) >= 7) {
-      while (spending(g) >= 10000 && g.fund < 100000) run('save:10000');
-      while (spending(g) >= 1000 && g.fund < 100000) run('save:1000');
-    }
-    if (!gate(g)) break;
-    run('home:walk');
-    run('sleep');
-    run('tomorrow');
-  }
-  assert.equal(g.career, 5);
-  assert.equal(gate(g), '');
-  run('store:walk');
-  for (let i = 0; i < 7; i++) run('startup');
-  assert.equal(g.career, 6);
-  run('operate');
-  assert.equal(g.business.revenue, 350);
-  assert.equal(g.business.stock, 9);
-});
-
-test('Exact payment and both corrections use the real price, never the mistaken refund', () => {
-  for (const [seed, offered] of [
-    [1, 100],
-    [500, 120],
-    [1500, 150],
-  ]) {
-    const g = profile(seed);
-    g.xp = 12000;
-    charge(g, 'food', 380, 'meal');
-    let p = choose(g, '@bill500');
-    p = choose(p, '付款');
-    assert.equal(p.bill.offered, offered);
-    assert.equal(total(p.wallet), 2000);
-    const wrong = p.queue[0].choices.find((c) => c.text !== p.queue[0].answer);
-    const before = p;
-    p = choose(p, wrong.text);
-    assert.equal(total(p.wallet), 2000);
-    assert.equal(p.queue[0].id, before.queue[0].id);
-    p = finish(p);
-    assert.equal(total(p.wallet), 1620);
-    assert.equal(p.transactions.length, 1);
-    assert.equal(p.rep, offered > 120 ? 2 : 0);
-  }
-  const g = profile(1);
-  charge(g, 'tea', 150, 'tea');
-  deposit(g, 100);
-  deposit(g, 50);
-  const p = choose(g, '付款');
-  assert(!p.bill);
-  assert.equal(total(p.wallet), 1850);
-});
-test('Cashier change comes from the shop, stays separate from the personal wallet', () => {
-  let g = rehearsal(11);
-  const money = total(g.wallet);
-  g = choose(g, g.queue[0].answer);
-  g = choose(g, '@bill1000');
-  g = choose(g, '找钱');
-  assert.equal(g.queue[0].id, 'till');
-  assert.equal(total(g.wallet), money);
-  g = choose(g, '@clear');
-  g = fillTill(g);
-  g = choose(g, '找钱');
-  assert.equal(g.queue[0].id, 'refund');
-  assert.equal(total(g.wallet), money);
-});
-test('All menu choices are unique across all recipes and ingredient preparation is saved', () => {
-  for (const [i, d] of dishes.entries()) {
-    const g = profile(i);
-    g.cooking = 30;
-    g.xp = 7000;
-    g.fridge = { ...d[2] };
-    plan(g, i);
-    cook(g);
-    const p = finish(g);
-    assert(p.today.cooking);
-    assert.equal(p.today.rating, 5);
-  }
-});
-
-const act = (g, key, seconds) => restore(JSON.stringify(play(g, g.rev, key, seconds)));
-const wrongOption = g => g.queue[0].choices.find(c => c.text !== g.queue[0].answer).text;
-function until(g, matches) {
-  for (let i = 0; i < 120 && g.queue.length; i++) {
-    if (matches(g.queue[0])) return g;
-    if (g.queue[0].effect === 'till') g = fillTill(g);
-    g = choose(g, g.queue[0].answer);
-  }
-  assert.fail('Could not reach ' + matches);
-}
-test('Retries preserve the countdown, timeout is charged once and only new seconds are measured', () => {
-  let g = start(123);
-  g = act(g, '睡觉', 4);
-  assert.equal(g.attempt.elapsed, 4);
-  assert.equal(g.attempt.budget, 15);
-  g = act(g, '洗脸', 8);
-  assert.equal(g.time, 390 + 10 + 16);
-  assert.equal(g.words.起床.elapsed, 8);
-  g = act(g, '@timeout', 15);
-  assert.equal(play(g, g.rev, '@timeout', 17), g);
-  assert.equal(g.today.late, 1);
-  g = act(g, '起床', 19);
-  assert.equal(g.words.起床.elapsed, 19);
-  assert.equal(g.today.delay, 15 + 38);
-  assert.equal(g.attempt.elapsed, 0);
-  assert.equal(g.attempt.late, false);
-  const legacy = JSON.parse(JSON.stringify(g));
-  delete legacy.today.service;
-  delete legacy.attempt.elapsed;
-  assert.equal(restore(JSON.stringify(legacy)).today.service.completed, 0);
-  assert.equal(restore(JSON.stringify(legacy)).attempt.elapsed, 0);
-});
-test('Menu and reload keep the clock without charging a retry twice', () => {
-  const { elapsedTime } = require(root + 'model');
-  let g = act(start(16), '睡觉', 2);
-  const delay = g.today.delay;
-  const notice = g.feedback;
-  g = act(g, '@checkpoint', 6);
-  assert.equal(elapsedTime(g), 6);
-  assert.equal(g.today.delay, delay);
-  assert.equal(g.feedback, notice);
-  assert.equal(play(g, g.rev, '@checkpoint', 6), g);
-  g = act(g, '@hint', 8);
-  assert.equal(elapsedTime(g), 8);
-  assert.equal(g.words.起床.elapsed, 2);
-  const next = act(g, '起床', 9);
-  assert.equal(next.today.delay, 5 + 2 * 9);
-  assert.equal(next.words.起床.elapsed, 9);
-  assert.equal(elapsedTime(next), 0);
-  const bill = act(choose(rehearsal(11), rehearsal(11).queue[0].answer), '@bill10', 11);
-  assert.equal(elapsedTime(bill), 11);
-  assert.equal(elapsedTime(act(bill, '@clear', 12)), 12);
-});
-test('Reopening a fast order cannot reset its tip deadline', () => {
-  let g = until(rehearsal(3), s => s.ticket);
-  g = act(g, '@checkpoint', 12);
-  const after = choose(g, g.queue[0].answer);
-  assert.equal(after.today.service.tips, 0);
-  assert.equal(after.today.service.completed, 1);
-});
-test('Route recovery displays a map for the next direction and no longer after that turn', () => {
-  let g = rehearsal(2);
-  g = choose(g, wrongOption(g));
-  assert(g.route.lost);
-  g = choose(g, '查看地图');
-  assert.equal(g.queue[0].showMap, true);
-  assert.equal(g.queue[0].effect, 'move');
-  g = choose(g, g.queue[0].answer);
-  assert(!g.queue[0]?.showMap);
-  assert.equal(finish(g).at, 'cafe');
-});
-test('An early arrival starts at 09:30 and complaint practice actually starts with a complaint', () => {
-  const g = rehearsal(3);
-  assert.equal(g.time, 570);
-  assert.equal(g.today.lostXp, 0);
-  const angry = rehearsal(13);
-  assert.equal(angry.queue[0].effect, 'complaint');
-  const corrected = choose(angry, angry.queue[0].answer);
-  assert.equal(corrected.queue[0].effect, 'counter');
-  assert.equal(finish(corrected).today.service.tips, 0);
-});
-test('A solo lunch cannot consume the appointment with Xiao Mei at the tea shop', () => {
-  let g = profile(11);
-  Object.assign(g, { at: 'restaurant', xp: 6000 });
-  g.today.meeting = true;
-  g = choose(g, 'order:0');
-  assert.equal(g.queue[0].answer, '一位。');
-  assert(!g.queue.some(s => s.effect === 'meet'));
-  g = finish(g);
-  assert(g.today.meeting);
-  assert(!g.metDay);
-  g = finish(choose(g, 'tea:walk'));
-  g = finish(choose(g, 'order:2'));
-  assert(!g.today.meeting);
-  assert.equal(g.metDay, g.day);
-  assert.equal(g.favorite, '柠檬茶');
-});
-test('Delay from retries affects shift time, XP penalty only once and none at 09:30', () => {
-  const onTime = profile(1);
-  onTime.at = 'cafe';
-  onTime.xp = 3000;
-  onTime.time = 570;
-  assert.equal(choose(onTime, 'shift').xp, 3000);
-  let g = start(12);
-  g = act(g, '睡觉', 4);
-  g = act(g, '@timeout', 15);
-  g = finish(act(g, '起床', 80));
-  g = finish(choose(g, 'cafe:walk'));
-  assert(g.time > 570);
-  const before = g.xp;
-  g = choose(g, 'shift');
-  assert(g.today.lostXp > 0);
-  assert.equal(before - g.xp, g.today.lostXp);
-  assert.equal(g.queue[1].id, 'late');
-  assert.equal(play(g, g.rev, 'shift'), g);
-});
-test('Traffic tickets debit once per violation, never on a wrong direction or timeout', () => {
-  let g = rehearsal(6);
-  const cash = total(g.wallet);
-  g = act(g, '@timeout', 12);
-  assert.equal(total(g.wallet), cash);
-  g = choose(g, wrongOption(g));
-  assert.match(g.feedback, /Biên bản/);
-  g = choose(g, wrongOption(g));
-  assert.equal(total(g.wallet), cash - 200);
-  g = choose(g, '停车');
-  assert.equal(g.queue[0].id, 'green');
-  assert.equal(g.at, 'home');
-  g = choose(g, '安全通过');
-  g = choose(g, wrongOption(g));
-  assert.equal(total(g.wallet), cash - 300);
-  g = choose(g, '减速');
-  g = choose(g, wrongOption(g));
-  assert.equal(total(g.wallet), cash - 300);
-  g = until(g, s => s.id === 'park');
-  g = choose(g, wrongOption(g));
-  assert.equal(g.today.incidents.length, 3);
-  assert.equal(total(g.wallet), cash - 400);
-  g = until(rehearsal(2), s => s.id === 'crossing');
-  g.wallet = { 10: 1 };
-  g = choose(g, wrongOption(g));
-  assert.equal(total(g.wallet), 0);
-  assert.equal(g.unpaidFines, 40);
-  g = finish(choose(finish(g), 'shift'));
-  assert.equal(g.unpaidFines, 0);
-  assert.equal(total(g.wallet), 4500 + g.today.service.tips - 40);
-});
-test('Door and bike locks warn before a single theft, without negative balances', () => {
-  for (let g of [until(start(4), s => s.id === 'lock'), until(rehearsal(6), s => s.id === 'lock-bike')]) {
-    const cash = total(g.wallet);
-    for (let i = 0; i < 2; i++) g = choose(g, wrongOption(g));
-    assert.equal(total(g.wallet), cash);
-    assert.match(g.feedback, /mất trộm/);
-    g = choose(g, wrongOption(g));
-    const after = total(g.wallet);
-    assert(after < cash && after >= 0);
-    g = choose(g, wrongOption(g));
-    assert.equal(total(g.wallet), after);
-    assert.equal(g.today.incidents.length, 1);
-    assert.equal(g.transactions.length, 1);
-  }
-});
-test('Breakfast is a real choice, advanced home and kitchen steps use clickable objects', () => {
-  const g = until(start(7), s => s.effect === 'breakfast');
-  for (const { text } of g.queue[0].choices) {
-    const p = choose(g, text);
-    assert.equal(p.today.breakfast, text);
-    assert.equal(p.today.wrong, 0);
-    assert.equal(p.fullness, 100);
-  }
-  const p = profile(21);
-  p.xp = 5000;
-  morning(p);
-  assert(p.queue.filter(s => s.spots).length >= 3);
-  assert(rehearsal(5).queue.some(s => s.spots && s.id.startsWith('tool-')));
-});
-test('Pick up both dental items before brushing, including the memory round', () => {
-  for (const stage of [1, 8]) {
-    const g = start(51);
-    reward(g, g.queue[0], '起床', 1);
-    g.words['起床'].stage = stage;
-    morning(g);
-    const bath = g.queue.filter(s => s.room === 'bathroom');
-    assert.deepEqual(bath.slice(0,4).map(s => s.answer), ['牙刷', '牙膏', '刷牙', '洗脸']);
-    assert.equal(bath[0].choices.length, 11);
-    assert.equal(bath[1].spots, true);
-    assert.equal(bath[2].cue === 'memory', stage === 8);
-  }
-});
-test('Review three distinct words from yesterday before starting the next morning', () => {
-  let g = finish(start(11));
-  const seen = Object.keys(g.words);
-  g = finish(choose(g, 'sleep'));
-  g = choose(g, 'tomorrow');
-  assert.equal(g.queue[3].id, 'wake');
-  const quiz = g.queue.slice(0,3);
-  assert.equal(new Set(quiz.map(q => q.answer)).size,3);
-  for (const q of quiz) {
-    assert(q.id.startsWith('quiz-'));
-    assert(seen.includes(q.answer) || q.answer === '睡觉');
-    assert(q.prompt.vi.includes(g.words[q.answer].term.vi));
-    g = choose(g, wrongOption(g));
-    assert.equal(g.queue[0].answer,q.answer);
-    assert.equal(play(g,g.rev,'shift'),g);
-    g = choose(g,q.answer);
-  }
-  assert.equal(g.queue[0].id, 'wake');
-});
-test('Promotion requires 2/4/6/8 familiar terms and a job scenario, errors fail the whole exam', () => {
-  for(let career=1; career<=4; career++) {
-    const g = rehearsal(14);
-    g.career=career;
-    g.queue=[];
-    g.today.exam=false;
-    exam(g);
-    assert.equal(g.queue.length,career*2+1);
-    assert.equal(g.queue.at(-1).effect,'exam');
-    for(const q of g.queue.slice(0,-1)) {
-      assert(q.id.startsWith('exam-word-'));
-      assert(q.choices.every(c => g.words[c.text]));
-    }
-    assert.equal(finish(g).career,career+1);
-    assert.equal(finish(choose(g,wrongOption(g))).career,career);
-  }
-});
-test('Tea tables allow free seating, keep the order at its table and clear on departure', () => {
-  const { doors } = require(root + 'cityMotion');
-  const enter = (k) => ['enter', k, doors[k].x, doors[k].y].join(':');
-  let g = cityAtLevel(5);
-  assert.equal(play(g, g.rev, 'sit:1'), g);
-  g = choose(g, enter('tea'));
-  const cash = total(g.wallet), time = g.time;
-  assert.equal(play(g, g.rev, 'sit:5'), g);
-  assert.equal(restore(JSON.stringify({ ...g, teaTable: 5 })).teaTable, undefined);
-  assert.equal(play(g, g.rev, 'stand'), g);
-  for (const n of [1, 2, 3, 4]) {
-    g = choose(g, 'sit:' + n);
-    assert.equal(g.teaTable, n);
-    assert.equal(g.queue.length, 0);
-    assert.equal(g.time, time);
-    assert.equal(total(g.wallet), cash);
-  }
-  assert.equal(choose(g, 'stand').teaTable, undefined);
-  g = choose(g, 'order:2');
-  assert.equal(g.queue[0].id, 'order-out');
-  assert.equal(g.teaTable, 4);
-  assert.equal(play(g, g.rev, 'sit:1'), g);
-  assert.equal(play(g, g.rev, 'stand'), g);
-  const legacy = { ...g, teaTable: undefined };
-  assert.equal(restore(JSON.stringify(legacy)).teaTable, 1);
-  g = finish(g);
-  assert.equal(g.teaTable, 4);
-  assert.equal(total(g.wallet), cash - 120);
-  assert.equal(choose(g, enter('home')).teaTable, undefined);
-  assert.equal(choose(g, 'home:walk').teaTable, undefined);
-});
-test('Tea menu tracks paid drinks individually across reloads and resets the next day', () => {
-  let g = profile(12);
-  g.at='tea';
-  g.xp=6500;
-  const orders = g => commands(g).filter(c => c.key.startsWith('order:'));
-  const used = g => orders(g).filter(c => c.disabled === 'Đã dùng hôm nay').map(c=>c.key);
-  g=finish(choose(g,'order:1'));
-  assert.deepEqual(used(g), ['order:1']);
-  assert.equal(play(g,g.rev,'order:1'),g);
-  // Existing users only have the last purchased drink.
-  delete g.today.consumed;
-  g=restore(JSON.stringify(g));
-  assert.deepEqual(used(g), ['order:1']);
-  g=finish(choose(g,'order:0'));
-  assert.deepEqual(used(g), ['order:0','order:1']);
-  g=finish(choose(g,'order:2'));
-  assert.deepEqual(used(g), ['order:0','order:1','order:2']);
-  g.day++;
-  morning(g);
-  assert.deepEqual(used(finish(g)), []);
-});
-test('A pedestrian must see green before the next direction becomes available', () => {
-  let g=until(rehearsal(2),s=>s.id==='crossing');
-  const at=g.at;
-  g=choose(g,'等绿灯');
-  assert.equal(g.queue[0].id,'green');
-  assert.equal(g.at,at);
-  g=choose(g,wrongOption(g));
-  assert.equal(g.queue[0].id,'green');
-  assert.equal(g.at,at);
-  g=choose(g,'安全通过');
-  assert.equal(g.queue[0].effect,'move');
-});
-test('Cafe orders grow daily, pay for speed, and wrong items require an apology and correction', () => {
-  let g = until(rehearsal(3), s => s.ticket);
-  const original = g.queue[0];
-  const before = total(g.wallet);
-  assert.equal(g.today.service.guests, 2);
-  assert(original.ticket.last && original.answer.includes('蛋糕'));
-  const slow = act(g, original.answer, 11);
-  assert.equal(slow.today.service.tips, 0);
-  assert.equal(slow.today.service.first, 1);
-  const prompt = act(g, wrongOption(g), 4);
-  assert.equal(prompt.queue[0].effect, 'complaint');
-  assert.equal(prompt.queue[1].id, original.id);
-  g = choose(prompt, wrongOption(prompt));
-  assert.equal(g.queue[0].effect, 'complaint');
-  g = choose(g, g.queue[0].answer);
-  assert.equal(g.attempt.elapsed, 4);
-  g = act(g, original.answer, 5);
-  assert.equal(g.today.service.tips, 0);
-  assert.equal(g.today.service.complaints, 1);
-  assert.equal(g.queue[0].answer, '拿铁');
-  g = choose(g, '拿铁');
-  const tips = g.today.service.tips;
-  assert(tips > 0);
-  assert.equal(total(g.wallet), before + tips);
-  g = finish(g);
-  assert.equal(total(g.wallet), before + 1000 + tips);
-  assert.equal(g.today.service.completed, 2);
-  assert.equal(g.today.service.first, 1);
-  assert.match(g.history.at(-1), /2 khách/);
-  for (const [day, fields] of [[2, ['item','topping']], [3, ['item','topping','sugar','ice']], [4,['item','cups','topping','sugar','ice']]]) {
-    const p = profile(45);
-    Object.assign(p, { at: 'cafe', xp: 6000, day, shifts: day - 1 });
-    let h = until(choose(p,'shift'), s => s.customer === day + 1);
-    assert.deepEqual(h.queue.filter(s=>s.ticket).map(s=>s.ticket.field),fields);
-    if(day > 2) {
-      h = until(h, s=>s.ticket?.field === 'sugar');
-      h = choose(h,wrongOption(h));
-      assert.equal(h.queue[0].effect,'complaint');
-      assert.match(h.queue[0].prompt.text,/甜度/);
-    }
-    assert.equal(finish(h).today.service.completed,day + 1);
-  }
-});
 test('Walking speed is consistent at different frame rates and diagonal motion respects shelves', () => {
   const { entry, distance, steer } = require(root + 'marketMotion');
   for (const fps of [10, 30, 60, 120]) {
@@ -962,230 +208,6 @@ test('The cart can walk from every department to every other department and the 
   }
 });
 
-test('Shopping trip asks for help, collects six eggs and requires a visit to the cashier', () => {
-  let g = rehearsal(4, 17);
-  const budget = total(g.wallet);
-  const price = cost(g.list, g);
-  const eggs = g.fridge['鸡蛋'] || 0;
-  assert.equal(g.queue[0].id, 'ask-staff');
-  assert.equal(g.queue[0].answer, '我想找西红柿。');
-  g = act(g, wrongOption(g), 3);
-  assert.equal(g.today.shoppingSeconds, 3);
-  g = act(g, '@checkpoint', 5);
-  g = act(g, g.queue[0].answer, 7);
-  assert.equal(g.today.shoppingSeconds, 7);
-  g = until(g, s => s.id === 'qty-鸡蛋');
-  assert.equal(g.queue[0].answer, '六个');
-  g = choose(g, '四个');
-  assert(!g.cart['鸡蛋']);
-  g = choose(g, '六个');
-  assert.equal(g.cart['鸡蛋'], 6);
-  g = until(g, s => s.id === 'aisle-checkout');
-  assert.deepEqual(g.cart, g.list);
-  g = choose(g, '蔬菜区');
-  assert.equal(g.queue[0].id, 'aisle-checkout');
-  assert.equal(total(g.wallet), budget);
-  g = choose(g, '收银区');
-  assert.equal(g.queue[0].effect, 'checkout');
-  const paid = finish(g);
-  assert(paid.today.shopping);
-  assert.equal(total(paid.wallet), budget - price);
-  assert.equal(paid.fridge['鸡蛋'], eggs);
-  assert.equal(paid.bag['鸡蛋'], 6);
-  assert.equal(play(paid, paid.rev, 'stow:all'), paid);
-});
-
-test('An old supermarket save retains the original shelf choices and starts with a valid clock', () => {
-  let g = profile(22);
-  g.at = 'market';
-  g.list = { 盐: 1 };
-  shop(g);
-  g = until(g, s => s.id.startsWith('aisle-'));
-  delete g.today.shoppingSeconds;
-  const aisle = g.queue[0];
-  aisle.choices = aisle.choices.filter(c => c.text !== '调味品区');
-  aisle.shelf = 2;
-  aisle.answer = '粮油区';
-  g.queue[1].shelf = g.queue[2].shelf = 2;
-  g = restore(JSON.stringify(g));
-  assert.equal(g.today.shoppingSeconds, 0);
-  assert.equal(g.queue[0].choices.length, 7);
-  assert(finish(g).today.shopping);
-});
-
-test('Supermarket shelves carry only matching goods, wrong quantity cannot stock the fridge', () => {
-  const { goods } = require(root+'kitchen');
-  for (const [key,item] of Object.entries(goods)) {
-    const g = profile(3);
-    g.at='market';
-    g.xp=6000;
-    g.list = { [key]: 3 };
-    shop(g);
-    let h=until(g,s=>s.id.startsWith('aisle-'));
-    assert.equal(h.queue[0].choices.length,8);
-    h=choose(h,h.queue[0].answer);
-    assert(h.queue[0].choices.every(c=>goods[c.text].section===item.section));
-    h=choose(h,key);
-    h=choose(h,wrongOption(h));
-    assert.deepEqual(h.cart,{});
-    h=choose(h,h.queue[0].answer);
-    assert.equal(h.cart[key],3);
-    assert.deepEqual(h.fridge,g.fridge);
-  }
-});
-test('Fruit hunt accepts any order, preserves the rack on reload and never adds a wrong pick', () => {
-  const { stock, goods, orderLine } = require(root + 'kitchen');
-  assert.equal(stock.length, 8);
-  assert(stock.every(items => items.length >= 10 && items.length <= 20));
-  assert.equal(stock[5].length, 18);
-  assert.equal(orderLine('葡萄', 2), '两串葡萄');
-  assert.equal(orderLine('香蕉', 1), '一根香蕉');
-  let g = rehearsal(4, 8903, 'fruit');
-  const items = Object.keys(g.list);
-  assert.equal(items.length, 3);
-  assert(items.every(k => goods[k].section === 5));
-  const totalBefore = total(g.wallet);
-  const price = cost(g.list, g);
-  g = choose(g, g.queue[0].answer);
-  assert.equal(g.queue[0].type, 'hunt');
-  const rack = g.queue[0].choices;
-  assert.deepEqual(new Set(rack.map(c => c.text)), new Set(Object.keys(goods)));
-  for (const key of items) assert(g.queue[0].prompt.text.includes(orderLine(key, g.list[key])));
-  const wrong = stock[5].find(k => !items.includes(k));
-  g = act(g, wrong, 5);
-  assert(g.feedback.includes(wrong));
-  assert(g.feedback.includes(word(goods[wrong].name).vi));
-  assert.equal(g.attempt.elapsed, 5);
-  g = act(g, '@hint', 8);
-  assert.equal(g.attempt.checkpoint, 8);
-  assert.equal(g.today.wrong, 1);
-  assert.deepEqual(g.cart, {});
-  assert.equal(play(g, g.rev, '收银区'), g);
-  for (const key of items.reverse()) {
-    assert.deepEqual(g.queue[0].choices, rack);
-    g = choose(g, key);
-    assert.equal(g.queue[0].id, 'qty-' + key);
-    assert.equal(g.words[key].right, 1);
-    g = choose(g, wrongOption(g));
-    assert(!g.cart[key]);
-    g = choose(g, g.queue[0].answer);
-    assert.equal(g.cart[key], g.list[key]);
-    if (g.queue[0].type === 'hunt') {
-      assert.equal(play(g, g.rev, key), g);
-      assert(!g.queue[0].prompt.text.includes(key));
-    }
-  }
-  assert.deepEqual(g.cart, g.list);
-  assert.equal(total(g.wallet), totalBefore);
-  const paid = finish(g);
-  assert.equal(total(paid.wallet), totalBefore - price);
-  for (const key of items) assert.equal(paid.bag[key], g.list[key]);
-});
-
-test('Four-aisle hunt accounts for toothpaste, household stock, price and replanning', () => {
-  const { goods } = require(root + 'kitchen');
-  const all = new Set();
-  for (let seed = 1; seed <= 12; seed++) {
-    let g = profile(seed * 928561);
-    g.xp = 1500;
-    if (seed % 2) g.bag.needPaste = 1;
-    g = choose(g, 'plan:-2');
-    const list = { ...g.list };
-    assert.equal(Object.keys(list).length, 4);
-    const aisles = new Set(Object.keys(list).map(k => goods[k].section));
-    assert.equal(aisles.size, 4);
-    for (const a of aisles) all.add(a);
-    if (seed % 2) assert.equal(list.牙膏, 1);
-    const other = choose(g, 'plan:0');
-    assert.equal(other.marketTask, undefined);
-    assert.equal(other.recipe, '煎鸡蛋');
-    g.at = 'market';
-    const after = finish(choose(g, 'shop'));
-    assert(after.today.shopping);
-    assert.equal(after.marketTask, undefined);
-    assert.equal(total(after.wallet), total(g.wallet) - cost(list, g));
-    for (const k in list) assert.equal(after.bag[k], (g.bag[k] || 0) + list[k]);
-    const stored = choose({...after, at: 'home'}, 'stow:all');
-    for (const k in list) {
-      const where = goods[k].section === 6 ? 'bag' : 'fridge';
-      assert.equal(stored[where][k], (g[where][k] || 0) + list[k]);
-    }
-  }
-  assert.equal(all.size, 8);
-});
-
-test('Starting at the supermarket respects unlocks, existing plans, stock and daily limits', () => {
-  const g = profile(210);
-  g.at = 'market';
-  assert.equal(play(g, g.rev, 'hunt:fruit'), g);
-  g.xp = 1500;
-  const fruit = choose(g, 'hunt:fruit');
-  assert.equal(fruit.marketTask, 'fruit');
-  assert.equal(play(fruit, fruit.rev, 'hunt:mixed'), fruit);
-  const paid = finish(choose(fruit, 'shop'));
-  assert.equal(play(paid, paid.rev, 'hunt:fruit'), paid);
-  g.recipe = '煎鸡蛋';
-  assert.equal(play(g, g.rev, 'hunt:mixed'), g);
-});
-
-test('Daily price variation stays consistent between shopping list, budget and final checkout', () => {
-  const sums = new Set();
-  for (let day = 2; day < 9; day++) {
-    const g = profile(day);
-    g.day = day;
-    g.xp = 6000;
-    morning(g);
-    g.queue = [];
-    g.list = { 鸡蛋: 3, 青椒: 2 };
-    const quote = cost(g.list, g);
-    sums.add(quote);
-    assert.equal(spending(g), total(g.wallet) - g.reserve - quote);
-    g.at = 'market';
-    shop(g);
-    const after = finish(g);
-    assert.equal(total(after.wallet), total(g.wallet) - quote);
-    assert.equal(after.bag.青椒, 2);
-  }
-  assert(sums.size > 1);
-});
-test('Untimed practice does not charge for reading time or give automatic tips', () => {
-  const p = start(2);
-  assert.equal(play(p, p.rev, '@timeout', 90, false), p);
-  assert.equal(play(p, p.rev, '睡觉', 60, false).today.delay, 5);
-  const g = until(rehearsal(3), s => s.ticket);
-  assert.equal(play(g, g.rev, g.queue[0].answer, 35, false).today.service.tips, 0);
-});
-test('Custom savings respect committed purchases and reserves including the last jiao', () => {
-  const g=rehearsal(17);
-  g.list={鸡蛋:2};
-  for(const bad of ['save:0','save:-100','save:0.1','save:Infinity','save:1e3','save:'+(spending(g)+1)])
-    assert.equal(play(g,g.rev,bad),g);
-  const h=choose(g,'save:2355');
-  assert.equal(h.fund,2355);
-  const p=choose(h,'save:'+spending(h));
-  assert.equal(p.fund,spending(g));
-  assert.equal(total(p.wallet),g.reserve+cost(g.list));
-  assert.equal(p.transactions.length,2);
-  g.xp=0;
-  assert.equal(play(g,g.rev,'save:1'),g);
-});
-test('Cash register varies amounts, saves exact change and never debits the player', () => {
-  const pairs = new Set();
-  for(let seed=10;seed<25;seed++){
-    let g=rehearsal(11,seed);
-    const cash=total(g.wallet), {total:price,paid}=g.queue[0].register;
-    assert.equal(g.queue[0].answer,price/10+'元');
-    pairs.add([price,paid].join('/'));
-    g=choose(g,g.queue[0].answer);
-    g=fillTill(g);
-    assert.equal(total(g.today.till),paid-price);
-    g=choose(g,'找钱');
-    assert.equal(g.queue[0].answer,'找您'+(paid-price)/10+'元。');
-    assert.equal(total(g.wallet),cash);
-  }
-  assert(pairs.size>5);
-});
-
 const { createProgress, newId } = require(root + 'progress');
 const { randomUUID } = require('node:crypto');
 
@@ -1193,8 +215,6 @@ const { randomUUID } = require('node:crypto');
 function devices(t) {
   const sessions = [], visits = new Set(), storage = new Map();
   const cloud = { writes: 0, offline: false, save: null, status: 200 };
-  const dodo = { writes: 0, offline: false, save: null, status: 200 };
-  const cityVisits = new Set();
   const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   const originalFetch = globalThis.fetch;
   t.after(() => {
@@ -1204,27 +224,24 @@ function devices(t) {
     else delete globalThis.localStorage;
   });
   globalThis.fetch = async (url, { method, body }) => {
-    assert(['/api/game/progress', '/api/game/dodo/progress'].includes(url));
-    const city = url === '/api/game/dodo/progress';
-    const remote = city ? dodo : cloud;
-    const history = city ? cityVisits : visits;
-    if (remote.offline) throw new Error('offline');
-    if (remote.status !== 200) return Response.json({}, { status: remote.status });
+    assert.equal(url, '/api/game/dodo/progress');
+    if (cloud.offline) throw new Error('offline');
+    if (cloud.status !== 200) return Response.json({}, { status: cloud.status });
     const { id, player, visitId, base, game } = JSON.parse(body);
     assert.equal(player, 'account');
     if (method === 'POST') {
-      history.add(visitId);
-      return Response.json({ visits: [...history], save: remote.save });
+      visits.add(visitId);
+      return Response.json({ visits: [...visits], save: cloud.save });
     }
-    if (base !== (remote.save?.id ?? null)) {
-      return Response.json({ ok: false, save: remote.save }, { status: 409 });
+    if (base !== (cloud.save?.id ?? null)) {
+      return Response.json({ ok: false, save: cloud.save }, { status: 409 });
     }
-    remote.save = { game, id };
-    remote.writes++;
+    cloud.save = { game, id };
+    cloud.writes++;
     return Response.json({ ok: true });
   };
 
-  function open(name, player = 'account', gameId = 'life') {
+  function open(name, player = 'account') {
     const local = storage.get(name) ?? new Map();
     storage.set(name, local);
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
@@ -1232,11 +249,11 @@ function devices(t) {
       setItem: (key, value) => local.set(key, value),
     } });
     const screen = {};
-    const store = createProgress(player, randomUUID(), g => screen.game = g, s => screen.sync = s, gameId);
+    const store = createProgress(player, randomUUID(), g => screen.game = g, s => screen.sync = s);
     sessions.push(store);
     return { ...store, screen, local };
   }
-  return { open, cloud, visits, dodo, cityVisits };
+  return { open, cloud, visits };
 }
 
 test('DoDo goes from the bed to a fresh pixel day without launching a campaign lesson', () => {
@@ -1281,37 +298,61 @@ test('DoDo goes from the bed to a fresh pixel day without launching a campaign l
   assert.equal(home.rev, 0);
 });
 
-test('DoDo migrates interrupted bedtime and morning saves without modifying the original game', () => {
-  const { resumeCity, playCity } = require(root + '../thanh-pho-dodo/cityGame');
+function legacyStep(id) {
+  return step(id, '起床。|Thức dậy.', '起床|Thức dậy', ['睡觉|Đi ngủ']);
+}
+
+test('DoDo migrates interrupted bedtime, morning and travel saves', () => {
   const home = cityAtLevel(5);
-  const legacy = choose(home, 'sleep');
-  assert.equal(legacy.queue[0].effect, 'sleep');
-  assert.equal(legacy.report, false);
-  const city = resumeCity(restore(JSON.stringify(legacy)));
+  const legacy = { ...home, queue: [{ ...legacyStep('sleep'), effect: 'sleep' }] };
+  const city = pixel.resumeCity(restore(JSON.stringify(legacy)));
   assert.equal(city.report, true);
   assert.deepEqual(city.queue, []);
-  const oldDay = choose(finish(legacy), 'tomorrow');
-  assert(oldDay.queue.some(s => s.id === 'wake'));
-  assert(oldDay.queue.some(s => s.id === 'lock'));
-  const upgraded = resumeCity(oldDay);
+  const oldDay = { ...home, day: 2, queue: ['wake','alarm','lock'].map(legacyStep) };
+  const upgraded = pixel.resumeCity(oldDay);
   assert.deepEqual(upgraded.queue, []);
   assert.deepEqual(upgraded.words, oldDay.words);
   assert.equal(upgraded.xp, oldDay.xp);
   assert.equal(upgraded.day, oldDay.day);
-  assert.equal(playCity(upgraded, upgraded.rev, 'enter:market:1628:550').at, 'market');
+  assert.equal(cityAction(upgraded, 'enter:market:1628:550').at, 'market');
   assert.equal(legacy.queue[0].effect, 'sleep');
-  assert(oldDay.queue.length > 10);
-  const going = choose(home, 'cafe:bike');
-  assert.equal(resumeCity(going).route, null);
-  assert.deepEqual(resumeCity(going).queue, []);
-  const invitation = choose(home, 'invite');
-  assert.deepEqual(resumeCity(invitation).queue, []);
+  assert.equal(oldDay.queue.length, 3);
+  const going = { ...home, route: { dest: 'cafe', mode: 'bike' }, queue: [legacyStep('turn')] };
+  assert.equal(pixel.resumeCity(going).route, null);
+  assert.deepEqual(pixel.resumeCity(going).queue, []);
+});
+
+function cityWithWords() {
+  const city = cityAtLevel(2);
+  for (const item of ['苹果|Táo', '茶|Trà', '牛奶|Sữa', '面包|Bánh mì']) {
+    const s = step('dodo-review', '怎么说？|Nói thế nào?', item, []);
+    reward(city, s, s.answer, 2);
+  }
+  return city;
+}
+
+test('Wrong answers still require reassembly after reload, with no XP for reopening', () => {
+  let g = cityAction(cityAction(cityWithWords(), 'sleep'), 'tomorrow');
+  g = cityAction(g, 'review');
+  const s = g.queue[0];
+  const wrong = s.choices.find(c => c.text !== s.answer).text;
+  g = cityAction(g, wrong);
+  assert(needsRecall(g, s));
+  for (const key of [wrong, s.answer, '@recall=错']) assert.equal(pixel.playCity(g, g.rev, key), g);
+  const line = recallLine(s);
+  const { tiles, count } = recallTiles(line, g.rev);
+  assert.notEqual(tiles.slice(0, count).join(''), recallText(line));
+  const reopened = cityAction(g, recallKey(line));
+  assert.equal(reopened.xp, g.xp);
+  assert.deepEqual(reopened.attempt, g.attempt);
+  assert.equal(reopened.queue[0].answer, s.answer);
+  assert(!needsRecall(reopened, s));
+  assert.notEqual(cityAction(reopened, s.answer).queue[0].answer, s.answer);
 });
 
 test('DoDo starts each day in free movement and offers previous-day review on demand', () => {
   const { resumeCity, playCity } = require(root + '../thanh-pho-dodo/cityGame');
-  let city = cityAtLevel(2);
-  for (const s of start(21).queue.slice(0, 4)) reward(city, s, s.answer, 2);
+  let city = cityWithWords();
   city = playCity(city, city.rev, 'sleep');
   city = playCity(city, city.rev, 'tomorrow');
   assert.deepEqual(city.queue, []);
@@ -1329,7 +370,6 @@ test('DoDo starts each day in free movement and offers previous-day review on de
   assert.equal(playCity(city, city.rev, 'enter:cafe:2636:1088').at, 'cafe');
 });
 
-const pixel = require(root + '../thanh-pho-dodo/cityGame');
 function cityAtLevel(lv) {
   return { ...pixel.startCity(), xp: levels[lv - 1] };
 }
@@ -1349,7 +389,8 @@ function cityAction(g, key, seconds = 0) {
 test('DoDo story plays all ten pages from a new save, with no scripted queue or free level grants', () => {
   const { storyView } = require(root + '../thanh-pho-dodo/windowStory');
   const { pages } = require(root + '../thanh-pho-dodo/storyPages');
-  const { quest, questIds } = require(root + '../thanh-pho-dodo/quests');
+  const { quest } = require(root + '../thanh-pho-dodo/quests');
+  const mapQuests = ['items', 'neighbors', 'places'];
   const { doors } = require(root + '../thanh-pho-dodo/districts');
   const { lesson } = require(root + '../thanh-pho-dodo/visits');
   let g = pixel.startCity();
@@ -1414,20 +455,28 @@ test('DoDo story plays all ten pages from a new save, with no scripted queue or 
   reject('dodo:story:accept:2:500:570');
   reject('dodo:story:accept:1:580:550');
   accept(1);
-  for (const key of questIds) run('dodo:accept:' + key + ':500:570');
+  for (const key of mapQuests) run('dodo:accept:' + key + ':500:570');
   reject('dodo:story:answer:1:greet:早上好！');
   run('dodo:find:neighbors:389');
   assert.equal(quest(g,'neighbors').found, 1);
   answer(1,'greet','晚安！');
   assert.equal(g.dodoStory.mistakes, 1);
   assert.equal(storyView(g).found, 0);
+  for (const text of ['早上好！', '再见！', '晚安！', '@recall=再见']) reject('dodo:story:answer:1:greet:' + text);
+  answer(1,'greet','@recall=早上好');
+  reject('dodo:story:answer:1:greet:@recall=早上好');
+  assert.equal(storyView(g).found, 0);
+  assert.equal(g.dodoStudy.errors.word, 1);
+  assert.equal(g.xp, 0);
   answer(1,'greet','早上好！');
   run('dodo:find:items:冰箱');
   assert.equal(quest(g,'items').found, 1);
   run('dodo:find:places:cafe');
   assert.equal(quest(g,'places').found, 1);
   claim(1);
-  for (const key of questIds) {
+  assert.equal(level(g), 2);
+  assert.equal(storyView(g).status, 'available');
+  for (const key of mapQuests) {
     for (const item of quest(g, key).targets.filter(t => !t.done)) run('dodo:find:' + key + ':' + item.key);
     run('dodo:claim:' + key + ':500:570');
   }
@@ -1505,6 +554,11 @@ test('DoDo story plays all ten pages from a new save, with no scripted queue or 
   assert.equal(storyView(g).quiz, 'deposit');
   answer(7,'deposit','存钱');
   assert.equal(g.fund, 0);
+  // Level 7 can now arrive before enough shifts to cover the deposit.
+  while (spending(g) < 5000) {
+    reject('save:5000');
+    work();
+  }
   run('save:2000');
   run('save:3000');
   claim(7);
@@ -1526,6 +580,9 @@ test('DoDo story plays all ten pages from a new save, with no scripted queue or 
   run('operate');
   const balance = total(g.wallet);
   answer(10,'profit','二十五元');
+  reject('dodo:story:answer:10:profit:十五元');
+  reject('dodo:story:claim:10:500:570');
+  answer(10,'profit','@recall=赚了多少钱');
   answer(10,'profit','十五元');
   assert.equal(g.business.stock, 9);
   assert.equal(g.business.revenue, 350);
@@ -1585,7 +642,7 @@ test('DoDo veterans retain prior work, paid rent and sales, even after a damaged
 });
 
 test('A new DoDo player starts at level 1 and can reach level 2 without entering locked venues', () => {
-  const { quest, questIds } = require(root + '../thanh-pho-dodo/quests');
+  const { quest } = require(root + '../thanh-pho-dodo/quests');
   let g = pixel.startCity();
   assert.equal(g.xp, 0);
   assert.equal(level(g), 1);
@@ -1598,7 +655,8 @@ test('A new DoDo player starts at level 1 and can reach level 2 without entering
     for (const target of quest(g, id).targets) g = cityAction(g, 'dodo:find:' + id + ':' + target.key);
     g = cityAction(g, 'dodo:claim:' + id + ':500:570');
   }
-  for (const id of questIds) complete(id);
+  for (const id of ['items', 'neighbors', 'places']) complete(id);
+  assert.equal(level(g), 2);
   assert.equal(g.xp, 300);
   g = cityAction(cityAction(g, 'sleep'), 'tomorrow');
   assert.equal(g.xp, 300);
@@ -1611,6 +669,114 @@ test('A new DoDo player starts at level 1 and can reach level 2 without entering
   const reloaded = pixel.resumeCity(restore(JSON.stringify(veteran)));
   assert.equal(reloaded.xp, veteran.xp);
   assert.equal(level(reloaded), 5);
+});
+
+test('DoDo level thresholds apply to existing XP without resetting saved progress', () => {
+  const original = [0, 500, 1500, 3000, 5500, 9000, 14000, 21000, 30000, 45000];
+  assert.equal(levels.length, original.length);
+  for (let i = 1; i < levels.length; i++) {
+    assert(levels[i] < original[i] && levels[i] > levels[i - 1]);
+    assert.equal(level({ xp: levels[i] - 1 }), i);
+    assert.equal(level({ xp: levels[i] }), i + 1);
+  }
+  const saved = { ...pixel.startCity(), xp: 1500, work: 800, day: 4, career: 2 };
+  const loaded = pixel.resumeCity(restore(JSON.stringify(saved)));
+  assert.deepEqual(loaded, saved);
+  assert.equal(level(loaded), 4);
+});
+
+test('Six daily quests open the market on day one through real actions, paying once per quest', () => {
+  const { quest, questIds } = require(root + '../thanh-pho-dodo/quests');
+  const { practiceCards } = require(root + '../thanh-pho-dodo/practiceCards');
+  const { doors } = require(root + '../thanh-pho-dodo/districts');
+  const { lesson } = require(root + '../thanh-pho-dodo/visits');
+  const { total } = require(root + 'wallet');
+  let g = pixel.startCity();
+  const run = key => { g = cityAction(g, key); };
+  const refuse = key => assert.equal(pixel.playCity(g, g.rev, key), g, key);
+  const study = key => run('dodo:study:' + key);
+  const visit = (id, correct) => {
+    const task = lesson(id, g.day);
+    const answer = correct ? task.answer : task.choices.find(c => c.text !== task.answer).text;
+    run(['dodo', 'visit', id, doors[id].x, doors[id].y, answer].join(':'));
+  };
+  const shops = quest(g, 'shops').targets.map(t => t.key);
+  visit(shops[0], true);
+  for (const id of questIds) run('dodo:accept:' + id + ':500:570');
+  assert.equal(quest(g, 'shops').found, 1);
+  for (const id of ['shops', 'dialogue', 'basket']) {
+    refuse('dodo:claim:' + id + ':500:570');
+    refuse('dodo:find:' + id + ':' + quest(g, id).targets.at(-1).key);
+  }
+  visit(shops[1], false);
+  assert.equal(quest(g, 'shops').found, 1);
+  const shop = shops[1];
+  run(['dodo', 'visit', shop, doors[shop].x, doors[shop].y, recallKey(lesson(shop, g.day).prompt)].join(':'));
+  assert.equal(quest(g, 'shops').found, 1);
+  visit(shops[1], true);
+  visit(shops[2], true);
+  const visitReward = g.xp;
+  for (const { key } of quest(g, 'dialogue').targets) {
+    const found = quest(g, 'dialogue').found;
+    study('open:' + key);
+    const card = practiceCards[key - 1][g.dodoStudy.card.variant];
+    study('answer:' + card.choices[1].text);
+    assert.equal(quest(g, 'dialogue').found, found);
+    refuse('dodo:study:answer:' + card.reply.text);
+    study('answer:' + recallKey(card.reply));
+    assert.equal(quest(g, 'dialogue').found, found);
+    study('answer:' + card.reply.text);
+    assert.equal(quest(g, 'dialogue').found, found + 1);
+  }
+  study('basket');
+  refuse('dodo:study:open:1');
+  for (const [fruit, count] of Object.entries(g.dodoStudy.basket.list)) {
+    study('pick:' + fruit);
+    study('count:' + (count === 1 ? 2 : 1));
+    assert.equal(quest(g, 'basket').status, 'active');
+    refuse('dodo:study:count:' + count);
+    study('answer:' + recallKey(require(root + '../thanh-pho-dodo/cityStudy').basketRecall(g.dodoStudy.basket)));
+    study('count:' + count);
+  }
+  assert.equal(g.xp, visitReward);
+  assert.equal(g.work, 0);
+  for (const id of ['items', 'neighbors', 'places']) {
+    for (const t of quest(g, id).targets) run('dodo:find:' + id + ':' + t.key);
+  }
+  for (const id of questIds) {
+    const q = quest(g, id);
+    assert.equal(q.status, 'ready');
+    const prior = g;
+    const claim = 'dodo:claim:' + id + ':500:570';
+    run(claim);
+    assert.equal(g.xp, prior.xp + q.xp);
+    assert.equal(g.today.xp, prior.today.xp + q.xp);
+    assert.equal(total(g.wallet), total(prior.wallet) + q.coins);
+    refuse(claim);
+  }
+  assert.equal(g.xp - visitReward, 720);
+  assert.equal(level(g), 3);
+  assert.equal(g.day, 1);
+  assert.equal(cityAction(g, 'enter:market:1628:550').at, 'market');
+  run('sleep');
+  run('tomorrow');
+  for (const id of questIds) assert.equal(quest(g, id).status, 'available');
+  assert.notDeepEqual(quest(g, 'shops').targets.map(t => t.key), shops);
+});
+
+test('Practice objectives resume overnight and repeating a topic cannot fill another slot', () => {
+  const { quest } = require(root + '../thanh-pho-dodo/quests');
+  const { practiceCards } = require(root + '../thanh-pho-dodo/practiceCards');
+  let g = cityAction(pixel.startCity(), 'dodo:accept:dialogue:500:570');
+  const targets = quest(g, 'dialogue').targets.map(t => t.key);
+  for (const card of practiceCards[targets[0] - 1]) {
+    g = cityAction(g, 'dodo:study:open:' + targets[0]);
+    g = cityAction(g, 'dodo:study:answer:' + card.reply.text);
+  }
+  g = cityAction(cityAction(g, 'sleep'), 'tomorrow');
+  assert.deepEqual(quest(g, 'dialogue').targets.map(t => t.key), targets);
+  assert.equal(quest(g, 'dialogue').found, 1);
+  assert.equal(g.xp, 0);
 });
 
 test('Four connected districts have 36 distinct doors, reachable residents and continuous sidewalks', () => {
@@ -1771,6 +937,9 @@ test('Street lessons rotate, require the right door and reward once even across 
       assert.equal(play(g, key + 'other'), g);
       g = cityAction(g, key + task.choices.find(c => c.text !== task.answer).text);
       assert.equal(g.xp, 0);
+      assert.equal(play(g, key + task.answer), g);
+      g = cityAction(g, key + recallKey(task.prompt));
+      assert.equal(visitXp(g, id), 0);
       g = cityAction(g, key + task.answer);
       assert.equal(g.at, 'home');
       assert.equal(g.queue.length, 0);
@@ -1926,28 +1095,23 @@ test('Dodo tracks separate objectives for neighbors and destinations without lau
   assert.deepEqual(g.queue, []);
 });
 
-test('All old activities are retired from DoDo saves at every location, including a checkout', () => {
-  const { rehearsal } = require(root + 'scenes');
-  for (let n = 1; n <= 20; n++) {
-    const old = rehearsal(n, 17);
+test('DoDo clears unsupported activities and pending bills without erasing inventory', () => {
+  const { locations } = require(root + 'travel');
+  for (const at of Object.keys(locations)) {
+    const old = { ...cityAtLevel(5), at, unlocked: [1, 20], queue: [legacyStep('pay-tea')],
+      bill: { purpose: 'tea', item: '茶', price: 100, tray: { 100: 1 }, offered: 0 } };
+    if (at === 'tea') old.teaTable = 1;
     const copy = JSON.stringify(old);
-    const fresh = pixel.resumeCity(restore(copy));
+    const clean = pixel.resumeCity(restore(copy));
     assert.equal(JSON.stringify(old), copy);
-    for (const key of ['xp','day','at','wallet','list','cart','fridge','fund','business','career','shifts']) {
-      assert.deepEqual(fresh[key], old[key], key + ' in scene ' + n);
+    for (const key of ['xp','day','at','wallet','list','cart','fridge','fund','business','career','shifts','teaTable']) {
+      assert.deepEqual(clean[key], old[key], key + ' at ' + at);
     }
-    assert.deepEqual(fresh.unlocked, []);
-    assert.deepEqual(fresh.queue, []);
-    assert.equal(fresh.route, null);
-    assert.equal(fresh.bill, null);
+    assert.deepEqual(clean.unlocked, []);
+    assert.deepEqual(clean.queue, []);
+    assert.equal(clean.route, null);
+    assert.equal(clean.bill, null);
   }
-  const start = cityAtLevel(5);
-  const tea = { ...start, at: 'tea', teaTable: 1 };
-  const billing = choose(tea, 'order:1');
-  const clean = pixel.resumeCity(billing);
-  assert.deepEqual(clean.queue, []);
-  assert.equal(clean.teaTable, 1);
-  assert.deepEqual(clean.wallet, start.wallet);
 });
 
 test('DoDo has direct transit and optional activities. Cancelling a drink never charges the wallet', () => {
@@ -1973,101 +1137,96 @@ test('DoDo has direct transit and optional activities. Cancelling a drink never 
   assert.deepEqual(invite.queue,[]);
 });
 
-test('Free cart persists across visits, checks stock and charges only on settlement in both games', () => {
+test('Free cart persists across visits, checks stock and charges only on settlement', () => {
   const { missing, goods, stock } = require(root + 'kitchen');
   assert.equal(Object.keys(goods).length, 103);
   assert.equal(new Set(stock.flat()).size, 103);
-  for (const city of [true, false]) {
-    const advance = city ? pixel.playCity : play;
-    const act = city ? cityAction : choose;
-    let g = cityAtLevel(4);
-    assert.equal(advance(g, g.rev, 'cart:+胡萝卜'), g);
-    g.at = 'market';
-    const cash = total(g.wallet);
-    const pay = 'cart:pay:胡萝卜炒饭';
-    for (const key of ['cart:pay:', 'cart:+toString', 'cart:-米饭', 'cart:+假货'])
-      assert.equal(advance(g, g.rev, key), g);
-    g = act(g, 'cart:+胡萝卜');
-    assert.equal(advance(g,g.rev,pay),g);
-    g = act(g, 'cart:+米饭');
-    g = act(g, 'cart:+纸巾');
-    g = act(g, 'cart:+纸巾');
-    g = act(g, 'cart:-纸巾');
-    g = restore(JSON.stringify(g));
-    assert.deepEqual(g.cart, { 胡萝卜: 1, 米饭: 1, 纸巾: 1 });
-    assert.deepEqual(missing(g, dishes[16][2], g.cart), {});
-    for (const state of [
-      {...g, wallet:{}}, {...g, bag:{needPaste:1}}, {...g, list:{鸡蛋:1}},
-      {...g, cart:{鸡蛋:7}}, {...g, xp:0}, {...g, report:true},
-    ]) assert.equal(advance(state,state.rev,pay),state);
-    assert.equal(advance(g, g.rev, 'cart:pay:红烧肉'),g);
-    const price = cost(g.cart,g);
-    g = act(g,pay);
-    assert.equal(g.bill.price,price);
-    assert.equal(total(g.wallet),cash);
-    assert(!g.fridge.胡萝卜);
-    assert.equal(advance(g,g.rev,'cart:+牛肉'),g);
-    if (city) {
-      g = act(act(g,'@bill1000'),'付款');
-      if (g.bill) g = act(g, g.queue[0].answer);
-    } else g = finish(g);
-    assert.equal(total(g.wallet),cash-price);
-    assert.equal(g.bag.纸巾,1);
-    assert.equal(g.bag.胡萝卜,1);
-    assert.equal(g.fridge.胡萝卜,undefined);
-    assert.equal(g.fridge.纸巾,undefined);
-    assert.equal(advance(g,g.rev,'cart:+米饭'),g);
-    assert.equal(advance(g,g.rev,'stow:all'),g);
-    g = city ? act(g, 'home:bike') : finish(act(g, 'home:bike'));
-    assert.equal(g.at,'home');
-    assert.deepEqual(missing(g, dishes[16][2]), {});
-    g = act(g, 'stow:胡萝卜');
-    assert.equal(g.fridge.胡萝卜,1);
-    assert.equal(g.bag.胡萝卜,undefined);
-    assert.equal(g.bag.米饭,1);
-    assert.equal(advance(g,g.rev,'stow:胡萝卜'),g);
-    g = act(g,'stow:all');
-    assert.equal(g.fridge.米饭,1);
-    assert.equal(g.bag.纸巾,1);
-    assert.equal(g.fridge.纸巾,undefined);
-    assert.equal(advance(g,g.rev,'stow:all'),g);
-    assert.equal(total(g.wallet),cash-price);
-    g = act(g,'cook');
-    g = city ? act(g,g.queue[0].answer) : finish(g);
-    assert.equal(g.today.cooking,true);
-    assert.equal(g.fridge.胡萝卜,0);
-  }
+  const advance = pixel.playCity;
+  const act = cityAction;
+  let g = cityAtLevel(4);
+  assert.equal(advance(g, g.rev, 'cart:+胡萝卜'), g);
+  g.at = 'market';
+  const cash = total(g.wallet);
+  const pay = 'cart:pay:胡萝卜炒饭';
+  for (const key of ['cart:pay:', 'cart:+toString', 'cart:-米饭', 'cart:+假货'])
+    assert.equal(advance(g, g.rev, key), g);
+  g = act(g, 'cart:+胡萝卜');
+  assert.equal(advance(g,g.rev,pay),g);
+  g = act(g, 'cart:+米饭');
+  g = act(g, 'cart:+纸巾');
+  g = act(g, 'cart:+纸巾');
+  g = act(g, 'cart:-纸巾');
+  g = restore(JSON.stringify(g));
+  assert.deepEqual(g.cart, { 胡萝卜: 1, 米饭: 1, 纸巾: 1 });
+  assert.deepEqual(missing(g, dishes[16][2], g.cart), {});
+  for (const state of [
+    {...g, wallet:{}}, {...g, bag:{needPaste:1}}, {...g, list:{鸡蛋:1}},
+    {...g, cart:{鸡蛋:7}}, {...g, xp:0}, {...g, report:true},
+  ]) assert.equal(advance(state,state.rev,pay),state);
+  assert.equal(advance(g, g.rev, 'cart:pay:红烧肉'),g);
+  const price = cost(g.cart,g);
+  g = act(g,pay);
+  assert.equal(g.bill.price,price);
+  assert.equal(total(g.wallet),cash);
+  assert(!g.fridge.胡萝卜);
+  assert.equal(advance(g,g.rev,'cart:+牛肉'),g);
+  g = act(act(g,'@bill1000'),'付款');
+  if (g.bill) g = act(g, g.queue[0].answer);
+  assert.equal(total(g.wallet),cash-price);
+  assert.equal(g.bag.纸巾,1);
+  assert.equal(g.bag.胡萝卜,1);
+  assert.equal(g.fridge.胡萝卜,undefined);
+  assert.equal(g.fridge.纸巾,undefined);
+  assert.equal(advance(g,g.rev,'cart:+米饭'),g);
+  assert.equal(advance(g,g.rev,'stow:all'),g);
+  g = act(g, 'home:bike');
+  assert.equal(g.at,'home');
+  assert.deepEqual(missing(g, dishes[16][2]), {});
+  g = act(g, 'stow:胡萝卜');
+  assert.equal(g.fridge.胡萝卜,1);
+  assert.equal(g.bag.胡萝卜,undefined);
+  assert.equal(g.bag.米饭,1);
+  assert.equal(advance(g,g.rev,'stow:胡萝卜'),g);
+  g = act(g,'stow:all');
+  assert.equal(g.fridge.米饭,1);
+  assert.equal(g.bag.纸巾,1);
+  assert.equal(g.fridge.纸巾,undefined);
+  assert.equal(advance(g,g.rev,'stow:all'),g);
+  assert.equal(total(g.wallet),cash-price);
+  g = act(g,'cook');
+  g = act(g,g.queue[0].answer);
+  assert.equal(g.today.cooking,true);
+  assert.equal(g.fridge.胡萝卜,0);
 });
 
 test('Old fridge stock remains intact. Only paid food transfers and replanning counts the bag', () => {
   const { bagFood } = require(root + 'kitchen');
-  for (const advance of [play, pixel.playCity]) {
-    const old = cityAtLevel(4);
-    old.today.shopping = true;
-    old.fridge.鸡蛋 = 7;
-    old.bag = { 牙膏: 1, 手机: 1 };
-    const home = restore(JSON.stringify(old));
-    assert.deepEqual(bagFood(home), []);
-    assert.equal(advance(home,home.rev,'stow:all'),home);
-    assert.equal(home.fridge.鸡蛋,7);
-    home.bag.鸡蛋 = 2;
-    home.bag.黄瓜 = 1;
-    home.cart = { 胡萝卜: 1 };
-    home.today.shopping = false;
-    const plan = advance(home,home.rev,'plan:17');
-    assert.equal(plan.recipe,'黄瓜炒鸡蛋');
-    assert.deepEqual(plan.list,{});
-    for (const key of ['牙膏','手机','胡萝卜','toString','']) {
-      assert.equal(advance(home,home.rev,'stow:'+key),home);
-    }
-    const stored = restore(JSON.stringify(advance(home,home.rev,'stow:all')));
-    assert.deepEqual(stored.bag,old.bag);
-    assert.deepEqual(stored.cart,home.cart);
-    assert.equal(stored.fridge.鸡蛋,9);
-    assert.equal(stored.fridge.黄瓜,1);
-    assert.equal(advance(stored,home.rev,'stow:all'),stored);
-    assert.equal(advance(stored,stored.rev,'stow:all'),stored);
+  const advance = pixel.playCity;
+  const old = cityAtLevel(4);
+  old.today.shopping = true;
+  old.fridge.鸡蛋 = 7;
+  old.bag = { 牙膏: 1, 手机: 1 };
+  const home = restore(JSON.stringify(old));
+  assert.deepEqual(bagFood(home), []);
+  assert.equal(advance(home,home.rev,'stow:all'),home);
+  assert.equal(home.fridge.鸡蛋,7);
+  home.bag.鸡蛋 = 2;
+  home.bag.黄瓜 = 1;
+  home.cart = { 胡萝卜: 1 };
+  home.today.shopping = false;
+  const plan = advance(home,home.rev,'plan:17');
+  assert.equal(plan.recipe,'黄瓜炒鸡蛋');
+  assert.deepEqual(plan.list,{});
+  for (const key of ['牙膏','手机','胡萝卜','toString','']) {
+    assert.equal(advance(home,home.rev,'stow:'+key),home);
   }
+  const stored = restore(JSON.stringify(advance(home,home.rev,'stow:all')));
+  assert.deepEqual(stored.bag,old.bag);
+  assert.deepEqual(stored.cart,home.cart);
+  assert.equal(stored.fridge.鸡蛋,9);
+  assert.equal(stored.fridge.黄瓜,1);
+  assert.equal(advance(stored,home.rev,'stow:all'),stored);
+  assert.equal(advance(stored,stored.rev,'stow:all'),stored);
 });
 
 function withGameComponents(run) {
@@ -2175,6 +1334,8 @@ test('Christmas mode switches all city tiles and snowfall without moving residen
     for (const winter of [true, false]) {
       const html = render(City, { g, winter, pin: 'story', muted: true, paused: false });
       const menu = render(CityMenu, { game: g, winter, sync: { status: 'guest' } });
+      assert(menu.includes('href="/"') && menu.includes('Trang chủ'));
+      assert(!menu.includes('Chọn game'));
       for (const tile of [...districts, garden]) {
         assert(html.includes(winter ? tile.winter : tile.image));
         assert(!html.includes(winter ? tile.image : tile.winter));
@@ -2284,6 +1445,9 @@ test('DoDo uses one six-fruit order for both entrances, speech, cart, receipt an
         assert.equal(g.queue[0].value, k);
         assert.deepEqual(g.cart, {});
         assert(g.dodoStudy.pages[2].retry);
+        assert.equal(pixel.playCity(g, g.rev, correct), g);
+        g = cityAction(g, recallKey(g.queue[0].prompt));
+        assert.deepEqual(g.cart, {});
       }
       g = cityAction(g, correct);
     }
@@ -2312,12 +1476,15 @@ test('DoDo practice basket works at level one, keeps errors and never touches th
   const list = g.dodoStudy.basket.list;
   assert.equal(Object.keys(list).length, 6);
   run('pick:' + fruitNames.find(k => !list[k]));
+  const reviewItem = () => run('answer:' + recallKey(require(root + '../thanh-pho-dodo/cityStudy').basketRecall(g.dodoStudy.basket)));
+  reviewItem();
   for (const [k, n] of Object.entries(list).reverse()) {
     run('heard');
     run('pick:' + k);
     if (!g.dodoStudy.basket.picked.length) {
       run('count:6');
       assert.equal(g.dodoStudy.basket.selected, k);
+      reviewItem();
     }
     run('count:' + n);
     assert.equal(pixel.playCity(g, g.rev, 'dodo:study:pick:' + k), g);
@@ -2340,7 +1507,8 @@ test('DoDo distinguishes a wrong amount from a wrong word or classifier in dialo
     [9, '月租三千元', 'number'], [10, '赚了六十元', 'number']];
   for (const [id, response, type] of cases) {
     let g = cityAction(pixel.startCity(), 'dodo:study:open:' + id);
-    for (let i = 0; i < 2; i++) g = cityAction(g, 'dodo:study:answer:' + response);
+    g = cityAction(g, 'dodo:study:answer:' + response);
+    assert.equal(pixel.playCity(g, g.rev, 'dodo:study:answer:' + response), g);
     assert.equal(g.dodoStudy.errors[type], 1, response);
     assert.equal(g.dodoStudy.pages[id].retry, true);
   }
@@ -2354,6 +1522,11 @@ test('Study reviews mistakes without sleeping and awards stamps only for two ind
   run('open:3');
   run('answer:两根苹果');
   assert.equal(g.dodoStudy.errors.unit, 1);
+  run('back');
+  run('open:3');
+  assert.equal(pixel.playCity(g, g.rev, 'dodo:study:answer:两个苹果'), g);
+  run('answer:@recall=两个苹果');
+  assert.equal(g.dodoStudy.card.done, false);
   run('answer:两个苹果');
   assert.deepEqual(duePages(g), [3]);
   assert.equal(g.dodoStudy.pages[3].learned, 0);
@@ -2473,6 +1646,9 @@ test('DoDo serves one customer at a time and resumes an interrupted shift at the
   assert.equal(g.queue[0].id,'dodo-apology');
   g = cityAction(g,g.queue[0].answer,2);
   assert.equal(g.attempt.elapsed,4);
+  assert.equal(pixel.playCity(g,g.rev,g.queue[0].answer),g);
+  g = cityAction(g,recallKey(g.queue[0].prompt));
+  assert.equal(g.attempt.elapsed,4);
   g = cityAction(g,g.queue[0].answer,6);
   assert.equal(g.queue[0].id,'dodo-register');
   const r = g.queue[0].register;
@@ -2484,50 +1660,44 @@ test('DoDo serves one customer at a time and resumes an interrupted shift at the
   assert.deepEqual(g.queue,[]);
 });
 
-test('DoDo and the original journey have separate saves and history on a shared browser and another device', async t => {
-  const { open, cloud, dodo, visits, cityVisits } = devices(t);
-  const story = start(32);
-  const city = require(root + '../thanh-pho-dodo/cityGame').startCity();
+test('DoDo leaves retired saves untouched on shared browsers', async t => {
+  const { open, cloud, visits } = devices(t);
+  const city = pixel.startCity();
   assert.equal(city.day, 1);
   assert.equal(city.queue.length, 0);
   assert.equal(level(city), 1);
   for (const user of ['guest', 'account']) {
-    const life = open('laptop', user);
-    life.local.set('chinese-life:v1:' + user, JSON.stringify(story));
-    await life.init();
-    const before = life.local.get('chinese-life:v1:' + user);
-    const town = open('laptop', user, 'dodo');
+    const town = open('laptop', user);
+    const before = JSON.stringify(profile(32));
+    const key = 'chinese-life:v1:' + user;
+    town.local.set(key, before);
     await town.init();
     assert.equal(town.screen.game, undefined);
     await town.save(city);
-    assert.equal(life.local.get('chinese-life:v1:' + user), before);
+    assert.equal(town.local.get(key), before);
     assert.equal(JSON.parse(town.local.get('dodo-city:v1:' + user)).xp, city.xp);
-    await life.refresh();
-    assert.equal(life.screen.game.queue[0].id, 'wake');
-    const reopened = open('laptop', user, 'dodo');
+    const reopened = open('laptop', user);
     await reopened.init();
     assert.equal(reopened.screen.game.xp, city.xp);
     assert.equal(reopened.screen.sync.status, user === 'guest' ? 'guest' : 'synced');
   }
-  const laptop = open('second-device', 'account', 'dodo');
+  const laptop = open('second-device');
   await laptop.init();
-  assert.deepEqual(laptop.screen.game, dodo.save.game);
-  assert.equal(cloud.save.game.queue[0].id, 'wake');
-  assert.equal(visits.size, 1);
-  assert.equal(cityVisits.size, 3);
+  assert.deepEqual(laptop.screen.game, cloud.save.game);
+  assert.equal(visits.size, 3);
 });
 
-test('Restarting DoDo replaces a pending order and quests with a fresh city, preserving the other game', async t => {
-  const { open, dodo } = devices(t);
+test('Restarting DoDo replaces a pending order and quests with a fresh city, preserving archived data', async t => {
+  const { open, cloud } = devices(t);
   let run = { ...cityAtLevel(5), day: 8 };
   for (const key of ['dodo:accept:items:500:570', 'tea:bus', 'sit:2', 'order:1', '@bill500']) {
     run = cityAction(run, key);
   }
   assert(run.dodoQuests.items && run.bill && run.queue.length);
   for (const player of ['guest', 'account']) {
-    const town = open('phone', player, 'dodo');
+    const town = open('phone', player);
     const otherKey = 'chinese-life:v1:' + player;
-    const story = JSON.stringify(start(32));
+    const story = JSON.stringify(profile(32));
     town.local.set(otherKey, story);
     await town.init();
     await town.save(run);
@@ -2536,19 +1706,19 @@ test('Restarting DoDo replaces a pending order and quests with a fresh city, pre
     assert.equal(pixel.playCity(fresh, run.rev, 'sleep'), fresh);
     await town.save(fresh);
     assert.equal(town.local.get(otherKey), story);
-    if (player === 'guest') assert.equal(dodo.save, null);
-    const reopened = open(player === 'guest' ? 'phone' : 'laptop', player, 'dodo');
+    if (player === 'guest') assert.equal(cloud.save, null);
+    const reopened = open(player === 'guest' ? 'phone' : 'laptop', player);
     await reopened.init();
     assert.deepEqual(reopened.screen.game, fresh);
     assert(cityAction(reopened.screen.game, 'dodo:accept:items:500:570').dodoQuests.items);
   }
 });
 
-test('Existing journey moves to the account and resumes on another device, guests remain local', async t => {
+test('Existing DoDo progress moves to the account and resumes on another device, guests remain local', async t => {
   const { open, cloud, visits } = devices(t);
-  const game = start(11);
+  const game = cityAction(pixel.startCity(), 'city-breakfast');
   const a = open('phone');
-  a.local.set('chinese-life:v1:account', JSON.stringify(game));
+  a.local.set('dodo-city:v1:account', JSON.stringify(game));
   await a.init();
   assert.equal(a.screen.sync.status, 'synced');
   assert.deepEqual(cloud.save.game, JSON.parse(JSON.stringify(game)));
@@ -2558,9 +1728,9 @@ test('Existing journey moves to the account and resumes on another device, guest
 
   const guest = open('tablet', 'guest');
   await guest.init();
-  await guest.save(start(28));
+  await guest.save(pixel.startCity());
   assert.equal(guest.screen.sync.status, 'guest');
-  assert.ok(guest.local.has('chinese-life:v1:guest'));
+  assert.ok(guest.local.has('dodo-city:v1:guest'));
   const b = open('tablet');
   await b.init();
   assert.equal(visits.size, 2);
@@ -2572,27 +1742,27 @@ test('A stale guest tab cannot replace progress made in a different tab with its
   const { open } = devices(t);
   const a = open('same', 'guest');
   await a.init();
-  const initial = start(1);
+  const initial = cityAction(pixel.startCity(), 'city-breakfast');
   await a.save(initial);
   const b = open('same', 'guest');
   await b.init();
-  const latest = choose(initial, '起床');
+  const latest = cityAction(initial, '饺子');
   await b.save(latest);
-  await a.save(act(initial, '@checkpoint', 6));
-  assert.equal(a.screen.game.queue[0].id, 'alarm');
-  assert.equal(JSON.parse(a.local.get('chinese-life:v1:guest')).queue[0].id, 'alarm');
+  await a.save(cityAction(initial, '@checkpoint', 6));
+  assert.equal(a.screen.game.today.breakfast, '饺子');
+  assert.equal(JSON.parse(a.local.get('dodo-city:v1:guest')).today.breakfast, '饺子');
   assert.equal(a.refresh(), false);
 });
 test('Rapid moves, loss of connectivity and recovery do not drop the last completed turn', async t => {
   const { open, cloud } = devices(t);
   const a = open('phone');
   await a.init();
-  const first = start(10), second = choose(first, first.queue[0].answer), third = choose(second, second.queue[0].answer);
+  const first = pixel.startCity(), second = cityAction(first, 'city-breakfast'), third = cityAction(second, '饺子');
   await Promise.all([a.save(first), a.save(second), a.save(third)]);
   assert.equal(cloud.writes, 2);
   assert.equal(cloud.save.game.rev, third.rev);
   cloud.offline = true;
-  const fourth = choose(third, third.queue[0].answer);
+  const fourth = cityAction(third, 'sleep');
   await a.save(fourth);
   assert.equal(a.screen.sync.status, 'offline');
   a.close();
@@ -2602,7 +1772,7 @@ test('Rapid moves, loss of connectivity and recovery do not drop the last comple
   assert.equal(reload.screen.sync.status, 'synced');
   assert.equal(cloud.save.game.rev, fourth.rev);
   cloud.status = 403;
-  await reload.save(choose(fourth, fourth.queue[0].answer));
+  await reload.save(cityAction(fourth, 'tomorrow'));
   assert.equal(reload.screen.sync.status, 'session');
   assert.equal(cloud.save.game.rev, fourth.rev);
 });
@@ -2611,6 +1781,7 @@ test('Diverging saves require an explicit choice even at the same turn number', 
   const { open, cloud } = devices(t);
   const phone = open('phone');
   await phone.init();
+  const start = seed => ({ ...pixel.startCity(), seed });
   await phone.save(start(1));
   cloud.save = { id: newId(), game: start(2) };
   await phone.save(start(3));

@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
-import type { Phrase } from '../story';
+import type { Phrase } from '../gameWords';
 import { customerName } from '../life/counter';
 import { money, word } from '../life/model';
 import type { useGameSession } from '../life/useGameSession';

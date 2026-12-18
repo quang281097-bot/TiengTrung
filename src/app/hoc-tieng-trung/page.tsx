@@ -123,7 +123,7 @@ export default function BeginnerGuide() {
         <nav aria-label="Học tiếng Trung">
           <a href="#lo-trinh">Lộ trình 7 ngày</a>
           <a href="#tinh-nang">Tính năng</a>
-          <Link href="/game">Game học tiếng Trung</Link>
+          <Link href="/game/thanh-pho-dodo">Game học tiếng Trung</Link>
           <Link href="/vocabulary">Từ điển</Link>
           <Link href="/" className={styles.homePill}><Icon name="home" size={15} /> Trang chủ</Link>
         </nav>

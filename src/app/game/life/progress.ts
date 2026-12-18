@@ -1,9 +1,7 @@
 import { restore } from './learning';
 import type { Game } from './model';
-import type { GameId } from '../../../lib/gameRepo';
 
-export const progressKey = (gameId: GameId, player: string) =>
-  (gameId === 'dodo' ? 'dodo-city:v1:' : 'chinese-life:v1:') + player;
+export const progressKey = (player: string) => 'dodo-city:v1:' + player;
 
 type Save = { id: string; game: Game };
 type Local = Save & { base: string | null };
@@ -31,10 +29,9 @@ export function createProgress(
   visitId: string,
   apply: (game: Game) => void,
   notify: (state: SyncState) => void,
-  gameId: GameId = 'life',
 ) {
-  const key = progressKey(gameId, player);
-  const endpoint = gameId === 'dodo' ? '/api/game/dodo/progress' : '/api/game/progress';
+  const key = progressKey(player);
+  const endpoint = '/api/game/dodo/progress';
   const guest = player === 'guest';
   let lastRead: string | null = null;
   let local: Local | undefined;

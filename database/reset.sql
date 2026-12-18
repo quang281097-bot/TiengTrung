@@ -9,7 +9,7 @@ DROP TABLE IF EXISTS
   review_logs, user_courses, user_lesson_progress, quiz_attempts,
   speaking_attempts, writing_attempts, user_daily_activity, xp_events,
   daily_goal_templates, achievements, user_achievements,
-  nguoi_dung, cai_dat_nguoi_dung, phien_dang_nhap, ghi_chu_phien, thong_bao, phan_hoi, tin_nhan_ho_tro,
+  nguoi_dung, cai_dat_nguoi_dung, phien_dang_nhap, ghi_chu_phien, ghi_chu_tai_khoan, thong_bao, phan_hoi, tin_nhan_ho_tro,
   khoa_hoc, chu_de, bai_hoc, cau_tieng_trung, tu_vung, tu_vung_nghia, vi_du_tu_vung,
   bai_doc_tu_vung,
   mau_ngu_phap, nguoi_noi, hoi_thoai, loi_thoai_hoi_thoai,

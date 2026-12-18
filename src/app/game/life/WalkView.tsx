@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { homeSpriteSize } from './homeMotion';
-import { clamp, mapSize, type Point, type Rect } from './walkMap';
+import { clamp, mapSize, type Point, type Rect, type WalkArea } from './walkMap';
 import type { useMapWalk } from './useMapWalk';
 import c from './City.module.css';
 
@@ -12,8 +12,28 @@ export const perc = (p: Point, town = mapSize) => ({
   top: (p.y * 100) / town.height + '%',
 });
 
+// This route exists only on the open map. It never enters the player's movement queue.
+export function MapMarkers({ area, player, destination, points }: {
+  area: WalkArea;
+  player: Point;
+  destination?: Point;
+  points?: string;
+}) {
+  const { bounds } = area;
+  return <>
+    {points && <svg className={c.previewPath} viewBox={`0 0 ${bounds.width} ${bounds.height}`} aria-hidden>
+      <polyline points={points} />
+      <polyline points={points} />
+    </svg>}
+    <i className={c.you} style={perc(player, bounds)} role="img" aria-label="Vị trí của bạn" />
+    {destination && <span className={c.pin} style={perc(destination, bounds)} role="img" aria-label="Điểm cần đến" />}
+  </>;
+}
+
 export function WalkView({
   walk,
+  waypoint,
+  coat,
   house = false,
   district,
   inspecting,
@@ -27,6 +47,8 @@ export function WalkView({
   children,
 }: {
   walk: ReturnType<typeof useMapWalk>;
+  waypoint?: Point;
+  coat?: boolean;
   house?: boolean;
   district?: string;
   inspecting?: Rect;
@@ -40,8 +62,7 @@ export function WalkView({
   children: ReactNode;
 }) {
   const world = useRef<HTMLDivElement>(null);
-  const { p, row, flip, walking, route, stick, pad, bounds: town } = walk;
-  const goal = route.at(-1);
+  const { p, row, flip, walking, stick, pad, bounds: town } = walk;
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [zoom, setZoom] = useState(1);
   // At a station face the item, regardless of the last turn on the way there.
@@ -101,17 +122,12 @@ export function WalkView({
         }}
       >
         {backdrop}
-        {goal && (
-          <svg className={c.track} viewBox={'0 0 ' + town.width + ' ' + town.height} aria-hidden>
-            <polyline points={[p, ...route].map((q) => q.x + ',' + q.y).join(' ')} />
-            <ellipse cx={goal.x} cy={goal.y} rx="14" ry="8" />
-          </svg>
-        )}
         {scenery}
         <div
           role="img"
           aria-label="Tiểu Tuyết"
           className={c.hero}
+          data-coat={coat}
           data-walking={walking}
           data-left={facing === 1 && (inspecting ? dx < 0 : flip)}
           style={{ ...at(p), width: house ? homeSpriteSize : undefined }}
@@ -132,7 +148,7 @@ export function WalkView({
         >
           {backdrop}
           <span style={perc(p, town)} />
-          {goal && <i style={perc(goal, town)} />}
+          {waypoint && <i style={perc(waypoint, town)} />}
           <b>
             <Icon name="target" size={14} /> {house ? 'Sơ đồ' : district || 'Bản đồ'}
           </b>

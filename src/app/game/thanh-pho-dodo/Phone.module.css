@@ -1,0 +1,122 @@
+button.launch.launch {
+  position: absolute; z-index: 4; top: calc(135px + env(safe-area-inset-top)); left: 18px;
+  display: flex; align-items: center; gap: 8px; max-width: min(224px, 50vw);
+  color: #fffbec; background: #184e46; border: 2px solid #ffda86; border-radius: 14px;
+  text-align: left; padding: 6px 12px 6px 7px; box-shadow: 0 3px 0 #3b211a9c;
+}
+.launch.launch[data-here=true] { background: #9a4123; }
+.launch span { min-width: 0; }
+.launch b, .launch small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.launch b { font-size: 14px; }
+.launch small { color: #ffe6ad; font-size: 12px; }
+.launch .callIcon { flex: none; display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; background: #ffdc88; color: #533020; }
+.launch i { width: 12px; height: 12px; border-radius: 50%; background: #f04d36; border: 2px solid #ffecb1; position: absolute; top: -3px; right: -3px; }
+.phone {
+  width: min(438px, 95vw); height: min(730px, 94dvh); max-width: 95vw; max-height: 94dvh;
+  padding: 0; margin: auto; color: #4b3022; background: #fff6df;
+  border: 4px solid #4c3022; border-radius: 30px; overflow: hidden;
+  box-shadow: 0 0 0 2px #efbf6e, 0 7px 0 #452618, 0 20px 60px #2414098a;
+  font: 550 14px/1.45 var(--dodo-font), 'Segoe UI', sans-serif;
+}
+.phone[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
+.phone::backdrop { background: #20132299; backdrop-filter: blur(3px); }
+.phone :is(p,h2,h3) { margin: 0; }
+.phone :is(button, input) { font: inherit; }
+.phone button { display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 700; }
+.phone button:focus-visible { outline: 3px solid #ee8f2d; outline-offset: -3px; }
+.phone button:disabled { opacity: .68; cursor: default; }
+.phone header { background: linear-gradient(125deg,#184637,#23655b); color: #fff6dc; padding: 13px 17px; display: flex; align-items: center; gap: 12px; }
+.phone header > div { flex: 1; }
+.phone header small { color: #ffe19b; font-size: 12px; }
+.phone header b { display: block; font-size: 21px; line-height: 1.2; }
+.phone header button { width: 34px; height: 34px; background: #fffaeb24; border-radius: 50%; }
+.scroll { padding: 13px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: thin; }
+.scroll > * { flex: none; }
+.phone nav { background: #fffdf4; border-top: 1px solid #dfc6a1; display: grid; grid-template-columns: repeat(4,1fr); }
+.phone nav button { color: #79533b; flex-direction: column; gap: 3px; padding: 10px 1px; font-size: 12px; }
+.phone nav button[aria-pressed=true] { color: #17574b; background: #dfefdb; box-shadow: inset 0 3px 0 #23644e; }
+.categories { display: flex; gap: 5px; flex-wrap: wrap; }
+.phone .categories button { border-radius: 18px; background: #f5e4be; color: #734426; padding: 7px 10px; font-size: 13px; }
+.phone .categories button[aria-pressed=true] { background: #66381f; color: #ffedc8; }
+.cover {
+  padding: 16px; color: #fffbeb; border-radius: 16px; display: grid; gap: 6px;
+  background: linear-gradient(95deg,#311c14ed,#4b280f9c 70%,#5b241643),url(/game/neighborhood.webp) center 55%/cover;
+}
+.cover small { font-size: 11px; color: #ffd48a; font-weight: 800; letter-spacing: 1px; }
+.cover b { max-width: 250px; font-size: 20px; line-height: 1.25; }
+.cover span { font-size: 12px; }
+.counter { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #674329; }
+.phone .card, .phone .log {
+  padding: 11px; gap: 10px; text-align: left; background: #fffdf5; border: 1px solid #e9cda1; box-shadow: 0 2px 0 #edd8ae;
+  border-radius: 14px; flex: none; min-width: 0; color: #482b1b; justify-content: flex-start;
+}
+.phone .card[data-active=true] { border-color: #327061; background: #e9f5dc; }
+.phone .card[data-done=true] { background: #f6edd8; }
+.phone .card:enabled:hover { border-color: #3d8266; }
+.portrait,.itemIcon { position: relative; width: 47px; height: 47px; border-radius: 50%; background: #fae3ae; display: grid; place-items: center; overflow: hidden; flex: none; font-size: 26px; }
+.portrait i { width: 60px; height: 60px; position: absolute; top: -1px; background: url(/game/dodo-residents.webp) no-repeat 0 0 / 800% 600%; }
+.card span:nth-child(2) { min-width: 0; flex: 1; }
+.card small,.card em,.heading small { display: block; font-size: 12px; color: #795037; font-style: normal; font-weight: 550; }
+.card em { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.card:disabled em { white-space: normal; }
+.card b { display: block; font-size: 15px; line-height: 1.35; margin: 2px 0; }
+.card strong { font-size: 12px; color: #235844; flex: none; }
+.heading { display: flex; align-items: center; gap: 11px; }
+.heading h2 { font-size: 20px; line-height: 1.25; }
+.prizes,.items,.controls,.words { display: flex; flex-wrap: wrap; gap: 7px; }
+.prizes b,.items span { background: #ffe4aa; color: #75481d; padding: 4px 10px; font-size: 13px; border-radius: 10px; }
+.prizes b:last-child { color: #983336; background: #fbe1d1; }
+.items small { width: 100%; color: #765434; }
+.items span { color: #305747; background: #dae9ca; }
+.intro { padding: 5px 0; }
+.meter { display: flex; gap: 4px; }
+.meter i { height: 6px; border-radius: 6px; flex: 1; background: #ecdbb7; }
+.meter i[data-active=true] { background: #e4a138; }
+.meter i[data-done=true] { background: #20674f; }
+.detail,.finish,.notice { border: 1px solid #dec39c; background: #fffdf4; border-radius: 15px; padding: 14px; }
+.detail,.finish,.challenge,.choices { display: grid; gap: 10px; }
+.detail small,.finish strong { color: #21644b; }
+.detail h3 { font-size: 17px; line-height: 1.35; }
+.phone :is(.detail,.notice,.finish) button {
+  color: #54361e; border: 1px solid #dbb780; border-radius: 11px; background: #fff5d9; min-height: 43px; padding: 8px 12px;
+}
+.phone .notice button { display: inline-flex; margin-top: 8px; margin-right: 4px; }
+.phone .detail .line { color: #155646; background: #edf5df; border-color: #c8dfb6; }
+.line svg { flex: none; }
+.phone .line span { font-size: 21px; font-weight: 600; }
+.phone .challenge .translate,.phone .subtle { padding: 4px; font-size: 13px; background: transparent; color: #795034; border: 0; text-decoration: underline; min-height: 30px; }
+.hint { color: #4e6049; font-size: 13px; }
+.error { color: #9c351b; font-size: 13px; }
+.sentence { background: #fff7e2; border-bottom: 2px dashed #dbb780; padding: 9px; min-height: 45px; font-size: 20px; text-align: center; }
+.words { justify-content: center; }
+.phone :is(.words,.choices) button { font-size: 17px; }
+.phone .words button:disabled { opacity: .32; }
+.controls button { flex: 1; }
+.phone .detail button.main,.phone .finish button.main { background: #1d604e; color: #fffbdf; border-color: #103c31; box-shadow: 0 2px 0 #103c31; }
+.phone .log { display: grid; gap: 3px; }
+.log span { font-size: 13px; font-weight: 500; color: #67563c; }
+.search { border: 1px solid #dbbc8b; border-radius: 14px; background: #fffdf5; padding: 10px 14px; min-width: 0; width: 100%; color: #472a16; }
+@media (max-width:740px),(max-height:540px) {
+  button.launch.launch { top: calc(108px + env(safe-area-inset-top)); left: 9px; max-width: 49vw; padding: 5px 8px; }
+  .launch b { font-size: 12px; }
+  .launch small { font-size: 11px; }
+  .launch .callIcon { width: 25px; height: 25px; }
+  .phone header { padding: 9px 13px; }
+  .phone header b { font-size: 17px; }
+  .phone nav button { padding: 6px 1px; }
+  .scroll { padding: 10px; }
+}
+@media (max-height:480px) {
+  .phone header small { display: none; }
+  .phone nav button { flex-direction: row; }
+  .phone nav svg { display: none; }
+}
+.phone .cats,.phone .keys { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.phone .cats button { flex-direction: column; padding: 0 0 5px; overflow: hidden; gap: 5px; }
+.cats svg { display: block; width: 100%; }
+.phone .cats button:hover { outline: 2px solid #257b52; }
+.lock { text-align: center; font-size: 27px; letter-spacing: 12px; padding: 5px; border-radius: 10px; color: #ffdf8d; background: #3d312c; }
+.cup { border: 3px solid #70462a; border-radius: 8px 8px 23px 23px; width: 82px; height: 96px; justify-self: center; display: flex; flex-direction: column-reverse; overflow: hidden; }
+.cup i { width: 100%; transition: height .18s ease; }
+@media (min-width:430px) { .phone .categories button { font-size:12px; padding:7px 8px; } }
+@media (max-width:429px) { .phone .categories { display:grid; grid-template-columns:repeat(3,1fr); } .phone .categories button { padding:7px 3px; } }

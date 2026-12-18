@@ -1,9 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
-import type { Phrase } from '../story';
-import { CashTray, Quantity } from './CashTray';
-import { bagFood, canBrowse, cost, goods, recipe, orderLine, sections, unitPrice } from './kitchen';
+import type { Phrase } from '../gameWords';
+import { CashTray } from './CashTray';
+import { bagFood, canBrowse, cost, goods, recipe, orderLine, sections } from './kitchen';
 import { HuntShelf } from './HuntShelf';
 import { MarketShop, shoppingNeeds } from './MarketShop';
 import { MarketFloor } from './MarketFloor';
@@ -15,14 +15,11 @@ import m from './Market.module.css';
 
 type Props = {
   commands: (game: Game) => import('./model').Command[];
-  leave?: () => void;
+  leave: () => void;
   g: Game;
   after?: Game;
   elapsed: number;
   correct: boolean;
-  practice: boolean;
-  trial: boolean;
-  tryTask?: (task: NonNullable<Game['marketTask']>) => void;
   paused: boolean;
   muted: boolean;
   playing: boolean;
@@ -32,7 +29,6 @@ type Props = {
   toggleSound: () => void;
   back: () => void;
   city: () => void;
-  admin: ReactNode;
   warnings: ReactNode;
 };
 
@@ -62,9 +58,6 @@ export function Market({
   after,
   elapsed,
   correct,
-  practice,
-  trial,
-  tryTask,
   paused,
   muted,
   playing,
@@ -74,11 +67,9 @@ export function Market({
   toggleSound,
   back,
   city,
-  admin,
   warnings,
 }: Props) {
   const [listOpen, setListOpen] = useState(true);
-  const [adminOpen, setAdminOpen] = useState(false);
   const [dish, select] = useState(g.recipe);
   const free = canBrowse(g);
   const needs = free ? shoppingNeeds(g, dish) : {};
@@ -91,17 +82,15 @@ export function Market({
   const actions = s ? [] : commands(g);
   const shopping = actions.find((c) => c.key === 'shop');
   const tasks = actions.filter((c) => c.key.startsWith('hunt:'));
-  const aisle = !!s?.id.startsWith('aisle-') || s?.id === 'dodo-checkout';
-  const picking = !!s?.id.startsWith('pick-');
+  const aisle = s?.id === 'dodo-checkout';
   const qty = s?.effect === 'cart';
   const hunting = s?.type === 'hunt';
-  const shelf = hunting ? browsing : qty && (g.marketTask || leave) ? s.shelf : undefined;
+  const shelf = hunting ? browsing : qty ? s.shelf : undefined;
   const checkout = !!g.bill || s?.effect === 'checkout';
-  const asking = !!s?.id.startsWith('ask-');
   const keys = Object.keys(g.list);
   const done = keys.filter((k) => g.cart[k] === g.list[k]).length;
   const help = a.hint || a.misses >= 2;
-  const listen = !!leave && !!g.marketTask && !!g.dodoStudy && g.dodoStudy.mode !== 'read' && !muted && !help;
+  const listen = !!g.marketTask && !!g.dodoStudy && g.dodoStudy.mode !== 'read' && !muted && !help;
   const target = s?.value || keys.find((k) => !g.cart[k]);
   const learned = paid
     ? Object.keys(g.words).filter(
@@ -120,8 +109,8 @@ export function Market({
   const remaining = s ? limit(g, s) - elapsed : 0;
   useEffect(() => {
     if (!hunting && !qty) setBrowsing(undefined);
-    if (aisle || asking || hunting) window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [s?.id, aisle, asking, hunting, qty]);
+    if (aisle || hunting) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [s?.id, aisle, hunting, qty]);
   useEffect(() => {
     // Keep the rack open after adding an item only while there is more to find here.
     if (qty && g.marketTask && s.shelf !== undefined) {
@@ -135,7 +124,7 @@ export function Market({
   }, [qty, s, g.marketTask, g.cart, g.list]);
   const talk = () => {
     if (busy) return;
-    if (leave && hunting && s && help)
+    if (hunting && s && help)
       say(word(s.answer + '在' + sections[goods[s.answer].section].split('|')[0] + '。'));
     else if (s) say(s.prompt);
     else say(word(paid ? '欢迎下次光临！|Hẹn gặp lại!' : '欢迎光临！|Xin chào quý khách!'));
@@ -191,24 +180,11 @@ export function Market({
               <Icon name="menu" />
             </button>
           </div>
-          {((!!leave && !!s) || trial || !!admin) && (
+          {s && (
             <div className={m.mode}>
-              {leave && s && (
-                <button type="button" disabled={busy} onClick={leave}>
-                  Tạm ngừng
-                </button>
-              )}
-              {trial && (
-                <button type="button" onClick={back}>
-                  Chơi thử · Thoát
-                </button>
-              )}
-              {admin && (
-                <button type="button" onClick={() => setAdminOpen(!adminOpen)} aria-expanded={adminOpen}>
-                  Admin
-                </button>
-              )}
-              {adminOpen && admin}
+              <button type="button" disabled={busy} onClick={leave}>
+                Tạm ngừng
+              </button>
             </div>
           )}
         </header>
@@ -245,7 +221,7 @@ export function Market({
                   ? 'Thu ngân'
                   : hunting
                     ? '购物清单 · ' + done + '/' + keys.length
-                    : picking || qty
+                    : qty
                       ? sections[s?.shelf ?? 0].replace('|', ' · ')
                       : 'Nhân viên siêu thị'}
               </div>
@@ -304,12 +280,10 @@ export function Market({
                       {!hunting && !(g.marketTask && qty) && <p>{s.prompt.vi}</p>}
                     </div>}
                     <div className={m.toolsMini}>
-                      {!practice && (
-                        <b>
-                          <Icon name="clock" size={15} />
-                          {timeLeft(remaining)}
-                        </b>
-                      )}
+                      <b>
+                        <Icon name="clock" size={15} />
+                        {timeLeft(remaining)}
+                      </b>
                       <button
                         type="button"
                         disabled={busy || help}
@@ -320,17 +294,15 @@ export function Market({
                       </button>
                     </div>
                   </div>
-                  {asking && <p className={m.tip}>{s.clue || 'Hỏi nhân viên về món cần mua.'}</p>}
                   {hunting && <p className={m.tip}>Chạm biển quầy để mở kệ. Lấy món nào trước cũng được.</p>}
                   {aisle && (
                     <p className={m.tip}>
                       Chạm biển quầy hoặc giữ cần để đi. Dùng phím mũi tên hoặc WASD và nhấn E để tương tác.
                     </p>
                   )}
-                  {picking && <p className={m.tip}>Chạm vào mặt hàng trên kệ.</p>}
                   {help && (
                     <p className={m.tip}>
-                      {!asking && s.clue} Gợi ý · <b lang="zh-CN">{s.answer}</b>
+                      {s.clue} Gợi ý · <b lang="zh-CN">{s.answer}</b>
                       {hunting &&
                         ' · ' +
                           shoppingWords[s.answer].vi +
@@ -342,35 +314,6 @@ export function Market({
                     <p className={m.error} role="alert">
                       {g.feedback}
                     </p>
-                  )}
-                  {picking && (
-                    <div className={m.shelves} data-dense={s.choices.length > 8}>
-                      {s.choices.map((c) => (
-                        <button
-                          type="button"
-                          key={c.text}
-                          data-choice
-                          disabled={busy}
-                          onClick={() => answer(c.text)}
-                          data-guide={help && s.answer === c.text}
-                        >
-                          <Product name={c.text} />
-                          <b lang="zh-CN">{c.text}</b>
-                          <small>{money(unitPrice(c.text, g))}</small>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  {qty && !g.marketTask && !leave && (
-                    <div className={m.controls}>
-                      <Quantity
-                        item={s.value!}
-                        price={unitPrice(s.value!, g)}
-                        max={s.choices.length}
-                        disabled={busy}
-                        send={answer}
-                      />
-                    </div>
                   )}
                   {g.bill && (
                     <div className={m.controls}>
@@ -399,29 +342,13 @@ export function Market({
                   )}
                 </>
               )}
-              {trial && tryTask && ((asking && !g.marketTask) || paid) && (
-                <div className={m.tryTasks}>
-                  <button type="button" disabled={busy} onClick={() => tryTask('fruit')}>
-                    Tìm 3 loại quả
-                  </button>
-                  <button type="button" disabled={busy} onClick={() => tryTask('mixed')}>
-                    Mua ở 4 quầy
-                  </button>
-                </div>
-              )}
             </div>
           )}
           {s && (
             <div className={m.clock} data-over={seconds >= 600}>
               <Icon name="clock" />
-              {practice ? (
-                'Không tính giờ'
-              ) : (
-                <>
-                  <span>Thời gian mua sắm</span>
-                  {seconds >= 600 ? '+' + timeLeft(seconds - 600) : timeLeft(600 - seconds)}
-                </>
-              )}
+              <span>Thời gian mua sắm</span>
+              {seconds >= 600 ? '+' + timeLeft(seconds - 600) : timeLeft(600 - seconds)}
             </div>
           )}
           {keys.length > 0 && (
@@ -522,17 +449,13 @@ export function Market({
             busy={busy}
             help={help}
             say={say}
-            timer={practice ? '' : timeLeft(remaining)}
+            timer={timeLeft(remaining)}
             choose={answer}
             close={() => setBrowsing(undefined)}
-            cancelItem={
-              leave
-                ? () => {
-                    setBrowsing(undefined);
-                    send('@shelf');
-                  }
-                : undefined
-            }
+            cancelItem={() => {
+              setBrowsing(undefined);
+              send('@shelf');
+            }}
             feedback={after?.feedback}
             error={busy ? !correct : !!a.misses}
           />

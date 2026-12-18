@@ -30,12 +30,3 @@ export const actions = {
 
 export type Action = keyof typeof actions;
 export type Place = 'bedroom' | 'bathroom' | 'kitchen' | 'office' | 'cafe' | 'market' | 'living' | 'tea' | 'restaurant' | 'store';
-
-export function shuffled<T>(items: readonly T[]): T[] {
-  const choices = [...items];
-  for (let i = choices.length - 1; i > 0; i--) {
-    const other = Math.floor(Math.random() * (i + 1));
-    [choices[i], choices[other]] = [choices[other], choices[i]];
-  }
-  return choices;
-}

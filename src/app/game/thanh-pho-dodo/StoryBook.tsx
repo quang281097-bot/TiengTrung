@@ -7,6 +7,8 @@ import { promotion } from './cityGame';
 import { memories, pages, promise, questions, thanks, type QuestionId } from './storyPages';
 import type { StoryView } from './windowStory';
 import { spritePosition } from './residents';
+import { RecallExercise } from '../life/RecallExercise';
+import { shuffled } from '../life/recall';
 import s from './StoryBook.module.css';
 
 type Voice = { say: (phrase: Phrase) => void };
@@ -58,32 +60,30 @@ export function Keepsake({ g, id }: { g: Game; id: number }) {
 export function StoryQuiz({ g, quiz, say, send, muted }: Player & { quiz: QuestionId }) {
   const [show, setShow] = useState(false);
   const q = questions[quiz];
-  const misses = g.dodoStory!.mistakes;
-  const help = show || misses >= 2;
+  const { claimed, recall, mistakes } = g.dodoStory!;
+  const answer = (text: string) => send(['dodo', 'story', 'answer', claimed + 1, quiz, text].join(':'));
+  if (recall) return <RecallExercise line={q.prompt} hint={q.hint} say={say} submit={answer} />;
+  const choices = shuffled(q.choices, g.day + claimed * 31 + mistakes);
   const listen = !muted && !!g.dodoStudy && g.dodoStudy.mode !== 'read';
   return (
     <div className={s.quiz}>
       {quiz === 'profit' && <b>Hóa đơn số 1 · {g.business.menu} · {g.business.staff}</b>}
-      <Spoken line={q.prompt} say={say} hide={!help} listen={listen && !help} />
+      <Spoken line={q.prompt} say={say} hide={!show} listen={listen && !show} />
       <div className={s.ask}>
         <b>{q.task}</b>
-        {misses < 2 && <button type="button" aria-pressed={help} onClick={() => setShow(!show)}>
-          {help ? 'Ẩn gợi ý' : listen ? 'Xem chữ và nghĩa' : 'Xem nghĩa'}
-        </button>}
+        <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>
+          {show ? 'Ẩn gợi ý' : listen ? 'Xem chữ và nghĩa' : 'Xem nghĩa'}
+        </button>
       </div>
       <div className={s.answers}>
-        {q.choices.map((choice, i) => (
-          <button type="button" key={choice.text} data-guide={misses >= 2 && i === q.correct}
-            onClick={() => {
-              send(['dodo', 'story', 'answer', g.dodoStory!.claimed + 1, quiz, choice.text].join(':'));
-            }}>
+        {choices.map(choice => (
+          <button type="button" key={choice.text} onClick={() => answer(choice.text)}>
             {quiz === 'flower' && <Flower name={choice.text} />}
             <strong lang="zh-CN">{choice.text}</strong>
-            {(help || quiz === 'profit' || quiz === 'flower' || quiz === 'confirm') && <small>{choice.vi}</small>}
+            {(show || quiz === 'profit' || quiz === 'flower' || quiz === 'confirm') && <small>{choice.vi}</small>}
           </button>
         ))}
       </div>
-      {misses > 0 && <p role="status">{misses > 1 || quiz === 'profit' ? q.hint : 'Chưa đúng. Nghe lại và thử lần nữa nhé!'}</p>}
     </div>
   );
 }
@@ -192,10 +192,10 @@ export function StoryPanel({ g, story, say, send, talking, act, meet, guide, dai
           <button type="button" onClick={daily}>Xem nhiệm vụ hằng ngày <Icon name="arrow-right" /></button>
         </> : active ? !quiz && next?.target && (
           <button type="button" onClick={() => guide(next.target)}>
-            <Icon name="target" />{next.target === 'bike' ? 'Chọn xe đạp' : 'Chỉ đường'} · {found}/3
+            <Icon name="target" />{next.target === 'bike' ? 'Chọn xe đạp' : 'Xem trên bản đồ'} · {found}/3
           </button>
         ) : !talking ? <button type="button" onClick={meet}>
-          {ready ? 'Gặp Dodo nhận thưởng' : 'Đến gặp Dodo'} <Icon name="arrow-right" />
+          Tìm Dodo trên bản đồ <Icon name="target" />
         </button> : (
           <button type="button" onClick={() => act(ready ? 'claim' : 'accept')}>
             {ready ? 'Nhận thưởng' : 'Nhận nhiệm vụ'} <Icon name={ready ? 'star' : 'book'} />

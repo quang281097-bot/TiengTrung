@@ -184,6 +184,40 @@ button.tracker.tracker {
   box-shadow: 0 2px #173f37;
 }
 .board button:focus-visible { outline: 3px solid #e9962b; outline-offset: 1px; }
+.board button.phoneLink {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 6px;
+  background: #e3efdb;
+  color: #205843;
+  font-size: 13px;
+  font-weight: 700;
+}
+.xp, .practiceTask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #275841;
+  padding: 12px 15px 0;
+  font-size: 13px;
+}
+.xp progress {
+  min-width: 24px;
+  flex: 1;
+  height: 10px;
+  accent-color: #227852;
+}
+.practiceTask button {
+  padding: 9px 12px;
+  color: #fff8dc;
+  background: #205a48;
+  border-radius: 10px;
+  font-weight: 700;
+}
 .tabs {
   display: grid;
   grid-template-columns: repeat(3,1fr);

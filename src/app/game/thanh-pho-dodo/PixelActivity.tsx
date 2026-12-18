@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
-import type { Phrase } from '../story';
+import type { Phrase } from '../gameWords';
 import { Interaction } from './Interaction';
 import { DistrictArt } from './DistrictArt';
 import { doors, inDistrict } from './districts';

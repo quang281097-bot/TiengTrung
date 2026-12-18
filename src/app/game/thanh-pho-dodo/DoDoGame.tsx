@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { QuestId } from '../life/model';
-import type { Phrase } from '../story';
+import type { Phrase } from '../gameWords';
 import { City } from '../life/City';
 import { House } from '../life/House';
 import { Market } from '../life/Market';
@@ -11,16 +11,14 @@ import { foyer, homeRooms } from '../life/homeMotion';
 import { useGameSession } from '../life/useGameSession';
 import shared from '../life/Campaign.module.css';
 import { CityMenu } from './CityMenu';
-import { cityCommands, playCity, restartCity, resumeCity, startCity } from './cityGame';
+import { cityCommands, restartCity } from './cityGame';
 import { PixelActivity } from './PixelActivity';
 import s from './Pixel.module.css';
 
 export default function DoDoGame({ player }: { player: string }) {
-  const session = useGameSession({
-    player, gameId: 'dodo', create: startCity, advance: playCity, restore: resumeCity,
-  });
+  const session = useGameSession(player);
   const {
-    saved, g, visible, menu, panel, setPanel, view, setView, step, hidden, animation,
+    g, visible, menu, panel, setPanel, view, setView, step, hidden, animation,
     elapsed, muted, activeKey, toggleSound, stop, say, sync, warnings, conflict,
     line, open, restart, back, show, send,
   } = session;
@@ -40,7 +38,7 @@ export default function DoDoGame({ player }: { player: string }) {
   const [pin, setPin] = useState<'story' | QuestId>('story');
   const speak = (p: Phrase) => muted ? toggleSound(p) : say(p);
   const toggle = () => toggleSound(!menu && !animation ? line : undefined);
-  const paused = hidden || !!panel;
+  const paused = hidden || !!panel || !!session.recall;
   const common = { g: visible, muted, say: speak, warnings, send, paused };
 
   if (conflict) return <div className={s.conflict}>{conflict}</div>;
@@ -49,7 +47,7 @@ export default function DoDoGame({ player }: { player: string }) {
       <CityMenu
         winter={winter}
         toggleWinter={toggleWinter}
-        game={saved}
+        game={g}
         sync={sync}
         warnings={warnings}
         muted={muted}
@@ -57,11 +55,11 @@ export default function DoDoGame({ player }: { player: string }) {
         restart={() => {
           setPin('story');
           position.current = foyer;
-          restart(restartCity(saved), 'map');
+          restart(restartCity(g), 'map');
         }}
         play={(initial) => {
-          position.current = saved.day > 1 && saved.time < 420 ? homeRooms.bedroom : foyer;
-          open(undefined, initial);
+          position.current = g.day > 1 && g.time < 420 ? homeRooms.bedroom : foyer;
+          open(initial);
         }}
       />
     );
@@ -115,16 +113,13 @@ export default function DoDoGame({ player }: { player: string }) {
           after={animation && g}
           correct={!!animation?.correct}
           elapsed={animation?.elapsed ?? elapsed}
-          trial={false}
           commands={cityCommands}
           leave={() => send('@leave')}
-          practice={false}
           playing={!!activeKey}
           show={show}
           toggleSound={toggle}
           back={back}
           city={() => setView('map')}
-          admin={null}
         />
       );
     }
@@ -145,6 +140,7 @@ export default function DoDoGame({ player }: { player: string }) {
   return (
     <>
       {renderWorld()}
+      {session.recall}
       {panel && panel !== 'Khám phá' && (
         <div className={shared.game + ' ' + s.tools}>
           <Drawer g={g} panel={panel} playerName="Tiểu Tuyết" say={speak} muted={muted}

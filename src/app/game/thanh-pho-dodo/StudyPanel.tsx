@@ -4,9 +4,11 @@ import { MusicContext } from '../MusicControl';
 import { usePronunciationRecording } from '../../../lib/usePronunciationRecording';
 import type { Phrase } from '../gameWords';
 import { goods, orderLine, quantities } from '../life/kitchen';
-import { pick, word, type Game } from '../life/model';
+import { word, type Game } from '../life/model';
 import { Product } from '../life/Product';
-import { duePages, mistakes, modes, type Study } from './cityStudy';
+import { basketRecall, duePages, mistakes, modes, type Study } from './cityStudy';
+import { RecallExercise } from '../life/RecallExercise';
+import { shuffled } from '../life/recall';
 import { fruitCount, fruitNames, shoppingRequest } from './fruitOrder';
 import { practiceCards } from './practiceCards';
 import { pages } from './storyPages';
@@ -15,16 +17,6 @@ import s from './Study.module.css';
 type Voice = { say: (line: Phrase) => void; muted: boolean };
 type Props = Voice & { g: Game; send: (key: string) => void };
 type Round = Voice & { state: Study; act: (command: string) => void };
-
-function shuffled<T>(values: T[], seed: number) {
-  const random = { seed };
-  const copy = [...values];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = pick(random, i + 1);
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
 
 function Prompt({ line, state, muted, say, act }: Round & { line: Phrase }) {
   const [stage, setStage] = useState(0);
@@ -100,6 +92,8 @@ function Dialogue(props: Round & { rev: number }) {
   const q = practiceCards[c.id - 1][c.variant];
   const [choices] = useState(() => shuffled(q.choices, props.rev));
   const assemble = state.mode === 'speak';
+  if (state.pages[c.id]?.recall) return <RecallExercise line={q.reply} hint={q.tip} say={say}
+    submit={input => act('answer:' + input)} />;
   return <>
     <h3>{c.id} · {pages[c.id - 1].title}</h3>
     {c.done ? <>
@@ -114,7 +108,7 @@ function Dialogue(props: Round & { rev: number }) {
       {assemble ? <Assemble parts={q.parts} submit={answer => act('answer:' + answer)} />
         : choices.map(choice => <button key={choice.text} type="button" lang="zh-CN"
           onClick={() => act('answer:' + choice.text)}>{choice.text}</button>)}
-      {c.wrong && <p role="status" className={s.tip}>Thử lại nhé. {q.tip}</p>}
+      {c.wrong && assemble && <p role="status" className={s.tip}>Thử lại nhé. {q.tip}</p>}
     </>}
   </>;
 }
@@ -129,6 +123,8 @@ function TrialBasket(props: Round) {
   const [rack] = useState(() => shuffled(fruitNames, state.seed));
   const [request, setRequest] = useState('');
   const listen = state.mode !== 'read' && !muted;
+  if (b.recall) return <RecallExercise line={basketRecall(b)} hint={b.feedback} say={say}
+    submit={input => act('answer:' + input)} />;
   if (!pending.length) return <>
     <h3>Đã đủ {fruitCount} loại quả</h3>
     <p>Tự làm đúng ngay {b.first}/{fruitCount} món. Giỏ luyện tập không trừ tiền hoặc thời gian.</p>
@@ -177,7 +173,8 @@ export function StudyPanel({ g, send, say, muted }: Props) {
   return <section className={s.panel}>
     {active ? <>
       <button type="button" onClick={() => act('back')}><Icon name="arrow-left" size={15} /> Chọn bài khác</button>
-      {state.card ? <Dialogue key={state.card.id + '-' + state.card.variant} rev={g.rev} state={state} say={say} muted={muted} act={act} />
+      {state.card ? <Dialogue key={[state.card.id, state.card.variant, !!state.pages[state.card.id]?.recall].join('-')}
+          rev={g.rev} state={state} say={say} muted={muted} act={act} />
         : <TrialBasket key={state.seed} state={state} say={say} muted={muted} act={act} />}
     </> : <>
       <h3>Học cùng Dodo</h3>
@@ -195,7 +192,7 @@ export function StudyPanel({ g, send, say, muted }: Props) {
       <button className={s.primary} type="button" onClick={() => act('basket')}>
         <Product name="樱桃" /> Giỏ luyện {fruitCount} món <Icon name="arrow-right" size={16} />
       </button>
-      <small>Luyện miễn phí từ cấp 1. Giữ nguyên tiền, XP, kho đồ và giờ trong game.</small>
+      <small>Luyện miễn phí từ cấp 1. Nhận nhiệm vụ Hội thoại hoặc Giỏ quả trong mục Hằng ngày trước khi luyện để kiếm thêm XP.</small>
       <h3>10 tình huống giao tiếp</h3>
       <div className={s.topics}>
         {pages.map((p, i) => <button key={p.title} type="button" onClick={() => act('open:' + (i + 1))}>

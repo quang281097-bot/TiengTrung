@@ -143,3 +143,17 @@ export function walkableArea(
   return { bounds, onPath, pavement, slide, routeTo };
 }
 export type WalkArea = ReturnType<typeof walkableArea>;
+
+// Only expose drawing data to the atlas. The walking controller owns its own route.
+export function mapPreview(area: WalkArea, start: Point, destination: Point) {
+  const route = area.routeTo(start, destination);
+  const points = route.length ? [start, ...route].map(p => p.x + ',' + p.y).join(' ') : '';
+  const first = route.find(p => distance(start, p) > 12);
+  if (!first) return { points, direction: '' };
+  const dx = first.x - start.x;
+  const dy = first.y - start.y;
+  const direction = Math.abs(dx) >= Math.abs(dy)
+    ? dx < 0 ? 'sang trái' : 'sang phải'
+    : dy < 0 ? 'lên trên' : 'xuống dưới';
+  return { points, direction };
+}

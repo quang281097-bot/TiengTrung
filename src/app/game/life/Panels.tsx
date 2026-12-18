@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
-import type { Phrase } from '../story';
+import type { Phrase } from '../gameWords';
 import { jobs } from './career';
 import { bagFood, cost, goods, orderLine } from './kitchen';
 import { level, levels, money, skill, titles, word, type Counts, type Game } from './model';
@@ -158,7 +158,7 @@ export function Incidents({ g }: { g: Game }) {
     </>
   );
 }
-export function Drawer({ g, panel, close, say, children, playerName = 'Nhất Tuyết', muted }: { panel: Panel; children?: ReactNode; close: () => void; playerName?: string; muted?: boolean } & Omit<Props, 'send'>) {
+export function Drawer({ g, panel, close, say, children, playerName = 'Tiểu Tuyết', muted }: { panel: Panel; children?: ReactNode; close: () => void; playerName?: string; muted?: boolean } & Omit<Props, 'send'>) {
   const [filter, setFilter] = useState(g.report ? 'Cần ôn' : 'Tất cả');
   const b = g.business;
   const terms = Object.values(g.words)

@@ -47,7 +47,7 @@ test('Reject empty, oversized and invalid note data', async () => {
   assert.equal((await request('DELETE', sessionId, { id: 'bad' })).status, 400);
 });
 
-test('Notes, counts and logout are isolated between two logins of one learner', {
+test('Existing notes survive logout, follow the account and remain private between learners', {
   skip: !process.env.DATABASE_URL && 'Set DATABASE_URL to run the PostgreSQL test',
 }, async () => {
   const client = new Client({ connectionString: process.env.DATABASE_URL });
@@ -55,39 +55,53 @@ test('Notes, counts and logout are isolated between two logins of one learner', 
   try {
     await client.query('BEGIN');
     await client.query('SET LOCAL search_path TO pg_temp');
-    await client.query('CREATE TEMP TABLE phien_dang_nhap (id uuid PRIMARY KEY)');
+    await client.query('CREATE TEMP TABLE nguoi_dung (id uuid PRIMARY KEY)');
+    await client.query('CREATE TEMP TABLE phien_dang_nhap (id uuid PRIMARY KEY, user_id uuid REFERENCES nguoi_dung)');
     const sql = fs.readFileSync(require.resolve('../database/migrations/2026-12-17-session-notes.sql'), 'utf8');
     await client.query(sql.replace('CREATE TABLE', 'CREATE TEMP TABLE'));
-    const [one, two] = [randomUUID(), randomUUID()];
-    await client.query('INSERT INTO phien_dang_nhap (id) VALUES ($1), ($2)', [one, two]);
+    const [one, two, three, owner, other] = Array.from({ length: 5 }, () => randomUUID());
+    await client.query('INSERT INTO nguoi_dung VALUES ($1), ($2)', [owner, other]);
+    await client.query('INSERT INTO phien_dang_nhap VALUES ($1,$4), ($2,$4), ($3,$5)', [one, two, three, owner, other]);
+    const old = await client.query(
+      "INSERT INTO ghi_chu_phien(session_id, content) VALUES ($1,'旧'),($2,'旧'),($3,'别的') RETURNING id, updated_at", [one, two, three],
+    );
+    const migration = fs.readFileSync(require.resolve('../database/migrations/2026-12-18-account-notes.sql'), 'utf8')
+      .replace(/^BEGIN;/, '').replace(/COMMIT;\s*$/, '');
+    await client.query(migration);
+    await client.query(migration);
     db.getPool = () => client;
-    const id = randomUUID();
     let sessionId = one;
-    auth.getSessionUser = async () => ({ id, sessionId });
+    auth.getSessionUser = async () => ({ id: sessionId === three ? other : owner, sessionId });
     const count = async () => (await (await request('GET', sessionId, undefined, '?count')).json()).count;
 
-    assert.equal(await count(), 0);
-    const saved = await request('POST', one, { content: '  你好\nxin chào  ', sessionId: two });
+    assert.equal(await count(), 2);
+    const previous = (await (await request('GET', one)).json()).notes;
+    for (const row of old.rows.slice(0, 2)) {
+      assert.deepEqual(previous.find(note => note.id === row.id),
+        { id: row.id, content: '旧', updatedAt: row.updated_at.toISOString() });
+    }
+    const saved = await request('POST', one, { content: '  你好\nxin chào  ', userId: other, sessionId: three });
     assert.equal(saved.status, 201);
     assert.match(saved.headers.get('cache-control'), /no-store/);
     const { note } = await saved.json();
     assert.equal(note.content, '你好\nxin chào');
-    assert.equal(await count(), 1);
+    assert.equal(await count(), 3);
     const edit = { id: note.id, content: '你好 nǐ hǎo' };
     assert.equal((await request('PATCH', one, edit)).status, 200);
-    assert.equal((await (await request('GET', one)).json()).notes[0].content, edit.content);
-
-    sessionId = two;
-    assert.equal(await count(), 0);
-    assert.deepEqual((await (await request('GET', two)).json()).notes, []);
-    assert.equal((await request('PATCH', two, edit)).status, 404);
-    assert.equal((await request('DELETE', two, edit)).status, 404);
-    const other = await request('POST', two, { content: '再见' });
     await client.query('DELETE FROM phien_dang_nhap WHERE id = $1', [one]);
-    assert.equal((await client.query('SELECT id FROM ghi_chu_phien')).rowCount, 1);
+    sessionId = two;
+    assert.equal(await count(), 3);
+    assert.equal((await request('GET', one)).status, 403);
+    const notes = (await (await request('GET', two)).json()).notes;
+    assert.equal(notes.find(n => n.id === note.id).content, edit.content);
+    sessionId = three;
     assert.equal(await count(), 1);
-    assert.equal((await request('DELETE', two, (await other.json()).note)).status, 200);
-    assert.equal(await count(), 0);
+    assert.equal((await (await request('GET', three)).json()).notes[0].content, '别的');
+    assert.equal((await request('PATCH', three, edit)).status, 404);
+    assert.equal((await request('DELETE', three, edit)).status, 404);
+    sessionId = two;
+    assert.equal((await request('DELETE', two, edit)).status, 200);
+    assert.equal(await count(), 2);
   } finally {
     await client.query('ROLLBACK');
     await client.end();

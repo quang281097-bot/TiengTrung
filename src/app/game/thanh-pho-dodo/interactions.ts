@@ -8,6 +8,7 @@ import { checkoutSign, cost, eat, goods, orderLine, quantities, recipe, sections
 import { finishShift, shiftTime } from '../life/career';
 import { customerName, menuItems, tipSeconds } from '../life/counter';
 import { itemDescription, shoppingRequest } from './fruitOrder';
+import { finishRecall, needsRecall, requireRecall } from '../life/recall';
 
 type Interaction = 'breakfast' | 'cook' | 'basket' | 'quantity' | 'checkout' | 'cash' | 'refund'
   | 'customer' | 'apology' | 'register' | 'review' | 'exam';
@@ -220,6 +221,7 @@ export function interact(g: Game, key: string, elapsed: number) {
     g.feedback = '';
     return true;
   }
+  if (needsRecall(g, s)) return finishRecall(g, s, key);
   if (key === '@checkpoint' || key === '@hint' || key === '@clear' || key.startsWith('@bill')) {
     if (key === '@checkpoint' && elapsed <= Math.max(a.elapsed, a.checkpoint)) return false;
     if (key === '@hint') a.hint = true;
@@ -247,6 +249,8 @@ export function interact(g: Game, key: string, elapsed: number) {
     kind === 'basket' ? !!g.list[key] : s.free || s.answer === key;
   if (!valid || timeout) {
     miss(g, s, key, elapsed);
+    // An exam already fails on the first error. Cash trays have no answer list.
+    if (!timeout && kind !== 'exam' && s.choices.length > 1) requireRecall(g, s);
     if (kind === 'basket' && choice) g.feedback = choice.text + ' · ' + choice.vi + ' · Thử tìm ' + s.value + ' nhé!';
     if (kind === 'quantity' && choice) g.feedback = s.answer + '，不是' + key + '。 ' + s.prompt.vi;
     if (kind === 'cash') g.feedback = 'Chưa đủ tiền.';

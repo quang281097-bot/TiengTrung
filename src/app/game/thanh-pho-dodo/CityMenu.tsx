@@ -44,8 +44,8 @@ export function CityMenu({ winter, toggleWinter, game: g, sync, muted, toggle, p
   return (
     <main className={s.city} data-winter={winter}>
       {winter && <Snowfall />}
-      <Link className={s.back} href="/game">
-        <Icon name="arrow-left" size={18} /> Chọn game
+      <Link className={s.back} href="/">
+        <Icon name="arrow-left" size={18} /> Trang chủ
       </Link>
       <div className={s.controls}>
         <button type="button" onClick={toggle} aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'}>

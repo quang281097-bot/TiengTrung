@@ -42,7 +42,7 @@ export const learner = {
 
 export const todayLabel = 'Thứ Hai, 23/11/2026';
 
-const gameNav: NavLink = { id: 'game', label: 'Game', href: '/game', icon: 'gamepad' };
+const gameNav: NavLink = { id: 'game', label: 'Game', href: '/game/thanh-pho-dodo', icon: 'gamepad' };
 
 export const primaryNav: NavLink[] = [
   { id: 'home', label: 'Trang chủ', href: '/', icon: 'home' },

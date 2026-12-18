@@ -1,103 +1,16 @@
-# Trò chơi tiếng Trung
+# Thành phố DoDo
 
-Mở [màn hình chọn trò chơi](chon-game.webp) tại `/game`. Nút **Chọn game** trong menu của từng trò chơi đưa bạn trở lại đây.
+Chọn **Game** để mở [Thành phố DoDo](/game/thanh-pho-dodo). Nút **Trang chủ** đưa bạn về trang học tiếng Trung.
 
-| Trò chơi | Đường dẫn | Khóa lưu trên thiết bị |
-|---|---|---|
-| Thành phố DoDo · 多多城 | `/game/thanh-pho-dodo` | `dodo-city:v1:<player>` |
-| Cuộc đời tiếng Trung của tôi · 我的中文人生 | `/game/cuoc-doi-tieng-trung` | `chinese-life:v1:<player>` |
+## Tiến độ và đồng bộ
 
-Mỗi trò chơi lưu ngày, tiền, cấp độ và nhiệm vụ riêng. Hồ sơ cũ vẫn nằm trong **Cuộc đời tiếng Trung của tôi**, cùng với 20 màn luyện tập và bản **Một ngày của Nhất Tuyết**. Khách dùng mã `guest`. Người đã đăng nhập có [bản lưu riêng cho từng game trên máy chủ](../database/DATABASE.md).
+Khách lưu tiến độ trên trình duyệt. Khi đăng nhập, bạn có thể tiếp tục chơi trên thiết bị khác. Nếu có hai bản lưu khác nhau, hãy kiểm tra ngày, địa điểm và XP trước khi chọn bản cần giữ.
 
-## Kiến trúc
-
-Mỗi trang lấy mã người chơi từ phiên Next.js. `Campaign.tsx` và `JourneyPanels.tsx` quản lý riêng hành trình 20 màn, chế độ quản trị và bản một ngày. Thành phố DoDo mở `DoDoGame.tsx`, lấy thao tác từ `cityCommands` và xử lý chúng bằng `playCity`. Các hoạt động trong `interactions.ts` chỉ giữ một tương tác đang diễn ra. Hai game dùng chung đồng hồ, âm thanh, đồng bộ, từ vựng, hình ảnh, ví tiền và các thành phần giao diện như kệ hàng. Bộ kiểm thử kiểm tra cả các mô-đun được nạp khi mở DoDo để phát hiện việc vô tình gọi lại kịch bản cũ.
-
-Luật chơi nằm trong các mô-đun TypeScript độc lập với trình duyệt. Mỗi thao tác tạo một trạng thái mới. Hàm xử lý kiểm tra màn hiện tại, lượt, điều kiện mở khóa, tiền và nguyên liệu trước khi ghi thay đổi. Giao diện lưu trạng thái mới ngay cả khi hoạt ảnh chưa kết thúc. Khi phát âm, xem sổ tay, tạm dừng hoặc chuyển cảnh, đồng hồ câu hỏi dừng. Bản lưu localStorage có phiên bản và khóa riêng cho mỗi người dùng trên thiết bị. Chế độ kiểm tra của quản trị viên dùng bản sao trong bộ nhớ.
-
-## Luồng chơi
-
-```mermaid
-flowchart TD
-  Lobby[Chọn trò chơi] --> Story[Cuộc đời tiếng Trung của tôi]
-  Story --> Menu
-  Story --> Classic[Một ngày của Nhất Tuyết]
-  Lobby --> DoDo[Thành phố DoDo]
-  DoDo --> City[Tự đi trong thành phố]
-  DoDo --> House[Đi lại trong nhà]
-  House <--> City
-  House --> Night[Đi ngủ và tổng kết trong phòng ngủ]
-  Night --> Wake[Thức dậy lúc 06:30]
-  Wake --> House
-  House -- Tự chọn --> Quiz[Ôn tối đa 3 từ]
-  Quiz --> House
-  City --> Visit[Chọn hoạt động tại địa điểm]
-  Visit --> City
-  Menu[Chọn màn hoặc chơi tiếp] --> Morning[Thức dậy và sinh hoạt]
-  Morning --> Hub[Nhà và bản đồ thành phố]
-  Hub --> Route[Chọn nơi đến và phương tiện]
-  Route --> Turn{Đúng đường và bến?}
-  Turn -- Không --> Recover[Hỏi đường hoặc tìm đường lại]
-  Recover --> Turn
-  Turn -- Có --> Place[Hoạt động tại điểm đến]
-  Place --> Shift[Ca làm và thi thăng chức]
-  Place --> Shop[Mua theo danh sách và thanh toán]
-  Place --> Meet[Hẹn bạn và gọi món]
-  Place --> Business[Thuê và kinh doanh]
-  Shift & Shop & Meet & Business --> Hub
-  Hub --> Kitchen[Chọn món và kiểm tra tủ lạnh]
-  Kitchen -- Thiếu --> Route
-  Kitchen -- Đủ --> Cook[Sơ chế, nấu và ăn]
-  Cook --> Hub
-  Hub --> Sleep[Đi ngủ ở nhà]
-  Sleep --> Summary[Tổng kết và từ cần ôn]
-  Summary --> Morning
-```
-
-## Dữ liệu và giới hạn
-
-- Hồ sơ gồm ngày, phút, vị trí, cấp theo XP tổng, XP tiếng Trung, nghề nghiệp, đời sống, kỹ năng, năng lượng, độ no, tâm trạng, danh tiếng và quan hệ.
-- Ngày chơi gồm hàng đợi nhiệm vụ, chặng đường, hướng, phương tiện, sự kiện, số lần sai, trợ giúp, chuỗi đúng và các khóa đã nhận XP. Mỗi lượt có mã để loại thao tác lặp.
-- Sổ từ lưu cụm từ, ngữ cảnh, ngày gặp, số lần đúng và sai, thời gian, gợi ý, từ dễ nhầm, mức thành thạo và ngày ôn.
-- Tiền dùng số nguyên theo đơn vị hào. Số dư tính từ số tờ thực có trong ví. Khay tiền, tiền thối và giao dịch mua hàng chỉ quyết toán một lần. Quỹ dự phòng và tiết kiệm kinh doanh tách biệt.
-- Công thức liên kết số lượng nguyên liệu với các bước chế biến. Danh sách mua bằng nhu cầu trừ tồn kho. Giỏ chưa trả tiền chưa thuộc người chơi.
-- Hồ sơ nghề có bậc, số ca, kết quả phục vụ, lịch sử lương và thi. Cửa hàng có hợp đồng, thiết bị, trang trí, thực đơn, nhân sự, hàng tồn và sổ thu chi.
-
-## Màn hình và thứ tự kiểm tra
-
-1. Menu 20 màn, phòng ngủ, phòng tắm, bếp, phòng khách, sổ tay, bảng tổng kết. Kiểm tra trả lời, tính giờ, điểm, ôn tập và tải lại.
-2. Bản đồ, ngã rẽ, bến xe, quán cà phê và ca làm. Kiểm tra đi sai, lỡ bến, đối thoại và trả lương.
-3. Tủ lạnh, danh sách, kệ hàng, giỏ, quầy tiền, bàn sơ chế và bếp. Kiểm tra tồn kho, ngân sách, tiền thối và nấu ăn.
-4. Lời mời, quán nước, nhà hàng và ví. Kiểm tra nhánh đối thoại, mức thân thiết và dự phòng.
-5. Thi nghề, quỹ khởi nghiệp, mặt bằng và cửa hàng. Kiểm tra điều kiện mở khóa, chi phí và lợi nhuận. Sau cùng chạy kiểm tra kiểu, bản dựng và giao diện.
-
-## Chạy và kiểm thử
-
-Chọn **Cuộc đời tiếng Trung của tôi** ở trang `/game` để chơi hành trình. 20 màn luyện tập mở theo hoạt động đã gặp. Mỗi màn mở một bản chơi độc lập để thử lại. Tài khoản quản trị có thể chọn bất kỳ màn nào bằng danh sách Admin, sau đó dùng Qua cảnh để thử bước tiếp theo. Bản chơi thử kết thúc khi về menu. Chế độ không tính giờ áp dụng cho cả hành trình và màn thử.
-
-Chạy `npm run test:game` từ thư mục dự án để kiểm tra logic. Bộ kiểm thử dùng trình biên dịch TypeScript của dự án và node:test. Một kịch bản bắt đầu từ 06:30, chơi nhiều ngày, thi thăng chức, tích lũy vốn và bán hàng. Trạng thái được tuần tự hóa và đọc lại giữa các thao tác để phát hiện lỗi lưu.
-
-### Quy ước của hành trình 20 màn
-
-- Hồ sơ đăng nhập đồng bộ với tài khoản. Hồ sơ khách lưu trong trình duyệt. Mỗi lần chọn sai lưu lại thời gian đã dùng và giới hạn của câu đó. Hết giờ chỉ tính một lần, người chơi vẫn có thể sửa đáp án.
-- Mỗi lần sai hoặc hết giờ tốn 5 phút trong game. Với câu phải thử lại, mỗi giây suy nghĩ cộng thêm 2 phút. Khi tắt tính giờ, thời gian suy nghĩ không làm trễ ca. Ca bắt đầu lúc 09:30. Cứ trễ thêm 15 phút hoặc một phần của 15 phút sẽ mất 25 XP, tối đa 150 XP mỗi ca.
-- Trò chơi phạt ¥5 khi đi bộ vượt đèn đỏ, ¥20 khi đạp xe vượt đèn đỏ, ¥10 khi không giảm tốc trước trường hoặc đỗ sai. Mỗi tình huống lập một biên bản, phần còn thiếu trừ từ thu nhập kế tiếp. Sai lần ba khi khóa nhà hoặc xe làm mất tối đa ¥15 và giảm 10 điểm tâm trạng.
-- Từ ngày 2, trước khi bắt đầu buổi sáng, hãy ôn 3 từ đã gặp hôm trước. Thi lên C2, C3, C4 và C5 gồm lần lượt 2, 4, 6 và 8 từ đã học, sau đó là một tình huống nghề nghiệp.
-- Trong phòng tắm, chạm vào bàn chải rồi kem đánh răng trước khi đánh răng. Từ cấp 3 có thêm bài tìm đồ vật không hiện nhãn. Từ cấp 4 có thêm phòng khách và dụng cụ nấu ăn. Bữa sáng có bốn món tự chọn.
-- Chọn món hoặc danh sách trái cây, xem lại đồ cần mua, bấm Đi siêu thị rồi chọn phương tiện trên bản đồ. Dừng khi gặp đèn đỏ và chỉ qua đường khi đèn xanh. Tại [siêu thị](sieu-thi-tieu-tuyet.webp), hỏi nhân viên, chạm biển tên quầy, chọn món trên kệ và nhập số lượng. Khi đủ hàng, chọn 收银区 và kiểm tra tiền thối. Giữ cần điều khiển, phím mũi tên hoặc WASD để di chuyển. Thả tay để dừng. Chạm biển tên để xe tự đi đến quầy. Khi tên quầy hiện trên nút tương tác, bấm nút này hoặc phím E để chọn quầy. Xe giữ chỗ khi chuyển sang món tiếp theo. Giá trong ngày áp dụng cho cả dự toán, giỏ và thanh toán.
-- Màn luyện tập số 4 dùng danh sách mẫu gồm 2 cà chua, 6 trứng, 1 bó rau, 1 miếng đậu phụ và 1 chai sữa. Ở màn 4 đã mở khóa, bạn có thể chọn thêm một trong hai thử thách tìm hàng. Trong hành trình chính, danh sách phụ thuộc công thức hoặc thử thách đã chọn. Đồng hồ mua sắm tính tổng thời gian trả lời, sau 10 phút hiển thị phần vượt giờ. Đồng hồ từng câu vẫn áp dụng luật trả lời sai và hết giờ.
-- Từ cấp 5, vào **饮品店 · Quán nước** trên bản đồ. Chạm nhân viên để nghe lời chào. Chạm vào một trong bốn bàn hoặc ghế để ngồi và mở thực đơn. Nếu đã hẹn, Tiểu Mỹ sẽ ngồi đối diện. Bấm loa để nghe tên đồ uống, chọn món để bắt đầu hội thoại về cỡ ly, đường và đá rồi thanh toán. Game lưu số bàn trong suốt lượt gọi món.
-- Đóng thực đơn để tiếp tục ngồi hoặc chọn **Đứng dậy**. Khi chưa gọi món, chạm bàn khác để đổi chỗ miễn phí. Tại quán nước và nhà hàng, chỉ món đã thanh toán mới được đánh dấu đã dùng trong ngày. Người chơi vẫn có thể gọi các món khác nếu đủ tiền.
-- Ngày đầu có 2 khách, mỗi ngày thêm 1 khách. Đơn đầu tiên là bánh. Các ca sau có thêm topping, mức đường, lượng đá và số ly. Chọn đúng ngay mỗi bước ghi đơn trong 10 giây và không dùng gợi ý sẽ nhận ¥2–5 tiền tip. Khi khách phàn nàn, hãy trả lời rồi sửa đơn. Bước sửa giữ thời gian đã dùng. Hóa đơn cuối ca thay đổi theo lượt, có thể kiểm tra lại trong bài luyện thu ngân.
-- Từ cấp 7 có thể nhập số tiền gửi theo đơn vị 0,1 tệ hoặc chọn Tất cả để chuyển phần còn lại sau dự phòng và danh sách mua sắm.
-- 10 cấp XP độc lập với 20 màn. Các bậc nghề C2 tới C5 cần lần lượt 2, 4, 7, 10 ca cùng XP nghề, uy tín, độ nhớ từ và tỷ lệ đúng ngay từ 65%. Thi sai có thể thi lại ngày tiếp theo.
-- Cửa hàng dùng ngưỡng uy tín 60 và 5 từ nghề nghiệp ở D3. Quỹ riêng chi cho thuê mặt bằng, trang trí, thiết bị và nguyên liệu. Có thể mở quán ở cấp 9 và bán từ cấp 10.
-- Đơn vị tiền nhỏ nhất là 0,1 tệ. Có thể trả dư và đếm tiền thối. Trong ca làm, két quán dùng cho bài tập trả lại tiền khách, tách khỏi tiền cá nhân.
-- Bếp có 14 món, một bài nấu hai món ở K7 và một yêu cầu riêng của Tiểu Mỹ ở K8.
+Trang game lấy người chơi từ phiên Next.js. `DoDoGame.tsx` hiển thị menu và thế giới. `cityGame.ts` xử lý thao tác và khôi phục ngày chơi. `life/useGameSession.tsx` quản lý đồng hồ, âm thanh và bản lưu. Khóa trên máy là `dodo-city:v1:<player>`. API đồng bộ là `/api/game/dodo/progress`.
 
 ## Tự mua nguyên liệu
 
-Từ cấp 3, vào siêu thị khi chưa có danh sách. Bản đồ có 8 quầy, mỗi quầy 10–12 mặt hàng. Chạm vào quầy hoặc dùng phím di chuyển và nhấn E. Chạm hình hàng để nghe tiếng Trung, dùng + và − để lấy hoặc trả từng đơn vị. Giỏ hàng được lưu cùng tiến độ.
+Từ cấp 3, vào siêu thị khi chưa có danh sách. Bản đồ có 103 mặt hàng ở 8 quầy. Chạm vào quầy hoặc dùng phím di chuyển và nhấn E. Chạm hình hàng để nghe tiếng Trung, dùng + và − để lấy hoặc trả từng đơn vị. Giỏ hàng được lưu cùng tiến độ.
 
 Từ cấp 4, chọn **Món sẽ nấu** để đánh dấu quầy còn thiếu nguyên liệu. Game tính cả thực phẩm đang có trong tủ lạnh, trong túi và trong giỏ hàng. Chạm tên nguyên liệu còn thiếu để mở kệ tương ứng. Bếp K1 có thêm cơm rang cà rốt, dưa leo xào trứng, cháo yến mạch sữa, bún xúc xích và gà xào tiêu đen. Bếp K2 có thêm cá hồi áp chảo, mì Ý sốt thịt, súp kem nấm và đậu hũ dầu hành.
 
@@ -105,17 +18,15 @@ Chạm **Xem giỏ** hoặc quầy thu ngân. Kiểm tra món sẽ nấu, bấm 
 
 ## Thử thách tìm hàng trong siêu thị
 
-Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi chưa có danh sách hay công thức. Trong **Thành phố DoDo**, chọn **Tìm 6 loại quả**. Hành trình **Cuộc đời tiếng Trung** giữ thử thách **Tìm 3 loại quả** và màn luyện tập 4 riêng. Cả hai game đều có **Mua 4 món ở 4 quầy**.
+Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi chưa có danh sách hay công thức. Chọn **Tìm 6 loại quả** hoặc **Mua 4 món ở 4 quầy**.
 
-1. Trong DoDo, chọn **Đi mua sắm** để nghe yêu cầu ngay. Trong Cuộc đời tiếng Trung, hỏi nhân viên trước khi tìm hàng. Ví dụ, 两串葡萄 là hai chùm nho, còn 三根香蕉 là ba quả chuối.
+1. Chọn **Đi mua sắm** để nghe yêu cầu. Ví dụ, 两串葡萄 là hai chùm nho, còn 三根香蕉 là ba quả chuối.
 2. Chạm một biển quầy trên [bản đồ](sieu-thi-ban-do.webp) để Tiểu Tuyết tự đi và mở kệ, hoặc di chuyển bằng cần, WASD hay phím mũi tên rồi nhấn E. Bạn được xem các quầy mà không bị tính sai. Bấm **Đi quầy khác** hoặc Esc để quay lại.
 3. Chạm từng cụm chữ Hán để nghe lại, chọn đúng hình trên [kệ trái cây](sieu-thi-ke-qua.webp) rồi bấm số lượng từ 1 đến 6. Có thể dùng phím số. Các món có thể lấy theo thứ tự bất kỳ. Siêu thị có 103 mặt hàng ở 8 quầy, trong đó có 18 loại quả.
-4. Chọn sai sẽ hiện tên món vừa chọn, pinyin và nghĩa. Nút **Gợi ý** chỉ một món còn thiếu. Sau hai lỗi, game tự hiện gợi ý. Chọn sai số lượng sẽ giữ nguyên giỏ và thời gian đã dùng.
+4. Khi chọn sai, hãy ghép lại câu tiếng Trung rồi trả lời lại. Bước ghép câu không cộng XP. Chọn sai số lượng sẽ giữ nguyên giỏ và thời gian đã dùng.
 5. Nếu hết kem đánh răng, nhiệm vụ trái cây có thêm một tuýp kem. Nhiệm vụ bốn quầy tính món này vào quầy đồ dùng. Đến 收银区 khi lấy đủ. Sau khi thanh toán, hàng nằm trong túi. Về nhà mở **Tủ lạnh** để cất thực phẩm.
 
-## Thành phố DoDo
-
-### Mua sắm và luyện tiếng Trung
+## Mua sắm và luyện tiếng Trung
 
 Ở cấp 3, vào siêu thị khi chưa có đơn và chọn **20 món mới**. Chuyển quầy ngay trong cửa sổ mua hàng hoặc tìm trên cả 8 quầy bằng chữ Hán, pinyin hay tiếng Việt. Ví dụ, gõ **lanmei**, **蓝莓** hoặc **viet quat** để tìm hộp việt quất.
 
@@ -130,7 +41,7 @@ Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi ch�
 | Đồ dùng | 雨伞 ô che mưa · 口罩 khẩu trang |
 | Gia vị | 芥末 mù tạt |
 
-Từ cấp 1, mở **Dodo → Luyện tập** để nhận giỏ thử 6 món hoặc chọn một trong 10 chủ đề. Giỏ thử lưu riêng. Bạn có thể đóng bảng rồi mở lại để làm tiếp. Chọn **Chọn bài khác** để rời bài hiện tại. Bài tập không làm thay đổi XP, tiền, giờ hay kho hàng.
+Từ cấp 1, mở **Dodo → Luyện tập** để nhận giỏ thử 6 món hoặc chọn một trong 10 chủ đề. Giỏ thử lưu riêng. Bạn có thể đóng bảng rồi mở lại để làm tiếp. Chọn **Chọn bài khác** để rời bài hiện tại. Bài luyện giữ nguyên tiền, giờ và kho hàng. Để nhận XP, hãy nhận nhiệm vụ Hội thoại hoặc Giỏ quả trước khi luyện, sau đó quay lại gặp Dodo nhận thưởng.
 
 - **Làm quen** hiện chữ Hán và pinyin. Chạm loa để nghe mẫu.
 - **Luyện nghe** ẩn yêu cầu ở siêu thị, quán cà phê và câu hỏi trong truyện. Chọn gợi ý hoặc tắt tiếng để đọc. Trong bài luyện, mở dần chữ Hán, pinyin rồi nghĩa.
@@ -140,16 +51,16 @@ Mỗi chủ đề có hai tình huống. Tự làm đúng cả hai để nhận 
 
 ### Bắt đầu hành trình
 
-Chọn **Vào thành phố** để cùng Tiểu Tuyết khám phá bản đồ. Hồ sơ mới bắt đầu ở **cấp 1 với 0 XP**. Bạn có thể ra phố, về nhà và nhận nhiệm vụ từ Dodo ngay. Để lên cấp 2, hãy tích lũy 500 XP qua các nhiệm vụ và hoạt động hằng ngày. Bạn có thể đến trước cửa một địa điểm để hoàn thành nhiệm vụ dạo phố ngay cả khi chưa đủ cấp vào trong.
+Chọn **Vào thành phố** để cùng Tiểu Tuyết khám phá bản đồ. Hồ sơ mới bắt đầu ở **cấp 1 với 0 XP**. Bạn có thể ra phố, về nhà và nhận nhiệm vụ từ Dodo ngay. Nhận thưởng chương đầu để đạt 200 XP và lên cấp 2. Mốc cấp 3 là 600 XP. Bạn có thể đến trước cửa một địa điểm để hoàn thành nhiệm vụ dạo phố ngay cả khi chưa đủ cấp vào trong.
 
-Quán cà phê mở ở cấp 2, siêu thị ở cấp 3, xe đạp ở cấp 4, xe buýt và quán nước ở cấp 5. Game giữ nguyên XP và cấp độ của hồ sơ đã chơi.
+Quán cà phê mở ở cấp 2, siêu thị ở cấp 3, xe đạp ở cấp 4, xe buýt và quán nước ở cấp 5. Hồ sơ đã chơi giữ nguyên XP và được tính cấp theo các mốc mới.
 
-![Màn hình bắt đầu của Tiểu Tuyết ở cấp 1 với 0 trên 500 XP](thanh-pho.webp)
+![Màn hình bắt đầu của Tiểu Tuyết ở cấp 1](thanh-pho.webp)
 
-Để chơi lại, chọn **Về menu → Cài đặt → Chơi lại từ đầu**. Kiểm tra ngày, cấp và XP rồi chọn **Xác nhận chơi lại** để bắt đầu ở ngày 1, cấp 1 với 0 XP. Bản lưu DoDo cũ sẽ bị thay thế trên thiết bị này nếu chơi khách hoặc trên các thiết bị đồng bộ với tài khoản nếu đã đăng nhập. Chọn **Hủy** để giữ tiến độ. Bản lưu Cuộc đời tiếng Trung vẫn được giữ nguyên.
+Để chơi lại, chọn **Về menu → Cài đặt → Chơi lại từ đầu**. Kiểm tra ngày, cấp và XP rồi chọn **Xác nhận chơi lại** để bắt đầu ở ngày 1, cấp 1 với 0 XP. Bản lưu DoDo cũ sẽ bị thay thế trên thiết bị này nếu chơi khách hoặc trên các thiết bị đồng bộ với tài khoản nếu đã đăng nhập. Chọn **Hủy** để giữ tiến độ.
 
-- Dùng WASD, phím mũi tên hoặc cần ảo để di chuyển. Chạm biển hiệu để đi tới cửa. Bạn có thể đổi hướng bất cứ lúc nào hoặc nhấn Esc để dừng.
-- Nhấn **M** hoặc **Địa điểm**, chọn khu phố, chọn nơi muốn đến rồi bấm **Đi tới đây**. Tiểu Tuyết chạy nhanh khi đích ở xa và đi chậm lại gần cửa. Trên bản đồ nhỏ, chấm xanh chỉ Tiểu Tuyết, chấm vàng chỉ đích đến.
+- Dùng WASD, phím mũi tên hoặc cần ảo để di chuyển. Chạm biển hiệu để xem vị trí cửa trên bản đồ tổng.
+- Nhấn **M** hoặc **Địa điểm**, chọn khu phố, chọn nơi muốn đến rồi bấm **Xem trên bản đồ tổng**. Đường vàng nối chấm xanh của Tiểu Tuyết với ghim vàng ở đích. Đóng bản đồ rồi tự đi. Ghim vẫn hiện trên bản đồ nhỏ. Nhấn **M** để xem lại đường đi từ vị trí mới hoặc **Bỏ ghim**.
 - Bấm **Vào** hoặc **E** khi đến cửa. Trong Khu nhà, di chuyển giữa hai ô liền kề bằng cách đi bộ mất 9 phút và 2 điểm thể lực. Bấm **Đi xe** để chọn xe đạp hoặc xe buýt giữa các điểm trong khu này. Xe buýt cần tuyến thẳng và tốn ¥2.
 - Chạm một trong 43 cư dân có bong bóng hội thoại để xem tên, câu tiếng Trung, pinyin và nghĩa. Mỗi người có ba câu riêng. Chạm câu để nghe lại, chạm nhân vật hoặc nút **›** để chuyển câu. [Xem các tạo hình cư dân và người đi xe đạp](../public/game/dodo-residents.webp).
 - Có mười vạch qua đường với đèn đếm ngược. Hai vạch ở giữa bản đồ nối các khu phố với quảng trường. Giữ phím hoặc cần ảo theo hướng muốn đi, Tiểu Tuyết sẽ tự chỉnh bước khi hai vỉa hè lệch nhau.
@@ -164,7 +75,7 @@ Quán cà phê mở ở cấp 2, siêu thị ở cấp 3, xe đạp ở cấp 4,
 | Phố cổ | Tiệm bánh bao, nhà trọ, tiệm trà, quà lưu niệm, bảo tàng, gốm sứ, tiệm trái cây, nhà hát và tiệm kẹo |
 | Quảng trường | Cây thông Noel hoặc đài phun nước, hai vườn hoa và đường đi bộ nối hai phía thành phố |
 
-Từ cấp 1, bạn có thể ghé cả 27 điểm ở Phố Đông, Học khu và Phố cổ. Ví dụ, chọn **Địa điểm → Phố Đông → Hiệu sách → Đi tới đây** rồi nhấn **Vào Hiệu sách**. Nghe câu tiếng Trung và chọn nghĩa của món đồ hoặc dịch vụ được nhắc đến. Trả lời đúng để ghi từ vào sổ và nhận XP một lần tại mỗi điểm trong ngày. Dấu ✓ đánh dấu nơi đã hoàn thành. Chọn **Điểm tiếp theo** để đến nơi chưa ghé. Mỗi điểm có ba câu luân phiên theo ngày. Đây là hoạt động luyện từ tại cửa, không trừ tiền trong ví.
+Từ cấp 1, bạn có thể ghé cả 27 điểm ở Phố Đông, Học khu và Phố cổ. Ví dụ, chọn **Địa điểm → Phố Đông → Hiệu sách → Xem trên bản đồ tổng** rồi đi đến cửa và nhấn **Vào Hiệu sách**. Nghe câu tiếng Trung và chọn nghĩa của món đồ hoặc dịch vụ được nhắc đến. Trả lời đúng để ghi từ vào sổ và nhận XP một lần tại mỗi điểm trong ngày. Dấu ✓ đánh dấu nơi đã hoàn thành. Chọn **Xem điểm tiếp theo trên bản đồ** để tìm nơi chưa ghé. Mỗi điểm có ba câu luân phiên theo ngày. Đây là hoạt động luyện từ tại cửa, không trừ tiền trong ví.
 
 ![Chọn một điểm ở Phố Đông](dodo-pho-dong.webp)
 
@@ -172,36 +83,39 @@ Từ quán cà phê, đi sang phải theo vỉa hè để tới tiệm quần á
 
 ![Mặt đường liên tục giữa quán cà phê và tiệm quần áo trong bản đồ mùa đông](dodo-pho-ca-phe.webp)
 
-Chọn **Vào thành phố → 🎄 Cây thông** để tới [quảng trường Giáng sinh](../public/game/dodo-plaza-winter.webp). Đến nơi, chạm **圣诞快乐！** để nghe lời chúc. Trong **Địa điểm → Quảng trường**, chạm **圣诞树** để nghe tên cây thông. Đổi mùa trong **Địa điểm → Giáng sinh** hoặc **Cài đặt → Giáng sinh**. Khi tắt, [quảng trường](../public/game/dodo-plaza.webp) có đài phun nước và thời tiết trở lại theo ngày trong game. Thiết bị ghi nhớ lựa chọn này.
+Chọn **Vào thành phố → 🎄 Cây thông** để xem đường tới [quảng trường Giáng sinh](../public/game/dodo-plaza-winter.webp). Đến nơi, chạm **圣诞快乐！** để nghe lời chúc. Trong **Địa điểm → Quảng trường**, chạm **圣诞树** để nghe tên cây thông. Đổi mùa trong **Địa điểm → Giáng sinh** hoặc **Cài đặt → Giáng sinh**. Khi tắt, [quảng trường](../public/game/dodo-plaza.webp) có đài phun nước và thời tiết trở lại theo ngày trong game. Thiết bị ghi nhớ lựa chọn này.
 
 Bản đồ DoDo rộng 6144 × 6144. Mỗi khu và phần quảng trường chính rộng 3072 × 2048. Hai vườn ở hai bên rộng 1536 × 2048 mỗi vườn. `districts.ts` quản lý vị trí cửa, điểm qua đường và lối đi. `DistrictArt.tsx` hiển thị các lô nhà ở 80% kích thước cũ trong cả hai mùa và lát phần sân mở rộng bằng gạch của mỗi khu. Chạy `npm run test:game` sau khi đổi vị trí cửa hoặc cư dân. [Xem tài liệu bàn giao](../Game.md).
 
 ### Gặp Dodo và nhận nhiệm vụ
 
-[Dodo](dodo-truoc-cua.webp) là chú cú đội mũ tốt nghiệp, cầm sách đỏ, đứng bên trái cửa nhà Tiểu Tuyết. Chạm vào Dodo hoặc đến gần và nhấn **E**. Từ xa, mở **Địa điểm → Gặp Dodo · Trước cửa nhà** để tự đi tới. Đứng ngay trước cửa vẫn có thể nhấn **E** để vào nhà.
+[Dodo](dodo-truoc-cua.webp) là chú cú đội mũ tốt nghiệp, cầm sách đỏ, đứng bên trái cửa nhà Tiểu Tuyết. Đến gần rồi chạm vào Dodo hoặc nhấn **E**. Từ xa, chạm Dodo hoặc chọn **Tìm Dodo trên bản đồ** trong bảng nhiệm vụ để xem đường đi. Đứng ngay trước cửa vẫn có thể nhấn **E** để vào nhà.
 
 Chọn **Câu chuyện** để bắt đầu [Chiếc bàn bên cửa sổ](dodo-nhiem-vu-1-10.md). Mỗi cấp có một nhiệm vụ chính gồm ba bước. Làm xong, quay lại gặp Dodo trước cửa nhà và chọn **Nhận thưởng**. Nhiệm vụ tiếp theo mở khi đã nhận thưởng và đủ cấp. Nếu còn thiếu XP, bạn có thể nhận việc hằng ngày, luyện từ tại các cửa tiệm hoặc đi làm.
 
-Ở nhiệm vụ đầu, chào bà Lâm, tìm tủ lạnh trong bếp rồi đến trước cửa quán cà phê. Chọn thẻ đang ghim để **Chỉ đường**. Khi có câu hỏi, chạm dòng chữ Hán để nghe lại hoặc bấm **Xem nghĩa**. Nếu chọn sai hai lần, game gợi ý đáp án. Bạn có thể tạm đóng bảng rồi trở lại câu hỏi từ bản đồ.
+Ở nhiệm vụ đầu, chào bà Lâm, tìm tủ lạnh trong bếp rồi đến trước cửa quán cà phê. Mở thẻ đang ghim và chọn **Xem trên bản đồ**. Khi có câu hỏi, chạm dòng chữ Hán để nghe lại hoặc bấm **Xem nghĩa**. Nếu chọn sai, hãy ghép lại câu trước khi trả lời tiếp. Bạn có thể tạm đóng bảng rồi trở lại câu hỏi từ bản đồ.
 
 **Sách đỏ** cho xem trước 10 trang, nghe lại hội thoại đã mở và xem kỷ niệm sau mỗi lần nhận thưởng. Loài hoa chọn ở cấp 4 xuất hiện trên bàn của bà Lâm ở cấp 10. Bạn vẫn có thể tự do khám phá sau khi nhận danh hiệu **Người giữ lời hứa**.
 
-Chọn **Hằng ngày** để xem [ba nhóm nhiệm vụ](dodo-nhiem-vu.webp). Bạn có thể nhận cùng lúc cả ba nhóm và nhiệm vụ chính. Tìm được một mục tiêu chung sẽ cập nhật cả hai tiến độ.
+Chọn **Hằng ngày** để xem sáu nhóm nhiệm vụ với tổng thưởng 720 XP. Bạn có thể nhận cả sáu cùng lúc với nhiệm vụ chính. Tìm được một mục tiêu chung sẽ cập nhật cả hai tiến độ.
 
 | Nhóm | Cách thực hiện | Phần thưởng |
 | --- | --- | --- |
 | Trong nhà | Chạm vào ba đồ vật được giao để mở thẻ từ. | 80 XP và ¥5 |
 | Hàng xóm | Chạm vào ba người có dấu sao để nghe lời chào. Dodo đổi nhóm theo ngày và giữ nguyên những người đã giao cho đến khi bạn hoàn thành. | 100 XP và ¥6 |
 | Dạo phố | Đến ba địa điểm được giao. Từ ngày 2, Dodo hướng dẫn khám phá các khu mới. | 120 XP và ¥8 |
+| Hội thoại | Trả lời đúng một câu ở mỗi chủ đề được giao. Có thể thử lại. | 120 XP và ¥6 |
+| Giỏ quả | Hoàn tất giỏ luyện tập với đúng số lượng của 6 loại quả. | 140 XP và ¥7 |
+| Ghé tiệm | Nghe và chọn đúng từ tại 3 địa điểm. Tính cả điểm đã luyện trong ngày trước khi nhận nhiệm vụ. | 160 XP và ¥8 |
 
-Nhấn vào tiến độ trên bản đồ để xem mục tiêu còn thiếu và chọn **Chỉ đường**. Dấu **!** báo có nhiệm vụ mới. Khi thấy dấu **✓**, quay lại gặp Dodo và bấm **Nhận thưởng**. Mỗi nhóm được nhận thưởng một lần mỗi ngày trong game. Nhiệm vụ chưa trả vẫn giữ tiến độ sau khi ngủ hoặc tải lại.
+Nhấn vào tiến độ trên bản đồ để xem mục tiêu còn thiếu và chọn **Xem trên bản đồ**. Dấu **!** báo có nhiệm vụ mới. Khi thấy dấu **✓**, quay lại gặp Dodo và bấm **Nhận thưởng**. Mỗi nhóm được nhận thưởng một lần mỗi ngày trong game. Nhiệm vụ chưa trả vẫn giữ tiến độ sau khi ngủ hoặc tải lại.
 
 ### Đi lại trong nhà
 
 Chọn **Vào nhà** từ menu Thành phố DoDo. Từ phố, đến cửa nhà và bấm **Vào Nhà** hoặc **E**. Tiểu Tuyết xuất hiện ở [phòng khách](trong-nha.webp). Khi vừa thức dậy, cô ấy đứng trong phòng ngủ.
 
-- Đi bộ bằng phím mũi tên, WASD hoặc cần ảo. Nhấn **M** hoặc **Các phòng** để mở [sơ đồ](so-do-nha.webp). Chọn một trong bốn phòng để đi tự động.
-- Chạm một món đồ để Tiểu Tuyết đến cạnh và quay về phía món đó. Trên điện thoại, góc nhìn tự điều chỉnh để bạn thấy cả nhân vật và [món đang chọn](dodo-tu-lanh.webp). Chạm loa trên thẻ từ để nghe lại. **Các phòng → Đồ vật trong nhà** liệt kê 37 từ. Khi đứng gần một nhóm, nhấn **E** rồi chọn một từ trong nhóm.
+- Đi bộ bằng phím mũi tên, WASD hoặc cần ảo. Nhấn **M** hoặc **Các phòng** để mở [sơ đồ](so-do-nha.webp). Chọn một phòng để xem lối đi rồi đóng sơ đồ và tự điều khiển Tiểu Tuyết.
+- Chạm một món đồ ở xa để xem vị trí trên sơ đồ. Đến gần rồi chạm đồ vật để mở thẻ từ. Trên điện thoại, góc nhìn tự điều chỉnh để bạn thấy cả nhân vật và [món đang chọn](dodo-tu-lanh.webp). Chạm loa trên thẻ từ để nghe lại. **Các phòng → Đồ vật trong nhà** liệt kê 37 từ. Khi đứng gần một nhóm, nhấn **E** rồi chọn một từ trong nhóm.
 - Chạm giường để đi ngủ. Chạm tủ lạnh trong bếp rồi chọn **Mở tủ lạnh** để kiểm tra thực phẩm bất cứ lúc nào. Các lượt chơi cũ đã tự cất đồ sau khi mua vẫn giữ nguyên số lượng trong tủ. **Việc ở nhà** mở các hoạt động, hồ sơ và hành trang. Đi đến thảm đỏ và chọn **Ra phố** hoặc nhấn **E** ở bất kỳ cấp nào.
 - Để ăn sáng trước 11 giờ, chạm vào ghế, bát, đĩa hoặc đũa trong bếp rồi bấm **Ăn sáng**. Bạn cũng có thể chọn **Việc ở nhà → Ăn sáng**.
 
@@ -221,7 +135,7 @@ Bấm **Thức dậy** để bắt đầu ngày mới lúc 06:30 với 100 đi�
 - Chạm **Quầy phục vụ** rồi bấm **Vào ca** để đón khách đầu tiên. Chọn món khách gọi, xử lý phàn nàn nếu có, rồi chọn **Phục vụ khách tiếp** khi sẵn sàng. Sau khách cuối cùng, dùng két để trả tiền thối và nhận lương. Bấm **Rời quầy** để đi lại trong quán.
 - Tại quán nước, chọn bàn rồi chọn món. Tại nhà hàng, chọn món trực tiếp. Bấm **Trở lại** khi đang trả tiền sẽ hủy khoản chưa thanh toán. Đồ đã mua và số dư trước lần thanh toán này được giữ nguyên.
 - Trong thử thách siêu thị, bạn tự chọn quầy, món và số lượng. Hàng đã lấy vẫn ở trong giỏ khi tạm dừng. Đến quầy thu ngân khi đã đủ đồ.
-- `resumeCity` loại bỏ các màn, lộ trình, câu hỏi và khay tiền chưa thanh toán của phiên bản cũ trong bản lưu DoDo. Trạng thái chờ đi ngủ được chuyển sang tổng kết đêm. Tiến độ đã ghi nhận và bản lưu riêng của game cũ được giữ nguyên.
+- `resumeCity` loại bỏ các màn, lộ trình, câu hỏi và khay tiền chưa thanh toán của phiên bản cũ trong bản lưu DoDo. Trạng thái chờ đi ngủ được chuyển sang tổng kết đêm. Tiến độ đã ghi nhận được giữ nguyên.
 
 ## Tài nguyên minh họa
 
@@ -249,17 +163,9 @@ All seven drinks are separate standalone inventory icons. Each sprite fills 75% 
 
 Draw an ORIGINAL game background atlas that matches the supplied pixel art rooms in scale, art style, tiny hand-placed dithered clusters, color depth and perspective. EXACT landscape aspect ratio 3:2, 1536x1024, a perfect 2x2 contact sheet of four new empty side-on rooms separated only by a HARD cut at exact image halves. Equal 768x512 edge-to-edge full bleed tiles, absolutely NO borders, NO gaps, NO lettering or logos, NO people or characters. Each room viewed straight across from side for a pixel life sim. Back wall occupies upper 65%, lower 35% completely empty plank floor to walk across with warm sunbeams. Top left: cozy light sage & apricot apartment living room with sofa along back left, low table with phone and book, armchair, television on right and wastebasket. Top right: fresh cheerful Taiwanese bubble tea shop, pink and mint counter along back, cute illustrated boba sign without words, fruit, pastel drinks, equipment, bench. Bottom left: welcoming neighborhood Chinese noodle restaurant with red lanterns, wooden tables, red stools, steaming bowls and open kitchen. Bottom right: cozy little startup coffee shop with turquoise awning, back bar espresso machine, cups and menu chalkboard with drink drawings, plants. Keep the warm golden dappled lighting and painterly chunky pixel shapes as reference.
 
-### public/game/neighbors.webp
-
-Create a transparent isolated sprite atlas for an original cozy Chinese language RPG, 4 equal columns x 2 equal rows. Same pixel art game, chibi proportions with big heads, detailed brown outlines, same colors and exact alignment as reference. Wide landscape 3:2. Eight full-body figures centered one per imaginary cell, each with 12% empty padding all around, identical scale. NO lines text shadows or background. Row one left to right: 1. young woman from reference wearing her rust cardigan navy pants ponytail riding a mint green bicycle to the right, include both complete wheels, 2. friendly middle-aged Chinese male cafe manager glasses white shirt green apron, facing left, 3. young Chinese male barista in tan apron facing left, 4. cheerful elderly Chinese market lady with red apron gray bun facing left holding basket. Row two left to right: 5. male Chinese bus driver blue uniform cap facing left, 6. Chinese shop owner lady professional business suit facing left, 7. Chinese male customer black hair gray jacket carrying satchel facing left, 8. young woman from reference brown ponytail rust cardigan navy pants facing left wearing a dark green barista apron holding a cup of latte. All standing except the cyclist. Clear transparent space separating sprites.
-
 ### public/game/groceries.webp
 
 Make an original pixel-art inventory sheet for a cozy Chinese cooking game for Vietnamese learners. Perfect square, 4 columns by 4 rows of 16 different thumbnail icons on uniform flat pale cream #fff8de background. Each icon centered in its own equal square cell. No grid lines, labels, shadows or letters. Crisp warm outlined legible hand-crafted pixel art. Substantial 16% margins around each object. Exact cell order left to right. Row 1: fresh red tomato, one light brown chicken egg, bunch of scallions, glass cooking oil bottle. Row 2: salt shaker, bundle of dry yellow noodles, green bok choy, white rice in a china bowl. Row 3: garlic bulb, potato, green bell pepper, raw pork steak. Row 4: raw chicken wing, bottle of cola, ginger root, white tofu block on plate. Keep all items separate.
-
-### public/game/workday.webp
-
-Create a real transparent 4-column x 3-row game sprite atlas for the same protagonist, young adult Chinese woman dark wavy ponytail from reference. Exact same 3:4 cells aligned exactly with the reference sheet, 12 completely separate full bodies one per invisible cell, centered horizontally with at least 10% clear margins around each body, feet aligned near bottom. No captions, no background, no shadows or extra scenery. Warm hand-crafted crisp pixel art, big head chibi proportions. Facing right. Row 1 pink pajamas and slippers from reference, four standing poses left to right: (1) standing on two feet stretching both arms high, (2) brushing ponytail with comb, (3) washing hands with soap bubbles, (4) holding a broom sweeping the floor. Row 2 wears orange cardigan dark trousers and a forest green barista apron; (1) standing holding a folded tea towel, (2) leaning forward wiping tiny wood table with towel, (3) washing a cup with bubbles, (4) checking a little notepad and writing down a customer's order. Row 3 same orange cardigan green apron dark trousers, four stages of assembling a drink: (1) holding clear empty latte glass, (2) pouring milk from pitcher into the tall glass, (3) adding dark espresso, (4) handing completed latte drink to right with a smile. Every figure occupies just its own cell as in the reference grid.
 
 ### public/game/dishes.webp
 
@@ -396,7 +302,7 @@ Precisely FIVE icons horizontally and FOUR rows vertically on transparent alpha.
 
 ## Hình ảnh thành phố
 
-Năm ảnh dưới đây được tạo bằng ImageGen tích hợp và lưu trong `public/game`. Mỗi mục ghi đường dẫn và prompt đã dùng.
+Các ảnh dưới đây được tạo bằng ImageGen tích hợp và lưu trong `public/game`. Mỗi mục ghi đường dẫn và prompt đã dùng.
 
 ### public/game/town.webp
 
@@ -417,22 +323,6 @@ TOP ROW of 4: Directly from BEHIND her as she walks AWAY toward top of image. Sh
 MIDDLE ROW of 4: strict side view walking to the viewer's RIGHT, in profile showing her face.
 BOTTOM ROW of 4: front view walking straight toward the camera, seeing her smiling face.
 In each row the FOUR poses are four distinct walking animation frames: Column 1 LEFT leg forward with right heel lifted backward, RIGHT ARM swinging forward. Column 2 BOTH FEET close side by side, standing stationary, arms resting at sides, feet flat. Column 3 RIGHT leg forward with left heel lifted backward, LEFT ARM swinging forward. Column 4 legs passing pose, knee slightly lifted. Show contrasting leg stride and arms changing in each frame. Small chibi body about 3 heads tall in proportion, large head. SAME subject across all rows. Crisp true transparent alpha between figures, generous space between rows.
-```
-
-### public/game/morning-lane.webp
-
-```text
-Create a new 3:2 landscape game background, full bleed, ONE SINGLE illustration. A beautiful Chinese neighborhood pedestrian shopping lane in a cozy hand-crafted pixel art life RPG, like a postcard you can walk into. Use the supplied collage only for illustration technique and warm cozy colors, NOT for layout. This is an OUTDOOR scene. Full-screen single unbroken perspective with lovely depth and no UI. Crisp, deliberately grouped small square pixels with fine chocolate outlines, painterly dappled light and charming atmosphere, detailed but clear silhouettes even when scaled to 600x400. Daytime about 8:20 on a sunny spring morning. Camera behind the player looking straight ALONG the narrow pedestrian street, from a modestly elevated eye level, one vanishing point at center x50% y41%.
-Left foreground: inviting small Chinese bakery with warm terracotta red and cream striped fabric awning, pastry loaves and steamed buns in bamboo baskets, window display, golden window frames, flower boxes. Clearly legible authentic traditional horizontal wooden shop sign over its awning with exactly the three simplified Chinese characters 面包店 in light cream. Right foreground: charming open fresh fruit stand with jade green striped awning, stacked wooden crates of bright oranges, red apples and watermelons, a hanging scale. Its dark green traditional shop sign reads exactly 水果店. Only these two signs are legible text. Both shop facades angle naturally into the street as part of the same painting. Frame left and right edges with lush green tree branches, hanging red lanterns, elegant shikumen brickwork, tiled eaves, tiny balconies, abundant hydrangeas, one parked mint bicycle against a shop. Bright blue sky with cottony clouds, a recognizable but small hazy Shanghai skyline and Oriental Pearl Tower above the distant roofs. Several more DISTINCT colorful shops and a few tiny people only in the far distance.
-Important staging: the BOTTOM 50 percent shows a continuous lovely sunlit light honey-gray stone pedestrian walkway in perspective going to the vanishing point, no steps, no roadway, no vehicles, no markings. Plenty of OPEN SPACE in center (width 55 percent at bottom, 26 percent at mid height) for the player and flanking paths for walking NPC sprites. No people or hero in foreground or middle distance. Soft cool tree shadows, scattered tiny petals. No water, no fences, no oversized trees blocking walkway, no blur, no extra text, no HUD, no borders. One scene, not a collage.
-```
-
-### public/game/street-crossing.webp
-
-```text
-Paint ONE new full-bleed landscape 3:2 pixel art game background. The next shot of the same Chinese neighborhood as this reference, a little further down the street at a pedestrian crossing. Match its cozy detailed hand-painted pixel clusters, warm linework, lush plane trees, golden dappled morning sunlight and bright sky. Completely different location and composition. No player character.
-A small two-lane asphalt road runs LEFT TO RIGHT across the scene, absolutely straight and level, seen from the perspective of someone about to walk across, elevated camera looking a little downward. Centered directly in front of us is ONE clear large WHITE ZEBRA CROSSING leading FORWARD AWAY from us across this horizontal street to the OPPOSITE SIDEWALK and aligned with the open entrance to a beautiful pedestrian alley beyond. Even white rectangular stripes across the asphalt, long axis of each marking parallel to the horizon, becoming shorter in perspective, creating a trapezoid path. No markings on the sidewalks. Layout: near foreground lower 22 percent of picture = an open golden square-tiled SIDEWALK in welcoming warm sunlight, with tactile paving strip along the curb. On both extreme edges frame with planters full of little flowers and green leaves. Keep lower center empty for the game character and near right side open for us to add our own signal pole. Center of image about y=47% to 77% = the crosswise blue grey asphalt street with zebra crossing in center. Far side y=46% = far curb with paved sidewalk in front of the shops. Top 45% = street scene beyond. Far left a two-story old Shanghai shikumen flower shop overflowing with colorful blooms, striped lilac awning and a sign with exactly 花店. Far right a teal-and-oak Chinese bookshop, stacks of books and a board with exactly 书店. Red paper lanterns, balconies, sunny trees. Center opening between shops shows the distant continuation of the pedestrian alley receding to the skyline under blue sky and fluffy clouds. A few tiny people ONLY deep in the alley. Clean silhouettes and color shapes that read clearly at small sizes.
-Absolutely NO traffic lights or signals or stop signs in the illustration, those will be game elements. NO cars, no foreground people or bicycles, nothing on the road except the crossing. No maps, no UI, no captions, no arrows, no logo, no borders.
 ```
 
 ### public/game/cafe-corner.webp

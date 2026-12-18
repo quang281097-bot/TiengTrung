@@ -402,8 +402,7 @@
 }
 .sidebar .start,
 .sidebar .return,
-.shopFoot button,
-.tryTasks button {
+.shopFoot button {
   width: 100%;
   margin-top: 10px;
   min-height: 43px;
@@ -694,8 +693,7 @@
     inset 0 1px #fff,
     0 1px 2px #61371527;
 }
-.answers button:not(:disabled):hover,
-.shelves button:not(:disabled):hover {
+.answers button:not(:disabled):hover {
   background: #fff1bd;
   border-color: #d88a28;
   filter: none;
@@ -711,53 +709,6 @@
 .answers button small {
   display: block;
   font-size: 0.81em;
-}
-.shelves {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.49em 0.33em;
-  background: linear-gradient(105deg, #8c481e, #bd703c, #8d4e27);
-  border-radius: 0.83em;
-  padding: 0.48em 0.48em 0.75em;
-  box-shadow: inset 0 2px 5px #5a2e13;
-}
-.shelves[data-dense='true'] {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.shelves button {
-  background: linear-gradient(#fff8df, #ffeab8);
-  border: 1px solid #fff6c8;
-  border-radius: 0.48em;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  padding: 0.22em;
-  box-shadow:
-    0 0.2em #f5bd79,
-    0 0.36em #6d3a1d;
-  font-size: 0.97em;
-}
-.shelves button :is(i, svg) {
-  width: 100%;
-  height: 3em;
-  grid-row: span 2;
-  justify-self: center;
-}
-.shelves button i {
-  width: 3em;
-}
-
-.shelves button small {
-  font-weight: 650;
-  color: #974d1a;
-}
-.shelves[data-dense='true'] button {
-  grid-template-columns: 1fr;
-  font-size: 0.86em;
-}
-.shelves[data-dense='true'] button :is(i, svg) {
-  width: 2.35em;
-  height: 2.35em;
 }
 .controls {
   display: grid;
@@ -785,8 +736,7 @@
   background: #386448;
   color: white;
 }
-.answers button[data-guide='true'],
-.shelves button[data-guide='true'] {
+.answers button[data-guide='true'] {
   background: #cce8ac;
   border-color: #4d8139;
 }

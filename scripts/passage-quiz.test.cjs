@@ -36,6 +36,7 @@ test('Listening opens without a preselected video and keeps the other suggestion
   assert.match(initial, /aria-label="Link video YouTube" value=""/);
   assert.doesNotMatch(initial, /yt-player-mount|yt-main-grid/);
   assert.equal(YOUTUBE_LISTENING_PRESETS.length, 3);
+  assert.ok(!YOUTUBE_LISTENING_PRESETS.some(video => video.videoId === 'Id6UkrKkhsE'));
   for (const { title, videoId } of YOUTUBE_LISTENING_PRESETS) {
     assert.ok(initial.includes(title));
     assert.equal(extractYoutubeVideoId(`https://youtu.be/${videoId}`), videoId);

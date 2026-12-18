@@ -4,12 +4,9 @@ import {
   attempt,
   clamp,
   daily,
-  days,
   limit,
-  pick,
   rank,
   seconds,
-  step,
   teaTables,
   word,
   type Game,
@@ -18,41 +15,6 @@ import {
 import { locations } from './travel';
 import { restoreReading } from './pronunciation';
 import { sections } from './kitchen';
-
-export function vocabularyQuiz(g: Game, promotion: boolean): Step[] {
-  const known = Object.values(g.words).filter(
-    (e) => e.last > 0 && e.term.vi && e.term.text.length <= 14 && !/[¥0-9]/.test(e.term.text),
-  );
-  const pool = known.filter((e) => promotion || e.last === g.day - 1);
-  const draw = (items: typeof known) => items.splice(pick(g, items.length), 1)[0];
-  const count = Math.min(pool.length, promotion ? 2 * g.career : 3);
-  const pair = (e: (typeof known)[number]) => e.term.text + '|' + e.term.vi;
-  const quiz: Step[] = [];
-  while (quiz.length < count) {
-    const entry = draw(pool);
-    const others = known.filter((e) => e.term.vi !== entry.term.vi);
-    const alternatives: string[] = [];
-    while (others.length && alternatives.length < 3) alternatives.push(pair(draw(others)));
-    if (!alternatives.length) break;
-    const title = promotion ? 'Thi C' + (g.career + 1) : 'Ôn ngày ' + (g.day - 1);
-    quiz.push(
-      step(
-        (promotion ? 'exam-word-' : 'quiz-') + quiz.length,
-        '用中文怎么说？|“' + entry.term.vi + '” nói thế nào trong tiếng Trung?',
-        pair(entry),
-        alternatives,
-        {
-          room: promotion ? 'cafe' : 'living',
-          speaker: title + ' · Từ vựng ' + (quiz.length + 1) + '/' + count,
-          clue: entry.example.vi,
-          word: entry.term.text,
-          xp: 35,
-        },
-      ),
-    );
-  }
-  return quiz;
-}
 
 function entry(g: Game, s: Step, answer: string) {
   const key = s.word || (s.free ? answer : s.answer);
@@ -222,7 +184,7 @@ export function restore(raw: string): Game {
     !Array.isArray(g.transactions) ||
     !g.transactions.every((t) => typeof t?.label === 'string' && Number.isFinite(t.sum)) ||
     !Array.isArray(g.unlocked) ||
-    !g.unlocked.every((n) => Number.isInteger(n) && n >= 1 && n <= days.length) ||
+    !g.unlocked.every((n) => Number.isInteger(n) && n >= 1 && n <= 20) ||
     !Array.isArray(g.queue) ||
     !g.queue.every(
       (s) =>
@@ -237,6 +199,7 @@ export function restore(raw: string): Game {
   )
     throw Error('Bản lưu không hợp lệ');
   g.today = { ...daily(), ...g.today };
+  if (!Array.isArray(g.today.recalls) || !g.today.recalls.every(id => typeof id === 'string')) delete g.today.recalls;
   if (g.at !== 'tea' || !g.teaTable || !teaTables.includes(g.teaTable)) delete g.teaTable;
   if (g.at !== 'cafe' || !g.cafeTable || !teaTables.includes(g.cafeTable)) delete g.cafeTable;
   // Older saves may already be halfway through a drink order.
@@ -246,14 +209,9 @@ export function restore(raw: string): Game {
     restoreReading(term);
     restoreReading(example);
   }
-  // Older bathroom saves may still ask for soap or a comb, now absent from the shelf.
   for (const s of g.queue) {
     restoreReading(s.prompt);
     s.choices.forEach(restoreReading);
-    if (s.room === 'bathroom' && s.id === 'find' && ['肥皂', '梳子'].includes(s.answer)) {
-      s.spots = false;
-      s.id = 'legacy-bath';
-    }
   }
   g.attempt = { ...attempt(), ...g.attempt };
   const d = g.today;

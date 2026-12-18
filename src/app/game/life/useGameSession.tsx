@@ -1,13 +1,15 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { GameId } from '../../../lib/gameRepo';
-import type { Phrase } from '../story';
+import { playCity, resumeCity, startCity } from '../thanh-pho-dodo/cityGame';
+import type { Phrase } from '../gameWords';
 import { useGameSound } from '../useGameSound';
 import { clock, elapsedTime, limit, type Game } from './model';
 import type { Panel } from './Panels';
 import { createProgress, initialSync, newId, progressKey } from './progress';
 import { place } from './travel';
+import { needsRecall, recallLine } from './recall';
+import { RecallDialog } from './RecallExercise';
 import css from './Campaign.module.css';
 
 type Animation = {
@@ -19,21 +21,9 @@ type Animation = {
   reply?: Phrase;
   chosen?: string;
 };
-type Session = {
-  player: string;
-  gameId: GameId;
-  create: () => Game;
-  restore?: (game: Game) => Game;
-  advance: (game: Game, rev: number, key: string, elapsed: number, timed: boolean) => Game;
-  onLoad?: (game: Game) => void;
-  practice?: boolean;
-};
 
-// Both games need the same device sync, speech and answer clock. Their screens
-// and rules for advancing a day are owned by the respective entry points.
-export function useGameSession({ player, gameId, create, restore, advance, onLoad, practice = false }: Session) {
-  const [saved, setSaved] = useState(create);
-  const [trial, setTrial] = useState<Game>();
+export function useGameSession(player: string) {
+  const [g, setSaved] = useState(startCity);
   const [sync, setSync] = useState(initialSync);
   const progress = useRef<ReturnType<typeof createProgress>>();
   const visit = useRef('');
@@ -48,32 +38,30 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
   const ready = sync.status !== 'loading';
   const failed = sync.status === 'offline' || sync.status === 'session';
   const rev = useRef(0);
-  const g = trial || saved,
-    current = g.queue[0],
+  const current = g.queue[0],
     menu = screen === 'menu';
   const visible = animation?.before || g;
   const step = visible.queue[0],
     id = step?.id;
   const turn = g.day + '-' + id + '-' + (step?.value || '');
   const duration = current ? limit(g, current) : 0;
-  const paused = !!(screen !== 'play' || sync.conflict || panel || animation || activeKey || hidden || !current);
+  const recalling = current && needsRecall(g, current);
+  const paused = !!(screen !== 'play' || sync.conflict || panel || animation || activeKey || hidden || !current || recalling);
   const audio = useRef({ say, chime });
   audio.current = { say, chime };
   const checkpoint = useRef<() => void>(() => {});
   checkpoint.current = () => {
-    if (screen !== 'play' || trial || practice || animation || !current || sync.conflict) return;
-    const next = advance(g, rev.current, '@checkpoint', elapsed, true);
+    if (screen !== 'play' || animation || !current || sync.conflict) return;
+    const next = playCity(g, rev.current, '@checkpoint', elapsed);
     if (next !== g) keep(next);
   };
 
   const migration = useRef<Game>();
   const loadSave = useRef((game: Game) => setSaved(game));
   loadSave.current = (raw) => {
-    const game = restore ? restore(raw) : raw;
+    const game = resumeCity(raw);
     migration.current = game === raw ? undefined : game;
     setSaved(game);
-    onLoad?.(game);
-    if (trial) return;
     rev.current = game.rev;
     if (screen === 'play') {
       stop();
@@ -87,12 +75,12 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
 
   useEffect(() => {
     visit.current ||= newId();
-    const store = createProgress(player, visit.current, game => loadSave.current(game), setSync, gameId);
+    const store = createProgress(player, visit.current, game => loadSave.current(game), setSync);
     progress.current = store;
     void store.init();
     const refresh = () => void store.refresh();
     const onStorage = (event: StorageEvent) => {
-      if (player === 'guest' && event.key === progressKey(gameId, player)) refresh();
+      if (player === 'guest' && event.key === progressKey(player)) refresh();
     };
     // A single navigation fires both pagehide and visibilitychange. Avoid
     // submitting an old render twice while switching tabs or reloading.
@@ -121,15 +109,15 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
       window.removeEventListener('online', refresh);
       document.removeEventListener('visibilitychange', onHide);
     };
-  }, [gameId, player]);
+  }, [player]);
 
   // Wait for the server's revision before persisting a cleaned save. If there
   // is a conflict, let the player resolve it before writing anything.
   useEffect(() => {
-    if (migration.current !== saved || !['guest', 'synced'].includes(sync.status)) return;
+    if (migration.current !== g || !['guest', 'synced'].includes(sync.status)) return;
     migration.current = undefined;
-    void progress.current?.save(saved);
-  }, [saved, sync.status]);
+    void progress.current?.save(g);
+  }, [g, sync.status]);
   useEffect(() => {
     // Also release the timer if a browser voice never signals completion.
     if (!activeKey) return;
@@ -149,7 +137,7 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     return () => window.clearTimeout(handle);
   }, [animation, activeKey, panel]);
 
-  const speaking = screen === 'play' && !animation && !!current && !g.attempt.misses && !g.attempt.late;
+  const speaking = screen === 'play' && !animation && !!current && !recalling && !g.attempt.misses && !g.attempt.late;
   const line = current?.cue === 'memory' ? undefined : current?.prompt;
   const phrase = line?.text;
   useEffect(() => {
@@ -172,24 +160,20 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     return () => window.clearInterval(timer);
   }, [paused, turn]);
   useEffect(() => {
-    if (!paused && !practice && !(gameId === 'dodo' && current?.free) && !g.attempt.late && elapsed >= duration) send('@timeout');
+    if (!paused && !current?.free && !g.attempt.late && elapsed >= duration) send('@timeout');
   });
 
   function keep(next: Game) {
     rev.current = next.rev;
-    if (trial) {
-      setTrial(next);
-      return;
-    }
     setSaved(next);
     void progress.current?.save(next);
   }
   function send(key: string) {
     if (!ready || sync.conflict || animation || panel || rev.current !== g.rev) return;
-    const next = advance(g, g.rev, key, elapsed, !practice);
+    const next = playCity(g, g.rev, key, elapsed);
     if (next === g) return;
     keep(next);
-    if (gameId === 'dodo' && key.startsWith('dodo:')) {
+    if (key.startsWith('@recall=') || key.startsWith('dodo:')) {
       if (next.xp > g.xp) chime('reward');
       return;
     }
@@ -202,28 +186,8 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
       return;
     }
     const wrong = next.today.wrong > g.today.wrong || key === '@timeout';
-    const moved =
-      next.at !== g.at ||
-      (next.route?.mode !== g.route?.mode && current.effect === 'stop') ||
-      (current.id === 'green' && !wrong);
+    const moved = next.at !== g.at;
     if (!wrong) chime('reward');
-    const long = gameId === 'life' && ([
-      'wake',
-      'alarm',
-      'fold',
-      'slippers',
-      'curtains',
-      'find',
-      'find-paste',
-      'chore',
-      'red',
-      'crossing',
-      'brush',
-      'wash',
-      'change',
-      'breakfast',
-      'sleep',
-    ].includes(current.id) || current.art === 'cook' || ['擦桌子', '洗杯子'].includes(current.answer));
     setAnimation({
       before: g,
       elapsed,
@@ -231,7 +195,7 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
       chosen: current.room === 'street' ? key : current.effect === 'breakfast' ? next.today.breakfast : undefined,
       moving: moved,
       reply: wrong || muted ? undefined : current.choices.find(c => c.text === key),
-      until: performance.now() + (moved ? 2100 : wrong ? 1050 : long ? 2850 : current.effect === 'shift' ? 2400 : 1450),
+      until: performance.now() + (moved ? 2100 : wrong ? 1050 : current.effect === 'shift' ? 2400 : 1450),
     });
   }
   function enter(game: Game, initialView: string) {
@@ -245,13 +209,12 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     setScreen('play');
   }
 
-  function open(p?: Game, initialView = '') {
-    setTrial(p);
-    enter(p || saved, initialView);
+  function open(initialView = '') {
+    enter(g, initialView);
   }
 
   function restart(next: Game, initialView: string) {
-    if (!menu || !ready || trial || sync.conflict || rev.current !== saved.rev || next.rev !== saved.rev + 1) return;
+    if (!menu || !ready || sync.conflict || rev.current !== g.rev || next.rev !== g.rev + 1) return;
     enter(next, initialView);
     keep(next);
   }
@@ -262,9 +225,6 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     setView('');
     setAnimation(undefined);
     setPanel(undefined);
-    setTrial(undefined);
-    if (trial) rev.current = saved.rev;
-    onLoad?.(saved);
     setScreen('menu');
   }
 
@@ -273,13 +233,18 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
     setPanel(p);
   }
 
+  const recall = !menu && !animation && !panel && recalling && (
+    <RecallDialog line={recallLine(current)} back={back} submit={send}
+      say={p => muted ? toggleSound(p) : say(p)} />
+  );
+
   const conflict = sync.conflict && (
       <main className={css.game}>
         <section className={css.drawer} aria-labelledby="save-title">
-          <h2 id="save-title">{gameId === 'dodo' ? 'Chọn bản lưu Thành phố DoDo' : 'Chọn hành trình cần giữ'}</h2>
+          <h2 id="save-title">Chọn bản lưu Thành phố DoDo</h2>
           <p>Máy này và tài khoản có hai bản lưu khác nhau. Bản bạn chọn sẽ thay thế bản còn lại trên các thiết bị.</p>
           {(['account', 'local'] as const).map(source => {
-            const game = source === 'account' ? sync.conflict! : saved;
+            const game = source === 'account' ? sync.conflict! : g;
             return (
               <button type="button" key={source} onClick={() => void progress.current?.choose(source)}>
                 {source === 'account' ? 'Dùng bản tài khoản' : 'Giữ bản máy này'} · Ngày {game.day} · {clock(game.time)} · {place(game.at).vi} · {game.xp} XP
@@ -300,9 +265,9 @@ export function useGameSession({ player, gameId, create, restore, advance, onLoa
       {sync.localError && <p className={css.warning} role="alert">Không thể lưu trên máy này.{(failed || player === 'guest') && ' Tiến độ mới chỉ có trong phiên chơi.'}</p>}</>;
 
   return {
-    saved, g, visible, current, step, menu, turn, sync, ready, failed, trial,
+    g, visible, step, menu, sync,
     view, setView, animation, panel, setPanel, elapsed, hidden,
     activeKey, line, muted, say, stop, toggleSound, open, restart, back, send, show,
-    checkpoint, warnings, conflict,
+    warnings, conflict, recall,
   };
 }

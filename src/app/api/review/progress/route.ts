@@ -2,8 +2,29 @@ import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 
 import { getSessionUser } from '../../../../lib/auth';
+import { checkJsonMutation, privateJson } from '../../../../lib/adminAccess';
 import { DEMO_USER_ID, getPool } from '../../../../lib/db';
 import { getReviewLessons } from '../../../../lib/reviewTextbook';
+
+// The exam picker only needs the learner's writable notebooks, not their words.
+export async function GET(request: Request) {
+  const user = await getSessionUser();
+  if (!user) return privateJson({ error: 'Hãy đăng nhập để lưu từ vào sổ tay.' }, 401);
+  if (request.headers.get('x-session-id') !== user.sessionId) {
+    return privateJson({ error: 'Phiên đăng nhập đã thay đổi. Hãy tải lại trang.' }, 403);
+  }
+  const pool = getPool();
+  if (!pool) return privateJson({ error: 'Sổ tay chưa sẵn sàng.' }, 503);
+  try {
+    const { rows } = await pool.query(
+      `SELECT 'custom-' || id AS id, title FROM bo_tu_vung
+       WHERE owner_id = $1 AND kind = 'custom' ORDER BY created_at DESC, id DESC`, [user.id],
+    );
+    return privateJson({ decks: rows });
+  } catch {
+    return privateJson({ error: 'Không thể tải danh sách sổ tay.' }, 500);
+  }
+}
 
 export async function POST(request: Request) {
   const pool = getPool();
@@ -13,6 +34,14 @@ export async function POST(request: Request) {
 
   try {
     const sessionUser = await getSessionUser();
+    // An exam may stay open across logout or an account change in another tab.
+    if (request.headers.has('x-session-id')) {
+      const invalid = checkJsonMutation(request);
+      if (invalid) return invalid;
+      if (!sessionUser || request.headers.get('x-session-id') !== sessionUser.sessionId) {
+        return privateJson({ error: 'Phiên đăng nhập đã thay đổi. Hãy tải lại trang.' }, 403);
+      }
+    }
     const userId = sessionUser?.id ?? DEMO_USER_ID;
     const body = await request.json();
     const action = body.action || 'rate_word';

@@ -4,7 +4,7 @@ import { MusicControl } from '../MusicControl';
 import { canHaveBreakfast, cityCommands } from '../thanh-pho-dodo/cityGame';
 import { quest } from '../thanh-pho-dodo/quests';
 import { storyView } from '../thanh-pho-dodo/windowStory';
-import type { Phrase } from '../story';
+import type { Phrase } from '../gameWords';
 import { clock, level, word, type Game } from './model';
 import { bagFood } from './kitchen';
 import { Product } from './Product';
@@ -20,12 +20,22 @@ import {
   type HomeItem,
 } from './homeMotion';
 import { useMapWalk } from './useMapWalk';
-import { distance, type Point } from './walkMap';
-import { WalkView, perc } from './WalkView';
+import { distance, mapPreview, type Point } from './walkMap';
+import { MapMarkers, WalkView } from './WalkView';
+import { Furnishings } from '../thanh-pho-dodo/Furnishings';
 import c from './City.module.css';
 import h from './House.module.css';
 
 type Choice = { station: Furniture; item: HomeItem };
+type HousePin = { point: Point; label: string; choice?: Choice };
+const frontDoor = { point: doorstep, label: 'Cửa ra phố' };
+const itemPin = (choice: Choice): HousePin => ({
+  point: choice.station,
+  label: homeRooms[choice.station.room].phrase.vi + ' · ' + choice.item.phrase.vi,
+  choice,
+});
+const withinReach = (p: Point, station: Furniture) =>
+  roomAt(p) === station.room && distance(p, station) <= 65;
 type Props = {
   g: Game;
   muted: boolean;
@@ -196,18 +206,23 @@ export function House({
   send,
   warnings,
 }: Props) {
-  const walk = useMapWalk(start, paused, houseArea);
-  const { p, walking, route, stop, go } = walk;
+  const [mapOpen, setMapOpen] = useState(false);
+  const [pin, setPin] = useState<HousePin>();
+  const walk = useMapWalk(start, paused || mapOpen, houseArea);
+  const { p, walking, stop } = walk;
   const room = roomAt(p);
   const label = homeRooms[room].phrase;
   const near = closestStation(p);
+  const nearby = pin?.choice && withinReach(p, pin.choice.station)
+    ? pin.choice : near && { station: near, item: near.items[0] };
   const atExit = distance(p, doorstep) <= 58;
-  const goal = route.at(-1);
-  const idle = !walking && !goal;
+  const idle = !walking;
   const [choice, setChoice] = useState<Choice>();
   const [moved, setMoved] = useState(false);
   const atlas = useRef<HTMLDialogElement>(null);
-  const arrived = idle && choice && distance(p, choice.station) < 1 ? choice : undefined;
+  const arrived = idle && choice && withinReach(p, choice.station) ? choice : undefined;
+  // Thẻ từ hiển thị ngay khi chạm đồ vật, kể cả khi Tiểu Tuyết còn ở xa.
+  const shown = idle && choice ? choice : undefined;
   const [showWords, setShowWords] = useState(false);
   const food = bagFood(g);
   const task = g.dodoQuests?.items && quest(g, 'items');
@@ -227,6 +242,7 @@ export function House({
   useEffect(() => {
     if (walking) {
       setMoved(true);
+      setChoice(undefined);
     }
   }, [walking]);
   const latest = useRef({ muted, say });
@@ -235,41 +251,45 @@ export function House({
     if (arrived && !latest.current.muted) latest.current.say(arrived.item.phrase);
   }, [arrived]);
 
-  const travel = useCallback(
-    (point: Point) => {
-      atlas.current?.close();
-      setChoice(undefined);
-      go(point);
-    },
-    [go],
-  );
-  const door = useCallback(() => travel(doorstep), [travel]);
-  const exit = useCallback(() => {
-    if (atExit && idle) navigate('street');
-    else door();
-  }, [atExit, idle, navigate, door]);
-  const inspect = useCallback(
-    (next: Choice) => {
-      atlas.current?.close();
-      setChoice(next);
-      go(next.station);
-    },
-    [go],
-  );
-  function overview() {
+  const showMap = useCallback((target?: HousePin) => {
     stop();
     setChoice(undefined);
+    if (target) setPin(target);
     setShowWords(false);
-    atlas.current?.showModal();
+    setMapOpen(true);
+    if (!atlas.current?.open) atlas.current?.showModal();
+    atlas.current?.scrollTo(0, 0);
+  }, [stop]);
+  function overview() {
+    showMap();
   }
+  const exit = useCallback(() => {
+    if (atExit && idle) navigate('street');
+    else showMap(frontDoor);
+  }, [atExit, idle, navigate, showMap]);
+  const inspect = useCallback(
+    (next: Choice) => {
+      stop();
+      setChoice(next);
+      if (withinReach(p, next.station)) {
+        // Khi đã đứng cạnh đồ vật, hiệu ứng `arrived` sẽ tự đọc từ.
+        setPin(undefined);
+        return;
+      }
+      // Ở xa: đọc từ ngay và ghim vị trí đồ vật để có thể đi tới, không mở sơ đồ nhà.
+      setPin(itemPin(next));
+      if (!latest.current.muted) latest.current.say(next.item.phrase);
+    },
+    [p, stop],
+  );
   function interact() {
     if (!idle || paused) return;
     if (atExit) return navigate('street');
-    if (arrived) {
-      say(arrived.item.phrase);
+    if (shown) {
+      say(shown.item.phrase);
       return;
     }
-    if (near) inspect({ station: near, item: near.items[0] });
+    if (nearby) inspect(nearby);
   }
   function cancel() {
     stop();
@@ -287,23 +307,21 @@ export function House({
   });
   const action =
     idle &&
-    !arrived &&
-    (atExit ? { text: '出门', vi: 'Ra phố' } : near?.items[0].phrase);
-  const target =
-    goal &&
-    (goal === doorstep
-      ? 'cửa ra phố'
-      : goal === choice?.station
-        ? choice.item.phrase.vi
-        : homeRooms[roomAt(goal)].phrase.vi);
+    !shown &&
+    (atExit ? { text: '出门', vi: 'Ra phố' } : nearby?.item.phrase);
   return (
     <WalkView
       house
-      inspecting={arrived?.item.box}
+      coat={g.dodoLife?.worn.includes('coat')}
+      inspecting={shown?.item.box}
       night={g.time >= 1140}
       walk={walk}
+      waypoint={pin?.point}
       overview={overview}
-      scenery={<Objects select={inspect} selected={arrived?.item} door={exit} />}
+      scenery={<>
+        <Objects select={inspect} selected={shown?.item} door={exit} />
+        {g.dodoLife && <Furnishings g={g} />}
+      </>}
     >
       <header className={c.hud}>
         <button type="button" className={c.profile} onClick={overview} aria-label="Xem các phòng">
@@ -344,32 +362,34 @@ export function House({
       {warnings && <div className={c.warnings}>{warnings}</div>}
       {findFridge ? (
         <button type="button" className={h.quest} onClick={() => {
-          travel(homeRooms.kitchen);
+          showMap({ point: homeRooms.kitchen, label: homeRooms.kitchen.phrase.vi });
           if (!muted) say(word('菜放在哪儿？|Rau để ở đâu?'));
         }}>
-          <b>Dodo · 1/3</b> Vào bếp · 菜放在哪儿？
+          <b>Dodo · 1/3</b> Xem vị trí bếp · 菜放在哪儿？
         </button>
       ) : story && story.id === 1 && story.next?.target === 'cafe' ? (
         <button type="button" className={h.quest} onClick={exit}>
-          <b>Dodo · 2/3</b> {atExit && idle ? 'Ra phố' : 'Đến cửa ra phố'}
+          <b>Dodo · 2/3</b> {atExit && idle ? 'Ra phố' : 'Xem vị trí cửa ra phố'}
           <Icon name="arrow-right" size={15} />
         </button>
       ) : task && (task.status === 'active' || task.status === 'ready') && (
         <button type="button" className={h.quest}
           onClick={() => {
             if (task.status === 'ready') return exit();
-            overview();
-            setShowWords(true);
+            const key = task.targets.find(t => !t.done)?.key;
+            const station = furniture.find(f => f.items.some(item => item.phrase.text === key));
+            const item = station?.items.find(i => i.phrase.text === key);
+            showMap(station && item ? itemPin({ station, item }) : undefined);
           }}>
           <b>Dodo · {task.found}/{task.targets.length}</b>
-          {task.status === 'ready' ? 'Ra phố nhận thưởng' :
+          {task.status === 'ready' ? atExit && idle ? 'Ra phố nhận thưởng' : 'Xem vị trí cửa ra phố' :
             task.targets.filter(t => !t.done).map(t => <span lang="zh-CN" key={t.key}>{t.key}</span>)}
         </button>
       )}
-      {arrived ? (
+      {shown ? (
         <ItemCard
           g={g}
-          choice={arrived}
+          choice={shown}
           navigate={navigate}
           send={send}
           say={say}
@@ -378,9 +398,9 @@ export function House({
         />
       ) : (
         <div className={c.info} role="status">
-          {target ? (
-            <button type="button" onClick={cancel}>
-              Đang đến {target} <Icon name="x" size={15} />
+          {pin ? (
+            <button type="button" onClick={overview}>
+              <Icon name="target" size={15} /> {pin.label} · Sơ đồ
             </button>
           ) : !moved ? (
             <span>
@@ -406,7 +426,7 @@ export function House({
           Việc ở nhà
         </button>
       </nav>
-      <dialog ref={atlas} className={c.atlas} aria-label="Sơ đồ nhà" onClose={() => setShowWords(false)}>
+      <dialog ref={atlas} className={c.atlas} aria-label="Sơ đồ nhà" onClose={() => setMapOpen(false)}>
         <header>
           <h2>Sơ đồ nhà</h2>
           <button type="button" aria-label="Đóng sơ đồ" onClick={() => atlas.current?.close()}>
@@ -419,20 +439,22 @@ export function House({
               type="button"
               key={key}
               style={{ left: i % 2 ? '75%' : '25%', top: i < 2 ? '25%' : '75%' }}
-              data-selected={room === key}
-              onClick={() => travel(homeRooms[key])}
+              data-selected={pin ? roomAt(pin.point) === key : room === key}
+              onClick={() => setPin({ point: homeRooms[key], label: homeRooms[key].phrase.vi })}
             >
               <strong lang="zh-CN">{homeRooms[key].phrase.text}</strong>
               {homeRooms[key].phrase.vi}
             </button>
           ))}
-          <i style={perc(p)} />
+          {mapOpen && <MapMarkers area={houseArea} player={p} destination={pin?.point}
+            points={pin && mapPreview(houseArea, p, pin.point).points} />}
         </div>
-        <p>Chọn phòng để Tiểu Tuyết tự đi tới.</p>
+        <p>{pin ? <><b>{pin.label}</b> · Đóng sơ đồ và dùng cần hoặc phím mũi tên để đi đến ghim vàng.</>
+          : 'Chọn phòng hoặc đồ vật để xem đường đi từ chấm xanh.'}</p>
         <div className={c.choices}>
-          <button type="button" onClick={exit}>
-            {atExit ? 'Ra phố' : 'Đi đến cửa ra phố'}
-          </button>
+          <button type="button" onClick={() => atlas.current?.close()}>Trở lại nhà</button>
+          {pin && <button type="button" onClick={() => setPin(undefined)}>Bỏ ghim</button>}
+          <button type="button" onClick={() => setPin(frontDoor)}>Cửa ra phố</button>
           <button type="button" aria-expanded={showWords} onClick={() => setShowWords(!showWords)}>
             Đồ vật trong nhà
           </button>
@@ -451,7 +473,7 @@ export function House({
                         all.findIndex((c) => c.item.phrase.text === item.phrase.text) === i,
                     )
                     .map((entry) => (
-                      <button type="button" key={entry.item.phrase.text} onClick={() => inspect(entry)}>
+                      <button type="button" key={entry.item.phrase.text} onClick={() => showMap(itemPin(entry))}>
                         <b lang="zh-CN">{entry.item.phrase.text}</b> {entry.item.phrase.vi}
                       </button>
                     ))}

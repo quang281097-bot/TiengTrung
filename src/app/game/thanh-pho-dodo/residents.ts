@@ -1,4 +1,6 @@
 import { word } from '../life/model';
+import { distance, type Point } from '../life/walkMap';
+import { doors } from './districts';
 
 // Keep the legacy x as an ID, independent of screen positions and map size.
 // Keep the original 8 and the first expansion's 26 in their saved order.
@@ -59,16 +61,46 @@ const residents: ResidentRow[] = [
 function streetY(x: number, y: number) {
   // Keep Tiểu Châu beside the market, clear of the fountain's west tree.
   if (x === 633) return 488;
+  // The market sidewalk returns at y=488. Keep both neighbours within
+  // speaking distance when walking straight back towards the house.
+  if (x === 389 || x === 159) return 540;
   const south = y >= 1024;
   const local = south ? y - 1024 : y;
   if (!south && x < 1536) return local < 400 ? 568 : local < 800 ? 1112 : 1976;
   return (south ? 4096 : 0) + (local < 400 ? 612 : local < 800 ? 1208 : 1932);
 }
-export const people = residents.map(([x, y, tile, name, ...lines]) => ({
-  key: String(x), x: x * 2, y: streetY(x, y), tile, name: word(name), lines: lines.map(word),
-}));
+// Keep the seller and the meeting spot together even if the storefront moves.
+// The old x coordinates remain the resident IDs in saves and story data.
+const shops = new Map([[1906, 'bakery'], [2703, 'florist']]);
+export const people = residents.map(([x, y, tile, name, ...lines]) => {
+  const shop = shops.get(x);
+  const door = shop && doors[shop];
+  const position = door ? { x: door.x - 44, y: door.y - 42 } : { x: x * 2, y: streetY(x, y) };
+  return { key: String(x), ...position, shop, tile, name: word(name), lines: lines.map(word) };
+});
 export type Resident = typeof people[number];
 export const residentByKey = new Map(people.map(p => [p.key, p]));
+export const shopkeeper = new Map(people.flatMap(p => p.shop ? [[p.shop, p] as const] : []));
+// Visiting residents appear only for the current objective. Their permanent
+// addresses, contact IDs and daily activities stay in the original district.
+function visitor(key: string, resident: string, x: number, y: number) {
+  const person = residentByKey.get(resident)!;
+  return { ...person, key, x, y, shop: undefined, resident };
+}
+export const townVisitors = new Map([
+  visitor('breadCart', '1906', 974, 536),
+  visitor('flowerCart', '2703', 1110, 488),
+  visitor('mealBreak', '797', 964, 536),
+  visitor('fruitStand', '1914', 1444, 536),
+  visitor('artClass', '898', 1026, 508),
+  visitor('teaStand', '2933', 2456, 536),
+  visitor('bankDesk', '903', 880, 566),
+].map(v => [v.key, v]));
+export const personAt = (at: string) => townVisitors.get(at) ?? residentByKey.get(at) ?? shopkeeper.get(at);
+export const nearResident = (resident: Resident, p: Point) => distance(resident, p) <= 76;
+export const meetingSpot = (person: Resident) => ({
+  x: person.shop ? doors[person.shop].x : person.x - 34, y: person.y,
+});
 
 // The atlas contains 43 residents and 5 cyclists. Every frame is a square with feet on the same baseline.
 export const spritePosition = (tile: number) => ((tile % 8) * 100) / 7 + '% ' + Math.floor(tile / 8) * 20 + '%';

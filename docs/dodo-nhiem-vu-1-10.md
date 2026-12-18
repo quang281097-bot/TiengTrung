@@ -13,15 +13,15 @@ Dodo ghi lời hứa vào cuốn sách đỏ. Qua 10 nhiệm vụ, người chơ
 | Cấp | Tổng XP để mở cấp | Nhiệm vụ chính | Mục tiêu | Phần thưởng |
 | --- | ---: | --- | --- | ---: |
 | 1 | 0 | Lời hứa trước cửa quán | Giúp bà Lâm và tìm đúng cửa quán | 200 XP + ¥10 |
-| 2 | 500 | Chiếc tạp dề đầu tiên | Phục vụ khách, trả tiền thối và nhận lương | 350 XP + ¥15 |
-| 3 | 1.500 | Giỏ quả cho hai bà cháu | Mua đúng 6 loại quả và cất vào tủ lạnh | 500 XP + ¥20 |
-| 4 | 3.000 | Bông hoa bên cửa sổ | Đến Phố Đông và chọn hoa cho bà | 700 XP + ¥25 |
-| 5 | 5.500 | Cuộc hẹn với Tiểu Mỹ | Hẹn bạn và hoàn tất buổi gặp ở quán nước | 1.000 XP + ¥30 |
-| 6 | 9.000 | Ít đá hay không đá? | Nghe và sửa đúng phiếu gọi món | 1.500 XP + ¥40 |
-| 7 | 14.000 | Khoản vốn đầu tiên | Ghé ngân hàng và tích đủ ¥500 trong quỹ | 2.000 XP + ¥50 |
-| 8 | 21.000 | Ca trực của quản lý | Lên chức C5 và hoàn thành một ca quản lý | 3.000 XP + ¥100 |
-| 9 | 30.000 | Chìa khóa quán nhỏ | Hoàn tất sáu bước chuẩn bị mở quán | 4.500 XP + ¥150 |
-| 10 | 45.000 | Bàn số một | Đón bà Lâm, bán đơn đầu và tính đúng lãi | ¥200 + danh hiệu |
+| 2 | 200 | Chiếc tạp dề đầu tiên | Phục vụ khách, trả tiền thối và nhận lương | 350 XP + ¥15 |
+| 3 | 600 | Giỏ quả cho hai bà cháu | Mua đúng 6 loại quả và cất vào tủ lạnh | 500 XP + ¥20 |
+| 4 | 1.200 | Bông hoa bên cửa sổ | Gặp Tiểu Lan gần siêu thị và chọn hoa cho bà | 700 XP + ¥25 |
+| 5 | 2.200 | Cuộc hẹn với Tiểu Mỹ | Hẹn bạn và hoàn tất buổi gặp ở quán nước | 1.000 XP + ¥30 |
+| 6 | 3.700 | Ít đá hay không đá? | Nghe và sửa đúng phiếu gọi món | 1.500 XP + ¥40 |
+| 7 | 6.000 | Khoản vốn đầu tiên | Gặp An Na gần nhà và tích đủ ¥500 trong quỹ | 2.000 XP + ¥50 |
+| 8 | 9.500 | Ca trực của quản lý | Lên chức C5 và hoàn thành một ca quản lý | 3.000 XP + ¥100 |
+| 9 | 15.000 | Chìa khóa quán nhỏ | Hoàn tất sáu bước chuẩn bị mở quán | 4.500 XP + ¥150 |
+| 10 | 22.500 | Bàn số một | Đón bà Lâm, bán đơn đầu và tính đúng lãi | ¥200 + danh hiệu |
 
 Cột tổng XP dùng các mốc hiện có của game. Phần thưởng ở cột cuối chỉ nhận một lần, cộng riêng với XP hoạt động, tiền tip và lương.
 
@@ -30,8 +30,8 @@ Cột tổng XP dùng các mốc hiện có của game. Phần thưởng ở c�
 ## Người chơi nhận và theo dõi nhiệm vụ thế nào?
 
 - Gặp Dodo trước cửa nhà, mở **Câu chuyện** để nhận nhiệm vụ đầu tiên. Các nhiệm vụ sau mở khi đã nhận thưởng nhiệm vụ trước và đủ cấp. Có thể tạm gác câu chuyện để tự do đi lại.
-- Mục **Hằng ngày** giữ ba nhóm hiện có là Trong nhà, Hàng xóm và Dạo phố. Một hành động có thể tính cho cả hai mục nếu đã nhận cả hai nhiệm vụ. Mỗi nhiệm vụ có phần thưởng riêng.
-- Trên bản đồ, người chơi ghim một việc đang làm. **Chỉ đường** đưa đến người hoặc địa điểm tiếp theo. Nếu thiếu điều kiện, bảng ghi cụ thể, chẳng hạn “Còn thiếu 120 XP lên cấp 3” hoặc “Đã làm 8/10 ca để thi C5”.
+- Mục **Hằng ngày** có sáu nhóm gồm Trong nhà, Hàng xóm, Dạo phố, Hội thoại, Giỏ quả và Ghé tiệm. Một hành động có thể tính cho cả hai mục nếu đã nhận cả hai nhiệm vụ. Mỗi nhiệm vụ có phần thưởng riêng.
+- Trên bản đồ, người chơi ghim một việc đang làm. **Xem trên bản đồ** đánh dấu người hoặc địa điểm tiếp theo và vẽ lộ trình. Người chơi tự điều khiển Tiểu Tuyết tới nơi. Nếu thiếu điều kiện, bảng ghi cụ thể, chẳng hạn “Còn thiếu 120 XP lên cấp 3” hoặc “Đã làm 8/10 ca để thi C5”.
 - Hoàn tất các bước, quay lại gặp Dodo và chọn **Nhận thưởng**. Dodo thêm một trang kỷ niệm vào sách đỏ. Có thể mở lại trang để nghe các câu đã gặp.
 
 **Ví dụ thẻ đang ghim ở cấp 3**
@@ -40,7 +40,7 @@ Cột tổng XP dùng các mốc hiện có của game. Phần thưởng ở c�
 > ✓ Lấy đủ 6 loại quả theo danh sách<br>
 > ✓ Thanh toán ở quầy thu ngân<br>
 > ○ Về nhà, cất 6 loại quả vào tủ lạnh<br>
-> **Chỉ đường về nhà**　 **Nghe lại danh sách**
+> **Xem trên bản đồ**　 **Nghe lại danh sách**
 
 ## Chương I · Làm quen với khu phố
 
@@ -53,7 +53,7 @@ Cột tổng XP dùng các mốc hiện có của game. Phần thưởng ở c�
 2. Bà hỏi nên cất rau ở đâu. Vào bếp nhà Tiểu Tuyết, chạm đúng **冰箱** (tủ lạnh). Chạm nhầm thì nghe tên đồ vật vừa chọn và thử lại.
 3. Ra phố, tìm biển **咖啡店**. Đứng trước cửa để nghe bà kể về chiếc bàn bên cửa sổ. Dodo ghi lại lời hứa.
 
-**Điểm cần giữ** · Cấp 1 chỉ cần tới cửa. Nếu cùng hoàn tất ba nhiệm vụ hằng ngày, người mới có thể đạt ngay **200 + 80 + 100 + 120 = 500 XP** để vào quán trong ngày đầu.
+**Điểm cần giữ** · Cấp 1 chỉ cần tới cửa. Nhận **200 XP** của chương đầu là đủ vào quán ở cấp 2. Sáu nhiệm vụ hằng ngày thưởng tổng cộng **720 XP**, đủ mở siêu thị ở cấp 3 ngay trong ngày đầu.
 
 ### 2. Chiếc tạp dề đầu tiên
 
@@ -84,8 +84,8 @@ Cột tổng XP dùng các mốc hiện có của game. Phần thưởng ở c�
 **Tiểu Lan** — 这束花送给谁？<br>
 *Zhè shù huā sòng gěi shéi?* · Bạn tặng bó hoa này cho ai?
 
-1. Dùng **Đi xe → Xe đạp** đến quán cà phê trong khu Trung tâm. Từ đó đi bộ sang tiệm hoa ở Phố Đông.
-2. Gặp Tiểu Lan và chọn **送给林奶奶。** (Tặng bà Lâm). Trả lời đúng câu luyện từ tại tiệm hoa.
+1. Dùng **Đi xe → Xe đạp** đến quán cà phê trong Khu nhà. Từ đó đi về phía siêu thị.
+2. Gặp Tiểu Lan và chọn **送给林奶奶。** (Tặng bà Lâm). Gặp lại cô ngay tại chỗ để làm bài luyện từ.
 3. Chọn hình hoa cho trang sách của bà. Có ba lựa chọn là **向日葵** (hướng dương), **玫瑰花** (hoa hồng) và **百合花** (hoa ly).
 
 **Hoa trên bàn số một** · Chọn loài nào cũng được. Dodo lưu lựa chọn để trang trí bàn của bà ở nhiệm vụ 10. Người chơi không phải mua hoa bằng tiền trong ví.
@@ -106,7 +106,7 @@ Cột tổng XP dùng các mốc hiện có của game. Phần thưởng ở c�
 **Đơn thử của Thanh Nguyệt** — 我要一杯奶茶，五分糖，少冰。<br>
 *Wǒ yào yì bēi nǎichá, wǔ fēn táng, shǎo bīng.* · Cho tôi một ly trà sữa, 50% đường, ít đá.
 
-1. Tới tiệm trà ở Phố cổ, hoàn thành câu luyện từ trong ngày và gặp Thanh Nguyệt.
+1. Gặp Thanh Nguyệt cạnh quán nước ở Khu nhà, hoàn thành câu luyện từ trong ngày rồi nói chuyện tiếp với cô.
 2. Nghe cô đọc đơn. Trên phiếu ghi **奶茶 · 五分糖 · 去冰**. Chạm vào phần ghi sai rồi thay bằng **少冰**.
 3. Xác nhận phiếu đã sửa. Thanh Nguyệt đọc lại cả câu và đóng dấu lên trang công thức trong sách đỏ.
 
@@ -119,11 +119,11 @@ Cột tổng XP dùng các mốc hiện có của game. Phần thưởng ở c�
 **Tiểu Tuyết** — 我想存钱。<br>
 *Wǒ xiǎng cún qián.* · Tôi muốn gửi tiền.
 
-1. Ghé ngân hàng ở Học khu và làm câu luyện từ trong ngày. Sau đó, trong lời thoại riêng của nhiệm vụ, chọn **存钱** (gửi tiền) để phân biệt với **取钱** (rút tiền).
+1. Gặp An Na ở quầy tiết kiệm lưu động gần nhà và làm câu luyện từ trong ngày. Sau đó, trong lời thoại riêng của nhiệm vụ, chọn **存钱** (gửi tiền) để phân biệt với **取钱** (rút tiền).
 2. Mở **Gửi tiết kiệm**. Dodo chỉ ra số tiền đang có, khoản dự phòng và số tiền có thể gửi sau khi trừ chi phí đi chợ.
 3. Tích đủ **¥500 trong quỹ**. Có thể chia thành nhiều lần gửi. Dodo đánh dấu cột mốc đầu tiên trên thước đo vốn ¥10.000.
 
-**Cách tính** · Bài luyện ở cửa ngân hàng không chuyển tiền. Chỉ thao tác xác nhận gửi mới thay đổi ví và quỹ. Nếu đã đủ ¥500, công nhận ngay bước tiền vốn.
+**Cách tính** · Bài luyện ở quầy tiết kiệm không chuyển tiền. Chỉ thao tác xác nhận gửi mới thay đổi ví và quỹ. Nếu đã đủ ¥500, công nhận ngay bước tiền vốn.
 
 ### 8. Ca trực của quản lý
 
@@ -152,14 +152,14 @@ Các kỳ thi đều yêu cầu tỷ lệ đúng ngay từ lần đầu đạt �
 2. Hoàn tất bốn bước có chi phí. Thuê mặt bằng ¥4.000, chọn phong cách trang trí ¥1.000, sắm thiết bị và bàn ghế ¥2.000, nhập mười phần nguyên liệu ¥100.
 3. Chọn món chủ đạo và tuyển Tiểu Lý hoặc Tiểu Mỹ. Khi đủ **6/6 bước**, Dodo trao chìa khóa. Tên nhân viên và món đã chọn sẽ xuất hiện trên hóa đơn ở nhiệm vụ cuối.
 
-**Vì sao dừng ở đây?** · Nếu bắt đầu với đúng ¥10.000, quỹ còn ¥2.900. Sau khi khai trương, nhân vật chuyển sang C6 và không còn nhận ca tại quán cũ. Nếu chưa đủ 45.000 XP, Dodo gợi ý tiếp tục làm quản lý để kiếm XP. Người chơi vẫn có quyền khai trương sớm theo luật hiện tại.
+**Vì sao dừng ở đây?** · Nếu bắt đầu với đúng ¥10.000, quỹ còn ¥2.900. Sau khi khai trương, nhân vật chuyển sang C6 và không còn nhận ca tại quán cũ. Nếu chưa đủ 22.500 XP, Dodo gợi ý tiếp tục làm quản lý để kiếm XP. Người chơi vẫn có quyền khai trương sớm theo luật hiện tại.
 
 ### 10. Bàn số một
 
 **Tiểu Tuyết** — 林奶奶，我给您留了靠窗的座位。<br>
 *Lín nǎinai, wǒ gěi nín liú le kào chuāng de zuòwèi.* · Bà Lâm ơi, cháu đã giữ cho bà chỗ ngồi cạnh cửa sổ.
 
-1. Chọn **Khai trương** nếu quán chưa mở. Tiểu Mỹ điền ngày lên thiệp. Người chơi chọn lời mời bà ngồi, trên bàn hiện loài hoa đã chọn ở Phố Đông.
+1. Chọn **Khai trương** nếu quán chưa mở. Tiểu Mỹ điền ngày lên thiệp. Người chơi chọn lời mời bà ngồi, trên bàn hiện loài hoa đã chọn với Tiểu Lan.
 2. Bà gọi món chủ đạo của quán. Chọn **Mở bán** một lần. Hóa đơn ghi doanh thu ¥35, lương nhân viên ¥10 và giá vốn nguyên liệu ¥10.
 3. Dodo hỏi **赚了多少钱？** (Lãi bao nhiêu?). Chọn giữa **¥35**, **¥25** và **¥15**. Nếu chọn ¥25, Dodo nhắc “Cháu đã trừ lương rồi. Mười phần nguyên liệu hôm trước giá ¥100, vậy một phần giá bao nhiêu?” Chọn đúng ¥15 để khép lại câu chuyện.
 
@@ -185,7 +185,7 @@ Các kỳ thi đều yêu cầu tỷ lệ đúng ngay từ lần đầu đạt �
 
 - **Nhịp lên cấp.** Từ cấp 2, nhiệm vụ chính chỉ bù một phần XP. Sau mỗi lần nhận thưởng, gợi ý hoạt động đang mở phù hợp với mục tiêu kế tiếp, chẳng hạn đi ca để vừa kiếm XP nghề vừa tích vốn. Người đã khai trương sớm vẫn có thể kiếm XP từ các điểm luyện từ, đi chợ, nấu ăn và nhiệm vụ hằng ngày.
 - **Tốc độ tích vốn.** Một ca C5 trả ¥450. Nếu còn thiếu ¥4.500 thì cần thêm 10 ca chỉ tính lương, chưa kể chi tiêu. Nên thử đường chơi từ tài khoản mới trước khi chốt mức thưởng ở cấp 7–9, đặc biệt vì số khách mỗi ca tăng theo ngày chơi.
-- **Thử từ đầu đến cuối.** Kiểm tra một lượt chơi mới, một bản lưu đang mua hàng và một bản lưu đã mở quán. Xác nhận hoa đã chọn vẫn còn sau khi tải lại, nhận thưởng đúng một lần và câu chuyện không thay đổi bản lưu của *Cuộc đời tiếng Trung của tôi*.
+- **Thử từ đầu đến cuối.** Kiểm tra một lượt chơi mới, một bản lưu đang mua hàng và một bản lưu đã mở quán. Xác nhận hoa đã chọn vẫn còn sau khi tải lại, nhận thưởng đúng một lần và tiếp tục đúng chương sau khi mở lại.
 
 ## Mã nguồn liên quan
 

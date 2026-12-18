@@ -1,15 +1,17 @@
 import { drawFruitOrder, goods, quantities } from '../life/kitchen';
 import { type Counts, type Game } from '../life/model';
-import { fruitCount, fruitNames } from './fruitOrder';
+import { fruitCount, fruitNames, shoppingRequest } from './fruitOrder';
+import { recallKey } from '../life/recall';
 import { practiceCards } from './practiceCards';
+import { markTarget } from './quests';
 
 export const modes = { read: 'Làm quen', listen: 'Luyện nghe', speak: 'Tự giao tiếp' };
 export const mistakes = { word: 'Từ vựng', number: 'Số lượng', unit: 'Lượng từ', order: 'Trật tự câu' };
 type Mistake = keyof typeof mistakes;
-type Progress = { next: number; due: number; learned: number; retry: boolean };
+type Progress = { next: number; due: number; learned: number; retry: boolean; recall?: boolean };
 type Attempt = { wrong: boolean; help: boolean; heard: boolean };
 type Card = Attempt & { id: number; variant: number; done: boolean };
-type Basket = Attempt & { list: Counts; picked: string[]; first: number; selected: string; feedback: string };
+type Basket = Attempt & { list: Counts; picked: string[]; first: number; selected: string; feedback: string; recall?: boolean };
 export type Study = {
   mode: keyof typeof modes;
   pages: Record<number, Progress>;
@@ -47,7 +49,7 @@ export function duePages(g: Game) {
 }
 
 export function observeMistake(before: Game, g: Game, key: string) {
-  if (key.startsWith('dodo:story:answer:') && g.dodoStory?.mistakes) {
+  if (key.startsWith('dodo:story:answer:') && g.dodoStory?.recall) {
     problem(g, g.dodoStory.claimed + 1, 'word');
     return;
   }
@@ -71,14 +73,15 @@ export function restoreStudy(g: Game): Game {
       s.errors && (Object.keys(mistakes) as Mistake[]).every(k => n(s.errors[k])) &&
       s.pages && typeof s.pages === 'object' && !Array.isArray(s.pages) &&
       Object.entries(s.pages).every(([k, p]) => id(k) && p && [0, 1].includes(p.next) &&
-        n(p.due) && n(p.learned) && p.learned <= 3 && typeof p.retry === 'boolean') &&
+        n(p.due) && n(p.learned) && p.learned <= 3 && typeof p.retry === 'boolean' &&
+        (p.recall === undefined || typeof p.recall === 'boolean')) &&
       !(b && c) && (c === undefined || (validAttempt(c) && n(c.id) && id(String(c.id)) &&
         [0, 1].includes(c.variant) && typeof c.done === 'boolean')) &&
       (b === undefined || (validAttempt(b) && b.list && Object.keys(b.list).length === fruitCount &&
         Object.entries(b.list).every(([k, v]) => fruitNames.includes(k) && n(v) && v >= 1 && v <= 4) &&
         Array.isArray(b.picked) && new Set(b.picked).size === b.picked.length &&
         b.picked.every(k => Object.hasOwn(b.list, k)) && n(b.first) && b.first <= b.picked.length &&
-        typeof b.feedback === 'string' && (b.selected === '' ||
+        typeof b.feedback === 'string' && (b.recall === undefined || typeof b.recall === 'boolean') && (b.selected === '' ||
           (Object.hasOwn(b.list, b.selected) && !b.picked.includes(b.selected)))))) return g;
   return { ...g, dodoStudy: undefined };
 }
@@ -99,7 +102,12 @@ function choiceError(id: number, expected: string, actual: string): Mistake {
   return id === 3 ? 'unit' : 'word';
 }
 
-// Training uses its own RNG, progress and cart. No shopping, story, XP or clock effects.
+export function basketRecall(b: Basket) {
+  const item = b.selected || Object.keys(b.list).find(k => !b.picked.includes(k))!;
+  return shoppingRequest(b.list, [item]);
+}
+
+// Training can tick off accepted objectives. Only claiming them at Dodo pays XP.
 export function studyAction(g: Game, key: string) {
   if (g.queue.length || g.bill || g.report || g.route) return false;
   const s = study(g);
@@ -117,16 +125,29 @@ export function studyAction(g: Game, key: string) {
     delete s.card;
     return true;
   }
-  if (action === 'basket' && !param && !c && (!b || b.picked.length === fruitCount)) {
+  const finished = (!c || c.done) && (!b || b.picked.length === fruitCount);
+  if (action === 'basket' && !param && finished) {
+    delete s.card;
     s.basket = { ...clean(), list: drawFruitOrder(s, fruitCount), picked: [], first: 0, selected: '', feedback: '' };
     return true;
   }
-  if (action === 'open' && !b && (!c || c.done) && /^([1-9]|10)$/.test(param)) {
+  if (action === 'open' && finished && /^([1-9]|10)$/.test(param)) {
+    delete s.basket;
     const id = Number(param);
-    s.card = { ...clean(), id, variant: s.pages[id]?.next ?? 0, done: false };
+    s.card = { ...clean(), id, variant: s.pages[id]?.next ?? 0, done: false, wrong: !!s.pages[id]?.recall };
     return true;
   }
   if (c?.done || b?.picked.length === fruitCount) return false;
+  if (b?.recall) {
+    if (action !== 'answer' || param !== recallKey(basketRecall(b))) return false;
+    delete b.recall;
+    return true;
+  }
+  if (c && s.pages[c.id]?.recall) {
+    if (action !== 'answer' || param !== recallKey(practiceCards[c.id - 1][c.variant].reply)) return false;
+    delete s.pages[c.id].recall;
+    return true;
+  }
   const a = c ?? b;
   if (a && (action === 'help' || action === 'heard') && !param && !a[action]) {
     a[action] = true;
@@ -135,7 +156,7 @@ export function studyAction(g: Game, key: string) {
   if (b && action === 'pick' && !b.selected && fruitNames.includes(param) && !b.picked.includes(param)) {
     if (!b.list[param]) {
       if (!b.wrong) problem(g, 3, 'word');
-      b.wrong = true;
+      b.wrong = b.recall = true;
       b.feedback = param + ' không có trong đơn. Nghe lại nhé!';
     } else {
       b.selected = param;
@@ -147,12 +168,13 @@ export function studyAction(g: Game, key: string) {
     const n = b.list[b.selected];
     if (n !== Number(param)) {
       if (!b.feedback) problem(g, 2, 'number');
-      b.wrong = true;
+      b.wrong = b.recall = true;
       const unit = goods[b.selected].unit;
       b.feedback = quantities[n - 1] + unit + '，不是' + quantities[Number(param) - 1] + unit + '。 Thử đếm lại nhé!';
     } else {
       if (score(s, b)) b.first++;
       b.picked.push(b.selected);
+      if (b.picked.length === fruitCount) markTarget(g, 'basket', 'full');
       Object.assign(b, clean(), { selected: '', feedback: '' });
     }
     return true;
@@ -165,6 +187,7 @@ export function studyAction(g: Game, key: string) {
     if (param !== (speaking ? q.parts.join('/') : q.reply.text)) {
       if (!c.wrong) problem(g, c.id, speaking ? 'order' : choiceError(c.id, q.reply.text, param));
       c.wrong = true;
+      if (!speaking) page(s, c.id).recall = true;
     } else {
       const p = page(s, c.id);
       const first = score(s, c);
@@ -173,6 +196,7 @@ export function studyAction(g: Game, key: string) {
       p.due = g.day + (first ? p.learned === 3 ? 4 : 1 : 0);
       p.next = 1 - c.variant;
       c.done = true;
+      markTarget(g, 'dialogue', String(c.id));
     }
     return true;
   }

@@ -5,6 +5,8 @@ import { furniture } from '../life/homeMotion';
 import { distance, type Point } from '../life/walkMap';
 import { cityArea, venues } from './districts';
 import { people, residentByKey } from './residents';
+import { practiceCards } from './practiceCards';
+import { visitXp } from './visits';
 export { people } from './residents';
 
 export const dodo = { x: 456, y: 564 };
@@ -34,7 +36,7 @@ const visitSets = [
   ['bikes', 'pets', 'tech'], ['music', 'park', 'sports'], ['fruit', 'opera', 'candy'],
 ];
 const places = new Map([...placeSets, ...visitSets].flat().map(key => [key, venues[key] ? word(venues[key].name) : place(key)]));
-export const questIds: QuestId[] = ['items', 'neighbors', 'places'];
+export const questIds: QuestId[] = ['items', 'neighbors', 'places', 'dialogue', 'basket', 'shops'];
 const quests = {
   items: {
     name: 'Trong nhà', title: 'Tìm đồ cho Dodo', xp: 80, coins: 50,
@@ -52,6 +54,24 @@ const quests = {
     targets: (day: number, legacy: boolean) => (day === 1 || legacy ? placeSets[(day - 1) % placeSets.length]
       : visitSets[(day - 2) % visitSets.length]).map(key => ({ key, phrase: places.get(key)! })),
   },
+  dialogue: {
+    name: 'Hội thoại', title: 'Ba lời đáp', xp: 120, coins: 60,
+    line: word('请回答三个问题。|Trả lời đúng một câu ở mỗi chủ đề dưới đây. Bạn có thể thử lại.'),
+    targets: (day: number) => [0, 1, 2].map(offset => {
+      const index = ((day - 1) * 3 + offset) % practiceCards.length;
+      return { key: String(index + 1), phrase: practiceCards[index][0].prompt };
+    }),
+  },
+  basket: {
+    name: 'Giỏ quả', title: 'Đơn hàng trái cây', xp: 140, coins: 70,
+    line: word('请帮我买六种水果。|Chọn đúng loại và số lượng trong một giỏ luyện tập. Bạn không mất tiền.'),
+    targets: () => [{ key: 'full', phrase: word('六种水果|Hoàn thành một giỏ gồm 6 loại quả') }],
+  },
+  shops: {
+    name: 'Ghé tiệm', title: 'Nghe lời người bán', xp: 160, coins: 80,
+    line: word('听一听，选一选。|Đến từng địa điểm có dấu sao, nghe và chọn đúng từ ở cửa.'),
+    targets: (day: number) => visitSets[(day - 1) % visitSets.length].map(key => ({ key, phrase: places.get(key)! })),
+  },
 };
 
 export function quest(g: Game, id: QuestId) {
@@ -59,9 +79,14 @@ export function quest(g: Game, id: QuestId) {
   const saved = g.dodoQuests?.[id];
   const progress = saved?.claimed && saved.claimed < g.day ? undefined : saved;
   const keys = id === 'neighbors' && !progress ? dailyNeighbors(g.day) : progress?.residents;
-  const targets = config.targets(progress?.day ?? g.day, !!progress && !progress.expanded, keys).map(item => ({
-    ...item, done: !!progress?.found.includes(item.key),
-  }));
+  const targets = config.targets(progress?.day ?? g.day, !!progress && !progress.expanded, keys).map(item => {
+    const done = !!progress?.found.includes(item.key);
+    if (id !== 'dialogue') return { ...item, done };
+    const topic = Number(item.key);
+    const next = g.dodoStudy?.pages[topic]?.next ?? 0;
+    const prompt = practiceCards[topic - 1][done ? 1 - next : next].prompt;
+    return { ...item, phrase: prompt, done };
+  });
   const found = targets.filter(item => item.done).length;
   const status = !progress ? 'available' : progress.claimed ? 'claimed' : found === targets.length ? 'ready' : 'active';
   return { id, name: config.name, title: config.title, xp: config.xp, coins: config.coins,
@@ -105,6 +130,8 @@ export function questAction(g: Game, key: string) {
   const kind = questIds.find(k => k === id);
   if (!kind) return false;
   if (action === 'find') {
+    // Study and listening results are recorded only by their answer handlers.
+    if (kind !== 'items' && kind !== 'neighbors' && kind !== 'places') return false;
     if (kind === 'items' && g.at !== 'home') return false;
     return markTarget(g, kind, x);
   }
@@ -113,7 +140,9 @@ export function questAction(g: Game, key: string) {
   const q = quest(g, kind);
   if (action === 'accept' && q.status === 'available') {
     g.dodoQuests ??= {};
-    g.dodoQuests[kind] = { day: g.day, found: [],
+    // A door lesson already passed today cannot be played a second time.
+    const found = kind === 'shops' ? q.targets.filter(t => visitXp(g, t.key)).map(t => t.key) : [];
+    g.dodoQuests[kind] = { day: g.day, found,
       ...(kind === 'places' ? { expanded: true } : {}),
       ...(kind === 'neighbors' ? { residents: q.targets.map(t => t.key) } : {}),
     };

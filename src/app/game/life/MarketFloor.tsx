@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { checkoutStop, entry, stops, distance, type Point } from './marketMotion';
 import { directions, useMarketWalk } from './useMarketWalk';
-import type { Phrase } from '../story';
+import type { Phrase } from '../gameWords';
 import { checkoutSign, goods, sections } from './kitchen';
 import { word, type Counts, type Step } from './model';
 import m from './Market.module.css';
@@ -39,7 +39,7 @@ export function MarketFloor({
   needs,
   paid,
 }: FloorProps) {
-  const aisle = step?.id.startsWith('aisle-') || step?.id === 'dodo-checkout';
+  const aisle = step?.id === 'dodo-checkout';
   const hunting = step?.type === 'hunt';
   const shelf = step?.shelf;
   const checkout = paid || step?.effect === 'checkout' || step?.type === 'pay';
@@ -49,8 +49,7 @@ export function MarketFloor({
     busy,
   );
   const [inspect, setInspect] = useState<Phrase>();
-  const findingTill = step?.id === 'aisle-checkout' || step?.id === 'dodo-checkout';
-  const options = (findingTill || free ? [...signs, cashier] : signs).filter(
+  const options = (aisle || free ? [...signs, cashier] : signs).filter(
     (p) => !aisle || step?.choices.some((c) => c.text === p.text),
   );
   const active = options.reduce(

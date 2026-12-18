@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Icon from '../../../components/ui/Icon';
-import type { Phrase } from '../story';
+import type { Phrase } from '../gameWords';
 import { money, teaTables, word, type Command, type Game } from './model';
 import { spending } from './payment';
 import { teas } from './social';
@@ -25,7 +25,7 @@ function Drink({ index }: { index: number }) {
 }
 
 export function TeaRoom({
-  g, sit, say, menuOpen, busy, playerName = 'Nhất Tuyết',
+  g, sit, say, menuOpen, busy, playerName = 'Tiểu Tuyết',
 }: {
   playerName?: string;
   g: Game;

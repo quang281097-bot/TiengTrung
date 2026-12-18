@@ -1,65 +1,6 @@
-import { useState } from 'react';
-import Icon from '../../../components/ui/Icon';
-import { goods, quantities } from './kitchen';
-import { Product } from './Product';
 import { change, notes, total } from './wallet';
 import { money, type Game } from './model';
 import css from './Campaign.module.css';
-
-export function Quantity({
-  item,
-  price,
-  max = quantities.length,
-  disabled,
-  send,
-}: {
-  item: string;
-  price: number;
-  max?: number;
-  disabled: boolean;
-  send: (a: string) => void;
-}) {
-  const [amount, setAmount] = useState(1);
-  const { unit, name } = goods[item];
-  return (
-    <div className={css.quantity}>
-      <div className={css.heading}>
-        <Product name={item} />
-        <b>{name.replace('|', ' · ')}</b>
-        <strong>{money(price * amount)}</strong>
-      </div>
-      <div className={css.stepper}>
-        <button
-          type="button"
-          disabled={disabled || amount === 1}
-          aria-label="Giảm số lượng"
-          onClick={() => setAmount(amount - 1)}
-        >
-          −
-        </button>
-        <output>
-          {amount} {unit}
-        </output>
-        <button
-          type="button"
-          disabled={disabled || amount >= max}
-          aria-label="Tăng số lượng"
-          onClick={() => setAmount(amount + 1)}
-        >
-          +
-        </button>
-      </div>
-      <button
-        type="button"
-        className={css.primary}
-        disabled={disabled}
-        onClick={() => send(quantities[amount - 1] + unit)}
-      >
-        Thêm vào giỏ · {money(price * amount)}
-      </button>
-    </div>
-  );
-}
 
 export function CashTray({ g, send, busy }: { g: Game; send: (a: string) => void; busy: boolean }) {
   const s = g.queue[0],

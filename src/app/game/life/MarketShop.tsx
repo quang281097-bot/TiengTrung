@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
-import type { Phrase } from '../story';
+import type { Phrase } from '../gameWords';
 import { arrivals, cost, dishes, goods, missing, quantities, sections, stock, unitPrice } from './kitchen';
 import { level, money, skill, word, type Counts, type Game } from './model';
 import { Product } from './Product';

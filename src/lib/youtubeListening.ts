@@ -36,11 +36,6 @@ export type YoutubePresetMeta = {
 
 export const YOUTUBE_LISTENING_PRESETS: YoutubePresetMeta[] = [
   {
-    videoId: 'Id6UkrKkhsE',
-    title: '凯丽老师的课堂 18：你要什么？',
-    badge: 'HSK 1 · Hội thoại',
-  },
-  {
     videoId: 'rwnyaH6cTDE',
     title: '餐车中文对话：面条和饺子',
     badge: 'HSK 1–2 · Hội thoại',

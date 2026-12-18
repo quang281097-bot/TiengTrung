@@ -1,7 +1,8 @@
 import { gamePinyin } from './pronunciation';
 import { actions, type Action, type Phrase, type Place } from '../gameWords';
 
-export const levels = [0, 500, 1500, 3000, 5500, 9000, 14000, 21000, 30000, 45000];
+// Cumulative character XP. The first story reward alone opens the café.
+export const levels = [0, 200, 600, 1200, 2200, 3700, 6000, 9500, 15000, 22500];
 export const teaTables = [1, 2, 3, 4] as const;
 export const titles = [
   '新手|Người mới',
@@ -14,28 +15,6 @@ export const titles = [
   '店长|Quản lý',
   '创业者|Khởi nghiệp',
   '老板|Chủ cửa hàng',
-];
-export const days = [
-  'Buổi sáng của tôi',
-  'Đường đến quán',
-  'Ca làm đầu tiên',
-  'Đi siêu thị',
-  'Bữa tối tự nấu',
-  'Đạp xe qua phố',
-  'Lời mời của Tiểu Mỹ',
-  'Chuyến xe 101',
-  'Nhận đơn hàng',
-  'Học pha chế',
-  'Đứng quầy thu ngân',
-  'Bữa hẹn ở nhà hàng',
-  'Vị khách khó tính',
-  'Thi thăng chức',
-  'Nhập hàng',
-  'Phân công ca',
-  'Quỹ khởi nghiệp',
-  'Mặt bằng mới',
-  'Tuyển cộng sự',
-  'Ngày khai trương',
 ];
 export const seconds = {
   action: [15, 10, 5],
@@ -142,13 +121,13 @@ export type Route = {
   boarded: boolean;
 };
 export type Bill = {
-  purpose: 'groceries' | 'ticket' | 'food' | 'tea' | 'cafe';
+  purpose: 'groceries' | 'food' | 'tea' | 'cafe';
   price: number;
   tray: Counts;
   offered: number;
   item: string;
 };
-export type QuestId = 'items' | 'neighbors' | 'places';
+export type QuestId = 'items' | 'neighbors' | 'places' | 'dialogue' | 'basket' | 'shops';
 export type Game = {
   version: 1;
   rev: number;
@@ -202,19 +181,21 @@ export type Game = {
     revenue: number;
     costs: number;
   };
-  today: ReturnType<typeof daily>;
+  today: ReturnType<typeof daily> & { recalls?: string[] };
   attempt: ReturnType<typeof attempt>;
   report: boolean;
   feedback: string;
   unlocked: number[];
   favorite?: string;
   metDay?: number;
+  dodoLife?: import('../thanh-pho-dodo/cityLife').CityLife;
   dodoStudy?: import('../thanh-pho-dodo/cityStudy').Study;
   dodoStory?: {
     claimed: number;
     active: boolean;
     marks: string[];
     mistakes: number;
+    recall?: boolean;
     flower?: string;
     receipt?: Counts;
     openingDay?: number;
@@ -326,7 +307,7 @@ export function step(
     choices,
     answer: correct.text,
     type: 'action',
-    speaker: 'Nhất Tuyết',
+    speaker: 'Tiểu Tuyết',
     room: 'living',
     art: 'work',
     ...opts,
@@ -381,6 +362,6 @@ export function profile(seed: number): Game {
     attempt: attempt(),
     report: false,
     feedback: '',
-    unlocked: [1],
+    unlocked: [],
   };
 }

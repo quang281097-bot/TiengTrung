@@ -96,10 +96,8 @@
   min-height: 45px;
   box-shadow: 0 2px #ba8947;
 }
-.answers button[data-guide=true] { background: #e0f1cf; border-color: #30705b; }
 .answers button:hover { background: #ffe097; }
 .answers small { font-size: 12px; }
-.quiz p[role] { margin: 11px 0 0; font-size: 13px; color: #8c291f; }
 .stamps { display: grid; grid-template-columns: repeat(10,1fr); gap: 4px; }
 .stamps button[aria-pressed] {
   height: 37px;

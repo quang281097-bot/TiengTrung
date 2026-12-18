@@ -2,7 +2,7 @@ import { gate, invest, launchStep, nextProject, sale } from '../life/business';
 import { jobs, wages } from '../life/career';
 import { menuItems } from '../life/counter';
 import { changeCart, cost, dishes, missing, plan, recipe, storageCommands } from '../life/kitchen';
-import { addTime, attempt, clamp, daily, elapsedTime, level, money, pick, profile, skill, step, teaTables, word,
+import { addTime, attempt, clamp, daily, elapsedTime, level, money, pick, profile, skill, teaTables, word,
   type Command, type Game, type Mode } from '../life/model';
 import { spending, ticketBudget } from '../life/payment';
 import { consumed, meals, teas } from '../life/social';
@@ -10,8 +10,9 @@ import { entranceAt } from './districts';
 import { enterOnFoot, lineFor, locations } from '../life/travel';
 import { debit, total } from '../life/wallet';
 import { markTarget, questAction, restoreQuests } from './quests';
-import { answerVisit } from './visits';
-import { restoreStory, storyAction, storyFind, updateStory } from './windowStory';
+import { answerVisit, visitXp } from './visits';
+import { lifeAction, restoreLife } from './cityLife';
+import { restoreStory, storyAction, storyFind, storyView, updateStory } from './windowStory';
 import { fruitCount, fruitTask } from './fruitOrder';
 import { observeMistake, restoreStudy, studyAction } from './cityStudy';
 import { breakfast, currentInteraction, interact, kitchen, market, openShift, purchase, review } from './interactions';
@@ -25,7 +26,6 @@ export const cafeMenu: [string, number][] = [
 export function startCity() {
   const g = profile(21);
   g.time = 500;
-  g.unlocked = [];
   return g;
 }
 
@@ -35,7 +35,7 @@ export function restartCity(previous: Game): Game {
 }
 
 export function resumeCity(saved: Game): Game {
-  const g = restoreStudy(restoreStory(restoreQuests(saved)));
+  const g = restoreLife(restoreStudy(restoreStory(restoreQuests(saved))));
   const live = !g.route && !g.report && currentInteraction(g);
   const stale = !!(g.route || ((g.queue.length || g.bill) && !live));
   if (!stale && !g.unlocked.length) return g;
@@ -168,8 +168,8 @@ export function cityCommands(g: Game): Command[] {
       const [label, price, , primary, others] = project;
       const options = [1, 4, 5].includes(g.business.stage) ? [primary, ...others] : [primary];
       options.forEach((option, i) => add('build:' + i, options.length === 1 ? label : word(option).vi,
-        p => launchStep(p, step('dodo-store', '', option, [], { value: String(p.business.stage) }), word(option).text, true),
-        label + ' · ' + money(price), gate(g, true) || (g.fund < price ? 'Quỹ chưa đủ' : '')));
+        p => launchStep(p, word(option).text),
+        label + ' · ' + money(price), gate(g) || (g.fund < price ? 'Quỹ chưa đủ' : '')));
     } else if (!g.business.stock) add('restock', 'Nhập 10 phần', p => {
       p.fund -= 1000;
       p.business.costs += 1000;
@@ -191,6 +191,7 @@ export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
   if (g.rev !== rev || !Number.isFinite(elapsed) || elapsed < 0 || g.route) return g;
   const next = structuredClone(g);
   next.rev++;
+  if (key.startsWith('dodo:life:')) return lifeAction(next, key) ? next : g;
   if (key.startsWith('dodo:study:')) return studyAction(next, key) ? next : g;
   if (g.queue.length) {
     if (g.report || !interact(next, key, Math.max(elapsed, elapsedTime(g)))) return g;
@@ -198,7 +199,10 @@ export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
     next.feedback = '';
     next.attempt = attempt();
     if (key.startsWith('dodo:visit:')) {
-      if (!answerVisit(next, key)) return g;
+      const venue = key.split(':')[2];
+      const view = storyView(next);
+      if (!answerVisit(next, key, view.venue === venue ? view.lessonAt : undefined)) return g;
+      if (visitXp(next, venue)) markTarget(next, 'shops', venue);
     } else if (key.startsWith('dodo:story:')) {
       if (!storyAction(next, key)) return g;
     } else if (key.startsWith('dodo:')) {
@@ -208,7 +212,8 @@ export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
       if (!changeCart(next, key.slice(5), price => purchase(next, price, '购物'))) return g;
     } else if (key.startsWith('enter:')) {
       const [, dest, x, y] = key.split(':');
-      if (!Object.hasOwn(locations, dest) || !enterOnFoot(next, dest, { x: Number(x), y: Number(y) }, entranceAt)) return g;
+      if (!Object.hasOwn(locations, dest) || entranceAt({ x: Number(x), y: Number(y) }) !== dest ||
+          !enterOnFoot(next, dest)) return g;
     } else if (!g.report && /^save:[1-9]\d*$/.test(key)) {
       const amount = Number(key.slice(5));
       if (level(g) < 7 || !Number.isSafeInteger(amount) || amount > spending(g)) return g;

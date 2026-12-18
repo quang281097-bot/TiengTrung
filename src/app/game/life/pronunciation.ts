@@ -1,5 +1,5 @@
 import { pinyin } from 'pinyin-pro';
-import type { Phrase } from '../story';
+import type { Phrase } from '../gameWords';
 
 const digits = '零一二三四五六七八九';
 const byDigit = (s: string) => s.replace(/\d/g, (d) => digits[Number(d)]);

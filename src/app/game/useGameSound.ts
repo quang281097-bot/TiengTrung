@@ -1,7 +1,7 @@
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import { MusicContext } from './MusicControl';
-import type { Phrase } from './story';
+import type { Phrase } from './gameWords';
 import { spokenLine } from './life/pronunciation';
 
 const tones = {

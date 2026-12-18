@@ -1,11 +1,13 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
-import type { Phrase } from '../story';
+import type { Phrase } from '../gameWords';
 import { DistrictArt, lots } from '../thanh-pho-dodo/DistrictArt';
 import { PlazaArt } from '../thanh-pho-dodo/PlazaArt';
 import { Snowfall } from '../thanh-pho-dodo/Snowfall';
-import { clamp, distance } from './walkMap';
+import { currentScene, location, reached } from '../thanh-pho-dodo/cityLife';
+import { Phone, PhoneButton } from '../thanh-pho-dodo/Phone';
+import { clamp, distance, mapPreview } from './walkMap';
 import { block, cityArea, districtAt, districts, districtSites, doors, inDistrict, nearby, plaza, roads, signals, sites, venues } from '../thanh-pho-dodo/districts';
 import { VenueVisit } from '../thanh-pho-dodo/VenueVisit';
 import { lesson, visitXp } from '../thanh-pho-dodo/visits';
@@ -14,11 +16,11 @@ import { QuestBoard, QuestGiver, QuestTracker, type BoardTab } from '../thanh-ph
 import { storyView } from '../thanh-pho-dodo/windowStory';
 import { questions } from '../thanh-pho-dodo/storyPages';
 import { meetingPoint, nearDodo, people, quest, questIds } from '../thanh-pho-dodo/quests';
-import { spritePosition, type Resident } from '../thanh-pho-dodo/residents';
+import { personAt, spritePosition, townVisitors, type Resident } from '../thanh-pho-dodo/residents';
 import { clock, level, levels, money, word, type Game, type QuestId } from './model';
 import { locations, place } from './travel';
 import { useMapWalk } from './useMapWalk';
-import { WalkView, perc } from './WalkView';
+import { MapMarkers, WalkView, perc } from './WalkView';
 import { total } from './wallet';
 import c from './City.module.css';
 
@@ -31,6 +33,8 @@ const tree = word('圣诞树|Cây thông Noel');
 const fountain = word('喷泉|Đài phun nước');
 const greeting = word('圣诞快乐！|Chúc mừng Giáng sinh!');
 const square = word('广场|Quảng trường');
+const wholeCity = -1;
+type Waypoint = { at: string; phone?: string };
 
 const Terrain = memo(function Terrain({ winter, belt = false }: { winter: boolean; belt?: boolean }) {
   const bounds = cityArea.bounds;
@@ -97,6 +101,11 @@ const Blocks = memo(function Blocks({
   goals: string[];
   completed: string[];
 }) {
+  const visitors = [...townVisitors.values()].filter(person => goals.includes(person.key));
+  const present = visitors.length ? [
+    ...people.filter(person => goals.includes(person.key) || !visitors.some(v => v.resident === person.key)),
+    ...visitors,
+  ] : people;
   return (
     <>
       {[530, 1876, 4630, 5952].map((top, i) => (
@@ -134,7 +143,7 @@ const Blocks = memo(function Blocks({
           </button>
         );
       })}
-      {people.map(person => (
+      {present.map(person => (
         <button
           key={person.key}
           className={c.npc}
@@ -171,7 +180,8 @@ type Props = {
 export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, muted, toggle, say, send, close, menu, warnings }: Props) {
   const map = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(initial || '');
-  const [zone, setZone] = useState(0);
+  const [zone, setZone] = useState(initial ? districtAt(doors[initial]) : wholeCity);
+  const [mapOpen, setMapOpen] = useState(!!initial);
   const [venue, setVenue] = useState('');
   const [phrase, setPhrase] = useState<{ line: Phrase; speaker?: Resident }>();
   const speaker = phrase?.speaker;
@@ -179,72 +189,111 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
   const [guided, setGuided] = useState(false);
   const [visited, setVisited] = useState(false);
   const [board, setBoard] = useState<'talk' | 'log'>();
+  const [phone, setPhone] = useState<string>();
+  const [waypoint, setWaypoint] = useState<Waypoint>();
+  const scene = useMemo(() => currentScene(g), [g]);
+  const scenePerson = scene && personAt(scene.at);
   const [tab, selectTab] = useState<BoardTab>('story');
   const story = useMemo(() => storyView(g), [g]);
   const storyTarget = story.status === 'active' && !story.quiz ? story.next?.target : undefined;
   const storyVenue = story.status === 'active' && story.venue === venue;
-  const [meeting, setMeeting] = useState(false);
   const quests = useMemo(() => questIds.map(id => quest(g, id)), [g]);
-  const dailyGoals = useMemo(() => quests.filter(q => q.id !== 'items' && q.status === 'active')
+  const dailyGoals = useMemo(() => quests.filter(q =>
+    (q.id === 'neighbors' || q.id === 'places' || q.id === 'shops') && q.status === 'active')
     .flatMap(q => q.targets.filter(t => !t.done).map(t => t.key)), [quests]);
-  const goals = useMemo(() => storyTarget ? [...dailyGoals, storyTarget] : dailyGoals, [storyTarget, dailyGoals]);
+  const goals = useMemo(() => [...dailyGoals, storyTarget ?? '', scenePerson?.key ?? scene?.at ?? ''],
+    [storyTarget, dailyGoals, scenePerson, scene]);
   const completed = useMemo(() => Object.keys(venues).filter(id => visitXp(g, id)), [g]);
-  const walk = useMapWalk(doors[g.at], paused || !!venue, cityArea);
-  const { p, walking, route, go, stop } = walk;
+  const blocked = paused || !!venue || !!board || phone !== undefined || mapOpen;
+  const walk = useMapWalk(doors[g.at], blocked, cityArea);
+  const { p, walking, stop } = walk;
   const currentZone = districtAt(p);
   const lv = level(g);
   const owner = g.career === 6;
   const byDodo = nearDodo(p);
   const here = byDodo ? undefined : nearby(p);
-  const goal = route.at(-1);
-  const target = goal && !meeting ? nearby(goal) : undefined;
   const landmark = winter ? tree : fountain;
+  const destination = useMemo(() => {
+    if (!waypoint) return;
+    const { at } = waypoint;
+    if (at === 'dodo') return { point: meetingPoint, label: 'Dodo · Trước cửa nhà' };
+    const dest = location(at);
+    return { point: dest.point, label: at === 'store' && owner ? ownShop.vi : dest.name.vi };
+  }, [waypoint, owner]);
+  const goalZone = destination && districtAt(destination.point);
+  const preview = useMemo(() => mapOpen && destination ? mapPreview(cityArea, p, destination.point) : undefined,
+    [mapOpen, p, destination]);
+  const atDestination = waypoint && (waypoint.at === 'dodo' ? byDodo : reached(waypoint.at, p));
   const distanceToPlaza = distance(p, plaza);
-  const idle = !walking && !goal;
+  const idle = !walking;
+  const atScene = !!scene && reached(scene.at, p);
+  const questShop = atScene && scene ? scenePerson?.shop ?? (doors[scene.at] ? scene.at : undefined) : undefined;
+  const storyGuest = storyTarget && reached(storyTarget, p) ? townVisitors.get(storyTarget) : undefined;
+  const guest = storyGuest ?? (atScene && !questShop ? scenePerson : undefined);
+  const openPhone = useCallback((id = '') => {
+    stop();
+    setPhrase(undefined);
+    setPhone(id);
+  }, [stop]);
+  useEffect(() => {
+    if (!waypoint || blocked || !idle) return;
+    const { at, phone: id } = waypoint;
+    if (id && !id.startsWith('@') && (id !== g.dodoLife?.pin || scene?.at !== at)) {
+      setWaypoint(undefined);
+      return;
+    }
+    if (!atDestination) return;
+    setWaypoint(undefined);
+    if (id) setPhone(id);
+  }, [idle, waypoint, blocked, atDestination, g.dodoLife?.pin, scene]);
   const talking = useRef<ReturnType<typeof setTimeout>>();
   useEffect(() => () => clearTimeout(talking.current), []);
   useEffect(() => {
-    if (initial && !map.current?.open) map.current?.showModal();
-  }, [initial]);
+    if (!mapOpen) return;
+    if (!map.current?.open) map.current?.showModal();
+    map.current?.scrollTo(0, 0);
+  }, [mapOpen, zone]);
   useEffect(() => {
     if (walking) setVisited(true);
   }, [walking]);
   useEffect(() => {
-    if (!meeting || !idle || paused) return;
-    setMeeting(false);
-    if (byDodo) setBoard('talk');
-  }, [meeting, idle, paused, byDodo]);
-  useEffect(() => {
-    if (!idle || !here || paused || board || venue) return;
+    if (!idle || !here || blocked) return;
     const promise = story.id === 1 && storyTarget === 'cafe' && here === 'cafe';
-    if (promise || dailyGoals.includes(here)) send('dodo:find:places:' + here);
-    if (promise) {
+    const arrive = quests.some(q => q.id === 'places' && q.status === 'active' && q.targets.some(t => !t.done && t.key === here));
+    if (promise || arrive) send('dodo:find:places:' + here);
+    if (promise && !atScene) {
       setPin('story');
       selectTab('story');
       setBoard('log');
     }
-  }, [idle, here, dailyGoals, storyTarget, story.id, paused, board, venue, send, setPin]);
+  }, [idle, here, quests, storyTarget, story.id, blocked, atScene, send, setPin]);
+  const overview = useCallback(() => {
+    stop();
+    setPhrase(undefined);
+    setBoard(undefined);
+    setPhone(undefined);
+    setGuided(false);
+    setZone(wholeCity);
+    setSelected('');
+    setMapOpen(true);
+  }, [stop]);
+  const guide = useCallback((at: string, phone?: string) => {
+    setWaypoint({ at, phone });
+    overview();
+  }, [overview]);
+  const selectBuilding = useCallback((key: string) => {
+    if (key === questShop) openPhone(g.dodoLife?.pin);
+    else if (scene && (key === scene.at || key === scenePerson?.shop)) guide(scene.at, g.dodoLife?.pin);
+    else guide(key);
+  }, [questShop, openPhone, g.dodoLife?.pin, guide, scene, scenePerson]);
   function meet() {
     if (!board) selectTab(story.status === 'ready' || story.quiz ? 'story'
       : quests.some(q => q.status === 'ready') || pin !== 'story' || story.status === 'locked' ? 'daily' : 'story');
+    if (!byDodo) return guide('dodo');
     map.current?.close();
-    setBoard(undefined);
-    setPhrase(undefined);
-    if (byDodo) {
-      stop();
-      setBoard('talk');
-    } else {
-      setMeeting(true);
-      go(meetingPoint);
-    }
-  }
-  function overview() {
-    setMeeting(false);
     stop();
-    setGuided(false);
-    setZone(target ? districtAt(doors[target]) : currentZone);
-    setSelected(target || '');
-    map.current?.showModal();
+    setPhrase(undefined);
+    setBoard('talk');
   }
   const speak = useCallback(
     (line: Phrase, speaker?: Resident) => {
@@ -256,31 +305,32 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
     [muted, say],
   );
   function visitPlaza() {
-    map.current?.close();
-    setMeeting(false);
-    setPhrase(undefined);
     if (distanceToPlaza <= 90) {
+      map.current?.close();
       stop();
       speak(landmark);
-    } else go(plaza);
+    } else guide('plaza');
   }
-  const travel = useCallback(
-    (key: string) => {
-      map.current?.close();
-      setMeeting(false);
-      setPhrase(undefined);
-      go(doors[key]);
-    },
-    [go],
-  );
   const talk = useCallback((person: Resident) => {
     const { key, lines } = person;
-    const mission = goals.includes(key);
+    if (scene && scenePerson === person && storyTarget !== key) {
+      if (atScene) openPhone(g.dodoLife?.pin);
+      else guide(scene.at, g.dodoLife?.pin);
+      return;
+    }
+    const mission = dailyGoals.includes(key) || storyTarget === key;
+    if (mission && !reached(key, p)) return guide(key);
+    if (person === story.lessonAt && story.venue) {
+      stop();
+      setPhrase(undefined);
+      if (!muted) say(lesson(story.venue, g.day).prompt);
+      setVenue(story.venue);
+      return;
+    }
     if (mission) send('dodo:find:neighbors:' + key);
     if (storyTarget === key && story.conversation) {
       stop();
       if (!muted) say(questions[story.conversation.question].prompt);
-      setMeeting(false);
       setPin('story');
       selectTab('story');
       setBoard('log');
@@ -290,7 +340,8 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
     const index = mission ? 0 : nextLine.current.get(key) ?? (g.day - 1) % lines.length;
     nextLine.current.set(key, (index + 1) % lines.length);
     speak(lines[index], person);
-  }, [g.day, goals, send, speak, storyTarget, story.conversation, stop, muted, say, setPin]);
+  }, [g.day, g.dodoLife?.pin, scene, scenePerson, atScene, openPhone, guide, dailyGoals, p, send, speak,
+    storyTarget, story.conversation, story.lessonAt, story.venue, stop, muted, say, setPin]);
   function enter() {
     if (!here || walking || paused) return;
     if (venues[here]) {
@@ -312,13 +363,15 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
   }
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
-      if (paused || board || venue || map.current?.open || event.ctrlKey || event.altKey || event.metaKey || event.repeat)
+      if (blocked || event.ctrlKey || event.altKey || event.metaKey || event.repeat)
         return;
       const key = event.key.toLowerCase();
-      if (key === 'e' && idle) byDodo ? meet() : enter();
+      if (key === 'p') openPhone(g.dodoLife?.pin);
+      if (key === 'e' && guest) talk(guest);
+      else if (key === 'e' && questShop) openPhone(g.dodoLife?.pin);
+      else if (key === 'e' && idle) byDodo ? meet() : enter();
       if (key === 'm') overview();
       if (key === 'escape') {
-        setMeeting(false);
         stop();
         setPhrase(undefined);
       }
@@ -327,11 +380,13 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
     return () => window.removeEventListener('keydown', shortcut);
   });
   const options = selected && guided ? cityCommands(g).filter((cmd) => cmd.key.startsWith(selected + ':')) : [];
-  const active = here && !walking && !goal ? here : undefined;
+  const active = idle ? here : undefined;
   const locked = active && lv < minimum(active);
   return (
     <WalkView
       walk={walk}
+      waypoint={destination?.point}
+      coat={g.dodoLife?.worn.includes('coat')}
       night={g.time >= 1140}
       weather={winter ? undefined : g.weather}
       panorama={winter ? clamp((1100 - distanceToPlaza) / 850, 0, 1) : 0}
@@ -344,13 +399,17 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
       scenery={
         <>
           {winter && <i aria-hidden className={c.star} style={{ left: plaza.x, top: block.height + 354 }} />}
-          <Blocks day={g.day} lv={lv} owner={owner} target={target} visit={travel} talk={talk} goals={goals} completed={completed} />
+          <Blocks day={g.day} lv={lv} owner={owner} target={waypoint?.at} visit={selectBuilding} talk={talk} goals={goals} completed={completed} />
           <QuestGiver winter={winter} quests={quests} story={story} meet={meet} />
           <CrossingSignals />
         </>
       }
     >
-      {winter && <Snowfall paused={paused || !!board || !!venue} />}
+      {winter && <Snowfall paused={blocked} />}
+      <PhoneButton g={g} winter={winter} atScene={atScene} open={() => openPhone(g.dodoLife?.pin)} />
+      {phone !== undefined && <Phone initial={phone} g={g} winter={winter} send={send} say={speak} p={p}
+        close={() => setPhone(undefined)}
+        guide={(at, contact) => guide(at, contact ? '@' + contact : g.dodoLife?.pin)} />}
       <header className={c.hud}>
         <button type="button" aria-label="Trở lại" onClick={() => close(false)}>
           <Icon name="arrow-left" />
@@ -381,7 +440,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
       {warnings && <div className={c.warnings}>{warnings}</div>}
       {venue && (
         <VenueVisit winter={winter} g={g} id={venue} name={labels[venue]} say={say} close={() => setVenue('')}
-          story={storyVenue}
+          story={storyVenue} point={storyVenue && currentZone === 0 ? p : undefined}
           answer={answer => send(['dodo', 'visit', venue, p.x, p.y, answer].join(':'))}
           next={() => {
             if (storyVenue) {
@@ -391,11 +450,20 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
               setBoard('log');
               return;
             }
+            const shops = quests.find(q => q.id === 'shops' && (q.status === 'active' || q.status === 'ready'));
+            if (shops?.targets.some(t => t.key === venue)) {
+              const nextShop = shops.targets.find(t => !t.done);
+              setVenue('');
+              setPin('shops');
+              if (nextShop) guide(nextShop.key);
+              else meet();
+              return;
+            }
             const local = districtSites[currentZone];
             const order = [...local.slice(local.indexOf(venue) + 1), ...local, ...Object.keys(venues)];
             const dest = order.find(key => !completed.includes(key));
             setVenue('');
-            if (dest) travel(dest);
+            if (dest) guide(dest);
             else meet();
           }}
         />
@@ -403,35 +471,23 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
       <QuestTracker quests={quests} story={story} pin={pin} open={section => {
         selectTab(section);
         stop();
-        setMeeting(false);
         setBoard(byDodo ? 'talk' : 'log');
       }} />
       {board && (
         <QuestBoard winter={winter} g={g} story={story} send={send} quests={quests} talking={board === 'talk'} say={say} meet={meet} muted={muted}
+          phone={() => { setBoard(undefined); openPhone(); }}
           tab={tab} select={selectTab} pin={pin} setPin={setPin}
           close={() => setBoard(undefined)}
           act={(action, id) => send(id === 'story' ? ['dodo', 'story', action, story.id, p.x, p.y].join(':')
             : ['dodo', action, id, p.x, p.y].join(':'))}
           storyGuide={key => {
-            setBoard(undefined);
-            setMeeting(false);
-            const person = people.find(n => n.key === key);
-            if (person) go({ x: person.x - 34, y: person.y });
-            else if (key === 'bike') {
-              setZone(0);
-              setSelected(g.at === 'cafe' ? 'home' : 'cafe');
-              setGuided(true);
-              map.current?.showModal();
-            } else travel(key);
+            if (key !== 'bike') return guide(key);
+            overview();
+            setZone(0);
+            setSelected(g.at === 'cafe' ? 'home' : 'cafe');
+            setGuided(true);
           }}
-          guide={(id, key) => {
-            setBoard(undefined);
-            if (id !== 'neighbors') travel(id === 'items' ? 'home' : key);
-            else {
-              const person = people.find(n => n.key === key)!;
-              go({ x: person.x - 34, y: person.y });
-            }
-          }}
+          guide={(id, key) => guide(id === 'items' ? 'home' : key)}
         />
       )}
       <div className={c.info} role="status">
@@ -449,23 +505,25 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
               </button>
             )}
           </div>
-        ) : meeting ? (
-          <button type="button" onClick={() => { setMeeting(false); stop(); }}>
-            Đang đến gặp Dodo <Icon name="x" size={15} />
+        ) : questShop && here === questShop && idle && !locked && !guest ? (
+          <button type="button" onClick={enter}>
+            {venues[questShop] ? 'Luyện từ · ' : 'Vào '}{name(questShop, owner).vi}
           </button>
-        ) : goal === plaza ? (
-          <button type="button" onClick={stop}>Đang đến {landmark.vi} <Icon name="x" size={15} /></button>
+        ) : atScene ? (
+          <button type="button" onClick={() => openPhone(g.dodoLife?.pin)}>
+            <Icon name="chat" size={17}/> {scene!.task} · P
+          </button>
+        ) : destination ? (
+          <button type="button" onClick={overview}>
+            <Icon name="target" size={16} /> {destination.label} · Bản đồ
+          </button>
         ) : idle && distanceToPlaza < 180 ? (
           <button type="button" onClick={() => speak(winter ? greeting : square)}>
             <strong lang="zh-CN">{winter ? greeting.text : square.text}</strong>
             <Icon name="volume" size={16} /> {winter ? greeting.vi : square.vi}
           </button>
-        ) : target ? (
-          <button type="button" onClick={stop}>
-            Đang đến {name(target, owner).vi} <Icon name="x" size={15} />
-          </button>
         ) : !visited && !walking && here === 'home' && g.at === 'home' && !g.dodoQuests ? (
-          <span>Chạm Dodo để nhận nhiệm vụ · Mở Địa điểm để khám phá thành phố</span>
+          <span>Đi sang trái gặp Dodo · Dùng cần, WASD hoặc phím mũi tên</span>
         ) : !visited && !walking && here === g.at ? (
           <span>
             Dùng cần để di chuyển <em>· WASD / ↑ ↓ ← →</em>
@@ -478,7 +536,19 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
             <span lang="zh-CN">多多</span><b>Gặp Dodo</b><kbd>E</kbd>
           </button>
         )}
-        {active && (
+        {guest ? (
+          <button className={c.enter} type="button" onClick={() => talk(guest)}>
+            <span lang="zh-CN">{guest.name.text}</span>
+            <b>Gặp {guest.name.vi}</b>
+            <kbd>E</kbd>
+          </button>
+        ) : questShop ? (
+          <button className={c.enter} type="button" onClick={() => openPhone(g.dodoLife?.pin)}>
+            <span lang="zh-CN">{scenePerson?.name.text ?? name(questShop, owner).text}</span>
+            <b>Nhiệm vụ · {name(questShop, owner).vi}</b>
+            <kbd>E</kbd>
+          </button>
+        ) : active && (
           <button className={c.enter} type="button" onClick={enter}>
             <span lang="zh-CN">{name(active, owner).text}</span>
             <b>{locked ? 'Cấp ' + minimum(active) : 'Vào ' + name(active, owner).vi}</b>
@@ -490,7 +560,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
           Địa điểm
         </button>
       </nav>
-      <dialog ref={map} className={c.atlas} aria-label="Bản đồ thành phố">
+      <dialog ref={map} className={c.atlas} aria-label="Bản đồ thành phố" onClose={() => setMapOpen(false)}>
         <header>
           <h2>Thành phố DoDo</h2>
           <button type="button" role="switch" aria-checked={winter} className={c.season} aria-label="Giáng sinh" onClick={toggleWinter}>
@@ -501,105 +571,139 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
           </button>
         </header>
         <div className={c.districts} role="group" aria-label="Chọn khu phố">
+          <button type="button" aria-pressed={zone === wholeCity} onClick={overview}>
+            <Icon name="target" size={14} />Tổng quan
+          </button>
           {districts.map((d, i) => (
-            <button type="button" key={d.name} aria-pressed={zone === i}
+            <button type="button" key={d.name} aria-pressed={zone === i} data-destination={goalZone === i}
               onClick={() => { setZone(i); setSelected(''); setGuided(false); }}>
               <span aria-hidden>{['↖', '↗', '↙', '↘', '✦'][i]}</span>{d.name}
             </button>
           ))}
         </div>
-        <div className={c.overview} data-plaza={zone === 4}>
-          {zone !== 4 && <DistrictArt zone={zone} winter={winter} />}
-          {zone === 4 && <>
-            <Terrain winter={winter} belt />
-            <button type="button" onClick={visitPlaza} style={{ top: '71%', left: '50%' }}>
-              <strong lang="zh-CN">{landmark.text}</strong>{landmark.vi}
-            </button>
-          </>}
-          {districtSites[zone].map((k) => (
-            <button
-              type="button"
-              key={k}
-              style={perc(inDistrict({ x: doors[k].x, y: (lots[k].label + doors[k].y) / 2 }, zone))}
-              data-selected={selected === k}
-              data-locked={lv < minimum(k)}
-              data-done={completed.includes(k)}
-              onClick={() => {
-                setSelected(k);
-                setGuided(false);
-              }}
-            >
-              <strong lang="zh-CN">{completed.includes(k) ? '✓ ' : goals.includes(k) ? '★ ' : ''}{name(k, owner).text}</strong>
-              {name(k, owner).vi}
-              {lv < minimum(k) ? ' · ' + minimum(k) : ''}
-            </button>
-          ))}
-          {currentZone === zone && <i style={zone === 4 ? perc({ x: p.x, y: p.y - block.height },
-            { width: cityArea.bounds.width, height: block.height }) : perc(inDistrict(p, zone))} />}
-        </div>
-        {zone === 4 ? (
-          <>
-            <button type="button" className={c.word} onClick={() => say(landmark)}>
-              <strong lang="zh-CN">{landmark.text}</strong> {landmark.pinyin} · {landmark.vi}
-              <Icon name="volume" size={16} />
-            </button>
-            <div className={c.choices}>
-              <button type="button" onClick={visitPlaza}>Đến quảng trường</button>
-              <button type="button" onClick={meet}>Gặp Dodo</button>
+        {zone === wholeCity ? (
+          <div className={c.guide}>
+            <div className={c.cityMap} role="group" aria-label="Bản đồ tổng">
+              {mapOpen && <>
+                <Terrain winter={winter} />
+                <MapMarkers area={cityArea} player={p} destination={destination?.point} points={preview?.points} />
+              </>}
             </div>
-          </>
-        ) : !selected ? (
-          <>
-            <p>{zone === 0 ? 'Chọn địa điểm để đi bộ hoặc xem phương tiện.'
-              : 'Hôm nay đã khám phá ' + districtSites[zone].filter(k => completed.includes(k)).length + '/9 · Chọn một điểm để đến.'}</p>
-            <div className={c.choices}>
-              <button type="button" onClick={meet}>Gặp Dodo · Trước cửa nhà</button>
-            </div>
-          </>
-        ) : (
-          <>
-            <button type="button" className={c.word} onClick={() => say(name(selected, owner))}>
-              <Icon name="volume" size={17} />
-              <strong lang="zh-CN">{name(selected, owner).text}</strong>
-              {name(selected, owner).pinyin} · {name(selected, owner).vi}
-            </button>
-            {venues[selected] && <p>{completed.includes(selected) ? '✓ Đã hoàn thành hôm nay' : 'Ghé thăm và luyện nghe để nhận XP.'}</p>}
-            {lv < minimum(selected) && (
-              <p>
-                Bạn có thể đi tới đây. Cần thêm {(levels[locations[selected][3] - 1] - g.xp).toLocaleString('vi-VN')} XP
-                {' '}để vào ở cấp {locations[selected][3]}.
-              </p>
-            )}
-            <div className={c.choices}>
-              <button type="button" onClick={() => travel(selected)}>
-                Đi tới đây
+            <section>
+              <div className={c.legend}>
+                <div><small>Vị trí của bạn</small><b>{districts[currentZone].name}</b></div>
+                {destination && goalZone !== undefined && <div>
+                  <small>Điểm cần đến · {districts[goalZone].name}</small>
+                  <b>{destination.label}</b>
+                </div>}
+              </div>
+              <p>{!destination ? 'Chọn một khu phố phía trên để tìm địa điểm và xem đường đi.'
+                : atDestination ? 'Bạn đã đến nơi. Đóng bản đồ để tiếp tục.'
+                : preview?.direction ? <>Đi <b>{preview.direction}</b> trước, rồi theo đường vàng. Dùng cần, WASD hoặc phím mũi tên.</>
+                : 'Dùng cần, WASD hoặc phím mũi tên để đi đến ghim vàng.'}</p>
+              <div className={c.choices}>
+                <button type="button" onClick={() => map.current?.close()}>Trở lại phố</button>
+                {waypoint && <button type="button" onClick={() => setWaypoint(undefined)}>Bỏ ghim</button>}
+              </div>
+            </section>
+          </div>
+        ) : <>
+          <div className={c.overview} data-plaza={zone === 4}>
+            {zone !== 4 && <DistrictArt zone={zone} winter={winter} />}
+            {zone === 4 && <>
+              <Terrain winter={winter} belt />
+              <button type="button" onClick={visitPlaza} style={{ top: '71%', left: '50%' }}>
+                <strong lang="zh-CN">{landmark.text}</strong>{landmark.vi}
               </button>
-              {!venues[selected] && selected !== g.at && lv >= Math.max(4, minimum(selected)) && (
-                <button type="button" onClick={() => setGuided(!guided)} aria-expanded={guided}>
-                  Đi xe
-                </button>
+            </>}
+            {districtSites[zone].map((k) => (
+              <button
+                type="button"
+                key={k}
+                style={perc(inDistrict({ x: doors[k].x, y: (lots[k].label + doors[k].y) / 2 }, zone))}
+                data-selected={selected === k}
+                data-locked={lv < minimum(k)}
+                data-done={completed.includes(k)}
+                onClick={() => {
+                  setSelected(k);
+                  setGuided(false);
+                }}
+              >
+                <strong lang="zh-CN">{completed.includes(k) ? '✓ ' : goals.includes(k) ? '★ ' : ''}{name(k, owner).text}</strong>
+                {name(k, owner).vi}
+                {lv < minimum(k) ? ' · ' + minimum(k) : ''}
+              </button>
+            ))}
+            {currentZone === zone && <i style={zone === 4 ? perc({ x: p.x, y: p.y - block.height },
+              { width: cityArea.bounds.width, height: block.height }) : perc(inDistrict(p, zone))} />}
+            {destination && zone === goalZone && <span className={c.pin} aria-label="Điểm cần đến" role="img"
+              style={zone === 4 ? perc({ x: destination.point.x, y: destination.point.y - block.height },
+                { width: cityArea.bounds.width, height: block.height }) : perc(inDistrict(destination.point, zone))} />}
+          </div>
+          {zone === 4 ? (
+            <>
+              <button type="button" className={c.word} onClick={() => say(landmark)}>
+                <strong lang="zh-CN">{landmark.text}</strong> {landmark.pinyin} · {landmark.vi}
+                <Icon name="volume" size={16} />
+              </button>
+              <div className={c.choices}>
+                <button type="button" onClick={() => guide('plaza')}>Xem đường đến quảng trường</button>
+                <button type="button" onClick={() => guide('dodo')}>Tìm Dodo</button>
+              </div>
+            </>
+          ) : !selected ? (
+            <>
+              <p>{zone === 0 ? 'Chọn địa điểm để xem đường đi hoặc phương tiện.'
+                : 'Hôm nay đã khám phá ' + districtSites[zone].filter(k => completed.includes(k)).length + '/9 · Chọn một điểm để xem đường đi.'}</p>
+              <div className={c.choices}>
+                <button type="button" onClick={() => guide('dodo')}>Tìm Dodo · Trước cửa nhà</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <button type="button" className={c.word} onClick={() => say(name(selected, owner))}>
+                <Icon name="volume" size={17} />
+                <strong lang="zh-CN">{name(selected, owner).text}</strong>
+                {name(selected, owner).pinyin} · {name(selected, owner).vi}
+              </button>
+              {venues[selected] && <p>{completed.includes(selected) ? '✓ Đã hoàn thành hôm nay' : 'Ghé thăm và luyện nghe để nhận XP.'}</p>}
+              {lv < minimum(selected) && (
+                <p>
+                  Bạn có thể đi tới đây. Cần thêm {(levels[locations[selected][3] - 1] - g.xp).toLocaleString('vi-VN')} XP
+                  {' '}để vào ở cấp {locations[selected][3]}.
+                </p>
               )}
-            </div>
-            {guided && (
-              <>
-                <p>Từ {name(g.at, owner).vi} đến {name(selected, owner).vi}</p>
-                <div className={c.choices}>
-                  {options.map((opt) => (
-                    <button
-                      type="button"
-                      disabled={!!opt.disabled}
-                      key={opt.key}
-                      onClick={() => send(opt.key)}
-                    >
-                      {opt.label}
-                      <small>{opt.disabled || opt.note}</small>
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-          </>
-        )}
+              <div className={c.choices}>
+                <button type="button" onClick={() => guide(selected)}>
+                  Xem trên bản đồ tổng
+                </button>
+                {!venues[selected] && selected !== g.at && lv >= Math.max(4, minimum(selected)) && (
+                  <button type="button" onClick={() => setGuided(!guided)} aria-expanded={guided}>
+                    Đi xe
+                  </button>
+                )}
+              </div>
+              {guided && (
+                <>
+                  <p>Từ {name(g.at, owner).vi} đến {name(selected, owner).vi}</p>
+                  <div className={c.choices}>
+                    {options.map((opt) => (
+                      <button
+                        type="button"
+                        disabled={!!opt.disabled}
+                        key={opt.key}
+                        onClick={() => send(opt.key)}
+                      >
+                        {opt.label}
+                        <small>{opt.disabled || opt.note}</small>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </>
+          )}
+        </>}
       </dialog>
     </WalkView>
   );

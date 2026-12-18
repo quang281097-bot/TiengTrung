@@ -414,6 +414,9 @@
   box-shadow: 0 1px #37190d;
 }
 .npc span[data-goal='true'] {
+  top: -25px;
+  right: 50%;
+  translate: 50% 0;
   background: #ffdc68;
   color: #824310;
   font-size: 16px;
@@ -421,6 +424,18 @@
 }
 .hero > i {
   background: url('/game/nhat-tuyet-street.webp') no-repeat 35.36% 0 / 400% 300%;
+}
+.hero[data-coat=true]::after {
+  background: #9efde2;
+}
+.hero[data-coat=true] > i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-size: inherit;
+  clip-path: inset(36% 0 34%);
+  filter: hue-rotate(135deg) saturate(1.45);
 }
 .hero[data-left='true'] i {
   scale: -1 1;
@@ -482,25 +497,6 @@
 .signal[data-green='false'] i:first-child {
   background: currentColor;
   box-shadow: 0 0 8px currentColor;
-}
-.track {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke: #176f66;
-  pointer-events: none;
-}
-.track polyline {
-  stroke-dasharray: 1 11;
-}
-.track ellipse {
-  fill: #4fbbaaa6;
-  stroke-width: 2;
 }
 .hud,
 .navigator,
@@ -623,6 +619,7 @@
 }
 .mini span,
 .mini i,
+.you,
 .overview i {
   position: absolute;
   width: 12px;
@@ -637,6 +634,11 @@
 .mini i {
   background: #ffd44e;
   box-shadow: 0 0 0 2px var(--wood);
+  width: 14px;
+  height: 14px;
+  translate: 0 -9px;
+  border-radius: 50% 50% 50% 0;
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 .mini b {
   white-space: nowrap;
@@ -850,7 +852,7 @@
 }
 .districts {
   display: grid;
-  grid-template-columns: repeat(4, 1fr) 1.3fr;
+  grid-template-columns: 1.2fr repeat(4, 1fr) 1.3fr;
   gap: 5px;
   margin-bottom: 10px;
 }
@@ -871,8 +873,125 @@
   background: var(--jade);
   border-color: #163930;
 }
-@media (max-width: 490px) {
-  .districts button { flex-direction: column; gap: 1px; padding: 3px 0; }
+.districts button[data-destination='true'] {
+  box-shadow: inset 0 -4px #f1a524;
+}
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 224px;
+  gap: 18px;
+  align-items: center;
+}
+.cityMap {
+  position: relative;
+  width: min(100%, max(230px, 94dvh - 158px));
+  aspect-ratio: 1;
+  border: 2px solid #9d703f;
+  border-radius: 12px;
+  margin: auto;
+  background: #c7bcaa;
+}
+.previewPath {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.previewPath polyline {
+  vector-effect: non-scaling-stroke;
+  stroke: #673615;
+  stroke-width: 6;
+}
+.previewPath polyline + polyline {
+  stroke: #ffe360;
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+}
+.pin,
+.legend > div + div::before {
+  width: 20px;
+  height: 20px;
+  border-radius: 50% 50% 50% 0;
+  background: #ffca35;
+  border: 2px solid #64330c;
+  box-shadow: 0 0 0 2px #fff7df;
+  transform: rotate(-45deg);
+}
+.pin {
+  position: absolute;
+  translate: -50% -120%;
+  pointer-events: none;
+  z-index: 2;
+}
+.pin::before {
+  content: '';
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  background: var(--wood);
+}
+.you {
+  z-index: 2;
+}
+.legend {
+  display: grid;
+  gap: 12px;
+}
+.legend > div {
+  display: grid;
+  gap: 3px;
+  align-content: center;
+  position: relative;
+  background: #f5e5bf;
+  border-radius: 12px;
+  padding: 12px 8px 12px 38px;
+}
+.legend > div::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #19c8ef;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #154658;
+}
+.legend > div + div {
+  color: var(--cream);
+  background: var(--jade);
+}
+.legend > div + div::before {
+  width: 14px;
+  height: 14px;
+}
+.guide .choices {
+  margin-top: 14px;
+}
+@media (max-width: 680px) {
+  .districts { grid-template-columns: repeat(3, 1fr); }
+  .districts button { min-height: 32px; padding: 4px 0; }
+  .guide { grid-template-columns: 1fr; gap: 10px; }
+  .cityMap { width: min(100%, max(225px, 94dvh - 340px)); }
+  .legend { grid-template-columns: repeat(auto-fit, minmax(44%, 1fr)); gap: 6px; }
+  .legend > div { padding-block: 8px; }
+  .guide p { font-size: 12px; margin-top: 8px; }
+  .guide .choices { margin-top: 8px; }
+}
+@media (max-height: 520px) and (min-width: 540px) {
+  .guide { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cityMap { width: min(100%, max(188px, 94dvh - 145px)); }
+  .legend { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .legend > div { padding-block: 8px; }
+  .guide p { font-size: 12px; margin-top: 8px; }
+  .districts { grid-template-columns: repeat(6, 1fr); }
+  .districts button { min-height: 30px; font-size: 11px; }
 }
 .overview {
   width: 100%;

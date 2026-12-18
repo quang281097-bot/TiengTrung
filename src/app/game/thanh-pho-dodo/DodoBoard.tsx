@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
-import { money, word, type Game, type QuestId } from '../life/model';
+import { level, levels, money, word, type Game, type QuestId } from '../life/model';
 import type { Phrase } from '../gameWords';
 import { dodo, type Quest } from './quests';
 import { StoryBook, StoryPanel } from './StoryBook';
 import { StudyPanel } from './StudyPanel';
 import { duePages } from './cityStudy';
+import { fruitCount } from './fruitOrder';
 import type { StoryView } from './windowStory';
 import { Dodo } from './Dodo';
 import { residentByKey } from './residents';
@@ -13,7 +14,7 @@ import s from './Dodo.module.css';
 
 const greeting = word('你好，我是多多！|Chào bạn, mình là Dodo!');
 const thanks = word('太棒了！谢谢你！|Giỏi lắm! Cảm ơn bạn nhé!');
-const icons = { items: 'home', neighbors: 'users', places: 'target' } as const;
+const icons = { items: 'home', neighbors: 'users', places: 'target', dialogue: 'chat', basket: 'layers', shops: 'headphones' } as const;
 
 export type BoardTab = 'story' | 'daily' | 'book' | 'study';
 type BoardState = { quests: Quest[]; story: StoryView };
@@ -41,13 +42,14 @@ export function QuestTracker({ quests, story, open, pin }: BoardState & {
       aria-label="Xem nhiệm vụ Dodo">
       <Icon name={ready ? 'check' : job ? icons[job.id] : 'book'} size={17} />
       <span>{ready ? 'Gặp Dodo nhận thưởng' : job ? job.title : title}</span>
-      <b>{job ? job.found + '/3' : story.id + '/10'}</b>
+      <b>{job ? job.found + '/' + job.targets.length : story.id + '/10'}</b>
     </button>
   );
 }
 
 export function QuestBoard({ winter, g, story, send, quests, talking, say, close, act, guide, meet, muted,
-  tab, select, pin, setPin, storyGuide }: BoardState & {
+  tab, select, pin, setPin, storyGuide, phone }: BoardState & {
+  phone: () => void;
   winter: boolean;
   g: Game;
   muted: boolean;
@@ -65,11 +67,22 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
   meet: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [chosen, setChosen] = useState(() => pin !== 'story' ? pin : (quests.find(q => q.status === 'ready')
+  const [chosen, setChosen] = useState(() => quests.find(q => q.id === pin && (q.status === 'ready' || q.status === 'active'))?.id
+    ?? (quests.find(q => q.status === 'ready')
     ?? quests.find(q => q.status === 'active') ?? quests.find(q => q.status === 'available') ?? quests[0]).id);
   const q = quests.find(item => item.id === chosen)!;
   const next = q.targets.find(t => !t.done);
   const line = q.status === 'claimed' ? thanks : greeting;
+  const lv = level(g);
+  const floor = levels[lv - 1], cap = levels[lv];
+  const practice = q.id === 'dialogue' || q.id === 'basket';
+  const { card, basket } = g.dodoStudy ?? {};
+  const unfinished = (card && !card.done) || (basket && basket.picked.length < fruitCount);
+  function train() {
+    setPin(q.id);
+    if (!unfinished && next) send('dodo:study:' + (q.id === 'basket' ? 'basket' : 'open:' + next.key));
+    select('study');
+  }
   useEffect(() => {
     const node = dialog.current!;
     node.showModal();
@@ -107,7 +120,24 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
           Luyện tập{duePages(g).length > 0 && ' •'}
         </button>
       </div>
-      {tab === 'study' ? <StudyPanel g={g} say={say} send={send} muted={muted} />
+      {(tab === 'story' || tab === 'daily') && (
+        <button type="button" className={s.phoneLink} onClick={phone}>
+          <Icon name="chat" size={16}/> Phố kể chuyện · Xem tin nhắn <Icon name="arrow-right" size={16}/>
+        </button>
+      )}
+      {tab === 'study' ? <>
+        {practice && pin === q.id && (q.status === 'active' || q.status === 'ready') && (
+          <div className={s.practiceTask} aria-live="polite">
+            <strong>{q.title} · {q.found}/{q.targets.length}</strong>
+            {q.status === 'ready' ? (
+              <button type="button" onClick={() => select('daily')}>✓ Xem thưởng +{q.xp} XP</button>
+            ) : !unfinished ? (
+              <button type="button" onClick={train}>{q.id === 'basket' ? 'Mở giỏ luyện' : 'Câu tiếp theo'} →</button>
+            ) : <button type="button" onClick={() => select('daily')}>Xem nhiệm vụ</button>}
+          </div>
+        )}
+        <StudyPanel g={g} say={say} send={send} muted={muted} />
+      </>
         : tab === 'book' ? <StoryBook g={g} story={story} say={say} resume={() => select('story')} />
         : tab === 'story' ? <StoryPanel key={story.id} g={g} story={story} say={say} talking={talking} send={send} muted={muted}
           meet={meet} daily={() => select('daily')} book={() => select('book')}
@@ -117,11 +147,16 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
             if (action === 'claim') select('book');
           }}
           guide={target => { setPin('story'); storyGuide(target); }} /> : <>
+      <div className={s.xp} aria-live="polite">
+        <strong>Cấp {lv}</strong>
+        <progress aria-label="Tiến độ cấp nhân vật" value={cap ? g.xp - floor : 1} max={cap ? cap - floor : 1} />
+        <span>{cap ? 'Còn ' + (cap - g.xp).toLocaleString('vi-VN') + ' XP lên cấp ' + (lv + 1) : 'Đã đạt cấp cao nhất'}</span>
+      </div>
       <div className={s.tabs} role="group" aria-label="Chọn nhiệm vụ">
         {quests.map(item => (
           <button type="button" key={item.id} aria-pressed={chosen === item.id} onClick={() => setChosen(item.id)}>
             <Icon name={icons[item.id]} size={17} />{item.name}
-            <small>{item.status === 'available' ? 'Mới' : item.status === 'claimed' ? 'Đã nhận thưởng'
+            <small>{item.status === 'available' ? '+' + item.xp + ' XP' : item.status === 'claimed' ? '✓ Đã nhận'
               : item.status === 'ready' ? 'Nhận thưởng' : item.found + '/' + item.targets.length}</small>
           </button>
         ))}
@@ -150,12 +185,14 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
           ) : q.status === 'active' && next ? (
             <>
               <p>Đã xong {q.found}/{q.targets.length} · Làm xong, quay lại gặp Dodo.</p>
-              <button type="button" onClick={() => { setPin(q.id); guide(q.id, next.key); }}>
-                {q.id === 'items' ? 'Đến cửa nhà' : 'Chỉ đường'} <Icon name="target" size={18} />
-              </button>
+              {practice ? <button type="button" onClick={train}>
+                {unfinished ? 'Tiếp tục bài đang dở' : q.id === 'basket' ? 'Mở giỏ luyện' : 'Luyện hội thoại'} <Icon name="arrow-right" size={18} />
+              </button> : <button type="button" onClick={() => { setPin(q.id); guide(q.id, next.key); }}>
+                Xem trên bản đồ <Icon name="target" size={18} />
+              </button>}
             </>
           ) : !talking ? (
-            <button type="button" onClick={meet}>Đến gặp Dodo <Icon name="arrow-right" size={18} /></button>
+            <button type="button" onClick={meet}>Tìm Dodo trên bản đồ <Icon name="target" size={18} /></button>
           ) : q.status === 'ready' ? (
             <button type="button" onClick={() => act('claim', q.id)}>Nhận thưởng <Icon name="star" size={19} /></button>
           ) : (

@@ -78,7 +78,6 @@ dialog.visit {
 }
 .answers span::first-letter { text-transform: uppercase; }
 .answers b { margin-left: auto; }
-.visit .answers [data-wrong='true'] { background: #ffe3d6; color: #963222; }
 .visit .answers [data-right='true'] { background: #c4efc3; color: #13492b; }
 .visit footer { justify-content: space-between; font-size: 13px; color: var(--jade); }
 .visit footer button { background: var(--jade); color: white; }
