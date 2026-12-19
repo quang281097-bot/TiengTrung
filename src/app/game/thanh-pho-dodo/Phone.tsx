@@ -7,7 +7,8 @@ import type { Point } from '../life/walkMap';
 import { total } from '../life/wallet';
 import { people, residentByKey, spritePosition } from './residents';
 import { districtAt, districts, doors } from './districts';
-import { itinerary, kindNames, type Adventure, type Kind, type Scene } from './adventures';
+import { itinerary, kindNames, sceneSeconds, type Adventure, type Kind, type Scene } from './adventures';
+import { KeyHint, TimedRound } from './GameControls';
 import { bondReward, catalog, conditions, currentScene, dailyJobs, directory, friendship, goods, invitation, location,
   locked, progressOf, reached, todayIncidents } from './cityLife';
 import s from './Phone.module.css';
@@ -17,6 +18,7 @@ import { shuffled } from '../life/recall';
 
 type Base = { g: Game; winter: boolean };
 type Props = Base & {
+  muted: boolean; stopSpeech: () => void;
   initial: string; p: Point; send: (key: string) => void; say: (p: Phrase) => void;
   guide: (at: string, contact?: string) => void; close: () => void;
 };
@@ -36,7 +38,7 @@ export function PhoneButton({ g, winter, atScene, open }: Base & { atScene: bool
   const attention = atScene || (!scene && (first || !!event));
   const title = scene
     ? atScene
-      ? 'Đã đến nơi · Bấm mở'
+      ? 'Đã đến nơi · Mở (E)'
       : 'Nhiệm vụ · ' + location(scene.at).name.vi
     : first
       ? 'Nhiệm vụ mới!'
@@ -72,7 +74,7 @@ export function PhoneButton({ g, winter, atScene, open }: Base & { atScene: bool
       </button>
       {!scene && first && (
         <button type="button" className={s.firstHint} onClick={open}>
-          Bấm chuông để nhận nhiệm vụ đầu tiên ↑
+          Nhấn P để nhận nhiệm vụ đầu tiên ↑
         </button>
       )}
     </div>
@@ -94,11 +96,10 @@ function Challenge({ scene, solve, say, retry, seed }: {
   const [hint, showHint] = useState(false);
   const prompt = word(scene.line);
   const arrange = scene.mode === 'arrange';
-  if (retry && scene.mode === 'answer') return <RecallExercise line={prompt} say={say} submit={solve} />;
   const indices = scene.mode === 'choose' ? [0, 1] : shuffled(scene.answers.map((_, i) => i), seed);
   if (arrange && indices.every((v, i) => v === i)) indices.reverse();
   return <div className={s.challenge}>
-    <button type="button" className={s.line} onClick={() => say(prompt)}>
+    <button type="button" data-game-repeat className={s.line} onClick={() => say(prompt)}>
       <Icon name="volume" size={20}/><span lang="zh-CN">{prompt.text}</span>
     </button>
     <button type="button" className={s.translate} aria-expanded={hint} onClick={() => showHint(!hint)}>
@@ -110,16 +111,17 @@ function Challenge({ scene, solve, say, retry, seed }: {
       {chosen.length ? chosen.map(n => scene.answers[n]).join(' ') : '…'}
     </div>}
     {scene.puzzle ? <StreetPuzzle scene={scene} indices={indices} solve={solve}/> : <div className={arrange ? s.words : s.choices}>
-      {indices.map(n => <button type="button" key={n} disabled={chosen.includes(n)}
+      {indices.map((n, i) => <button type="button" data-choice key={n} disabled={chosen.includes(n)}
         onClick={() => arrange ? setChosen([...chosen, n]) : solve(String(n))}>
-        {scene.answers[n]}
+        {i < 10 && <kbd>{(i + 1) % 10}</kbd>} {scene.answers[n]}
       </button>)}
     </div>}
     {arrange && <div className={s.controls}>
-      <button type="button" disabled={!chosen.length} onClick={() => setChosen(chosen.slice(0, -1))}>Bỏ từ cuối</button>
-      <button type="button" className={s.main} disabled={chosen.length !== indices.length}
+      <button type="button" data-game-undo disabled={!chosen.length} onClick={() => setChosen(chosen.slice(0, -1))}>Bỏ từ cuối</button>
+      <button type="button" data-game-submit className={s.main} disabled={chosen.length !== indices.length}
         onClick={() => { solve(chosen.join(',')); setChosen([]); }}>Trả lời</button>
     </div>}
+    <KeyHint />
   </div>;
 }
 
@@ -127,7 +129,7 @@ function JobCard({ job, g, winter, open }: Base & { job: Adventure; open: (j: Ad
   const run = progressOf(g, job);
   const lock = locked(g, job, winter);
   const hidden = job.kind === 'secret' && !run && lock;
-  return <button type="button" className={s.card} onClick={() => open(job)}
+  return <button type="button" data-choice className={s.card} onClick={() => open(job)}
     disabled={!!lock && !run} data-active={g.dodoLife?.pin === job.id} data-done={!!run?.claimed}>
     {hidden ? <span className={s.portrait}><Icon name="lock" /></span> : <Portrait person={job.person}/>}
     <span><small>{hidden ? 'Chưa khám phá' : profile(job.person).name.vi}
@@ -152,6 +154,20 @@ function JobDetail({ job, game, act, open, switchTab }: {
   const ending = run?.branch === undefined ? '' : job.scenes.find(a => a.endings)?.endings?.[run.branch];
   const next = job.kind === 'story' ? directory.story[directory.story.indexOf(job) + 1] : undefined;
   const dest = current && location(current.at);
+  const { muted, stopSpeech } = game;
+  const voice = useRef({ say, muted });
+  voice.current = { say, muted };
+  const line = done ? undefined : current?.line;
+  const step = run?.step ?? 0;
+  // Read once per opened message or new step. A pin change and timer ticks are not new lines.
+  useEffect(() => {
+    if (!line) return;
+    const start = window.setTimeout(() => {
+      if (!document.hidden && !voice.current.muted) voice.current.say(word(line));
+    }, 0);
+    return () => { window.clearTimeout(start); stopSpeech(); };
+  }, [job.id, step, line, stopSpeech]);
+  const solve = (answer: string) => act(['solve', job.id, step, p.x, p.y, answer].join(':'));
   return <>
     <div className={s.heading}><Portrait person={job.person}/>
       <span><small>{friend.name.vi} · {kindNames[job.kind]}</small><h2>{job.title}</h2></span>
@@ -161,10 +177,10 @@ function JobDetail({ job, game, act, open, switchTab }: {
     {done ? <div className={s.finish} role="status">
       <strong>✓ Đã nhận thưởng · Ngày {run.claimed}</strong>
       <p>{ending} {job.finish}</p>
-      {next && !locked(g, next, winter) && <button type="button" className={s.main} onClick={() => open(next)}>Tiếp theo · {next.title} →</button>}
+      {next && !locked(g, next, winter) && <button type="button" data-game-submit className={s.main} onClick={() => open(next)}>Tiếp theo · {next.title} →</button>}
       {(job.id === 'story-1' || job.id === 'story-30') &&
         <button type="button" onClick={() => switchTab('room')}>{job.id === 'story-1' ? 'Nhận nuôi Mướp' : 'Xem ảnh lễ hội'}</button>}
-      <button type="button" onClick={() => switchTab('messages')}>Về hộp thư</button>
+      <button type="button" data-game-submit onClick={() => switchTab('messages')}>Về hộp thư</button>
     </div> : <>
       {!pinned && <p className={s.intro}>{job.intro}</p>}
       <div className={s.meter} aria-label={'Bước ' + ((run?.step ?? 0) + 1) + ' trên ' + count}>
@@ -173,18 +189,22 @@ function JobDetail({ job, game, act, open, switchTab }: {
       <div className={s.detail}>
         <small>BƯỚC {(run?.step ?? 0) + 1}/{count} · {current.at !== 'plaza' && districts[districtAt(dest.point)].name + ' · '}{dest.name.vi}</small>
         <h3>{current.task}</h3>
-        {!pinned ? <button type="button" className={s.main} onClick={() => act('start:' + job.id + ':' + (winter ? 'snow' : 'regular'))}>
+        {(!pinned || !reached(current.at, p)) && <small>{sceneSeconds(current)} giây để trả lời khi đến nơi</small>}
+        {!pinned ? <button type="button" data-game-submit className={s.main} onClick={() => act('start:' + job.id + ':' + (winter ? 'snow' : 'regular'))}>
           {run ? 'Tiếp tục' : 'Nhận nhiệm vụ'} →
         </button> : !reached(current.at, p) ? <>
           {doors[current.at] && <p>Đứng trước cửa rồi nhấn E hoặc chạm vào nút nhiệm vụ.</p>}
-          <button type="button" className={s.line} onClick={() => say(dest.name)}><Icon name="volume" size={18}/>
+          <button type="button" data-game-repeat className={s.line} onClick={() => say(dest.name)}><Icon name="volume" size={18}/>
             <span lang="zh-CN">{dest.name.text}</span> {dest.name.pinyin}</button>
-          <button type="button" className={s.main} onClick={() => guide(current.at)}>
+          <button type="button" data-game-submit className={s.main} onClick={() => guide(current.at)}>
             <Icon name="target" size={17}/> Xem trên bản đồ · {dest.name.vi}
           </button>
-        </> : <Challenge key={job.id + '-' + run!.step} scene={current} say={say} retry={run?.retry}
-          seed={job.title.charCodeAt(0) * 71 + run!.step * 19 + run!.day + run!.wrong}
-          solve={answer => act(['solve', job.id, run!.step, p.x, p.y, answer].join(':'))}/>}
+        </> : run?.retry && current.mode === 'answer'
+          ? <RecallExercise line={word(current.line)} say={say} submit={solve} />
+          : <TimedRound key={[job.id, step, run!.wrong].join('-')} seconds={sceneSeconds(current)}>
+            <Challenge scene={current} say={say} retry={run?.retry}
+              seed={job.title.charCodeAt(0) * 71 + step * 19 + run!.day + run!.wrong} solve={solve}/>
+          </TimedRound>}
       </div>
     </>}
     {!!items.length && <div className={s.items}><small>Đã thu thập</small>{items.map((v, i) => <span key={i}>{v}</span>)}</div>}
@@ -228,7 +248,12 @@ export function Phone(props: Props) {
     d.showModal();
     return () => d.close();
   }, []);
-  useEffect(() => { body.current?.scrollTo(0, 0); }, [selected, tab, kind, contact, step]);
+  useEffect(() => {
+    const panel = body.current;
+    panel?.scrollTo(0, 0);
+    panel?.querySelector<HTMLButtonElement>('button[data-choice]:enabled, button[data-game-submit]:enabled')
+      ?.focus({ preventScroll: true });
+  }, [selected, tab, kind, contact, step, s0?.pin]);
   const button = (item: Adventure) => <JobCard key={item.id} job={item} g={g} winter={winter} open={open}/>;
   const started = [...catalog.values()].filter(a => progressOf(g, a));
   const pending = started.filter(a => !progressOf(g, a)?.claimed);

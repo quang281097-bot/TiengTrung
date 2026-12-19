@@ -1,0 +1,27 @@
+.controls { display: contents; }
+.controls button:focus-visible, .controls dialog button:focus-visible {
+  outline: 3px solid #007569;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff6bb, 0 0 0 6px #fff6bb;
+}
+.clock {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #155647;
+  font: 650 14px/1.3 'Segoe UI', sans-serif;
+  padding: 6px 10px;
+  background: #e3f3d5;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.clock b { min-width: 3ch; }
+.clock span { flex: 1; height: 7px; background: #50301d24; border-radius: 8px; overflow: hidden; }
+.clock i { display: block; height: 100%; background: currentColor; border-radius: inherit; }
+.clock[data-urgent=true] { color: #922816; background: #ffe2c2; }
+.clock[data-paused=true] { color: #645331; background: #f6ecd4; }
+.expired { text-align: center; display: grid; gap: 10px; padding: 10px; }
+.controls .expired button { padding: 10px; border-radius: 10px; background: #175c50; color: #fffbe7; }
+.hint { display: block; text-align: center; font: 600 12px/1.4 'Segoe UI', sans-serif; opacity: .88; }
+@media (hover: none) and (pointer: coarse) { .hint { display: none; } }
+@media (prefers-reduced-motion: no-preference) { .clock i { transition: width .22s linear; } }

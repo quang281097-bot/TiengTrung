@@ -4,6 +4,7 @@ import type { Phrase } from '../gameWords';
 import { goods, orderLine, quantities, sections, unitPrice } from './kitchen';
 import { money, word, type Game } from './model';
 import { Product } from './Product';
+import { KeyHint } from '../thanh-pho-dodo/GameControls';
 import m from './Market.module.css';
 
 type Props = {
@@ -47,11 +48,6 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
       ref={ref}
       className={m.hunt}
       aria-label={section.vi}
-      onKeyDown={(e) => {
-        if (qty && !busy && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && /^[1-6]$/.test(e.key)) {
-          choose(quantities[Number(e.key) - 1] + goods[target].unit);
-        }
-      }}
       onCancel={(e) => {
         e.preventDefault();
         if (!busy) { if (qty) cancelItem?.(); else close(); }
@@ -83,7 +79,7 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
         </div>
         {qty ? (
           <>
-            <button className={m.readOrder} type="button" onClick={() => say(s.prompt)} disabled={busy}>
+            <button data-game-repeat className={m.readOrder} type="button" onClick={() => say(s.prompt)} disabled={busy}>
               <Product name={target} />
               {listen ? <span>Nghe số lượng</span> : <span>
                 <b lang="zh-CN">{s.prompt.text}</b>
@@ -100,7 +96,7 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
             {pending.map((k, i) => {
               const line = word(orderLine(k, g.list[k]));
               return (
-                <button key={k} type="button" disabled={busy} onClick={() => say(line)}>
+                <button data-game-repeat key={k} type="button" disabled={busy} onClick={() => say(line)}>
                   <Icon name="volume" size={15} />
                   {listen ? 'Món ' + (i + 1) : <b lang="zh-CN">{line.text}</b>}
                 </button>
@@ -171,9 +167,10 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
         )}
         {!qty && (
           <button type="button" className={m.leaveShelf} disabled={busy} onClick={close}>
-            ← Đi quầy khác
+            ← Đi quầy khác · Esc
           </button>
         )}
+        <KeyHint />
       </div>
     </dialog>
   );

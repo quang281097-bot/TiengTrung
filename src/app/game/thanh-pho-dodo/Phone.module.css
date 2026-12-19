@@ -127,6 +127,8 @@ button.launch.launch {
 .words { justify-content: center; }
 .phone :is(.words,.choices) button { font-size: 17px; }
 .phone .words button:disabled { opacity: .32; }
+.phone kbd { font: 600 12px/1.2 system-ui; padding: 1px 4px; border: 1px solid currentColor; border-radius: 4px; opacity: .72; }
+@media (hover: none) and (pointer: coarse) { .phone kbd { display: none; } }
 .controls button { flex: 1; }
 .phone .detail button.main,.phone .finish button.main { background: #1d604e; color: #fffbdf; border-color: #103c31; box-shadow: 0 2px 0 #103c31; }
 .phone .log { display: grid; gap: 3px; }

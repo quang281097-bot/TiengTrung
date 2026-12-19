@@ -13,6 +13,7 @@ import shared from '../life/Campaign.module.css';
 import { CityMenu } from './CityMenu';
 import { cityCommands, restartCity } from './cityGame';
 import { PixelActivity } from './PixelActivity';
+import { GameControls } from './GameControls';
 import s from './Pixel.module.css';
 
 export default function DoDoGame({ player }: { player: string }) {
@@ -69,6 +70,7 @@ export default function DoDoGame({ player }: { player: string }) {
     if (!step && !visible.report && (view === 'map' || view === 'shopping:market')) {
       return (
         <City
+          stopSpeech={stop}
           winter={winter}
           toggleWinter={toggleWinter}
           {...common}
@@ -138,7 +140,7 @@ export default function DoDoGame({ player }: { player: string }) {
   }
 
   return (
-    <>
+    <GameControls paused={paused || !!activeKey || !!animation}>
       {renderWorld()}
       {session.recall}
       {panel && panel !== 'Khám phá' && (
@@ -147,6 +149,6 @@ export default function DoDoGame({ player }: { player: string }) {
             close={() => { stop(); setPanel(undefined); }} />
         </div>
       )}
-    </>
+    </GameControls>
   );
 }

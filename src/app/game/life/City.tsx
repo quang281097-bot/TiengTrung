@@ -6,6 +6,7 @@ import { DistrictArt, lots } from '../thanh-pho-dodo/DistrictArt';
 import { PlazaArt } from '../thanh-pho-dodo/PlazaArt';
 import { Snowfall } from '../thanh-pho-dodo/Snowfall';
 import { currentScene, location, reached } from '../thanh-pho-dodo/cityLife';
+import { crossingAhead, crossingFine, lightPhase, redEntry } from '../thanh-pho-dodo/crossings';
 import { Phone, PhoneButton } from '../thanh-pho-dodo/Phone';
 import { clamp, distance, mapPreview } from './walkMap';
 import { block, cityArea, districtAt, districts, districtSites, doors, inDistrict, nearby, plaza, roads, signals, sites, venues } from '../thanh-pho-dodo/districts';
@@ -52,25 +53,20 @@ const Terrain = memo(function Terrain({ winter, belt = false }: { winter: boolea
   );
 });
 
-const CrossingSignals = memo(function CrossingSignals() {
-  const [signal, setSignal] = useState(0);
+const CrossingSignals = memo(function CrossingSignals({ signal }: { signal: number }) {
   const traffic = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const tick = () => setSignal(Math.floor(Date.now() / 1000) % 12);
-    tick();
     // Buses clear both crossings while the pedestrian lights are red.
     for (const bus of traffic.current!.getAnimations({ subtree: true })) {
       bus.currentTime = Date.now() % 24000;
     }
-    const timer = setInterval(tick, 200);
-    return () => clearInterval(timer);
   }, []);
   return <>
     <div ref={traffic} className={c.traffic} aria-hidden>
       {roads.map(({ top, bottom }) => <i key={top} style={{ top: (top + bottom) / 2 - 72 }} />)}
     </div>
     {signals.map(({ x, y, delay }) => {
-      const phase = (signal + 12 - delay) % 12;
+      const phase = lightPhase(signal, delay);
       return (
         <div className={c.signal} key={x + '-' + y} data-green={phase >= 5} style={{ left: x, top: y }}>
           <i />
@@ -172,12 +168,13 @@ type Props = {
   muted: boolean;
   toggle: () => void;
   say: (p: Phrase) => void;
+  stopSpeech: () => void;
   send: (key: string) => void;
   close: (entering: boolean) => void;
   menu: () => void;
   warnings: ReactNode;
 };
-export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, muted, toggle, say, send, close, menu, warnings }: Props) {
+export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, muted, toggle, say, stopSpeech, send, close, menu, warnings }: Props) {
   const map = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(initial || '');
   const [zone, setZone] = useState(initial ? districtAt(doors[initial]) : wholeCity);
@@ -207,6 +204,29 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
   const blocked = paused || !!venue || !!board || phone !== undefined || mapOpen;
   const walk = useMapWalk(doors[g.at], blocked, cityArea);
   const { p, walking, stop } = walk;
+  const [signal, setSignal] = useState(() => Math.floor(Date.now() / 1000) % 12);
+  const [ticketIndex, setTicketIndex] = useState<number>();
+  const ticket = ticketIndex === undefined ? undefined : g.today.incidents[ticketIndex];
+  const lastPoint = useRef(p);
+  const crossing = crossingAhead(p);
+  const wait = crossing ? Math.max(0, 5 - lightPhase(signal, crossing.delay)) : 0;
+  useEffect(() => {
+    const tick = () => setSignal(Math.floor(Date.now() / 1000) % 12);
+    const handle = window.setInterval(tick, 150);
+    return () => window.clearInterval(handle);
+  }, []);
+  useEffect(() => {
+    const from = lastPoint.current;
+    lastPoint.current = p;
+    if (blocked || from === p || !redEntry(from, p, signal)) return;
+    send(['dodo', 'cross', from.x, from.y, p.x, p.y, signal].join(':'));
+    setTicketIndex(g.today.incidents.length);
+  }, [p, signal, blocked, send, g.today.incidents.length]);
+  useEffect(() => {
+    if (ticketIndex === undefined) return;
+    const handle = window.setTimeout(() => setTicketIndex(undefined), 3600);
+    return () => window.clearTimeout(handle);
+  }, [ticketIndex]);
   const currentZone = districtAt(p);
   const lv = level(g);
   const owner = g.career === 6;
@@ -367,8 +387,8 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
         return;
       const key = event.key.toLowerCase();
       if (key === 'p') openPhone(g.dodoLife?.pin);
-      if (key === 'e' && guest) talk(guest);
-      else if (key === 'e' && questShop) openPhone(g.dodoLife?.pin);
+      if (key === 'e' && atScene) openPhone(g.dodoLife?.pin);
+      else if (key === 'e' && guest) talk(guest);
       else if (key === 'e' && idle) byDodo ? meet() : enter();
       if (key === 'm') overview();
       if (key === 'escape') {
@@ -402,13 +422,20 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
           {winter && <i aria-hidden className={c.star} style={{ left: plaza.x, top: block.height + 354 }} />}
           <Blocks day={g.day} lv={lv} owner={owner} target={waypoint?.at} visit={selectBuilding} talk={talk} goals={goals} completed={completed} />
           <QuestGiver winter={winter} quests={quests} story={story} meet={meet} />
-          <CrossingSignals />
+          <CrossingSignals signal={signal} />
         </>
       }
     >
       {winter && <Snowfall paused={blocked} />}
+      {!blocked && (ticket || wait > 0) && (
+        <div className={c.trafficAlert} role="alert">
+          <i aria-hidden />{ticket || <>Đèn đỏ · Qua đường sẽ bị phạt {money(crossingFine)}
+            <b aria-hidden>{wait}s</b></>}
+        </div>
+      )}
       <PhoneButton g={g} winter={winter} atScene={atScene} open={() => openPhone(g.dodoLife?.pin)} />
-      {phone !== undefined && <Phone initial={phone} g={g} winter={winter} send={send} say={speak} p={p}
+      {phone !== undefined && <Phone initial={phone} g={g} winter={winter} send={send} say={say} p={p}
+        muted={muted} stopSpeech={stopSpeech}
         close={() => setPhone(undefined)}
         guide={(at, contact) => guide(at, contact ? '@' + contact : g.dodoLife?.pin)} />}
       <header className={c.hud}>

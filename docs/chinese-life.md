@@ -2,6 +2,25 @@
 
 Chọn **Game** để mở [Thành phố DoDo](/game/thanh-pho-dodo). Nút **Trang chủ** đưa bạn về trang học tiếng Trung.
 
+## Chơi bằng bàn phím
+
+| Thao tác | Phím |
+| --- | --- |
+| Đi bộ hoặc di chuyển giữa các đáp án | WASD hoặc ↑ ↓ ← → |
+| Mở hộp thư, xem bản đồ | P, M |
+| Nói chuyện hoặc làm nhiệm vụ khi đã đến điểm hẹn | E |
+| Chọn ngay theo thứ tự hiển thị | 1–9, 0 cho lựa chọn thứ 10 |
+| Chọn nút đang sáng | Enter hoặc Space |
+| Gửi câu đã ghép, mở khóa hoặc xác nhận thanh toán | E |
+| Bỏ từ cuối, xóa số cuối hoặc lấy lại tiền | Backspace |
+| Nghe lại câu hỏi | R |
+| Chuyển qua các nút khác, quay về nút trước | Tab, Shift + Tab |
+| Đóng điện thoại, bản đồ hoặc kệ hàng | Esc |
+
+Mở một nhiệm vụ trong hộp thư để nghe thoại. Đồng hồ đếm ngược khi đến nơi và bắt đầu trả lời. Trong lúc nghe hoặc khi chuyển tab, đồng hồ tạm dừng. Hết giờ, chọn **Thử lại** để làm lại bước hiện tại.
+
+Khi gần vạch sang đường, hãy chờ đèn xanh. Bước xuống đường lúc đèn đỏ bị phạt **¥5**. Nếu đèn đổi sang đỏ lúc bạn đã ở giữa đường, cứ tiếp tục đi.
+
 ## Tiến độ và đồng bộ
 
 Khách lưu tiến độ trên trình duyệt. Khi đăng nhập, bạn có thể tiếp tục chơi trên thiết bị khác. Nếu có hai bản lưu khác nhau, hãy kiểm tra ngày, địa điểm và XP trước khi chọn bản cần giữ.
@@ -20,7 +39,7 @@ Chạm **Xem giỏ** hoặc quầy thu ngân. Kiểm tra món sẽ nấu, bấm 
 
 Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi chưa có danh sách hay công thức. Chọn **Tìm 6 loại quả** hoặc **Mua 4 món ở 4 quầy**.
 
-1. Chọn **Đi mua sắm** để nghe yêu cầu. Ví dụ, 两串葡萄 là hai chùm nho, còn 三根香蕉 là ba quả chuối.
+1. Chọn **Đi mua sắm** để nghe toàn bộ danh sách một lần. Sau đó, chọn từng món để nghe lại tên và số lượng. Ví dụ, 两串葡萄 là hai chùm nho, còn 三根香蕉 là ba quả chuối.
 2. Chạm một biển quầy trên [bản đồ](sieu-thi-ban-do.webp) để Tiểu Tuyết tự đi và mở kệ, hoặc di chuyển bằng cần, WASD hay phím mũi tên rồi nhấn E. Bạn được xem các quầy mà không bị tính sai. Bấm **Đi quầy khác** hoặc Esc để quay lại.
 3. Chạm từng cụm chữ Hán để nghe lại, chọn đúng hình trên [kệ trái cây](sieu-thi-ke-qua.webp) rồi bấm số lượng từ 1 đến 6. Có thể dùng phím số. Các món có thể lấy theo thứ tự bất kỳ. Siêu thị có 103 mặt hàng ở 8 quầy, trong đó có 18 loại quả.
 4. Khi chọn sai, hãy ghép lại câu tiếng Trung rồi trả lời lại. Bước ghép câu không cộng XP. Chọn sai số lượng sẽ giữ nguyên giỏ và thời gian đã dùng.

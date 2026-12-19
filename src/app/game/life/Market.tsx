@@ -124,8 +124,7 @@ export function Market({
   }, [qty, s, g.marketTask, g.cart, g.list]);
   const talk = () => {
     if (busy) return;
-    if (hunting && s && help)
-      say(word(s.answer + '在' + sections[goods[s.answer].section].split('|')[0] + '。'));
+    if ((hunting || qty) && target) say(word(orderLine(target, g.list[target])));
     else if (s) say(s.prompt);
     else say(word(paid ? '欢迎下次光临！|Hẹn gặp lại!' : '欢迎光临！|Xin chào quý khách!'));
   };
@@ -264,8 +263,9 @@ export function Market({
                   <div className={m.message}>
                     <button
                       type="button"
-                      aria-label="Nghe lại"
-                      title="Nghe lại"
+                      aria-label={hunting || qty ? 'Nghe lại một món' : 'Nghe lại'}
+                      data-game-repeat
+                      title={hunting || qty ? 'Nghe lại một món' : 'Nghe lại'}
                       className={m.face}
                       disabled={busy}
                       data-playing={playing}
@@ -273,7 +273,7 @@ export function Market({
                     />
                     {listen && (hunting || qty) ? <div>
                       <h2 lang="zh-CN">请再说一遍。</h2>
-                      <p>Chạm ảnh để nghe lại · Còn {keys.length - done} món</p>
+                      <p>Chọn từng món để nghe lại · Còn {keys.length - done} món</p>
                     </div> : <div>
                       <h2 lang="zh-CN">{s.prompt.text}</h2>
                       <span>{s.prompt.pinyin}</span>
@@ -294,7 +294,7 @@ export function Market({
                       </button>
                     </div>
                   </div>
-                  {hunting && <p className={m.tip}>Chạm biển quầy để mở kệ. Lấy món nào trước cũng được.</p>}
+                  {hunting && <p className={m.tip}>Nhấn E ở quầy để mở kệ. Chọn từng món trong danh sách để nghe lại.</p>}
                   {aisle && (
                     <p className={m.tip}>
                       Chạm biển quầy hoặc giữ cần để đi. Dùng phím mũi tên hoặc WASD và nhấn E để tương tác.
@@ -321,17 +321,18 @@ export function Market({
                     </div>
                   )}
                   {!aisle && !hunting && s.shelf === undefined && (
-                    <div className={m.answers} data-many={s.choices.length > 3}>
+                    <div className={m.answers} data-game-round data-many={s.choices.length > 3}>
                       {s.choices.map((c, i) => (
                         <button
                           key={c.text}
                           type="button"
-                          data-choice
+                          data-choice={s.effect !== 'pay' || undefined}
+                          data-game-submit={s.effect === 'pay' || undefined}
                           disabled={busy}
                           onClick={() => answer(c.text)}
                           data-guide={help && s.answer === c.text}
                         >
-                          <b>{String.fromCharCode(65 + i)}</b>
+                          <b>{s.effect === 'pay' ? '↵' : i + 1}</b>
                           <span>
                             <strong lang="zh-CN">{c.text}</strong>
                             <small>{c.pinyin}</small>
@@ -367,7 +368,7 @@ export function Market({
                     const item = shoppingWords[k];
                     const n = g.cart[k] || 0;
                     const hidden = !!g.marketTask && !n;
-                    const line = hidden ? word(orderLine(k, g.list[k])) : item;
+                    const line = word(orderLine(k, g.list[k]));
                     return (
                       <button
                         type="button"
@@ -380,7 +381,7 @@ export function Market({
                         <i>{n === g.list[k] ? '✓' : ''}</i>
                         {hidden ? <Icon name="volume" /> : <Product name={k} />}
                         {hidden && listen ? <span>Nghe món {index + 1}</span> : <span>
-                          <b lang="zh-CN">{line.text}</b>{' '}
+                          <b lang="zh-CN">{hidden ? line.text : item.text}</b>{' '}
                           <small>{hidden ? line.pinyin : '(' + item.vi + ')'}</small>
                         </span>}
                         {!hidden && (
@@ -408,6 +409,7 @@ export function Market({
                 <button
                   type="button"
                   key={c.key}
+                  data-choice
                   onClick={() => {
                     select('');
                     send(c.key);

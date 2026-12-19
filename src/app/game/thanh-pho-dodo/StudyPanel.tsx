@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { MusicContext } from '../MusicControl';
 import { usePronunciationRecording } from '../../../lib/usePronunciationRecording';
@@ -8,6 +8,7 @@ import { word, type Game } from '../life/model';
 import { Product } from '../life/Product';
 import { basketRecall, duePages, mistakes, modes, type Study } from './cityStudy';
 import { RecallExercise } from '../life/RecallExercise';
+import { KeyHint, TimedRound } from './GameControls';
 import { shuffled } from '../life/recall';
 import { fruitCount, fruitNames, shoppingRequest } from './fruitOrder';
 import { practiceCards } from './practiceCards';
@@ -22,18 +23,20 @@ function Prompt({ line, state, muted, say, act }: Round & { line: Phrase }) {
   const [stage, setStage] = useState(0);
   const show = Math.max(stage, muted || state.mode === 'read' ? 2 : 0);
   const a = state.card ?? state.basket!;
+  const list = state.basket && !state.basket.selected;
+  const text = <span>
+    {show ? <strong lang="zh-CN">{line.text}</strong> : list ? 'Chọn từng món bên dưới để nghe lại' : 'Nghe yêu cầu'}
+    {show >= 2 && <small>{line.pinyin}</small>}
+    {show >= 3 && <small>{line.vi}</small>}
+  </span>;
   return <div className={s.prompt}>
-    <button type="button" onClick={() => {
+    {list ? text : <button data-game-repeat type="button" onClick={() => {
       say(line);
       if (!a.heard && !muted) act('heard');
     }}>
       <Icon name="volume" size={20} />
-      <span>
-        {show ? <strong lang="zh-CN">{line.text}</strong> : 'Nghe yêu cầu'}
-        {show >= 2 && <small>{line.pinyin}</small>}
-        {show >= 3 && <small>{line.vi}</small>}
-      </span>
-    </button>
+      {text}
+    </button>}
     {show < 3 && <button type="button" className={s.hint} onClick={() => {
       if (!a.help) act('help');
       setStage(show + 1);
@@ -75,12 +78,12 @@ function Assemble({ parts, submit }: { parts: string[]; submit: (answer: string)
   return <>
     <p lang="zh-CN" className={s.sentence} aria-live="polite">{result.join(' ') || '…'}</p>
     <div className={s.row}>
-      {tokens.map((part, i) => <button key={i} lang="zh-CN" type="button" disabled={picked.includes(i)}
+      {tokens.map((part, i) => <button data-choice key={i} lang="zh-CN" type="button" disabled={picked.includes(i)}
         onClick={() => choose([...picked, i])}>{part}</button>)}
     </div>
     <div className={s.row}>
-      <button type="button" disabled={!picked.length} onClick={() => choose(picked.slice(0, -1))}>Xóa từ cuối</button>
-      <button type="button" className={s.primary} disabled={picked.length !== parts.length}
+      <button data-game-undo type="button" disabled={!picked.length} onClick={() => choose(picked.slice(0, -1))}>Xóa từ cuối</button>
+      <button data-game-submit type="button" className={s.primary} disabled={picked.length !== parts.length}
         onClick={() => { submit(result.join('/')); choose([]); }}>Xác nhận</button>
     </div>
   </>;
@@ -102,14 +105,15 @@ function Dialogue(props: Round & { rev: number }) {
       <Repeat line={q.reply} say={say} />
       <p>{q.tip}</p>
       <button type="button" className={s.primary} onClick={() => act('open:' + c.id)}>Thử tình huống khác</button>
-    </> : <>
+    </> : <TimedRound seconds={assemble ? 20 + 4 * q.parts.length : 20}>
       <p>{q.task}</p>
       <Prompt {...props} line={q.prompt} />
       {assemble ? <Assemble parts={q.parts} submit={answer => act('answer:' + answer)} />
-        : choices.map(choice => <button key={choice.text} type="button" lang="zh-CN"
+        : choices.map(choice => <button data-choice key={choice.text} type="button" lang="zh-CN"
           onClick={() => act('answer:' + choice.text)}>{choice.text}</button>)}
       {c.wrong && assemble && <p role="status" className={s.tip}>Thử lại nhé. {q.tip}</p>}
-    </>}
+      <KeyHint />
+    </TimedRound>}
   </>;
 }
 
@@ -123,18 +127,27 @@ function TrialBasket(props: Round) {
   const [rack] = useState(() => shuffled(fruitNames, state.seed));
   const [request, setRequest] = useState('');
   const listen = state.mode !== 'read' && !muted;
+  const announced = useRef(false);
+  useEffect(() => {
+    if (announced.current || b.heard || b.recall || b.selected || b.picked.length) return;
+    announced.current = true;
+    if (muted) return;
+    say(shoppingRequest(b.list));
+    act('heard');
+  }, [b, muted, say, act]);
   if (b.recall) return <RecallExercise line={basketRecall(b)} hint={b.feedback} say={say}
     submit={input => act('answer:' + input)} />;
   if (!pending.length) return <>
     <h3>Đã đủ {fruitCount} loại quả</h3>
-    <p>Tự làm đúng ngay {b.first}/{fruitCount} món. Giỏ luyện tập không trừ tiền hoặc thời gian.</p>
+    <p>Tự làm đúng ngay {b.first}/{fruitCount} món. Giỏ luyện tập không trừ tiền.</p>
     <Repeat line={shoppingRequest(b.list)} say={say} />
     <button type="button" className={s.primary} onClick={() => act('basket')}>Nhận đơn khác</button>
   </>;
   return <>
     <h3>Giỏ luyện · {b.picked.length}/{fruitCount}</h3>
+    <TimedRound key={b.picked.length + '-' + b.selected} seconds={b.selected ? 20 : 40}>
     <p>{b.selected ? 'Chọn số lượng cho món vừa tìm.' : 'Nghe từng món rồi chọn hình trên kệ theo thứ tự bất kỳ.'}</p>
-    <Prompt {...props} key={order.join()} line={shoppingRequest(b.list, order)} />
+    <Prompt {...props} line={shoppingRequest(b.list, order)} />
     {state.mode === 'speak' && <details>
       <summary>Ghép câu xin nói lại</summary>
       <Assemble parts={['请', '再', '说', '一遍']} submit={answer => {
@@ -147,20 +160,22 @@ function TrialBasket(props: Round) {
     {b.feedback && <p className={s.tip} role="status">{b.feedback}</p>}
     {b.selected ? <>
       <div className={s.selected}><Product name={b.selected} />{word(goods[b.selected].name).vi}</div>
-      <div className={s.row}>{quantities.map((n, i) => <button type="button" key={n}
+      <div className={s.row}>{quantities.map((n, i) => <button data-choice type="button" key={n}
         onClick={() => act('count:' + (i + 1))}>{i + 1}</button>)}</div>
     </> : <>
       <div className={s.row}>
-        {pending.map((k, index) => <button key={k} type="button" onClick={() => {
+        {pending.map((k, index) => <button data-game-repeat key={k} type="button" onClick={() => {
           say(word(orderLine(k, b.list[k])));
           if (!b.heard && !muted) act('heard');
         }}><Icon name="volume" size={15} />{listen ? index + 1 : orderLine(k, b.list[k])}</button>)}
       </div>
       <div className={s.rack}>
-        {rack.map(k => <button key={k} type="button" disabled={b.picked.includes(k)} aria-label={k}
+        {rack.map(k => <button data-choice key={k} type="button" disabled={b.picked.includes(k)} aria-label={k}
           onClick={() => act('pick:' + k)}><Product name={k} /></button>)}
       </div>
     </>}
+    <KeyHint />
+    </TimedRound>
   </>;
 }
 

@@ -7,6 +7,7 @@ import { addTime, attempt, clamp, daily, elapsedTime, level, money, pick, profil
 import { spending, ticketBudget } from '../life/payment';
 import { consumed, meals, teas } from '../life/social';
 import { entranceAt } from './districts';
+import { recordCrossing } from './crossings';
 import { enterOnFoot, lineFor, locations } from '../life/travel';
 import { debit, total } from '../life/wallet';
 import { markTarget, questAction, restoreQuests } from './quests';
@@ -191,6 +192,7 @@ export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
   if (g.rev !== rev || !Number.isFinite(elapsed) || elapsed < 0 || g.route) return g;
   const next = structuredClone(g);
   next.rev++;
+  if (key.startsWith('dodo:cross:')) return recordCrossing(next, key) ? next : g;
   if (key.startsWith('dodo:life:')) return lifeAction(next, key) ? next : g;
   if (key.startsWith('dodo:study:')) return studyAction(next, key) ? next : g;
   if (g.queue.length) {

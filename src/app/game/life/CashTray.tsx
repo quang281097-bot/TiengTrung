@@ -47,13 +47,13 @@ export function CashTray({ g, send, busy }: { g: Game; send: (a: string) => void
             {notes.map((n) => {
               const left = till ? 10 - (g.today.till[n] || 0) : (g.wallet[n] || 0) - (b?.tray[n] || 0);
               return (
-                <button type="button" disabled={busy || left <= 0} key={n} onClick={() => send('@bill' + n)}>
+                <button data-choice type="button" disabled={busy || left <= 0} key={n} onClick={() => send('@bill' + n)}>
                   {money(n)} <small>×{left}</small>
                 </button>
               );
             })}
           </div>
-          <button type="button" className={css.secondary} disabled={busy} onClick={() => send('@clear')}>
+          <button data-game-undo type="button" className={css.secondary} disabled={busy} onClick={() => send('@clear')}>
             Lấy lại tiền
           </button>
         </>

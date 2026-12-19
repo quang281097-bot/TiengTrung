@@ -12,6 +12,11 @@ export type Scene = {
   paths?: [Scene, Scene];
   endings?: [string, string];
 };
+export function sceneSeconds(scene: Scene) {
+  if (scene.mode === 'arrange') return 20 + 4 * scene.answers.length;
+  return scene.puzzle ? 30 : 20;
+}
+
 export type Adventure = {
   id: string;
   kind: Kind;

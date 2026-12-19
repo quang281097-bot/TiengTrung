@@ -7,6 +7,7 @@ import { districtAt, districts, doors, inDistrict } from './districts';
 import { DistrictArt } from './DistrictArt';
 import { lesson, visitXp } from './visits';
 import { RecallExercise } from '../life/RecallExercise';
+import { KeyHint, TimedRound } from './GameControls';
 import { needsRecall, shuffled } from '../life/recall';
 import s from './VenueVisit.module.css';
 
@@ -48,8 +49,8 @@ export function VenueVisit({ winter, g, id, name, say, answer, close, next, stor
         <button type="button" className={s.title} onClick={() => say(name)}>
           <b lang="zh-CN">{name.text}</b> {name.vi} <Icon name="volume" size={16} />
         </button>
-        {needsRecall(g, item) ? <RecallExercise line={item.prompt} say={say} submit={answer} /> : <>
-        <button type="button" className={s.line} onClick={() => say(item.prompt)}>
+        {needsRecall(g, item) ? <RecallExercise line={item.prompt} say={say} submit={answer} /> : <TimedRound seconds={xp ? 0 : 20}>
+        <button type="button" data-game-repeat className={s.line} onClick={() => say(item.prompt)}>
           <Icon name="volume" size={20} />
           <strong lang="zh-CN">{item.prompt.text}</strong>
           <span>{item.prompt.pinyin}</span>
@@ -57,7 +58,7 @@ export function VenueVisit({ winter, g, id, name, say, answer, close, next, stor
         <p role="status">{xp ? item.prompt.vi : 'Chọn nghĩa đúng cho câu trên.'}</p>
         <div className={s.answers}>
           {choices.map(c => (
-            <button key={c.text} type="button" data-right={!!xp && c.text === item.answer}
+            <button key={c.text} type="button" data-choice={!xp || undefined} data-right={!!xp && c.text === item.answer}
               onClick={() => xp ? say(c) : answer(c.text)}>
               <span>{c.vi}</span>
               {xp > 0 && (
@@ -66,11 +67,12 @@ export function VenueVisit({ winter, g, id, name, say, answer, close, next, stor
             </button>
           ))}
         </div>
-        </>}
+        {!xp && <KeyHint />}
+        </TimedRound>}
         {xp > 0 && (
           <footer>
             <b>✓ Hôm nay +{xp} XP</b>
-            <button type="button" onClick={next}>{story ? 'Tiếp tục câu chuyện' : 'Xem điểm tiếp theo trên bản đồ'} <Icon name="arrow-right" size={16} /></button>
+            <button type="button" data-game-submit onClick={next}>{story ? 'Tiếp tục câu chuyện' : 'Xem điểm tiếp theo trên bản đồ'} <Icon name="arrow-right" size={16} /></button>
           </footer>
         )}
       </section>

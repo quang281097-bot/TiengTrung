@@ -166,7 +166,8 @@ export const roads = centralCrossings.map(([left, top, right, bottom], row) => {
   const east = [[width + 932, width + 1040], [width + 2036, width + 2136]];
   return { top, bottom, crossings: [...west, [left, right], ...east] };
 });
-export const signals = roads.flatMap(({ top, crossings }) => crossings.map(([left, right]) => ({
+export const signals = roads.flatMap(({ top, bottom, crossings }) => crossings.map(([left, right]) => ({
+  left, right, top, bottom,
   x: right + 8, y: top - 92,
   // The buses reach the center of each road about seven seconds into the cycle.
   delay: left < width && right > width ? 5 : 0,

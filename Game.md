@@ -1,6 +1,6 @@
 # Thành phố DoDo · Tài liệu bàn giao
 
-Cập nhật ngày 18 tháng 12 năm 2026. Mục **Game** mở thẳng `/game/thanh-pho-dodo`. Cả `/game` và đường dẫn hành trình đã ngừng hoạt động đều chuyển đến đây. Tiểu Tuyết là nhân vật chính. Cú Dodo đứng bên trái cửa nhà, giao nhiệm vụ và lưu kỷ niệm vào Sách đỏ.
+Cập nhật ngày 19 tháng 12 năm 2026. Mục **Game** mở thẳng `/game/thanh-pho-dodo`. Cả `/game` và đường dẫn hành trình đã ngừng hoạt động đều chuyển đến đây. Tiểu Tuyết là nhân vật chính. Cú Dodo đứng bên trái cửa nhà, giao nhiệm vụ và lưu kỷ niệm vào Sách đỏ.
 
 ## Mục tiêu thiết kế
 
@@ -11,6 +11,10 @@ Người mới học tiếng Trung nghe một yêu cầu, tìm đúng người h
 - [Lộ trình phát triển và cách thử với người học](docs/dodo-lo-trinh-phat-trien.md). Tài liệu này gồm cả đề xuất cho các đợt sau.
 
 ## Phố kể chuyện
+
+Khi bật tiếng, điện thoại tự đọc câu tiếng Trung lúc mở nhiệm vụ và khi chuyển bước. Trong thử thách, nhấn **R** để nghe lại. Dùng số để chọn nhanh hoặc di chuyển giữa các đáp án bằng **WASD** hay phím mũi tên rồi nhấn **Enter**. Dùng **Backspace** để xóa và **E** để gửi câu đã ghép.
+
+`sceneSeconds` trong `adventures.ts` quy định thời lượng mỗi lượt. Câu hỏi có 20 giây, câu đố có 30 giây, ghép câu có 20 giây cộng 4 giây cho mỗi mảnh. `TimedRound` chỉ chạy khi có thể trả lời, dừng khi nghe hoặc ẩn trang. Hết giờ cho phép thử lại bước đó, giữ tiến độ trong bản lưu. Siêu thị và ca làm vẫn dùng đồng hồ của `useGameSession`.
 
 Mở **Điện thoại** trên bản đồ bằng nút chuông bên trái, phím **P** hoặc liên kết trong bảng của Dodo. Gặp bà Lâm, ghép manh mối để tìm Tuyết Cầu và chọn người giúp mình. Sau khi đưa mèo về, bạn nhận 350 XP, ¥30, 10 điểm thân thiết, lời mời ăn cơm và quyền nhận nuôi Mướp trong mục **Nhà**.
 
@@ -54,6 +58,7 @@ Cấp theo XP và chức vụ C1–C6 là hai hệ thống riêng. Cấp 2 mở 
 - Thế giới 6144 × 6144 theo tọa độ game. Bốn khu có tổng cộng 36 cửa và 43 cư dân. Khu nhà ở tây bắc, Phố Đông ở đông bắc, Học khu ở tây nam, Phố cổ ở đông nam. Mỗi khu dùng khung 3072 × 2048, gấp đôi chiều ngang và chiều dọc cũ.
 - Quảng trường ở giữa có diện tích bằng bốn khu cũ cộng lại. Hai vườn hoa nối đường bắc và nam. Nhà và cửa hàng ngoài phố hiển thị ở 80% chiều rộng và chiều cao của bản Giáng sinh đầu tiên. Dùng `buildingScale` trong `districts.ts` và `DistrictArt.tsx` để đổi kích thước từng lô theo vị trí cửa. Giữ kích thước nhân vật, lòng đường và đài phun nước khi đổi tỷ lệ nhà. Giữ cây theo cụm nhỏ ở mép đường, tránh che người và cửa.
 - Mỗi cặp khu phía bắc và phía nam dùng một mặt đường liên tục trong `DistrictArt.tsx`. Vạch sang đường, đèn và xe buýt lấy vị trí từ `roads` trong `districts.ts`. Các hình chữ nhật `links` chỉ phục vụ tìm đường và va chạm. Vẽ chúng lên bản đồ sẽ tạo vệt xám cắt ngang phố.
+- `crossings.ts` dùng cùng chu kỳ 12 giây với đèn trên bản đồ. Cảnh báo hiện ở hai đầu vạch. Bước xuống đường lúc đèn đỏ bị phạt ¥5 một lần. Tiền dành cho đơn hàng và quỹ dự phòng được giữ lại. Phần phạt còn thiếu sẽ trừ vào khoản thu tiếp theo.
 - `fronts.ts` lưu đường viền từng mặt tiền theo tọa độ ảnh gốc. Chỉnh cây ven đường trong `streetTrees` ở `StreetTrees.tsx`. Mỗi cây có tọa độ gốc trong khu, kích thước và vị trí trước hoặc sau nhà. Khi dịch cây, kiểm tra cả bề rộng gốc và chậu để giữ lối đi thông thoáng.
 - Đối chiếu [Nhà và Siêu thị](docs/dodo-nha-sieu-thi.webp) cùng lối giữa Quán nước và Tiệm bánh vào [mùa đông](docs/dodo-quan-nuoc-tiem-banh.webp) và [mùa thường](docs/dodo-quan-nuoc-tiem-banh-thuong.webp). Gạch lát phải liền mạch qua ranh giới hai khu.
 - [Lối đi giữa quán cà phê và tiệm quần áo](docs/dodo-pho-ca-phe.webp) có cây ở sát mép ảnh gốc. `FashionFront` dùng cụm cây nguyên vẹn bên phải cho cả hai bên, giữ riêng hai tủ kính. Tiệm lùi 80 đơn vị theo `fashionSetback`. Khi thay ảnh hoặc đổi vị trí, kiểm tra cả hai mùa, lối đi sau mái và vỉa hè từ quán cà phê đến rạp phim.

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { playCity, resumeCity, startCity } from '../thanh-pho-dodo/cityGame';
+import { newShoppingOrder } from '../thanh-pho-dodo/fruitOrder';
 import type { Phrase } from '../gameWords';
 import { useGameSound } from '../useGameSound';
 import { clock, elapsedTime, limit, type Game } from './model';
@@ -48,6 +49,7 @@ export function useGameSession(player: string) {
   const recalling = current && needsRecall(g, current);
   const paused = !!(screen !== 'play' || sync.conflict || panel || animation || activeKey || hidden || !current || recalling);
   const audio = useRef({ say, chime });
+  const lastOrder = useRef('');
   audio.current = { say, chime };
   const checkpoint = useRef<() => void>(() => {});
   checkpoint.current = () => {
@@ -59,6 +61,7 @@ export function useGameSession(player: string) {
   const migration = useRef<Game>();
   const loadSave = useRef((game: Game) => setSaved(game));
   loadSave.current = (raw) => {
+    lastOrder.current = '';
     const game = resumeCity(raw);
     migration.current = game === raw ? undefined : game;
     setSaved(game);
@@ -138,8 +141,16 @@ export function useGameSession(player: string) {
   }, [animation, activeKey, panel]);
 
   const speaking = screen === 'play' && !animation && !!current && !recalling && !g.attempt.misses && !g.attempt.late;
-  const line = current?.cue === 'memory' ? undefined : current?.prompt;
+  const picking = current?.id === 'dodo-basket' || current?.id === 'dodo-quantity';
+  const line = current?.cue === 'memory' || picking ? undefined : current?.prompt;
   const phrase = line?.text;
+  useEffect(() => {
+    if (!speaking || !picking) return;
+    const order = newShoppingOrder(g, lastOrder.current);
+    if (!order) return;
+    lastOrder.current = order;
+    if (!muted) audio.current.say(g.queue[0].prompt);
+  }, [g, muted, speaking, picking]);
   useEffect(() => {
     if (!speaking || !line) return;
     if (id === 'wake') audio.current.chime('alarm');
@@ -194,7 +205,7 @@ export function useGameSession(player: string) {
       correct: !wrong,
       chosen: current.room === 'street' ? key : current.effect === 'breakfast' ? next.today.breakfast : undefined,
       moving: moved,
-      reply: wrong || muted ? undefined : current.choices.find(c => c.text === key),
+      reply: wrong || muted || picking ? undefined : current.choices.find(c => c.text === key),
       until: performance.now() + (moved ? 2100 : wrong ? 1050 : current.effect === 'shift' ? 2400 : 1450),
     });
   }
@@ -215,6 +226,7 @@ export function useGameSession(player: string) {
 
   function restart(next: Game, initialView: string) {
     if (!menu || !ready || sync.conflict || rev.current !== g.rev || next.rev !== g.rev + 1) return;
+    lastOrder.current = '';
     enter(next, initialView);
     keep(next);
   }

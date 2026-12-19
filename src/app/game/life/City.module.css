@@ -462,6 +462,35 @@
     background-position-x: 93.83%;
   }
 }
+.trafficAlert {
+  position: absolute;
+  z-index: 8;
+  top: max(25%, 104px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  background: #782720;
+  color: #fff6db;
+  border: 2px solid #ffcb84;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #491814, 0 5px 14px #25110152;
+  font-size: clamp(13px, 2vw, 16px);
+  pointer-events: none;
+}
+.trafficAlert i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: #ff584a;
+  border: 2px solid #fff3bf;
+  border-radius: 50%;
+}
+.trafficAlert b { color: #ffe19c; font-variant-numeric: tabular-nums; }
 .signal {
   position: absolute;
   background: #382d26;

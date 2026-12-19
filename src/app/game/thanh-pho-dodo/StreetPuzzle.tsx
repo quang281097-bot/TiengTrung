@@ -36,17 +36,17 @@ export function StreetPuzzle({ scene, indices, solve }: PuzzleProps) {
   const [milk, setMilk] = useState(0);
   const [coffee, setCoffee] = useState(0);
   if (scene.puzzle === 'cats') return <div className={s.cats}>
-    {indices.map(i => <button type="button" key={i} onClick={() => solve(String(i))} aria-label={scene.answers[i]}>
+    {indices.map(i => <button data-choice type="button" key={i} onClick={() => solve(String(i))} aria-label={scene.answers[i]}>
       <Cat index={i}/><small>{['白猫','黄猫','白猫'][i]} · {i === 2 ? '篮子旁边' : '桌子下面'}</small>
     </button>)}
   </div>;
   if (scene.puzzle === 'lock') return <>
     <div className={s.lock} aria-live="polite" aria-label="Mã mở rương">{digits.padEnd(3, '·')}</div>
     <div className={s.keys}>
-      {[1,2,3,4,5,6,7,8,9,0].map(n => <button key={n} type="button" disabled={digits.length === 3}
+      {[1,2,3,4,5,6,7,8,9,0].map(n => <button data-choice key={n} type="button" disabled={digits.length === 3}
         onClick={() => setDigits(digits + n)}>{n}</button>)}
-      <button type="button" onClick={() => setDigits(digits.slice(0,-1))}>Xóa</button>
-      <button type="button" className={s.main} disabled={digits.length !== 3}
+      <button data-game-undo type="button" onClick={() => setDigits(digits.slice(0,-1))}>Xóa</button>
+      <button data-game-submit type="button" className={s.main} disabled={digits.length !== 3}
         onClick={() => { solve(digits); setDigits(''); }}>Mở</button>
     </div>
   </>;
@@ -57,12 +57,12 @@ export function StreetPuzzle({ scene, indices, solve }: PuzzleProps) {
       <i style={{height: milk * 100 / 3 + '%', background:'#ffe2a7'}}/>
     </div>
     <div className={s.controls}>
-      <button type="button" disabled={full} onClick={() => setCoffee(coffee + 1)}>咖啡 +1 · {coffee}</button>
-      <button type="button" disabled={full} onClick={() => setMilk(milk + 1)}>牛奶 +1 · {milk}</button>
+      <button data-choice type="button" disabled={full} onClick={() => setCoffee(coffee + 1)}>咖啡 +1 · {coffee}</button>
+      <button data-choice type="button" disabled={full} onClick={() => setMilk(milk + 1)}>牛奶 +1 · {milk}</button>
     </div>
     <div className={s.controls}>
-      <button type="button" onClick={() => {setMilk(0);setCoffee(0);}}>Pha lại</button>
-      <button type="button" className={s.main} disabled={!full} onClick={() => solve(String(milk))}>Nếm thử</button>
+      <button data-game-undo type="button" onClick={() => {setMilk(0);setCoffee(0);}}>Pha lại</button>
+      <button data-game-submit type="button" className={s.main} disabled={!full} onClick={() => solve(String(milk))}>Nếm thử</button>
     </div>
   </>;
 }

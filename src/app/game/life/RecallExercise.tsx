@@ -41,9 +41,9 @@ export function RecallExercise({ line, say, submit, hint }: Props) {
       setRound(undefined);
     }
   }
-  return <div className={s.exercise}>
+  return <div className={s.exercise} data-game-round>
     <strong role="status">{round ? 'Ghép lại câu vừa học' : missed ? 'Chưa khớp. Xem lại thứ tự nhé!' : 'Chưa đúng. Ôn lại một chút nhé!'}</strong>
-    <button className={s.sound} type="button" onClick={() => say(line)} aria-label="Nghe lại câu tiếng Trung">
+    <button data-game-repeat className={s.sound} type="button" onClick={() => say(line)} aria-label="Nghe lại câu tiếng Trung">
       <Icon name="volume" size={19} />
       {round ? 'Nghe lại' : <span><b lang="zh-CN">{line.text}</b><small>{line.pinyin}</small></span>}
     </button>
@@ -51,20 +51,20 @@ export function RecallExercise({ line, say, submit, hint }: Props) {
     {!round ? <>
       {hint && <span>{hint}</span>}
       <span>Ghi nhớ câu này rồi ghép lại để mở lượt trả lời mới.</span>
-      <button className={s.primary} type="button" onClick={start}>Bắt đầu ghép</button>
+      <button data-game-submit className={s.primary} type="button" onClick={start}>Bắt đầu ghép</button>
     </> : <>
       <div className={s.result} aria-live="polite">
         <b lang="zh-CN">{result || '…'}</b> <small>{picked.length}/{round.count}</small>
       </div>
       <div className={s.tiles}>
-        {round.tiles.map((part, i) => <button key={i} type="button" lang="zh-CN"
+        {round.tiles.map((part, i) => <button data-choice key={i} type="button" lang="zh-CN"
           disabled={picked.includes(i) || picked.length === round.count}
           onClick={() => setPicked([...picked, i])}>{part}</button>)}
       </div>
       <div className={s.controls}>
         <button type="button" onClick={() => setRound(undefined)}>Xem lại</button>
-        <button type="button" disabled={!picked.length} onClick={() => setPicked(picked.slice(0, -1))}>Xóa cuối</button>
-        <button type="button" className={s.primary} disabled={picked.length !== round.count} onClick={check}>Kiểm tra</button>
+        <button data-game-undo type="button" disabled={!picked.length} onClick={() => setPicked(picked.slice(0, -1))}>Xóa cuối</button>
+        <button data-game-submit type="button" className={s.primary} disabled={picked.length !== round.count} onClick={check}>Kiểm tra</button>
       </div>
     </>}
   </div>;

@@ -195,7 +195,7 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
           <button type="button" onClick={() => setView('recipes')}>Lập danh sách<small>Đi siêu thị</small></button>
         )}
         {actions.map(cmd => (
-          <button type="button" key={cmd.key} disabled={!!cmd.disabled} onClick={() => send(cmd.key)}>
+          <button data-choice type="button" key={cmd.key} disabled={!!cmd.disabled} onClick={() => send(cmd.key)}>
             {cmd.note && <Product name={cmd.note.split(' · ')[0]} />}
             {cmd.label}<small>{cmd.disabled || cmd.note}</small>
           </button>
@@ -219,7 +219,7 @@ function ToolChoices({ session }: { session: Session }) {
         const item = furniture.flatMap(f => f.items).find(i => i.phrase.text === choice.text);
         const [x, y, x2, y2] = item?.box || [0, 0, 0, 0];
         return (
-          <button type="button" key={choice.text} disabled={!!animation} aria-label={choice.vi}
+          <button data-choice type="button" key={choice.text} disabled={!!animation} aria-label={choice.vi}
             onClick={() => send(choice.text)}>
             {item ? <i className={s.tool} style={{ backgroundPosition: (32 - (x + x2) / 2) + 'px ' + (32 - (y + y2) / 2) + 'px' }} />
               : choice.text}

@@ -1553,6 +1553,95 @@ test('Study reviews mistakes without sleeping and awards stamps only for two ind
   assert.equal(g.dodoStory, undefined);
 });
 
+test('Only the initial basket announces a complete order, never a quantity or a partial basket', () => {
+  const { newShoppingOrder, shoppingRequest } = require(root + '../thanh-pho-dodo/fruitOrder');
+  for (const task of ['hunt:fruit', 'hunt:mixed']) {
+    let g = cityAction(cityAction(cityAction(cityAtLevel(4), 'market:bike'), task), 'shop');
+    const first = newShoppingOrder(g, '');
+    assert.ok(first);
+    assert.equal(g.queue[0].prompt.text, shoppingRequest(g.list).text);
+    assert.equal(newShoppingOrder(g, first), undefined);
+    const key = Object.keys(g.list).at(-1);
+    g = cityAction(g, key);
+    assert.equal(newShoppingOrder(g, ''), undefined);
+    g = cityAction(g, '@shelf');
+    assert.equal(newShoppingOrder(g, first), undefined);
+    g = cityAction(g, key);
+    g = cityAction(g, g.queue[0].answer);
+    assert.equal(newShoppingOrder(g, ''), undefined);
+    assert.equal(newShoppingOrder(cityAction(cityAction(g, '@leave'), 'shop'), first), undefined);
+  }
+});
+
+test('Every crosswalk warns at both curbs and charges only on red entry, using the displayed phase', () => {
+  const { signals } = require(root + '../thanh-pho-dodo/districts');
+  const { lightPhase, crossingAhead, redEntry, crossingFine } = require(root + '../thanh-pho-dodo/crossings');
+  assert.equal(signals.length, 10);
+  assert.equal(crossingFine, 50);
+  const g = cityAtLevel(2);
+  for (const s of signals) {
+    const x = (s.left + s.right) / 2;
+    for (const [y, dy] of [[s.top, 1], [s.bottom, -1]]) {
+      const from = { x, y: y - dy * 3 }, to = { x, y: y + dy * 3 };
+      assert.equal(crossingAhead(from), s);
+      assert.equal(crossingAhead(to), undefined);
+      for (let t = 0; t < 12; t++) {
+        const red = lightPhase(t, s.delay) < 5;
+        assert.equal(redEntry(from, to, t), red);
+        assert(!redEntry(to, from, t));
+        assert(!redEntry(to, to, t));
+        assert(!redEntry(to, { x, y: to.y + dy }, t));
+        const key = ['dodo', 'cross', x, from.y, x, to.y, t].join(':');
+        const next = pixel.playCity(g, g.rev, key);
+        if (!red) assert.equal(next, g);
+        else {
+          assert.equal(total(next.wallet), total(g.wallet) - crossingFine);
+          assert.equal(next.today.incidents.length, 1);
+          assert.equal(pixel.playCity(next, g.rev, key), next);
+        }
+      }
+    }
+  }
+});
+
+test('Red light debt survives a reload and preserves the planned grocery budget', () => {
+  const { receive } = require(root + 'wallet');
+  const { top, left } = require(root + '../thanh-pho-dodo/districts').signals[0];
+  const g = cityAction(cityAtLevel(4), 'plan:-1');
+  const reserved = cost(g.list, g) + g.reserve;
+  g.wallet = change(reserved + 15);
+  const next = cityAction(g, ['dodo', 'cross', left, top, left, top + 2, 0].join(':'));
+  assert.equal(total(next.wallet), reserved);
+  assert.equal(next.unpaidFines, 35);
+  assert.match(next.feedback, /Vượt đèn đỏ/);
+  receive(next, 'Thưởng', 100);
+  assert.equal(next.unpaidFines, 0);
+  assert.equal(total(next.wallet), reserved + 65);
+});
+
+test('The inbox times the answer at the destination, leaving travel and reviews untimed', () => {
+  const { location, currentScene, catalog } = require(root + '../thanh-pho-dodo/cityLife');
+  const { sceneSeconds, itinerary } = require(root + '../thanh-pho-dodo/adventures');
+  for (const job of catalog.values()) {
+    for (const branch of [0, 1]) for (const scene of itinerary(job, branch)) {
+      assert.ok(sceneSeconds(scene) >= 20);
+      if (scene.mode === 'arrange') assert.ok(sceneSeconds(scene) > 20);
+    }
+  }
+  const g = cityAction(cityAtLevel(1), 'dodo:life:start:story-1:snow');
+  const scene = currentScene(g);
+  withGameComponents(render => {
+    const { Phone } = require(root + '../thanh-pho-dodo/Phone');
+    const show = p => render(Phone, { g, initial: 'story-1', winter: true, p });
+    assert(!show({ x: 0, y: 0 }).includes('role="timer"'));
+    const html = show(location(scene.at).point);
+    assert.match(html, /role="timer"/);
+    assert.ok(html.includes(sceneSeconds(scene) + 's'));
+    assert.ok(html.includes('data-game-repeat'));
+    assert.ok(html.includes('data-choice'));
+  });
+});
+
 test('DoDo fruit hunt is free-order, can be paused and paid once without a scripted conversation', () => {
   let g = cityAction(cityAtLevel(4), 'market:bike');
   g = cityAction(cityAction(g, 'hunt:fruit'), 'shop');

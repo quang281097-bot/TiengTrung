@@ -1,9 +1,16 @@
 import { goods, orderLine, stock } from '../life/kitchen';
-import { word, type Counts } from '../life/model';
+import { word, type Counts, type Game } from '../life/model';
 
 export const fruitCount = 6;
 export const fruitTask = 'Tìm ' + fruitCount + ' loại quả';
 export const fruitNames = stock[goods.苹果.section];
+
+// The remaining prompt changes on every pick, but the original order stays the same.
+export function newShoppingOrder(g: Game, lastOrder: string) {
+  if (g.queue[0]?.id !== 'dodo-basket' || Object.keys(g.cart).length) return;
+  const id = g.day + ':' + JSON.stringify(g.list);
+  if (id !== lastOrder) return id;
+}
 
 export function itemDescription(k: string, n: number) {
   const unit = k === '蓝莓' ? 'hộp ' : k === '葡萄' ? 'chùm ' : k === '牙膏' ? 'tuýp '

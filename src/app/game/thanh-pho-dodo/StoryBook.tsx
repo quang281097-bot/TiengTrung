@@ -8,6 +8,7 @@ import { memories, pages, promise, questions, thanks, type QuestionId } from './
 import type { StoryView } from './windowStory';
 import { spritePosition } from './residents';
 import { RecallExercise } from '../life/RecallExercise';
+import { KeyHint, TimedRound } from './GameControls';
 import { shuffled } from '../life/recall';
 import s from './StoryBook.module.css';
 
@@ -16,7 +17,7 @@ type Player = Voice & { g: Game; send: (key: string) => void; muted: boolean };
 
 function Spoken({ line, say, hide, listen }: Voice & { line: Phrase; hide?: boolean; listen?: boolean }) {
   return (
-    <button type="button" className={s.spoken} onClick={() => say(line)}>
+    <button type="button" data-game-repeat className={s.spoken} onClick={() => say(line)}>
       <Icon name="volume" size={18} />
       {listen ? <span>Nghe lại · 请再说一遍</span> : <span><strong lang="zh-CN">{line.text}</strong><small>{line.pinyin}</small>
         {!hide && <span>{line.vi}</span>}
@@ -67,6 +68,7 @@ export function StoryQuiz({ g, quiz, say, send, muted }: Player & { quiz: Questi
   const listen = !muted && !!g.dodoStudy && g.dodoStudy.mode !== 'read';
   return (
     <div className={s.quiz}>
+      <TimedRound key={quiz} seconds={20}>
       {quiz === 'profit' && <b>Hóa đơn số 1 · {g.business.menu} · {g.business.staff}</b>}
       <Spoken line={q.prompt} say={say} hide={!show} listen={listen && !show} />
       <div className={s.ask}>
@@ -77,13 +79,15 @@ export function StoryQuiz({ g, quiz, say, send, muted }: Player & { quiz: Questi
       </div>
       <div className={s.answers}>
         {choices.map(choice => (
-          <button type="button" key={choice.text} onClick={() => answer(choice.text)}>
+          <button type="button" data-choice key={choice.text} onClick={() => answer(choice.text)}>
             {quiz === 'flower' && <Flower name={choice.text} />}
             <strong lang="zh-CN">{choice.text}</strong>
             {(show || quiz === 'profit' || quiz === 'flower' || quiz === 'confirm') && <small>{choice.vi}</small>}
           </button>
         ))}
       </div>
+      <KeyHint />
+      </TimedRound>
     </div>
   );
 }
