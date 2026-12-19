@@ -91,6 +91,7 @@ export type Step = {
   resume?: ReturnType<typeof attempt>;
   retryOrder?: Step;
   reviewed?: string[];
+  reviewList?: string[];
   register?: { total: number; paid: number };
   shelf?: number;
   spots?: boolean;
@@ -160,6 +161,7 @@ export type Game = {
   reserve: number;
   fund: number;
   unpaidFines?: number;
+  catFood?: number;
   transactions: { day: number; label: string; sum: number }[];
   bag: Counts;
   fridge: Counts;
@@ -234,6 +236,11 @@ export function daily() {
     priceRound: 0,
     penalty: {} as Counts,
     till: {} as Counts,
+    shift: 0,
+    clockIn: 0,
+    catFed: false,
+    litterClean: false,
+    lunch: false,
     shiftStart: 0,
     shiftFirst: 0,
     delay: 0,
@@ -241,6 +248,7 @@ export function daily() {
     breakfast: '',
     incidents: [] as string[],
     service: {
+      orders: [] as string[],
       guests: 0,
       completed: 0,
       first: 0,

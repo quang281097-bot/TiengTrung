@@ -123,7 +123,17 @@ export function markTarget(g: Game, id: QuestId, key: string) {
   return true;
 }
 
-// A quest is an optional map objective, never a step in the campaign queue.
+// Keep unclaimed targets and earned rewards intact when starting a new morning.
+export function morningQuests(g: Game) {
+  for (const id of ['items', 'neighbors'] as const) {
+    const q = quest(g, id);
+    if (q.status !== 'available') continue;
+    g.dodoQuests ??= {};
+    g.dodoQuests[id] = { day: g.day, found: [],
+      ...(id === 'neighbors' ? { residents: q.targets.map(t => t.key) } : {}),
+    };
+  }
+}
 export function questAction(g: Game, key: string) {
   if (g.report || g.route || g.queue.length || g.bill) return false;
   const [, action, id, x, y] = key.split(':');

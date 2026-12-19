@@ -14,11 +14,12 @@ export function CafeSprite({ index }: { index: number }) {
 }
 
 export function CafeItem({ name }: { name: string }) {
-  const index = cafeMenu.findIndex(([phrase]) => word(phrase).text === name);
+  const item = name.replace(/^[一两三四]份/, '');
+  const index = cafeMenu.findIndex(([phrase]) => word(phrase).text === item);
   if (index === -1) return null;
   return (
     <span className={c.item}>
-      <CafeSprite index={index + 8} />
+      <CafeSprite index={cafeMenu[index][2] + 8} />
     </span>
   );
 }

@@ -1,4 +1,4 @@
-import { addTime, clamp, money, type Game } from './model';
+import { clamp, clock, money, pick, type Game } from './model';
 import { receive } from './wallet';
 
 export const jobs = [
@@ -10,24 +10,51 @@ export const jobs = [
   '老板|Chủ quán',
 ];
 export const wages = [1000, 1500, 2200, 3000, 4500, 0];
-export const shiftTime = 570;
+export const morning = 8 * 60;
+export const afternoon = 13 * 60;
+export const lunchTime = 11 * 60 + 30;
+export const weekday = (day: number) => ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'][(day - 1) % 7];
+export const weekend = (day: number) => (day - 1) % 7 >= 5;
+
+export function assignShift(g: Game) {
+  g.today.shift = weekend(g.day) ? 0 : pick(g, 2) ? afternoon : morning;
+}
+
+export function schedule(g: Game) {
+  const d = g.today;
+  // An interrupted shift from an older save can still be settled, even on a new day off.
+  const working = !!d.service.guests && !d.paid;
+  const off = weekend(g.day) && !working;
+  const start = d.shift === afternoon ? afternoon : morning;
+  const end = start + 240;
+  const label = off ? 'Nghỉ cuối tuần' : (start === morning ? 'Ca sáng ' : 'Ca chiều ') + clock(start) + '–' + clock(end);
+  const missed = !off && !working && !d.paid && g.time >= end;
+  const needsLunch = !off && !working && !d.paid && start === afternoon && !d.lunch;
+  const late = !off && !working && !d.paid && g.time > start && !missed;
+  const guests = d.service.guests || Math.min(12, 6 + g.career - 1 + Math.floor(g.shifts / 3));
+  return { start, end, off, label, working, missed, needsLunch, late, guests };
+}
+
+export const atCounter = (g: Game) => g.at === 'cafe' && !g.today.paid && !!g.today.service.guests;
+export const lateCost = (g: Game) => Math.min(g.xp, 150, 25 * Math.ceil(Math.max(0, g.time - schedule(g).start) / 15));
 
 export function finishShift(g: Game) {
   const d = g.today;
-  if (d.paid || g.career >= 6 || g.at !== 'cafe' || d.correct <= d.shiftStart) return;
+  if (!atCounter(g) || d.service.completed !== d.service.guests || d.correct <= d.shiftStart) return;
+  const { end } = schedule(g);
   d.paid = true;
-  const served = d.correct - d.shiftStart,
-    accurate = d.first - d.shiftFirst;
+  const served = d.service.completed,
+    accurate = d.service.first;
   g.shifts++;
   g.served += served;
   g.accurate += accurate;
   const rate = accurate / served;
   const pay = wages[g.career - 1];
-  receive(g, 'Ca ' + g.shifts, pay);
+  if (pay) receive(g, 'Ca ' + g.shifts, pay);
   g.rep = clamp(g.rep + (rate >= 0.7 ? 6 : 2));
   g.energy = clamp(g.energy - 30);
   g.fullness = clamp(g.fullness - 40);
-  addTime(g, 420);
+  g.time = Math.max(g.time, end);
   g.friends['王店长'] = (g.friends['王店长'] || 0) + 2;
   const stats = d.service;
   g.feedback =

@@ -2,6 +2,8 @@ import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from '
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
 import { canHaveBreakfast, cityCommands } from '../thanh-pho-dodo/cityGame';
+import { houseReminder, shortShift } from '../thanh-pho-dodo/DayPlan';
+import { foodLeft, hasCat } from '../thanh-pho-dodo/petCare';
 import { quest } from '../thanh-pho-dodo/quests';
 import { storyView } from '../thanh-pho-dodo/windowStory';
 import type { Phrase } from '../gameWords';
@@ -336,10 +338,10 @@ export function House({
             </span>
           </div>
         </button>
-        <div className={c.time}>
+        <button type="button" className={c.time} aria-label="Lịch hôm nay" onClick={() => navigate('activities')}>
           <b>{clock(g.time)}</b>
-          <small>Ngày {g.day}</small>
-        </div>
+          <small>Ngày {g.day} · {shortShift(g)}</small>
+        </button>
         <MusicControl />
         <button aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'} type="button" onClick={toggle}>
           <Icon name={muted ? 'muted' : 'volume'} />
@@ -361,7 +363,11 @@ export function House({
         )}
       </header>
       {warnings && <div className={c.warnings}>{warnings}</div>}
-      {findFridge ? (
+      {hasCat(g) && (!g.today.catFed || !g.today.litterClean) ? (
+        <button type="button" className={h.quest} onClick={() => navigate('activities')}>
+          <b>Mướp · {foodLeft(g)} phần</b> {houseReminder(g)}
+        </button>
+      ) : findFridge ? (
         <button type="button" className={h.quest} onClick={() => {
           showMap({ point: homeRooms.kitchen, label: homeRooms.kitchen.phrase.vi });
           if (!muted) say(word('菜放在哪儿？|Rau để ở đâu?'));
@@ -373,7 +379,7 @@ export function House({
           <b>Dodo · 2/3</b> {atExit && idle ? 'Ra phố' : 'Xem vị trí cửa ra phố'}
           <Icon name="arrow-right" size={15} />
         </button>
-      ) : task && (task.status === 'active' || task.status === 'ready') && (
+      ) : task && (task.status === 'active' || task.status === 'ready') ? (
         <button type="button" className={h.quest}
           onClick={() => {
             if (task.status === 'ready') return exit();
@@ -385,6 +391,10 @@ export function House({
           <b>Dodo · {task.found}/{task.targets.length}</b>
           {task.status === 'ready' ? atExit && idle ? 'Ra phố nhận thưởng' : 'Xem vị trí cửa ra phố' :
             task.targets.filter(t => !t.done).map(t => <span lang="zh-CN" key={t.key}>{t.key}</span>)}
+        </button>
+      ) : (
+        <button type="button" className={h.quest} onClick={() => navigate('activities')}>
+          <b>Hôm nay</b> {houseReminder(g)}
         </button>
       )}
       {shown ? (

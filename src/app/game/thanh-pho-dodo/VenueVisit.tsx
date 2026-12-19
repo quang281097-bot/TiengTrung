@@ -5,6 +5,8 @@ import type { Game } from '../life/model';
 import type { Point } from '../life/walkMap';
 import { districtAt, districts, doors, inDistrict } from './districts';
 import { DistrictArt } from './DistrictArt';
+import { foodLabel, foodLeft, hasCat, packPrice } from './petCare';
+import { spending } from '../life/payment';
 import { lesson, visitXp } from './visits';
 import { RecallExercise } from '../life/RecallExercise';
 import { KeyHint, TimedRound } from './GameControls';
@@ -18,13 +20,14 @@ type Props = {
   name: Phrase;
   say: (phrase: Phrase) => void;
   answer: (text: string) => void;
+  buyFood?: () => void;
   close: () => void;
   next: () => void;
   story: boolean;
   point?: Point;
 };
 
-export function VenueVisit({ winter, g, id, name, say, answer, close, next, story, point = doors[id] }: Props) {
+export function VenueVisit({ winter, g, id, name, say, answer, buyFood, close, next, story, point = doors[id] }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const item = useMemo(() => lesson(id, g.day), [id, g.day]);
   const choices = shuffled(item.choices, g.day + (g.today.errors[item.answer] || 0));
@@ -49,6 +52,10 @@ export function VenueVisit({ winter, g, id, name, say, answer, close, next, stor
         <button type="button" className={s.title} onClick={() => say(name)}>
           <b lang="zh-CN">{name.text}</b> {name.vi} <Icon name="volume" size={16} />
         </button>
+        {id === 'pets' && hasCat(g) && <button type="button" className={s.line}
+          disabled={spending(g) < packPrice} onClick={buyFood}>
+          {foodLabel} · {spending(g) < packPrice ? 'Chưa đủ tiền' : 'Còn ' + foodLeft(g) + ' phần'}
+        </button>}
         {needsRecall(g, item) ? <RecallExercise line={item.prompt} say={say} submit={answer} /> : <TimedRound seconds={xp ? 0 : 20}>
         <button type="button" data-game-repeat className={s.line} onClick={() => say(item.prompt)}>
           <Icon name="volume" size={20} />

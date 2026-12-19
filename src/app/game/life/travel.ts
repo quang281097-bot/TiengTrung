@@ -19,16 +19,20 @@ export const lines = [
 export const lineFor = (from: string, to: string) =>
   lines.findIndex((l) => l.includes(from) && l.includes(to));
 
+export function walkingMinutes(from: string, dest: string) {
+  const [x, y] = locations[from];
+  const [tx, ty] = locations[dest];
+  return (Math.abs(x - tx) / 36 + Math.abs(y - ty) / 32) * 9;
+}
+
 export function enterOnFoot(g: Game, dest: string) {
   if (
     g.report || g.route || g.bill || g.queue.length || dest === g.at ||
-    level(g) < Math.max(2, locations[dest][3])
+    level(g) < locations[dest][3]
   ) return false;
-  const [x, y] = locations[g.at];
-  const [tx, ty] = locations[dest];
-  const blocks = Math.abs(x - tx) / 36 + Math.abs(y - ty) / 32;
-  addTime(g, blocks * 9);
-  g.energy = clamp(g.energy - blocks * 2);
+  const minutes = walkingMinutes(g.at, dest);
+  addTime(g, minutes);
+  g.energy = clamp(g.energy - minutes / 9 * 2);
   delete g.teaTable;
   g.at = dest;
   g.feedback = '我到了！ Đã tới ' + place(g.at).vi + '.';

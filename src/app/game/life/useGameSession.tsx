@@ -44,7 +44,7 @@ export function useGameSession(player: string) {
   const visible = animation?.before || g;
   const step = visible.queue[0],
     id = step?.id;
-  const turn = g.day + '-' + id + '-' + (step?.value || '');
+  const turn = g.day + '-' + id + '-' + (step?.value || step?.answer || '');
   const duration = current ? limit(g, current) : 0;
   const recalling = current && needsRecall(g, current);
   const paused = !!(screen !== 'play' || sync.conflict || panel || animation || activeKey || hidden || !current || recalling);
@@ -78,6 +78,8 @@ export function useGameSession(player: string) {
 
   useEffect(() => {
     visit.current ||= newId();
+    // Seed a fresh game on the client. A local or account save replaces it during init.
+    setSaved(startCity(crypto.getRandomValues(new Uint32Array(1))[0]));
     const store = createProgress(player, visit.current, game => loadSave.current(game), setSync);
     progress.current = store;
     void store.init();
@@ -189,7 +191,8 @@ export function useGameSession(player: string) {
       return;
     }
     if (key === '@hint' || key.startsWith('@bill') || key === '@clear' || key.startsWith('stow:')) return;
-    const activity = key.startsWith('plan:') ? 'shopping' : key.startsWith('sit:') ? 'drinks' : '';
+    const activity = key.startsWith('plan:') ? 'shopping' : key.startsWith('sit:') ? 'drinks'
+      : ['feed-cat', 'clean-litter', 'wait-lunch', 'simple'].includes(key) ? 'activities' : '';
     setView(activity);
     setElapsed(elapsedTime(next));
     if (!current || key === '@leave' || key === '@shelf') {
@@ -221,6 +224,7 @@ export function useGameSession(player: string) {
   }
 
   function open(initialView = '') {
+    if (g.rev === 0 && !g.report) void progress.current?.save(g);
     enter(g, initialView);
   }
 

@@ -6,6 +6,13 @@ import {
   parseUserPastedSubtitles,
   type YoutubeListeningLesson,
 } from '../../../../lib/youtubeListening';
+import { BOONIE_CUBS_EP1 } from '../../../../data/boonieCubsEp1';
+import { BOONIE_CUBS_EP2 } from '../../../../data/boonieCubsEp2';
+
+const CURATED_YOUTUBE_LESSONS = new Map([
+  [BOONIE_CUBS_EP1.videoId, BOONIE_CUBS_EP1],
+  [BOONIE_CUBS_EP2.videoId, BOONIE_CUBS_EP2],
+]);
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -485,6 +492,23 @@ export async function GET(request: NextRequest) {
   const cached = lessonCache.get(videoId);
   if (cached) {
     return NextResponse.json({ lesson: cached });
+  }
+
+  // Kiểm tra kho phụ đề biên soạn sẵn (cho video không bật YouTube CC)
+  const curated = CURATED_YOUTUBE_LESSONS.get(videoId);
+  if (curated) {
+    const lesson: YoutubeListeningLesson = {
+      videoId: curated.videoId,
+      title: curated.title,
+      channelTitle: curated.channelTitle,
+      durationSeconds: curated.durationSeconds,
+      thumbnailUrl: `https://i.ytimg.com/vi/${curated.videoId}/hqdefault.jpg`,
+      hskBadge: curated.hskBadge,
+      captionSource: 'custom',
+      lines: buildSubtitleLinesFromRaw(curated.cues),
+    };
+    saveToCache(videoId, lesson);
+    return NextResponse.json({ lesson });
   }
 
   // Tải phụ đề trực tiếp từ YouTube

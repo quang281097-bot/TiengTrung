@@ -31,6 +31,7 @@ export type Adventure = {
   after?: string;
   condition?: Condition;
   bond?: number;
+  shift?: boolean;
 };
 
 export function ask(at: string, task: string, line: string, correct: string, other: string, last: string, item = ''): Scene {

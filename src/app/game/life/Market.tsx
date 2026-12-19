@@ -80,6 +80,7 @@ export function Market({
   const paid = g.today.shopping;
   const food = paid ? bagFood(g) : [];
   const actions = s ? [] : commands(g);
+  const foodForCat = actions.find(c => c.key === 'cat-food');
   const shopping = actions.find((c) => c.key === 'shop');
   const tasks = actions.filter((c) => c.key.startsWith('hunt:'));
   const aisle = s?.id === 'dodo-checkout';
@@ -202,6 +203,11 @@ export function Market({
           paid={paid}
         />
         <aside className={m.sidebar} key={s?.id || 'entrance'}>
+          {g.time >= 1200 && <p role="status">Đã qua 20:00 · Về nhà nghỉ nhé!</p>}
+          {foodForCat && browsing === undefined && <button type="button" className={m.return}
+            disabled={!!foodForCat.disabled || busy} onClick={() => send(foodForCat.key)}>
+            {foodForCat.label} · {foodForCat.disabled || foodForCat.note}
+          </button>}
           {free ? (
             <MarketShop
               g={g}

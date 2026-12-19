@@ -1,3 +1,4 @@
+import { lunchTime } from './career';
 import { fruits } from '../shopping';
 import {
   clamp,
@@ -565,6 +566,8 @@ export function eat(g: Game) {
     }
   }
   g.today.cooking = true;
+  g.today.meal = g.recipe;
+  if (g.time >= lunchTime) g.today.lunch = true;
   const score = 100 - Object.values(g.today.penalty).reduce((sum, n) => sum + n, 0);
   const stars = (g.today.rating = Math.max(1, Math.ceil(score / 20)));
   g.fullness = clamp(g.fullness + 35 + 13 * stars);

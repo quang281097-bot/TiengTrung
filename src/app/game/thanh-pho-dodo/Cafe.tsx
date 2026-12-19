@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
+import { atCounter, schedule } from '../life/career';
 import { customerName } from '../life/counter';
 import { money, word } from '../life/model';
 import type { useGameSession } from '../life/useGameSession';
@@ -36,7 +37,7 @@ function CafeMenu({ session, speak }: Props) {
         </button>
       </div>
       <div className={c.menu}>
-        {cafeMenu.map(([phrase, price], index) => {
+        {cafeMenu.map(([phrase, price, tile], index) => {
           const item = word(phrase);
           const order = menu.find((cmd) => cmd.key === 'order:' + index);
           if (!order) return null;
@@ -48,7 +49,7 @@ function CafeMenu({ session, speak }: Props) {
                 disabled={!!order.disabled}
                 onClick={() => send(order.key)}
               >
-                <CafeSprite index={index + 8} />
+                <CafeSprite index={tile + 8} />
                 <b lang="zh-CN">{item.text}</b>
                 <span>{item.vi}</span>
                 <small>{order.disabled || money(price)}</small>
@@ -80,7 +81,8 @@ export function Cafe({
 }) {
   const { visible: g, view, setView, send, step, hidden, panel, animation } = session;
   const table = g.cafeTable;
-  const [desk, setDesk] = useState(!!step && !g.bill);
+  const working = atCounter(g);
+  const [desk, setDesk] = useState(working || (!!step && !g.bill));
   const [target, setTarget] = useState<Destination>();
   const open = desk || !!step || (view === 'drinks' && !!table);
   const paused = !!(open || animation || panel || hidden || table);
@@ -114,6 +116,7 @@ export function Cafe({
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || panel || hidden || animation || step) return;
+      if (working) return;
       if (e.key === 'Escape') {
         if (open) {
           setView('');
@@ -126,7 +129,7 @@ export function Cafe({
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [paused, open, table, animation, hidden, panel, step, p, send, setView]);
+  }, [working, paused, open, table, animation, hidden, panel, step, p, send, setView]);
 
   return (
     <main className={s.room + ' ' + c.scene} data-open={open} aria-label="Quán cà phê DoDo">
@@ -237,7 +240,7 @@ export function Cafe({
       {hud}
       {!open && (
         <div className={c.sign}>
-          <b lang="zh-CN">咖啡店</b> Cà phê DoDo
+          <b lang="zh-CN">咖啡店</b> {g.today.paid ? 'Đã tan ca' : schedule(g).label}
         </div>
       )}
       {!open && (
@@ -258,7 +261,7 @@ export function Cafe({
                 ? 'Đang ra phố…'
                 : target
                   ? 'Đang tới ' + target.label.toLowerCase() + '…'
-                  : 'Chạm bàn để gọi món · Chạm quầy để vào ca'}
+                  : 'Chạm bàn để gọi món · Chạm quầy để xem ca'}
             </span>
           )}
         </div>

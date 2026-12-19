@@ -15,6 +15,7 @@ import {
 import { locations } from './travel';
 import { restoreReading } from './pronunciation';
 import { sections } from './kitchen';
+import { atCounter, lunchTime } from './career';
 
 function entry(g: Game, s: Step, answer: string) {
   const key = s.word || (s.free ? answer : s.answer);
@@ -49,7 +50,7 @@ function interval(g: Game, s: Step, elapsed: number, wrong: boolean) {
   if (wrong || a.misses || a.late) {
     const minutes = (wrong ? 5 : 0) + Math.floor(2 * elapsed) - Math.floor(2 * a.elapsed);
     g.today.delay += minutes;
-    addTime(g, minutes);
+    if (!atCounter(g)) addTime(g, minutes);
   }
   a.elapsed = elapsed;
   return delta;
@@ -141,7 +142,7 @@ export function reward(g: Game, s: Step, answer: string, elapsed: number) {
           : '答对了！ Đúng rồi!';
   }
   g.attempt = attempt();
-  addTime(g, 2);
+  if (!atCounter(g)) addTime(g, 2);
 }
 
 const record = (value: unknown) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -198,7 +199,12 @@ export function restore(raw: string): Game {
     !Object.values(g.wallet).every((n) => Number.isSafeInteger(n) && n >= 0)
   )
     throw Error('Bản lưu không hợp lệ');
-  g.today = { ...daily(), ...g.today };
+  const previous = g.today;
+  g.today = { ...daily(), ...previous };
+  if (typeof previous.lunch !== 'boolean') g.today.lunch = g.time >= lunchTime && !!(previous.cooking || previous.meal);
+  if (typeof previous.catFed !== 'boolean') g.today.catFed = false;
+  if (typeof previous.litterClean !== 'boolean') g.today.litterClean = false;
+  if (!Number.isSafeInteger(g.catFood) || g.catFood! < 0) delete g.catFood;
   if (!Array.isArray(g.today.recalls) || !g.today.recalls.every(id => typeof id === 'string')) delete g.today.recalls;
   if (g.at !== 'tea' || !g.teaTable || !teaTables.includes(g.teaTable)) delete g.teaTable;
   if (g.at !== 'cafe' || !g.cafeTable || !teaTables.includes(g.cafeTable)) delete g.cafeTable;
@@ -250,6 +256,12 @@ export function restore(raw: string): Game {
     )
   )
     throw Error('Dữ liệu ca làm hoặc mua sắm không hợp lệ');
+  if (!Array.isArray(d.service.orders) || !d.service.orders.every(order => typeof order === 'string')) d.service.orders = [];
+  if (!count(d.clockIn) || d.clockIn > g.time) d.clockIn = 0;
+  for (const s of g.queue) {
+    if (s.reviewList && (!Array.isArray(s.reviewList) || s.reviewList.length > 20 ||
+        !s.reviewList.every(k => typeof k === 'string' && Object.hasOwn(g.words, k)))) delete s.reviewList;
+  }
   if (![g.attempt.elapsed, g.attempt.checkpoint, g.attempt.budget].every((n) => Number.isFinite(n) && n >= 0))
     throw Error('Thời gian không hợp lệ');
   g.prepared ||= [];

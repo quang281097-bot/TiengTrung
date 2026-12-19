@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
+import { DayPlan } from './DayPlan';
+import { atCounter, schedule } from '../life/career';
+import { foodLeft, hasCat } from './petCare';
 import { clock, money, word, type Game } from '../life/model';
 import { spending } from '../life/payment';
 import type { Point } from '../life/walkMap';
@@ -133,7 +136,7 @@ function JobCard({ job, g, winter, open }: Base & { job: Adventure; open: (j: Ad
     disabled={!!lock && !run} data-active={g.dodoLife?.pin === job.id} data-done={!!run?.claimed}>
     {hidden ? <span className={s.portrait}><Icon name="lock" /></span> : <Portrait person={job.person}/>}
     <span><small>{hidden ? 'Chưa khám phá' : profile(job.person).name.vi}
-      {job.level && ' · Cấp ' + job.level}</small><b>{hidden ? 'Bí mật ' + job.id.split('-')[1] : job.title}</b>
+      {job.level && ' · Cấp ' + job.level}{job.shift && ' · Trong ca cà phê'}</small><b>{hidden ? 'Bí mật ' + job.id.split('-')[1] : job.title}</b>
       <em>{lock || (run ? 'Đang làm · ' + itinerary(job, run.branch)[run.step].task : job.intro)}</em></span>
     <strong>{run?.claimed ? '✓' : lock ? <Icon name="lock" size={15} /> : '+' + job.xp + ' XP'}</strong>
   </button>;
@@ -157,7 +160,9 @@ function JobDetail({ job, game, act, open, switchTab }: {
   const { muted, stopSpeech } = game;
   const voice = useRef({ say, muted });
   voice.current = { say, muted };
-  const line = done ? undefined : current?.line;
+  const counter = atCounter(g);
+  const outsideShift = job.shift && !counter;
+  const line = done || outsideShift ? undefined : current?.line;
   const step = run?.step ?? 0;
   // Read once per opened message or new step. A pin change and timer ticks are not new lines.
   useEffect(() => {
@@ -177,10 +182,10 @@ function JobDetail({ job, game, act, open, switchTab }: {
     {done ? <div className={s.finish} role="status">
       <strong>✓ Đã nhận thưởng · Ngày {run.claimed}</strong>
       <p>{ending} {job.finish}</p>
-      {next && !locked(g, next, winter) && <button type="button" data-game-submit className={s.main} onClick={() => open(next)}>Tiếp theo · {next.title} →</button>}
+      {next && (!counter || next.shift) && !locked(g, next, winter) && <button type="button" data-game-submit className={s.main} onClick={() => open(next)}>Tiếp theo · {next.title} →</button>}
       {(job.id === 'story-1' || job.id === 'story-30') &&
         <button type="button" onClick={() => switchTab('room')}>{job.id === 'story-1' ? 'Nhận nuôi Mướp' : 'Xem ảnh lễ hội'}</button>}
-      <button type="button" data-game-submit onClick={() => switchTab('messages')}>Về hộp thư</button>
+      <button type="button" data-game-submit onClick={() => switchTab('messages')}>{counter ? 'Trở lại quầy' : 'Về hộp thư'}</button>
     </div> : <>
       {!pinned && <p className={s.intro}>{job.intro}</p>}
       <div className={s.meter} aria-label={'Bước ' + ((run?.step ?? 0) + 1) + ' trên ' + count}>
@@ -189,10 +194,13 @@ function JobDetail({ job, game, act, open, switchTab }: {
       <div className={s.detail}>
         <small>BƯỚC {(run?.step ?? 0) + 1}/{count} · {current.at !== 'plaza' && districts[districtAt(dest.point)].name + ' · '}{dest.name.vi}</small>
         <h3>{current.task}</h3>
-        {(!pinned || !reached(current.at, p)) && <small>{sceneSeconds(current)} giây để trả lời khi đến nơi</small>}
+        {outsideShift && <p>{schedule(g).label} · Nhận ca tại quầy cà phê để phục vụ khách.</p>}
+        {!outsideShift && (!pinned || !reached(current.at, p)) && <small>{sceneSeconds(current)} giây để trả lời khi đến nơi</small>}
         {!pinned ? <button type="button" data-game-submit className={s.main} onClick={() => act('start:' + job.id + ':' + (winter ? 'snow' : 'regular'))}>
           {run ? 'Tiếp tục' : 'Nhận nhiệm vụ'} →
-        </button> : !reached(current.at, p) ? <>
+        </button> : outsideShift ? (
+          <button type="button" className={s.main} onClick={() => guide('cafe')}>Xem đường đến quán cà phê</button>
+        ) : !reached(current.at, p) ? <>
           {doors[current.at] && <p>Đứng trước cửa rồi nhấn E hoặc chạm vào nút nhiệm vụ.</p>}
           <button type="button" data-game-repeat className={s.line} onClick={() => say(dest.name)}><Icon name="volume" size={18}/>
             <span lang="zh-CN">{dest.name.text}</span> {dest.name.pinyin}</button>
@@ -214,6 +222,22 @@ function JobDetail({ job, game, act, open, switchTab }: {
   </>;
 }
 
+const orders = [...catalog.values()].filter(job => job.shift);
+
+export function ShiftOrders({ g, send, say, muted, stopSpeech }: Pick<Props, 'g' | 'send' | 'say' | 'muted' | 'stopSpeech'>) {
+  const [order, setOrder] = useState('');
+  if (!atCounter(g)) return null;
+  const available = orders.filter(job => !locked(g, job, false));
+  const close = () => { stopSpeech(); setOrder(''); };
+  return <>
+    {available.map(job => <button type="button" key={job.id} onClick={() => setOrder(job.id)}>
+      {progressOf(g, job) ? 'Tiếp tục' : 'Đơn đặc biệt'} · {job.title} · +{job.xp} XP
+    </button>)}
+    {order && <Phone g={g} send={send} say={say} muted={muted} stopSpeech={stopSpeech}
+      initial={order} p={doors.cafe} winter={false} close={close} guide={close} />}
+  </>;
+}
+
 export function Phone(props: Props) {
   const { initial, g, winter, close, send, say } = props;
   const dialog = useRef<HTMLDialogElement>(null);
@@ -232,13 +256,14 @@ export function Phone(props: Props) {
   const weather = conditions(g, winter);
   const act = (action: string) => send('dodo:life:' + action);
   function switchTab(t: Tab) {
+    if (atCounter(g)) return close();
     setTab(t);
     setContact('');
     setSelected('');
     setWait(false);
   }
   function open(item: Adventure) {
-    switchTab('messages');
+    if (!atCounter(g)) switchTab('messages');
     setKind(item.kind);
     setSelected(item.id);
   }
@@ -265,7 +290,7 @@ export function Phone(props: Props) {
       {(job || who) ? <button type="button" aria-label="Quay lại" onClick={() => switchTab(tab)}><Icon name="arrow-left"/></button>
         : <Icon name="chat" size={23}/>}
       <div><small>Ngày {g.day} · {clock(g.time)} · {weather.includes('snow') ? 'Tuyết' : weather.includes('rain') ? 'Mưa' : 'Trời quang'}</small>
-        <b>{tab === 'messages' ? 'Phố kể chuyện' : tabs[tab][1]}</b></div>
+        <b>{atCounter(g) ? 'Đơn tại quầy' : tab === 'messages' ? 'Phố kể chuyện' : tabs[tab][1]}</b></div>
       <button type="button" aria-label="Đóng điện thoại" onClick={close}><Icon name="x"/></button>
     </header>
     <div className={s.scroll} ref={body}>
@@ -281,12 +306,14 @@ export function Phone(props: Props) {
         </div>}
         <div className={s.counter}><b>{kindNames[kind]} · {count(kind)}/{directory[kind].length}</b>
           <small>{pending.length} đang làm</small></div>
+        {kind === 'daily' && <DayPlan g={g} />}
+        {g.time >= 1200 && <button type="button" className={s.card} onClick={() => props.guide('home')}>Đã qua 20:00 · Tìm đường về nhà</button>}
         {kind === 'daily' && <p>Ba việc mới mỗi ngày trong game. Việc đã nhận vẫn chờ bạn ngày mai.</p>}
         {kind === 'event' && <div className={s.notice}>
           <p>Cuộc gặp thay đổi theo ngày, mưa, tuyết và buổi tối. Bạn có thể đổi mùa trong menu.</p>
           {g.time < 1140 && (!wait ?
             <button type="button" onClick={() => setWait(true)}>Chờ đến 19:00</button> : <>
-            <p>Đồng hồ sẽ chuyển tới 19:00. Bạn có thể bị trừ XP nếu vào ca muộn.</p>
+            <p>Đồng hồ sẽ chuyển tới 19:00. Nếu chưa nhận ca, bạn sẽ bỏ lỡ ca hôm nay.</p>
             <button type="button" onClick={() => setWait(false)}>Ở lại</button>
             <button type="button" onClick={() => {act('evening');setWait(false);}}>Đến tối</button></>)}
         </div>}
@@ -349,6 +376,11 @@ export function Phone(props: Props) {
         })}
       </> : <>
         <div className={s.counter}><b>Ví · {money(total(g.wallet))}</b><small>Có thể chi {money(spending(g))}</small></div>
+        {hasCat(g) && <div className={s.notice}>
+          <b>Mướp · Còn {foodLeft(g)} phần ăn</b>
+          <p>{g.today.catFed ? '✓ Đã ăn' : 'Về nhà cho ăn'} · {g.today.litterClean ? '✓ Cát sạch' : 'Cần thay cát'}</p>
+          <button type="button" onClick={() => props.guide('pets')}>Tìm tiệm thú cưng</button>
+        </div>}
         <p>Sắm đồ cho phòng khách và phòng ngủ. Chọn lại món đã sở hữu để cất hoặc dùng.</p>
         {goods.map(item => {
           const owned = s0?.owned.includes(item.key);
@@ -364,9 +396,9 @@ export function Phone(props: Props) {
         })}
       </>}
     </div>
-    <nav aria-label="Điện thoại">{(Object.keys(tabs) as Tab[]).map(t =>
+    {!atCounter(g) && <nav aria-label="Điện thoại">{(Object.keys(tabs) as Tab[]).map(t =>
       <button type="button" key={t} aria-pressed={tab === t} onClick={() => switchTab(t)}>
         <Icon name={tabs[t][0]} size={19}/>{tabs[t][1]}
-      </button>)}</nav>
+      </button>)}</nav>}
   </dialog>;
 }

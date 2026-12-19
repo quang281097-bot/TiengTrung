@@ -614,6 +614,18 @@
 .time small {
   font-size: 12px;
 }
+.hud button.time {
+  display: grid;
+  gap: 1px;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+.city .atlas.agenda { width: min(430px, 95vw); }
+.agenda .choices { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 430px) {
+  .hud button.time { padding-inline: 4px; }
+  .hud button.time small { font-size: 9px; }
+}
 .navigator {
   top: 91px;
   right: 17px;

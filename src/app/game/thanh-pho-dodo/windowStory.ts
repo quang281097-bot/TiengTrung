@@ -1,3 +1,4 @@
+import { atCounter, schedule } from '../life/career';
 import { level, levels, money, type Counts, type Game } from '../life/model';
 import { receive, total } from '../life/wallet';
 import { fruitCount, fruitNames, fruitTask } from './fruitOrder';
@@ -10,12 +11,11 @@ import { recallKey } from '../life/recall';
 
 type Progress = NonNullable<Game['dodoStory']>;
 const flowers = questions.flower.choices.map(c => c.text);
-const storyVenues: Partial<Record<number, string>> = { 4: 'florist', 6: 'teashop', 7: 'bank' };
+const storyVenues: Partial<Record<number, string>> = { 4: 'florist', 7: 'bank' };
 // Keep the original progress marks when the meeting place changes.
 const conversations = {
   1: { key: '389', name: 'lam', question: 'greet' },
   4: { key: 'flowerCart', name: 'lan', question: 'gift' },
-  6: { key: 'teaStand', name: 'tea', question: 'error' },
 } as const;
 const events = ['lam', 'fridge', 'cafe', 'bike', 'lan', 'florist', 'date', 'tea', 'teashop', 'bank',
   ...Object.keys(questions), ...fruitNames];
@@ -67,6 +67,7 @@ export function storyView(g: Game) {
     case 2: {
       const paid = g.shifts > 0 || g.career === 6;
       const service = d.service;
+      if (!paid) note = schedule(g).label;
       tasks.push(step('Đến quầy và vào ca', paid || !!service.guests, 'cafe'),
         step('Phục vụ khách' + (service.guests && !paid ? ' · ' + service.completed + '/' + service.guests : ''),
           paid || (!!service.guests && service.completed === service.guests), 'cafe'),
@@ -108,11 +109,13 @@ export function storyView(g: Game) {
       break;
     }
     case 6:
-      tasks.push(step('Luyện từ với Thanh Nguyệt cạnh quán nước ở Khu nhà', has('teashop'), conversations[6].key),
-        step('Gặp Thanh Nguyệt và tìm lỗi', has('error'), conversations[6].key),
-        step('Sửa và xác nhận phiếu', has('confirm')));
-      if (has('teashop') && has('tea') && !has('confirm'))
-        quiz = !has('error') ? 'error' : !has('ice') ? 'ice' : 'confirm';
+      tasks.push(step('Nghe khách gọi món trong ca cà phê', has('error') || has('tea') || atCounter(g), 'cafe'),
+        step('Tìm lỗi trên phiếu của Thanh Nguyệt', has('error'), 'cafe'),
+        step('Sửa và xác nhận phiếu', has('confirm'), 'cafe'));
+      if (!has('confirm')) {
+        if (atCounter(g)) quiz = !has('error') ? 'error' : !has('ice') ? 'ice' : 'confirm';
+        else note = schedule(g).label + ' · Gặp Thanh Nguyệt tại quầy trong ca.';
+      }
       break;
     case 7:
       tasks.push(step('Gặp An Na ở quầy tiết kiệm gần nhà', has('bank'), 'bankDesk'),
@@ -150,10 +153,9 @@ export function storyView(g: Game) {
   const status = claimed === pages.length ? 'complete' : s?.active ? next ? 'active' : 'ready'
     : level(g) >= id ? 'available' : 'locked';
   const remaining = Math.max(0, levels[id - 1] - g.xp);
-  const person = id === 1 || id === 4 || id === 6 ? conversations[id] : undefined;
+  const person = id === 1 || id === 4 ? conversations[id] : undefined;
   const venue = storyVenues[id];
-  const conversation = person && person.key === next?.target && !has(person.question) &&
-    (id !== 6 || has('teashop')) ? person : undefined;
+  const conversation = person && person.key === next?.target && !has(person.question) ? person : undefined;
   const lessonAt = status === 'active' && !quiz && !conversation && venue && !has(venue) && next?.target
     ? townVisitors.get(next.target) : undefined;
   return { id, page: pages[id - 1], claimed, status, tasks, next, remaining, note, venue, conversation, lessonAt,

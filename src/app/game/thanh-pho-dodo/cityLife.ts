@@ -1,4 +1,6 @@
-import { level, word, type Game } from '../life/model';
+import { atCounter } from '../life/career';
+import { buyCatFood } from './petCare';
+import { addTime, level, word, type Game } from '../life/model';
 import { spending } from '../life/payment';
 import { debit, receive } from '../life/wallet';
 import { place } from '../life/travel';
@@ -183,12 +185,15 @@ export function lifeAction(g: Game, key: string) {
   const [, , action, id, value, x, y, input, ...extra] = key.split(':');
   if (extra.length) return false;
   const s = g.dodoLife ??= initial();
+  if (atCounter(g) && (!catalog.get(id)?.shift || !['start', 'solve', 'pause'].includes(action))) return false;
+  if (action === 'food') return id === 'pets' && reached('pets', { x: Number(value), y: Number(x) }) && buyCatFood(g);
   if (action === 'shop') {
     const item = goods.find(i => i.key === id);
     if (!item || (item.after && !s.runs[item.after]?.claimed)) return false;
     if (value === 'buy' && !s.owned.includes(id)) {
       if (spending(g) < item.price * 10) return false;
       if (item.price) debit(g, item.name, item.price * 10);
+      if (id === 'cat') g.catFood = 3;
       s.owned.push(id);
       s.worn.push(id);
     } else if (value === 'toggle' && s.owned.includes(id)) {
@@ -232,6 +237,7 @@ export function lifeAction(g: Game, key: string) {
     return true;
   }
   if (action !== 'solve' || s.pin !== id || !run || run.claimed || value !== String(run.step)) return false;
+  if (job.shift && !atCounter(g)) return false;
   const scene = itinerary(job, run.branch)[run.step];
   if (!scene || !reached(scene.at, { x: Number(x), y: Number(y) }) || !input) return false;
   if (run.retry && scene.mode === 'answer') {
@@ -255,6 +261,7 @@ export function lifeAction(g: Game, key: string) {
     return true;
   }
   if (scene.mode === 'choose') run.branch = picks[0];
+  if (!job.shift) addTime(g, 5);
   run.step++;
   delete run.retry;
   if (run.step === itinerary(job, run.branch).length) {

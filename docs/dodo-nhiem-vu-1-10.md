@@ -60,7 +60,7 @@ Cột tổng XP dùng các mốc hiện có của game. Phần thưởng ở c�
 **Khách gọi món** — 我要拿铁。<br>
 *Wǒ yào nátiě.* · Cho tôi một ly latte.
 
-1. Vào quán cà phê, đến **Quầy phục vụ** và chọn **Vào ca**. Dodo nhắc giờ vào ca là 09:30.
+1. Vào quán cà phê, đến **Quầy phục vụ** và chọn **Vào ca**. Chạm đồng hồ để xem ca 08:00–12:00 hoặc 13:00–17:00. Ăn trưa trước khi nhận ca chiều. Cuối tuần nghỉ.
 2. Nghe từng khách và chọn đúng món. Nếu giao nhầm, chọn **对不起，我换一下。** (Xin lỗi, tôi đổi ngay) rồi sửa đơn đó.
 3. Dùng két trả đúng tiền thối. Khi game ghi nhận lương, trang sách hiện chiếc tạp dề đầu tiên.
 
@@ -106,7 +106,7 @@ Cột tổng XP dùng các mốc hiện có của game. Phần thưởng ở c�
 **Đơn thử của Thanh Nguyệt** — 我要一杯奶茶，五分糖，少冰。<br>
 *Wǒ yào yì bēi nǎichá, wǔ fēn táng, shǎo bīng.* · Cho tôi một ly trà sữa, 50% đường, ít đá.
 
-1. Gặp Thanh Nguyệt cạnh quán nước ở Khu nhà, hoàn thành câu luyện từ trong ngày rồi nói chuyện tiếp với cô.
+1. Vào ca tại quầy cà phê, phục vụ khách đầu tiên rồi nghe Thanh Nguyệt đọc đơn ngay tại quầy.
 2. Nghe cô đọc đơn. Trên phiếu ghi **奶茶 · 五分糖 · 去冰**. Chạm vào phần ghi sai rồi thay bằng **少冰**.
 3. Xác nhận phiếu đã sửa. Thanh Nguyệt đọc lại cả câu và đóng dấu lên trang công thức trong sách đỏ.
 
@@ -184,7 +184,7 @@ Các kỳ thi đều yêu cầu tỷ lệ đúng ngay từ lần đầu đạt �
 ## Những điểm cần theo dõi khi chơi
 
 - **Nhịp lên cấp.** Từ cấp 2, nhiệm vụ chính chỉ bù một phần XP. Sau mỗi lần nhận thưởng, gợi ý hoạt động đang mở phù hợp với mục tiêu kế tiếp, chẳng hạn đi ca để vừa kiếm XP nghề vừa tích vốn. Người đã khai trương sớm vẫn có thể kiếm XP từ các điểm luyện từ, đi chợ, nấu ăn và nhiệm vụ hằng ngày.
-- **Tốc độ tích vốn.** Một ca C5 trả ¥450. Nếu còn thiếu ¥4.500 thì cần thêm 10 ca chỉ tính lương, chưa kể chi tiêu. Nên thử đường chơi từ tài khoản mới trước khi chốt mức thưởng ở cấp 7–9, đặc biệt vì số khách mỗi ca tăng theo ngày chơi.
+- **Tốc độ tích vốn.** Một ca C5 trả ¥450. Nếu còn thiếu ¥4.500 thì cần thêm 10 ca chỉ tính lương, chưa kể chi tiêu. Nên thử đường chơi từ tài khoản mới trước khi chốt mức thưởng ở cấp 7–9, đặc biệt vì mỗi ca có từ 6 đến 12 khách và cuối tuần được nghỉ.
 - **Thử từ đầu đến cuối.** Kiểm tra một lượt chơi mới, một bản lưu đang mua hàng và một bản lưu đã mở quán. Xác nhận hoa đã chọn vẫn còn sau khi tải lại, nhận thưởng đúng một lần và tiếp tục đúng chương sau khi mở lại.
 
 ## Mã nguồn liên quan

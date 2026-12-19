@@ -7,18 +7,20 @@ function jobs(kind: Exclude<Kind, 'story'>, lines: string): Adventure[] {
   return lines.trim().split(/\r?\n/).map((line, i) => {
     const [person, at, title, chinese, vi, answer, b, c, response, weather] = line.split('|');
     const resident = residentByKey.get(person)!;
-    const destination = venues[at].name.split('|');
+    const shift = at === 'cafe';
+    const destination = shift ? ['咖啡店'] : venues[at].name.split('|');
     const location = ask(person, 'Nghe lời nhắn và chọn nơi cần đến', chinese + '|' + vi, destination[0],
       ...alternatives(at, i));
     const investigate = ask(at, 'Chọn chi tiết khớp với lời nhắn', chinese + '|' + vi, answer, b, c, answer);
-    const reply = arrange(kind === 'favor' || kind === 'secret' ? person : at, 'Ghép lời đáp cho ' + resident.name.vi,
+    // Reply by phone at the destination instead of repeating a trip across town.
+    const reply = arrange(at, 'Ghép lời đáp cho ' + resident.name.vi,
       chinese + '|' + vi, response);
     const scenes = kind === 'daily' || kind === 'event' ? [investigate, reply] : [location, investigate, reply];
     const [xp, yuan] = { favor: [125, 12], daily: [80, 6], event: [95, 8], secret: [200, 20] }[kind];
     return {
       id: kind + '-' + (i + 1), kind, person, title, intro: vi,
       finish: resident.name.vi + ' đã nhận được lời đáp của bạn. “' + response.replaceAll('/', '') + '”',
-      scenes, xp, yuan, condition: weather as Condition | undefined,
+      scenes, xp, yuan, shift, condition: weather as Condition | undefined,
       bond: kind === 'favor' && i >= 43 ? 10 : undefined,
     };
   });
@@ -85,7 +87,7 @@ export const favors = jobs('favor', `
 export const deliveries = jobs('daily', `
 389|bakery|Bánh tặng hàng xóm|给邻居买一个小面包。|Mua cho hàng xóm một ổ bánh nhỏ.|小面包|大面包|大蛋糕|面包/送到/了
 2703|florist|Lọ hoa ngày mới|今天花瓶里放两朵百合。|Hôm nay đặt hai bông ly vào lọ.|两朵百合|三朵百合|两朵玫瑰|花/插好/了
-797|teashop|Pha trà cho khách|客人只喝红茶。|Khách chỉ uống hồng trà.|红茶|绿茶|咖啡|您的/红茶/来了
+797|cafe|Pha trà cho khách|客人只喝红茶。|Khách chỉ uống hồng trà.|红茶|绿茶|咖啡|您的/红茶/来了
 376|music|Buổi tập lúc bốn giờ|四点用钢琴排练。|Bốn giờ tập với đàn piano.|钢琴|小提琴|吉他|四点/开始/排练
 625|park|Đếm cá chép|池塘里有七条红鱼。|Trong ao có bảy con cá đỏ.|七条|七只|十条|我/看见了/七条鱼
 633|fruit|Chọn nho|要一斤紫葡萄。|Lấy nửa ký nho tím.|紫葡萄|青葡萄|葡萄干|这串/葡萄/多重

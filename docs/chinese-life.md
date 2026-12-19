@@ -79,7 +79,7 @@ Quán cà phê mở ở cấp 2, siêu thị ở cấp 3, xe đạp ở cấp 4,
 Để chơi lại, chọn **Về menu → Cài đặt → Chơi lại từ đầu**. Kiểm tra ngày, cấp và XP rồi chọn **Xác nhận chơi lại** để bắt đầu ở ngày 1, cấp 1 với 0 XP. Bản lưu DoDo cũ sẽ bị thay thế trên thiết bị này nếu chơi khách hoặc trên các thiết bị đồng bộ với tài khoản nếu đã đăng nhập. Chọn **Hủy** để giữ tiến độ.
 
 - Dùng WASD, phím mũi tên hoặc cần ảo để di chuyển. Chạm biển hiệu để xem vị trí cửa trên bản đồ tổng.
-- Nhấn **M** hoặc **Địa điểm**, chọn khu phố, chọn nơi muốn đến rồi bấm **Xem trên bản đồ tổng**. Đường vàng nối chấm xanh của Tiểu Tuyết với ghim vàng ở đích. Đóng bản đồ rồi tự đi. Ghim vẫn hiện trên bản đồ nhỏ. Nhấn **M** để xem lại đường đi từ vị trí mới hoặc **Bỏ ghim**.
+- Nhấn **M** hoặc **Địa điểm**, chọn khu phố, chọn nơi muốn đến rồi bấm **Xem trên bản đồ tổng**. Đường vàng nối chấm xanh của Tiểu Tuyết với ghim vàng ở đích. Chọn **Đi tới ghim** hoặc đóng bản đồ rồi tự đi. Ghim vẫn hiện trên bản đồ nhỏ. Nhấn **M** để xem lại đường đi từ vị trí mới hoặc **Bỏ ghim**.
 - Bấm **Vào** hoặc **E** khi đến cửa. Trong Khu nhà, di chuyển giữa hai ô liền kề bằng cách đi bộ mất 9 phút và 2 điểm thể lực. Bấm **Đi xe** để chọn xe đạp hoặc xe buýt giữa các điểm trong khu này. Xe buýt cần tuyến thẳng và tốn ¥2.
 - Chạm một trong 43 cư dân có bong bóng hội thoại để xem tên, câu tiếng Trung, pinyin và nghĩa. Mỗi người có ba câu riêng. Chạm câu để nghe lại, chạm nhân vật hoặc nút **›** để chuyển câu. [Xem các tạo hình cư dân và người đi xe đạp](../public/game/dodo-residents.webp).
 - Có mười vạch qua đường với đèn đếm ngược. Hai vạch ở giữa bản đồ nối các khu phố với quảng trường. Giữ phím hoặc cần ảo theo hướng muốn đi, Tiểu Tuyết sẽ tự chỉnh bước khi hai vỉa hè lệch nhau.
@@ -146,12 +146,21 @@ Chạm vào giường rồi bấm **Đi ngủ**, hoặc chọn **Việc ở nhà
 
 ![Tiểu Tuyết ngủ trong phòng và xem tổng kết ngày](dodo-di-ngu.webp)
 
-Bấm **Thức dậy** để bắt đầu ngày mới lúc 06:30 với 100 điểm thể lực. Bạn có thể ra phố ngay. Khi có đủ từ đã học, chọn **Việc ở nhà → Ôn từ hôm qua** để ôn tối đa ba từ.
+Bấm **Thức dậy** để bắt đầu ngày mới lúc 06:30 với 100 điểm thể lực. Chạm đồng hồ để xem **Lịch hôm nay**. Ngoài phố, chọn một điểm đến trong lịch rồi bấm **Đi tới ghim**. Tiểu Tuyết tự đi theo đường và chờ đèn xanh. Bấm **Dừng đi** hoặc dùng phím di chuyển để tự điều khiển.
+
+### Nhịp sinh hoạt
+
+- Mỗi bữa sáng có bốn lựa chọn ngẫu nhiên. Ăn sáng vào ngày thường để nhận việc tìm đồ và chào hàng xóm. Trả việc cho Dodo trước cửa nhà.
+- Ngày 1 là thứ Hai. Từ thứ Hai đến thứ Sáu, mỗi ngày có một ca ngẫu nhiên, 08:00–12:00 hoặc 13:00–17:00. Thứ Bảy và Chủ nhật được tự do khám phá.
+- Nếu làm ca sáng, tan ca rồi về nhà lập danh sách, đi siêu thị và nấu bữa trưa. Buổi chiều tự do. Nếu làm ca chiều, buổi sáng tự do. Chọn **Chờ đến bữa trưa** ở nhà hoặc làm nhiệm vụ đến 11:30. Phải nấu và ăn, chọn **Ăn trưa tại nhà** hoặc thanh toán món ở nhà hàng từ 11:30 trước khi vào ca chiều.
+- Đến sớm có thể chờ đến giờ vào ca tại quầy. Đi bộ từ nhà mất 27 phút trong game. Đi trễ bị trừ 25 XP cho mỗi 15 phút hoặc phần lẻ, tối đa 150 XP. Hết giờ không thể nhận ca. Từ 20:00, game nhắc về nhà.
+- Nhận nuôi Mướp trong **Điện thoại → Nhà** để có ba phần thức ăn đầu tiên. Mỗi sáng vào **Việc ở nhà** cho ăn và thay cát. Mua thêm năm phần với ¥10 tại siêu thị hoặc tiệm thú cưng.
+- Chọn **Việc ở nhà → Ôn từ** để ôn tối đa 20 từ khác nhau một lượt. Mở **Danh sách ôn** để xem tiến độ. Game ưu tiên từ đến hạn và từ hay nhầm.
 
 ### Hoạt động tự chọn
 
-- Trong **Quán cà phê**, chạm vào bàn hoặc ghế để Tiểu Tuyết đi tới chỗ ngồi và mở thực đơn. Có tám món, mỗi món có nút nghe tên tiếng Trung. Chọn món rồi thanh toán để thấy món trên bàn. Đóng thực đơn để ngồi lại, mở lại bằng **Thực đơn** hoặc bấm **Đứng dậy**. Cuộc hẹn ở quán nước vẫn được giữ.
-- Chạm **Quầy phục vụ** rồi bấm **Vào ca** để đón khách đầu tiên. Chọn món khách gọi, xử lý phàn nàn nếu có, rồi chọn **Phục vụ khách tiếp** khi sẵn sàng. Sau khách cuối cùng, dùng két để trả tiền thối và nhận lương. Bấm **Rời quầy** để đi lại trong quán.
+- Trong **Quán cà phê**, chạm vào bàn hoặc ghế để Tiểu Tuyết đi tới chỗ ngồi và mở thực đơn. Có 20 món, mỗi món có nút nghe tên tiếng Trung. Chọn món rồi thanh toán để thấy món trên bàn. Đóng thực đơn để ngồi lại, mở lại bằng **Thực đơn** hoặc bấm **Đứng dậy**. Cuộc hẹn ở quán nước vẫn được giữ.
+- Chạm **Quầy phục vụ** rồi bấm **Vào ca** để đón khách đầu tiên. Một ca có 6–12 khách. Giữa các lượt khách, có thể xử lý đơn đặc biệt như **Một ly không đường** hoặc sửa phiếu ở chương 6 ngay tại quầy. Chọn **Phục vụ khách tiếp** khi sẵn sàng. Sau khách cuối cùng, dùng két để trả tiền thối và nhận lương. Bấm **Rời quầy** để đi lại trong quán.
 - Tại quán nước, chọn bàn rồi chọn món. Tại nhà hàng, chọn món trực tiếp. Bấm **Trở lại** khi đang trả tiền sẽ hủy khoản chưa thanh toán. Đồ đã mua và số dư trước lần thanh toán này được giữ nguyên.
 - Trong thử thách siêu thị, bạn tự chọn quầy, món và số lượng. Hàng đã lấy vẫn ở trong giỏ khi tạm dừng. Đến quầy thu ngân khi đã đủ đồ.
 - `resumeCity` loại bỏ các màn, lộ trình, câu hỏi và khay tiền chưa thanh toán của phiên bản cũ trong bản lưu DoDo. Trạng thái chờ đi ngủ được chuyển sang tổng kết đêm. Tiến độ đã ghi nhận được giữ nguyên.
@@ -216,7 +225,7 @@ Lower 60% of canvas: big cozy wooden floor with FOUR freely accessible café sea
 
 ### public/game/cafe-sprites.webp
 
-Hai hàng đầu là Tiểu Tuyết và khách, hai hàng cuối là tám món theo thứ tự trong `cafeMenu`. Tạo bằng ImageGen tích hợp.
+Hai hàng đầu là Tiểu Tuyết và khách, hai hàng cuối là tám hình minh họa dùng chung cho 20 món trong `life/counter.ts`. Tạo bằng ImageGen tích hợp.
 
 ```text
 An original game sprite atlas. Square sprite sheet, 4 columns by 4 rows, EXACTLY 16 individual sprites on a TRANSPARENT BACKGROUND in invisible equal-sized square cells. Crisp genuine 16-bit JRPG pixel art with strong dark plum pixel outline, cozy copper, jade, reds and amber. Visible square pixels grouped as if each character is 48x48 pixels. Above and slightly front view, NOT isometric. Leave generous transparent margins on ALL sides inside each cell. Every sprite centered within its cell, centers at 12.5%,37.5%,62.5%,87.5% on both axes. Fill only 78-82% of cell height or width. NO props outside the sprites, NO flat background, NO text or letters, no numbers, no grid lines, no shadows or floor. High quality charming expressions. Top two rows are eight cute adult chibi characters two and a half heads tall:

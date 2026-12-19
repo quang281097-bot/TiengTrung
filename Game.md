@@ -10,6 +10,12 @@ Người mới học tiếng Trung nghe một yêu cầu, tìm đúng người h
 - [Mười chương, mức XP, hội thoại và phần thưởng](docs/dodo-nhiem-vu-1-10.md)
 - [Lộ trình phát triển và cách thử với người học](docs/dodo-lo-trinh-phat-trien.md). Tài liệu này gồm cả đề xuất cho các đợt sau.
 
+## Lịch và ca làm
+
+Chạm đồng hồ để xem lịch. Ngày 1 là thứ Hai. `life/career.ts` xếp ca 08:00–12:00 hoặc 13:00–17:00 khi tạo ngày và lưu vào `today.shift`. Cuối tuần nghỉ. Thời gian của ca tăng theo số khách đã phục vụ. Ca chiều kiểm tra `today.lunch`. Đến muộn bị trừ XP một lần lúc nhận ca. Xem [hướng dẫn sinh hoạt](docs/chinese-life.md#nhịp-sinh-hoạt).
+
+Các nhiệm vụ có `shift` dùng chung quầy cà phê. Có thể ghim từ điện thoại và trả lời tại quầy giữa các lượt khách. Chương 6 cũng dùng quầy. Ngoài phố, nút **Đi tới ghim** chạy theo đường đã chọn, chờ đèn xanh và cho phép dừng giữa đường.
+
 ## Phố kể chuyện
 
 Khi bật tiếng, điện thoại tự đọc câu tiếng Trung lúc mở nhiệm vụ và khi chuyển bước. Trong thử thách, nhấn **R** để nghe lại. Dùng số để chọn nhanh hoặc di chuyển giữa các đáp án bằng **WASD** hay phím mũi tên rồi nhấn **Enter**. Dùng **Backspace** để xóa và **E** để gửi câu đã ghép.
@@ -23,10 +29,10 @@ Mở **Điện thoại** trên bản đồ bằng nút chuông bên trái, phím
 | Chuyện phố | 10 tuyến truyện, mỗi cấp mở một tuyến gồm ba nhiệm vụ nối tiếp. Mỗi lựa chọn ở ngã rẽ có thử thách và lời kết riêng. |
 | Hàng xóm | 50 việc cho 43 cư dân. Bảy việc tiếp theo cần ít nhất 10 điểm thân thiết với người gửi. |
 | Hôm nay | Mỗi ngày có ba việc trong bộ 30 việc luân phiên. Sáu nhiệm vụ thường nhật cũ vẫn ở bảng Dodo. |
-| Bất ngờ | 30 sự kiện. Tin nhắn thay đổi theo ngày, mưa, tuyết và buổi tối từ 19 giờ. Chuyển đến tối có thể làm trễ ca. |
+| Bất ngờ | 30 sự kiện. Tin nhắn thay đổi theo ngày, mưa, tuyết và buổi tối từ 19 giờ. Chuyển đến tối trước khi nhận ca sẽ bỏ lỡ ca hôm đó. |
 | Bí mật | 15 thành tựu có gợi ý để mở nhiệm vụ. Mười thành tựu đầu gắn với đoạn kết của từng tuyến truyện. |
 
-Mười nhiệm vụ đầu diễn ra trên đoạn phố từ chỗ Tiểu Phi qua nhà tới siêu thị, phía trên quảng trường. Khi tìm Tuyết Cầu, lần lượt gặp bà Lâm, bác Ngô, Tiểu Lan và Tiểu Châu, tìm mèo trước siêu thị rồi quay lại báo tin cho bà. Cả hai cách dụ mèo đều thực hiện ngay tại đó. Đứng trước cửa là có thể làm nhiệm vụ dù chưa đủ cấp vào tiệm.
+Mười nhiệm vụ đầu diễn ra trên đoạn phố từ chỗ Tiểu Phi qua nhà tới siêu thị, phía trên quảng trường. Khi tìm Tuyết Cầu, lần lượt gặp bà Lâm, bác Ngô, Tiểu Lan và Tiểu Châu, tìm mèo trước siêu thị rồi quay lại báo tin cho bà. Cả hai cách dụ mèo đều thực hiện ngay tại đó. Các việc ngoài phố có thể làm ngay trước cửa dù chưa đủ cấp vào tiệm. Đơn của khách cà phê cần vào ca.
 
 Chọn **Nhận nhiệm vụ → Xem trên bản đồ**. Chấm xanh chỉ vị trí hiện tại, ghim vàng chỉ nơi cần đến. Xem đường vàng trên bản đồ tổng rồi đóng bản đồ và tự đi bằng cần ảo, WASD hoặc phím mũi tên. Nhấn **M** để xem lại đường đi. Tới nơi, nhấn **E** hoặc chạm nút nhiệm vụ, rồi chạm dòng chữ Hán để nghe lại. Xem manh mối và tiếp tục việc tạm gác trong **Túi đồ**. Bước cuối tự cộng thưởng. Những việc nhận từ trước giữ tiến độ qua đêm.
 

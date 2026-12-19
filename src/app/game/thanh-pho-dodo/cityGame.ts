@@ -1,8 +1,9 @@
+import { catCommands } from './petCare';
 import { gate, invest, launchStep, nextProject, sale } from '../life/business';
-import { jobs, wages } from '../life/career';
-import { menuItems } from '../life/counter';
+import { afternoon, assignShift, atCounter, jobs, lateCost, lunchTime, morning, schedule, wages } from '../life/career';
+import { menu as cafeMenu } from '../life/counter';
 import { changeCart, cost, dishes, missing, plan, recipe, storageCommands } from '../life/kitchen';
-import { addTime, attempt, clamp, daily, elapsedTime, level, money, pick, profile, skill, teaTables, word,
+import { addTime, attempt, clamp, clock, daily, elapsedTime, level, money, pick, profile, skill, teaTables, word,
   type Command, type Game, type Mode } from '../life/model';
 import { spending, ticketBudget } from '../life/payment';
 import { consumed, meals, teas } from '../life/social';
@@ -16,27 +17,28 @@ import { lifeAction, restoreLife } from './cityLife';
 import { restoreStory, storyAction, storyFind, storyView, updateStory } from './windowStory';
 import { fruitCount, fruitTask } from './fruitOrder';
 import { observeMistake, restoreStudy, studyAction } from './cityStudy';
-import { breakfast, currentInteraction, interact, kitchen, market, openShift, purchase, review } from './interactions';
+import { breakfast, currentInteraction, interact, kitchen, market, openShift, purchase, review, reviewList } from './interactions';
 
-// The counter's six orders plus two house specials, in cafe-sprites.webp order.
-export const cafeMenu: [string, number][] = [
-  [menuItems[0], 160], [menuItems[1], 180], [menuItems[2], 170], [menuItems[3], 100],
-  [menuItems[4], 150], [menuItems[5], 120], ['浓缩咖啡|Espresso', 120], ['牛角包|Bánh sừng bò', 90],
-];
+export { cafeMenu };
 
-export function startCity() {
-  const g = profile(21);
-  g.time = 500;
+export function startCity(seed = 21) {
+  const g = profile(seed);
+  assignShift(g);
   return g;
 }
 
-export function restartCity(previous: Game): Game {
+export function restartCity(previous: Game, seed = 21): Game {
   // Invalidate any pending input from the previous run, even on its first day.
-  return { ...startCity(), rev: previous.rev + 1 };
+  return { ...startCity(seed), rev: previous.rev + 1 };
 }
 
 export function resumeCity(saved: Game): Game {
-  const g = restoreLife(restoreStudy(restoreStory(restoreQuests(saved))));
+  let g = restoreLife(restoreStudy(restoreStory(restoreQuests(saved))));
+  if (g.today.shift !== morning && g.today.shift !== afternoon && !(schedule(g).off && g.today.shift === 0)) {
+    g = { ...g, today: { ...g.today } };
+    if (g.today.service.guests) g.today.shift = g.time >= afternoon ? afternoon : morning;
+    else assignShift(g);
+  }
   const live = !g.route && !g.report && currentInteraction(g);
   const stale = !!(g.route || ((g.queue.length || g.bill) && !live));
   if (!stale && !g.unlocked.length) return g;
@@ -63,6 +65,7 @@ function wake(g: Game) {
   g.report = false;
   g.weather = pick(g, 6);
   g.today = daily();
+  assignShift(g);
   g.today.priceRound = g.day - 1;
   const costs = g.transactions.filter(t => t.day >= g.day - 3 && ['购物', '车票'].includes(t.label));
   g.reserve = level(g) >= 7 ? Math.max(1000, costs.reduce((sum, t) => sum - t.sum, 0)) : 1000;
@@ -99,6 +102,17 @@ export function cityCommands(g: Game): Command[] {
   }
   const d = g.today;
   const lv = level(g);
+  const shift = schedule(g);
+  if (g.at === 'cafe' && !d.paid && !shift.off) {
+    const label = shift.working ? d.service.completed === d.service.guests ? 'Mở két thu ngân' : 'Phục vụ khách tiếp'
+      : g.time < shift.start ? 'Chờ đến ' + clock(shift.start) + ' và vào ca' : 'Vào ca';
+    add('shift', label, openShift,
+      word(jobs[g.career - 1]).vi + ' · ' + money(wages[g.career - 1]) + ' · ' + d.service.completed + '/' + shift.guests + ' khách' +
+        (shift.late ? ' · Trễ ca −' + lateCost(g) + ' XP' : ''),
+      shift.working ? '' : shift.missed ? 'Đã hết ca hôm nay' : shift.needsLunch ? 'Ăn trưa trước khi vào ca chiều'
+        : g.energy < 25 ? 'Nghỉ ngơi trước ca' : '');
+    if (shift.working) return result;
+  }
   if (g.energy < 35) add('rest', 'Nghỉ ngơi', p => {
     addTime(p, 30);
     p.energy = clamp(p.energy + 40);
@@ -106,8 +120,12 @@ export function cityCommands(g: Game): Command[] {
   if (g.at === 'home') {
     result.push(...storageCommands(g));
     if (canHaveBreakfast(g)) add('city-breakfast', 'Ăn sáng', breakfast, '吃早饭');
-    if (Object.values(g.words).some(e => e.due <= g.day && e.term.vi && e.term.text.length < 25)
-      && Object.keys(g.words).length >= 2) add('review', 'Ôn từ đến hạn', p => review(p), '复习');
+    result.push(...catCommands(g));
+    const batch = reviewList(g);
+    if (batch.length) add('review', 'Ôn ' + batch.length + ' từ', p => review(p, false, [], batch), '复习 · Ưu tiên từ đến hạn');
+    if (!d.lunch && g.time < lunchTime && (shift.start === afternoon || shift.off || d.paid)) {
+      add('wait-lunch', 'Chờ đến bữa trưa', p => { p.time = lunchTime; }, '午饭 · ' + clock(lunchTime));
+    }
     if (!d.shopping && lv >= 3) {
       add('plan:-1', fruitTask, p => plan(p, -1, fruitCount), '水果');
       add('plan:-2', 'Mua 4 món ở 4 quầy', p => plan(p, -2), '购物');
@@ -115,18 +133,26 @@ export function cityCommands(g: Game): Command[] {
         word(name).text + ' · ' + money(cost(missing(g, needs), g)), skill(g.cooking) < k ? 'Cần bếp K' + k : ''));
     }
     const dish = recipe(g);
-    if (dish && !d.cooking) add('cook', 'Nấu ' + word(dish[1]).vi, kitchen, '做饭',
+    const waitToCook = shift.needsLunch && g.time < lunchTime;
+    if (dish && !d.cooking) add('cook', (waitToCook ? 'Chờ đến 11:30 và nấu ' : 'Nấu ') + word(dish[1]).vi, p => {
+      if (waitToCook) p.time = lunchTime;
+      kitchen(p);
+    }, '做饭',
       Object.keys(missing(g, dish[2])).length ? 'Cần mua nguyên liệu' : '');
-    if (!d.meal && g.fullness < 70 && !canHaveBreakfast(g)) add('simple', 'Bữa cơm gia đình', p => {
+    if (!d.lunch && g.time >= lunchTime) add('simple', 'Ăn trưa tại nhà', p => {
       p.today.meal = '家常饭';
-      p.fullness = 85;
+      p.today.lunch = true;
+      p.fullness = 100;
       p.energy = clamp(p.energy + 20);
-    }, '家常饭');
+      addTime(p, 15);
+      p.feedback = '吃完了！ Đã ăn trưa.';
+    }, '家常饭 · 15 phút');
     add('sleep', 'Đi ngủ', p => {
       p.time = Math.max(1320, p.time);
       p.report = true;
     }, '睡觉 · Tổng kết ngày');
   }
+  if (g.at === 'market') result.push(...catCommands(g));
   if (g.at === 'market' && !d.shopping && lv >= 3) {
     if (!g.recipe && !Object.keys(g.list).length) {
       add('hunt:fruit', fruitTask, p => plan(p, -1, fruitCount));
@@ -135,9 +161,6 @@ export function cityCommands(g: Game): Command[] {
     if (Object.keys(g.list).length) add('shop', 'Đi mua sắm', market, '', total(g.wallet) < cost(g.list, g) ? 'Không đủ tiền' : '');
   }
   if (g.at === 'cafe' && g.career < 6) {
-    if (!d.paid) add('shift', d.service.guests ? d.service.completed === d.service.guests ? 'Mở két thu ngân' : 'Phục vụ khách tiếp' : 'Vào ca', openShift,
-      word(jobs[g.career - 1]).vi + ' · ' + money(wages[g.career - 1]) + ' · ' + d.service.completed + '/' + (d.service.guests || g.day + 1) + ' khách',
-      g.energy < 25 ? 'Nghỉ ngơi trước ca' : '');
     if (g.career < 5) add('exam', 'Thi thăng chức', p => {
       p.today.exam = true;
       p.today.startErrors = p.today.wrong;
@@ -190,6 +213,9 @@ export function cityCommands(g: Game): Command[] {
 
 export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
   if (g.rev !== rev || !Number.isFinite(elapsed) || elapsed < 0 || g.route) return g;
+  // During a shift only the counter, its special orders and the active question are playable.
+  if (atCounter(g) && !g.queue.length && key !== 'shift' &&
+      !key.startsWith('dodo:life:') && !key.startsWith('dodo:story:answer:6:')) return g;
   const next = structuredClone(g);
   next.rev++;
   if (key.startsWith('dodo:cross:')) return recordCrossing(next, key) ? next : g;
@@ -210,6 +236,7 @@ export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
     } else if (key.startsWith('dodo:')) {
       const found = key.startsWith('dodo:find:') && storyFind(next, key);
       if (!questAction(next, key) && !found) return g;
+      if (key.startsWith('dodo:find:')) addTime(next, 3);
     } else if (key.startsWith('cart:')) {
       if (!changeCart(next, key.slice(5), price => purchase(next, price, '购物'))) return g;
     } else if (key.startsWith('enter:')) {

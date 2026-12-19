@@ -2,13 +2,15 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
 import type { Phrase } from '../gameWords';
+import { DayPlan, shortShift } from '../thanh-pho-dodo/DayPlan';
+import { foodLeft, hasCat } from '../thanh-pho-dodo/petCare';
 import { DistrictArt, lots } from '../thanh-pho-dodo/DistrictArt';
 import { PlazaArt } from '../thanh-pho-dodo/PlazaArt';
 import { Snowfall } from '../thanh-pho-dodo/Snowfall';
-import { currentScene, location, reached } from '../thanh-pho-dodo/cityLife';
+import { catalog, currentScene, location, reached } from '../thanh-pho-dodo/cityLife';
 import { crossingAhead, crossingFine, lightPhase, redEntry } from '../thanh-pho-dodo/crossings';
 import { Phone, PhoneButton } from '../thanh-pho-dodo/Phone';
-import { clamp, distance, mapPreview } from './walkMap';
+import { clamp, distance, mapPreview, type Point } from './walkMap';
 import { block, cityArea, districtAt, districts, districtSites, doors, inDistrict, nearby, plaza, roads, signals, sites, venues } from '../thanh-pho-dodo/districts';
 import { VenueVisit } from '../thanh-pho-dodo/VenueVisit';
 import { lesson, visitXp } from '../thanh-pho-dodo/visits';
@@ -19,7 +21,7 @@ import { questions } from '../thanh-pho-dodo/storyPages';
 import { meetingPoint, nearDodo, people, quest, questIds } from '../thanh-pho-dodo/quests';
 import { personAt, spritePosition, townVisitors, type Resident } from '../thanh-pho-dodo/residents';
 import { clock, level, levels, money, word, type Game, type QuestId } from './model';
-import { locations, place } from './travel';
+import { locations, place, walkingMinutes } from './travel';
 import { useMapWalk } from './useMapWalk';
 import { MapMarkers, WalkView, perc } from './WalkView';
 import { total } from './wallet';
@@ -35,6 +37,8 @@ const fountain = word('喷泉|Đài phun nước');
 const greeting = word('圣诞快乐！|Chúc mừng Giáng sinh!');
 const square = word('广场|Quảng trường');
 const wholeCity = -1;
+const signalNow = () => Math.floor(Date.now() / 1000) % 12;
+const stopAtRed = (from: Point, to: Point) => redEntry(from, to, signalNow());
 type Waypoint = { at: string; phone?: string };
 
 const Terrain = memo(function Terrain({ winter, belt = false }: { winter: boolean; belt?: boolean }) {
@@ -176,6 +180,8 @@ type Props = {
 };
 export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, muted, toggle, say, stopSpeech, send, close, menu, warnings }: Props) {
   const map = useRef<HTMLDialogElement>(null);
+  const agenda = useRef<HTMLDialogElement>(null);
+  const [agendaOpen, setAgendaOpen] = useState(false);
   const [selected, setSelected] = useState(initial || '');
   const [zone, setZone] = useState(initial ? districtAt(doors[initial]) : wholeCity);
   const [mapOpen, setMapOpen] = useState(!!initial);
@@ -201,27 +207,37 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
   const goals = useMemo(() => [...dailyGoals, storyTarget ?? '', scenePerson?.key ?? scene?.at ?? ''],
     [storyTarget, dailyGoals, scenePerson, scene]);
   const completed = useMemo(() => Object.keys(venues).filter(id => visitXp(g, id)), [g]);
-  const blocked = paused || !!venue || !!board || phone !== undefined || mapOpen;
-  const walk = useMapWalk(doors[g.at], blocked, cityArea);
-  const { p, walking, stop } = walk;
-  const [signal, setSignal] = useState(() => Math.floor(Date.now() / 1000) % 12);
+  const blocked = paused || agendaOpen || !!venue || !!board || phone !== undefined || mapOpen;
+  const walk = useMapWalk(doors[g.at], blocked, cityArea, stopAtRed);
+  const { p, walking, stop, go } = walk;
+  const [walkTo, setWalkTo] = useState<Point>();
+  // Only the explicit walk button starts a route, after the modal releases movement.
+  useEffect(() => {
+    if (walkTo && !blocked) {
+      go(walkTo);
+      setWalkTo(undefined);
+    }
+  }, [blocked, walkTo, go]);
+  const [signal, setSignal] = useState(signalNow);
   const [ticketIndex, setTicketIndex] = useState<number>();
   const ticket = ticketIndex === undefined ? undefined : g.today.incidents[ticketIndex];
   const lastPoint = useRef(p);
   const crossing = crossingAhead(p);
   const wait = crossing ? Math.max(0, 5 - lightPhase(signal, crossing.delay)) : 0;
   useEffect(() => {
-    const tick = () => setSignal(Math.floor(Date.now() / 1000) % 12);
+    const tick = () => setSignal(signalNow());
     const handle = window.setInterval(tick, 150);
     return () => window.clearInterval(handle);
   }, []);
   useEffect(() => {
     const from = lastPoint.current;
     lastPoint.current = p;
-    if (blocked || from === p || !redEntry(from, p, signal)) return;
-    send(['dodo', 'cross', from.x, from.y, p.x, p.y, signal].join(':'));
+    // Read the phase at the crossing, including the first frame after a red light.
+    const phase = signalNow();
+    if (blocked || from === p || !redEntry(from, p, phase)) return;
+    send(['dodo', 'cross', from.x, from.y, p.x, p.y, phase].join(':'));
     setTicketIndex(g.today.incidents.length);
-  }, [p, signal, blocked, send, g.today.incidents.length]);
+  }, [p, blocked, send, g.today.incidents.length]);
   useEffect(() => {
     if (ticketIndex === undefined) return;
     const handle = window.setTimeout(() => setTicketIndex(undefined), 3600);
@@ -245,8 +261,9 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
     [mapOpen, p, destination]);
   const atDestination = waypoint && (waypoint.at === 'dodo' ? byDodo : reached(waypoint.at, p));
   const distanceToPlaza = distance(p, plaza);
-  const idle = !walking;
-  const atScene = !!scene && reached(scene.at, p);
+  const idle = !walking && !walk.route.length;
+  const shiftScene = catalog.get(g.dodoLife?.pin ?? '')?.shift;
+  const atScene = !!scene && !shiftScene && reached(scene.at, p);
   const questShop = atScene && scene ? scenePerson?.shop ?? (doors[scene.at] ? scene.at : undefined) : undefined;
   const storyGuest = storyTarget && reached(storyTarget, p) ? townVisitors.get(storyTarget) : undefined;
   const guest = storyGuest ?? (atScene && !questShop ? scenePerson : undefined);
@@ -303,9 +320,9 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
   }, [overview]);
   const selectBuilding = useCallback((key: string) => {
     if (key === questShop) openPhone(g.dodoLife?.pin);
-    else if (scene && (key === scene.at || key === scenePerson?.shop)) guide(scene.at, g.dodoLife?.pin);
+    else if (!shiftScene && scene && (key === scene.at || key === scenePerson?.shop)) guide(scene.at, g.dodoLife?.pin);
     else guide(key);
-  }, [questShop, openPhone, g.dodoLife?.pin, guide, scene, scenePerson]);
+  }, [questShop, openPhone, g.dodoLife?.pin, guide, scene, scenePerson, shiftScene]);
   function meet() {
     if (!board) selectTab(story.status === 'ready' || story.quiz ? 'story'
       : quests.some(q => q.status === 'ready') || pin !== 'story' || story.status === 'locked' ? 'daily' : 'story');
@@ -402,6 +419,8 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
   const options = selected && guided ? cityCommands(g).filter((cmd) => cmd.key.startsWith(selected + ':')) : [];
   const active = idle ? here : undefined;
   const locked = active && lv < minimum(active);
+  const arrival = active === 'cafe' && !locked && g.at !== active
+    ? ' · ' + clock(Math.min(1439, g.time + walkingMinutes(g.at, active))) : '';
   return (
     <WalkView
       walk={walk}
@@ -437,7 +456,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
       {phone !== undefined && <Phone initial={phone} g={g} winter={winter} send={send} say={say} p={p}
         muted={muted} stopSpeech={stopSpeech}
         close={() => setPhone(undefined)}
-        guide={(at, contact) => guide(at, contact ? '@' + contact : g.dodoLife?.pin)} />}
+        guide={(at, contact) => guide(at, contact ? '@' + contact : !shiftScene && scene?.at === at ? g.dodoLife?.pin : undefined)} />}
       <header className={c.hud}>
         <button type="button" aria-label="Trở lại" onClick={() => close(false)}>
           <Icon name="arrow-left" />
@@ -453,10 +472,14 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
             </span>
           </div>
         </div>
-        <div className={c.time}>
+        <button type="button" className={c.time} aria-label="Lịch hôm nay" onClick={() => {
+          stop();
+          setAgendaOpen(true);
+          agenda.current?.showModal();
+        }}>
           <b>{clock(g.time)}</b>
-          <small>Ngày {g.day}</small>
-        </div>
+          <small>Ngày {g.day} · {shortShift(g)}</small>
+        </button>
         <MusicControl />
         <button aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'} type="button" onClick={toggle}>
           <Icon name={muted ? 'muted' : 'volume'} />
@@ -469,6 +492,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
       {venue && (
         <VenueVisit winter={winter} g={g} id={venue} name={labels[venue]} say={say} close={() => setVenue('')}
           story={storyVenue} point={storyVenue && currentZone === 0 ? p : undefined}
+          buyFood={() => send(['dodo', 'life', 'food', 'pets', p.x, p.y].join(':'))}
           answer={answer => send(['dodo', 'visit', venue, p.x, p.y, answer].join(':'))}
           next={() => {
             if (storyVenue) {
@@ -519,7 +543,11 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
         />
       )}
       <div className={c.info} role="status">
-        {phrase ? (
+        {walk.route.length > 0 ? (
+          <button type="button" onClick={stop}>Dừng đi · {destination?.label}</button>
+        ) : g.time >= 1200 ? (
+          <button type="button" onClick={() => guide('home')}>Đã qua 20:00 · Về nhà nghỉ nhé!</button>
+        ) : phrase ? (
           <div className={phrase.speaker ? c.conversation : undefined}>
             <button type="button" onClick={() => say(phrase.line)}>
               {speaker && <small>{speaker.name.text} · {speaker.name.vi} <Icon name="volume" size={15} /></small>}
@@ -579,7 +607,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
         ) : active && (
           <button className={c.enter} type="button" onClick={enter}>
             <span lang="zh-CN">{name(active, owner).text}</span>
-            <b>{locked ? 'Cấp ' + minimum(active) : 'Vào ' + name(active, owner).vi}</b>
+            <b>{locked ? 'Cấp ' + minimum(active) : 'Vào ' + name(active, owner).vi + arrival}</b>
             <kbd>E</kbd>
           </button>
         )}
@@ -588,6 +616,20 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
           Địa điểm
         </button>
       </nav>
+      <dialog ref={agenda} className={c.atlas + ' ' + c.agenda} aria-label="Lịch hôm nay" onClose={() => setAgendaOpen(false)}>
+        <header>
+          <h2>Lịch hôm nay</h2>
+          <button type="button" aria-label="Đóng lịch" onClick={() => agenda.current?.close()}><Icon name="x" /></button>
+        </header>
+        {agendaOpen && <DayPlan g={g} />}
+        <div className={c.choices}>
+          {['home', 'dodo', 'cafe', 'market', ...(hasCat(g) && !foodLeft(g) ? ['pets'] : [])].map(at =>
+            <button type="button" key={at} onClick={() => {
+              agenda.current?.close();
+              guide(at);
+            }}>{at === 'dodo' ? 'Dodo' : name(at, owner).vi}</button>)}
+        </div>
+      </dialog>
       <dialog ref={map} className={c.atlas} aria-label="Bản đồ thành phố" onClose={() => setMapOpen(false)}>
         <header>
           <h2>Thành phố DoDo</h2>
@@ -630,6 +672,10 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
                 : preview?.direction ? <>Đi <b>{preview.direction}</b> trước, rồi theo đường vàng. Dùng cần, WASD hoặc phím mũi tên.</>
                 : 'Dùng cần, WASD hoặc phím mũi tên để đi đến ghim vàng.'}</p>
               <div className={c.choices}>
+                {destination && !atDestination && <button type="button" onClick={() => {
+                  setWalkTo(destination.point);
+                  map.current?.close();
+                }}>Đi tới ghim</button>}
                 <button type="button" onClick={() => map.current?.close()}>Trở lại phố</button>
                 {waypoint && <button type="button" onClick={() => setWaypoint(undefined)}>Bỏ ghim</button>}
               </div>

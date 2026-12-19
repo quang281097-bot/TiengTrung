@@ -36,6 +36,16 @@ export type YoutubePresetMeta = {
 
 export const YOUTUBE_LISTENING_PRESETS: YoutubePresetMeta[] = [
   {
+    videoId: 'qrfaldToEag',
+    title: '《熊熊乐园》第1集：发现新世界',
+    badge: 'HSK 1–2 · Hoạt hình',
+  },
+  {
+    videoId: 'oG5FlfmC7xw',
+    title: '《熊熊乐园》第2集：幼儿园的一天',
+    badge: 'HSK 1–2 · Hoạt hình',
+  },
+  {
     videoId: 'rwnyaH6cTDE',
     title: '餐车中文对话：面条和饺子',
     badge: 'HSK 1–2 · Hội thoại',

@@ -32,6 +32,21 @@ export function Interaction({ session, speak }: Props) {
           <Icon name="arrow-left" size={16}/> {item.id === 'dodo-exam' ? 'Dừng thi' : 'Trở lại'}
         </button>
       </div>
+      {item.id === 'dodo-review' && item.reviewList && (
+        <details className={s.reviewList}>
+          <summary>Danh sách ôn · {item.reviewList.length} từ</summary>
+          <ol>{item.reviewList.map((text, i) => {
+            const learned = item.reviewed?.includes(text);
+            const term = g.words[text]?.term;
+            return <li key={text} aria-current={text === item.answer ? 'step' : undefined}>
+              {i + 1}. {term?.vi}
+              {learned && term && <button type="button" onClick={() => speak(term)}>
+                <Icon name="volume" size={14} /> {text} · {term.pinyin} ✓
+              </button>}
+            </li>;
+          })}</ol>
+        </details>
+      )}
       {message && <strong lang="zh-CN">{message}</strong>}
       <button type="button" data-game-repeat className={s.listen} onClick={() => speak(item.prompt)} aria-label="Nghe lại">
         <Icon name="volume" size={20}/>

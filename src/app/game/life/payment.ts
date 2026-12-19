@@ -1,10 +1,12 @@
 import { clamp, money, type Bill, type Game } from './model';
 import { cost } from './kitchen';
 import { available, change, notes, record, total } from './wallet';
+import { lunchTime, schedule } from './career';
 
 export const spending = (g: Game) => available(g, cost(g.list, g));
 export function ticketBudget(g: Game, dest: string) {
-  return dest === 'cafe' && !g.today.paid && g.career < 6 ? total(g.wallet) : spending(g);
+  const shift = schedule(g);
+  return dest === 'cafe' && !shift.off && !shift.missed && !g.today.paid && g.career < 6 ? total(g.wallet) : spending(g);
 }
 export const canPay = (g: Game, purpose: Bill['purpose'], price: number) =>
   Number.isSafeInteger(price) &&
@@ -69,6 +71,7 @@ export function settle(g: Game) {
       g.mood = clamp(g.mood + 5);
     } else if (b.purpose === 'food') {
       g.today.meal = b.item;
+      if (g.time >= lunchTime) g.today.lunch = true;
       g.fullness = 100;
       g.energy = clamp(g.energy + 25);
     } else {

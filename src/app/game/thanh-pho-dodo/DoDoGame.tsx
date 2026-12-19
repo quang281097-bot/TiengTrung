@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { atCounter } from '../life/career';
 import type { QuestId } from '../life/model';
 import type { Phrase } from '../gameWords';
 import { City } from '../life/City';
@@ -55,11 +56,11 @@ export default function DoDoGame({ player }: { player: string }) {
         toggle={toggle}
         restart={() => {
           setPin('story');
-          position.current = foyer;
-          restart(restartCity(g), 'map');
+          position.current = homeRooms.bedroom;
+          restart(restartCity(g, crypto.getRandomValues(new Uint32Array(1))[0]), '');
         }}
         play={(initial) => {
-          position.current = g.day > 1 && g.time < 420 ? homeRooms.bedroom : foyer;
+          position.current = g.time < 420 ? homeRooms.bedroom : foyer;
           open(initial);
         }}
       />
@@ -67,7 +68,7 @@ export default function DoDoGame({ player }: { player: string }) {
   }
 
   function renderWorld() {
-    if (!step && !visible.report && (view === 'map' || view === 'shopping:market')) {
+    if (!step && !visible.report && !atCounter(visible) && (view === 'map' || view === 'shopping:market')) {
       return (
         <City
           stopSpeech={stop}

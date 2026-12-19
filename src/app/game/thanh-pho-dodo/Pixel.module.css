@@ -268,6 +268,11 @@
   min-height: 68px;
 }
 .options button:disabled { opacity: .65; }
+.reviewList summary { cursor: pointer; font-weight: 700; }
+.reviewList ol { padding: 0; list-style: none; max-height: 24dvh; overflow: auto; }
+.reviewList li { padding: 6px 8px; font-size: 14px; border-bottom: 1px solid #dcc394; }
+.reviewList li[aria-current] { color: #1d5743; background: #e1eed6; font-weight: 700; }
+.dialog .reviewList li button { display: flex; margin-top: 4px; padding: 4px; min-height: 32px; }
 .options:empty { display: none; }
 .options button:only-child { grid-column: 1 / -1; }
 .options b:lang(zh-CN) { font-size: 19px; }

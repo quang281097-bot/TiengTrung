@@ -41,6 +41,13 @@ function answer(g, pick) {
 }
 
 function finish(g, job, branch = 0, winter = true) {
+  if (job.shift) {
+    // A caller can pin an order in the street, but can answer only at the counter.
+    g = structuredClone(g);
+    g.at = 'cafe';
+    g.today.service.guests = 6;
+    g.time = g.today.clockIn = g.today.shift = 480;
+  }
   const before = g;
   const start = 'start:' + job.id + (winter ? ':snow' : ':regular');
   g = action(g, start);
@@ -53,6 +60,10 @@ function finish(g, job, branch = 0, winter = true) {
     refuse(g, key);
   }
   assert.equal(g.dodoLife.runs[job.id].claimed, g.day);
+  if (job.shift) {
+    g.at = 'home';
+    g.today.service.guests = 0;
+  }
   assert.equal(g.xp, before.xp + job.xp);
   assert.equal(g.today.xp, before.today.xp + job.xp);
   assert.equal(total(g.wallet), total(before.wallet) + job.yuan * 10);
@@ -189,7 +200,7 @@ test('Existing street saves keep their step, choice and rewards when meeting pla
   }
 });
 
-test('All Dodo objectives have local destinations and chapters 4, 6, 7 allow practice with nearby residents', () => {
+test('All Dodo objectives have local destinations and chapters 4 and 7 use nearby residents while 6 stays at the counter', () => {
   const { storyView } = require(base + 'windowStory');
   const { lesson } = require(base + 'visits');
   for (let id = 1; id <= 10; id++) {
@@ -207,7 +218,17 @@ test('All Dodo objectives have local destinations and chapters 4, 6, 7 allow pra
       assert.equal(districtAt(point), 0, target);
       assert(cityArea.onPath(point), target);
     }
-    if (![4, 6, 7].includes(id)) continue;
+    if (id === 6) {
+      assert.equal(storyView(g).next.target, 'cafe');
+      assert(!storyView(g).quiz);
+      run('cafe:bike');
+      assert(!storyView(g).quiz);
+      run('shift');
+      run(g.queue[0].answer);
+      assert.equal(storyView(g).quiz, 'error');
+      continue;
+    }
+    if (![4, 7].includes(id)) continue;
     if (id === 4) {
       run('cafe:bike');
       assert.equal(storyView(g).conversation.key, 'flowerCart');
@@ -223,8 +244,7 @@ test('All Dodo objectives have local destinations and chapters 4, 6, 7 allow pra
     run(visit(pos));
     assert(!storyView(g).lessonAt);
     assert.equal(playCity(g, g.rev, visit(pos)), g);
-    if (id === 6) run('dodo:find:neighbors:teaStand');
-    assert.equal(storyView(g).quiz, {4:'flower', 6:'error', 7:'deposit'}[id]);
+    assert.equal(storyView(g).quiz, {4:'flower', 7:'deposit'}[id]);
   }
 });
 
@@ -342,6 +362,81 @@ test('All 50 favors, ten daily rotations and weather events can be played withou
   for (const job of directory.event) assert(g.dodoLife.runs[job.id]?.claimed, job.title);
   g = finish(g, directory.secret[10]);
   g = finish(g, directory.secret[11]);
+});
+
+test('Every café request stays at the counter, including both refund and takeaway routes', () => {
+  const orders = [...catalog.values()].filter(job => job.shift);
+  assert.deepEqual(orders.map(j => j.id), ['story-16','story-17','daily-3']);
+  for (const job of orders) {
+    for (const branch of [0,1]) {
+      let g = { ...startCity(), xp: 4000 };
+      if (job.after) g.dodoLife = {
+        runs: { [job.after]: { day:1, wrong:0, step:itinerary(catalog.get(job.after),0).length, branch:0, claimed:1 } },
+        points:{}, chats:{}, owned:[], worn:[],
+      };
+      g = action(g,'start:'+job.id+':regular');
+      refuse(g,answer(g));
+      g = playCity(g,g.rev,'cafe:bike');
+      refuse(g,answer(g));
+      g = playCity(g,g.rev,'shift');
+      assert.equal(g.queue[0].id,'dodo-customer');
+      g = playCity(g,g.rev,g.queue[0].answer,1);
+      const time = g.time;
+      for (const scene of itinerary(job,branch)) {
+        assert.equal(scene.at,'cafe');
+        assert.equal(currentScene(g),scene);
+        g = action(g,answer(g,scene.paths ? String(branch) : undefined));
+        assert.equal(g.time,time);
+      }
+      assert.equal(g.dodoLife.runs[job.id].claimed,g.day);
+      assert.equal(g.today.service.completed,1);
+      assert.equal(playCity(g,g.rev,'shift').queue[0].customer,2);
+    }
+  }
+});
+
+test('Cat care survives reload, uses one portion daily and requires a paid refill at a real shop', () => {
+  let g = startCity();
+  const run = key => {
+    const next = playCity(g,g.rev,key);
+    assert.notEqual(next,g,key);
+    g = resumeCity(restore(JSON.stringify(next)));
+  };
+  const reject = key => assert.equal(playCity(g,g.rev,key),g,key);
+  for (const cmd of ['feed-cat','clean-litter','cat-food']) reject(cmd);
+  g = finish(g,directory.story[0],0);
+  g = action(g,'shop:cat:buy');
+  assert.equal(g.catFood,3);
+  for (let n=2; n>=0; n--) {
+    assert(!g.today.catFed && !g.today.litterClean);
+    run('feed-cat');
+    run('clean-litter');
+    assert(g.today.catFed && g.today.litterClean);
+    assert.equal(g.catFood,n);
+    reject('feed-cat');
+    reject('clean-litter');
+    run('sleep');
+    run('tomorrow');
+  }
+  reject('feed-cat');
+  reject('cat-food');
+  refuse(g,'food:pets:'+doors.home.x+':'+doors.home.y);
+  const atShop = 'food:pets:'+doors.pets.x+':'+doors.pets.y;
+  refuse({...g, wallet:{1000:1}},atShop);
+  const before = total(g.wallet);
+  g = action(g,atShop);
+  assert.equal(total(g.wallet),before-100);
+  assert.equal(g.catFood,5);
+  run('feed-cat');
+  assert.equal(g.catFood,4);
+  g.xp=1200;
+  run('market:bike');
+  g.today.shopping = true;
+  run('cat-food');
+  assert.equal(g.catFood,9);
+  assert.equal(total(g.wallet),before-200);
+  assert(g.today.shopping);
+  reject('clean-litter');
 });
 
 test('Friendship, secret invitations, pet adoption, wallet protection and restart', () => {

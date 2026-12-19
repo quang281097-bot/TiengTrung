@@ -11,7 +11,7 @@ const keys: Record<string, Point> = {
 const aliases: Record<string, string> = { w: 'arrowup', s: 'arrowdown', a: 'arrowleft', d: 'arrowright' };
 const velocity = 172; // Map pixels per second.
 
-export function useMapWalk(start: Point, paused: boolean, area: WalkArea) {
+export function useMapWalk(start: Point, paused: boolean, area: WalkArea, stopAtRed?: (from: Point, to: Point) => boolean) {
   const { routeTo, slide } = area;
   const [pose, setPose] = useState({
     p: start,
@@ -71,6 +71,7 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea) {
             ? goal
             : { x: p.x + ((goal.x - p.x) * step) / gap, y: p.y + ((goal.y - p.y) * step) / gap }
           : slide(p, step * stick.x, step * stick.y);
+        if (goal && stopAtRed?.(p, q)) break;
         if (q === goal) route = route.slice(1);
         p = q;
         remaining -= step;
@@ -143,7 +144,7 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea) {
       window.removeEventListener('blur', stop);
       document.removeEventListener('visibilitychange', stop);
     };
-  }, [paused, stop, slide, area]);
+  }, [paused, stop, slide, area, stopAtRed]);
   const go = useCallback(
     (point: Point) => {
       const c = input.current;

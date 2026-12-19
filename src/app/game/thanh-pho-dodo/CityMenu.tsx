@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
+import { atCounter, schedule, weekday } from '../life/career';
 import { clock, level, levels, money, type Game } from '../life/model';
 import type { SyncState } from '../life/progress';
 import { place } from '../life/travel';
@@ -27,9 +28,10 @@ export function CityMenu({ winter, toggleWinter, game: g, sync, muted, toggle, p
   // A save arriving from another tab or device needs a fresh confirmation.
   const [pending, setPending] = useState<Game>();
   const confirming = pending === g;
-  const free = !g.report && !g.queue.length;
+  const free = !g.report && !g.queue.length && !atCounter(g);
   const ready = sync.status !== 'loading';
   const home = g.at === 'home';
+  const morningAtHome = free && home && g.time < 660 && !g.today.breakfast;
   const lv = level(g);
   const next = levels[lv];
   const status = {
@@ -111,26 +113,27 @@ export function CityMenu({ winter, toggleWinter, game: g, sync, muted, toggle, p
             <p>
               Ngày {g.day} · {clock(g.time)} · {money(total(g.wallet))}
             </p>
+            <p>{weekday(g.day)} · {g.today.paid ? 'Đã tan ca' : schedule(g).label}</p>
           </div>
         </div>
         <button
           className={s.enter}
           type="button"
           disabled={!ready}
-          onClick={() => play(free && home ? 'map' : '')}
+          onClick={() => play(free && home && !morningAtHome ? 'map' : '')}
         >
           <Icon name="play" size={19} />
-          {free && home ? 'Vào thành phố' : g.report ? 'Tổng kết ngày' : 'Tiếp tục · ' + place(g.at).vi}
+          {morningAtHome ? 'Bắt đầu ngày mới' : free && home ? 'Vào thành phố' : g.report ? 'Tổng kết ngày' : 'Tiếp tục · ' + place(g.at).vi}
         </button>
         {free && (
           <button
             className={s.second}
             type="button"
             disabled={!ready}
-            onClick={() => play(home ? '' : 'map')}
+            onClick={() => play(home && !morningAtHome ? '' : 'map')}
           >
             <Icon name={home ? 'home' : 'target'} size={18} />
-            {home ? 'Vào nhà' : 'Dạo phố'}
+            {morningAtHome ? 'Vào thành phố' : home ? 'Vào nhà' : 'Dạo phố'}
           </button>
         )}
         {status && !sync.localError && <small role="status">{status}</small>}

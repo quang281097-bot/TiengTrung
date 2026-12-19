@@ -6,6 +6,9 @@ import { Interaction } from './Interaction';
 import { DistrictArt } from './DistrictArt';
 import { doors, inDistrict } from './districts';
 import { Snowfall } from './Snowfall';
+import { DayPlan } from './DayPlan';
+import { ShiftOrders } from './Phone';
+import { atCounter, schedule } from '../life/career';
 import { Cafe } from './Cafe';
 import { cityCommands } from './cityGame';
 import { storyView } from './windowStory';
@@ -124,6 +127,7 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
       </>
     );
   }
+  const working = atCounter(g);
   const sub = view === 'shopping' || view === 'recipes' || view === 'fund';
   const title = view === 'shopping' ? 'Danh sách cần mua' : view === 'recipes' ? 'Lập danh sách'
     : view === 'fund' ? 'Gửi tiết kiệm' : close ? 'Quầy phục vụ' : home ? 'Việc ở nhà' : place(g.at).vi;
@@ -139,18 +143,20 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
     <>
       <div className={s.heading}>
         <h2>{title}</h2>
-        <button type="button" aria-label={sub ? 'Trở lại' : close ? 'Rời quầy' : home ? 'Đi lại trong nhà' : 'Ra phố'}
+        {!working && <button type="button" aria-label={sub ? 'Trở lại' : close ? 'Rời quầy' : home ? 'Đi lại trong nhà' : 'Ra phố'}
           onClick={() => close && !sub ? close() : setView(sub ? view === 'shopping' ? 'recipes' : home ? 'activities' : '' : home ? '' : 'map')}>
           <Icon name="arrow-left" size={17} /> {sub ? 'Trở lại' : close ? 'Rời quầy' : home ? 'Về nhà' : 'Ra phố'}
-        </button>
+        </button>}
       </div>
+      {g.at === 'cafe' && !sub && <b>{schedule(g).label}{g.today.paid ? ' · Đã tan ca' : ''}</b>}
       {story?.id === 10 && g.at === 'store' && !sub && g.business.stage === 7 && <Keepsake g={g} id={10} />}
-      {story && !sub && (story.quiz ? (
+      {story && !sub && (!working || story.id === 6) && (story.quiz ? (
         <StoryQuiz key={story.quiz} g={g} quiz={story.quiz} send={send} say={speak} muted={session.muted} />
       ) : (
         <small>Dodo · {story.status === 'ready' ? 'Ra phố gặp Dodo nhận thưởng' : story.next?.label}
           {story.note && ' · ' + story.note}</small>
       ))}
+      {home && !sub && <DayPlan g={g} />}
       {view === 'fund' ? <Transfer g={g} send={send} /> : view === 'recipes' ? (
         <>
           <b>Tủ lạnh</b>
@@ -161,6 +167,7 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
       ) : (
         <>
           {!sub && g.feedback && !g.feedback.startsWith('我到了') && <p role="status">{g.feedback}</p>}
+          {working && <ShiftOrders g={g} send={send} say={speak} muted={session.muted} stopSpeech={session.stop} />}
           {g.at === 'cafe' && <ShiftReport g={g} />}
           {g.at === 'cafe' && g.today.lostXp > 0 && !g.today.paid && <small>Vào ca trễ · −{g.today.lostXp} XP</small>}
           {g.at === 'store' && <p>Tồn kho {g.business.stock} · Quỹ {money(g.fund)} · Thu {money(g.business.revenue)} · Chi {money(g.business.costs)}</p>}
@@ -200,7 +207,7 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
             {cmd.label}<small>{cmd.disabled || cmd.note}</small>
           </button>
         ))}
-        {!sub && level(g) >= 7 && (
+        {!sub && !working && level(g) >= 7 && (
           <button type="button" onClick={() => setView('fund')}>Gửi tiết kiệm<small>Quỹ {money(g.fund)}</small></button>
         )}
         {!sub && home && <button type="button" onClick={() => setView('map')}>Ra phố<small>出门</small></button>}
@@ -254,7 +261,9 @@ export function PixelActivity({ session, speak, toggle, wake, winter }: {
           <Icon name={muted ? 'muted' : 'volume'} size={19} />
         </button>
       </header>
-      <div className={s.warnings}>{warnings}</div>
+      <div className={s.warnings}>{warnings}
+        {!g.report && g.at !== 'home' && g.time >= 1200 && <p className={shared.warning} role="status">Đã qua 20:00 · Về nhà nghỉ nhé!</p>}
+      </div>
     </>
   );
   if (g.at === 'cafe' && !g.route && !g.report) {

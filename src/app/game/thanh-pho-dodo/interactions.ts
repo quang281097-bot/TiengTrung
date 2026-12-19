@@ -1,11 +1,12 @@
 import {
-  attempt, money, pick, step, word, type Game, type Step,
+  addTime, attempt, money, pick, step, word, type Game, type Step,
 } from '../life/model';
 import { miss, reward } from '../life/learning';
 import { notes, receive, total } from '../life/wallet';
 import { canPay, deposit, settle, validTray } from '../life/payment';
 import { checkoutSign, cost, eat, goods, orderLine, quantities, recipe, sections } from '../life/kitchen';
-import { finishShift, shiftTime } from '../life/career';
+import { morningQuests } from './quests';
+import { finishShift, lateCost, schedule } from '../life/career';
 import { customerName, menuItems, tipSeconds } from '../life/counter';
 import { itemDescription, shoppingRequest } from './fruitOrder';
 import { finishRecall, needsRecall, requireRecall } from '../life/recall';
@@ -47,10 +48,21 @@ function select(g: Game, kind: Interaction, label: string, choices: string[], co
   g.queue = [item];
 }
 
+const breakfasts = [
+  '煎鸡蛋|Trứng ốp la', '鸡蛋面|Mì trứng', '饺子|Sủi cảo', '蛋炒饭|Cơm rang trứng',
+  '小笼包|Tiểu long bao', '豆浆|Sữa đậu nành', '油条|Quẩy', '牛肉面|Mì bò',
+  '肉包子|Bánh bao thịt', '馄饨|Hoành thánh', '白粥|Cháo trắng', '三明治|Bánh mì kẹp',
+  '牛角包|Bánh sừng bò', '煎饼|Bánh kếp', '鸡肉粥|Cháo gà', '糯米饭|Xôi',
+];
+
+function draw(g: Game, pool: string[], count: number) {
+  const remaining = [...pool];
+  return Array.from({ length: Math.min(count, remaining.length) }, () => remaining.splice(pick(g, remaining.length), 1)[0]);
+}
+
 export function breakfast(g: Game) {
-  select(g, 'breakfast', '早饭吃什么？|Chọn món cho bữa sáng', [
-    '煎鸡蛋|Trứng ốp la', '鸡蛋面|Mì trứng', '饺子|Sủi cảo', '蛋炒饭|Cơm rang trứng',
-  ], { room: 'kitchen', type: 'order', free: true, effect: 'breakfast' });
+  select(g, 'breakfast', '早饭吃什么？|Chọn món cho bữa sáng', draw(g, breakfasts, 4),
+    { room: 'kitchen', type: 'order', free: true, effect: 'breakfast' });
 }
 
 export function kitchen(g: Game) {
@@ -112,19 +124,24 @@ function customer(g: Game) {
   const service = g.today.service;
   const number = service.completed + 1;
   const tier = Math.max(g.shifts, g.career - 1);
-  const items = tier ? menuItems.slice(3) : menuItems.slice(0, 4);
-  const order = items[pick(g, items.length)];
-  const variants = ['加珍珠|Thêm trân châu', '不加料|Không topping', '加椰果|Thêm thạch dừa'];
-  const amount = ['三分糖|30% đường', '五分糖|50% đường', '全糖|100% đường'];
+  const available = menuItems.filter(name => !service.orders?.includes(name));
+  const order = draw(g, available.length ? available : menuItems, 1)[0];
+  const pastries = order.includes('蛋糕') || order.includes('牛角包');
+  const coffee = /咖啡|拿铁|卡布奇诺/.test(order);
+  const variants = coffee ? ['加奶|Thêm sữa', '不加奶|Không sữa', '加燕麦奶|Thêm sữa yến mạch']
+    : ['加珍珠|Thêm trân châu', '不加料|Không topping', '加椰果|Thêm thạch dừa'];
+  const amount = ['无糖|Không đường', '三分糖|30% đường', '五分糖|50% đường', '全糖|100% đường'];
   const ice = ['少冰|Ít đá', '去冰|Không đá', '正常冰|Đá thường'];
-  const options = tier === 1 ? variants : tier === 2 ? amount : ice;
+  const portions = ['一份|Một phần', '两份|Hai phần', '三份|Ba phần', '四份|Bốn phần'];
+  const options = pastries ? portions : tier === 1 ? variants : tier === 2 ? amount : ice;
   const choices = tier ? options.map((extra, i) => {
+    if (pastries) return word(extra).text + word(order).text + '|' + word(extra).vi + ' ' + word(order).vi.toLowerCase();
     const parts = [order];
-    if (tier >= 2) parts.push(variants[number % 3]);
-    if (tier >= 3) parts.push(amount[(number + i) % 3]);
+    if (tier >= 2) parts.push(variants[number % variants.length]);
+    if (tier >= 3) parts.push(amount[(number + i) % amount.length]);
     parts.push(extra);
     return parts.map(k => word(k).text).join('，') + '|' + parts.map(k => word(k).vi).join(' · ');
-  }) : items;
+  }) : [order, ...draw(g, menuItems.filter(name => name !== order), 3)];
   const correct = tier ? choices[pick(g, choices.length)] : order;
   const wanted = word(correct);
   select(g, 'customer', '我要' + wanted.text + '。|Cho tôi ' + wanted.vi + '.',
@@ -146,11 +163,13 @@ function register(g: Game) {
 export function openShift(g: Game) {
   const d = g.today;
   if (!d.service.guests) {
-    d.service.guests = g.day + 1;
+    const shift = schedule(g);
+    if (g.at !== 'cafe' || d.paid || shift.off || shift.missed || shift.needsLunch) return;
+    d.service.guests = shift.guests;
     d.shiftStart = d.correct;
     d.shiftFirst = d.first;
-    g.time = Math.max(shiftTime, g.time);
-    d.lostXp = Math.min(g.xp, 150, 25 * Math.ceil((g.time - shiftTime) / 15));
+    d.clockIn = g.time = Math.max(shift.start, g.time);
+    d.lostXp = lateCost(g);
     g.xp -= d.lostXp;
     d.xp -= d.lostXp;
     if (d.lostXp) d.incidents.push('Vào ca trễ · −' + d.lostXp + ' XP');
@@ -159,9 +178,14 @@ export function openShift(g: Game) {
   else register(g);
 }
 
-function serve(g: Game, elapsed: number, a: Game['attempt']) {
+function serve(g: Game, elapsed: number, a: Game['attempt'], order: string) {
   const stat = g.today.service;
   stat.completed++;
+  (stat.orders ??= []).push(order);
+  // Divide the remaining shift among the guests and the final cash reconciliation.
+  const { start, end } = schedule(g);
+  const from = g.today.clockIn || start;
+  g.time = Math.max(g.time, from + Math.floor((end - from) * stat.completed / (stat.guests + 1)));
   if (!stat.mistaken && !a.misses && !a.late) {
     stat.first++;
     if (!a.hint && elapsed <= tipSeconds && !stat.slow) {
@@ -176,18 +200,29 @@ function serve(g: Game, elapsed: number, a: Game['attempt']) {
   if (stat.completed === stat.guests) register(g);
 }
 
-export function review(g: Game, exam = false, previous: string[] = []) {
-  const known = Object.values(g.words).filter(e => e.term.vi && e.term.text.length < 25);
-  const pool = known.filter(e => (exam || e.due <= g.day) && !previous.includes(e.term.text));
-  const target = exam ? 2 * g.career : 3;
+const knownWords = (g: Game) => Object.values(g.words).filter(e => e.term.vi && e.term.text.length < 25);
+
+export function reviewList(g: Game) {
+  const known = knownWords(g);
+  if (new Set(known.map(e => e.term.vi)).size < 2) return [];
+  return known.filter(e => !g.today.earned['dodo-review/' + e.term.text])
+    .sort((a, b) => Number(b.due <= g.day) - Number(a.due <= g.day) || b.wrong - a.wrong || a.due - b.due)
+    .slice(0, 20).map(e => e.term.text);
+}
+
+export function review(g: Game, exam = false, previous: string[] = [], batch?: string[]) {
+  const known = knownWords(g);
+  const list = exam ? undefined : batch ?? reviewList(g);
+  const pool = known.filter(e => !previous.includes(e.term.text));
+  const target = exam ? 2 * g.career : list!.length;
   if (pool.length && previous.length < target && known.length >= 2) {
     const term = exam ? pool[pick(g, pool.length)].term
-      : pool.sort((a, b) => b.wrong - a.wrong || a.due - b.due)[0].term;
-    const others = known.filter(e => e.term.vi !== term.vi).map(e => e.term);
-    if (others.length) {
+      : pool.find(e => e.term.text === list![previous.length])?.term;
+    const others = known.filter(e => e.term.vi !== term?.vi).map(e => e.term);
+    if (term && others.length) {
       select(g, exam ? 'exam' : 'review', '怎么说？|“' + term.vi + '” trong tiếng Trung là gì?',
         [term, ...others.slice(-3)].map(p => p.text + '|' + p.vi), {
-          room: exam ? 'cafe' : 'bedroom', reviewed: previous,
+          room: exam ? 'cafe' : 'bedroom', reviewed: previous, reviewList: list,
           speaker: (exam ? 'Thi thăng chức' : 'Ôn từ') + ' · ' + (previous.length + 1) + '/' +
             Math.min(target, previous.length + pool.length), xp: 45,
         });
@@ -199,7 +234,7 @@ export function review(g: Game, exam = false, previous: string[] = []) {
     g.feedback = '恭喜！ Bạn đã lên C' + g.career;
     g.history.push('Ngày ' + g.day + ' · ' + g.feedback);
   } else if (exam) g.feedback = 'Chưa đạt · Ngày mai có thể thi lại.';
-  else g.feedback = 'Đã ôn xong từ vựng.';
+  else g.feedback = 'Đã ôn xong ' + previous.length + ' từ.';
 }
 
 export function interact(g: Game, key: string, elapsed: number) {
@@ -274,6 +309,8 @@ export function interact(g: Game, key: string, elapsed: number) {
   switch (kind) {
     case 'breakfast':
       g.today.breakfast = key;
+      addTime(g, 13);
+      if (!schedule(g).off) morningQuests(g);
       g.fullness = g.energy = 100;
       break;
     case 'cook': eat(g); break;
@@ -282,7 +319,7 @@ export function interact(g: Game, key: string, elapsed: number) {
     case 'checkout': purchase(g, cost(g.cart, g), '购物'); break;
     case 'cash': pay(g); break;
     case 'refund': settle(g); break;
-    case 'customer': serve(g, elapsed, a); break;
+    case 'customer': serve(g, elapsed, a, s.value!); break;
     case 'apology':
       g.queue = [s.retryOrder!];
       g.attempt = s.resume!;
@@ -293,7 +330,8 @@ export function interact(g: Game, key: string, elapsed: number) {
       if (g.career === 5) g.managed = true;
       break;
     case 'review':
-    case 'exam': review(g, kind === 'exam', [...s.reviewed!, key]); break;
+    case 'exam': review(g, kind === 'exam', [...s.reviewed!, key], s.reviewList ?? (kind === 'review'
+      ? [...s.reviewed!, key, ...reviewList(g)].slice(0, 20) : undefined)); break;
   }
   return true;
 }
