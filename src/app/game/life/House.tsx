@@ -228,7 +228,7 @@ export function House({
   const [showWords, setShowWords] = useState(false);
   const food = bagFood(g);
   const task = g.dodoQuests?.items && quest(g, 'items');
-  const itemName = arrived?.item.phrase.text;
+  const itemName = shown?.item.phrase.text;
   const story = g.dodoStory?.active && storyView(g);
   const findFridge = story && story.id === 1 && story.next?.target === 'home';
   const needsItem = (findFridge && itemName === '冰箱') ||

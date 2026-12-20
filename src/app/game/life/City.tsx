@@ -209,15 +209,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
   const completed = useMemo(() => Object.keys(venues).filter(id => visitXp(g, id)), [g]);
   const blocked = paused || agendaOpen || !!venue || !!board || phone !== undefined || mapOpen;
   const walk = useMapWalk(doors[g.at], blocked, cityArea, stopAtRed);
-  const { p, walking, stop, go } = walk;
-  const [walkTo, setWalkTo] = useState<Point>();
-  // Only the explicit walk button starts a route, after the modal releases movement.
-  useEffect(() => {
-    if (walkTo && !blocked) {
-      go(walkTo);
-      setWalkTo(undefined);
-    }
-  }, [blocked, walkTo, go]);
+  const { p, walking, stop } = walk;
   const [signal, setSignal] = useState(signalNow);
   const [ticketIndex, setTicketIndex] = useState<number>();
   const ticket = ticketIndex === undefined ? undefined : g.today.incidents[ticketIndex];
@@ -672,10 +664,6 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
                 : preview?.direction ? <>Đi <b>{preview.direction}</b> trước, rồi theo đường vàng. Dùng cần, WASD hoặc phím mũi tên.</>
                 : 'Dùng cần, WASD hoặc phím mũi tên để đi đến ghim vàng.'}</p>
               <div className={c.choices}>
-                {destination && !atDestination && <button type="button" onClick={() => {
-                  setWalkTo(destination.point);
-                  map.current?.close();
-                }}>Đi tới ghim</button>}
                 <button type="button" onClick={() => map.current?.close()}>Trở lại phố</button>
                 {waypoint && <button type="button" onClick={() => setWaypoint(undefined)}>Bỏ ghim</button>}
               </div>

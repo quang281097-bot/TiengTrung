@@ -267,6 +267,102 @@ export const HSK5_EXAM_SUMMARIES: Hsk5ExamSummary[] = [
     mp3DriveUrl: '',
     q99TopicHintVi: 'Viết 5 từ: 演出、顺利、以前、精彩、错过',
   },
+  {
+    id: 'hsk5-jj01',
+    index: 23,
+    code: 'HSK5-JJ01',
+    shortTitle: 'Đề 23 · HSK5-JJ01',
+    title: 'Đề luyện thi HSK 5 — Bộ Tinh Giảng Tinh Luyện Đề 1 (HSK5-JJ01)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-jj01.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 危害、污染、气候、缺乏、培养',
+  },
+  {
+    id: 'hsk5-jj02',
+    index: 24,
+    code: 'HSK5-JJ02',
+    shortTitle: 'Đề 24 · HSK5-JJ02',
+    title: 'Đề luyện thi HSK 5 — Bộ Tinh Giảng Tinh Luyện Đề 2 (HSK5-JJ02)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-jj02.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 鼓励、困难、帮助、坚持、实现',
+  },
+  {
+    id: 'hsk5-jj03',
+    index: 25,
+    code: 'HSK5-JJ03',
+    shortTitle: 'Đề 25 · HSK5-JJ03',
+    title: 'Đề luyện thi HSK 5 — Bộ Tinh Giảng Tinh Luyện Đề 3 (HSK5-JJ03)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-jj03.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 特别、广告、忽视、投资、宣传',
+  },
+  {
+    id: 'hsk5-jj04',
+    index: 26,
+    code: 'HSK5-JJ04',
+    shortTitle: 'Đề 26 · HSK5-JJ04',
+    title: 'Đề luyện thi HSK 5 — Bộ Tinh Giảng Tinh Luyện Đề 4 (HSK5-JJ04)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-jj04.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 老王、失眠、工作、严重、锻炼',
+  },
+  {
+    id: 'hsk5-jj05',
+    index: 27,
+    code: 'HSK5-JJ05',
+    shortTitle: 'Đề 27 · HSK5-JJ05',
+    title: 'Đề luyện thi HSK 5 — Bộ Tinh Giảng Tinh Luyện Đề 5 (HSK5-JJ05)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-jj05.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết đoạn văn 80 chữ từ 5 từ khóa (HSK5-JJ05)',
+  },
+  {
+    id: 'hsk5-jj06',
+    index: 28,
+    code: 'HSK5-JJ06',
+    shortTitle: 'Đề 28 · HSK5-JJ06',
+    title: 'Đề luyện thi HSK 5 — Bộ Tinh Giảng Tinh Luyện Đề 6 (HSK5-JJ06)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-jj06.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 离开、甚至、电脑、随时、浏览',
+  },
+  {
+    id: 'hsk5-jj07',
+    index: 29,
+    code: 'HSK5-JJ07',
+    shortTitle: 'Đề 29 · HSK5-JJ07',
+    title: 'Đề luyện thi HSK 5 — Bộ Tinh Giảng Tinh Luyện Đề 7 (HSK5-JJ07)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-jj07.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết đoạn văn 80 chữ từ 5 từ khóa (HSK5-JJ07)',
+  },
+  {
+    id: 'hsk5-jj08',
+    index: 30,
+    code: 'HSK5-JJ08',
+    shortTitle: 'Đề 30 · HSK5-JJ08',
+    title: 'Đề luyện thi HSK 5 — Bộ Tinh Giảng Tinh Luyện Đề 8 (HSK5-JJ08)',
+    hasTranscript: true,
+    audioUrl: '/audio/hsk5/hsk5-jj08.mp3',
+    pdfDriveUrl: '',
+    mp3DriveUrl: '',
+    q99TopicHintVi: 'Viết 5 từ: 信用卡、购买、感受、养成、痛苦',
+  },
 ];
 
 const examCache = new Map<string, Hsk5Exam>();
@@ -349,6 +445,30 @@ export async function loadHsk5ExamById(id: string): Promise<Hsk5Exam> {
       break;
     case 'hsk5-m10':
       loaded = (await import('./hsk5M10')).HSK5_M10_EXAM;
+      break;
+    case 'hsk5-jj01':
+      loaded = (await import('./hsk5JJ01')).HSK5_JJ01_EXAM;
+      break;
+    case 'hsk5-jj02':
+      loaded = (await import('./hsk5JJ02')).HSK5_JJ02_EXAM;
+      break;
+    case 'hsk5-jj03':
+      loaded = (await import('./hsk5JJ03')).HSK5_JJ03_EXAM;
+      break;
+    case 'hsk5-jj04':
+      loaded = (await import('./hsk5JJ04')).HSK5_JJ04_EXAM;
+      break;
+    case 'hsk5-jj05':
+      loaded = (await import('./hsk5JJ05')).HSK5_JJ05_EXAM;
+      break;
+    case 'hsk5-jj06':
+      loaded = (await import('./hsk5JJ06')).HSK5_JJ06_EXAM;
+      break;
+    case 'hsk5-jj07':
+      loaded = (await import('./hsk5JJ07')).HSK5_JJ07_EXAM;
+      break;
+    case 'hsk5-jj08':
+      loaded = (await import('./hsk5JJ08')).HSK5_JJ08_EXAM;
       break;
     default:
       loaded = (await import('./hsk5H51001')).HSK5_H51001;
