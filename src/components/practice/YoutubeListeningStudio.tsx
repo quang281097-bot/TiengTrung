@@ -427,7 +427,10 @@ export default function YoutubeListeningStudio({
     const itemEl = itemRefs.current.get(activeLineIndex);
     if (!container || !itemEl) return;
 
-    const targetTop = itemEl.offsetTop - container.clientHeight / 2 + itemEl.clientHeight / 2;
+    const itemRect = itemEl.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    const targetTop =
+      container.scrollTop + (itemRect.top - containerRect.top) - container.clientHeight / 2 + itemEl.clientHeight / 2;
     container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
   }, [activeLineIndex, autoScroll]);
 
