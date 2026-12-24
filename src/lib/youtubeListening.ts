@@ -9,6 +9,7 @@ export type ListeningWordToken = {
 };
 
 export type ListeningSubtitleLine = {
+  confidence?: number;
   id: string;
   index: number;
   start: number;
@@ -26,7 +27,7 @@ export type YoutubeListeningLesson = {
   durationSeconds: number;
   thumbnailUrl: string;
   hskBadge?: string;
-  captionSource: 'youtube-cc' | 'custom';
+  captionSource: 'youtube-cc' | 'custom' | 'ocr' | 'speech';
   captionLanguage?: string;
   openingWordCount?: number;
   lines: ListeningSubtitleLine[];

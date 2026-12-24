@@ -249,6 +249,29 @@
 }
 
 /* Custom subtitle paste fallback */
+.yt-recognition, .yt-line-editor {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: var(--lx-soft, #f8f7f1);
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.yt-recognition progress {
+  width: 100%;
+  height: 10px;
+  accent-color: #137b62;
+}
+
+.yt-line-editor input {
+  min-width: 0;
+  padding: 9px;
+  font-size: 16px;
+  border: 1px solid var(--lx-border, #e6dfd3);
+  border-radius: 8px;
+}
+
 .yt-custom-sub-box {
   background: #fffdf9;
   border: 1px dashed #cbd5e1;

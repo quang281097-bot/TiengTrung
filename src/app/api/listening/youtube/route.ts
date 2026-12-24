@@ -1,3 +1,4 @@
+import { translateBatchZhToVi } from '../../../../lib/listeningTranslation';
 import { NextRequest, NextResponse } from 'next/server';
 
 import {
@@ -445,56 +446,6 @@ async function fetchYoutubeTracksAndMeta(videoId: string): Promise<{
 
   const captionIssue = foundChinese ? 'empty' : checkedTracks ? 'missing' : 'unavailable';
   return { title, channelTitle, durationSeconds, captionIssue, zhCues: [], viCues: [] };
-}
-
-/**
- * Dịch hàng loạt các câu tiếng Trung sang tiếng Việt bằng batch song song (giữ đúng thứ tự dòng).
- */
-async function translateBatchZhToVi(sentences: string[]): Promise<string[]> {
-  if (sentences.length === 0) return [];
-
-  const CHUNK_SIZE = 25;
-  const chunks: string[][] = [];
-  for (let i = 0; i < sentences.length; i += CHUNK_SIZE) {
-    chunks.push(sentences.slice(i, i + CHUNK_SIZE));
-  }
-
-  const translatedChunks: string[][] = [];
-  const deadline = AbortSignal.timeout(12000);
-  for (let i = 0; i < chunks.length; i += 4) {
-    const batch = await Promise.all(chunks.slice(i, i + 4).map(async (chunk) => {
-      if (deadline.aborted) return chunk.map(() => '');
-      const joined = chunk.join('\n');
-      try {
-        const url = new URL('https://translate.googleapis.com/translate_a/single');
-        url.searchParams.set('client', 'gtx');
-        url.searchParams.set('sl', 'zh-CN');
-        url.searchParams.set('tl', 'vi');
-        url.searchParams.set('dt', 't');
-        url.searchParams.set('q', joined);
-
-        const res = await fetch(url.toString(), {
-          headers: { 'User-Agent': UA_WEB },
-          signal: deadline,
-          cache: 'no-store',
-        });
-        if (!res.ok) return chunk.map(() => '');
-        const json = (await res.json()) as unknown[];
-        const fullTranslated = Array.isArray(json?.[0])
-          ? (json[0] as unknown[])
-              .map((part) => (Array.isArray(part) && typeof part[0] === 'string' ? part[0] : ''))
-              .join('')
-          : '';
-        const splitLines = fullTranslated.split('\n').map((s) => s.trim());
-        return chunk.map((_, idx) => splitLines[idx] ?? '');
-      } catch {
-        return chunk.map(() => '');
-      }
-    }));
-    translatedChunks.push(...batch);
-  }
-
-  return translatedChunks.flat();
 }
 
 function alignViMeaningForCues(zhCues: RawCue[], viCues: RawCue[]): Array<string | null> {

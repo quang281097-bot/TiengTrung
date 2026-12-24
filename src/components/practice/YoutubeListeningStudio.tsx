@@ -6,10 +6,12 @@ import type { ListeningTrack } from '../../data/practiceData';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import { readSubtitleCache, writeSubtitleCache } from '../../lib/youtubeSubtitleCache';
+import { recognizeVideo, progressLabel, type RecognitionProgress } from '../../lib/listeningRecognition';
 import {
   extractYoutubeVideoId,
   formatTimeMmSs,
   hasChineseSubtitles,
+  tokenizeChineseSentence,
   YOUTUBE_LISTENING_PRESETS,
   type ListeningSubtitleLine,
   type ListeningWordToken,
@@ -154,6 +156,8 @@ export default function YoutubeListeningStudio({
   const [recentVideos, setRecentVideos] = useState<RecentVideoItem[]>([]);
   const recentKey = `${RECENT_STORAGE_KEY}:${cacheScope}`;
   const [cacheStatus, setCacheStatus] = useState<keyof typeof cacheMessages | null>(null);
+  const [recognition, setRecognition] = useState<RecognitionProgress | null>(null);
+  const [edit, setEdit] = useState<{ index: number; hanzi: string; meaningVi: string } | null>(null);
   const lessonRequest = useRef<AbortController | null>(null);
 
   useEffect(() => () => lessonRequest.current?.abort(), []);
@@ -245,20 +249,20 @@ export default function YoutubeListeningStudio({
   }, [recentKey]);
 
   const openLesson = useCallback(async (
-    next: YoutubeListeningLesson, signal: AbortSignal, restored = false,
+    next: YoutubeListeningLesson, signal: AbortSignal, restored = false, keepPosition = false,
   ) => {
     const saved = restored || await writeSubtitleCache(cacheScope, next);
     if (signal.aborted) return;
     setCacheStatus(restored ? 'restored' : saved ? 'saved' : 'unavailable');
     setLesson(next);
-    setActiveLineIndex(0);
+    if (!keepPosition) setActiveLineIndex(0);
     setPendingVideo(null);
     setCustomSubText('');
     pushRecentVideo(next.videoId, next.title);
   }, [cacheScope, pushRecentVideo]);
 
   const fetchYoutubeLesson = useCallback(
-    async (rawUrlOrId: string, retry = false) => {
+    async (rawUrlOrId: string, retry = false, refresh = false) => {
       setFocusMode(false);
       const videoId = extractYoutubeVideoId(rawUrlOrId);
       if (!videoId) {
@@ -271,7 +275,9 @@ export default function YoutubeListeningStudio({
       lessonRequest.current?.abort();
       const controller = new AbortController();
       lessonRequest.current = controller;
-      setCacheStatus(null);
+      if (!refresh) setCacheStatus(null);
+      setEdit(null);
+      setRecognition(null);
       const preset = YOUTUBE_LISTENING_PRESETS.find(item => item.videoId === videoId);
       setUrlInput(`https://www.youtube.com/watch?v=${videoId}`);
       // Keep the player mounted on retry, including when the video has no separate CC track.
@@ -284,7 +290,7 @@ export default function YoutubeListeningStudio({
         captionSource: preset ? 'custom' : 'youtube-cc',
         lines: [],
       };
-      if (!retry) {
+      if (!retry && !refresh) {
         setLesson(preset ? preview : null);
         setPendingVideo(null);
         setCustomSubText('');
@@ -297,14 +303,15 @@ export default function YoutubeListeningStudio({
       speech.stop();
 
       setIsLoading(true);
+      const previous = refresh ? lessonRef.current : null;
       try {
-        const cached = await readSubtitleCache(cacheScope, videoId);
+        const cached = refresh ? null : await readSubtitleCache(cacheScope, videoId);
         if (controller.signal.aborted) return;
         if (cached) {
           await openLesson(cached, controller.signal, true);
           return;
         }
-        if (!preset && !retry) setLesson(preview);
+        if (!preset && !retry && !refresh) setLesson(preview);
         const res = await fetch(`/api/listening/youtube?url=${encodeURIComponent(videoId)}`, {
           cache: 'no-store',
           signal: controller.signal,
@@ -319,11 +326,27 @@ export default function YoutubeListeningStudio({
         if (controller.signal.aborted) return;
         if (!res.ok || !hasChineseSubtitles(data.lesson) || data.lesson.videoId !== videoId) {
           if (data.code === 'NO_CHINESE_CAPTIONS' && data.videoMeta?.videoId === videoId) {
-            setPendingVideo({
-              ...data.videoMeta,
-              title: preset?.title ?? data.videoMeta.title,
-              reason: data.error ?? 'Chưa tải được phụ đề tiếng Trung.',
-            });
+            const meta = data.videoMeta;
+            setPendingVideo(null);
+            try {
+              const recognized = await recognizeVideo({ ...preview, ...meta }, controller.signal, refresh,
+                (progress, partial) => {
+                  if (controller.signal.aborted) return;
+                  setRecognition(progress);
+                  if (partial) setLesson(partial);
+                });
+              await openLesson(recognized, controller.signal, false, true);
+            } catch (err) {
+              if (controller.signal.aborted) return;
+              const reason = err instanceof Error ? err.message : 'Chưa nhận diện được phụ đề.';
+              if (previous) {
+                setLesson(previous);
+                setActiveLineIndex(0);
+                setErrorMsg(reason + ' Bản phụ đề trước vẫn được giữ lại.');
+              } else {
+                setPendingVideo({ ...meta, reason });
+              }
+            }
             return;
           }
           throw new Error(data.error ?? 'Không thể tải phụ đề tiếng Trung của video YouTube này.');
@@ -332,12 +355,19 @@ export default function YoutubeListeningStudio({
         await openLesson(data.lesson, controller.signal);
       } catch {
         if (controller.signal.aborted) return;
+        if (previous) {
+          setErrorMsg('Chưa tải lại được phụ đề. Bản trước vẫn được giữ lại.');
+          return;
+        }
         setPendingVideo(previous => ({
           ...(previous?.videoId === videoId ? previous : preview),
           reason: 'Kết nối bị gián đoạn khi tải phụ đề. Bạn có thể thử lại.',
         }));
       } finally {
-        if (!controller.signal.aborted) setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+          setRecognition(null);
+        }
       }
     },
     [cacheScope, openLesson, speech, playerFailed],
@@ -726,6 +756,20 @@ export default function YoutubeListeningStudio({
     }
   }
 
+  async function saveLineEdit() {
+    if (!edit || !lesson || !/\p{Script=Han}/u.test(edit.hanzi)) return;
+    const hanzi = edit.hanzi.trim();
+    const { tokens, sentencePinyin } = tokenizeChineseSentence(hanzi);
+    const lines = lesson.lines.map((line, index) => index !== edit.index ? line : {
+      ...line, hanzi, tokens, pinyin: sentencePinyin, meaningVi: edit.meaningVi.trim(), confidence: undefined,
+    });
+    const next = { ...lesson, lines };
+    setEdit(null);
+    setLesson(next);
+    const saved = await writeSubtitleCache(cacheScope, next);
+    if (lessonRef.current === next) setCacheStatus(saved ? 'saved' : 'unavailable');
+  }
+
   const subtitleToggles = (
     <div className="yt-sub-toggles" role="group" aria-label="Bật tắt hiển thị phụ đề">
       <button
@@ -945,8 +989,29 @@ export default function YoutubeListeningStudio({
               </div>
             )}
 
-            {cacheStatus && (
-              <div className="yt-presets-label" role="status">{cacheMessages[cacheStatus]}</div>
+            {recognition && (
+              <div className="yt-recognition" role="status">
+                <div className="yt-presets-row">
+                  <strong>{progressLabel(recognition)}</strong>
+                  {recognition.stage !== 'queued' && <span>{recognition.percent}%</span>}
+                  {recognition.count > 0 && <span>{recognition.count} câu</span>}
+                  {recognition.seconds > 0 && <span>{formatTimeMmSs(recognition.seconds)} / {formatTimeMmSs(recognition.duration)}</span>}
+                </div>
+                <progress max={100} value={recognition.percent || undefined} aria-label="Tiến độ tạo phụ đề" />
+              </div>
+            )}
+            {cacheStatus && lesson && !isLoading && (
+              <div className="yt-presets-row">
+                <span className="yt-presets-label" role="status">{cacheMessages[cacheStatus]}</span>
+                {!YOUTUBE_LISTENING_PRESETS.some(item => item.videoId === lesson.videoId) && (
+                  <button type="button" className="yt-preset-chip" disabled={isLoading}
+                    onClick={() => {
+                      if (window.confirm('Tạo lại phụ đề sẽ thay thế các câu đã sửa nếu thành công. Tiếp tục?')) {
+                        void fetchYoutubeLesson(lesson.videoId, false, true);
+                      }
+                    }}>Tạo lại phụ đề</button>
+                )}
+              </div>
             )}
 
             {errorMsg && (
@@ -1010,7 +1075,7 @@ export default function YoutubeListeningStudio({
                 ref={focusButtonRef}
                 type="button"
                 className="yt-focus-btn"
-                disabled={isLoading}
+                disabled={isLoading && !recognition}
                 onClick={focusMode ? exitFocusMode : () => setFocusMode(true)}
                 title={focusMode ? 'Trở về bố cục thường (Esc)' : 'Xem video và phụ đề lớn trong cùng một khung'}
               >
@@ -1218,6 +1283,12 @@ export default function YoutubeListeningStudio({
                         </button>
 
                         <div className="yt-sentence-actions">
+                          {!isOpeningWord && !isLoading && (
+                            <button type="button" className="yt-mini-icon-btn"
+                              onClick={() => setEdit({ index: idx, hanzi: line.hanzi, meaningVi: line.meaningVi })}>
+                              {line.confidence !== undefined && line.confidence < .85 ? 'Kiểm tra' : 'Sửa'}
+                            </button>
+                          )}
                           <button
                             type="button"
                             className={`yt-mini-icon-btn${isLoopingThis ? ' is-looping' : ''}`}
@@ -1246,6 +1317,19 @@ export default function YoutubeListeningStudio({
                         </div>
                       </div>
 
+                      {edit?.index === idx && (
+                        <div className="yt-line-editor">
+                          <input aria-label="Chữ Hán" value={edit.hanzi} maxLength={500}
+                            onChange={event => setEdit({ ...edit, hanzi: event.target.value })} />
+                          <input aria-label="Nghĩa tiếng Việt" value={edit.meaningVi} maxLength={1000}
+                            onChange={event => setEdit({ ...edit, meaningVi: event.target.value })} />
+                          <div className="yt-presets-row">
+                            <button type="button" className="yt-ctrl-btn is-primary"
+                              disabled={!/\p{Script=Han}/u.test(edit.hanzi)} onClick={() => void saveLineEdit()}>Lưu câu</button>
+                            <button type="button" className="yt-ctrl-btn" onClick={() => setEdit(null)}>Hủy</button>
+                          </div>
+                        </div>
+                      )}
                       {isCurrent && inlineSubtitle ? liveSubtitle : (
                         <>
                           <div className="yt-sentence-hanzi-line">

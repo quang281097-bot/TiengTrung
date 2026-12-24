@@ -105,6 +105,46 @@ test('Subtitle cache rejects wrong videos, missing text and malformed entries, a
   }
 });
 
+test('Recognition paginates by the received line count and only completes with the full transcript', async t => {
+  const { recognizeVideo } = require('../src/lib/listeningRecognition');
+  const { buildSubtitleLinesFromRaw } = require('../src/lib/youtubeListening');
+  const { validCachedLesson } = require('../src/lib/youtubeSubtitleCache');
+  const videoId = 'abcDEF11223';
+  const lines = buildSubtitleLinesFromRaw([
+    { start: 1, end: 2, hanzi: '你好', meaningVi: 'Xin chào' },
+    { start: 3, end: 4, hanzi: '再见', meaningVi: 'Tạm biệt' },
+  ]);
+  const offsets = [];
+  t.mock.method(globalThis, 'fetch', async (_, options) => {
+    const { jobId, offset } = JSON.parse(options.body);
+    if (!jobId) return Response.json({ id: 'job' });
+    offsets.push(offset);
+    return Response.json({ videoId, method: 'ocr', stage: 'done', lines: [lines[offset]], count: 2, duration: 5 });
+  });
+  const partials = [];
+  const result = await recognizeVideo({ videoId, title: 'Test' }, new AbortController().signal, false,
+    (_, partial) => { if (partial) partials.push(partial.lines.length); });
+  assert.deepEqual(offsets, [0, 1]);
+  assert.deepEqual(partials, [1]);
+  assert.equal(result.lines.length, 2);
+  assert.equal(result.captionSource, 'ocr');
+  assert.equal(validCachedLesson(videoId, result), true);
+});
+
+test('Recognition rejects worker responses for a different video and ignores cancelled requests', async t => {
+  const { recognizeVideo } = require('../src/lib/listeningRecognition');
+  const controller = new AbortController();
+  const fake = t.mock.method(globalThis, 'fetch', async (_, options) => JSON.parse(options.body).jobId
+    ? Response.json({ videoId: 'another', lines: [] }) : Response.json({ id: 'job' }));
+  const start = () => recognizeVideo({ videoId: 'abcDEF11223' }, controller.signal, false, () => {});
+  await assert.rejects(start());
+  fake.mock.mockImplementation(async () => {
+    controller.abort();
+    return Response.json({ id: 'job' });
+  });
+  await assert.rejects(start(), { name: 'AbortError' });
+});
+
 test('Long YouTube captions retain every line before browser caching', async t => {
   const { GET } = require('../src/app/api/listening/youtube/route');
   const tracks = ['zh', 'vi'].map(languageCode => ({ languageCode, baseUrl: 'https://example.org/' + languageCode }));

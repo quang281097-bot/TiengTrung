@@ -1,4 +1,7 @@
 node_modules/
+.venv-listening/
+.listening-media/
+__pycache__/
 .dictionary-cache/
 .next/
 .next-dev/

@@ -2,6 +2,8 @@
 
 Dùng `npm.cmd run build` khi PowerShell chặn `npm.ps1`. Server dev dùng thư mục `.next-dev` và bản production dùng `.next`.
 
+Xem [cách chạy dịch vụ nhận diện phụ đề](docs/listening.md) để bật OCR và nhận diện lời thoại trong Listening.
+
 Xem [hướng dẫn cập nhật từ điển Trung – Việt](docs/dictionary.md) để quét nội dung, nhập dữ liệu mở và kiểm tra các từ còn thiếu nghĩa.
 
 ### 1. **Màu sắc và phong cách**
