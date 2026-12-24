@@ -29,6 +29,7 @@ export type YoutubeListeningLesson = {
   hskBadge?: string;
   captionSource: 'youtube-cc' | 'custom' | 'ocr' | 'speech';
   captionLanguage?: string;
+  tabScanUntil?: number;
   openingWordCount?: number;
   lines: ListeningSubtitleLine[];
 };

@@ -1,6 +1,18 @@
 # Tự động tạo phụ đề trong Listening
 
-Dán link ở `/listening`. Trang ưu tiên bản đã lưu trên trình duyệt, sau đó thử bài có sẵn và phụ đề YouTube. Nếu không lấy được chữ Hán từ YouTube, trang tự gửi mã video cho dịch vụ nhận diện. Có thể học khi các câu đầu xuất hiện. Chỉ bản hoàn tất mới được lưu vào IndexedDB theo tài khoản và mã video. Khách dùng chung vùng lưu của khách trên trình duyệt này.
+Dán link ở `/listening`. Trang ưu tiên bản đã lưu trên trình duyệt, sau đó thử bài có sẵn và phụ đề YouTube. Nếu không lấy được chữ Hán từ YouTube, trang tự gửi mã video cho dịch vụ nhận diện. Có thể học khi các câu đầu xuất hiện. Kết quả tự động được lưu khi hoàn tất vào IndexedDB theo tài khoản và mã video. Khách dùng chung vùng lưu của khách trên trình duyệt này.
+
+## Quét chữ trong tab luyện nghe
+
+Khi cách tự động thất bại nhưng video vẫn phát được và có chữ ở dưới hình, dùng Chrome trên máy tính qua HTTPS hoặc localhost. Dịch vụ Python bên dưới cần đang chạy.
+
+1. Chọn **Quét chữ từ tab này** và chia sẻ chính tab luyện nghe trong hộp thoại của trình duyệt. Nếu trình duyệt thiếu Region Capture hoặc không thể giới hạn vùng chia sẻ vào trình phát, ứng dụng dừng trước khi gửi ảnh.
+2. Giữ video trong tầm nhìn. Nếu video chưa tự chạy, nhấn phát. Video chạy từ đầu ở tốc độ thường, có thể tự tạm dừng để đợi OCR. Khung **Câu vừa nhận diện** hiển thị mốc thời gian, chữ Hán, Pinyin và nghĩa Việt của câu xử lý gần nhất. Tránh tua hoặc đổi tab.
+3. Chọn **Dừng và lưu** để học ngay phần đã nhận diện. Khi mở lại cùng link, chọn **Quét tiếp** để tiếp tục từ mốc đã lưu. Khi có lời thoại, trang cũng lưu tiến độ khoảng 20 giây một lần. Quét hết thời lượng vẫn có thể bỏ sót câu.
+
+Trình duyệt chỉ gửi ảnh JPEG của dải dưới video (960 × 156) và thời gian phát cho máy chủ OCR. Không thu âm. Ảnh được xử lý trong RAM. Chữ được dịch theo quy trình bên dưới. Chuyển sang tab khác sẽ dừng chia sẻ.
+
+Trang hiển thị số dòng có cả Pinyin và nghĩa Việt. Một số dòng rất ngắn có độ tin cậy thấp hoặc trùng một phần câu bên cạnh được ẩn khi học. Chọn **Hiện … dòng nghi nhiễu** để đối chiếu với bản OCR đầy đủ. Bộ lọc chỉ thay đổi cách hiển thị, giữ nguyên các dòng trong IndexedDB và luôn hiện câu đã sửa.
 
 ## Chạy trên máy phát triển
 

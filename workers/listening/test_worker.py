@@ -1,9 +1,13 @@
+import base64
+import io
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
+from fastapi import HTTPException
+from PIL import Image
 from pydantic import ValidationError
 
 import recognize
@@ -11,6 +15,33 @@ import server
 
 
 class WorkerTests(unittest.TestCase):
+    @staticmethod
+    def band(width=960):
+        buf = io.BytesIO()
+        gray = np.zeros((156, width), dtype=np.uint8)
+        gray[50:90, 400:440] = 255
+        Image.fromarray(gray).save(buf, "JPEG")
+        return base64.b64encode(buf.getvalue()).decode()
+
+    def test_tab_times_and_grouping(self):
+        frames = [server.Band(at=t, image=self.band()) for t in (7.6, 7.8, 8.0)]
+        request = server.FrameRequest(videoId="abcDEF11223", frames=frames)
+        with patch.object(recognize, "read_band", return_value=("你好", .95, 50, 40)) as read:
+            result = server.recognize_frames(request)
+        self.assertEqual(result["videoId"], request.videoId)
+        self.assertEqual(result["cues"], [dict(start=7.6, end=8.2, hanzi="你好", confidence=.95)])
+        read.assert_called_once()
+
+    def test_reject_invalid_bands(self):
+        valid = server.Band(at=2, image=self.band())
+        for frames in ([server.Band(at=1, image="!!!!")], [server.Band(at=1, image=self.band(950))],
+                       [valid, valid]):
+            with self.assertRaises(HTTPException):
+                list(server.decode_bands(frames))
+        for frames in ([], [valid]*9):
+            with self.assertRaises(ValidationError):
+                server.FrameRequest(videoId="abcDEF11223", frames=frames)
+
     def test_video_id_only(self):
         for value in ("https://example.org", "../clip.mp4", "A" * 12):
             with self.assertRaises(ValidationError):

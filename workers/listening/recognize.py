@@ -1,5 +1,6 @@
 """Read subtitle bands from frames. Never identify a lesson by its title or ID."""
 from functools import lru_cache
+from threading import Lock
 import re
 import subprocess
 
@@ -12,6 +13,7 @@ WIDTH = 960
 HEIGHT = 156
 HANZI = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 cv2.setNumThreads(1)
+ocr_lock = Lock()
 
 
 @lru_cache(maxsize=1)
@@ -73,7 +75,8 @@ def read_band(gray, mask):
     left = min(b[1] for b in row)
     right = max(b[1]+b[2] for b in row)
     crop = gray[max(0, y-5):y+h+5, max(0, left-6):right+6]
-    result, _ = recognizer()(cv2.cvtColor(crop, cv2.COLOR_GRAY2BGR), use_det=False, use_cls=False)
+    with ocr_lock:
+        result, _ = recognizer()(cv2.cvtColor(crop, cv2.COLOR_GRAY2BGR), use_det=False, use_cls=False)
     if not result:
         return None
     text, score = result[0]
@@ -81,6 +84,33 @@ def read_band(gray, mask):
     if score < .72 or not HANZI.search(text):
         return None
     return text, round(float(score), 3), y, h
+
+
+def scan_bands(samples):
+    """Group adjacent tab samples by mask, retaining the actual player clock."""
+    cues = []
+    previous = None
+    for at, gray in samples:
+        mask = subtitle_mask(gray)
+        mask[:, :65] = 0
+        mask[:, -65:] = 0
+        if previous is not None and same_line(previous, mask) and cues:
+            cues[-1]["end"] = at + 1/FPS
+            continue
+        previous = None
+        if cues:
+            cues[-1]["end"] = min(at, cues[-1]["end"])
+        if cv2.countNonZero(mask) < 40:
+            continue
+        result = read_band(gray, mask)
+        if result:
+            text, confidence, _, _ = result
+            previous = mask
+            if cues and cues[-1]["hanzi"] == text and at - cues[-1]["end"] <= .45:
+                cues[-1]["end"] = at + 1/FPS
+            else:
+                cues.append(dict(start=at, end=at + 1/FPS, hanzi=text, confidence=confidence))
+    return cues
 
 
 def scan(path, duration, emit, progress):

@@ -311,6 +311,51 @@
   align-items: start;
 }
 
+.yt-tab-scan {
+  border: 1px solid var(--lx-sage);
+  line-height: 1.5;
+}
+
+.yt-main-grid.is-scanning {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 30%);
+  width: min(100%, max(720px, (100dvh - 290px) * 16 / 9 + 320px));
+  margin-inline: auto;
+  min-height: 0;
+}
+
+.yt-scan-preview {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--lx-border, #e6dfd3);
+  border-radius: 16px;
+  background: var(--lx-card, #fff);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.yt-scan-preview .yt-presets-row {
+  justify-content: space-between;
+  color: var(--lx-muted, #64748b);
+  font-size: 14px;
+}
+
+.yt-scan-hanzi {
+  font: 600 clamp(22px, 2vw, 30px)/1.4 var(--font-hanzi);
+}
+
+.yt-scan-pinyin {
+  color: var(--lx-red);
+  font-size: 18px;
+}
+
+@media (max-width: 860px) {
+  .yt-main-grid.is-scanning {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, max(320px, (100dvh - 290px) * 16 / 9));
+  }
+}
+
 .yt-view-bar {
   grid-column: 1 / -1;
   display: flex;

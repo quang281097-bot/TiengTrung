@@ -1,4 +1,6 @@
 """Private, single-process OCR queue. The Next.js server is the only client."""
+import base64
+import io
 import logging
 import os
 import secrets
@@ -8,11 +10,13 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import numpy as np
+from PIL import Image
 import yt_dlp
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from recognize import scan, transcribe
+from recognize import HEIGHT, WIDTH, scan, scan_bands, transcribe
 
 TOKEN = os.getenv("LISTENING_WORKER_TOKEN", "")
 LIBRARY = Path(os.getenv("LISTENING_MEDIA_DIR", ".listening-media")).resolve()
@@ -32,6 +36,36 @@ app = FastAPI(dependencies=[Depends(authorize)], docs_url=None, redoc_url=None, 
 class Request(BaseModel):
     videoId: str = Field(pattern=r"^[a-zA-Z0-9_-]{11}$")
     refresh: bool = False
+
+
+class Band(BaseModel):
+    at: float = Field(ge=0, le=MAX_SECONDS)
+    image: str = Field(min_length=4, max_length=240000)
+
+
+class FrameRequest(BaseModel):
+    videoId: str = Field(pattern=r"^[a-zA-Z0-9_-]{11}$")
+    frames: list[Band] = Field(min_length=1, max_length=8)
+
+
+def decode_bands(frames):
+    last = -1
+    for frame in frames:
+        try:
+            data = base64.b64decode(frame.image, validate=True)
+            with Image.open(io.BytesIO(data), formats=["JPEG"]) as image:
+                if image.size != (WIDTH, HEIGHT) or frame.at <= last or frame.at > last + 1 and last >= 0:
+                    raise ValueError()
+                gray = np.asarray(image.convert("L"))
+        except (ValueError, OSError, Image.DecompressionBombError):
+            raise HTTPException(400, "Invalid subtitle band") from None
+        last = frame.at
+        yield last, gray
+
+
+@app.post("/frames")
+def recognize_frames(request: FrameRequest):
+    return dict(videoId=request.videoId, method="ocr", cues=scan_bands(decode_bands(request.frames)))
 
 
 @dataclass

@@ -7,6 +7,7 @@ import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import { readSubtitleCache, writeSubtitleCache } from '../../lib/youtubeSubtitleCache';
 import { recognizeVideo, progressLabel, type RecognitionProgress } from '../../lib/listeningRecognition';
+import { filterOcrLines, isPhoneticTranslation, scanListeningTab } from '../../lib/listeningTabScan';
 import {
   extractYoutubeVideoId,
   formatTimeMmSs,
@@ -29,6 +30,8 @@ type YTPlayerInstance = {
   pauseVideo: () => void;
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   getCurrentTime: () => number;
+  getDuration: () => number;
+  getPlayerState: () => number;
   setPlaybackRate: (suggestedRate: number) => void;
   destroy: () => void;
 };
@@ -146,7 +149,20 @@ export default function YoutubeListeningStudio({
 
   const [activeTab, setActiveTab] = useState<'youtube' | 'classic' | 'passages'>(openPassages ? 'passages' : 'youtube');
   const [urlInput, setUrlInput] = useState(initialVideoParam ?? '');
-  const [lesson, setLesson] = useState<YoutubeListeningLesson | null>(null);
+  const [rawLesson, setLesson] = useState<YoutubeListeningLesson | null>(null);
+  const [showRawOcr, setShowRawOcr] = useState(false);
+  const rawLessonRef = useRef(rawLesson);
+  rawLessonRef.current = rawLesson;
+  const filtered = useMemo(() => {
+    if (rawLesson?.captionSource !== 'ocr') return rawLesson;
+    const lines = filterOcrLines(rawLesson.lines);
+    return lines === rawLesson.lines ? rawLesson : { ...rawLesson, lines };
+  }, [rawLesson]);
+  const lesson = showRawOcr ? rawLesson : filtered;
+  const hiddenCount = (rawLesson?.lines.length ?? 0) - (filtered?.lines.length ?? 0);
+  const needsTranslation = useMemo(() => new Set(lesson?.captionSource === 'ocr'
+    ? lesson.lines.filter(line => !line.pinyin.trim() || !line.meaningVi.trim() || isPhoneticTranslation(line))
+      .map(line => line.id) : []), [lesson]);
   const hasVideo = Boolean(lesson);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -159,6 +175,10 @@ export default function YoutubeListeningStudio({
   const [recognition, setRecognition] = useState<RecognitionProgress | null>(null);
   const [edit, setEdit] = useState<{ index: number; hanzi: string; meaningVi: string } | null>(null);
   const lessonRequest = useRef<AbortController | null>(null);
+  const stopTabScan = useRef<AbortController | null>(null);
+  const [tabScan, setTabScan] = useState<{
+    partial?: YoutubeListeningLesson; draining?: boolean; stopping?: boolean;
+  } | null>(null);
 
   useEffect(() => () => lessonRequest.current?.abort(), []);
 
@@ -273,6 +293,9 @@ export default function YoutubeListeningStudio({
       }
 
       lessonRequest.current?.abort();
+      setTabScan(null);
+      setShowRawOcr(false);
+      stopTabScan.current = null;
       const controller = new AbortController();
       lessonRequest.current = controller;
       if (!refresh) setCacheStatus(null);
@@ -303,7 +326,7 @@ export default function YoutubeListeningStudio({
       speech.stop();
 
       setIsLoading(true);
-      const previous = refresh ? lessonRef.current : null;
+      const previous = refresh ? rawLessonRef.current : null;
       try {
         const cached = refresh ? null : await readSubtitleCache(cacheScope, videoId);
         if (controller.signal.aborted) return;
@@ -394,6 +417,7 @@ export default function YoutubeListeningStudio({
     let bufferTimeout: number | undefined;
     const fail = () => {
       if (cancelled) return;
+      stopTabScan.current?.abort();
       window.clearTimeout(bufferTimeout);
       setIsPlaying(false);
       setIsPlayerReady(false);
@@ -450,6 +474,7 @@ export default function YoutubeListeningStudio({
 
     return () => {
       cancelled = true;
+      stopTabScan.current?.abort();
       window.clearTimeout(timeout);
       window.clearTimeout(bufferTimeout);
       pendingSeek.current = null;
@@ -581,8 +606,8 @@ export default function YoutubeListeningStudio({
   }, [activeLineIndex, autoScroll, activeTab, lesson, showPinyin, showMeaning, wideScreen, focusMode]);
 
   const activeLine: ListeningSubtitleLine | null = useMemo(
-    () => lesson?.lines[activeLineIndex] ?? lesson?.lines[0] ?? null,
-    [lesson?.lines, activeLineIndex],
+    () => tabScan ? null : lesson?.lines[activeLineIndex] ?? lesson?.lines[0] ?? null,
+    [lesson?.lines, activeLineIndex, tabScan],
   );
 
   const playSpecificSentence = useCallback(
@@ -683,7 +708,7 @@ export default function YoutubeListeningStudio({
 
   // Phím tắt tiện lợi khi luyện nghe: Space (Phát/Dừng), ← (Câu trước), → (Câu tiếp), R (Nghe lại câu)
   useEffect(() => {
-    if (activeTab !== 'youtube' || !hasVideo) return;
+    if (activeTab !== 'youtube' || !hasVideo || tabScan) return;
     const onKeyDown = (ev: KeyboardEvent) => {
       if (ev.defaultPrevented || ev.isComposing) return;
       if (focusMode && document.querySelector('.lx-dictionary-chat-panel')) return;
@@ -714,7 +739,7 @@ export default function YoutubeListeningStudio({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTab, hasVideo, activeLineIndex, lineCount, playMode, playSpecificSentence, toggleMainPlayPause, focusMode, exitFocusMode]);
+  }, [activeTab, hasVideo, activeLineIndex, lineCount, playMode, playSpecificSentence, toggleMainPlayPause, focusMode, exitFocusMode, tabScan]);
 
   async function handleSubmitUrl(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -756,20 +781,76 @@ export default function YoutubeListeningStudio({
     }
   }
 
+  async function startTabScan() {
+    const mount = playerMountRef.current;
+    const player = playerRef.current;
+    if (!mount || !player || !rawLesson || !isPlayerReady || tabScan || isLoading) return;
+    const preview = pendingVideo ? { ...rawLesson, title: pendingVideo.title, channelTitle: pendingVideo.channelTitle,
+      durationSeconds: pendingVideo.durationSeconds } : rawLesson;
+    lessonRequest.current?.abort();
+    const controller = new AbortController();
+    const stop = new AbortController();
+    lessonRequest.current = controller;
+    stopTabScan.current = stop;
+    setTabScan({});
+    setEdit(null);
+    setErrorMsg('');
+    setLoopLineIndex(null);
+    setSingleShotEndSec(null);
+    setPlayMode('continuous');
+    setPlaybackRate(1);
+    player.setPlaybackRate(1);
+    speech.stop();
+    let latest: YoutubeListeningLesson | undefined;
+    let checkpoint = preview.tabScanUntil ?? 0;
+    const saveProgress = () => {
+      if (latest?.lines.length) void writeSubtitleCache(cacheScope, latest);
+    };
+    controller.signal.addEventListener('abort', saveProgress);
+    try {
+      const result = await scanListeningTab(mount, player, preview, controller.signal, stop.signal,
+        (partial, draining) => {
+          latest = partial;
+          setTabScan({ partial, draining, stopping: stop.signal.aborted });
+          if (partial.tabScanUntil && partial.tabScanUntil - checkpoint >= 20) {
+            checkpoint = partial.tabScanUntil;
+            saveProgress();
+          }
+        });
+      if (result && !controller.signal.aborted) {
+        controller.signal.removeEventListener('abort', saveProgress);
+        await openLesson(result, controller.signal);
+      }
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      setErrorMsg(error instanceof Error && !(error instanceof DOMException)
+        ? error.message : 'Chưa quét được video. Hãy chọn lại tab luyện nghe.');
+      if (latest?.lines.length) await openLesson(latest, controller.signal);
+    } finally {
+      controller.signal.removeEventListener('abort', saveProgress);
+      if (!controller.signal.aborted) {
+        setTabScan(null);
+        stopTabScan.current = null;
+      }
+    }
+  }
+
   async function saveLineEdit() {
-    if (!edit || !lesson || !/\p{Script=Han}/u.test(edit.hanzi)) return;
+    if (!edit || !rawLesson || !lesson?.lines[edit.index] || !/\p{Script=Han}/u.test(edit.hanzi)) return;
+    const id = lesson.lines[edit.index].id;
     const hanzi = edit.hanzi.trim();
     const { tokens, sentencePinyin } = tokenizeChineseSentence(hanzi);
-    const lines = lesson.lines.map((line, index) => index !== edit.index ? line : {
+    const lines = rawLesson.lines.map(line => line.id !== id ? line : {
       ...line, hanzi, tokens, pinyin: sentencePinyin, meaningVi: edit.meaningVi.trim(), confidence: undefined,
     });
-    const next = { ...lesson, lines };
+    const next = { ...rawLesson, lines };
     setEdit(null);
     setLesson(next);
     const saved = await writeSubtitleCache(cacheScope, next);
-    if (lessonRef.current === next) setCacheStatus(saved ? 'saved' : 'unavailable');
+    if (rawLessonRef.current === next) setCacheStatus(saved ? 'saved' : 'unavailable');
   }
 
+  const lastScanned = tabScan?.partial?.lines.at(-1);
   const subtitleToggles = (
     <div className="yt-sub-toggles" role="group" aria-label="Bật tắt hiển thị phụ đề">
       <button
@@ -839,7 +920,9 @@ export default function YoutubeListeningStudio({
         )}
       </div>
 
-      {showMeaning && activeLine.meaningVi && (
+      {showMeaning && needsTranslation.has(activeLine.id) ? (
+        <p className="yt-live-meaning-vi">Cần kiểm tra nghĩa tiếng Việt</p>
+      ) : showMeaning && activeLine.meaningVi && (
         <p className="yt-live-meaning-vi">{activeLine.meaningVi}</p>
       )}
       {inOpening && lesson?.lines[openingCount] && (
@@ -1000,9 +1083,38 @@ export default function YoutubeListeningStudio({
                 <progress max={100} value={recognition.percent || undefined} aria-label="Tiến độ tạo phụ đề" />
               </div>
             )}
-            {cacheStatus && lesson && !isLoading && (
+            {cacheStatus && lesson && !isLoading && !tabScan && (
               <div className="yt-presets-row">
                 <span className="yt-presets-label" role="status">{cacheMessages[cacheStatus]}</span>
+                {lesson.captionSource === 'ocr' && (
+                  <span className="yt-presets-label">{lineCount - needsTranslation.size}/{lineCount} dòng có Pinyin và nghĩa Việt</span>
+                )}
+                {needsTranslation.size > 0 && (
+                  <button type="button" className="yt-preset-chip" disabled={!!edit} onClick={() => {
+                    const line = lesson.lines.find(item => needsTranslation.has(item.id));
+                    if (!line) return;
+                    playerRef.current?.pauseVideo();
+                    setLoopLineIndex(null);
+                    setSingleShotEndSec(null);
+                    setActiveLineIndex(line.index);
+                    setEdit({ index: line.index, hanzi: line.hanzi, meaningVi: line.meaningVi });
+                    requestAnimationFrame(() => itemRefs.current.get(line.index)?.scrollIntoView({ block: 'center' }));
+                  }}>Kiểm tra nghĩa ({needsTranslation.size})</button>
+                )}
+                {hiddenCount > 0 && rawLesson && filtered && (
+                  <button type="button" className="yt-preset-chip" disabled={!!edit}
+                    onClick={() => {
+                      const target = showRawOcr ? filtered : rawLesson;
+                      const index = target.lines.findIndex(line => line.id === activeLine?.id
+                        || line.start >= (activeLine?.start ?? 0));
+                      setLoopLineIndex(null);
+                      setSingleShotEndSec(null);
+                      setActiveLineIndex(index < 0 ? target.lines.length - 1 : index);
+                      setShowRawOcr(!showRawOcr);
+                    }}>
+                    {showRawOcr ? `Ẩn ${hiddenCount} dòng nghi nhiễu` : `Hiện ${hiddenCount} dòng nghi nhiễu`}
+                  </button>
+                )}
                 {!YOUTUBE_LISTENING_PRESETS.some(item => item.videoId === lesson.videoId) && (
                   <button type="button" className="yt-preset-chip" disabled={isLoading}
                     onClick={() => {
@@ -1021,7 +1133,40 @@ export default function YoutubeListeningStudio({
             )}
           </section>
 
-          {pendingVideo && (
+          {lesson && !isLoading && (pendingVideo || lesson.tabScanUntil !== undefined || tabScan) && (
+            <section className="yt-recognition yt-tab-scan" aria-label="Quét chữ từ video">
+              {tabScan ? <>
+                <div className="yt-presets-row">
+                  <strong role="status">{tabScan.stopping ? 'Đang lưu các câu đã quét…'
+                    : !tabScan.partial ? 'Chọn tab luyện nghe trong cửa sổ chia sẻ…'
+                    : tabScan.draining ? 'Đang xử lý, video sẽ tự phát tiếp…'
+                    : isPlaying ? 'Đang quét chữ trong video' : 'Nhấn phát trên video để tiếp tục quét'}</strong>
+                  {tabScan.partial && <span>{formatTimeMmSs(tabScan.partial.tabScanUntil ?? 0)} / {formatTimeMmSs(tabScan.partial.durationSeconds)} · {tabScan.partial.lines.length} câu</span>}
+                  <button type="button" className="yt-ctrl-btn" disabled={tabScan.stopping || !tabScan.partial}
+                    onClick={() => {
+                      setTabScan({ ...tabScan, stopping: true });
+                      stopTabScan.current?.abort();
+                    }}>Dừng và lưu</button>
+                </div>
+                {tabScan.partial && <progress max={tabScan.partial.durationSeconds || 1}
+                  value={tabScan.partial.tabScanUntil ?? 0} aria-label="Tiến độ quét chữ" />}
+                <span>Giữ khung hình trong tầm nhìn và tránh tua. Bạn có thể dừng rồi quét tiếp sau.</span>
+              </> : <>
+                <div className="yt-presets-row">
+                  <strong>{lesson.tabScanUntil !== undefined
+                    ? 'Đã quét đến ' + formatTimeMmSs(lesson.tabScanUntil) : 'Có chữ Trung trong hình?'}</strong>
+                  <button type="button" className="yt-ctrl-btn is-primary" onClick={() => void startTabScan()}
+                    disabled={!isPlayerReady || isSubmittingCustomSub}>
+                    <Icon name="target" size={16} />
+                    {lesson.tabScanUntil !== undefined ? 'Quét tiếp' : 'Quét chữ từ tab này'}
+                  </button>
+                </div>
+                <span>Chọn chính tab luyện nghe khi trình duyệt hỏi. Video sẽ phát theo thời gian thực. Chỉ dải dưới video được gửi đến dịch vụ OCR, không thu âm. Câu chưa có nghĩa sẽ được gửi đến Google Dịch.</span>
+              </>}
+            </section>
+          )}
+
+          {pendingVideo && !tabScan && (
             <div className="yt-custom-sub-box">
               <div className="yt-presets-row">
                 <span role="status">{isLoading ? 'Đang tải lại phụ đề…' : pendingVideo.reason}</span>
@@ -1056,7 +1201,7 @@ export default function YoutubeListeningStudio({
             </div>
           )}
 
-          {lesson && <div className={`yt-main-grid${focusMode ? ' is-focused' : ''}${stackedFocus ? ' is-stacked' : ''}`}>
+          {lesson && <div className={`yt-main-grid${focusMode ? ' is-focused' : ''}${stackedFocus ? ' is-stacked' : ''}${tabScan ? ' is-scanning' : ''}`}>
             {activeLine && <header className="yt-view-bar">
               <h2 title={lesson.title}>{lesson.title}</h2>
               {stackedFocus && wideScreen && subtitleToolbar}
@@ -1120,7 +1265,7 @@ export default function YoutubeListeningStudio({
               </section>}
 
               {/* Bảng Điều Khiển Nghe Từng Câu & Chỉnh Tốc Độ (Rất chậm / Chậm / Bình thường / Nhanh) */}
-              <section className="yt-controls-card" aria-label="Điều khiển câu và tốc độ phát">
+              {!tabScan && <section className="yt-controls-card" aria-label="Điều khiển câu và tốc độ phát">
                 <div className="yt-transport-row">
                   {activeLine && <button
                     type="button"
@@ -1230,11 +1375,25 @@ export default function YoutubeListeningStudio({
                     ))}
                   </div>
                 </div>
-              </section>
+              </section>}
             </div>
 
 
 
+            {tabScan && <aside className="yt-scan-preview" aria-label="Kết quả quét chữ">
+              <div className="yt-presets-row">
+                <strong>Câu vừa nhận diện</strong>
+                {lastScanned && <span>{formatTimeMmSs(lastScanned.start)} – {formatTimeMmSs(lastScanned.end)}</span>}
+              </div>
+              {lastScanned ? <>
+                <div lang="zh-CN" className="yt-scan-hanzi">{lastScanned.hanzi}</div>
+                <div className="yt-scan-pinyin">{lastScanned.pinyin}</div>
+                <p className="yt-live-meaning-vi">{isPhoneticTranslation(lastScanned)
+                  ? 'Cần kiểm tra nghĩa tiếng Việt' : lastScanned.meaningVi || 'Chưa dịch được câu này.'}</p>
+              </> : <span>{(tabScan.partial?.tabScanUntil ?? 0) >= 15
+                ? 'Chưa thấy chữ Hán. Hãy kiểm tra vùng dưới video có chữ rõ và không bị thanh điều khiển che.'
+                : 'Chữ Hán, Pinyin và nghĩa tiếng Việt sẽ hiện ở đây khi đọc được câu đầu tiên.'}</span>}
+            </aside>}
             {activeLine && <aside className="yt-transcript-card" aria-label="Danh sách lời thoại từng câu">
               <header className="yt-transcript-header">
                 <div>
@@ -1286,7 +1445,7 @@ export default function YoutubeListeningStudio({
                           {!isOpeningWord && !isLoading && (
                             <button type="button" className="yt-mini-icon-btn"
                               onClick={() => setEdit({ index: idx, hanzi: line.hanzi, meaningVi: line.meaningVi })}>
-                              {line.confidence !== undefined && line.confidence < .85 ? 'Kiểm tra' : 'Sửa'}
+                              {needsTranslation.has(line.id) || (line.confidence !== undefined && line.confidence < .85) ? 'Kiểm tra' : 'Sửa'}
                             </button>
                           )}
                           <button
@@ -1353,7 +1512,9 @@ export default function YoutubeListeningStudio({
                           </div>
 
                           {showPinyin && <p className="yt-sentence-pinyin">{line.pinyin}</p>}
-                          {showMeaning && line.meaningVi && <p className="yt-sentence-vi">{line.meaningVi}</p>}
+                          {showMeaning && (needsTranslation.has(line.id)
+                            ? <p className="yt-sentence-vi">Cần kiểm tra nghĩa tiếng Việt</p>
+                            : line.meaningVi && <p className="yt-sentence-vi">{line.meaningVi}</p>)}
                         </>
                       )}
                     </li>
