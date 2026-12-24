@@ -5,7 +5,7 @@ export const DEMO_USER_ID = process.env.DEMO_USER_ID ?? '11111111-1111-4111-8111
 
 const globalForPg = globalThis as unknown as { pgPool?: Pool };
 
-function normalizeConnectionString(raw: string): string {
+export function normalizeConnectionString(raw: string): string {
   const trimmed = raw.trim();
   if (trimmed.includes('sslmode=require') && !trimmed.includes('uselibpqcompat=')) {
     return `${trimmed}&uselibpqcompat=true`;

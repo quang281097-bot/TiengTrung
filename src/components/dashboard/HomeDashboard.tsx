@@ -4,6 +4,7 @@ import { getSessionUser } from '../../lib/auth';
 import { getHomeData } from '../../lib/homeRepo';
 import { SITE_NAME } from '../../lib/seo';
 import Icon from '../ui/Icon';
+import { FeedbackInvitation } from '../support/FloatingSupport';
 import HomeEffectsPreferenceSync from './HomeEffectsPreferenceSync';
 import RecentLessonCard from './RecentLessonCard';
 import StatsCard from './StatsCard';
@@ -65,6 +66,7 @@ export default async function HomeDashboard() {
   return (
     <div className={`dodo-home${homeEffectsEnabled ? '' : ' is-effects-disabled'}`}>
       <HomeEffectsPreferenceSync isSignedIn={Boolean(sessionUser)} />
+      <FeedbackInvitation />
       {!sessionUser && (
         <header className="home-intro">
           <div>

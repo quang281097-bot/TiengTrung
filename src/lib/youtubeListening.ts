@@ -1,9 +1,11 @@
 import { pinyin } from 'pinyin-pro';
+import { BOONIE_CUBS_PLAYLIST_ID, boonieCubsEpisodes } from '../data/boonieCubs';
 
 export type ListeningWordToken = {
   text: string;
   pinyin: string;
   isWord: boolean;
+  meaningVi?: string;
 };
 
 export type ListeningSubtitleLine = {
@@ -25,45 +27,19 @@ export type YoutubeListeningLesson = {
   thumbnailUrl: string;
   hskBadge?: string;
   captionSource: 'youtube-cc' | 'custom';
+  captionLanguage?: string;
+  openingWordCount?: number;
   lines: ListeningSubtitleLine[];
 };
 
-export type YoutubePresetMeta = {
-  videoId: string;
-  title: string;
-  badge: string;
-};
-
-export const YOUTUBE_LISTENING_PRESETS: YoutubePresetMeta[] = [
-  {
-    videoId: 'qrfaldToEag',
-    title: '《熊熊乐园》第1集：发现新世界',
-    badge: 'HSK 1–2 · Hoạt hình',
-  },
-  {
-    videoId: 'oG5FlfmC7xw',
-    title: '《熊熊乐园》第2集：幼儿园的一天',
-    badge: 'HSK 1–2 · Hoạt hình',
-  },
-  {
-    videoId: 'rwnyaH6cTDE',
-    title: '餐车中文对话：面条和饺子',
-    badge: 'HSK 1–2 · Hội thoại',
-  },
-  {
-    videoId: 'jdS3ghjgc54',
-    title: '小雨去超市 (Xiaoyu đi siêu thị)',
-    badge: 'HSK 1–2 · Truyện ngắn',
-  },
-  {
-    videoId: 'oLHfnK9IVZs',
-    title: 'Slow Chinese Vlog：一日三餐',
-    badge: 'HSK 2–3 · Vlog',
-  },
-];
+export const YOUTUBE_LISTENING_PRESETS = boonieCubsEpisodes;
 
 const HANZI_CHAR_RE = /[\u3400-\u9fff\uF900-\uFAFF]/;
 const HANZI_RUN_RE = /[\u3400-\u9fff\uF900-\uFAFF]+/g;
+
+export function hasChineseSubtitles(lesson?: YoutubeListeningLesson): lesson is YoutubeListeningLesson {
+  return Boolean(lesson?.lines.some(line => HANZI_CHAR_RE.test(line.hanzi)));
+}
 
 export function extractYoutubeVideoId(rawInput: string): string | null {
   const input = rawInput.trim();
@@ -85,6 +61,10 @@ export function extractYoutubeVideoId(rawInput: string): string | null {
     if (host.endsWith('youtube.com') || host.endsWith('youtube-nocookie.com')) {
       const v = url.searchParams.get('v');
       if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+
+      if (!v && url.pathname === '/playlist' && url.searchParams.get('list') === BOONIE_CUBS_PLAYLIST_ID) {
+        return boonieCubsEpisodes[0].videoId;
+      }
 
       const parts = url.pathname.split('/').filter(Boolean);
       const markerIdx = parts.findIndex((p) => ['shorts', 'embed', 'live', 'v'].includes(p));
@@ -135,6 +115,13 @@ function normalizePunctuationToAsciiForPinyin(punct: string): string {
  * để sửa các trường hợp thư viện pinyin-pro trả về thanh gốc thay vì thanh nhẹ tự nhiên.
  */
 const STANDARD_WORD_PINYIN_OVERRIDES: Record<string, string[]> = {
+  种植: ['zhòng', 'zhí'],
+  种西瓜: ['zhòng', 'xī', 'guā'],
+  种蜂蜜: ['zhòng', 'fēng', 'mì'],
+  种豆子: ['zhòng', 'dòu', 'zi'],
+  种下去: ['zhòng', 'xià', 'qù'],
+  长高: ['zhǎng', 'gāo'],
+  长得: ['zhǎng', 'de'],
   早上: ['zǎo', 'shang'],
   晚上: ['wǎn', 'shang'],
   还是: ['hái', 'shi'],
@@ -419,20 +406,30 @@ export function tokenizeChineseSentence(rawHanzi: string): {
 
 export function buildSubtitleLinesFromRaw(
   rawLines: Array<{ start: number; end: number; hanzi: string; meaningVi?: string }>,
+  openingWords: Array<{ start: number; hanzi: string; pinyin: string; meaningVi: string }> = [],
 ): ListeningSubtitleLine[] {
-  return rawLines.map((item, idx) => {
+  if (!rawLines.length) return [];
+  const opening = openingWords.map((word, index) => ({
+    ...word,
+    id: `opening-${index + 1}`,
+    index,
+    end: openingWords[index + 1]?.start ?? rawLines[0].start,
+    tokens: [{ text: word.hanzi, pinyin: word.pinyin, isWord: true, meaningVi: word.meaningVi }],
+  }));
+  const dialogue = rawLines.map((item, idx) => {
     const { tokens, sentencePinyin } = tokenizeChineseSentence(item.hanzi);
     return {
       id: `line-${idx + 1}`,
-      index: idx,
+      index: opening.length + idx,
       start: Number(item.start.toFixed(2)),
-      end: Number(Math.max(item.start + 0.8, item.end).toFixed(2)),
+      end: Number((item.end > item.start ? item.end : item.start + 0.8).toFixed(2)),
       hanzi: item.hanzi.trim(),
       pinyin: sentencePinyin,
       meaningVi: (item.meaningVi ?? '').trim(),
       tokens,
     };
   });
+  return [...opening, ...dialogue];
 }
 
 function parseTimestampToSeconds(ts: string): number {
@@ -468,7 +465,7 @@ export function parseUserPastedSubtitles(
     if (timeLineIdx !== -1) {
       const [rawStart, rawEnd] = lines[timeLineIdx].split('-->');
       const start = parseTimestampToSeconds(rawStart);
-      const end = parseTimestampToSeconds((rawEnd ?? '').split(/\s+/)[0] || '');
+      const end = parseTimestampToSeconds((rawEnd ?? '').trim().split(/\s+/)[0] || '');
       const textLines = lines
         .slice(timeLineIdx + 1)
         .filter((l) => HANZI_CHAR_RE.test(l))

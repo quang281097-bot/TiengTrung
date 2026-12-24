@@ -4,7 +4,7 @@ import FeedbackForm from '../../../components/support/FeedbackForm';
 import SupportChat from '../../../components/support/SupportChat';
 import styles from '../../../components/support/Support.module.css';
 import Icon from '../../../components/ui/Icon';
-import { feedbackPage } from '../../../data/support';
+import { feedbackInvitation, feedbackPage } from '../../../data/support';
 import { getSessionUser } from '../../../lib/auth';
 
 export const dynamic = 'force-dynamic';
@@ -17,20 +17,18 @@ export default async function SupportPage({ searchParams }: { searchParams: { fr
     <div className={styles.page}>
       <header className={styles.heading}>
         <h1>Chat và góp ý</h1>
-        <p>Liên hệ đội ngũ hỗ trợ hoặc chia sẻ ý kiến về trải nghiệm học cùng DoDo.</p>
+        <p>{feedbackInvitation}</p>
       </header>
-      {user ? (
-        <div className={styles.supportGrid}>
-          <SupportChat />
-          <FeedbackForm page={feedbackPage(searchParams.from)} />
-        </div>
-      ) : (
-        <section className={`lx-card ${styles.panel} ${styles.signIn}`}>
-          <h2>Đăng nhập để liên hệ với DoDo</h2>
-          <p>Tin nhắn và góp ý sẽ được gửi từ tài khoản của bạn.</p>
-          <Link href="/login" className="lx-button">Đăng nhập <Icon name="arrow-right" size={16} /></Link>
-        </section>
-      )}
+      <div className={styles.supportGrid}>
+        {user ? <SupportChat key={user.sessionId} /> : (
+          <section className={`lx-card ${styles.panel} ${styles.signIn}`}>
+            <h2>Chat riêng với DoDo</h2>
+            <p>Đăng nhập để nhắn tin và xem lại câu trả lời. Bạn có thể gửi góp ý ngay khi chưa đăng nhập.</p>
+            <Link href="/login" className="lx-button">Đăng nhập <Icon name="arrow-right" size={16} /></Link>
+          </section>
+        )}
+        <FeedbackForm page={feedbackPage(searchParams.from)} guest={!user} />
+      </div>
     </div>
   );
 }

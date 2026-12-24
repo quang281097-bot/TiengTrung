@@ -2,8 +2,9 @@ import { checkJsonMutation, privateJson } from '../../../../lib/adminAccess';
 import { getSessionUser } from '../../../../lib/auth';
 import { getPool } from '../../../../lib/db';
 import {
-  addSupportMessage, listSupportMessages, parseSupportMessage, supportCursor, userIdPattern,
+  addSupportMessage, listSupportMessages, parseSupportMessage, readSupportMessages, supportCursor, userIdPattern,
 } from '../../../../lib/support';
+import { notifySupport } from '../../../../lib/supportTelegram';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,7 +21,7 @@ async function getChat(request: Request) {
   }
   const pool = getPool();
   if (!pool) return { error: privateJson({ error: 'Dịch vụ chat chưa sẵn sàng.' }, 503) };
-  return { pool, params, userId: target ?? user.id, role: target === null ? 'learner' as const : 'admin' as const };
+  return { pool, params, name: user.displayName, userId: target ?? user.id, role: target === null ? 'learner' as const : 'admin' as const };
 }
 
 export async function GET(request: Request) {
@@ -49,9 +50,24 @@ export async function POST(request: Request) {
   try {
     const sent = await addSupportMessage(chat.pool, chat.userId, chat.role, input);
     if (!sent) return privateJson({ error: 'Không tìm thấy cuộc trò chuyện.' }, 404);
+    if (chat.role === 'learner' && sent.id) {
+      await notifySupport(chat.pool, `💬 DoDo · ${chat.name.slice(0, 80)}\n\n${input.message}\n\nDùng Trả lời để nhắn cho học viên.`, sent.id);
+    }
     return privateJson({ ok: true });
   } catch (error) {
     console.error('[support] Không gửi được tin nhắn:', error);
     return privateJson({ error: 'Chưa gửi được tin nhắn. Vui lòng thử lại.' }, 500);
   }
+}
+
+export async function PATCH(request: Request) {
+  const invalid = checkJsonMutation(request);
+  if (invalid) return invalid;
+  const chat = await getChat(request);
+  if (chat.error) return chat.error;
+  const body = await request.json().catch(() => null);
+  const through = typeof body?.through === 'string' && supportCursor(body.through);
+  if (!through) return privateJson({ error: 'Mốc tin nhắn không hợp lệ.' }, 400);
+  await readSupportMessages(chat.pool, chat.userId, chat.role, through);
+  return privateJson({ ok: true });
 }

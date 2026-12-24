@@ -5,14 +5,17 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import type { ListeningTrack } from '../../data/practiceData';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
+import { readSubtitleCache, writeSubtitleCache } from '../../lib/youtubeSubtitleCache';
 import {
   extractYoutubeVideoId,
   formatTimeMmSs,
+  hasChineseSubtitles,
   YOUTUBE_LISTENING_PRESETS,
   type ListeningSubtitleLine,
   type ListeningWordToken,
   type YoutubeListeningLesson,
 } from '../../lib/youtubeListening';
+import { useSidebar } from '../dashboard/SidebarContext';
 import Icon from '../ui/Icon';
 import ListeningPractice from './ListeningPractice';
 import ListeningPassages from './ListeningPassages';
@@ -24,11 +27,7 @@ type YTPlayerInstance = {
   pauseVideo: () => void;
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   getCurrentTime: () => number;
-  getDuration: () => number;
-  getPlayerState: () => number;
   setPlaybackRate: (suggestedRate: number) => void;
-  cueVideoById: (videoId: string) => void;
-  loadVideoById: (videoId: string, startSeconds?: number) => void;
   destroy: () => void;
 };
 
@@ -40,11 +39,13 @@ type YTNamespace = {
       playerVars?: Record<string, number | string>;
       events?: {
         onReady?: (event: { target: YTPlayerInstance }) => void;
+        onError?: (event: { data: number }) => void;
         onStateChange?: (event: { data: number; target: YTPlayerInstance }) => void;
       };
     },
   ) => YTPlayerInstance;
   PlayerState: {
+    BUFFERING: number;
     PLAYING: number;
     PAUSED: number;
     ENDED: number;
@@ -69,17 +70,31 @@ function loadYoutubeIframeApi(): Promise<YTNamespace> {
   }
   if (ytApiPromise) return ytApiPromise;
 
-  ytApiPromise = new Promise<YTNamespace>((resolve) => {
+  ytApiPromise = new Promise<YTNamespace>((resolve, reject) => {
     const prevCallback = window.onYouTubeIframeAPIReady;
+    const existing = document.querySelector<HTMLScriptElement>('script[src="https://www.youtube.com/iframe_api"]');
+    const script = existing ?? document.createElement('script');
+    const fail = () => {
+      window.clearTimeout(timeout);
+      script.removeEventListener('error', fail);
+      script.remove();
+      window.onYouTubeIframeAPIReady = prevCallback;
+      ytApiPromise = null;
+      reject(new Error('Không tải được trình phát YouTube.'));
+    };
+    const timeout = window.setTimeout(fail, 20000);
     window.onYouTubeIframeAPIReady = () => {
+      window.clearTimeout(timeout);
+      script.removeEventListener('error', fail);
+      window.onYouTubeIframeAPIReady = prevCallback;
       prevCallback?.();
       if (window.YT && window.YT.Player) {
         resolve(window.YT);
-      }
+      } else fail();
     };
 
-    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
-      const script = document.createElement('script');
+    script.addEventListener('error', fail, { once: true });
+    if (!existing) {
       script.src = 'https://www.youtube.com/iframe_api';
       script.async = true;
       document.head.appendChild(script);
@@ -98,24 +113,34 @@ const PLAYBACK_RATES: Array<{ value: number; label: string; desc: string }> = [
 ];
 
 const RECENT_STORAGE_KEY = 'dodo:youtube-listening-recent-v1';
+const cacheMessages = {
+  saved: 'Đã lưu phụ đề trên trình duyệt này.',
+  restored: 'Đang dùng phụ đề đã lưu trên trình duyệt này.',
+  unavailable: 'Trình duyệt chưa lưu được phụ đề. Bạn vẫn có thể học trong lần mở này.',
+};
 
 type RecentVideoItem = {
   videoId: string;
   title: string;
 };
 
+type VideoMeta = Pick<YoutubeListeningLesson, 'videoId' | 'title' | 'channelTitle' | 'durationSeconds'>;
+
 export default function YoutubeListeningStudio({
   initialVideoParam,
+  cacheScope = 'guest',
   openPassages = false,
   classicTracks,
   classicTips,
 }: {
   initialVideoParam?: string;
+  cacheScope?: string;
   openPassages?: boolean;
   classicTracks: ListeningTrack[];
   classicTips: string[];
 }) {
   const speech = useChineseSpeech();
+  const { isCollapsed, closeSidebar } = useSidebar();
 
   const [activeTab, setActiveTab] = useState<'youtube' | 'classic' | 'passages'>(openPassages ? 'passages' : 'youtube');
   const [urlInput, setUrlInput] = useState(initialVideoParam ?? '');
@@ -123,14 +148,21 @@ export default function YoutubeListeningStudio({
   const hasVideo = Boolean(lesson);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [needsCustomSub, setNeedsCustomSub] = useState(false);
+  const [pendingVideo, setPendingVideo] = useState<(VideoMeta & { reason: string }) | null>(null);
   const [customSubText, setCustomSubText] = useState('');
   const [isSubmittingCustomSub, setIsSubmittingCustomSub] = useState(false);
   const [recentVideos, setRecentVideos] = useState<RecentVideoItem[]>([]);
+  const recentKey = `${RECENT_STORAGE_KEY}:${cacheScope}`;
+  const [cacheStatus, setCacheStatus] = useState<keyof typeof cacheMessages | null>(null);
+  const lessonRequest = useRef<AbortController | null>(null);
+
+  useEffect(() => () => lessonRequest.current?.abort(), []);
 
   // Player & Subtitle states
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPlayerReady, setIsPlayerReady] = useState(false);
+  const [playerFailed, setPlayerFailed] = useState(false);
+  const [playerAttempt, setPlayerAttempt] = useState(0);
   const [activeLineIndex, setActiveLineIndex] = useState(0);
   const [playbackRate, setPlaybackRate] = useState<number>(1);
   const [playMode, setPlayMode] = useState<PlayMode>('continuous');
@@ -138,14 +170,37 @@ export default function YoutubeListeningStudio({
   const [loopLineIndex, setLoopLineIndex] = useState<number | null>(null);
 
   // Display toggles
-  const [showHanzi, setShowHanzi] = useState(true);
   const [showPinyin, setShowPinyin] = useState(true);
   const [showMeaning, setShowMeaning] = useState(true);
   const [autoScroll, setAutoScroll] = useState(true);
+  const [wideScreen, setWideScreen] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
+  const [splitFocus, setSplitFocus] = useState(false);
+  const stackedFocus = focusMode && (!wideScreen || !splitFocus);
+  const focusButtonRef = useRef<HTMLButtonElement>(null);
+  const inlineSubtitle = !focusMode && wideScreen && autoScroll && Boolean(lesson?.lines.length);
+
+  const exitFocusMode = useCallback(() => {
+    // The desktop sidebar becomes an overlay if the viewport narrowed during playback.
+    if (!isCollapsed && window.matchMedia('(max-width: 860px)').matches) closeSidebar();
+    setFocusMode(false);
+    requestAnimationFrame(() => {
+      focusButtonRef.current?.focus({ preventScroll: true });
+      focusButtonRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+  }, [isCollapsed, closeSidebar]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1025px)');
+    const update = () => setWideScreen(desktop.matches);
+    update();
+    desktop.addEventListener('change', update);
+    return () => desktop.removeEventListener('change', update);
+  }, []);
 
   const playerMountRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayerInstance | null>(null);
-  const loadedVideoIdRef = useRef('');
+  const pendingSeek = useRef<{ start: number; until: number } | null>(null);
   const transcriptListRef = useRef<HTMLUListElement>(null);
   const itemRefs = useRef<Map<number, HTMLLIElement>>(new Map());
 
@@ -166,7 +221,7 @@ export default function YoutubeListeningStudio({
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(RECENT_STORAGE_KEY);
+      const saved = window.localStorage.getItem(recentKey);
       if (saved) {
         const parsed = JSON.parse(saved) as RecentVideoItem[];
         if (Array.isArray(parsed)) setRecentVideos(parsed.slice(0, 5));
@@ -174,23 +229,37 @@ export default function YoutubeListeningStudio({
     } catch {
       // Ignore storage error
     }
-  }, []);
+  }, [recentKey]);
 
   const pushRecentVideo = useCallback((videoId: string, title: string) => {
     setRecentVideos((prev) => {
       const filtered = prev.filter((item) => item.videoId !== videoId);
       const next = [{ videoId, title: title.slice(0, 60) }, ...filtered].slice(0, 5);
       try {
-        window.localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(next));
+        window.localStorage.setItem(recentKey, JSON.stringify(next));
       } catch {
         // Ignore
       }
       return next;
     });
-  }, []);
+  }, [recentKey]);
+
+  const openLesson = useCallback(async (
+    next: YoutubeListeningLesson, signal: AbortSignal, restored = false,
+  ) => {
+    const saved = restored || await writeSubtitleCache(cacheScope, next);
+    if (signal.aborted) return;
+    setCacheStatus(restored ? 'restored' : saved ? 'saved' : 'unavailable');
+    setLesson(next);
+    setActiveLineIndex(0);
+    setPendingVideo(null);
+    setCustomSubText('');
+    pushRecentVideo(next.videoId, next.title);
+  }, [cacheScope, pushRecentVideo]);
 
   const fetchYoutubeLesson = useCallback(
-    async (rawUrlOrId: string) => {
+    async (rawUrlOrId: string, retry = false) => {
+      setFocusMode(false);
       const videoId = extractYoutubeVideoId(rawUrlOrId);
       if (!videoId) {
         setErrorMsg(
@@ -199,58 +268,79 @@ export default function YoutubeListeningStudio({
         return;
       }
 
+      lessonRequest.current?.abort();
+      const controller = new AbortController();
+      lessonRequest.current = controller;
+      setCacheStatus(null);
+      const preset = YOUTUBE_LISTENING_PRESETS.find(item => item.videoId === videoId);
+      setUrlInput(`https://www.youtube.com/watch?v=${videoId}`);
+      // Keep the player mounted on retry, including when the video has no separate CC track.
+      const preview: YoutubeListeningLesson = {
+        videoId,
+        title: preset?.title ?? `YouTube (${videoId})`,
+        channelTitle: '',
+        durationSeconds: preset ? 810 : 120,
+        thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+        captionSource: preset ? 'custom' : 'youtube-cc',
+        lines: [],
+      };
+      if (!retry) {
+        setLesson(preset ? preview : null);
+        setPendingVideo(null);
+        setCustomSubText('');
+      }
+      if (playerFailed) setPlayerAttempt(attempt => attempt + 1);
+      setActiveLineIndex(0);
       setErrorMsg('');
-      setNeedsCustomSub(false);
       setSingleShotEndSec(null);
       setLoopLineIndex(null);
       speech.stop();
 
       setIsLoading(true);
       try {
+        const cached = await readSubtitleCache(cacheScope, videoId);
+        if (controller.signal.aborted) return;
+        if (cached) {
+          await openLesson(cached, controller.signal, true);
+          return;
+        }
+        if (!preset && !retry) setLesson(preview);
         const res = await fetch(`/api/listening/youtube?url=${encodeURIComponent(videoId)}`, {
           cache: 'no-store',
+          signal: controller.signal,
         });
         const data = (await res.json()) as {
           lesson?: YoutubeListeningLesson;
           error?: string;
           code?: string;
-          videoMeta?: {
-            videoId: string;
-            title: string;
-            channelTitle: string;
-            durationSeconds: number;
-            thumbnailUrl: string;
-          };
+          videoMeta?: VideoMeta;
         };
 
-        if (!res.ok) {
-          if (data.code === 'NO_CHINESE_CAPTIONS' && data.videoMeta) {
-            setLesson({
+        if (controller.signal.aborted) return;
+        if (!res.ok || !hasChineseSubtitles(data.lesson) || data.lesson.videoId !== videoId) {
+          if (data.code === 'NO_CHINESE_CAPTIONS' && data.videoMeta?.videoId === videoId) {
+            setPendingVideo({
               ...data.videoMeta,
-              captionSource: 'custom',
-              lines: [],
+              title: preset?.title ?? data.videoMeta.title,
+              reason: data.error ?? 'Chưa tải được phụ đề tiếng Trung.',
             });
-            setActiveLineIndex(0);
-            setNeedsCustomSub(true);
-            setErrorMsg(data.error ?? 'Video này chưa có phụ đề tiếng Trung trên YouTube.');
             return;
           }
-          throw new Error(data.error ?? 'Không thể tải phụ đề của video YouTube này.');
+          throw new Error(data.error ?? 'Không thể tải phụ đề tiếng Trung của video YouTube này.');
         }
 
-        if (data.lesson) {
-          setLesson(data.lesson);
-          setActiveLineIndex(0);
-          setUrlInput(`https://www.youtube.com/watch?v=${data.lesson.videoId}`);
-          pushRecentVideo(data.lesson.videoId, data.lesson.title);
-        }
-      } catch (err) {
-        setErrorMsg(err instanceof Error ? err.message : 'Không thể tải bài luyện nghe.');
+        await openLesson(data.lesson, controller.signal);
+      } catch {
+        if (controller.signal.aborted) return;
+        setPendingVideo(previous => ({
+          ...(previous?.videoId === videoId ? previous : preview),
+          reason: 'Kết nối bị gián đoạn khi tải phụ đề. Bạn có thể thử lại.',
+        }));
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) setIsLoading(false);
       }
     },
-    [pushRecentVideo, speech],
+    [cacheScope, openLesson, speech, playerFailed],
   );
 
   // Tự động tải nếu URL có truyền ?v=...
@@ -264,64 +354,79 @@ export default function YoutubeListeningStudio({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialVideoParam]);
 
-  // Khởi tạo YouTube IFrame Player
+  const playerVideoId = lesson?.videoId;
+  const captionLanguage = lesson?.captionLanguage ?? 'zh';
+  // Mỗi video cần trình phát riêng để áp dụng đúng ngôn ngữ CC khi khởi tạo.
   useEffect(() => {
-    if (activeTab !== 'youtube' || !hasVideo) return;
+    if (activeTab !== 'youtube' || !playerVideoId) return;
     let cancelled = false;
+    let instance: YTPlayerInstance | undefined;
+    let bufferTimeout: number | undefined;
+    const fail = () => {
+      if (cancelled) return;
+      window.clearTimeout(bufferTimeout);
+      setIsPlaying(false);
+      setIsPlayerReady(false);
+      setPlayerFailed(true);
+    };
+    const timeout = window.setTimeout(fail, 20000);
 
     loadYoutubeIframeApi()
       .then((YT) => {
-        if (cancelled || !playerMountRef.current || !lessonRef.current) return;
-        if (playerRef.current) return;
+        if (cancelled || !playerMountRef.current) return;
 
         const innerDiv = document.createElement('div');
         playerMountRef.current.innerHTML = '';
         playerMountRef.current.appendChild(innerDiv);
 
-        const initialId = lessonRef.current.videoId;
-        loadedVideoIdRef.current = initialId;
-
-        const instance = new YT.Player(innerDiv, {
-          videoId: initialId,
+        instance = new YT.Player(innerDiv, {
+          videoId: playerVideoId,
           playerVars: {
             playsinline: 1,
             rel: 0,
             modestbranding: 1,
-            cc_load_policy: 0,
+            cc_load_policy: 1,
+            cc_lang_pref: captionLanguage,
             iv_load_policy: 3,
           },
           events: {
             onReady: (ev) => {
-              if (cancelled || !lessonRef.current) return;
+              if (cancelled) return;
+              window.clearTimeout(timeout);
+              setPlayerFailed(false);
               playerRef.current = ev.target;
               setIsPlayerReady(true);
               ev.target.setPlaybackRate(playbackRateRef.current);
-              if (loadedVideoIdRef.current !== lessonRef.current.videoId) {
-                loadedVideoIdRef.current = lessonRef.current.videoId;
-                ev.target.cueVideoById(lessonRef.current.videoId);
-              }
             },
+            onError: fail,
             onStateChange: (ev) => {
               if (cancelled) return;
+              window.clearTimeout(bufferTimeout);
+              if (ev.data === YT.PlayerState.BUFFERING) {
+                bufferTimeout = window.setTimeout(fail, 15000);
+              }
               const playing = ev.data === YT.PlayerState.PLAYING;
               setIsPlaying(playing);
               if (playing) {
+                setIsPlayerReady(true);
+                setPlayerFailed(false);
                 ev.target.setPlaybackRate(playbackRateRef.current);
               }
             },
           },
         });
-        void instance;
       })
-      .catch(() => {
-        // Ignore script load error
-      });
+      .catch(fail);
 
     return () => {
       cancelled = true;
-      if (playerRef.current) {
+      window.clearTimeout(timeout);
+      window.clearTimeout(bufferTimeout);
+      pendingSeek.current = null;
+      setPlayerFailed(false);
+      if (instance) {
         try {
-          playerRef.current.destroy();
+          instance.destroy();
         } catch {
           // Ignore
         }
@@ -330,18 +435,12 @@ export default function YoutubeListeningStudio({
         setIsPlaying(false);
       }
     };
-  }, [activeTab, hasVideo]);
+  }, [activeTab, playerVideoId, captionLanguage, playerAttempt]);
 
-  const videoId = lesson?.videoId;
-  useEffect(() => {
-    const player = playerRef.current;
-    if (!player || !isPlayerReady || !videoId) return;
-    if (loadedVideoIdRef.current !== videoId) {
-      loadedVideoIdRef.current = videoId;
-      player.cueVideoById(videoId);
-      setIsPlaying(false);
-    }
-  }, [videoId, isPlayerReady]);
+  const videoId = playerVideoId ?? pendingVideo?.videoId;
+  const episodeIndex = YOUTUBE_LISTENING_PRESETS.findIndex(item => item.videoId === videoId);
+  const previousEpisode = YOUTUBE_LISTENING_PRESETS[episodeIndex - 1];
+  const nextEpisode = episodeIndex >= 0 ? YOUTUBE_LISTENING_PRESETS[episodeIndex + 1] : undefined;
 
   // Đồng bộ phụ đề theo thời gian thực + xử lý Nghe từng câu / Tự dừng cuối câu / Lặp lại 1 câu
   useEffect(() => {
@@ -358,6 +457,11 @@ export default function YoutubeListeningStudio({
       } catch {
         return;
       }
+
+      // YouTube can keep reporting the previous position while a seek is buffering.
+      const seek = pendingSeek.current;
+      if (seek && performance.now() < seek.until && Math.abs(currentTime - seek.start) > 0.5) return;
+      pendingSeek.current = null;
 
       // 1. Nếu đang lặp cố định 1 câu (từ nút Loop câu hoặc chế độ Lặp lại câu)
       const activeLoopIdx =
@@ -397,6 +501,8 @@ export default function YoutubeListeningStudio({
       // 4. Tìm câu tương ứng với mốc thời gian hiện tại của video
       let matchedIdx = -1;
       for (let i = 0; i < lines.length; i++) {
+        // Tại đúng mốc bắt đầu câu mới, ưu tiên câu mới kể cả khi hai câu nối sát nhau.
+        if (i + 1 < lines.length && currentTime >= lines[i + 1].start) continue;
         if (currentTime >= lines[i].start - 0.08 && currentTime <= lines[i].end + 0.15) {
           matchedIdx = i;
           break;
@@ -420,19 +526,29 @@ export default function YoutubeListeningStudio({
     return () => window.clearInterval(timer);
   }, [isPlaying, isPlayerReady]);
 
-  // Tự động cuộn danh sách câu bên phải theo câu đang phát (chỉ cuộn bên trong khung transcript)
+  // Chừa phần lớn khoảng trống cho câu tiếp theo, chỉ cuộn bên trong danh sách.
   useEffect(() => {
-    if (!autoScroll) return;
-    const container = transcriptListRef.current;
-    const itemEl = itemRefs.current.get(activeLineIndex);
-    if (!container || !itemEl) return;
+    const list = transcriptListRef.current;
+    const item = itemRefs.current.get(activeLineIndex);
+    if (focusMode || !autoScroll || !list || !item) return;
 
-    const itemRect = itemEl.getBoundingClientRect();
-    const containerRect = container.getBoundingClientRect();
-    const targetTop =
-      container.scrollTop + (itemRect.top - containerRect.top) - container.clientHeight / 2 + itemEl.clientHeight / 2;
-    container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-  }, [activeLineIndex, autoScroll]);
+    let previousTop = -1;
+    function followSentence() {
+      if (!list || !item) return;
+      const available = Math.max(0, list.clientHeight - item.offsetHeight);
+      const top = Math.max(0, Math.round(item.offsetTop - available * 0.25));
+      if (top === previousTop) return;
+      previousTop = top;
+      const smooth = Math.abs(list.scrollTop - top) < list.clientHeight
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      list.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' });
+    }
+
+    const observer = new ResizeObserver(followSentence);
+    observer.observe(list);
+    observer.observe(item);
+    return () => observer.disconnect();
+  }, [activeLineIndex, autoScroll, activeTab, lesson, showPinyin, showMeaning, wideScreen, focusMode]);
 
   const activeLine: ListeningSubtitleLine | null = useMemo(
     () => lesson?.lines[activeLineIndex] ?? lesson?.lines[0] ?? null,
@@ -451,6 +567,7 @@ export default function YoutubeListeningStudio({
       setSingleShotEndSec(stopAtSentenceEnd ? target.end : null);
 
       if (player && isPlayerReady) {
+        pendingSeek.current = { start: target.start, until: performance.now() + 2500 };
         player.setPlaybackRate(playbackRate);
         player.seekTo(target.start, true);
         player.playVideo();
@@ -476,6 +593,7 @@ export default function YoutubeListeningStudio({
       setLoopLineIndex(lineIndex);
 
       if (player && isPlayerReady) {
+        pendingSeek.current = { start: target.start, until: performance.now() + 2500 };
         player.setPlaybackRate(playbackRate);
         player.seekTo(target.start, true);
         player.playVideo();
@@ -522,22 +640,33 @@ export default function YoutubeListeningStudio({
       openQuickDictionaryLookup(token.text, {
         hanzi: token.text,
         pinyin: token.pinyin,
+        meaningVi: token.meaningVi,
       });
     },
     [isPlayerReady, isPlaying],
   );
 
   const lineCount = lesson?.lines.length ?? 0;
+  const openingCount = lesson?.openingWordCount ?? 0;
+  const inOpening = activeLineIndex < openingCount;
+  const dialogueCount = lineCount - openingCount;
 
   // Phím tắt tiện lợi khi luyện nghe: Space (Phát/Dừng), ← (Câu trước), → (Câu tiếp), R (Nghe lại câu)
   useEffect(() => {
     if (activeTab !== 'youtube' || !hasVideo) return;
     const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.defaultPrevented || ev.isComposing) return;
+      if (focusMode && document.querySelector('.lx-dictionary-chat-panel')) return;
+      if (ev.key === 'Escape' && focusMode) {
+        exitFocusMode();
+        return;
+      }
       const tag = (ev.target as HTMLElement | null)?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target as HTMLElement | null)?.isContentEditable) {
         return;
       }
       if (ev.code === 'Space') {
+        if (ev.target === focusButtonRef.current) return;
         ev.preventDefault();
         toggleMainPlayPause();
       } else if (ev.key === 'ArrowLeft' && lineCount > 0) {
@@ -555,7 +684,7 @@ export default function YoutubeListeningStudio({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTab, hasVideo, activeLineIndex, lineCount, playMode, playSpecificSentence, toggleMainPlayPause]);
+  }, [activeTab, hasVideo, activeLineIndex, lineCount, playMode, playSpecificSentence, toggleMainPlayPause, focusMode, exitFocusMode]);
 
   async function handleSubmitUrl(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -564,40 +693,121 @@ export default function YoutubeListeningStudio({
   }
 
   async function handleSubmitCustomSubtitles() {
-    if (!lesson || !customSubText.trim() || isSubmittingCustomSub) return;
+    if (!pendingVideo || !customSubText.trim() || isSubmittingCustomSub) return;
+    lessonRequest.current?.abort();
+    const controller = new AbortController();
+    lessonRequest.current = controller;
     setIsSubmittingCustomSub(true);
     setErrorMsg('');
     try {
-      const duration =
-        (playerRef.current && isPlayerReady ? Math.round(playerRef.current.getDuration()) : 0) ||
-        lesson.durationSeconds ||
-        120;
       const res = await fetch('/api/listening/youtube', {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          url: lesson.videoId,
+          url: pendingVideo.videoId,
           rawSubtitles: customSubText,
-          title: lesson.title,
-          channelTitle: lesson.channelTitle,
-          durationSeconds: duration,
+          title: pendingVideo.title,
+          channelTitle: pendingVideo.channelTitle,
+          durationSeconds: pendingVideo.durationSeconds,
         }),
       });
       const data = (await res.json()) as { lesson?: YoutubeListeningLesson; error?: string };
-      if (!res.ok || !data.lesson) {
+      if (controller.signal.aborted) return;
+      if (!res.ok || !hasChineseSubtitles(data.lesson) || data.lesson.videoId !== pendingVideo.videoId) {
         throw new Error(data.error ?? 'Không thể tạo phụ đề từ nội dung đã dán.');
       }
-      setLesson(data.lesson);
-      setActiveLineIndex(0);
-      setNeedsCustomSub(false);
-      setCustomSubText('');
-      pushRecentVideo(data.lesson.videoId, data.lesson.title);
+      await openLesson(data.lesson, controller.signal);
     } catch (err) {
+      if (controller.signal.aborted) return;
       setErrorMsg(err instanceof Error ? err.message : 'Không thể xử lý phụ đề.');
     } finally {
       setIsSubmittingCustomSub(false);
     }
   }
+
+  const subtitleToggles = (
+    <div className="yt-sub-toggles" role="group" aria-label="Bật tắt hiển thị phụ đề">
+      <button
+        type="button"
+        className={`yt-sub-toggle-btn${showPinyin ? ' is-on' : ''}`}
+        aria-pressed={showPinyin}
+        onClick={() => setShowPinyin((v) => !v)}
+      >
+        {showPinyin ? '✓ Pinyin' : 'Ẩn Pinyin'}
+      </button>
+      <button
+        type="button"
+        className={`yt-sub-toggle-btn${showMeaning ? ' is-on' : ''}`}
+        aria-pressed={showMeaning}
+        onClick={() => setShowMeaning((v) => !v)}
+      >
+        {showMeaning ? '✓ Nghĩa Việt' : 'Ẩn nghĩa'}
+      </button>
+    </div>
+  );
+
+  const subtitleToolbar = lesson && (
+    <div className="yt-live-sub-topbar">
+      <div className="yt-live-step-meta">
+        {activeLine ? (
+          <>
+            <span>
+              {inOpening
+                ? `Từ ${activeLineIndex + 1} / ${openingCount}`
+                : `Câu ${activeLineIndex - openingCount + 1} / ${dialogueCount}`}
+            </span>
+            <span className="yt-time-pill">
+              {formatTimeMmSs(activeLine.start)} – {formatTimeMmSs(activeLine.end)}
+            </span>
+          </>
+        ) : (
+          <span>{lesson.title}</span>
+        )}
+      </div>
+
+      {subtitleToggles}
+    </div>
+  );
+
+  const liveSubtitle = activeLine && (
+    <div className="yt-live-sub-body" key={activeLine.id}>
+      <div className="yt-ruby-words-row">
+        {activeLine.tokens.map((tok, tIdx) =>
+          tok.isWord ? (
+            <button
+              key={`${activeLine.id}-w-${tIdx}`}
+              type="button"
+              className="yt-word-chip"
+              onClick={() => handleWordLookup(tok)}
+              title={`Click để tra từ “${tok.text}” (${tok.pinyin})`}
+            >
+              {showPinyin && <span className="yt-word-pinyin">{tok.pinyin}</span>}
+              <span className="yt-word-hanzi" lang="zh-CN">
+                {tok.text}
+              </span>
+            </button>
+          ) : (
+            <span key={`${activeLine.id}-p-${tIdx}`} className="yt-word-punct">
+              {tok.text}
+            </span>
+          ),
+        )}
+      </div>
+
+      {showMeaning && activeLine.meaningVi && (
+        <p className="yt-live-meaning-vi">{activeLine.meaningVi}</p>
+      )}
+      {inOpening && lesson?.lines[openingCount] && (
+        <div className="yt-opening-label">
+          <span>Học từ qua nhạc mở đầu</span>
+          <button type="button" onClick={() => playSpecificSentence(openingCount, playMode === 'pause_each')}>
+            Đến câu 1 · {formatTimeMmSs(lesson.lines[openingCount].start)}
+          </button>
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <div className="yt-studio-wrap">
@@ -660,7 +870,13 @@ export default function YoutubeListeningStudio({
                   className="yt-url-input"
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
-                  placeholder="Dán link video YouTube tiếng Trung…"
+                  onPaste={(event) => {
+                    const id = extractYoutubeVideoId(event.clipboardData.getData('text/plain'));
+                    if (!id || isSubmittingCustomSub) return;
+                    event.preventDefault();
+                    void fetchYoutubeLesson(id);
+                  }}
+                  placeholder="Dán link YouTube có phụ đề tiếng Trung…"
                   aria-label="Link video YouTube"
                 />
                 {urlInput && (
@@ -674,29 +890,42 @@ export default function YoutubeListeningStudio({
                   </button>
                 )}
               </div>
-              <button type="submit" className="yt-url-submit" disabled={isLoading || !urlInput.trim()}>
+              <button type="submit" className="yt-url-submit" disabled={isLoading || isSubmittingCustomSub || !urlInput.trim()}>
                 <Icon name="headphones" size={16} />
-                {isLoading ? 'Đang trích xuất phụ đề…' : 'Bắt đầu luyện nghe'}
+                {isLoading ? 'Đang tải phụ đề…' : 'Bắt đầu luyện nghe'}
               </button>
             </form>
 
-            <div className="yt-presets-row">
-              <span className="yt-presets-label">Bài mẫu gợi ý:</span>
-              {YOUTUBE_LISTENING_PRESETS.map((preset) => {
-                const isCurrent = videoId === preset.videoId;
-                return (
-                  <button
-                    key={preset.videoId}
-                    type="button"
-                    className={`yt-preset-chip${isCurrent ? ' is-active' : ''}`}
-                    onClick={() => void fetchYoutubeLesson(preset.videoId)}
-                    disabled={isLoading}
-                  >
-                    <span lang="zh-CN">{preset.title}</span>
-                    <span className="yt-preset-badge">{preset.badge}</span>
-                  </button>
-                );
-              })}
+            <div className="yt-episodes">
+              <label htmlFor="yt-episode">
+                <strong lang="zh-CN">《熊熊乐园》</strong>
+                Mùa 1 · {YOUTUBE_LISTENING_PRESETS.length} tập
+              </label>
+              <select
+                id="yt-episode"
+                value={episodeIndex < 0 ? '' : videoId}
+                disabled={isSubmittingCustomSub}
+                onChange={event => void fetchYoutubeLesson(event.target.value)}
+              >
+                <option value="" disabled>Chọn tập để luyện nghe</option>
+                {YOUTUBE_LISTENING_PRESETS.map(preset => (
+                  <option key={preset.videoId} value={preset.videoId} lang="zh-CN">{preset.title}</option>
+                ))}
+              </select>
+              <button
+                type="button" className="yt-ctrl-btn"
+                disabled={!previousEpisode || isSubmittingCustomSub}
+                onClick={() => void fetchYoutubeLesson(previousEpisode.videoId)}
+              >
+                <Icon name="chevron-left" size={15} /> Tập trước
+              </button>
+              <button
+                type="button" className="yt-ctrl-btn"
+                disabled={!nextEpisode || isSubmittingCustomSub}
+                onClick={() => nextEpisode && void fetchYoutubeLesson(nextEpisode.videoId)}
+              >
+                Tập sau <Icon name="chevron-right" size={15} />
+              </button>
             </div>
 
             {recentVideos.length > 0 && (
@@ -708,7 +937,7 @@ export default function YoutubeListeningStudio({
                     type="button"
                     className={`yt-preset-chip${videoId === rv.videoId ? ' is-active' : ''}`}
                     onClick={() => void fetchYoutubeLesson(rv.videoId)}
-                    disabled={isLoading}
+                    disabled={isLoading || isSubmittingCustomSub}
                   >
                     <span>{rv.title}</span>
                   </button>
@@ -716,16 +945,31 @@ export default function YoutubeListeningStudio({
               </div>
             )}
 
+            {cacheStatus && (
+              <div className="yt-presets-label" role="status">{cacheMessages[cacheStatus]}</div>
+            )}
+
             {errorMsg && (
               <div className="yt-error-banner" role="alert">
                 <span>{errorMsg}</span>
               </div>
             )}
+          </section>
 
-            {needsCustomSub && (
-              <div className="yt-custom-sub-box">
-                <strong>Dán phụ đề chữ Hán hoặc nội dung file SRT / VTT cho video này:</strong>
+          {pendingVideo && (
+            <div className="yt-custom-sub-box">
+              <div className="yt-presets-row">
+                <span role="status">{isLoading ? 'Đang tải lại phụ đề…' : pendingVideo.reason}</span>
+                <button type="button" className="yt-ctrl-btn" disabled={isLoading || isSubmittingCustomSub}
+                  onClick={() => void fetchYoutubeLesson(pendingVideo.videoId, true)}>
+                  Thử tải lại phụ đề
+                </button>
+              </div>
+              <details>
+                <summary>Thêm phụ đề của bạn</summary>
+                <label htmlFor="yt-custom-sub">Lời thoại chữ Hán hoặc phụ đề SRT, VTT</label>
                 <textarea
+                  id="yt-custom-sub"
                   className="yt-custom-sub-textarea"
                   value={customSubText}
                   onChange={(e) => setCustomSubText(e.target.value)}
@@ -736,18 +980,44 @@ export default function YoutubeListeningStudio({
                     type="button"
                     className="yt-ctrl-btn is-primary"
                     onClick={() => void handleSubmitCustomSubtitles()}
-                    disabled={isSubmittingCustomSub || !customSubText.trim()}
+                    disabled={isLoading || isSubmittingCustomSub || !customSubText.trim()}
                   >
                     {isSubmittingCustomSub
                       ? 'Đang tạo Pinyin & Dịch nghĩa…'
-                      : 'Tạo phụ đề Hán – Pinyin – Việt tương tác'}
+                      : 'Tạo phụ đề cho video'}
                   </button>
                 </div>
-              </div>
-            )}
-          </section>
+              </details>
+            </div>
+          )}
 
-          {lesson && <div className="yt-main-grid">
+          {lesson && <div className={`yt-main-grid${focusMode ? ' is-focused' : ''}${stackedFocus ? ' is-stacked' : ''}`}>
+            {activeLine && <header className="yt-view-bar">
+              <h2 title={lesson.title}>{lesson.title}</h2>
+              {stackedFocus && wideScreen && subtitleToolbar}
+              {focusMode && wideScreen && (
+                <button
+                  type="button"
+                  className="yt-focus-btn yt-layout-btn"
+                  onClick={() => setSplitFocus(value => !value)}
+                  title={splitFocus ? 'Đặt phụ đề sát dưới video' : 'Đặt phụ đề bên cạnh video'}
+                >
+                  <Icon name={splitFocus ? 'layers' : 'panel-left'} size={17} />
+                  {splitFocus ? 'Một cột' : 'Chia đôi'}
+                </button>
+              )}
+              <button
+                ref={focusButtonRef}
+                type="button"
+                className="yt-focus-btn"
+                disabled={isLoading}
+                onClick={focusMode ? exitFocusMode : () => setFocusMode(true)}
+                title={focusMode ? 'Trở về bố cục thường (Esc)' : 'Xem video và phụ đề lớn trong cùng một khung'}
+              >
+                <Icon name={focusMode ? 'x' : 'target'} size={18} />
+                {focusMode ? 'Thoát tập trung' : 'Chế độ tập trung'}
+              </button>
+            </header>}
             <div className="yt-left-col">
               {/* Khung Video YouTube */}
               <div className="yt-video-card">
@@ -755,133 +1025,58 @@ export default function YoutubeListeningStudio({
                   <div ref={playerMountRef} className="yt-player-mount" />
                 </div>
               </div>
-
-              {/* Khung Phụ Đề Tương Tác Trực Tiếp Bên Dưới Video */}
-              <section className="yt-live-sub-card" aria-label="Phụ đề câu đang nghe">
-                <div className="yt-live-sub-topbar">
-                  <div className="yt-live-step-meta">
-                    {activeLine ? (
-                      <>
-                        <span>
-                          Câu {activeLine.index + 1} / {lesson.lines.length}
-                        </span>
-                        <span className="yt-time-pill">
-                          {formatTimeMmSs(activeLine.start)} – {formatTimeMmSs(activeLine.end)}
-                        </span>
-                      </>
-                    ) : (
-                      <span>{lesson.title}</span>
-                    )}
-                  </div>
-
-                  <div className="yt-sub-toggles" role="group" aria-label="Bật tắt hiển thị phụ đề">
-                    <button
-                      type="button"
-                      className={`yt-sub-toggle-btn${showHanzi ? ' is-on' : ''}`}
-                      onClick={() => setShowHanzi((v) => !v)}
-                    >
-                      {showHanzi ? '✓ Hán tự' : 'Ẩn Hán tự'}
-                    </button>
-                    <button
-                      type="button"
-                      className={`yt-sub-toggle-btn${showPinyin ? ' is-on' : ''}`}
-                      onClick={() => setShowPinyin((v) => !v)}
-                    >
-                      {showPinyin ? '✓ Pinyin' : 'Ẩn Pinyin'}
-                    </button>
-                    <button
-                      type="button"
-                      className={`yt-sub-toggle-btn${showMeaning ? ' is-on' : ''}`}
-                      onClick={() => setShowMeaning((v) => !v)}
-                    >
-                      {showMeaning ? '✓ Nghĩa Việt' : 'Ẩn nghĩa'}
-                    </button>
-                  </div>
+              {playerFailed && (
+                <div className="yt-error-banner" role="alert">
+                  YouTube chưa phát được video này.
+                  <button type="button" className="yt-ctrl-btn" onClick={() => {
+                    setPlayerFailed(false);
+                    setPlayerAttempt(attempt => attempt + 1);
+                  }}>
+                    Thử tải lại video
+                  </button>
+                  <a href={`https://www.youtube.com/watch?v=${lesson.videoId}&t=${Math.floor(activeLine?.start ?? 0)}s`}
+                    target="_blank" rel="noopener noreferrer">
+                    Mở trên YouTube tại {formatTimeMmSs(activeLine?.start ?? 0)}
+                  </a>
                 </div>
+              )}
 
-                <div className="yt-live-sub-body">
-                  {activeLine ? (
-                    <>
-                      {showHanzi || showPinyin ? (
-                        <div className="yt-ruby-words-row">
-                          {activeLine.tokens.map((tok, tIdx) =>
-                            tok.isWord ? (
-                              <button
-                                key={`${activeLine.id}-w-${tIdx}`}
-                                type="button"
-                                className="yt-word-chip"
-                                onClick={() => handleWordLookup(tok)}
-                                title={`Click để tra từ “${tok.text}” (${tok.pinyin})`}
-                              >
-                                {showPinyin && <span className="yt-word-pinyin">{tok.pinyin}</span>}
-                                {showHanzi ? (
-                                  <span className="yt-word-hanzi" lang="zh-CN">
-                                    {tok.text}
-                                  </span>
-                                ) : (
-                                  <span className="yt-word-hanzi">••</span>
-                                )}
-                              </button>
-                            ) : (
-                              <span key={`${activeLine.id}-p-${tIdx}`} className="yt-word-punct">
-                                {tok.text}
-                              </span>
-                            ),
-                          )}
-                        </div>
-                      ) : (
-                        <button
-                          type="button"
-                          className="yt-masked-pill"
-                          onClick={() => {
-                            setShowHanzi(true);
-                            setShowPinyin(true);
-                          }}
-                        >
-                          👁 Đang ẩn chữ để luyện nghe phản xạ — Bấm để mở đáp án
-                        </button>
-                      )}
+              {activeLine && !inlineSubtitle && <section className="yt-live-sub-card" aria-label="Phụ đề câu đang nghe">
+                {!stackedFocus && subtitleToolbar}
+                {liveSubtitle}
+                {stackedFocus && !wideScreen && subtitleToolbar}
 
-                      {showMeaning && activeLine.meaningVi && (
-                        <p className="yt-live-meaning-vi">{activeLine.meaningVi}</p>
-                      )}
-                    </>
-                  ) : (
-                    <p className="yt-click-lookup-hint">
-                      Dán link một video tiếng Trung có phụ đề CC hoặc dán lời thoại vào khung trên để bắt đầu luyện nghe từng câu.
-                    </p>
-                  )}
-                </div>
-
-                <p className="yt-click-lookup-hint">
+                {focusMode && !stackedFocus && (
+                  <p className="yt-click-lookup-hint">Chạm vào từ để tra nghĩa và nghe phát âm.</p>
+                )}
+                {!focusMode && <p className="yt-click-lookup-hint">
                   💡 <strong>Click trực tiếp vào bất kỳ từ tiếng Trung nào</strong> để tạm dừng video và mở từ điển nghĩa Việt + phát âm ngay tại chỗ.
-                </p>
-              </section>
+                </p>}
+              </section>}
 
               {/* Bảng Điều Khiển Nghe Từng Câu & Chỉnh Tốc Độ (Rất chậm / Chậm / Bình thường / Nhanh) */}
               <section className="yt-controls-card" aria-label="Điều khiển câu và tốc độ phát">
                 <div className="yt-transport-row">
-                  <button
+                  {activeLine && <button
                     type="button"
                     className="yt-ctrl-btn"
-                    disabled={lesson.lines.length === 0 || activeLineIndex <= 0}
+                    disabled={activeLineIndex <= 0}
                     onClick={() => playSpecificSentence(Math.max(0, activeLineIndex - 1), playMode === 'pause_each')}
                     title="Phím tắt: Mũi tên trái (←)"
                   >
                     <Icon name="chevron-left" size={15} />
-                    Câu trước
-                  </button>
+                    <span>{inOpening ? 'Từ trước' : 'Câu trước'}</span>
+                  </button>}
 
-                  <button
+                  {activeLine && <button
                     type="button"
                     className="yt-ctrl-btn"
-                    disabled={!activeLine}
                     onClick={() => playSpecificSentence(activeLineIndex, true)}
                     title="Nghe trọn vẹn đúng 1 câu hiện tại rồi dừng (Phím tắt: R)"
                   >
                     <Icon name="rotate" size={14} />
-                    Nghe từng câu này
-                  </button>
+                    {focusMode ? 'Nghe lại' : inOpening ? 'Nghe lại đoạn nhạc' : 'Nghe từng câu này'}
+                  </button>}
 
                   <button
                     type="button"
@@ -894,10 +1089,10 @@ export default function YoutubeListeningStudio({
                     {isPlaying ? 'Tạm dừng' : 'Phát video'}
                   </button>
 
-                  <button
+                  {activeLine && <button
                     type="button"
                     className="yt-ctrl-btn"
-                    disabled={lesson.lines.length === 0 || activeLineIndex >= lesson.lines.length - 1}
+                    disabled={activeLineIndex >= lesson.lines.length - 1}
                     onClick={() =>
                       playSpecificSentence(
                         Math.min(lesson.lines.length - 1, activeLineIndex + 1),
@@ -906,13 +1101,13 @@ export default function YoutubeListeningStudio({
                     }
                     title="Phím tắt: Mũi tên phải (→)"
                   >
-                    Câu tiếp
+                    <span>{inOpening && activeLineIndex + 1 < openingCount ? 'Từ tiếp' : 'Câu tiếp'}</span>
                     <Icon name="chevron-right" size={15} />
-                  </button>
+                  </button>}
                 </div>
 
                 <div className="yt-speed-mode-row">
-                  <div className="yt-pill-group" role="group" aria-label="Chế độ phát câu">
+                  {activeLine && <div className="yt-pill-group" role="group" aria-label="Chế độ phát câu">
                     <span className="yt-group-label">Chế độ:</span>
                     <button
                       type="button"
@@ -951,9 +1146,9 @@ export default function YoutubeListeningStudio({
                       }}
                       title="Lặp đi lặp lại câu hiện tại để luyện nghe sâu & nhại lại (Shadowing)"
                     >
-                      🔁 Lặp câu
+                      {focusMode ? 'Lặp câu' : '🔁 Lặp câu'}
                     </button>
-                  </div>
+                  </div>}
 
                   <div className="yt-pill-group" role="group" aria-label="Tốc độ nghe">
                     <span className="yt-group-label">Tốc độ:</span>
@@ -965,7 +1160,7 @@ export default function YoutubeListeningStudio({
                         onClick={() => handleChangeSpeed(r.value)}
                         title={`Nghe ở tốc độ ${r.desc} (${r.label})`}
                       >
-                        {r.desc} ({r.label})
+                        {focusMode ? r.label : `${r.desc} (${r.label})`}
                       </button>
                     ))}
                   </div>
@@ -973,25 +1168,31 @@ export default function YoutubeListeningStudio({
               </section>
             </div>
 
-            {/* Cột Phải: Danh sách toàn bộ các câu (Sub Hán tự + Pinyin + Nghĩa Việt, bấm nghe từng câu) */}
-            <aside className="yt-transcript-card" aria-label="Danh sách lời thoại từng câu">
+
+
+            {activeLine && <aside className="yt-transcript-card" aria-label="Danh sách lời thoại từng câu">
               <header className="yt-transcript-header">
                 <div>
-                  <h3 className="yt-transcript-title">Lời thoại theo từng câu ({lesson.lines.length})</h3>
+                  <h3 className="yt-transcript-title">
+                    {openingCount ? `${openingCount} từ mở đầu · ${dialogueCount} câu thoại` : `Lời thoại theo từng câu (${dialogueCount})`}
+                  </h3>
                   <span className="yt-transcript-sub">{lesson.channelTitle}</span>
                 </div>
                 <button
                   type="button"
                   className={`yt-sub-toggle-btn${autoScroll ? ' is-on' : ''}`}
+                  aria-pressed={autoScroll}
                   onClick={() => setAutoScroll((v) => !v)}
                 >
                   {autoScroll ? '✓ Tự cuộn' : 'Tắt cuộn'}
                 </button>
+                {inlineSubtitle && subtitleToggles}
               </header>
 
-              <ul ref={transcriptListRef} className="yt-transcript-list">
+              <ul ref={transcriptListRef} className="yt-transcript-list" data-follow={autoScroll}>
                 {lesson.lines.map((line, idx) => {
                   const isCurrent = idx === activeLineIndex;
+                  const isOpeningWord = idx < openingCount;
                   const isLoopingThis = loopLineIndex === idx || (playMode === 'loop_one' && isCurrent);
                   return (
                     <li
@@ -1001,17 +1202,18 @@ export default function YoutubeListeningStudio({
                         else itemRefs.current.delete(idx);
                       }}
                       className={`yt-sentence-item${isCurrent ? ' is-active' : ''}`}
+                      aria-current={isCurrent ? 'step' : undefined}
                     >
                       <div className="yt-sentence-top">
                         <button
                           type="button"
                           className="yt-sentence-play-btn"
                           onClick={() => playSpecificSentence(idx, true)}
-                          title="Bấm để nghe trọn vẹn câu này trên video"
+                          title={isOpeningWord ? 'Nghe đoạn nhạc luyện từ này' : 'Bấm để nghe trọn vẹn câu này trên video'}
                         >
                           <Icon name="play" size={11} />
                           <span>
-                            #{idx + 1} · {formatTimeMmSs(line.start)}
+                            {isOpeningWord ? `♫ Từ ${idx + 1}` : `#${idx - openingCount + 1}`} · {formatTimeMmSs(line.start)}
                           </span>
                         </button>
 
@@ -1044,35 +1246,37 @@ export default function YoutubeListeningStudio({
                         </div>
                       </div>
 
-                      {showHanzi && (
-                        <div className="yt-sentence-hanzi-line">
-                          {line.tokens.map((tok, tIdx) =>
-                            tok.isWord ? (
-                              <button
-                                key={`${line.id}-tw-${tIdx}`}
-                                type="button"
-                                className="yt-inline-word"
-                                onClick={() => handleWordLookup(tok)}
-                                title={`Tra từ “${tok.text}” (${tok.pinyin})`}
-                              >
-                                {tok.text}
-                              </button>
-                            ) : (
-                              <span key={`${line.id}-tp-${tIdx}`} className="yt-inline-punct">
-                                {tok.text}
-                              </span>
-                            ),
-                          )}
-                        </div>
-                      )}
+                      {isCurrent && inlineSubtitle ? liveSubtitle : (
+                        <>
+                          <div className="yt-sentence-hanzi-line">
+                            {line.tokens.map((tok, tIdx) =>
+                              tok.isWord ? (
+                                <button
+                                  key={`${line.id}-tw-${tIdx}`}
+                                  type="button"
+                                  className="yt-inline-word"
+                                  onClick={() => handleWordLookup(tok)}
+                                  title={`Tra từ “${tok.text}” (${tok.pinyin})`}
+                                >
+                                  {tok.text}
+                                </button>
+                              ) : (
+                                <span key={`${line.id}-tp-${tIdx}`} className="yt-inline-punct">
+                                  {tok.text}
+                                </span>
+                              ),
+                            )}
+                          </div>
 
-                      {showPinyin && <p className="yt-sentence-pinyin">{line.pinyin}</p>}
-                      {showMeaning && line.meaningVi && <p className="yt-sentence-vi">{line.meaningVi}</p>}
+                          {showPinyin && <p className="yt-sentence-pinyin">{line.pinyin}</p>}
+                          {showMeaning && line.meaningVi && <p className="yt-sentence-vi">{line.meaningVi}</p>}
+                        </>
+                      )}
                     </li>
                   );
                 })}
               </ul>
-            </aside>
+            </aside>}
           </div>}
         </>
       )}

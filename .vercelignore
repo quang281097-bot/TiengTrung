@@ -1,9 +1,11 @@
 node_modules
+.dictionary-cache
 .next
 .next-dev
 out
 database
-scripts
+scripts/*
+!scripts/dictionary-scan.cjs
 src/Image
 artifacts-*.png
 DESIGN-CODE-RULES.md

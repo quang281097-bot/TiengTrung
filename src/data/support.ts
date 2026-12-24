@@ -12,6 +12,8 @@ export function isFeedbackCategory(value: unknown): value is FeedbackCategory {
 }
 
 export const supportMessageLimit = 2000;
+export const screenshotLimit = 512 * 1024;
+export const feedbackInvitation = 'Sản phẩm đang trong quá trình hoàn thiện, rất mong nhận được góp ý của mọi người.';
 
 export type SupportMessage = {
   id: string;

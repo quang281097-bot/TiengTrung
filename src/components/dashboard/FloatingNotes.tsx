@@ -127,7 +127,6 @@ export default function FloatingNotes({ sessionId, isOpen, onToggle }: Props) {
         onClick={onToggle}
       >
         <Icon name={isOpen ? 'x' : 'pen'} size={22} />
-        {!isOpen && <span>Ghi chú</span>}
         {!isOpen && count !== null && count > 0 && <b className={styles.count}>{count > 99 ? '99+' : count}</b>}
       </button>
     </>

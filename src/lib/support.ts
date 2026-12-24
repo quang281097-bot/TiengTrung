@@ -1,6 +1,6 @@
 import type { Pool } from 'pg';
 
-import { isFeedbackCategory, supportMessageLimit } from '../data/support';
+import { isFeedbackCategory, screenshotLimit, supportMessageLimit } from '../data/support';
 import type { FeedbackCategory, SupportMessage } from '../data/support';
 
 const listSize = 20;
@@ -22,17 +22,56 @@ export function parseSupportMessage(body: unknown) {
   return { message, requestId };
 }
 
+export function parseScreenshot(value: unknown) {
+  if (typeof value !== 'string' || !value.startsWith('data:image/jpeg;base64,')) return null;
+  const encoded = value.slice(23);
+  if (encoded.length > Math.ceil(screenshotLimit / 3) * 4) return null;
+  const bytes = Buffer.from(encoded, 'base64');
+  if (bytes.length > screenshotLimit || bytes.length < 32 || bytes.toString('base64') !== encoded
+    || bytes.readUIntBE(0, 3) !== 0xffd8ff || bytes.readUInt16BE(bytes.length - 2) !== 0xffd9) return null;
+  return bytes;
+}
+
 export async function addFeedback(
   pool: Pool,
-  userId: string,
-  feedback: { category: FeedbackCategory; rating: number | null; message: string; page: string | null; requestId: string },
+  userId: string | null,
+  feedback: {
+    category: FeedbackCategory; rating: number | null; message: string; page: string | null; requestId: string;
+    screenshot: Buffer | null; guestKey: string | null;
+  },
 ) {
-  await pool.query(
-    `INSERT INTO phan_hoi (user_id, category, rating, message, page, request_id)
-     VALUES ($1, $2, $3, $4, $5, $6)
-     ON CONFLICT (user_id, request_id) DO NOTHING`,
-    [userId, feedback.category, feedback.rating, feedback.message, feedback.page, feedback.requestId],
-  );
+  const db = await pool.connect();
+  try {
+    await db.query('BEGIN');
+    if (feedback.guestKey) {
+      // Serialize anonymous requests from the same address, including concurrent retries.
+      await db.query('SELECT pg_advisory_xact_lock(hashtext($1))', [feedback.guestKey]);
+      const limit = await db.query(
+        `SELECT 1 FROM phan_hoi WHERE guest_key = $1 AND request_id <> $2
+           AND created_at > now() - interval '10 minutes' OFFSET 4 LIMIT 1`,
+        [feedback.guestKey, feedback.requestId],
+      );
+      if (limit.rowCount) {
+        await db.query('ROLLBACK');
+        return 'limited';
+      }
+    }
+    const result = await db.query(
+      `WITH saved AS (
+         INSERT INTO phan_hoi (user_id, category, rating, message, page, request_id, screenshot, guest_key)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT DO NOTHING RETURNING id
+       ) SELECT pg_notify('dodo_support', 'feedback') FROM saved`,
+      [userId, feedback.category, feedback.rating, feedback.message, feedback.page, feedback.requestId,
+        feedback.screenshot, feedback.guestKey],
+    );
+    await db.query('COMMIT');
+    return result.rowCount ? 'saved' : 'duplicate';
+  } catch (error) {
+    await db.query('ROLLBACK');
+    throw error;
+  } finally {
+    db.release();
+  }
 }
 
 export async function listSupportMessages(pool: Pool, userId: string, before: string | null) {
@@ -52,19 +91,32 @@ export async function addSupportMessage(
   role: SupportMessage['role'],
   input: { requestId: string; message: string },
 ) {
-  const result = await pool.query(
-    `INSERT INTO tin_nhan_ho_tro (user_id, sender_role, request_id, message)
+  const result = await pool.query<{ id: string }>(
+    `WITH saved AS (
+     INSERT INTO tin_nhan_ho_tro (user_id, sender_role, request_id, message)
      SELECT $1::uuid, $2::text, $3::uuid, $4::text
      WHERE $2 = 'learner' OR EXISTS (SELECT 1 FROM tin_nhan_ho_tro WHERE user_id = $1)
-     ON CONFLICT (user_id, request_id) DO NOTHING`,
+     ON CONFLICT (user_id, request_id) DO NOTHING RETURNING id, user_id
+     ) SELECT id::text, pg_notify('dodo_support', user_id::text) FROM saved`,
     [userId, role, input.requestId, input.message],
   );
-  if (result.rowCount === 1 || role === 'learner') return true;
+  if (result.rowCount) return { id: result.rows[0].id };
+  if (role === 'learner') return { id: null };
   const replay = await pool.query(
     'SELECT 1 FROM tin_nhan_ho_tro WHERE user_id = $1 AND request_id = $2 AND sender_role = $3',
     [userId, input.requestId, role],
   );
-  return replay.rowCount === 1;
+  return replay.rowCount ? { id: null } : null;
+}
+
+export async function readSupportMessages(pool: Pool, userId: string, reader: SupportMessage['role'], through: string) {
+  await pool.query(
+    `WITH seen AS (
+       UPDATE tin_nhan_ho_tro SET read_at = now()
+       WHERE user_id = $1 AND sender_role <> $2 AND read_at IS NULL AND id <= $3 RETURNING user_id
+     ) SELECT pg_notify('dodo_support', 'read:' || user_id::text) FROM seen LIMIT 1`,
+    [userId, reader, through],
+  );
 }
 
 export async function getFeedbackDashboard(pool: Pool, category: FeedbackCategory | null, before: string | null) {
@@ -77,10 +129,11 @@ export async function getFeedbackDashboard(pool: Pool, category: FeedbackCategor
     ),
     pool.query<{
       id: string; category: FeedbackCategory; rating: number | null; message: string;
-      page: string | null; createdAt: Date; name: string | null;
+      page: string | null; createdAt: Date; name: string | null; resolved: boolean; hasScreenshot: boolean;
     }>(
       `SELECT f.id::text AS id, f.category, f.rating, f.message, f.page,
-              f.created_at AS "createdAt", u.display_name AS name
+              f.created_at AS "createdAt", u.display_name AS name, f.resolved_at IS NOT NULL AS resolved,
+              f.screenshot IS NOT NULL AS "hasScreenshot"
        FROM phan_hoi f LEFT JOIN nguoi_dung u ON u.id = f.user_id
        WHERE ($1::text IS NULL OR f.category = $1) AND ($2::bigint IS NULL OR f.id < $2)
        ORDER BY f.id DESC LIMIT $3`,
@@ -102,11 +155,13 @@ export async function getFeedbackDashboard(pool: Pool, category: FeedbackCategor
 export async function listSupportConversations(pool: Pool, before: string | null) {
   const { rows } = await pool.query<{
     id: string; userId: string; name: string; email: string;
-    role: SupportMessage['role']; preview: string; createdAt: Date;
+    role: SupportMessage['role']; preview: string; createdAt: Date; unread: number;
   }>(
     `SELECT last_message.id::text AS id, u.id AS "userId", u.display_name AS name, u.email,
             last_message.sender_role AS role, left(last_message.message, 140) AS preview,
-            last_message.created_at AS "createdAt"
+            last_message.created_at AS "createdAt",
+            (SELECT count(*)::int FROM tin_nhan_ho_tro m WHERE m.user_id = u.id
+             AND m.sender_role = 'learner' AND m.read_at IS NULL) AS unread
      FROM (
        SELECT DISTINCT ON (user_id) id, user_id, sender_role, message, created_at
        FROM tin_nhan_ho_tro ORDER BY user_id, id DESC

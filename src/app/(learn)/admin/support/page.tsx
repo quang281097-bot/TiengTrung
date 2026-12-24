@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 import SupportChat from '../../../../components/support/SupportChat';
+import { LiveInbox, ResolveFeedback } from '../../../../components/support/AdminSupportTools';
 import styles from '../../../../components/support/Support.module.css';
 import Icon from '../../../../components/ui/Icon';
 import { feedbackCategories, formatSupportDate, isFeedbackCategory } from '../../../../data/support';
@@ -43,19 +44,30 @@ export default async function AdminSupportPage({ searchParams }: {
     if (!pool) throw new Error('PostgreSQL chưa được cấu hình.');
     if (!chat) {
       content = <FeedbackDashboard data={await getFeedbackDashboard(pool, category, cursor)} category={category} older={!!cursor} />;
-    } else if (typeof searchParams.user === 'string') {
-      const userId = searchParams.user;
-      const contact = userIdPattern.test(userId) ? await findSupportConversation(pool, userId) : null;
+    } else {
+      const userId = typeof searchParams.user === 'string' ? searchParams.user.toLowerCase() : null;
+      const inbox = await listSupportConversations(pool, cursor);
+      const contact = inbox.entries.find(item => item.userId === userId)
+        ?? (userId && userIdPattern.test(userId) ? await findSupportConversation(pool, userId) : null);
+      const inboxPath = cursor ? `${chatPath}&before=${cursor}` : chatPath;
       content = (
-        <div className={styles.thread}>
-          <Link href={chatPath} className={styles.backLink}><Icon name="arrow-left" size={16} /> Hộp thư hỗ trợ</Link>
-          {contact ? <SupportChat key={userId} userId={userId} contactName={contact.name} /> : (
-            <p className={styles.error}>Không tìm thấy cuộc trò chuyện.</p>
+        <div className={styles.mailbox} data-selected={userId !== null}>
+          <ChatInbox data={inbox} inboxPath={inboxPath} userId={userId} />
+          {userId !== null ? (
+            <div className={styles.thread}>
+              <Link href={inboxPath} className={styles.backLink}><Icon name="arrow-left" size={16} /> Hộp thư hỗ trợ</Link>
+              {contact ? <SupportChat key={userId} userId={userId} contactName={contact.name} /> : (
+                <p className={styles.error}>Không tìm thấy cuộc trò chuyện.</p>
+              )}
+            </div>
+          ) : (
+            <div className={`lx-card ${styles.noSelection}`}>
+              <span className={styles.panelIcon}><Icon name="chat" size={24} /></span>
+              {inbox.entries.length ? 'Chọn một cuộc trò chuyện để xem và trả lời.' : 'Chưa có tin nhắn.'}
+            </div>
           )}
         </div>
       );
-    } else {
-      content = <ChatInbox data={await listSupportConversations(pool, cursor)} older={!!cursor} />;
     }
   } catch (error) {
     console.error('[support] Không tải được dữ liệu quản trị:', error);
@@ -68,7 +80,7 @@ export default async function AdminSupportPage({ searchParams }: {
   }
 
   return (
-    <div className={styles.page}>
+    <div className={chat ? styles.chatPage : styles.page}>
       <header className={styles.heading}><h1>Quản lý hỗ trợ</h1></header>
       <nav className={styles.tabs} aria-label="Quản lý hỗ trợ">
         <Link href={supportPath} aria-current={chat ? undefined : 'page'}>
@@ -92,6 +104,7 @@ function FeedbackDashboard({ data, category, older }: {
   return (
     <>
       <dl className={styles.stats} aria-label="Tổng quan góp ý">
+        <LiveInbox view="feedback" />
         <div><dt>Tổng góp ý</dt><dd>{number.format(summary.total)}</dd></div>
         <div><dt>Trong 7 ngày qua</dt><dd>{number.format(summary.recent)}</dd></div>
         <div>
@@ -123,6 +136,12 @@ function FeedbackDashboard({ data, category, older }: {
                 </p>
                 <p className={styles.entryBody}>{item.message}</p>
                 {item.page && <p className={styles.context}>Trang liên quan <code>{item.page}</code></p>}
+                {item.hasScreenshot && (
+                  <a href={`/api/support/feedback?image=${item.id}`} target="_blank" rel="noreferrer" className={styles.backLink}>
+                    Xem ảnh đính kèm <Icon name="external" size={14} />
+                  </a>
+                )}
+                <ResolveFeedback id={item.id} resolved={item.resolved} />
               </li>
             ))}
           </ul>
@@ -133,18 +152,26 @@ function FeedbackDashboard({ data, category, older }: {
   );
 }
 
-function ChatInbox({ data, older }: { data: Awaited<ReturnType<typeof listSupportConversations>>; older: boolean }) {
+function ChatInbox({ data, inboxPath, userId }: {
+  data: Awaited<ReturnType<typeof listSupportConversations>>;
+  inboxPath: string;
+  userId: string | null;
+}) {
   return (
-    <section className={`lx-card ${styles.panel}`} aria-labelledby="conversations">
+    <section className={`lx-card ${styles.panel} ${styles.inboxPanel}`} aria-labelledby="conversations">
+      <LiveInbox view="chat" />
       <header className={styles.inboxHeader}>
         <h2 id="conversations">Cuộc trò chuyện</h2>
-        <a className={styles.backLink} href={chatPath}><Icon name="rotate" size={16} /> Làm mới</a>
+        <a className={styles.backLink} href={userId ? `${inboxPath}&user=${encodeURIComponent(userId)}` : inboxPath}>
+          <Icon name="rotate" size={16} /> Làm mới
+        </a>
       </header>
       {data.entries.length ? (
         <ul className={styles.inbox}>
           {data.entries.map(item => (
             <li key={item.userId}>
-              <Link href={`${chatPath}&user=${item.userId}`} prefetch={false}>
+              <Link href={`${inboxPath}&user=${item.userId}`} prefetch={false}
+                aria-current={item.userId === userId ? 'page' : undefined}>
                 <div className={styles.entryHeader}>
                   <strong>{item.name}</strong>
                   <time dateTime={item.createdAt.toISOString()}>{formatSupportDate(item.createdAt)}</time>
@@ -154,12 +181,13 @@ function ChatInbox({ data, older }: { data: Awaited<ReturnType<typeof listSuppor
                   {item.role === 'admin' ? 'DoDo: ' : ''}{item.preview}
                 </span>
                 {item.role === 'learner' && <span className={styles.waiting}>Chờ phản hồi</span>}
+                {item.unread > 0 && <span className={styles.waiting}>{item.unread} chưa đọc</span>}
               </Link>
             </li>
           ))}
         </ul>
       ) : <p className={styles.empty}>Chưa có cuộc trò chuyện trong hộp thư.</p>}
-      <ListNavigation newest={older ? chatPath : null} older={data.next ? `${chatPath}&before=${data.next}` : null} />
+      <ListNavigation newest={inboxPath !== chatPath ? chatPath : null} older={data.next ? `${chatPath}&before=${data.next}` : null} />
     </section>
   );
 }

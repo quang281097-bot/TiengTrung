@@ -5,6 +5,8 @@ import { pinyin as toPinyin } from 'pinyin-pro';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { toRuby } from '../../lib/chineseText';
+import type { DictionaryWord } from '../../lib/dictionary';
+import DictionaryDetails from '../vocabulary/DictionaryDetails';
 import { describeComparison, getToneTargets } from '../../lib/pronunciation';
 import { usePronunciationRecording } from '../../lib/usePronunciationRecording';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
@@ -26,14 +28,6 @@ type GridType = 'mizige' | 'tianzige' | 'fangge';
 
 type HanziStrokeData = {
   strokes: string[];
-};
-
-type DictionaryLookupWord = {
-  id: number;
-  hanzi: string;
-  pinyin: string;
-  hskLevel: number | null;
-  meanings: { meaningVi: string; partOfSpeech: string }[];
 };
 
 const REVIEW_MODES: { id: ReviewMode; label: string; icon: IconName }[] = [
@@ -425,7 +419,7 @@ export default function ReviewNotebookHub({
   const [deletingDeckId, setDeletingDeckId] = useState<string | null>(null);
   const [addWordError, setAddWordError] = useState('');
   const [dictionaryQuery, setDictionaryQuery] = useState('');
-  const [dictionaryResults, setDictionaryResults] = useState<DictionaryLookupWord[]>([]);
+  const [dictionaryResults, setDictionaryResults] = useState<DictionaryWord[]>([]);
   const [hasSearchedDictionary, setHasSearchedDictionary] = useState(false);
   const [isSearchingDictionary, setIsSearchingDictionary] = useState(false);
   const [isAttachingDictionaryWord, setIsAttachingDictionaryWord] = useState<number | null>(null);
@@ -1218,8 +1212,19 @@ export default function ReviewNotebookHub({
     }
   };
 
-  const handleAttachDictionaryWord = async (word: DictionaryLookupWord) => {
+  const handleAttachDictionaryWord = async (word: DictionaryWord) => {
     if (currentDeck?.kind !== 'custom') return;
+    if (word.id < 1 || word.automatic || !word.meanings.length) {
+      setNewWordForm({
+        hanzi: word.hanzi, pinyin: word.pinyin, meaningVi: word.meanings[0]?.meaningVi ?? '',
+        exHanzi: '', exPinyin: '', exVi: '',
+      });
+      setIsWordPinyinEdited(true);
+      setDictionaryResults([]);
+      setHasSearchedDictionary(false);
+      setAddWordError('');
+      return;
+    }
     setIsAttachingDictionaryWord(word.id);
     setAddWordError('');
     try {
@@ -2765,7 +2770,8 @@ export default function ReviewNotebookHub({
                           <div>
                             <strong>{word.hanzi}</strong>
                             <span>{word.pinyin}</span>
-                            <small>{word.meanings[0]?.meaningVi || 'Chưa có nghĩa'}</small>
+                            <small>{word.meanings[0]?.meaningVi || 'Chưa có nghĩa tiếng Việt'}</small>
+                            <DictionaryDetails word={word} />
                           </div>
                           <button
                             type="button"
@@ -2773,7 +2779,8 @@ export default function ReviewNotebookHub({
                             onClick={() => void handleAttachDictionaryWord(word)}
                             disabled={isAttachingDictionaryWord === word.id}
                           >
-                            {isAttachingDictionaryWord === word.id ? 'Đang thêm...' : 'Thêm'}
+                            {isAttachingDictionaryWord === word.id ? 'Đang thêm...' :
+                              word.id > 0 && !word.automatic && word.meanings.length ? 'Thêm' : 'Điền thông tin'}
                           </button>
                         </div>
                       ))}

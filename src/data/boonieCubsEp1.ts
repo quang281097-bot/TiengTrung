@@ -5,6 +5,22 @@ export type CuratedYoutubeCue = {
   meaningVi: string;
 };
 
+// Khoảng luyện từ trong phần mở đầu. Mỗi thẻ kéo dài đến thẻ kế tiếp
+// hoặc đến câu thoại đầu tiên. Hai thẻ ngoài cùng giới thiệu nhạc và tên phim.
+export const BOONIE_CUBS_EP1_OPENING = [
+  { start: 0, hanzi: '片头曲', pinyin: 'piàntóuqǔ', meaningVi: 'Bài hát mở đầu phim' },
+  { start: 11, hanzi: '森林', pinyin: 'sēnlín', meaningVi: 'Rừng, khu rừng' },
+  { start: 20, hanzi: '梦', pinyin: 'mèng', meaningVi: 'Giấc mơ, ước mơ' },
+  { start: 27, hanzi: '出发', pinyin: 'chūfā', meaningVi: 'Xuất phát, lên đường' },
+  { start: 32, hanzi: '世界', pinyin: 'shìjiè', meaningVi: 'Thế giới' },
+  { start: 39, hanzi: '害怕', pinyin: 'hàipà', meaningVi: 'Sợ, sợ hãi' },
+  { start: 48, hanzi: '想法', pinyin: 'xiǎngfǎ', meaningVi: 'Ý nghĩ, ý tưởng' },
+  { start: 54, hanzi: '想家', pinyin: 'xiǎng jiā', meaningVi: 'Nhớ nhà' },
+  { start: 61, hanzi: '太阳花', pinyin: 'tàiyánghuā', meaningVi: 'Hoa mặt trời' },
+  { start: 66, hanzi: '星星', pinyin: 'xīngxing', meaningVi: 'Ngôi sao' },
+  { start: 75, hanzi: '乐园', pinyin: 'lèyuán', meaningVi: 'Khu vui chơi, chốn vui vẻ' },
+];
+
 export const BOONIE_CUBS_EP1 = {
   videoId: 'qrfaldToEag',
   title: '《熊熊乐园》第1集：发现新世界',

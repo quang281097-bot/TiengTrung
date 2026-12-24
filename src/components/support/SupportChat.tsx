@@ -6,8 +6,12 @@ import { formatSupportDate, supportMessageLimit, type SupportHistory } from '../
 import Icon from '../ui/Icon';
 import styles from './Support.module.css';
 import { useSupportSubmit } from './useSupportSubmit';
+import { refreshSupport, supportChange, useSupportStatus } from './SupportProvider';
 
-export default function SupportChat({ userId, contactName = 'Đội ngũ DoDo' }: { userId?: string; contactName?: string }) {
+export default function SupportChat({ userId, contactName = 'Đội ngũ DoDo', active = true, compact }: {
+  userId?: string; contactName?: string; active?: boolean; compact?: boolean;
+}) {
+  const { online } = useSupportStatus();
   const url = userId ? `/api/support/chat?user=${encodeURIComponent(userId)}` : '/api/support/chat';
   const { send, pending, error } = useSupportSubmit(url, 'Chưa gửi được tin nhắn. Vui lòng thử lại.');
   const [history, setHistory] = useState<SupportHistory | null>(null);
@@ -17,12 +21,17 @@ export default function SupportChat({ userId, contactName = 'Đội ngũ DoDo' }
   const [refresh, setRefresh] = useState(0);
   const list = useRef<HTMLDivElement>(null);
   const followLatest = useRef(true);
+  const lastSeen = useRef<string>();
+  const end = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!active) return;
     const controller = new AbortController();
     let activeRequest = false;
+    let queued = false;
     async function load() {
-      if (activeRequest || document.hidden) return;
+      if (document.hidden || controller.signal.aborted) return;
+      if (activeRequest) { queued = true; return; }
       activeRequest = true;
       try {
         const latest = await readHistory(url, controller.signal);
@@ -45,21 +54,70 @@ export default function SupportChat({ userId, contactName = 'Đội ngũ DoDo' }
         if (!controller.signal.aborted) setLoadError((failure as Error).message);
       } finally {
         activeRequest = false;
+        if (queued) {
+          queued = false;
+          void load();
+        }
       }
     }
+    function update(event: Event) {
+      if (['chat', 'ready'].includes((event as CustomEvent).detail)) void load();
+    }
     void load();
-    const timer = window.setInterval(load, 8000);
-    document.addEventListener('visibilitychange', load);
+    window.addEventListener(supportChange, update);
     return () => {
       controller.abort();
-      window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', load);
+      window.removeEventListener(supportChange, update);
     };
-  }, [url, refresh]);
+  }, [url, refresh, active]);
 
   useLayoutEffect(() => {
-    if (followLatest.current && list.current) list.current.scrollTop = list.current.scrollHeight;
-  }, [history]);
+    if (active && followLatest.current && list.current) list.current.scrollTop = list.current.scrollHeight;
+  }, [history, active]);
+
+  useEffect(() => {
+    const box = list.current;
+    if (!active || !box) return;
+    const resize = new ResizeObserver(() => {
+      if (followLatest.current) box.scrollTop = box.scrollHeight;
+    });
+    resize.observe(box);
+    return () => resize.disconnect();
+  }, [active]);
+
+  const latest = history?.messages.at(-1)?.id;
+  useEffect(() => {
+    if (!active || !latest || !end.current || latest === lastSeen.current) return;
+    let visible = false;
+    let saving = false;
+    async function markRead() {
+      if (!visible || document.hidden || saving || lastSeen.current === latest) return;
+      saving = true;
+      try {
+        const response = await fetch(url, {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ through: latest }),
+        });
+        if (response.ok) {
+          lastSeen.current = latest;
+          refreshSupport('read');
+        }
+      } catch {
+        // Keep unread until the next visible read succeeds.
+      } finally {
+        saving = false;
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      void markRead();
+    });
+    observer.observe(end.current);
+    document.addEventListener('visibilitychange', markRead);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', markRead);
+    };
+  }, [active, latest, url]);
 
   async function loadOlder() {
     const first = history?.messages[0]?.id;
@@ -91,11 +149,16 @@ export default function SupportChat({ userId, contactName = 'Đội ngũ DoDo' }
 
   return (
     <section className={`lx-card ${styles.panel}`} aria-labelledby="support-chat-title">
-      <header className={styles.panelHeader}>
+      <header className={compact ? styles.compactHeader : styles.panelHeader}>
         <span className={styles.panelIcon}><Icon name="chat" size={21} /></span>
         <div>
           <h2 id="support-chat-title">{userId ? contactName : 'Chat với DoDo'}</h2>
-          {!userId && <p>Cuộc trò chuyện riêng với đội ngũ hỗ trợ.</p>}
+          {!userId && (
+            <p className={online ? styles.online : undefined}>
+              {online === null ? 'Cuộc trò chuyện riêng với đội ngũ hỗ trợ.' : online
+                ? 'Đội ngũ DoDo đang trực tuyến' : 'Hiện đang ngoại tuyến. Bạn vẫn có thể để lại tin nhắn.'}
+            </p>
+          )}
         </div>
       </header>
       <div
@@ -126,6 +189,7 @@ export default function SupportChat({ userId, contactName = 'Đội ngũ DoDo' }
             );
           })}
         </ol>
+        <div ref={end} aria-hidden="true" style={{ height: 1 }} />
       </div>
       {loadError && (
         <div className={styles.chatError}>
@@ -137,6 +201,12 @@ export default function SupportChat({ userId, contactName = 'Đội ngũ DoDo' }
         <label className="lx-sr-only" htmlFor="support-message">Tin nhắn</label>
         <textarea
           id="support-message" rows={2} placeholder="Nhập tin nhắn…" maxLength={supportMessageLimit}
+          onKeyDown={event => {
+            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && !window.matchMedia('(pointer: coarse)').matches) {
+              event.preventDefault();
+              event.currentTarget.form?.requestSubmit();
+            }
+          }}
           value={draft} onChange={event => setDraft(event.target.value)} disabled={pending}
         />
         <button type="submit" className="lx-button" disabled={pending || !draft.trim()}>

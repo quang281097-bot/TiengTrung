@@ -11,20 +11,8 @@ import {
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import Icon from '../ui/Icon';
 
-type WordMeaning = {
-  id: number;
-  meaningVi: string;
-  partOfSpeech: string | null;
-};
-
-type DictionaryWord = {
-  id: number;
-  hanzi: string;
-  traditional: string | null;
-  pinyin: string;
-  hskLevel: number | null;
-  meanings: WordMeaning[];
-};
+import type { DictionaryWord } from '../../lib/dictionary';
+import DictionaryDetails from './DictionaryDetails';
 
 type DictionaryResponse = {
   words: DictionaryWord[];
@@ -46,11 +34,17 @@ export default function FloatingDictionaryChat({ isOpen, setActive }: {
   const [selectionChip, setSelectionChip] = useState<{ text: string; x: number; y: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const speech = useChineseSpeech();
+  const currentLookup = useRef<AbortController | null>(null);
+
+  useEffect(() => () => currentLookup.current?.abort(), []);
 
   const runLookup = useCallback(async (rawTerm: string, fallback?: QuickLookupFallback) => {
     const term = rawTerm.trim();
     if (!term) return;
 
+    currentLookup.current?.abort();
+    const controller = new AbortController();
+    currentLookup.current = controller;
     setActive('dictionary');
     setQuery(term);
     setFallbackEntry(fallback ?? null);
@@ -62,15 +56,17 @@ export default function FloatingDictionaryChat({ isOpen, setActive }: {
 
     try {
       const params = new URLSearchParams({ q: term });
-      const response = await fetch(`/api/vocabulary?${params.toString()}`, { cache: 'no-store' });
+      const response = await fetch(`/api/vocabulary?${params.toString()}`, { cache: 'no-store', signal: controller.signal });
       const result = (await response.json()) as DictionaryResponse;
+      if (controller.signal.aborted) return;
       if (!response.ok) throw new Error(result.error ?? 'Không thể tra từ điển lúc này.');
       setWords(result.words);
       setTotal(result.total);
     } catch (requestError) {
+      if (controller.signal.aborted) return;
       setError(requestError instanceof Error ? requestError.message : 'Không thể tra từ điển lúc này.');
     } finally {
-      setIsLoading(false);
+      if (!controller.signal.aborted) setIsLoading(false);
     }
   }, [setActive]);
 
@@ -351,12 +347,14 @@ export default function FloatingDictionaryChat({ isOpen, setActive }: {
                               </li>
                             ))}
                           </ul>
-                        ) : (
+                        ) : !word.english && (
                           <p className="lx-dictionary-chat-no-meaning">Chưa có nghĩa tiếng Việt trong từ điển.</p>
                         )}
+                        <DictionaryDetails word={word} />
                       </li>
                     ))}
                   </ul>
+                  <a className="lx-dictionary-detail" href="/dictionary/credits.txt" target="_blank" rel="noreferrer">Dữ liệu mở và giấy phép</a>
                   {total > 8 && (
                     <p className="lx-dictionary-chat-status">Đang hiện 8 kết quả đầu. Hãy nhập thêm để thu hẹp tìm kiếm.</p>
                   )}
@@ -392,7 +390,6 @@ export default function FloatingDictionaryChat({ isOpen, setActive }: {
           title="Tra từ điển trực tiếp"
         >
           <Icon name={isOpen ? 'x' : 'book'} size={22} />
-          {!isOpen && <span>Tra từ</span>}
         </button>
       </div>
     </>

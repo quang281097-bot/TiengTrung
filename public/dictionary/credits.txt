@@ -1,0 +1,23 @@
+Từ điển mở DoDo
+
+Tải dữ liệu đã chuẩn hóa tại /dictionary/open.tsv.gz
+Giấy phép của dữ liệu mở là Creative Commons Ghi công – Chia sẻ tương tự 4.0 Quốc tế (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+CC-CEDICT
+Cộng đồng CC-CEDICT, do MDBG phát hành, kế thừa CEDICT © Paul Andrew Denisowski 1997, 1998.
+https://www.mdbg.net/chinese/dictionary?page=cedict
+https://cc-cedict.org/wiki/
+DoDo chuyển bính âm đánh số sang dấu thanh, gộp các nghĩa và chuẩn hóa cách viết.
+
+Wiktionary tiếng Việt
+Các tác giả đóng góp cho Wiktionary tiếng Việt, qua Wiktextract của Tatu Ylonen và Kaikki.org.
+https://vi.wiktionary.org/
+https://kaikki.org/viwiktionary/rawdata.html
+DoDo chọn các định nghĩa tiếng Việt của mục tiếng Trung và Quan Thoại có cách đọc khớp duy nhất,
+loại các chuyển hướng, chuẩn hóa khoảng trắng và ghép định nghĩa theo mục từ.
+Cột thứ sáu trong tệp ghi tên trang tại https://vi.wiktionary.org/wiki/ để xem bài và lịch sử đóng góp.
+
+Mỗi dòng UTF-8 có sáu cột phân cách bằng tab, lần lượt là chữ giản thể, chữ phồn thể nếu khác,
+pinyin, nghĩa tiếng Anh, nghĩa tiếng Việt và tên trang Wiktionary.
+Thông báo này áp dụng cho bộ dữ liệu mở. Các bản dịch tự động được đánh dấu riêng trên trang tra cứu.

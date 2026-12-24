@@ -1,0 +1,55 @@
+.preview {
+  --width: 412px;
+  --height: 924px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  min-height: 100dvh;
+  gap: 12px;
+  padding: 12px;
+  background: #282321;
+  color: #fffaf0;
+}
+
+.preview header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  min-height: 32px;
+  font-size: 14px;
+}
+
+.preview label {
+  cursor: pointer;
+  color: var(--gold);
+}
+
+.landscape,
+.preview:has(input:checked) .portrait {
+  display: none;
+}
+
+.preview:has(input:checked) {
+  --width: 924px;
+  --height: 412px;
+}
+
+.preview:has(input:checked) .landscape {
+  display: inline;
+}
+
+.viewport {
+  width: min(100%, var(--width));
+  overflow-x: auto;
+  outline: 1px solid #655750;
+}
+
+.viewport iframe {
+  display: block;
+  width: var(--width);
+  height: var(--height);
+  border: 0;
+}

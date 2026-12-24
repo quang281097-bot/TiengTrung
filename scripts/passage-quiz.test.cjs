@@ -26,7 +26,7 @@ const PassageQuiz = require('../src/components/practice/PassageQuiz').default;
 const GrammarDialogues = require('../src/components/practice/GrammarDialogues').default;
 const ComprehensiveExercises = require('../src/components/practice/ComprehensiveExercises').default;
 
-test('Listening opens without a preselected video and keeps the other suggestions', () => {
+test('Listening opens without a preselected video and offers all 52 Boonie Cubs episodes in order', () => {
   const Studio = require('../src/components/practice/YoutubeListeningStudio').default;
   const { YOUTUBE_LISTENING_PRESETS, extractYoutubeVideoId } = require('../src/lib/youtubeListening');
   const render = initialVideoParam => renderToStaticMarkup(React.createElement(Studio, {
@@ -35,14 +35,167 @@ test('Listening opens without a preselected video and keeps the other suggestion
   const initial = render();
   assert.match(initial, /aria-label="Link video YouTube" value=""/);
   assert.doesNotMatch(initial, /yt-player-mount|yt-main-grid/);
-  assert.equal(YOUTUBE_LISTENING_PRESETS.length, 3);
-  assert.ok(!YOUTUBE_LISTENING_PRESETS.some(video => video.videoId === 'Id6UkrKkhsE'));
-  for (const { title, videoId } of YOUTUBE_LISTENING_PRESETS) {
+  const ids = YOUTUBE_LISTENING_PRESETS.map(video => video.videoId);
+  assert.equal(ids.length, 52);
+  assert.equal(new Set(ids).size, 52);
+  assert.equal(ids.at(-1), 'zm8yPRCqpFE');
+  assert.deepEqual(ids.slice(0, 6), [
+    'qrfaldToEag', 'oG5FlfmC7xw', 'rqp1eELd_oo', 'ykzwzys3aW4', 'uD7dggvZkOc', 'emSHWt_mE_Q',
+  ]);
+  for (const [index, { title, videoId }] of YOUTUBE_LISTENING_PRESETS.entries()) {
+    assert.ok(title.startsWith(`《熊熊乐园》第${index + 1}集：`));
     assert.ok(initial.includes(title));
     assert.equal(extractYoutubeVideoId(`https://youtu.be/${videoId}`), videoId);
   }
   const link = 'https://www.youtube.com/watch?v=' + YOUTUBE_LISTENING_PRESETS[0].videoId;
   assert.ok(render(link).includes(`value="${link}"`));
+});
+
+test('Boonie Cubs links prefer the video ID over playlist position and start a bare playlist at episode 1', () => {
+  const { extractYoutubeVideoId } = require('../src/lib/youtubeListening');
+  const list = 'PLxrS3n2SvsMqDFGCiIQAXLtNTxq17Xkvl';
+  assert.equal(extractYoutubeVideoId(`https://www.youtube.com/watch?v=emSHWt_mE_Q&list=${list}&index=48`), 'emSHWt_mE_Q');
+  assert.equal(extractYoutubeVideoId(`https://www.youtube.com/playlist?list=${list}`), 'qrfaldToEag');
+  assert.equal(extractYoutubeVideoId('https://www.youtube.com/playlist?list=other'), null);
+  assert.equal(extractYoutubeVideoId(`https://youtu.be/abcdefghijk?list=${list}`), 'abcdefghijk');
+});
+
+test('Every Boonie Cubs episode has timed Hanzi, Pinyin and Vietnamese without a network request', async t => {
+  const { GET } = require('../src/app/api/listening/youtube/route');
+  const { validCachedLesson } = require('../src/lib/youtubeSubtitleCache');
+  const { YOUTUBE_LISTENING_PRESETS } = require('../src/lib/youtubeListening');
+  const network = t.mock.method(globalThis, 'fetch', async () => {
+    throw new Error('Offline');
+  });
+  for (const { videoId, title } of YOUTUBE_LISTENING_PRESETS) {
+    const response = await GET({ nextUrl: new URL('http://localhost/api/listening/youtube?url=' + videoId) });
+    assert.equal(response.status, 200, title);
+    const { lesson } = await response.json();
+    assert.equal(validCachedLesson(videoId, lesson), true, title);
+    assert.equal(lesson.videoId, videoId);
+    assert.equal(lesson.title, title);
+    const dialogue = lesson.lines.slice(lesson.openingWordCount);
+    assert.ok(dialogue.length > 100 && dialogue[0].start <= 90 && dialogue.at(-1).end >= 680, title);
+    for (const [i, line] of lesson.lines.entries()) {
+      const label = title + ' #' + i;
+      assert.equal(line.index, i, label);
+      assert.ok(line.start >= 0 && line.start < line.end && line.end <= lesson.durationSeconds, label);
+      if (i > 0) assert.ok(line.start >= lesson.lines[i - 1].end, label);
+      assert.match(line.hanzi, /\p{Script=Han}/u, label);
+      assert.match(line.pinyin, /\p{Script=Latin}/u, label);
+      assert.match(line.meaningVi, /\p{Script=Latin}/u, label);
+      assert.doesNotMatch(line.meaningVi, /\p{Script=Han}/u, label);
+      assert.ok(line.tokens.some(token => token.isWord && token.pinyin), label);
+    }
+  }
+  assert.equal(network.mock.callCount(), 0);
+});
+
+test('Subtitle cache rejects wrong videos, missing text and malformed entries, and accepts pasted SRT timings', () => {
+  const { validCachedLesson } = require('../src/lib/youtubeSubtitleCache');
+  const { buildSubtitleLinesFromRaw, parseUserPastedSubtitles } = require('../src/lib/youtubeListening');
+  const parsed = parseUserPastedSubtitles('1\n00:00:02,000 --> 00:00:06,400\n你好！');
+  assert.deepEqual(parsed, [{ start: 2, end: 6.4, hanzi: '你好！' }]);
+  const id = '12345678901';
+  const lesson = { videoId: id, title: 'Test', lines: buildSubtitleLinesFromRaw(parsed) };
+  assert.ok(validCachedLesson(id, lesson));
+  assert.equal(validCachedLesson('12345678902', lesson), false);
+  for (const lines of [[], [null], [{ ...lesson.lines[0], hanzi: 'Hello!' }], [{ ...lesson.lines[0], tokens: null }]]) {
+    assert.equal(validCachedLesson(id, { ...lesson, lines }), false);
+  }
+});
+
+test('Long YouTube captions retain every line before browser caching', async t => {
+  const { GET } = require('../src/app/api/listening/youtube/route');
+  const tracks = ['zh', 'vi'].map(languageCode => ({ languageCode, baseUrl: 'https://example.org/' + languageCode }));
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.includes('/youtubei/v1/player')) {
+      return Response.json({ captions: { playerCaptionsTracklistRenderer: { captionTracks: tracks } } });
+    }
+    if (url.startsWith('https://example.org/')) {
+      const text = url.endsWith('/zh') ? '你好' : 'Xin chào';
+      return new Response(Array.from({ length: 300 }, (_, i) => `<text start="${i}" dur="1">${text}</text>`).join(''));
+    }
+    return new Response('', { status: 404 });
+  });
+  const result = await GET({ nextUrl: new URL('http://localhost/api/listening/youtube?url=longtest123') });
+  const { lesson } = await result.json();
+  assert.equal(lesson.lines.length, 300);
+  assert.equal(lesson.lines.at(-1).meaningVi, 'Xin chào');
+});
+
+test('Listening tries the other Chinese tracks when the preferred one is empty', async t => {
+  const { GET } = require('../src/app/api/listening/youtube/route');
+  const tracks = [
+    { languageCode: 'zh-Hans', baseUrl: 'https://www.youtube.com/api/timedtext?v=multiTest01&lang=zh-Hans' },
+    { languageCode: 'cmn-Hans', kind: 'asr', baseUrl: 'https://example.org/mandarin' },
+  ];
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.includes('/youtubei/v1/player')) {
+      return Response.json({ captions: { playerCaptionsTracklistRenderer: { captionTracks: tracks } } });
+    }
+    if (url.includes('mandarin')) return new Response('WEBVTT\n\n00:00:01.000 --> 00:00:07.100\n你好');
+    return new Response('');
+  });
+  const res = await GET({ nextUrl: new URL('http://localhost/api/listening/youtube?url=multiTest01') });
+  const { lesson } = await res.json();
+  assert.equal(lesson.captionLanguage, 'cmn-Hans');
+  assert.equal(lesson.lines[0].end, 7.1);
+});
+
+test('Listening recovers a track from the watch page and retries empty caption data in JSON3', async t => {
+  const { GET } = require('../src/app/api/listening/youtube/route');
+  const videoId = 'watchTest01';
+  const tracks = [{ languageCode: 'zh', baseUrl: 'https://www.youtube.com/api/timedtext?v=' + videoId }];
+  const player = { videoDetails: { videoId, title: 'Watch' }, captions: { playerCaptionsTracklistRenderer: { captionTracks: tracks } } };
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.includes('/watch?')) return new Response('<script>var ytInitialPlayerResponse = ' + JSON.stringify(player) + '; more();</script>');
+    if (url.includes('fmt=json3')) return Response.json({ events: [{ tStartMs: 2500, segs: [{ utf8: '你好' }] }] });
+    return new Response('');
+  });
+  const res = await GET({ nextUrl: new URL('http://localhost/api/listening/youtube?url=' + videoId) });
+  const { lesson } = await res.json();
+  assert.equal(lesson.title, 'Watch');
+  assert.equal(lesson.lines[0].start, 2.5);
+  assert.equal(lesson.lines[0].hanzi, '你好');
+});
+
+test('YouTube listening selects the Chinese CC language and requires Hanzi for a transcript', async t => {
+  const { GET, POST } = require('../src/app/api/listening/youtube/route');
+  const { hasChineseSubtitles } = require('../src/lib/youtubeListening');
+  const getVideo = id => GET({ nextUrl: new URL('http://localhost/api/listening/youtube?url=' + id) });
+  const tracks = [{ languageCode: 'en', baseUrl: 'https://example.org/en' }];
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.includes('/youtubei/v1/player')) {
+      return Response.json({
+        videoDetails: { title: 'Listening' },
+        captions: { playerCaptionsTracklistRenderer: { captionTracks: tracks } },
+      });
+    }
+    if (url === 'https://example.org/zh') {
+      return new Response('<text start="1" dur="2">你好</text>');
+    }
+    return new Response('', { status: 404 });
+  });
+
+  const missing = await getVideo('abcdefghijk');
+  assert.equal(missing.status, 422);
+  assert.equal((await missing.json()).code, 'NO_CHINESE_CAPTIONS');
+  assert.equal(hasChineseSubtitles({ lines: [] }), false);
+  assert.equal(hasChineseSubtitles({ lines: [{ hanzi: 'hello' }] }), false);
+
+  tracks.push({ languageCode: 'zh-Hant', baseUrl: 'https://example.org/zh' });
+  const { lesson } = await (await getVideo('lmnopqrstuv')).json();
+  assert.equal(lesson.captionLanguage, 'zh-Hant');
+  assert.equal(hasChineseSubtitles(lesson), true);
+
+  const paste = rawSubtitles => POST(new Request('http://localhost/api/listening/youtube', {
+    method: 'POST',
+    body: JSON.stringify({ url: 'abcdefghijk', title: 'Listening', rawSubtitles }),
+  }));
+  assert.equal((await paste('Hello')).status, 400);
+  const custom = await (await paste('你好！')).json();
+  assert.equal(hasChineseSubtitles(custom.lesson), true);
 });
 
 test('Slide 7 covers each textbook word bank and picture in print order', () => {

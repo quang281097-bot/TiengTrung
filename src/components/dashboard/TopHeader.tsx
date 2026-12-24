@@ -7,6 +7,8 @@ import { useEffect, useState } from 'react';
 import { pageTitles } from '../../data/homeData';
 import Icon from '../ui/Icon';
 import { useSidebar } from './SidebarContext';
+import { useSupportStatus } from '../support/SupportProvider';
+import styles from '../support/Support.module.css';
 
 function getInitial(name: string) {
   const trimmed = name.trim();
@@ -21,6 +23,8 @@ export default function TopHeader() {
   const { user, setUser, isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation } = useSidebar();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
+  const { unread, inbox, pending } = useSupportStatus();
+  const count = unread + inbox + pending;
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -83,15 +87,18 @@ export default function TopHeader() {
 
       <div className="lx-topbar-right">
         <Link
-          href={pathname === '/support' ? '/support' : `/support?from=${encodeURIComponent(pathname)}`}
+          href={inbox ? '/admin/support?view=chat' : pending && !unread ? '/admin/support'
+            : pathname === '/support' ? '/support' : `/support?from=${encodeURIComponent(pathname)}`}
           className="lx-icon-button lx-topbar-support"
-          aria-label="Chat và góp ý"
+          aria-label={count ? `Chat và góp ý, ${count} thông báo` : 'Chat và góp ý'}
           title="Chat và góp ý"
           aria-current={pathname === '/support' ? 'page' : undefined}
           prefetch={false}
         >
           <Icon name="chat" size={18} />
+          {count > 0 && <b className={styles.badge}>{count > 99 ? '99+' : count}</b>}
         </Link>
+        <span role="status" className="lx-sr-only">{count > 0 && `Bạn có ${count} thông báo hỗ trợ.`}</span>
         <div className="lx-bell-wrap">
           <button
             type="button"
@@ -113,6 +120,21 @@ export default function TopHeader() {
                 </button>
               </div>
               <ul className="lx-bell-list">
+                {unread > 0 && (
+                  <li><Link href="/support" onClick={() => setBellOpen(false)}>
+                    <strong>DoDo đã trả lời bạn</strong><span>{unread} tin nhắn chưa đọc</span>
+                  </Link></li>
+                )}
+                {inbox > 0 && (
+                  <li><Link href="/admin/support?view=chat" onClick={() => setBellOpen(false)}>
+                    <strong>Hộp thư hỗ trợ</strong><span>{inbox} tin nhắn chưa đọc từ học viên</span>
+                  </Link></li>
+                )}
+                {pending > 0 && (
+                  <li><Link href="/admin/support" onClick={() => setBellOpen(false)}>
+                    <strong>Góp ý của người dùng</strong><span>{pending} góp ý chờ xử lý</span>
+                  </Link></li>
+                )}
                 <li>
                   <Link href="/review" onClick={() => setBellOpen(false)}>
                     <strong>Sổ tay HSK 1–9 đã sẵn sàng</strong>

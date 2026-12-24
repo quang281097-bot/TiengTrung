@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Đăng ký một chạm",
+  "description": "Lưu câu trả lời trên máy, điền thử hoặc điền và gửi trên một Google Form cụ thể.",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://docs.google.com/forms/d/e/1FAIpQLSdwGr_cZjiXs_AapAIHmP1cdHp5q4_tLWI3fNytLWHtUJW5JQ/viewform*",
+        "https://docs.google.com/forms/u/*/d/e/1FAIpQLSdwGr_cZjiXs_AapAIHmP1cdHp5q4_tLWI3fNytLWHtUJW5JQ/viewform*"
+      ],
+      "js": ["form.js", "panel.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

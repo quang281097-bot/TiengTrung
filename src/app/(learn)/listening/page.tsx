@@ -2,16 +2,18 @@ import PracticeHeader from '../../../components/practice/PracticeHeader';
 import YoutubeListeningStudio from '../../../components/practice/YoutubeListeningStudio';
 import { listeningTips, listeningTracks } from '../../../data/practiceData';
 import { publicMetadata } from '../../../lib/seo';
+import { getSessionUser } from '../../../lib/auth';
 import '../../../styles/listening.css';
 
 export const metadata = publicMetadata('/listening');
 
-export default function ListeningPage({
+export default async function ListeningPage({
   searchParams,
 }: {
   searchParams?: { v?: string; url?: string; mode?: string };
 }) {
   const initialVideo = searchParams?.v || searchParams?.url || undefined;
+  const cacheScope = (await getSessionUser())?.id ?? 'guest';
 
   return (
     <>
@@ -22,6 +24,8 @@ export default function ListeningPage({
       />
 
       <YoutubeListeningStudio
+        key={cacheScope}
+        cacheScope={cacheScope}
         initialVideoParam={initialVideo}
         openPassages={!initialVideo && searchParams?.mode === 'passages'}
         classicTracks={listeningTracks}

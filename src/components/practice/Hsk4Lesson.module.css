@@ -231,8 +231,7 @@
   .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 4px; }
   .tabs button { font-size: clamp(12px, 3.35vw, 14px); }
   .tabs button[aria-current] { background: #fff2d7; border-radius: 8px 8px 0 0; }
-  body:has(.root, .vocabulary) :global(.lx-dictionary-chat-launcher) { width: 40px; min-width: 40px; height: 40px; padding: 0; }
-  body:has(.root, .vocabulary) :global(.lx-dictionary-chat-launcher) span { display: none; }
+  body:has(.root, .vocabulary) :global(.lx-dictionary-chat-launcher) { --launcher-size: 40px; }
   body:has(.guide) :global(.lx-dictionary-chat-launcher[aria-expanded=false]) { display: none; }
 }
 

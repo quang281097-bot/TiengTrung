@@ -1,4 +1,5 @@
 node_modules/
+.dictionary-cache/
 .next/
 .next-dev/
 .vercel/

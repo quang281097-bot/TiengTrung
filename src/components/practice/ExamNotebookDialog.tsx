@@ -7,6 +7,7 @@ type Entry = {
   id: number | string;
   hanzi: string;
   traditional?: string;
+  automatic?: boolean;
   pinyin: string;
   meanings: { meaningVi: string }[];
 };
@@ -48,7 +49,7 @@ export default function ExamNotebookDialog({ word, session, onClose }: {
       const entry = words.find(item => item.hanzi === word || item.traditional === word);
       const pinyin = entry?.pinyin || (await import('pinyin-pro')).pinyin(word);
       if (signal.aborted) return;
-      if (entry && Number(entry.id) > 0 && entry.meanings.length) setWordId(Number(entry.id));
+      if (entry && Number(entry.id) > 0 && !entry.automatic && entry.meanings.length) setWordId(Number(entry.id));
       setReading(pinyin);
       setMeaning(entry?.meanings[0]?.meaningVi ?? '');
       setDecks(data.decks);

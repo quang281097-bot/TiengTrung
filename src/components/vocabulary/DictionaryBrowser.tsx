@@ -2,21 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
-type WordMeaning = {
-  id: number;
-  meaningVi: string;
-  partOfSpeech: string | null;
-  position: number;
-};
-
-type DictionaryWord = {
-  id: number;
-  hanzi: string;
-  traditional: string | null;
-  pinyin: string;
-  hskLevel: number | null;
-  meanings: WordMeaning[];
-};
+import type { DictionaryWord } from '../../lib/dictionary';
+import DictionaryDetails from './DictionaryDetails';
 
 export default function DictionaryBrowser() {
   const [query, setQuery] = useState(() => {
@@ -43,8 +30,8 @@ export default function DictionaryBrowser() {
       const result = await response.json();
       if (response.ok && Array.isArray(result.words)) {
         setWords((prev) => {
-          const seen = new Set(prev.map((w) => w.hanzi));
-          const next = result.words.filter((w: DictionaryWord) => !seen.has(w.hanzi));
+          const seen = new Set(prev.map((w) => w.id));
+          const next = result.words.filter((w: DictionaryWord) => !seen.has(w.id));
           return [...prev, ...next];
         });
       }
@@ -92,7 +79,7 @@ export default function DictionaryBrowser() {
       <header className="lx-dictionary-hero">
         <p className="lx-dictionary-eyebrow">Tra cứu tiếng Trung</p>
         <h1>Từ điển Trung – Việt</h1>
-        <p>Tìm theo chữ Hán, pinyin hoặc nghĩa tiếng Việt; lọc từ vựng theo cấp HSK.</p>
+        <p>Tìm theo chữ Hán, pinyin hoặc nghĩa tiếng Việt. Khi nhập từ, bộ lọc HSK tìm cả trong bài học và đề thi.</p>
       </header>
 
       <section className="lx-dictionary-tools" aria-label="Tìm kiếm từ điển">
@@ -118,14 +105,19 @@ export default function DictionaryBrowser() {
       </section>
 
       <div className="lx-dictionary-result-count" aria-live="polite">
-        {isLoading ? 'Đang tìm từ...' : `${total} ${total === 1 ? 'kết quả' : 'kết quả'}`}
+        {isLoading ? 'Đang tìm từ...' : query.trim() ? `${total} kết quả` : `${total} từ trong danh sách học`}
+        {!query.trim() && !isLoading && ' · Nhập từ để tra thêm trong hơn 100.000 mục từ mở'}
         {total > words.length && ` · đang hiển thị ${words.length} từ, hãy nhập thêm từ khóa để thu hẹp`}
       </div>
 
       {error ? (
         <p className="lx-dictionary-message is-error" role="alert">{error}</p>
       ) : !isLoading && words.length === 0 ? (
-        <p className="lx-dictionary-message">Không tìm thấy từ phù hợp. Hãy thử từ khóa khác.</p>
+        <p className="lx-dictionary-message">{level ? (
+            <>Chưa tìm thấy trong HSK {level}.{' '}
+              <button type="button" className="lx-button lx-button-ghost" onClick={() => setLevel('')}>Tra tất cả HSK</button>
+            </>
+          ) : 'Không tìm thấy từ phù hợp. Hãy thử từ khóa khác.'}</p>
       ) : (
         <ul className="lx-dictionary-list">
           {words.map((word) => (
@@ -138,18 +130,24 @@ export default function DictionaryBrowser() {
                 {word.hskLevel && <span className="lx-dictionary-badge">HSK {word.hskLevel}</span>}
               </div>
               <p className="lx-dictionary-pinyin">{word.pinyin || 'Chưa có pinyin'}</p>
-              <ol className="lx-dictionary-meanings">
+              {word.meanings.length > 0 && <ol className="lx-dictionary-meanings">
                 {word.meanings.map((meaning) => (
                   <li key={meaning.id}>
                     {meaning.partOfSpeech && <span>{meaning.partOfSpeech} · </span>}
                     {meaning.meaningVi}
                   </li>
                 ))}
-              </ol>
+              </ol>}
+              {!word.meanings.length && !word.english && <p className="lx-dictionary-detail">Chưa có nghĩa tiếng Việt.</p>}
+              <DictionaryDetails word={word} />
             </li>
           ))}
         </ul>
       )}
+
+      <small className="lx-dictionary-detail">
+        <a href="/dictionary/credits.txt" target="_blank" rel="noreferrer">Dữ liệu mở và giấy phép · CC-CEDICT & Wiktionary</a>
+      </small>
 
       {!isLoading && !error && words.length > 0 && words.length < total && (
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 20 }}>

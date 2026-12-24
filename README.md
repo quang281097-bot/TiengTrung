@@ -2,6 +2,8 @@
 
 Dùng `npm.cmd run build` khi PowerShell chặn `npm.ps1`. Server dev dùng thư mục `.next-dev` và bản production dùng `.next`.
 
+Xem [hướng dẫn cập nhật từ điển Trung – Việt](docs/dictionary.md) để quét nội dung, nhập dữ liệu mở và kiểm tra các từ còn thiếu nghĩa.
+
 ### 1. **Màu sắc và phong cách**
 - **Màu sắc chủ đạo**: Sử dụng màu sắc nhẹ nhàng, dễ chịu như xanh lá cây, xanh dương hoặc màu pastel để tạo cảm giác thoải mái cho người dùng.
 - **Phong cách thiết kế**: Thiết kế phẳng (flat design) hoặc thiết kế tối giản (minimalist) để tránh gây rối mắt và tập trung vào nội dung.

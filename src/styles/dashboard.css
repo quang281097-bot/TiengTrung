@@ -835,6 +835,8 @@ body:has(.lx-shell) {
   right: 0;
   z-index: 50;
   width: 310px;
+  max-height: calc(100dvh - 160px);
+  overflow-y: auto;
   padding: 14px;
   border-radius: 14px;
   border: 1px solid var(--lx-line);
@@ -2397,6 +2399,12 @@ body:has(.lx-shell) {
 
   .lx-topbar-right {
     gap: 6px;
+  }
+
+  .lx-bell-popover {
+    position: fixed;
+    inset: 66px 12px auto auto;
+    width: min(310px, calc(100% - 24px));
   }
 
   .lx-shell.is-sidebar-collapsed .lx-content,

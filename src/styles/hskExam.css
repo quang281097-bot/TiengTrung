@@ -570,7 +570,7 @@
 
 /* Keep the study tools clear of the rows and start button. */
 @media (max-width: 1680px) {
-  .hsk-library-head { padding-right: 118px; }
+  .hsk-library-head { padding-right: 164px; }
 
   .lx-shell:has(.hsk-library) .lx-dictionary-chat:not(:has(.is-open)) {
     position: absolute;
@@ -579,12 +579,8 @@
   }
 
   .lx-shell:has(.hsk-library) .lx-dictionary-chat-launcher:not(.is-open) {
-    min-width: 42px;
-    height: 42px;
-    padding: 0 10px;
+    --launcher-size: 42px;
   }
-
-  .lx-shell:has(.hsk-library) .lx-dictionary-chat-launcher span { display: none; }
 }
 
 @media (min-width: 761px) and (max-width: 1680px) {

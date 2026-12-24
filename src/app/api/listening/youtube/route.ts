@@ -6,13 +6,8 @@ import {
   parseUserPastedSubtitles,
   type YoutubeListeningLesson,
 } from '../../../../lib/youtubeListening';
-import { BOONIE_CUBS_EP1 } from '../../../../data/boonieCubsEp1';
-import { BOONIE_CUBS_EP2 } from '../../../../data/boonieCubsEp2';
-
-const CURATED_YOUTUBE_LESSONS = new Map([
-  [BOONIE_CUBS_EP1.videoId, BOONIE_CUBS_EP1],
-  [BOONIE_CUBS_EP2.videoId, BOONIE_CUBS_EP2],
-]);
+import { BOONIE_CUBS_EP1_OPENING } from '../../../../data/boonieCubsEp1';
+import { getBoonieCubsLesson } from '../../../../data/boonieCubsLessons';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -163,7 +158,7 @@ function parseCaptionPayload(payload: string, requireHanzi: boolean): RawCue[] {
       if (tIdx === -1) continue;
       const [sRaw, eRaw] = lines[tIdx].split('-->');
       const start = parseVttTime(sRaw);
-      const end = parseVttTime((eRaw ?? '').split(/\s+/)[0] || '');
+      const end = parseVttTime((eRaw ?? '').trim().split(/\s+/)[0] || '');
       const text = cleanCueText(lines.slice(tIdx + 1).join('\n'), requireHanzi);
       if (text) {
         cues.push({ start, end: end > start ? end : start + 2.5, text });
@@ -199,13 +194,11 @@ function normalizeAndSortCues(rawCues: RawCue[]): RawCue[] {
     deduped.push({ ...cue });
   }
 
-  return deduped.slice(0, 260);
+  return deduped;
 }
 
-function pickBestChineseTrack(tracks: CaptionTrackInfo[]): CaptionTrackInfo | null {
-  if (tracks.length === 0) return null;
-  const zhTracks = tracks.filter((t) => /^zh/i.test(t.languageCode) || /chinese|中文|汉语/i.test(t.languageCode));
-  if (zhTracks.length === 0) return null;
+function chineseTracks(tracks: CaptionTrackInfo[]) {
+  const zhTracks = tracks.filter(t => /^(?:a\.)?(?:zh|cmn|yue)(?:[-_.]|$)|chinese|中文|汉语|漢語/i.test(t.languageCode));
 
   const scoreTrack = (t: CaptionTrackInfo): number => {
     let score = 0;
@@ -217,13 +210,55 @@ function pickBestChineseTrack(tracks: CaptionTrackInfo[]): CaptionTrackInfo | nu
     return score;
   };
 
-  return [...zhTracks].sort((a, b) => scoreTrack(b) - scoreTrack(a))[0] ?? null;
+  return zhTracks.sort((a, b) => scoreTrack(b) - scoreTrack(a));
+}
+
+type PlayerData = {
+  videoDetails?: { videoId?: string; title?: string; author?: string; lengthSeconds?: string };
+  playabilityStatus?: { status?: string };
+  captions?: { playerCaptionsTracklistRenderer?: { captionTracks?: CaptionTrackInfo[] } };
+};
+
+function watchPlayer(html: string, videoId: string): PlayerData | null {
+  const match = /\bytInitialPlayerResponse\s*=\s*(\{[^\n]+?\})\s*;/.exec(html);
+  if (!match) return null;
+  try {
+    const data: PlayerData = JSON.parse(match[1]);
+    return data.videoDetails?.videoId === videoId ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+async function downloadTrack(track: CaptionTrackInfo, ua: string, chinese: boolean, deadline: AbortSignal) {
+  const urls = [track.baseUrl];
+  if (chinese && /^https:\/\/(?:www\.)?youtube\.com\/api\/timedtext\?/i.test(track.baseUrl)) {
+    const alternate = new URL(track.baseUrl);
+    alternate.searchParams.set('fmt', alternate.searchParams.get('fmt') === 'json3' ? 'vtt' : 'json3');
+    urls.push(alternate.toString());
+  }
+  for (const url of urls) {
+    if (deadline.aborted) break;
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': ua },
+        cache: 'no-store',
+        signal: AbortSignal.any([deadline, AbortSignal.timeout(3500)]),
+      });
+      if (!res.ok) continue;
+      const cues = parseCaptionPayload(await res.text(), chinese);
+      if (cues.length) return cues;
+    } catch {
+      // Another format or another track may still be usable.
+    }
+  }
+  return [];
 }
 
 async function fetchOembedMeta(videoId: string): Promise<{ title: string; author: string }> {
   try {
     const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}&format=json`;
-    const res = await fetch(oembedUrl, { headers: { 'User-Agent': UA_WEB } });
+    const res = await fetch(oembedUrl, { headers: { 'User-Agent': UA_WEB }, signal: AbortSignal.timeout(3000) });
     if (res.ok) {
       const json = (await res.json()) as { title?: string; author_name?: string };
       return {
@@ -241,6 +276,8 @@ async function fetchYoutubeTracksAndMeta(videoId: string): Promise<{
   title: string;
   channelTitle: string;
   durationSeconds: number;
+  captionLanguage?: string;
+  captionIssue?: 'empty' | 'missing' | 'unavailable';
   zhCues: RawCue[];
   viCues: RawCue[];
 }> {
@@ -249,9 +286,39 @@ async function fetchYoutubeTracksAndMeta(videoId: string): Promise<{
   let title = '';
   let channelTitle = '';
   let durationSeconds = 120;
+  let watch: PlayerData | null = null;
+  let foundChinese = false;
+  let checkedTracks = false;
+  const deadline = AbortSignal.timeout(18000);
+
+  async function tryTracks(tracks: CaptionTrackInfo[], ua: string) {
+    const candidates = chineseTracks(tracks);
+    if (candidates.length) foundChinese = true;
+    for (const track of candidates) {
+      const zhCues = await downloadTrack(track, ua, true, deadline);
+      if (!zhCues.length) continue;
+      const vi = tracks.find(t => /^vi\b/i.test(t.languageCode));
+      const viCues = vi ? await downloadTrack(vi, ua, false, deadline) : [];
+      return { title, channelTitle, durationSeconds, captionLanguage: track.languageCode, zhCues, viCues };
+    }
+    return null;
+  }
+
+  async function tryPlayer(data: PlayerData, ua: string) {
+    const details = data.videoDetails;
+    if (details?.videoId && details.videoId !== videoId) return null;
+    title = details?.title || title;
+    channelTitle = details?.author || channelTitle;
+    durationSeconds = Math.max(1, Number(details?.lengthSeconds) || durationSeconds);
+    const tracks = data.captions?.playerCaptionsTracklistRenderer?.captionTracks;
+    if (tracks || data.playabilityStatus?.status === 'OK') checkedTracks = true;
+    return tryTracks(tracks ?? [], ua);
+  }
 
   try {
     const watchRes = await fetch(`https://www.youtube.com/watch?v=${videoId}&hl=zh-CN`, {
+      signal: AbortSignal.timeout(4000),
+      cache: 'no-store',
       headers: {
         'User-Agent': UA_WEB,
         'Accept-Language': 'zh-CN,zh;q=0.9,vi;q=0.8,en;q=0.7',
@@ -259,6 +326,7 @@ async function fetchYoutubeTracksAndMeta(videoId: string): Promise<{
       },
     });
     const html = await watchRes.text();
+    watch = watchPlayer(html, videoId);
     apiKey = html.match(/"INNERTUBE_API_KEY":"([^"]+)"/)?.[1] ?? '';
     visitorData = html.match(/"VISITOR_DATA":"([^"]+)"/)?.[1] ?? '';
   } catch {
@@ -296,6 +364,7 @@ async function fetchYoutubeTracksAndMeta(videoId: string): Promise<{
   ];
 
   for (const clientCfg of clients) {
+    if (deadline.aborted) break;
     try {
       const endpoint = apiKey
         ? `https://www.youtube.com/youtubei/v1/player?key=${encodeURIComponent(apiKey)}&prettyPrint=false`
@@ -303,6 +372,8 @@ async function fetchYoutubeTracksAndMeta(videoId: string): Promise<{
 
       const res = await fetch(endpoint, {
         method: 'POST',
+        cache: 'no-store',
+        signal: AbortSignal.any([deadline, AbortSignal.timeout(4000)]),
         headers: {
           'Content-Type': 'application/json',
           'User-Agent': clientCfg.ua,
@@ -315,55 +386,30 @@ async function fetchYoutubeTracksAndMeta(videoId: string): Promise<{
       });
 
       if (!res.ok) continue;
-      const json = (await res.json()) as {
-        videoDetails?: { title?: string; author?: string; lengthSeconds?: string };
-        captions?: { playerCaptionsTracklistRenderer?: { captionTracks?: CaptionTrackInfo[] } };
-      };
-
-      if (json.videoDetails?.title) title = json.videoDetails.title;
-      if (json.videoDetails?.author) channelTitle = json.videoDetails.author;
-      if (json.videoDetails?.lengthSeconds) {
-        durationSeconds = Math.max(1, parseInt(json.videoDetails.lengthSeconds, 10) || 120);
-      }
-
-      const tracks = json.captions?.playerCaptionsTracklistRenderer?.captionTracks ?? [];
-      const zhTrack = pickBestChineseTrack(tracks);
-      if (zhTrack) {
-        const zhRes = await fetch(zhTrack.baseUrl, { headers: { 'User-Agent': clientCfg.ua } });
-        const zhRaw = await zhRes.text();
-        const zhCues = parseCaptionPayload(zhRaw, true);
-
-        if (zhCues.length > 0) {
-          let viCues: RawCue[] = [];
-          const viTrack = tracks.find((t) => /^vi/i.test(t.languageCode));
-          if (viTrack) {
-            try {
-              const viRes = await fetch(viTrack.baseUrl, { headers: { 'User-Agent': clientCfg.ua } });
-              const viRaw = await viRes.text();
-              viCues = parseCaptionPayload(viRaw, false);
-            } catch {
-              // Ignore optional Vietnamese track failure
-            }
-          }
-
-          return { title, channelTitle, durationSeconds, zhCues, viCues };
-        }
-      }
+      const result = await tryPlayer(await res.json(), clientCfg.ua);
+      if (result) return result;
     } catch {
       // Try next client
     }
   }
 
-  // Fallback sang Piped public instances nếu IP datacenter bị YouTube giới hạn
+  if (watch) {
+    const result = await tryPlayer(watch, UA_WEB);
+    if (result) return result;
+  }
+
   const pipedHosts = [
     'https://api.piped.private.coffee',
     'https://pipedapi.kavin.rocks',
   ];
 
   for (const host of pipedHosts) {
+    if (deadline.aborted) break;
     try {
       const res = await fetch(`${host}/streams/${encodeURIComponent(videoId)}`, {
         headers: { 'User-Agent': UA_WEB },
+        cache: 'no-store',
+        signal: AbortSignal.any([deadline, AbortSignal.timeout(3000)]),
       });
       if (!res.ok) continue;
       const data = (await res.json()) as {
@@ -384,25 +430,8 @@ async function fetchYoutubeTracksAndMeta(videoId: string): Promise<{
           baseUrl: s.url,
         }));
 
-      const zhSub = pickBestChineseTrack(subs);
-      if (zhSub) {
-        const subRes = await fetch(zhSub.baseUrl, { headers: { 'User-Agent': UA_WEB } });
-        const subRaw = await subRes.text();
-        const zhCues = parseCaptionPayload(subRaw, true);
-        if (zhCues.length > 0) {
-          let viCues: RawCue[] = [];
-          const viSub = subs.find((s) => /^vi/i.test(s.languageCode));
-          if (viSub) {
-            try {
-              const viRaw = await (await fetch(viSub.baseUrl, { headers: { 'User-Agent': UA_WEB } })).text();
-              viCues = parseCaptionPayload(viRaw, false);
-            } catch {
-              // Ignore
-            }
-          }
-          return { title, channelTitle, durationSeconds, zhCues, viCues };
-        }
-      }
+      const result = await tryTracks(subs, UA_WEB);
+      if (result) return result;
     } catch {
       // Next fallback
     }
@@ -414,7 +443,8 @@ async function fetchYoutubeTracksAndMeta(videoId: string): Promise<{
     channelTitle = oembed.author;
   }
 
-  return { title, channelTitle, durationSeconds, zhCues: [], viCues: [] };
+  const captionIssue = foundChinese ? 'empty' : checkedTracks ? 'missing' : 'unavailable';
+  return { title, channelTitle, durationSeconds, captionIssue, zhCues: [], viCues: [] };
 }
 
 /**
@@ -429,8 +459,11 @@ async function translateBatchZhToVi(sentences: string[]): Promise<string[]> {
     chunks.push(sentences.slice(i, i + CHUNK_SIZE));
   }
 
-  const translatedChunks = await Promise.all(
-    chunks.map(async (chunk) => {
+  const translatedChunks: string[][] = [];
+  const deadline = AbortSignal.timeout(12000);
+  for (let i = 0; i < chunks.length; i += 4) {
+    const batch = await Promise.all(chunks.slice(i, i + 4).map(async (chunk) => {
+      if (deadline.aborted) return chunk.map(() => '');
       const joined = chunk.join('\n');
       try {
         const url = new URL('https://translate.googleapis.com/translate_a/single');
@@ -442,6 +475,8 @@ async function translateBatchZhToVi(sentences: string[]): Promise<string[]> {
 
         const res = await fetch(url.toString(), {
           headers: { 'User-Agent': UA_WEB },
+          signal: deadline,
+          cache: 'no-store',
         });
         if (!res.ok) return chunk.map(() => '');
         const json = (await res.json()) as unknown[];
@@ -455,8 +490,9 @@ async function translateBatchZhToVi(sentences: string[]): Promise<string[]> {
       } catch {
         return chunk.map(() => '');
       }
-    }),
-  );
+    }));
+    translatedChunks.push(...batch);
+  }
 
   return translatedChunks.flat();
 }
@@ -495,8 +531,9 @@ export async function GET(request: NextRequest) {
   }
 
   // Kiểm tra kho phụ đề biên soạn sẵn (cho video không bật YouTube CC)
-  const curated = CURATED_YOUTUBE_LESSONS.get(videoId);
+  const curated = getBoonieCubsLesson(videoId);
   if (curated) {
+    const opening = BOONIE_CUBS_EP1_OPENING;
     const lesson: YoutubeListeningLesson = {
       videoId: curated.videoId,
       title: curated.title,
@@ -505,21 +542,25 @@ export async function GET(request: NextRequest) {
       thumbnailUrl: `https://i.ytimg.com/vi/${curated.videoId}/hqdefault.jpg`,
       hskBadge: curated.hskBadge,
       captionSource: 'custom',
-      lines: buildSubtitleLinesFromRaw(curated.cues),
+      openingWordCount: opening.length,
+      lines: buildSubtitleLinesFromRaw(curated.cues, opening),
     };
     saveToCache(videoId, lesson);
     return NextResponse.json({ lesson });
   }
 
   // Tải phụ đề trực tiếp từ YouTube
-  const { title, channelTitle, durationSeconds, zhCues, viCues } = await fetchYoutubeTracksAndMeta(videoId);
+  const { title, channelTitle, durationSeconds, captionLanguage, captionIssue, zhCues, viCues } = await fetchYoutubeTracksAndMeta(videoId);
 
   if (zhCues.length === 0) {
     return NextResponse.json(
       {
         code: 'NO_CHINESE_CAPTIONS',
-        error:
-          'Video YouTube này hiện chưa bật phụ đề tiếng Trung (CC). Bạn vẫn có thể xem video và dán lời thoại chữ Hán / SRT vào khung bên dưới để hệ thống tự tạo Pinyin và nghĩa tiếng Việt!',
+        error: captionIssue === 'empty'
+          ? 'Có phụ đề tiếng Trung nhưng chưa tải được nội dung. Bạn có thể thử lại.'
+          : captionIssue === 'missing'
+            ? 'Không tìm thấy bản phụ đề tiếng Trung riêng cho video này. Chữ trong hình vẫn xem được khi phát video.'
+            : 'Chưa kết nối được với dịch vụ phụ đề. Bạn có thể thử lại.',
         videoMeta: {
           videoId,
           title,
@@ -566,10 +607,11 @@ export async function GET(request: NextRequest) {
     durationSeconds,
     thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
     captionSource: 'youtube-cc',
+    captionLanguage,
     lines,
   };
 
-  saveToCache(videoId, lesson);
+  if (lines.every(line => line.meaningVi)) saveToCache(videoId, lesson);
   return NextResponse.json({ lesson });
 }
 

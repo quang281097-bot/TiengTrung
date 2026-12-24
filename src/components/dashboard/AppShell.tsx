@@ -18,10 +18,12 @@ import { CourseProgressProvider } from './CourseProgress';
 import Sidebar from './Sidebar';
 import TopHeader from './TopHeader';
 import { SidebarProvider, useSidebar } from './SidebarContext';
+import SupportProvider from '../support/SupportProvider';
+import FloatingSupport from '../support/FloatingSupport';
 
 function FloatingStudyTools() {
   const { user, userReady } = useSidebar();
-  const [active, setActive] = useState<'dictionary' | 'notes' | null>(null);
+  const [active, setActive] = useState<'dictionary' | 'notes' | 'support' | null>(null);
 
   useEffect(() => {
     if (!active) return;
@@ -34,6 +36,11 @@ function FloatingStudyTools() {
 
   return (
     <div className="lx-dictionary-chat">
+      <FloatingSupport
+        key={user?.sessionId ?? 'guest'}
+        open={active === 'support'}
+        setActive={setActive}
+      />
       {userReady && (
         <FloatingNotes
           key={user?.sessionId}
@@ -125,7 +132,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider>
       <CourseProgressProvider>
-        <ShellLayout>{children}</ShellLayout>
+        <SupportProvider><ShellLayout>{children}</ShellLayout></SupportProvider>
       </CourseProgressProvider>
     </SidebarProvider>
   );
