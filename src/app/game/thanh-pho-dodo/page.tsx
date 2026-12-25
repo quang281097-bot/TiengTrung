@@ -1,4 +1,5 @@
 import { getSessionUser } from '../../../lib/auth';
+import { StandaloneWebSession } from '../../../components/dashboard/useWebSession';
 import { publicMetadata, SITE_NAME, SITE_URL } from '../../../lib/seo';
 import { MusicProvider } from '../MusicControl';
 import DoDoGame from './DoDoGame';
@@ -24,6 +25,7 @@ export default async function CityPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gameJsonLd) }} />
+      <StandaloneWebSession />
       <MusicProvider><DoDoGame key={player} player={player} /></MusicProvider>
     </>
   );

@@ -15,6 +15,7 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 | [2026-12-13-add-google-oauth.sql](migrations/2026-12-13-add-google-oauth.sql) | Thêm Google account ID để tạo/liên kết tài khoản Google. |
 | [2026-12-14-support.sql](migrations/2026-12-14-support.sql) | Thêm nhóm góp ý và lưu chat giữa học viên với quản trị viên. |
 | [2026-12-16-dodo-city.sql](migrations/2026-12-16-dodo-city.sql) | Tạo bảng tiến độ và lịch sử vào Thành phố DoDo cho cơ sở dữ liệu hiện có. |
+| [2026-12-25-web-usage.sql](migrations/2026-12-25-web-usage.sql) | Chạy trước khi triển khai thống kê thời gian sử dụng web trên trang quản lý người dùng. |
 
 **Hệ quản trị:** PostgreSQL 14 trở lên, cần extension `pg_trgm` (Supabase, Neon, Vercel Postgres đều có sẵn).
 
@@ -35,6 +36,7 @@ Database cho app học tiếng Trung (Next.js), thiết kế theo đúng các m�
 | Tài khoản | `nguoi_dung` | Tài khoản người học, XP, cấp độ và streak |
 | Tài khoản | `cai_dat_nguoi_dung` | Mục tiêu, múi giờ và tùy chọn học |
 | Tài khoản | `phien_dang_nhap` | Phiên đăng nhập và thời hạn phiên |
+| Tài khoản | `thoi_gian_su_dung_web` | Số giây dùng web theo ngày (giờ Việt Nam) của tài khoản đăng nhập. Chỉ tính khi trang hiển thị, tạm dừng sau 5 phút không tương tác. Dữ liệu độc lập với thời gian học và streak, được ghi từ khi tính năng hoạt động. |
 | Tài khoản | `thong_bao` | Thông báo của người học |
 | Tài khoản | `phan_hoi` | Đánh giá và góp ý |
 | Nội dung học | `khoa_hoc` | Các khóa học HSK |

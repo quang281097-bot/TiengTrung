@@ -1,6 +1,7 @@
 node_modules/
 .venv-listening/
 .listening-media/
+public/listening-ocr/
 __pycache__/
 .dictionary-cache/
 .next/

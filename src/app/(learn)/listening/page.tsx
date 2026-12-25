@@ -3,6 +3,7 @@ import YoutubeListeningStudio from '../../../components/practice/YoutubeListenin
 import { listeningTips, listeningTracks } from '../../../data/practiceData';
 import { publicMetadata } from '../../../lib/seo';
 import { getSessionUser } from '../../../lib/auth';
+import { publishedVideos } from '../../../lib/listeningLibraryDb';
 import '../../../styles/listening.css';
 
 export const metadata = publicMetadata('/listening');
@@ -13,7 +14,10 @@ export default async function ListeningPage({
   searchParams?: { v?: string; url?: string; mode?: string };
 }) {
   const initialVideo = searchParams?.v || searchParams?.url || undefined;
-  const cacheScope = (await getSessionUser())?.id ?? 'guest';
+  const [user, library] = await Promise.all([getSessionUser(), publishedVideos().catch(() => [])]);
+  const cacheScope = user?.id ?? 'guest';
+  const canRecognize = process.env.NODE_ENV === 'development'
+    || Boolean(user && process.env.LISTENING_WORKER_URL && process.env.LISTENING_WORKER_TOKEN);
 
   return (
     <>
@@ -25,6 +29,8 @@ export default async function ListeningPage({
 
       <YoutubeListeningStudio
         key={cacheScope}
+        library={library}
+        canRecognize={canRecognize}
         cacheScope={cacheScope}
         initialVideoParam={initialVideo}
         openPassages={!initialVideo && searchParams?.mode === 'passages'}

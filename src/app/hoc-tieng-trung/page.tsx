@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Icon from '../../components/ui/Icon';
+import { StandaloneWebSession } from '../../components/dashboard/useWebSession';
 import { HSK1_L1_TEXT_SLIDES } from '../../data/hsk1Lesson1Data';
 import { HSK1_OFFICIAL_AUDIO_TRACKS } from '../../data/hsk1OfficialAudio';
 import { publicMetadata, SITE_NAME, SITE_URL } from '../../lib/seo';
@@ -129,6 +130,7 @@ export default function BeginnerGuide() {
         </nav>
       </header>
       <main>
+        <StandaloneWebSession />
         <section className={styles.hero}>
           <div>
             <p className={styles.kicker}>Tự học tại nhà</p>

@@ -1,18 +1,24 @@
 # Tự động tạo phụ đề trong Listening
 
-Dán link ở `/listening`. Trang ưu tiên bản đã lưu trên trình duyệt, sau đó thử bài có sẵn và phụ đề YouTube. Nếu không lấy được chữ Hán từ YouTube, trang tự gửi mã video cho dịch vụ nhận diện. Có thể học khi các câu đầu xuất hiện. Kết quả tự động được lưu khi hoàn tất vào IndexedDB theo tài khoản và mã video. Khách dùng chung vùng lưu của khách trên trình duyệt này.
+Dán link ở `/listening`. Bản chỉnh sửa cá nhân được giữ trên trình duyệt. Chọn trực tiếp bài trong **Kho phụ đề** để xem bản công khai. Khi không có bản riêng, trang ưu tiên bài đã duyệt trước bộ nhớ đệm tự động, bộ bài có sẵn và YouTube CC. Khi không có CC và máy chủ chưa bật nhận diện, người học có thể nhập tệp SRT, VTT hoặc dán lời thoại. Phụ đề tự tạo của học viên được lưu ở IndexedDB theo tài khoản trên trình duyệt, không tự đăng lên kho.
 
-## Quét chữ trong tab luyện nghe
+## Tạo phụ đề trên máy rồi đăng cho học viên
 
-Khi cách tự động thất bại nhưng video vẫn phát được và có chữ ở dưới hình, dùng Chrome trên máy tính qua HTTPS hoặc localhost. Dịch vụ Python bên dưới cần đang chạy.
+1. Cài môi trường Python ở mục bên dưới. Trên máy Windows, mở `scripts/Tao-phu-de.cmd` hoặc chạy `npm.cmd run listening:srt -- "D:\Video\bai-hoc.mp4"`. Có thể chọn nhiều tệp nếu mở không kèm đường dẫn. Dùng tệp có quyền xử lý, cùng phiên bản và mốc thời gian với video YouTube. Hỗ trợ MP3, MP4, M4A, WAV, MKV, MOV, WebM, FLAC dài tối đa 2 giờ.
+2. Lần đầu cần mạng để tải mô hình Whisper small. Các tệp âm thanh và video ở lại trên máy. Whisper lấy mốc theo từ, chia câu theo khoảng nghỉ và dấu kết câu. Tệp SRT nằm trong `.listening-media/subtitles`. Tệp cũ được giữ lại. Không cần chạy web hay máy chủ Python thường trực.
+3. Đăng nhập quản trị tại `/admin/listening`. Dán liên kết YouTube, chọn **Mở hoặc tạo bài** rồi nhập SRT hoặc VTT UTF-8 (tối đa 1.500 câu, 1,5 MB). Có thể nhập phụ đề song ngữ với chữ Hán và nghĩa Việt trên các dòng riêng trong cùng một mốc.
+4. Sửa tiêu đề, chữ Hán, thời gian và nghĩa. Bấm số câu để mở video tại giây tương ứng. **Dịch câu còn thiếu** có thể gửi câu chữ Hán tới Google Dịch sau khi xác nhận. Pinyin tính lại theo chữ Hán. Kiểm tra tên riêng và những đoạn có tiếng nền. Lưu nháp không thay đổi bản đã đăng.
+5. **Duyệt và đăng** khi đủ nghĩa và có quyền chia sẻ. Học viên tải lại trang luyện nghe để thấy danh sách mới. **Ẩn bài** gỡ bản công khai, giữ bản nháp. Các bản chỉnh sửa riêng đã lưu trên trình duyệt không bị xóa.
 
-1. Chọn **Quét chữ từ tab này** và chia sẻ chính tab luyện nghe trong hộp thoại của trình duyệt. Nếu trình duyệt thiếu Region Capture hoặc không thể giới hạn vùng chia sẻ vào trình phát, ứng dụng dừng trước khi gửi ảnh.
-2. Giữ video trong tầm nhìn. Nếu video chưa tự chạy, nhấn phát. Video chạy từ đầu ở tốc độ thường, có thể tự tạm dừng để đợi OCR. Khung **Câu vừa nhận diện** hiển thị mốc thời gian, chữ Hán, Pinyin và nghĩa Việt của câu xử lý gần nhất. Tránh tua hoặc đổi tab.
-3. Chọn **Dừng và lưu** để học ngay phần đã nhận diện. Khi mở lại cùng link, chọn **Quét tiếp** để tiếp tục từ mốc đã lưu. Khi có lời thoại, trang cũng lưu tiến độ khoảng 20 giây một lần. Quét hết thời lượng vẫn có thể bỏ sót câu.
+Khi cài mới dùng `database/schema.sql`. Với database cũ, chạy `node --env-file=.env.local scripts/listening-migrate.cjs` trên đúng môi trường. Chạy kiểm thử với `node --env-file=.env.local --test scripts/listening-library.test.cjs`. Hệ thống chỉ lưu nội dung, mốc thời gian, tiêu đề và mã video. Video vẫn phát trên YouTube.
 
-Trình duyệt chỉ gửi ảnh JPEG của dải dưới video (960 × 156) và thời gian phát cho máy chủ OCR. Không thu âm. Ảnh được xử lý trong RAM. Chữ được dịch theo quy trình bên dưới. Chuyển sang tab khác sẽ dừng chia sẻ.
+## Mở phụ đề riêng
 
-Trang hiển thị số dòng có cả Pinyin và nghĩa Việt. Một số dòng rất ngắn có độ tin cậy thấp hoặc trùng một phần câu bên cạnh được ẩn khi học. Chọn **Hiện … dòng nghi nhiễu** để đối chiếu với bản OCR đầy đủ. Bộ lọc chỉ thay đổi cách hiển thị, giữ nguyên các dòng trong IndexedDB và luôn hiện câu đã sửa.
+Chọn **Mở SRT/VTT** ở cạnh ô liên kết. Không cần chờ tải CC. Tệp UTF-8 tối đa 300 KB, có tối đa 1.500 câu tiếng Trung, mỗi câu có mốc bắt đầu và kết thúc. Đặt nghĩa Việt ở dòng tiếp theo trong cùng mốc nếu có. Trình duyệt tạo Pinyin và lưu bài theo mã video và tài khoản, không tải tệp lên máy chủ. Khách dùng chung một hồ sơ trình duyệt sẽ dùng chung bộ nhớ dành cho khách.
+
+Tên dạng `Bai-hoc-abcDEF11223.zh-vi.srt` hoặc `Bai hoc [abcDEF11223].vtt` cho phép mở thẳng video bằng mã trong tên. Nếu tệp không có mã, dán liên kết trước. Mở lại đúng liên kết trên cùng trình duyệt để dùng phụ đề đã lưu. Các bản quét hình cũ không được nạp lại.
+
+Khi cần dịch, chọn **Dán lời thoại hoặc phụ đề cần dịch**. Thao tác tạo bài từ ô này sẽ gửi văn bản cho máy chủ và có thể gửi những câu thiếu nghĩa đến Google Dịch. Chỉ dùng khi đồng ý chia sẻ văn bản với dịch vụ dịch.
 
 ## Chạy trên máy phát triển
 
@@ -37,11 +43,10 @@ Trên Linux, dùng `python3.12 -m venv .venv-listening` và `.venv-listening/bin
 
 ## Phạm vi nhận diện
 
-- Với link công khai, yt-dlp tải tạm luồng hình riêng, tối đa 720p. FFmpeg lấy 5 khung mỗi giây. RapidOCR đọc chữ sáng có viền tối gần giữa phần dưới khung hình. Chữ dọc, chữ chuyển động, cảnh quá sáng và câu rất ngắn có thể bị bỏ sót. Video trực tiếp, quá 2 giờ, quá 1 GiB hoặc không có luồng hình phù hợp có thể không xử lý được.
-- Chỉ sử dụng nội dung có quyền xử lý. Để dùng video hoặc âm thanh có sẵn, đặt tệp tại `.listening-media/<videoId>.mp4` trên máy chạy dịch vụ. Các đuôi khác gồm webm, mkv, mov, wav, m4a và mp3. Tệp cần trùng mốc thời gian với video. Khi tệp có âm thanh và OCR không có kết quả, Faster-Whisper nhận diện tiếng Trung. Lần đầu cần tải mô hình hoặc đặt `LISTENING_WHISPER_MODEL` thành đường dẫn mô hình cục bộ. Dịch vụ không tải âm thanh YouTube.
+- Dịch vụ chỉ nhận giọng nói từ tệp âm thanh hoặc video do người vận hành cung cấp tại `.listening-media/<videoId>.mp4`. Các đuôi khác gồm webm, mkv, mov, wav, m4a và mp3. Tệp phải có âm thanh, dài tối đa 2 giờ, dung lượng tối đa 1 GiB và khớp mốc phát của video YouTube. Dịch vụ không tải video hay phân tích khung hình. Lần đầu cần tải mô hình Faster-Whisper hoặc đặt `LISTENING_WHISPER_MODEL` thành đường dẫn mô hình cục bộ.
 - Thư viện do người vận hành quản lý. Chỉ đặt nội dung được phép chia sẻ với mọi người học có mã video. Không dùng làm kho tệp cá nhân. Thư mục này cùng môi trường Python được loại khỏi Git.
-- Từng câu được tạo Pinyin tại máy chủ. Câu chưa có bản dịch phù hợp trong kho bài học được gửi đến Google Translate để dịch sang tiếng Việt. Nếu dịch vụ dịch gián đoạn, câu có thể thiếu nghĩa. Dùng **Sửa** hoặc **Kiểm tra** để sửa chữ Hán và nghĩa Việt, Pinyin sẽ được tính lại. **Tạo lại phụ đề** có thể thay thế các sửa đổi đã lưu.
-- Bộ nhớ đệm trình duyệt chỉ chứa dữ liệu bài học. Phát video cần kết nối YouTube. Khi chuyển link, trang dừng theo dõi công việc cũ. Dịch vụ kiểm tra công việc không còn người theo dõi sau hai phút và xóa tệp tải tạm khi kết thúc. Kết quả tạm trong RAM được dọn ở lần tạo công việc tiếp theo sau 15 phút không dùng.
+- Từng câu được tạo Pinyin tại máy chủ. Câu chưa có bản dịch phù hợp trong kho bài học được gửi đến Google Translate để dịch sang tiếng Việt. Nếu dịch vụ dịch gián đoạn, câu có thể thiếu nghĩa. Dùng **Sửa** hoặc **Kiểm tra** để sửa chữ Hán và nghĩa Việt, Pinyin sẽ được tính lại. **Tải lại phụ đề** có thể thay thế các sửa đổi đã lưu.
+- Bộ nhớ đệm trình duyệt chỉ chứa dữ liệu bài học. Phát video cần kết nối YouTube. Khi chuyển link, trang dừng theo dõi công việc cũ. Dịch vụ kiểm tra công việc không còn người theo dõi sau hai phút. Kết quả tạm trong RAM được dọn ở lần tạo công việc tiếp theo sau 15 phút không dùng.
 
 ## Chạy ngoài localhost
 
@@ -54,4 +59,4 @@ node --test scripts/passage-quiz.test.cjs scripts/listening-passages.test.cjs
 .\.venv-listening\Scripts\python.exe -m unittest discover -s workers/listening
 ```
 
-Để kiểm tra thực tế, dán một link có chữ trong hình nhưng không có CC. Kiểm tra tiến độ tải, câu đầu và cuối, rồi mở lại link để xác nhận thông báo dùng phụ đề đã lưu. Dán một video khác khi quét để kiểm tra không lẫn lời thoại giữa hai bài.
+Để kiểm tra, dán liên kết không có CC, mở tệp song ngữ và kiểm tra câu đầu, câu cuối. Dán lại liên kết để kiểm tra việc đọc bộ nhớ trình duyệt. Với một mã video khác, trình duyệt không được hiện lại các câu đã lưu cho video trước.

@@ -4,13 +4,12 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import { usePathname } from 'next/navigation';
 import { courseAccessChanged } from '../../data/homeData';
-import type { SessionUser } from '../../lib/auth';
-
-type HeaderUser = Pick<SessionUser, 'sessionId' | 'displayName' | 'role' | 'avatarUrl'>;
+import { useWebSession, type HeaderUser } from './useWebSession';
 
 type SidebarContextType = {
   user: HeaderUser | null;
   userReady: boolean;
+  flushUsage: () => Promise<void>;
   lockedSlugs: string[] | null;
   setUser: Dispatch<SetStateAction<HeaderUser | null>>;
   isCollapsed: boolean;
@@ -23,6 +22,7 @@ type SidebarContextType = {
 const SidebarContext = createContext<SidebarContextType>({
   user: null,
   userReady: false,
+  flushUsage: async () => {},
   lockedSlugs: null,
   setUser: () => {},
   isCollapsed: true,
@@ -34,8 +34,7 @@ const SidebarContext = createContext<SidebarContextType>({
 
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? '/';
-  const [user, setUser] = useState<HeaderUser | null>(null);
-  const [userReady, setUserReady] = useState(false);
+  const { user, setUser, userReady, flushUsage } = useWebSession();
   const [lockedSlugs, setLockedSlugs] = useState<string[] | null>(null);
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
@@ -43,32 +42,8 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   const userToggledRef = useRef(false);
 
   useEffect(() => {
-    let controller: AbortController | undefined;
-    async function refreshUser() {
-      controller?.abort();
-      controller = new AbortController();
-      const { signal } = controller;
-      try {
-        const response = await fetch('/api/auth/me', { cache: 'no-store', signal });
-        const data = response.ok ? await response.json() : null;
-        if (signal.aborted) return;
-        setUser(data?.user ?? null);
-        if (window.innerWidth >= 901 && !userToggledRef.current && !data?.user) setIsCollapsed(false);
-      } catch {
-        if (!signal.aborted) setUser(null);
-      } finally {
-        if (!signal.aborted) setUserReady(true);
-      }
-    }
-    void refreshUser();
-    window.addEventListener('focus', refreshUser);
-    window.addEventListener('pageshow', refreshUser);
-    return () => {
-      controller?.abort();
-      window.removeEventListener('focus', refreshUser);
-      window.removeEventListener('pageshow', refreshUser);
-    };
-  }, []);
+    if (userReady && !user && window.innerWidth >= 901 && !userToggledRef.current) setIsCollapsed(false);
+  }, [userReady, user]);
 
   useEffect(() => {
     let controller: AbortController | undefined;
@@ -130,7 +105,7 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
 
   return (
     <SidebarContext.Provider
-      value={{ user, userReady, setUser, lockedSlugs, isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation }}
+      value={{ user, userReady, setUser, flushUsage, lockedSlugs, isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation }}
     >
       {children}
     </SidebarContext.Provider>

@@ -1,3 +1,5 @@
+import { HANBAN_2018_SUMMARIES } from './hsk5Hanban2018';
+
 export type Hsk5SectionKey = 'listening' | 'reading' | 'writing';
 
 export type ChoiceLetter = 'A' | 'B' | 'C' | 'D';
@@ -122,6 +124,7 @@ export type Hsk5ExamSummary = {
   shortTitle: string;
   title: string;
   hasTranscript: boolean;
+  listeningMinutes?: number;
   audioUrl: string;
   pdfDriveUrl: string;
   mp3DriveUrl: string;
@@ -281,6 +284,9 @@ export const HSK5_NGUYENKHOI_ARCHIVE: Hsk5ArchiveItem[] = [
     mp3Url: 'https://drive.google.com/file/d/1CHCLPwYvp1F3KAmGFDTcQw_tp0Xn6iKa/view?usp=sharing',
     interactiveExamId: 'h51333',
   },
+  ...HANBAN_2018_SUMMARIES.map(({ index, code, title, pdfDriveUrl, mp3DriveUrl, id }) => ({
+    index, code, title, pdfUrl: pdfDriveUrl, mp3Url: mp3DriveUrl, interactiveExamId: id,
+  })),
 ];
 
 export function normalizeChineseSentence(input: string): string {

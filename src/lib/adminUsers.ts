@@ -4,6 +4,8 @@ import type { SessionUser } from './auth';
 export type ManagedUser = Pick<SessionUser, 'id' | 'displayName' | 'email' | 'role'> & {
   createdAt: string;
   lastStudyDate: string | null;
+  webSeconds: number;
+  todayWebSeconds: number;
   lockedAt: string | null;
 };
 
@@ -44,11 +46,22 @@ export async function listUsers(pool: Pool, params: URLSearchParams): Promise<Us
   const { matched, ...counts } = stats.rows[0];
   const page = Math.max(1, Math.min(Math.ceil(matched / PAGE_SIZE), Number.isSafeInteger(requested) ? requested : 1));
   const result = await pool.query<ManagedUser>(
-    `SELECT id, display_name AS "displayName", email, role,
-            created_at AS "createdAt", last_study_date::text AS "lastStudyDate", locked_at AS "lockedAt"
-     FROM nguoi_dung WHERE ${filter}
-     ORDER BY created_at DESC, id
-     LIMIT $4 OFFSET $5`,
+    `WITH accounts AS (
+       SELECT id, display_name, email, role, created_at, last_study_date, locked_at
+       FROM nguoi_dung WHERE ${filter}
+       ORDER BY created_at DESC, id
+       LIMIT $4 OFFSET $5
+     )
+     SELECT id, display_name AS "displayName", email, role,
+            created_at AS "createdAt", last_study_date::text AS "lastStudyDate", locked_at AS "lockedAt",
+            stats.total AS "webSeconds", stats.today AS "todayWebSeconds"
+     FROM accounts a
+     CROSS JOIN LATERAL (
+       SELECT coalesce(sum(seconds), 0)::float8 AS total,
+              coalesce(max(seconds) FILTER (WHERE day = (now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date), 0) AS today
+       FROM thoi_gian_su_dung_web WHERE user_id = a.id
+     ) stats
+     ORDER BY created_at DESC, id`,
     [...values, PAGE_SIZE, (page - 1) * PAGE_SIZE],
   );
   return { users: result.rows, counts, matched, page, pageSize: PAGE_SIZE };

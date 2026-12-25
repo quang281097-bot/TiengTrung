@@ -20,6 +20,13 @@ function date(value: string) {
   return dateFormat.format(new Date(value));
 }
 
+function duration(seconds: number) {
+  if (seconds < 60) return `${seconds} giây`;
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  return [hours && `${hours.toLocaleString('vi-VN')} giờ`, minutes && `${minutes} phút`].filter(Boolean).join(' ');
+}
+
 function AccountDialog({ user, dismiss, saved }: {
   user: ManagedUser;
   dismiss: () => void;
@@ -204,6 +211,7 @@ export default function UserManager() {
                 <th scope="col">Vai trò</th>
                 <th scope="col">Ngày tham gia</th>
                 <th scope="col">Lần học gần nhất</th>
+                <th scope="col">Thời gian dùng web</th>
                 <th scope="col">Trạng thái</th>
                 <th scope="col">Thao tác</th>
               </tr>
@@ -220,6 +228,14 @@ export default function UserManager() {
                   <td data-label="Vai trò">{user.role === 'admin' ? 'Quản trị viên' : 'Học viên'}</td>
                   <td data-label="Ngày tham gia">{date(user.createdAt)}</td>
                   <td data-label="Lần học gần nhất">{user.lastStudyDate ? date(user.lastStudyDate) : 'Chưa có'}</td>
+                  <td className={styles.usageCell} data-label="Thời gian dùng web">
+                    {user.webSeconds ? (
+                      <div className={styles.usage}>
+                        <strong>Tổng {duration(user.webSeconds)}</strong>
+                        <span>Hôm nay {duration(user.todayWebSeconds)}</span>
+                      </div>
+                    ) : <span className={styles.noUsage}>Chưa ghi nhận</span>}
+                  </td>
                   <td data-label="Trạng thái">
                     <span className={styles.badge} data-locked={Boolean(user.lockedAt)}
                       title={user.lockedAt ? `Khóa từ ${date(user.lockedAt)}` : undefined}>
@@ -240,6 +256,9 @@ export default function UserManager() {
               ))}
             </tbody>
           </table>
+          {data.users.length > 0 && <p className={styles.usageNote}>
+            Thời gian dùng web chỉ tính khi trang đang hiển thị và tạm dừng sau 5 phút không tương tác. Ngày tính theo giờ Việt Nam.
+          </p>}
           {!data.users.length && <p className={styles.empty} role="status">{busy ? 'Đang tìm…' : 'Không tìm thấy tài khoản phù hợp.'}</p>}
           <footer className={styles.footer}>
             <span aria-live="polite">{busy ? 'Đang cập nhật…' : data.matched ? `${start+1}–${start+data.users.length} trong ${data.matched} tài khoản` : '0 tài khoản'}</span>

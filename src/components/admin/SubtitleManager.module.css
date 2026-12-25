@@ -1,0 +1,28 @@
+.shell { display:grid; gap:16px; min-width:0; grid-template-columns:minmax(0,1fr); color:var(--lx-ink,#263b34); }
+.shell h1 { font-size:clamp(23px,3vw,32px); margin:0 0 6px; }
+.shell p { margin:0; line-height:1.6; overflow-wrap:anywhere; }
+.shell header p,.shell details p,.shell small,.row span { color:var(--lx-muted,#706558); }
+.panel { margin:0; min-width:0; padding:clamp(14px,2vw,24px); background:var(--lx-card,white); border:1px solid var(--lx-border,#e6dfd3); border-radius:18px; display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:14px; }
+.shell label { display:grid; min-width:0; gap:6px; font-size:13px; font-weight:600; }
+.shell input,.shell select,.shell button { min-width:0; width:100%; padding:10px 12px; border:1px solid var(--lx-border,#dbd8cc); border-radius:10px; font:inherit; font-size:15px; background:var(--lx-card,white); color:inherit; }
+.shell input[type=file] { border-style:dashed; background:#f7faf8; }
+.shell .flex { flex:1 1 260px; }
+.shell button,.shell summary,.shell a { cursor:pointer; color:#20634d; font-weight:650; font-size:14px; }
+.shell details p { padding-top:10px; font-size:14px; }
+.shell button { width:auto; }
+.shell button:disabled { cursor:default; opacity:.52; }
+.shell button:enabled:hover { border-color:#287459; }
+.shell .primary { color:white; background:var(--lx-forest,#1f4334); border-color:transparent; }
+.cue { display:grid; grid-template-columns:60px 96px 96px 1fr 1fr auto; gap:10px; align-items:start; border-top:1px solid var(--lx-border,#e6dfd3); padding-top:16px; }
+.cue a,.cue button { margin-top:20px; }
+.cue small { overflow-wrap:anywhere; font-size:14px; font-weight:400; }
+.cue input[lang] { font-size:17px; }
+.notice,.error { padding:12px 16px; border-radius:12px; color:#215d48; background:#e7f5eb; }
+.error { color:#962b28; background:#fff0e8; }
+@media(max-width:1100px) {
+  .cue { grid-template-columns:auto 1fr 1fr auto; }
+  .cue label:nth-of-type(n+3) { grid-column:1/-1; }
+  .cue button { grid-row:1; grid-column:4; }
+  .cue input { padding:10px 6px; }
+}

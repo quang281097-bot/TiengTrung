@@ -83,7 +83,7 @@
 .table th { color: #705d4a; padding-block: 13px; white-space: nowrap; font-weight: 600; font-size: 13px; background: #fcf7ef; }
 .table :is(th, td):first-child { padding-left: 22px; }
 .table :is(th, td):last-child { padding-right: 22px; text-align: right; }
-.table th:first-child { width: 33%; }
+.table th:first-child { width: 26%; }
 .table tbody tr:hover { background: #fffcf7; }
 .identity { min-width: 0; }
 .avatar {
@@ -104,6 +104,10 @@
 .person strong { font-size: 15px; }
 .person span, .protected, .footer, .root .empty { color: var(--muted); }
 .person span, .footer { font-size: 13px; }
+.usage { display: grid; gap: 3px; font-size: 14px; }
+.usage strong { color: var(--green); font-weight: 600; }
+.usage span, .noUsage, .root .usageNote { color: var(--muted); font-size: 13px; }
+.root .usageNote { padding: 14px 22px 0; }
 .badge { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 5px 10px; background: #e7f6ef; color: var(--green); border-radius: 30px; font-weight: 600; font-size: 12px; }
 .badge::before { content: ''; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
 .badge[data-locked=true] { background: #fcebe7; color: var(--red); }
@@ -125,17 +129,17 @@
 .confirm { justify-content: flex-end; margin-top: 22px; flex-wrap: wrap; }
 .confirm .primary { background: var(--lx-red); color: #fff; border-color: var(--lx-red); }
 .confirm .primary:not(:disabled):hover { background: #550902; }
-@container accounts (max-width: 940px) {
+@container accounts (max-width: 1080px) {
   .metrics svg { width: 33px; height: 33px; padding: 7px; right: 10px; }
   .metrics > div { padding: 14px 12px; }
   .root .metrics { gap: 10px; }
   .table :is(th, td) { font-size: 13px; padding: 14px 7px; }
-  .table th:first-child { width: 29%; }
+  .table th:first-child { width: 24%; }
   .table th { font-size: 12px; }
   .identity { gap: 8px; }
   .avatar { width: 32px; height: 32px; }
 }
-@container accounts (max-width: 820px) {
+@container accounts (max-width: 920px) {
   .root .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .table, .table tbody { display: block; }
   .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -143,6 +147,8 @@
   .table tr { display: flex; flex-direction: column; gap: 10px; padding: 15px; border: 1px solid var(--border); border-radius: 12px; }
   .table tr td, .table tr td:first-child, .table tr td:last-child { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0; border: 0; }
   .table tr td[data-label]::before { content: attr(data-label); color: var(--muted); }
+  .usage { text-align: right; }
+  .root .usageNote { padding-inline: 14px; }
   .table tr td:first-child { padding-bottom: 12px; border-bottom: 1px solid #f2e8d9; margin-bottom: 2px; }
   .table tr td:last-child { margin-top: auto; }
   .table tr td:has(.protected) { display: none; }
@@ -164,4 +170,18 @@
   .filters button { width: 100%; }
   .table tbody { grid-template-columns: minmax(0, 1fr); }
   .dialog { padding: 20px; }
+}
+@container accounts (max-width: 380px) or (600px < width < 740px) {
+  .table tr td.usageCell {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    background: #fcf7ef;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .usage { text-align: left; }
+}
+@container accounts (max-width: 320px) {
+  .filters select { flex-basis: 100%; padding-inline: 10px; }
 }

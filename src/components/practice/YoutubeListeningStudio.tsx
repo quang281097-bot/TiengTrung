@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 
 import type { ListeningTrack } from '../../data/practiceData';
+import type { LibraryEntry } from '../../lib/listeningLibrary';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import { readSubtitleCache, writeSubtitleCache } from '../../lib/youtubeSubtitleCache';
 import { recognizeVideo, progressLabel, type RecognitionProgress } from '../../lib/listeningRecognition';
-import { filterOcrLines, isPhoneticTranslation, scanListeningTab } from '../../lib/listeningTabScan';
+import { localSubtitleLesson, localSubtitleVideoId } from '../../lib/localListeningSubtitles';
 import {
   extractYoutubeVideoId,
   formatTimeMmSs,
@@ -119,6 +120,7 @@ const PLAYBACK_RATES: Array<{ value: number; label: string; desc: string }> = [
 
 const RECENT_STORAGE_KEY = 'dodo:youtube-listening-recent-v1';
 const cacheMessages = {
+  library: 'Đang dùng phụ đề đã duyệt của DoDo.',
   saved: 'Đã lưu phụ đề trên trình duyệt này.',
   restored: 'Đang dùng phụ đề đã lưu trên trình duyệt này.',
   unavailable: 'Trình duyệt chưa lưu được phụ đề. Bạn vẫn có thể học trong lần mở này.',
@@ -132,6 +134,8 @@ type RecentVideoItem = {
 type VideoMeta = Pick<YoutubeListeningLesson, 'videoId' | 'title' | 'channelTitle' | 'durationSeconds'>;
 
 export default function YoutubeListeningStudio({
+  library = [],
+  canRecognize = false,
   initialVideoParam,
   cacheScope = 'guest',
   openPassages = false,
@@ -139,6 +143,8 @@ export default function YoutubeListeningStudio({
   classicTips,
 }: {
   initialVideoParam?: string;
+  library?: LibraryEntry[];
+  canRecognize?: boolean;
   cacheScope?: string;
   openPassages?: boolean;
   classicTracks: ListeningTrack[];
@@ -149,20 +155,10 @@ export default function YoutubeListeningStudio({
 
   const [activeTab, setActiveTab] = useState<'youtube' | 'classic' | 'passages'>(openPassages ? 'passages' : 'youtube');
   const [urlInput, setUrlInput] = useState(initialVideoParam ?? '');
-  const [rawLesson, setLesson] = useState<YoutubeListeningLesson | null>(null);
-  const [showRawOcr, setShowRawOcr] = useState(false);
-  const rawLessonRef = useRef(rawLesson);
-  rawLessonRef.current = rawLesson;
-  const filtered = useMemo(() => {
-    if (rawLesson?.captionSource !== 'ocr') return rawLesson;
-    const lines = filterOcrLines(rawLesson.lines);
-    return lines === rawLesson.lines ? rawLesson : { ...rawLesson, lines };
-  }, [rawLesson]);
-  const lesson = showRawOcr ? rawLesson : filtered;
-  const hiddenCount = (rawLesson?.lines.length ?? 0) - (filtered?.lines.length ?? 0);
-  const needsTranslation = useMemo(() => new Set(lesson?.captionSource === 'ocr'
-    ? lesson.lines.filter(line => !line.pinyin.trim() || !line.meaningVi.trim() || isPhoneticTranslation(line))
-      .map(line => line.id) : []), [lesson]);
+  const [lesson, setLesson] = useState<YoutubeListeningLesson | null>(null);
+  const localFile = useRef<HTMLInputElement>(null);
+  const needsTranslation = useMemo(() => new Set(lesson?.lines
+    .filter(line => !line.pinyin.trim() || !line.meaningVi.trim()).map(line => line.id)), [lesson]);
   const hasVideo = Boolean(lesson);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -175,15 +171,12 @@ export default function YoutubeListeningStudio({
   const [recognition, setRecognition] = useState<RecognitionProgress | null>(null);
   const [edit, setEdit] = useState<{ index: number; hanzi: string; meaningVi: string } | null>(null);
   const lessonRequest = useRef<AbortController | null>(null);
-  const stopTabScan = useRef<AbortController | null>(null);
-  const [tabScan, setTabScan] = useState<{
-    partial?: YoutubeListeningLesson; draining?: boolean; stopping?: boolean;
-  } | null>(null);
 
   useEffect(() => () => lessonRequest.current?.abort(), []);
 
   // Player & Subtitle states
   const [isPlaying, setIsPlaying] = useState(false);
+  const [betweenLines, setBetweenLines] = useState(false);
   const [isPlayerReady, setIsPlayerReady] = useState(false);
   const [playerFailed, setPlayerFailed] = useState(false);
   const [playerAttempt, setPlayerAttempt] = useState(0);
@@ -271,9 +264,10 @@ export default function YoutubeListeningStudio({
   const openLesson = useCallback(async (
     next: YoutubeListeningLesson, signal: AbortSignal, restored = false, keepPosition = false,
   ) => {
-    const saved = restored || await writeSubtitleCache(cacheScope, next);
+    const shared = next.captionSource === 'library' && !next.personalEdit;
+    const saved = restored || shared || await writeSubtitleCache(cacheScope, next);
     if (signal.aborted) return;
-    setCacheStatus(restored ? 'restored' : saved ? 'saved' : 'unavailable');
+    setCacheStatus(shared ? 'library' : restored ? 'restored' : saved ? 'saved' : 'unavailable');
     setLesson(next);
     if (!keepPosition) setActiveLineIndex(0);
     setPendingVideo(null);
@@ -282,7 +276,7 @@ export default function YoutubeListeningStudio({
   }, [cacheScope, pushRecentVideo]);
 
   const fetchYoutubeLesson = useCallback(
-    async (rawUrlOrId: string, retry = false, refresh = false) => {
+    async (rawUrlOrId: string, retry = false, refresh = false, preferLibrary = false) => {
       setFocusMode(false);
       const videoId = extractYoutubeVideoId(rawUrlOrId);
       if (!videoId) {
@@ -293,9 +287,6 @@ export default function YoutubeListeningStudio({
       }
 
       lessonRequest.current?.abort();
-      setTabScan(null);
-      setShowRawOcr(false);
-      stopTabScan.current = null;
       const controller = new AbortController();
       lessonRequest.current = controller;
       if (!refresh) setCacheStatus(null);
@@ -308,7 +299,7 @@ export default function YoutubeListeningStudio({
         videoId,
         title: preset?.title ?? `YouTube (${videoId})`,
         channelTitle: '',
-        durationSeconds: preset ? 810 : 120,
+        durationSeconds: preset ? 810 : 0,
         thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
         captionSource: preset ? 'custom' : 'youtube-cc',
         lines: [],
@@ -326,11 +317,12 @@ export default function YoutubeListeningStudio({
       speech.stop();
 
       setIsLoading(true);
-      const previous = refresh ? rawLessonRef.current : null;
+      const previous = refresh && lessonRef.current?.videoId === videoId && lessonRef.current.lines.length
+        ? lessonRef.current : null;
       try {
         const cached = refresh ? null : await readSubtitleCache(cacheScope, videoId);
         if (controller.signal.aborted) return;
-        if (cached) {
+        if (cached && !preferLibrary && (cached.personalEdit || !library.some(item => item.videoId === videoId))) {
           await openLesson(cached, controller.signal, true);
           return;
         }
@@ -350,6 +342,12 @@ export default function YoutubeListeningStudio({
         if (!res.ok || !hasChineseSubtitles(data.lesson) || data.lesson.videoId !== videoId) {
           if (data.code === 'NO_CHINESE_CAPTIONS' && data.videoMeta?.videoId === videoId) {
             const meta = data.videoMeta;
+            if (!canRecognize) {
+              setLesson(previous || { ...preview, ...meta });
+              setPendingVideo({ ...meta, reason: previous ? 'Chưa có bản mới. Bạn vẫn có thể dùng bản trước.'
+                : 'Chưa lấy được phụ đề tiếng Trung. Bạn có thể nghe ngay hoặc mở SRT/VTT trên máy.' });
+              return;
+            }
             setPendingVideo(null);
             try {
               const recognized = await recognizeVideo({ ...preview, ...meta }, controller.signal, refresh,
@@ -365,8 +363,9 @@ export default function YoutubeListeningStudio({
               if (previous) {
                 setLesson(previous);
                 setActiveLineIndex(0);
-                setErrorMsg(reason + ' Bản phụ đề trước vẫn được giữ lại.');
+                setPendingVideo({ ...meta, reason: reason + ' Bản phụ đề trước vẫn được giữ lại.' });
               } else {
+                setLesson({ ...preview, ...meta });
                 setPendingVideo({ ...meta, reason });
               }
             }
@@ -393,7 +392,7 @@ export default function YoutubeListeningStudio({
         }
       }
     },
-    [cacheScope, openLesson, speech, playerFailed],
+    [cacheScope, openLesson, speech, playerFailed, library, canRecognize],
   );
 
   // Tự động tải nếu URL có truyền ?v=...
@@ -417,7 +416,6 @@ export default function YoutubeListeningStudio({
     let bufferTimeout: number | undefined;
     const fail = () => {
       if (cancelled) return;
-      stopTabScan.current?.abort();
       window.clearTimeout(bufferTimeout);
       setIsPlaying(false);
       setIsPlayerReady(false);
@@ -439,7 +437,6 @@ export default function YoutubeListeningStudio({
             playsinline: 1,
             rel: 0,
             modestbranding: 1,
-            cc_load_policy: 1,
             cc_lang_pref: captionLanguage,
             iv_load_policy: 3,
           },
@@ -474,7 +471,6 @@ export default function YoutubeListeningStudio({
 
     return () => {
       cancelled = true;
-      stopTabScan.current?.abort();
       window.clearTimeout(timeout);
       window.clearTimeout(bufferTimeout);
       pendingSeek.current = null;
@@ -517,6 +513,8 @@ export default function YoutubeListeningStudio({
       const seek = pendingSeek.current;
       if (seek && performance.now() < seek.until && Math.abs(currentTime - seek.start) > 0.5) return;
       pendingSeek.current = null;
+      const current = lines[activeLineIdxRef.current];
+      setBetweenLines(!current || currentTime < current.start - .08 || currentTime >= current.end + .15);
 
       // 1. Nếu đang lặp cố định 1 câu (từ nút Loop câu hoặc chế độ Lặp lại câu)
       const activeLoopIdx =
@@ -578,7 +576,10 @@ export default function YoutubeListeningStudio({
       }
     }, 85);
 
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      setBetweenLines(false);
+    };
   }, [isPlaying, isPlayerReady]);
 
   // Chừa phần lớn khoảng trống cho câu tiếp theo, chỉ cuộn bên trong danh sách.
@@ -606,8 +607,8 @@ export default function YoutubeListeningStudio({
   }, [activeLineIndex, autoScroll, activeTab, lesson, showPinyin, showMeaning, wideScreen, focusMode]);
 
   const activeLine: ListeningSubtitleLine | null = useMemo(
-    () => tabScan ? null : lesson?.lines[activeLineIndex] ?? lesson?.lines[0] ?? null,
-    [lesson?.lines, activeLineIndex, tabScan],
+    () => lesson?.lines[activeLineIndex] ?? lesson?.lines[0] ?? null,
+    [lesson?.lines, activeLineIndex],
   );
 
   const playSpecificSentence = useCallback(
@@ -708,7 +709,7 @@ export default function YoutubeListeningStudio({
 
   // Phím tắt tiện lợi khi luyện nghe: Space (Phát/Dừng), ← (Câu trước), → (Câu tiếp), R (Nghe lại câu)
   useEffect(() => {
-    if (activeTab !== 'youtube' || !hasVideo || tabScan) return;
+    if (activeTab !== 'youtube' || !hasVideo) return;
     const onKeyDown = (ev: KeyboardEvent) => {
       if (ev.defaultPrevented || ev.isComposing) return;
       if (focusMode && document.querySelector('.lx-dictionary-chat-panel')) return;
@@ -739,7 +740,7 @@ export default function YoutubeListeningStudio({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTab, hasVideo, activeLineIndex, lineCount, playMode, playSpecificSentence, toggleMainPlayPause, focusMode, exitFocusMode, tabScan]);
+  }, [activeTab, hasVideo, activeLineIndex, lineCount, playMode, playSpecificSentence, toggleMainPlayPause, focusMode, exitFocusMode]);
 
   async function handleSubmitUrl(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -749,6 +750,12 @@ export default function YoutubeListeningStudio({
 
   async function handleSubmitCustomSubtitles() {
     if (!pendingVideo || !customSubText.trim() || isSubmittingCustomSub) return;
+    if (lesson?.personalEdit && !window.confirm('Thay bản đã sửa trên trình duyệt này bằng phụ đề mới?')) return;
+    const seconds = playerRef.current?.getDuration?.() || pendingVideo.durationSeconds;
+    if (!customSubText.includes('-->') && !seconds) {
+      setErrorMsg('Chưa xác định được thời lượng. Hãy phát video trước hoặc chọn tệp có mốc thời gian.');
+      return;
+    }
     lessonRequest.current?.abort();
     const controller = new AbortController();
     lessonRequest.current = controller;
@@ -764,7 +771,7 @@ export default function YoutubeListeningStudio({
           rawSubtitles: customSubText,
           title: pendingVideo.title,
           channelTitle: pendingVideo.channelTitle,
-          durationSeconds: pendingVideo.durationSeconds,
+          durationSeconds: seconds,
         }),
       });
       const data = (await res.json()) as { lesson?: YoutubeListeningLesson; error?: string };
@@ -772,7 +779,7 @@ export default function YoutubeListeningStudio({
       if (!res.ok || !hasChineseSubtitles(data.lesson) || data.lesson.videoId !== pendingVideo.videoId) {
         throw new Error(data.error ?? 'Không thể tạo phụ đề từ nội dung đã dán.');
       }
-      await openLesson(data.lesson, controller.signal);
+      await openLesson({ ...data.lesson, personalEdit: true }, controller.signal);
     } catch (err) {
       if (controller.signal.aborted) return;
       setErrorMsg(err instanceof Error ? err.message : 'Không thể xử lý phụ đề.');
@@ -781,76 +788,56 @@ export default function YoutubeListeningStudio({
     }
   }
 
-  async function startTabScan() {
-    const mount = playerMountRef.current;
-    const player = playerRef.current;
-    if (!mount || !player || !rawLesson || !isPlayerReady || tabScan || isLoading) return;
-    const preview = pendingVideo ? { ...rawLesson, title: pendingVideo.title, channelTitle: pendingVideo.channelTitle,
-      durationSeconds: pendingVideo.durationSeconds } : rawLesson;
-    lessonRequest.current?.abort();
-    const controller = new AbortController();
-    const stop = new AbortController();
-    lessonRequest.current = controller;
-    stopTabScan.current = stop;
-    setTabScan({});
-    setEdit(null);
+  async function openLocalFile(file: File) {
+    const request = lessonRequest.current;
     setErrorMsg('');
-    setLoopLineIndex(null);
-    setSingleShotEndSec(null);
-    setPlayMode('continuous');
-    setPlaybackRate(1);
-    player.setPlaybackRate(1);
-    speech.stop();
-    let latest: YoutubeListeningLesson | undefined;
-    let checkpoint = preview.tabScanUntil ?? 0;
-    const saveProgress = () => {
-      if (latest?.lines.length) void writeSubtitleCache(cacheScope, latest);
-    };
-    controller.signal.addEventListener('abort', saveProgress);
+    setIsSubmittingCustomSub(true);
     try {
-      const result = await scanListeningTab(mount, player, preview, controller.signal, stop.signal,
-        (partial, draining) => {
-          latest = partial;
-          setTabScan({ partial, draining, stopping: stop.signal.aborted });
-          if (partial.tabScanUntil && partial.tabScanUntil - checkpoint >= 20) {
-            checkpoint = partial.tabScanUntil;
-            saveProgress();
-          }
-        });
-      if (result && !controller.signal.aborted) {
-        controller.signal.removeEventListener('abort', saveProgress);
-        await openLesson(result, controller.signal);
-      }
+      if (file.size > 300000) throw new Error('Chọn tệp SRT hoặc VTT tối đa 300 KB.');
+      const videoId = localSubtitleVideoId(file.name, urlInput);
+      const [text, cached] = await Promise.all([file.text(), readSubtitleCache(cacheScope, videoId)]);
+      if (request !== lessonRequest.current) return;
+      const current = lessonRef.current;
+      const duration = current?.videoId === videoId && isPlayerReady ? playerRef.current?.getDuration?.() : 0;
+      const next = localSubtitleLesson(videoId, text, current, duration);
+      if ((cached?.personalEdit || (current?.videoId === videoId && current.personalEdit))
+        && !window.confirm('Thay phụ đề cá nhân của video này bằng tệp vừa chọn?')) return;
+
+      request?.abort();
+      const controller = new AbortController();
+      lessonRequest.current = controller;
+      setRecognition(null);
+      setIsLoading(false);
+      setEdit(null);
+      setFocusMode(false);
+      setSingleShotEndSec(null);
+      setLoopLineIndex(null);
+      pendingSeek.current = null;
+      speech.stop();
+      setUrlInput('https://www.youtube.com/watch?v=' + videoId);
+      await openLesson(next, controller.signal);
     } catch (error) {
-      if (controller.signal.aborted) return;
-      setErrorMsg(error instanceof Error && !(error instanceof DOMException)
-        ? error.message : 'Chưa quét được video. Hãy chọn lại tab luyện nghe.');
-      if (latest?.lines.length) await openLesson(latest, controller.signal);
+      setErrorMsg(error instanceof Error ? error.message : 'Không thể đọc tệp phụ đề.');
     } finally {
-      controller.signal.removeEventListener('abort', saveProgress);
-      if (!controller.signal.aborted) {
-        setTabScan(null);
-        stopTabScan.current = null;
-      }
+      setIsSubmittingCustomSub(false);
     }
   }
 
   async function saveLineEdit() {
-    if (!edit || !rawLesson || !lesson?.lines[edit.index] || !/\p{Script=Han}/u.test(edit.hanzi)) return;
+    if (!edit || !lesson?.lines[edit.index] || !/\p{Script=Han}/u.test(edit.hanzi)) return;
     const id = lesson.lines[edit.index].id;
     const hanzi = edit.hanzi.trim();
     const { tokens, sentencePinyin } = tokenizeChineseSentence(hanzi);
-    const lines = rawLesson.lines.map(line => line.id !== id ? line : {
+    const lines = lesson.lines.map(line => line.id !== id ? line : {
       ...line, hanzi, tokens, pinyin: sentencePinyin, meaningVi: edit.meaningVi.trim(), confidence: undefined,
     });
-    const next = { ...rawLesson, lines };
+    const next = { ...lesson, lines, personalEdit: true };
     setEdit(null);
     setLesson(next);
     const saved = await writeSubtitleCache(cacheScope, next);
-    if (rawLessonRef.current === next) setCacheStatus(saved ? 'saved' : 'unavailable');
+    if (lessonRef.current === next) setCacheStatus(saved ? 'saved' : 'unavailable');
   }
 
-  const lastScanned = tabScan?.partial?.lines.at(-1);
   const subtitleToggles = (
     <div className="yt-sub-toggles" role="group" aria-label="Bật tắt hiển thị phụ đề">
       <button
@@ -895,7 +882,9 @@ export default function YoutubeListeningStudio({
     </div>
   );
 
-  const liveSubtitle = activeLine && (
+  const liveSubtitle = betweenLines && isPlaying
+    ? <p className="yt-live-meaning-vi">Đang chờ lời thoại…</p>
+    : activeLine && (
     <div className="yt-live-sub-body" key={activeLine.id}>
       <div className="yt-ruby-words-row">
         {activeLine.tokens.map((tok, tIdx) =>
@@ -1003,7 +992,7 @@ export default function YoutubeListeningStudio({
                     event.preventDefault();
                     void fetchYoutubeLesson(id);
                   }}
-                  placeholder="Dán link YouTube có phụ đề tiếng Trung…"
+                  placeholder="Dán liên kết YouTube để luyện nghe…"
                   aria-label="Link video YouTube"
                 />
                 {urlInput && (
@@ -1021,8 +1010,29 @@ export default function YoutubeListeningStudio({
                 <Icon name="headphones" size={16} />
                 {isLoading ? 'Đang tải phụ đề…' : 'Bắt đầu luyện nghe'}
               </button>
+              <button type="button" className="yt-ctrl-btn yt-open-local" disabled={isSubmittingCustomSub}
+                onClick={() => localFile.current?.click()} aria-describedby="yt-local-note">
+                Mở SRT/VTT
+              </button>
+              <input ref={localFile} type="file" accept=".srt,.vtt" hidden aria-label="Chọn phụ đề riêng"
+                onChange={event => {
+                  const file = event.currentTarget.files?.[0];
+                  event.currentTarget.value = '';
+                  if (file) void openLocalFile(file);
+                }} />
             </form>
+            <span id="yt-local-note" className="yt-presets-label">
+              Tệp được đọc ngay trên máy và lưu riêng trong trình duyệt theo từng video.
+            </span>
 
+            {library.length > 0 && <div className="yt-episodes">
+              <label htmlFor="yt-library"><strong>Kho phụ đề</strong> {library.length} bài đã duyệt</label>
+              <select id="yt-library" value="" disabled={isSubmittingCustomSub}
+                onChange={e => void fetchYoutubeLesson(e.target.value, false, false, true)}>
+                <option value="" disabled>Chọn bài để nghe ngay</option>
+                {library.map(item => <option key={item.videoId} value={item.videoId}>{item.title} · {item.count} câu</option>)}
+              </select>
+            </div>}
             <div className="yt-episodes">
               <label htmlFor="yt-episode">
                 <strong lang="zh-CN">《熊熊乐园》</strong>
@@ -1083,12 +1093,11 @@ export default function YoutubeListeningStudio({
                 <progress max={100} value={recognition.percent || undefined} aria-label="Tiến độ tạo phụ đề" />
               </div>
             )}
-            {cacheStatus && lesson && !isLoading && !tabScan && (
+            {cacheStatus && lesson && !isLoading && (
               <div className="yt-presets-row">
                 <span className="yt-presets-label" role="status">{cacheMessages[cacheStatus]}</span>
-                {lesson.captionSource === 'ocr' && (
-                  <span className="yt-presets-label">{lineCount - needsTranslation.size}/{lineCount} dòng có Pinyin và nghĩa Việt</span>
-                )}
+                {lesson.approximateTiming && <span>Thời gian chỉ là ước tính từ lời thoại đã dán.</span>}
+                {lesson.captionSource === 'speech' && <span>Lời thoại được nhận diện từ âm thanh.</span>}
                 {needsTranslation.size > 0 && (
                   <button type="button" className="yt-preset-chip" disabled={!!edit} onClick={() => {
                     const line = lesson.lines.find(item => needsTranslation.has(item.id));
@@ -1101,27 +1110,20 @@ export default function YoutubeListeningStudio({
                     requestAnimationFrame(() => itemRefs.current.get(line.index)?.scrollIntoView({ block: 'center' }));
                   }}>Kiểm tra nghĩa ({needsTranslation.size})</button>
                 )}
-                {hiddenCount > 0 && rawLesson && filtered && (
-                  <button type="button" className="yt-preset-chip" disabled={!!edit}
-                    onClick={() => {
-                      const target = showRawOcr ? filtered : rawLesson;
-                      const index = target.lines.findIndex(line => line.id === activeLine?.id
-                        || line.start >= (activeLine?.start ?? 0));
-                      setLoopLineIndex(null);
-                      setSingleShotEndSec(null);
-                      setActiveLineIndex(index < 0 ? target.lines.length - 1 : index);
-                      setShowRawOcr(!showRawOcr);
-                    }}>
-                    {showRawOcr ? `Ẩn ${hiddenCount} dòng nghi nhiễu` : `Hiện ${hiddenCount} dòng nghi nhiễu`}
-                  </button>
-                )}
+                {!pendingVideo && <button type="button" className="yt-preset-chip" disabled={!!edit}
+                  onClick={() => {
+                    playerRef.current?.pauseVideo();
+                    setPendingVideo({ videoId: lesson.videoId, title: lesson.title, channelTitle: lesson.channelTitle,
+                      durationSeconds: playerRef.current?.getDuration?.() || lesson.durationSeconds,
+                      reason: 'Chọn phụ đề trùng với phiên bản video đang phát.' });
+                  }}>Phụ đề không khớp?</button>}
                 {!YOUTUBE_LISTENING_PRESETS.some(item => item.videoId === lesson.videoId) && (
                   <button type="button" className="yt-preset-chip" disabled={isLoading}
                     onClick={() => {
-                      if (window.confirm('Tạo lại phụ đề sẽ thay thế các câu đã sửa nếu thành công. Tiếp tục?')) {
+                      if (window.confirm('Tải lại phụ đề sẽ thay thế các câu đã sửa nếu thành công. Tiếp tục?')) {
                         void fetchYoutubeLesson(lesson.videoId, false, true);
                       }
-                    }}>Tạo lại phụ đề</button>
+                    }}>Tải lại phụ đề</button>
                 )}
               </div>
             )}
@@ -1133,50 +1135,25 @@ export default function YoutubeListeningStudio({
             )}
           </section>
 
-          {lesson && !isLoading && (pendingVideo || lesson.tabScanUntil !== undefined || tabScan) && (
-            <section className="yt-recognition yt-tab-scan" aria-label="Quét chữ từ video">
-              {tabScan ? <>
-                <div className="yt-presets-row">
-                  <strong role="status">{tabScan.stopping ? 'Đang lưu các câu đã quét…'
-                    : !tabScan.partial ? 'Chọn tab luyện nghe trong cửa sổ chia sẻ…'
-                    : tabScan.draining ? 'Đang xử lý, video sẽ tự phát tiếp…'
-                    : isPlaying ? 'Đang quét chữ trong video' : 'Nhấn phát trên video để tiếp tục quét'}</strong>
-                  {tabScan.partial && <span>{formatTimeMmSs(tabScan.partial.tabScanUntil ?? 0)} / {formatTimeMmSs(tabScan.partial.durationSeconds)} · {tabScan.partial.lines.length} câu</span>}
-                  <button type="button" className="yt-ctrl-btn" disabled={tabScan.stopping || !tabScan.partial}
-                    onClick={() => {
-                      setTabScan({ ...tabScan, stopping: true });
-                      stopTabScan.current?.abort();
-                    }}>Dừng và lưu</button>
-                </div>
-                {tabScan.partial && <progress max={tabScan.partial.durationSeconds || 1}
-                  value={tabScan.partial.tabScanUntil ?? 0} aria-label="Tiến độ quét chữ" />}
-                <span>Giữ khung hình trong tầm nhìn và tránh tua. Bạn có thể dừng rồi quét tiếp sau.</span>
-              </> : <>
-                <div className="yt-presets-row">
-                  <strong>{lesson.tabScanUntil !== undefined
-                    ? 'Đã quét đến ' + formatTimeMmSs(lesson.tabScanUntil) : 'Có chữ Trung trong hình?'}</strong>
-                  <button type="button" className="yt-ctrl-btn is-primary" onClick={() => void startTabScan()}
-                    disabled={!isPlayerReady || isSubmittingCustomSub}>
-                    <Icon name="target" size={16} />
-                    {lesson.tabScanUntil !== undefined ? 'Quét tiếp' : 'Quét chữ từ tab này'}
-                  </button>
-                </div>
-                <span>Chọn chính tab luyện nghe khi trình duyệt hỏi. Video sẽ phát theo thời gian thực. Chỉ dải dưới video được gửi đến dịch vụ OCR, không thu âm. Câu chưa có nghĩa sẽ được gửi đến Google Dịch.</span>
-              </>}
-            </section>
-          )}
-
-          {pendingVideo && !tabScan && (
+          {pendingVideo && (
             <div className="yt-custom-sub-box">
               <div className="yt-presets-row">
                 <span role="status">{isLoading ? 'Đang tải lại phụ đề…' : pendingVideo.reason}</span>
+                {!!lesson?.lines.length && <button type="button" className="yt-ctrl-btn"
+                  disabled={isLoading || isSubmittingCustomSub} onClick={() => { setPendingVideo(null); setCustomSubText(''); }}>
+                  Giữ bản hiện tại
+                </button>}
                 <button type="button" className="yt-ctrl-btn" disabled={isLoading || isSubmittingCustomSub}
-                  onClick={() => void fetchYoutubeLesson(pendingVideo.videoId, true)}>
+                  onClick={() => {
+                    if (lesson?.personalEdit && !window.confirm('Thay bản đã sửa nếu tải được phụ đề mới?')) return;
+                    void fetchYoutubeLesson(pendingVideo.videoId, true, true);
+                  }}>
                   Thử tải lại phụ đề
                 </button>
               </div>
               <details>
-                <summary>Thêm phụ đề của bạn</summary>
+                <summary>Dán lời thoại hoặc phụ đề cần dịch</summary>
+                <span>Phụ đề cá nhân được lưu trên trình duyệt này. Khi tạo bài, câu cần dịch được gửi đến Google Dịch.</span>
                 <label htmlFor="yt-custom-sub">Lời thoại chữ Hán hoặc phụ đề SRT, VTT</label>
                 <textarea
                   id="yt-custom-sub"
@@ -1201,7 +1178,7 @@ export default function YoutubeListeningStudio({
             </div>
           )}
 
-          {lesson && <div className={`yt-main-grid${focusMode ? ' is-focused' : ''}${stackedFocus ? ' is-stacked' : ''}${tabScan ? ' is-scanning' : ''}`}>
+          {lesson && <div className={`yt-main-grid${focusMode ? ' is-focused' : ''}${stackedFocus ? ' is-stacked' : ''}`}>
             {activeLine && <header className="yt-view-bar">
               <h2 title={lesson.title}>{lesson.title}</h2>
               {stackedFocus && wideScreen && subtitleToolbar}
@@ -1265,7 +1242,7 @@ export default function YoutubeListeningStudio({
               </section>}
 
               {/* Bảng Điều Khiển Nghe Từng Câu & Chỉnh Tốc Độ (Rất chậm / Chậm / Bình thường / Nhanh) */}
-              {!tabScan && <section className="yt-controls-card" aria-label="Điều khiển câu và tốc độ phát">
+              <section className="yt-controls-card" aria-label="Điều khiển câu và tốc độ phát">
                 <div className="yt-transport-row">
                   {activeLine && <button
                     type="button"
@@ -1375,25 +1352,9 @@ export default function YoutubeListeningStudio({
                     ))}
                   </div>
                 </div>
-              </section>}
+              </section>
             </div>
 
-
-
-            {tabScan && <aside className="yt-scan-preview" aria-label="Kết quả quét chữ">
-              <div className="yt-presets-row">
-                <strong>Câu vừa nhận diện</strong>
-                {lastScanned && <span>{formatTimeMmSs(lastScanned.start)} – {formatTimeMmSs(lastScanned.end)}</span>}
-              </div>
-              {lastScanned ? <>
-                <div lang="zh-CN" className="yt-scan-hanzi">{lastScanned.hanzi}</div>
-                <div className="yt-scan-pinyin">{lastScanned.pinyin}</div>
-                <p className="yt-live-meaning-vi">{isPhoneticTranslation(lastScanned)
-                  ? 'Cần kiểm tra nghĩa tiếng Việt' : lastScanned.meaningVi || 'Chưa dịch được câu này.'}</p>
-              </> : <span>{(tabScan.partial?.tabScanUntil ?? 0) >= 15
-                ? 'Chưa thấy chữ Hán. Hãy kiểm tra vùng dưới video có chữ rõ và không bị thanh điều khiển che.'
-                : 'Chữ Hán, Pinyin và nghĩa tiếng Việt sẽ hiện ở đây khi đọc được câu đầu tiên.'}</span>}
-            </aside>}
             {activeLine && <aside className="yt-transcript-card" aria-label="Danh sách lời thoại từng câu">
               <header className="yt-transcript-header">
                 <div>
@@ -1445,7 +1406,7 @@ export default function YoutubeListeningStudio({
                           {!isOpeningWord && !isLoading && (
                             <button type="button" className="yt-mini-icon-btn"
                               onClick={() => setEdit({ index: idx, hanzi: line.hanzi, meaningVi: line.meaningVi })}>
-                              {needsTranslation.has(line.id) || (line.confidence !== undefined && line.confidence < .85) ? 'Kiểm tra' : 'Sửa'}
+                              {line.confidence !== undefined && line.confidence < .96 ? 'Kiểm tra chữ' : needsTranslation.has(line.id) ? 'Kiểm tra' : 'Sửa'}
                             </button>
                           )}
                           <button

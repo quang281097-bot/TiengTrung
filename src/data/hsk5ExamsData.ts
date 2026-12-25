@@ -1,3 +1,4 @@
+import { HANBAN_2018_SUMMARIES } from './hsk5Hanban2018';
 import type { Hsk5Exam, Hsk5ExamSummary } from './hsk5Types';
 
 export * from './hsk5Types';
@@ -363,6 +364,7 @@ export const HSK5_EXAM_SUMMARIES: Hsk5ExamSummary[] = [
     mp3DriveUrl: '',
     q99TopicHintVi: 'Viết 5 từ: 信用卡、购买、感受、养成、痛苦',
   },
+  ...HANBAN_2018_SUMMARIES,
 ];
 
 const examCache = new Map<string, Hsk5Exam>();
@@ -380,6 +382,21 @@ export async function loadHsk5ExamById(id: string): Promise<Hsk5Exam> {
 
   let loaded: Hsk5Exam;
   switch (id) {
+    case 'hsk5-2018-01':
+      loaded = (await import('./hsk5Hanban2018Paper1')).exam;
+      break;
+    case 'hsk5-2018-02':
+      loaded = (await import('./hsk5Hanban2018Paper2')).exam;
+      break;
+    case 'hsk5-2018-03':
+      loaded = (await import('./hsk5Hanban2018Paper3')).exam;
+      break;
+    case 'hsk5-2018-04':
+      loaded = (await import('./hsk5Hanban2018Paper4')).exam;
+      break;
+    case 'hsk5-2018-05':
+      loaded = (await import('./hsk5Hanban2018Paper5')).exam;
+      break;
     case 'h51001':
       loaded = (await import('./hsk5H51001')).HSK5_H51001;
       break;

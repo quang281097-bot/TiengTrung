@@ -20,7 +20,7 @@ function getInitial(name: string) {
 export default function TopHeader() {
   const pathname = usePathname() ?? '/';
   const router = useRouter();
-  const { user, setUser, isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation } = useSidebar();
+  const { user, setUser, flushUsage, isCollapsed, openSidebar, closeSidebar, pendingHref, beginNavigation } = useSidebar();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const { unread, inbox, pending } = useSupportStatus();
@@ -42,6 +42,7 @@ export default function TopHeader() {
   async function handleLogout() {
     setIsLoggingOut(true);
     try {
+      await flushUsage();
       const response = await fetch('/api/auth/logout', { method: 'POST' });
       if (!response.ok) return;
       setUser(null);

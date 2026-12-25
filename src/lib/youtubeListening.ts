@@ -27,9 +27,10 @@ export type YoutubeListeningLesson = {
   durationSeconds: number;
   thumbnailUrl: string;
   hskBadge?: string;
-  captionSource: 'youtube-cc' | 'custom' | 'ocr' | 'speech';
+  captionSource: 'youtube-cc' | 'custom' | 'speech' | 'library';
+  personalEdit?: boolean;
+  approximateTiming?: boolean;
   captionLanguage?: string;
-  tabScanUntil?: number;
   openingWordCount?: number;
   lines: ListeningSubtitleLine[];
 };
@@ -495,10 +496,10 @@ export function parseUserPastedSubtitles(
 
   if (sentences.length === 0) return [];
 
-  const step = Math.max(2.5, totalDurationSeconds / sentences.length);
+  const step = totalDurationSeconds / sentences.length;
   return sentences.map((hanzi, i) => ({
     start: Number((i * step).toFixed(2)),
-    end: Number(((i + 1) * step - 0.1).toFixed(2)),
+    end: Number(((i + 1) * step).toFixed(2)),
     hanzi,
   }));
 }

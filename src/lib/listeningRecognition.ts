@@ -2,8 +2,6 @@ import type { ListeningSubtitleLine, YoutubeListeningLesson } from './youtubeLis
 
 const stages = {
   queued: 'Đang chờ xử lý',
-  download: 'Đang tải hình ảnh video',
-  ocr: 'Đang đọc chữ tiếng Trung trong video',
   speech: 'Đang nhận diện lời thoại',
   done: 'Đang hoàn tất Pinyin và bản dịch',
 };
@@ -21,11 +19,11 @@ export function progressLabel(progress: RecognitionProgress) {
 }
 
 const errors: Record<string, string> = {
+  no_media: 'Chưa có tệp âm thanh khớp video. Hãy mở tệp SRT/VTT trên máy.',
   offline: 'Dịch vụ nhận diện phụ đề chưa kết nối.',
-  login: 'Đăng nhập để nhận diện chữ trong video.',
+  login: 'Đăng nhập để nhận diện giọng nói.',
   busy: 'Hàng đợi nhận diện đang đầy. Hãy thử lại sau ít phút.',
-  download: 'Chưa lấy được hình ảnh video để nhận diện chữ.',
-  no_text: 'Chưa đọc được chữ tiếng Trung trong video. Nhận diện giọng nói cần tệp có âm thanh trong thư viện.',
+  no_text: 'Chưa nhận diện được lời thoại tiếng Trung. Bạn có thể mở tệp SRT/VTT.',
   speech: 'Chưa nhận diện được lời thoại trong tệp.',
 };
 
@@ -51,7 +49,7 @@ export async function recognizeVideo(
   const lines: ListeningSubtitleLine[] = [];
   while (!signal.aborted) {
     const result = await request(id, lines.length);
-    if (result.videoId !== videoId || !Array.isArray(result.lines)
+    if (result.videoId !== videoId || result.method !== 'speech' || !Array.isArray(result.lines)
         || !Number.isSafeInteger(result.count) || result.count < lines.length + result.lines.length
         || (result.count > lines.length && !result.lines.length)
         || (result.stage === 'done' && !result.count)

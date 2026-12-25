@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "next dev",
     "listening:worker": "node scripts/listening-worker.mjs",
+    "listening:srt": "node scripts/listening-worker.mjs --srt",
     "prebuild": "node scripts/dictionary-scan.cjs --static",
     "dictionary:import": "node scripts/dictionary-import.mjs",
     "dictionary:scan": "node scripts/dictionary-scan.cjs",

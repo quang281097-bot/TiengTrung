@@ -3,7 +3,7 @@
 --
 --  Nhóm bảng
 --    1. Tài khoản        nguoi_dung, cai_dat_nguoi_dung, phien_dang_nhap, thong_bao,
---                        phan_hoi, tin_nhan_ho_tro, ghi_chu_tai_khoan
+--                        phan_hoi, tin_nhan_ho_tro, ghi_chu_tai_khoan, thoi_gian_su_dung_web
 --    2. Nội dung học     khoa_hoc, chu_de, bai_hoc, tu_vung, tu_vung_nghia, bai_doc_tu_vung,
 --                        cau_tieng_trung, vi_du_tu_vung,
 --                        mau_ngu_phap, nguoi_noi, hoi_thoai, loi_thoai_hoi_thoai,
@@ -83,6 +83,15 @@ CREATE TABLE phien_dang_nhap (
 );
 CREATE INDEX sessions_user_idx ON phien_dang_nhap (user_id);
 
+-- Tổng số giây và mốc cuối đã tính trong ngày theo giờ Việt Nam.
+CREATE TABLE IF NOT EXISTS thoi_gian_su_dung_web (
+  user_id     uuid NOT NULL REFERENCES nguoi_dung (id) ON DELETE CASCADE,
+  day         date NOT NULL,
+  seconds     integer NOT NULL CHECK (seconds BETWEEN 1 AND last_second),
+  last_second integer NOT NULL CHECK (last_second BETWEEN 1 AND 86400),
+  PRIMARY KEY (user_id, day)
+);
+
 CREATE TABLE ghi_chu_tai_khoan (
   id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id     uuid NOT NULL REFERENCES nguoi_dung (id) ON DELETE CASCADE,
@@ -102,6 +111,16 @@ CREATE TABLE thong_bao (
   created_at  timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX notifications_user_idx ON thong_bao (user_id, created_at DESC);
+
+-- The public copy stays unchanged while the next edit is under review.
+CREATE TABLE IF NOT EXISTS phu_de_luyen_nghe (
+  video_id text PRIMARY KEY CHECK (video_id ~ '^[a-zA-Z0-9_-]{11}$'),
+  draft jsonb NOT NULL CHECK (jsonb_typeof(draft) = 'object'),
+  published jsonb CHECK (jsonb_typeof(published) = 'object'),
+  revision integer NOT NULL DEFAULT 1,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  published_at timestamptz
+);
 
 CREATE TABLE phan_hoi (
   id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

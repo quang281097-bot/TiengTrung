@@ -97,7 +97,7 @@ test('Subtitle cache rejects wrong videos, missing text and malformed entries, a
   const parsed = parseUserPastedSubtitles('1\n00:00:02,000 --> 00:00:06,400\n你好！');
   assert.deepEqual(parsed, [{ start: 2, end: 6.4, hanzi: '你好！' }]);
   const id = '12345678901';
-  const lesson = { videoId: id, title: 'Test', lines: buildSubtitleLinesFromRaw(parsed) };
+  const lesson = { videoId: id, title: 'Test', captionSource: 'custom', lines: buildSubtitleLinesFromRaw(parsed) };
   assert.ok(validCachedLesson(id, lesson));
   assert.equal(validCachedLesson('12345678902', lesson), false);
   for (const lines of [[], [null], [{ ...lesson.lines[0], hanzi: 'Hello!' }], [{ ...lesson.lines[0], tokens: null }]]) {
@@ -105,156 +105,48 @@ test('Subtitle cache rejects wrong videos, missing text and malformed entries, a
   }
 });
 
-test('Tab OCR only sends the subtitle band, saves progress and resumes without duplicate lines', async t => {
-  const { scanListeningTab } = require('../src/lib/listeningTabScan');
+test('Local SRT opens the matching video without sending subtitle text anywhere', t => {
+  const { localSubtitleVideoId, localSubtitleLesson } = require('../src/lib/localListeningSubtitles');
   const { validCachedLesson } = require('../src/lib/youtubeSubtitleCache');
-  const { buildSubtitleLinesFromRaw } = require('../src/lib/youtubeListening');
-  const setGlobal = (key, value) => {
-    const old = Object.getOwnPropertyDescriptor(globalThis, key);
-    Object.defineProperty(globalThis, key, { value, configurable: true });
-    t.after(() => old ? Object.defineProperty(globalThis, key, old) : delete globalThis[key]);
-  };
-  const videoId = 'abcDEF11223';
-  const draws = [];
-  let surface = 'monitor', cropped = false, stopped = 0, callback, time = 0, end = false;
-  const track = {
-    getSettings: () => ({ displaySurface: surface }),
-    cropTo: async () => { if (surface === 'browser' && !cropped) throw Error('other tab'); },
-    stop: () => { stopped++; }, readyState: 'live',
-  };
-  const stream = { getVideoTracks: () => [track], getTracks: () => [track] };
-  setGlobal('navigator', { mediaDevices: { getDisplayMedia: async options => {
-    assert.equal(options.audio, false);
-    assert.equal(options.surfaceSwitching, 'exclude');
-    return stream;
-  } } });
-  setGlobal('window', { CropTarget: { fromElement: async el => el }, innerWidth: 1000, innerHeight: 700 });
-  const video = { play: async () => {}, videoWidth: 960, videoHeight: 540,
-    requestVideoFrameCallback: fn => { callback = fn; } };
-  const canvas = { getContext: () => ({ drawImage: (_, ...args) => draws.push(args) }),
-    toDataURL: () => 'data:image/jpeg;base64,/9j/image' };
-  setGlobal('document', { createElement: tag => tag === 'video' ? video : canvas,
-    elementFromPoint: () => mount, addEventListener() {}, removeEventListener() {} });
-  const mount = { scrollIntoView() {}, isConnected: true, contains: node => node === mount,
-    getBoundingClientRect: () => ({ left: 0, top: 0, width: 960, height: 540, right: 960, bottom: 540 }) };
-  const seek = [];
-  const player = {
-    seekTo: at => { time = at; seek.push(at); }, getCurrentTime: () => time,
-    getDuration: () => 2.6, playVideo() {}, pauseVideo() {},
-    getPlayerState: () => { callback(); time += .2; return end && time > 2.55 ? 0 : 1; },
-  };
-  const network = t.mock.method(globalThis, 'fetch', async (_, request) => {
-    const { frames } = JSON.parse(request.body);
-    assert.ok(frames.length <= 8 && frames.every(f => f.image === '/9j/image'));
-    return Response.json({ videoId, lines: buildSubtitleLinesFromRaw([{
-      start: frames[0].at, end: frames.at(-1).at + .2, hanzi: '你好', meaningVi: 'Xin chào',
-    }]) });
-  });
-  const lesson = { title: 'Test', videoId, lines: [] };
-  const run = (input, stop = new AbortController()) => scanListeningTab(mount, player, input,
-    new AbortController().signal, stop.signal, partial => {
-      if (!end && partial.lines.length) stop.abort();
-    });
-  await assert.rejects(run(lesson), /chính tab/);
-  surface = 'browser';
-  await assert.rejects(run(lesson), /chính tab/);
+  const network = t.mock.method(globalThis, 'fetch', () => { throw Error('unexpected upload'); });
+  const id = 'abcDEF11223';
+  const srt = '1\n00:00:04,000 --> 00:00:07,100\n你好！\nXin chào!';
+  assert.equal(localSubtitleVideoId('Lesson-' + id + '.zh-vi.srt', ''), id);
+  assert.equal(localSubtitleVideoId('Lesson [' + id + '].zh.vtt', ''), id);
+  assert.equal(localSubtitleVideoId('lesson.srt', 'https://youtu.be/' + id), id);
+  assert.throws(() => localSubtitleVideoId('Lesson-' + id + '.zh-vi.srt', 'abcDEF11224'));
+  assert.throws(() => localSubtitleVideoId(id + '.srt', 'abcDEF11224'));
+  assert.throws(() => localSubtitleVideoId('lesson.srt', ''));
+  const result = localSubtitleLesson(id, srt);
+  assert.equal(result.personalEdit, true);
+  assert.equal(result.lines[0].meaningVi, 'Xin chào!');
+  assert.equal(result.lines[0].start, 4);
+  assert.equal(result.lines[0].end, 7.1);
+  assert.ok(result.lines[0].pinyin);
+  assert.equal(validCachedLesson(id, result), true);
+  assert.equal(validCachedLesson(id, { ...result, captionSource: 'ocr' }), false);
+  assert.equal(validCachedLesson(id, { ...result, tabScanUntil: 12 }), false);
+  assert.throws(() => localSubtitleLesson(id, 'invalid'));
+  assert.throws(() => localSubtitleLesson(id, srt, { videoId: id, durationSeconds: 2 }));
   assert.equal(network.mock.callCount(), 0);
-  assert.equal(stopped, 2);
-  cropped = true;
-  const partial = await run(lesson);
-  assert.equal(validCachedLesson(videoId, partial), true);
-  assert.equal(validCachedLesson(videoId, { ...partial, tabScanUntil: -1 }), false);
-  assert.ok(partial.tabScanUntil > 1);
-  end = true;
-  const result = await run(partial);
-  assert.deepEqual(seek, [0, partial.tabScanUntil]);
-  assert.equal(result.tabScanUntil, undefined);
-  assert.equal(result.lines.length, 1);
-  assert.equal(result.lines[0].meaningVi, 'Xin chào');
-  assert.ok(draws.length >= 8);
-  for (const args of draws) assert.deepEqual(args, [0, 384, 960, 156, 0, 0, 960, 156]);
-  assert.equal(stopped, 4);
-  assert.equal(video.srcObject, null);
 });
 
-test('OCR filter hides brief misreads without losing original lines, short replies or edits', () => {
-  const { filterOcrLines } = require('../src/lib/listeningTabScan');
-  const raw = [
-    ['早上a妤', .81, 1, 1.5], ['早上好', .97, 1.6, 3], ['人', .75, 4, 4.2],
-    ['啊', .98, 5, 5.2], ['我', undefined, 6, 6.2], ['USB接口', .83, 7, 9],
-  ].map(([hanzi, confidence, start, end], index) => ({ id: 'line-' + (index+1), index, hanzi, confidence, start, end }));
-  const filtered = filterOcrLines(raw);
-  assert.deepEqual(filtered.map(line => line.hanzi), ['早上好', '啊', '我', 'USB接口']);
-  assert.equal(filtered[0].id, 'line-2');
-  assert.equal(filtered[0].index, 0);
-  assert.equal(raw[1].index, 1);
-  assert.equal(raw.length, 6);
-  assert.equal(filterOcrLines([raw[2]]).length, 1);
-});
-
-test('OCR distinguishes pinyin copied into the translation from a Vietnamese meaning', () => {
-  const { isPhoneticTranslation } = require('../src/lib/listeningTabScan');
-  const line = { confidence: .82, pinyin: 'Nǐ hǎo!', meaningVi: 'nihao' };
-  assert.equal(isPhoneticTranslation(line), true);
-  assert.equal(isPhoneticTranslation({ ...line, meaningVi: 'Xin chào' }), false);
-  assert.equal(isPhoneticTranslation({ ...line, confidence: undefined }), false);
-});
-
-test('Tab OCR keeps separate repetitions, corrects overlaps and preserves a learner edit on resume', () => {
-  const { mergeTabLines } = require('../src/lib/listeningTabScan');
-  const { buildSubtitleLinesFromRaw } = require('../src/lib/youtubeListening');
-  const lines = buildSubtitleLinesFromRaw([{ start: 1, end: 1.8, hanzi: '你好', meaningVi: 'Chào cậu' }]);
-  const checkpoint = lines.slice();
-  mergeTabLines(lines, buildSubtitleLinesFromRaw([
-    { start: 1.78, end: 2.1, hanzi: '你好', meaningVi: 'Xin chào' },
-    { start: 2.08, end: 3, hanzi: '再见' },
-    { start: 3.05, end: 3.2, hanzi: '再见', meaningVi: 'Tạm biệt' },
-    { start: 5, end: 6, hanzi: '再见', meaningVi: 'Tạm biệt' },
-  ]));
-  assert.equal(checkpoint[0].end, 1.8);
-  assert.deepEqual(lines.map(line => [line.id, line.index, line.start, line.end, line.meaningVi]), [
-    ['line-1', 0, 1, 2.08, 'Chào cậu'],
-    ['line-2', 1, 2.08, 3.2, 'Tạm biệt'],
-    ['line-3', 2, 5, 6, 'Tạm biệt'],
-  ]);
-});
-
-test('Tab OCR proxy rejects malformed batches before calling the worker and enriches real timed cues', async t => {
+test('Listening API declines frame uploads without calling the speech worker', async t => {
   const { POST } = require('../src/app/api/listening/recognize/route');
-  const original = process.env.NODE_ENV;
+  const previous = process.env.NODE_ENV;
   process.env.NODE_ENV = 'development';
   t.after(() => {
-    if (original === undefined) delete process.env.NODE_ENV;
-    else process.env.NODE_ENV = original;
+    if (previous === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = previous;
   });
-  const videoId = 'abcDEF11223';
-  const frame = { at: 3.2, image: '/9j/AA==' };
-  const send = (frames, extra = {}, origin = 'http://localhost') => POST(new Request('http://localhost/api/listening/recognize', {
-    method: 'POST', headers: { host: 'localhost', origin, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ videoId, frames, ...extra }),
+  const network = t.mock.method(globalThis, 'fetch', () => { throw Error('unexpected call'); });
+  const res = await POST(new Request('http://localhost/api/listening/recognize', {
+    method: 'POST', headers: { host: 'localhost', origin: 'http://localhost', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ videoId: 'abcDEF11223', frames: [{ at: 0, image: '/9j/abc' }] }),
   }));
-  const network = t.mock.method(globalThis, 'fetch', async (url, options) => {
-    if (String(url).includes('translate.googleapis.com')) return Response.json([[['Xin chào']]]);
-    assert.equal(new URL(url).pathname.endsWith('/frames'), true);
-    assert.equal(options.headers['X-Listening-Worker'], '1');
-    assert.deepEqual(JSON.parse(options.body), { videoId, frames: [frame] });
-    return Response.json({ videoId, method: 'ocr', cues: [{ start: 3.2, end: 4, hanzi: '你好', confidence: .97 }] });
-  });
-  for (const frames of [[], [null], Array(9).fill(frame), [{ ...frame, at: -1 }], [{ ...frame, at: 7201 }],
-    [{ ...frame, image: 'data:image/png;base64,AA==' }], [{ ...frame, image: '/9j/' + 'a'.repeat(240000) }]]) {
-    assert.equal((await send(frames)).status, 400);
-  }
-  assert.equal((await send([frame], { jobId: 'a'.repeat(32) })).status, 400);
-  assert.equal((await send([frame], {}, 'https://other.example')).status, 403);
+  assert.equal(res.status, 400);
   assert.equal(network.mock.callCount(), 0);
-  const result = await (await send([frame])).json();
-  assert.equal(result.lines.length, 1);
-  assert.equal(result.lines[0].start, 3.2);
-  assert.ok(result.lines[0].pinyin);
-  assert.ok(result.lines[0].meaningVi);
-  assert.equal(result.lines[0].confidence, .97);
 });
-
 test('Recognition paginates by the received line count and only completes with the full transcript', async t => {
   const { recognizeVideo } = require('../src/lib/listeningRecognition');
   const { buildSubtitleLinesFromRaw } = require('../src/lib/youtubeListening');
@@ -269,7 +161,7 @@ test('Recognition paginates by the received line count and only completes with t
     const { jobId, offset } = JSON.parse(options.body);
     if (!jobId) return Response.json({ id: 'job' });
     offsets.push(offset);
-    return Response.json({ videoId, method: 'ocr', stage: 'done', lines: [lines[offset]], count: 2, duration: 5 });
+    return Response.json({ videoId, method: 'speech', stage: 'done', lines: [lines[offset]], count: 2, duration: 5 });
   });
   const partials = [];
   const result = await recognizeVideo({ videoId, title: 'Test' }, new AbortController().signal, false,
@@ -277,7 +169,7 @@ test('Recognition paginates by the received line count and only completes with t
   assert.deepEqual(offsets, [0, 1]);
   assert.deepEqual(partials, [1]);
   assert.equal(result.lines.length, 2);
-  assert.equal(result.captionSource, 'ocr');
+  assert.equal(result.captionSource, 'speech');
   assert.equal(validCachedLesson(videoId, result), true);
 });
 

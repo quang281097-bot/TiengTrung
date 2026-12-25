@@ -116,6 +116,7 @@ export const courseAccessChanged = 'dodo:course-access-changed';
 export const adminNav: NavLink[] = [
   { id: 'admin-users', label: 'Quản lý người dùng', href: '/admin/users', icon: 'users' },
   { id: 'admin-courses', label: 'Quản lý khóa học', href: '/admin/courses', icon: 'book' },
+  { id: 'admin-listening', label: 'Phụ đề luyện nghe', href: '/admin/listening', icon: 'headphones' },
   { id: 'admin-support', label: 'Quản lý hỗ trợ', href: '/admin/support', icon: 'chat' },
 ];
 
@@ -123,6 +124,7 @@ export const adminNav: NavLink[] = [
 export const pageTitles: Record<string, string> = {
   '/admin/users': 'Quản lý người dùng',
   '/admin/courses': 'Quản lý khóa học',
+  '/admin/listening': 'Phụ đề luyện nghe',
   '/admin/support': 'Quản lý hỗ trợ',
   '/support': 'Chat và góp ý',
   '/': 'Trang chủ',

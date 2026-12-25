@@ -9,6 +9,7 @@ out
 database
 scripts/*
 !scripts/dictionary-scan.cjs
+public/listening-ocr/
 src/Image
 artifacts-*.png
 DESIGN-CODE-RULES.md

@@ -5,8 +5,8 @@ const STORE = 'youtube-subtitles';
 
 export function validCachedLesson(videoId: string, lesson?: YoutubeListeningLesson): lesson is YoutubeListeningLesson {
   return lesson?.videoId === videoId && typeof lesson.title === 'string'
-    && (lesson.tabScanUntil === undefined || (lesson.captionSource === 'ocr'
-      && Number.isFinite(lesson.tabScanUntil) && lesson.tabScanUntil >= 0 && lesson.tabScanUntil <= 7200))
+    && ['custom', 'library', 'speech', 'youtube-cc'].includes(lesson.captionSource)
+    && !('tabScanUntil' in lesson || 'readerVersion' in lesson)
     && Array.isArray(lesson.lines) && lesson.lines.length > (lesson.openingWordCount ?? 0)
     && lesson.lines.every((line, index) => line?.index === index
       && Number.isFinite(line.start) && Number.isFinite(line.end) && line.end > line.start

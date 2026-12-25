@@ -81,7 +81,6 @@ const MODE_NAMES: Record<ExamMode, string> = {
 };
 const FULL_EXAM = {
   questionCount: HSK5_SECTION_ORDER.reduce((n, key) => n + HSK5_SECTION_META[key].questionCount, 0),
-  defaultMinutes: HSK5_SECTION_ORDER.reduce((n, key) => n + HSK5_SECTION_META[key].defaultMinutes, 0),
 };
 
 function formatCountdown(totalSec: number): string {
@@ -175,6 +174,14 @@ export default function HskExamCenter() {
     () => getHsk5ExamSummaryById(selectedExamId),
     [selectedExamId],
   );
+  const listeningMinutes = selectedSummary.listeningMinutes ?? HSK5_SECTION_META.listening.defaultMinutes;
+  function modeMinutes(mode: ExamMode) {
+    if (mode === 'listening') return listeningMinutes;
+    if (mode === 'full') {
+      return listeningMinutes + HSK5_SECTION_META.reading.defaultMinutes + HSK5_SECTION_META.writing.defaultMinutes;
+    }
+    return HSK5_SECTION_META[mode].defaultMinutes;
+  }
 
   // Load saved history from localStorage + sync with PostgreSQL when logged in
   useEffect(() => {
@@ -445,7 +452,7 @@ export default function HskExamCenter() {
       const nextMeta = HSK5_SECTION_META[nextSection];
       setToastMessage(
         isAuto
-          ? `Hết giờ ${prevMeta.titleVi} (${prevMeta.defaultMinutes} phút)! Hệ thống đã tự động chuyển sang ${nextMeta.titleVi} (${nextMeta.defaultMinutes} phút).`
+          ? `Hết giờ ${prevMeta.titleVi} (${loadedExam.sectionDurationsSec[currentSection] / 60} phút)! Hệ thống đã tự động chuyển sang ${nextMeta.titleVi} (${nextMeta.defaultMinutes} phút).`
           : `Đã chuyển sang ${nextMeta.titleVi} (${nextMeta.defaultMinutes} phút).`,
       );
 
@@ -924,7 +931,7 @@ export default function HskExamCenter() {
           <div>
             <p className="hsk-eyebrow">Phòng thi &nbsp;/&nbsp; HSK 5</p>
             <h1>Kho đề thi HSK 5</h1>
-            <p>{total} đề có bài nghe gốc · {FULL_EXAM.questionCount} câu · {FULL_EXAM.defaultMinutes} phút mỗi đề</p>
+            <p>{total} đề có bài nghe gốc · {FULL_EXAM.questionCount} câu mỗi đề</p>
           </div>
           <div className="hsk-progress">
             <div>
@@ -1064,7 +1071,7 @@ export default function HskExamCenter() {
                       >
                         <span className="hsk-radio" aria-hidden="true" />
                         {MODE_NAMES[mode]}
-                        <small>{meta.questionCount} câu · {meta.defaultMinutes} phút</small>
+                        <small>{meta.questionCount} câu · {modeMinutes(mode)} phút</small>
                       </button>
                     );
                   })}
@@ -1077,7 +1084,7 @@ export default function HskExamCenter() {
                       disabled={isLoadingExam}
                       onChange={(event) => setTimerEnabled(event.target.checked)}
                     />
-                    Đếm ngược {HSK5_SECTION_META[selectedMode].defaultMinutes} phút
+                    Đếm ngược {modeMinutes(selectedMode)} phút
                   </label>
                 )}
                 <button
@@ -1114,7 +1121,7 @@ export default function HskExamCenter() {
                   <p lang="zh-CN">{selectedSummary.q99TopicHintVi}</p>
                   <ul>
                     <li>Nhấn đúp vào một đề để bắt đầu ngay với chế độ đã chọn.</li>
-                    <li>Thi đủ đề gồm Nghe 30 phút, Đọc 45 phút và Viết 40 phút. Hết giờ, hệ thống tự chuyển phần hoặc nộp bài.</li>
+                    <li>Thi đủ đề gồm Nghe {listeningMinutes} phút, Đọc 45 phút và Viết 40 phút. Hết giờ, hệ thống tự chuyển phần hoặc nộp bài.</li>
                     <li>Khi luyện từng phần, bạn có thể tắt đếm ngược để luyện tự do.</li>
                     <li>Đánh dấu câu cần xem lại hoặc bôi đen chữ Hán để lưu và tra sau khi nộp bài.</li>
                   </ul>
@@ -1277,7 +1284,7 @@ export default function HskExamCenter() {
                   }}
                 >
                   <span>
-                    {meta.order}. {meta.hanzi} ({meta.defaultMinutes}p)
+                    {meta.order}. {meta.hanzi} ({exam.sectionDurationsSec[secKey] / 60}p)
                   </span>
                 </button>
               );
