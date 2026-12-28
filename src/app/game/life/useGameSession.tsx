@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { playCity, resumeCity, startCity } from '../thanh-pho-dodo/cityGame';
+import { playCity, resumeCity, startJourneyCity as startCity } from '../thanh-pho-dodo/cityGame';
 import { newShoppingOrder } from '../thanh-pho-dodo/fruitOrder';
 import type { Phrase } from '../gameWords';
 import { useGameSound } from '../useGameSound';
 import { clock, elapsedTime, limit, type Game } from './model';
 import type { Panel } from './Panels';
-import { createProgress, initialSync, newId, progressKey } from './progress';
+import { createProgress, initialSync, newId, progressKey, type SyncState } from './progress';
 import { place } from './travel';
 import { needsRecall, recallLine } from './recall';
 import { RecallDialog } from './RecallExercise';
@@ -23,14 +23,15 @@ type Animation = {
   chosen?: string;
 };
 
-export function useGameSession(player: string) {
-  const [g, setSaved] = useState(startCity);
-  const [sync, setSync] = useState(initialSync);
+export function useGameSession(source: string | { preview: Game }) {
+  const player = typeof source === 'string' ? source : null;
+  const [g, setSaved] = useState(() => typeof source === 'string' ? startCity() : structuredClone(source.preview));
+  const [sync, setSync] = useState<SyncState>(player === null ? { ...initialSync, status: 'guest' } : initialSync);
   const progress = useRef<ReturnType<typeof createProgress>>();
   const visit = useRef('');
-  const [screen, setScreen] = useState<'menu' | 'play'>('menu');
+  const [screen, setScreen] = useState<'menu' | 'play'>(player === null ? 'play' : 'menu');
   const [panel, setPanel] = useState<Panel>();
-  const [view, setView] = useState('');
+  const [view, setView] = useState(player === null ? 'map' : '');
   const [animation, setAnimation] = useState<Animation>();
   const [elapsed, setElapsed] = useState(0);
   const [hidden, setHidden] = useState(false);
@@ -38,7 +39,7 @@ export function useGameSession(player: string) {
     useGameSound(screen === 'play' && !sync.conflict && panel !== 'Tạm dừng');
   const ready = sync.status !== 'loading';
   const failed = sync.status === 'offline' || sync.status === 'session';
-  const rev = useRef(0);
+  const rev = useRef(g.rev);
   const current = g.queue[0],
     menu = screen === 'menu';
   const visible = animation?.before || g;
@@ -47,7 +48,7 @@ export function useGameSession(player: string) {
   const turn = g.day + '-' + id + '-' + (step?.value || step?.answer || '');
   const duration = current ? limit(g, current) : 0;
   const recalling = current && needsRecall(g, current);
-  const paused = !!(screen !== 'play' || sync.conflict || panel || animation || activeKey || hidden || !current || recalling);
+  const paused = !!(screen !== 'play' || sync.conflict || panel || animation || activeKey || hidden || !current || recalling || current.id === 'dodo-menu');
   const audio = useRef({ say, chime });
   const lastOrder = useRef('');
   audio.current = { say, chime };
@@ -77,6 +78,12 @@ export function useGameSession(player: string) {
   };
 
   useEffect(() => {
+    // In-memory previews have no progress store, sync requests or save listeners.
+    if (player === null) {
+      const onHide = () => setHidden(document.hidden);
+      document.addEventListener('visibilitychange', onHide);
+      return () => document.removeEventListener('visibilitychange', onHide);
+    }
     visit.current ||= newId();
     // Seed a fresh game on the client. A local or account save replaces it during init.
     setSaved(startCity(crypto.getRandomValues(new Uint32Array(1))[0]));
@@ -199,7 +206,7 @@ export function useGameSession(player: string) {
       stop();
       return;
     }
-    const wrong = next.today.wrong > g.today.wrong || key === '@timeout';
+    const wrong = next.today.wrong > g.today.wrong || key === '@timeout' || (current.id === 'dodo-menu' && key !== current.answer);
     const moved = next.at !== g.at;
     if (!wrong) chime('reward');
     setAnimation({
@@ -250,7 +257,7 @@ export function useGameSession(player: string) {
   }
 
   const recall = !menu && !animation && !panel && recalling && (
-    <RecallDialog line={recallLine(current)} back={back} submit={send}
+    <RecallDialog line={current.customer ? { ...recallLine(current), vi: '' } : recallLine(current)} back={back} submit={send}
       say={p => muted ? toggleSound(p) : say(p)} />
   );
 

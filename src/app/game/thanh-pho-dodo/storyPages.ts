@@ -2,7 +2,7 @@ import { word } from '../life/model';
 
 function page(title: string, xp: number, yuan: number, image: string, speaker: string,
   line: string, intro: string, memory: string) {
-  return { title, xp, coins: yuan * 10, image: '/game/' + image + '.webp',
+  return { title, xp, coins: yuan * 10, image: image.includes('.') ? '/game/' + image : '/game/' + image + '.webp',
     speaker, line: word(line), intro, memory };
 }
 
@@ -13,15 +13,15 @@ export const pages = [
     '“Bà thích ngồi cạnh cửa sổ lắm.” Tiểu Tuyết hứa sẽ dành cho bà một bàn khi mở quán.'),
   page('Chiếc tạp dề đầu tiên', 350, 15, 'cafe-hall', 'Khách gọi món',
     '我要拿铁。|Cho tôi một ly latte.',
-    'Quán cà phê đang tuyển người. Xem giờ nhận ca hôm nay, đến quầy đúng giờ và nghe kỹ từng đơn.',
+    'Quán cà phê đang tuyển người. Học 5 món mới ở nhà hoặc tại quầy trước khi nhận ca. Nghe kỹ từng đơn nhé!',
     'Đồng lương đầu tiên! Tiểu Tuyết gấp chiếc tạp dề, bỏ vào túi cùng tờ ghi chú cách xin lỗi khách.'),
   page('Giỏ quả cho hai bà cháu', 500, 20, 'market-fresh', 'Bà Lâm',
     '请帮我买水果。|Cháu mua trái cây giúp bà nhé.',
     'Bà muốn làm đĩa trái cây. Lập danh sách ở nhà hoặc siêu thị, rồi nghe bà dặn từng món.',
     'Giỏ đã trống, tủ lạnh đã đầy. Bà Lâm giữ lại phần quả ngọt nhất cho Tiểu Tuyết.'),
-  page('Bông hoa bên cửa sổ', 700, 25, 'dodo-town', 'Tiểu Lan',
+  page('Bông hoa bên cửa sổ', 700, 25, 'dodo-city-v2.jpg', 'Tiểu Lan',
     '这束花送给谁？|Bạn tặng bó hoa này cho ai?',
-    'Đạp xe tới quán cà phê rồi gặp Tiểu Lan gần siêu thị ở Khu nhà. Cô ấy có ba mẫu hoa cho chiếc bàn của bà.',
+    'Đạp xe tới quán cà phê rồi gặp Tiểu Lan ở tiệm hoa trên phố DoDo. Cô ấy có ba loại hoa cho chiếc bàn của bà.',
     'Tiểu Lan ép một bông hoa vào sổ. Ngày khai trương, bình hoa này sẽ ở trên bàn số một.'),
   page('Cuộc hẹn với Tiểu Mỹ', 1000, 30, 'tea-shop', 'Tiểu Mỹ',
     '我们在哪儿见？|Chúng mình gặp nhau ở đâu?',
@@ -31,7 +31,7 @@ export const pages = [
     '我要一杯奶茶，五分糖，少冰。|Cho tôi một ly trà sữa, 50% đường, ít đá.',
     'Trong ca ở quán cà phê, hãy nghe khách gọi món rồi giúp Thanh Nguyệt sửa phiếu tại quầy.',
     'Thanh Nguyệt đóng dấu vào trang công thức. Ít đá là 少冰, còn bỏ hết đá là 去冰.'),
-  page('Khoản vốn đầu tiên', 2000, 50, 'dodo-town', 'Tiểu Tuyết',
+  page('Khoản vốn đầu tiên', 2000, 50, 'dodo-city-v2.jpg', 'Tiểu Tuyết',
     '我想存钱。|Tôi muốn gửi tiền.',
     'An Na mở quầy tiết kiệm lưu động gần nhà. Học cách gửi tiền rồi về nhà dùng “Gửi tiết kiệm” để tích vốn.',
     'Đã dành dụm được ¥500 đầu tiên. Tiểu Tuyết viết mục tiêu ¥10.000 lên trang kế tiếp.'),

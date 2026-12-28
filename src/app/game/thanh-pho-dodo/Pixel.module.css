@@ -19,6 +19,25 @@
 .tools.tools {
   display: contents;
 }
+.exitPreview {
+  position: fixed;
+  z-index: 90;
+  left: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  padding: 8px 12px;
+  color: #fff9e5;
+  background: #60362a;
+  border: 2px solid #e3b36e;
+  border-radius: 12px;
+  font: 700 12px/1.4 'Segoe UI', sans-serif;
+  cursor: pointer;
+}
+@media (max-width: 850px) and (min-height: 541px) {
+  .room[data-open='true'] ~ .exitPreview {
+    top: 68px;
+    bottom: auto;
+  }
+}
 .conflict > main {
   background: linear-gradient(#112234ab,#112234ab), url('/game/town.webp') center / cover;
   justify-content: center;
@@ -268,6 +287,19 @@
   min-height: 68px;
 }
 .options button:disabled { opacity: .65; }
+.options[data-reply='true'] { grid-template-columns: 1fr; }
+.options small { overflow-wrap: anywhere; }
+.lessonList { display: grid; gap: 7px; }
+.dialog .lessonList button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  text-align: left;
+  gap: 10px;
+  padding: 9px 12px;
+}
+.lessonList b { font-size: 18px; color: #225640; }
+.lessonList small { display: block; margin-top: 3px; }
 .reviewList summary { cursor: pointer; font-weight: 700; }
 .reviewList ol { padding: 0; list-style: none; max-height: 24dvh; overflow: auto; }
 .reviewList li { padding: 6px 8px; font-size: 14px; border-bottom: 1px solid #dcc394; }

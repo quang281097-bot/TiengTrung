@@ -3,6 +3,8 @@ import { StandaloneWebSession } from '../../../components/dashboard/useWebSessio
 import { publicMetadata, SITE_NAME, SITE_URL } from '../../../lib/seo';
 import { MusicProvider } from '../MusicControl';
 import DoDoGame from './DoDoGame';
+import { CityMapProvider } from './CityMapProvider';
+import { adminCityFor } from './adminCity';
 
 export const dynamic = 'force-dynamic';
 export const metadata = publicMetadata('/game/thanh-pho-dodo');
@@ -26,7 +28,11 @@ export default async function CityPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gameJsonLd) }} />
       <StandaloneWebSession />
-      <MusicProvider><DoDoGame key={player} player={player} /></MusicProvider>
+      <MusicProvider>
+        <CityMapProvider>
+          <DoDoGame key={player} player={player} adminGame={adminCityFor(user?.role)} />
+        </CityMapProvider>
+      </MusicProvider>
     </>
   );
 }

@@ -16,23 +16,28 @@ export const lunchTime = 11 * 60 + 30;
 export const weekday = (day: number) => ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'][(day - 1) % 7];
 export const weekend = (day: number) => (day - 1) % 7 >= 5;
 
+export function workUnlocked(g: Game) {
+  return !g.dodoMissions50 || g.dodoMissions50.completed.includes(8);
+}
+
 export function assignShift(g: Game) {
-  g.today.shift = weekend(g.day) ? 0 : pick(g, 2) ? afternoon : morning;
+  g.today.shift = !workUnlocked(g) || weekend(g.day) ? 0 : pick(g, 2) ? afternoon : morning;
 }
 
 export function schedule(g: Game) {
   const d = g.today;
   // An interrupted shift from an older save can still be settled, even on a new day off.
   const working = !!d.service.guests && !d.paid;
-  const off = weekend(g.day) && !working;
+  const waiting = !workUnlocked(g) && !working;
+  const off = waiting || (weekend(g.day) && !working);
   const start = d.shift === afternoon ? afternoon : morning;
   const end = start + 240;
-  const label = off ? 'Nghỉ cuối tuần' : (start === morning ? 'Ca sáng ' : 'Ca chiều ') + clock(start) + '–' + clock(end);
+  const label = waiting ? 'Chưa nhận việc · Xong NV 08 để mở ca' : off ? 'Nghỉ cuối tuần' : (start === morning ? 'Ca sáng ' : 'Ca chiều ') + clock(start) + '–' + clock(end);
   const missed = !off && !working && !d.paid && g.time >= end;
   const needsLunch = !off && !working && !d.paid && start === afternoon && !d.lunch;
   const late = !off && !working && !d.paid && g.time > start && !missed;
-  const guests = d.service.guests || Math.min(12, 6 + g.career - 1 + Math.floor(g.shifts / 3));
-  return { start, end, off, label, working, missed, needsLunch, late, guests };
+  const guests = d.service.guests || Math.min(25, 6 + g.shifts);
+  return { start, end, waiting, off, label, working, missed, needsLunch, late, guests };
 }
 
 export const atCounter = (g: Game) => g.at === 'cafe' && !g.today.paid && !!g.today.service.guests;
@@ -63,8 +68,8 @@ export function finishShift(g: Game) {
     ' · Tip ' +
     money(stats.tips) +
     ' · ' +
-    stats.completed +
-    ' khách · ' +
+    (stats.completed - stats.departed) +
+    ' khách đã phục vụ · ' + stats.departed + ' bỏ đi · ' +
     stats.first +
     ' đơn đúng ngay · ' +
     stats.complaints +

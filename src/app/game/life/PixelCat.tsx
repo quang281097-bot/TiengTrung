@@ -1,189 +1,119 @@
 import { useEffect, useRef, useState } from 'react';
 import { distance, type Point } from './walkMap';
+import s from './PixelCat.module.css';
 
-type CatState = {
-  x: number;
-  y: number;
-  facingLeft: boolean;
-  moving: boolean;
-  stepFrame: 0 | 1;
-};
+// Each row in muop.png contains four 40 × 40 frames. Mirror only the side view while walking.
+const rows = { sit: 0, stand: 1, side: 2, front: 3, back: 4, sleep: 5, stretch: 6 };
+type Pose = keyof typeof rows;
+type CatState = Point & { left: boolean; pose: Pose; frame: number };
 
-/**
- * Mèo Mướp pixel 16×16 bám theo nhân vật Tiểu Tuyết sau khi hoàn thành nhiệm vụ nhận nuôi mèo (`cat` trong `dodoLife.worn`).
- * Có hoạt ảnh bước chân 2 khung hình khi đi theo và vẫy đuôi nhẹ khi đứng nghỉ.
- */
+export function MuopSprite({ pose = 'sit', frame = 0, size = 40 }: {
+  pose?: Pose;
+  frame?: number;
+  size?: number;
+}) {
+  return (
+    <span
+      aria-hidden
+      className={s.sprite}
+      data-pose={pose}
+      style={{
+        width: size,
+        height: size,
+        backgroundPositionX: `${frame * 100 / 3}%`,
+        backgroundPositionY: `${rows[pose] * 100 / 6}%`,
+      }}
+    />
+  );
+}
+
+function beside(target: Point, gap: number): CatState {
+  const left = target.x < gap + 20;
+  return { x: target.x + (left ? gap : -gap), y: target.y + 4, left, pose: 'sit', frame: 0 };
+}
+
 export function PixelCat({ target, house = false }: { target: Point; house?: boolean }) {
-  const followDistance = house ? 54 : 38;
-  const targetRef = useRef(target);
-  targetRef.current = target;
+  const size = house ? 80 : 36;
+  const gap = house ? 80 : 38;
+  const [cat, setCat] = useState(() => beside(target, gap));
+  const current = useRef(cat);
+  const goal = useRef(target);
+  const raf = useRef<number | null>(null);
+  const stride = useRef(0);
 
-  const posRef = useRef<Point>({ x: target.x - followDistance, y: target.y + 4 });
-  const facingLeftRef = useRef(false);
-  const stepAccumRef = useRef(0);
-  const stepFrameRef = useRef<0 | 1>(0);
+  // Keep one chase in progress as the player moves. Stop requesting frames when Mướp rests.
+  useEffect(() => {
+    goal.current = target;
+    if (raf.current !== null || distance(current.current, target) <= gap + 0.5) return;
+    let last = performance.now();
 
-  const [cat, setCat] = useState<CatState>(() => ({
-    x: target.x - followDistance,
-    y: target.y + 4,
-    facingLeft: false,
-    moving: false,
-    stepFrame: 0,
-  }));
+    function tick(now: number) {
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
+      last = now;
+      const cur = current.current;
+      const dest = goal.current;
+      const dist = distance(cur, dest);
+      if (dist > 360 || dist <= gap + 0.5) {
+        current.current = dist > 360 ? beside(dest, gap) : { ...cur, pose: 'stand', frame: 0 };
+        stride.current = 0;
+        raf.current = null;
+      } else {
+        const dx = dest.x - cur.x;
+        const dy = dest.y - cur.y;
+        const speed = Math.min(260, Math.max(95, (dist - gap) * 4.2));
+        const step = Math.min(dist - gap, speed * dt);
+        const sideways = Math.abs(dx) > Math.abs(dy) * 0.9;
+        stride.current += step;
+        current.current = {
+          x: cur.x + dx / dist * step,
+          y: cur.y + dy / dist * step,
+          left: sideways ? dx < 0 : cur.left,
+          pose: sideways ? 'side' : dy < 0 ? 'back' : 'front',
+          frame: Math.floor(stride.current / (house ? 18 : 12)) % 4,
+        };
+        raf.current = requestAnimationFrame(tick);
+      }
+      setCat(current.current);
+    }
+    raf.current = requestAnimationFrame(tick);
+  }, [target, gap, house]);
+
+  useEffect(() => () => {
+    if (raf.current !== null) cancelAnimationFrame(raf.current);
+    raf.current = null;
+  }, []);
 
   useEffect(() => {
-    let rafId = 0;
-    let lastTime = performance.now();
+    const rest = {
+      stand: ['sit', 1100],
+      sit: ['sleep', 12500],
+      sleep: ['stretch', 8500],
+      stretch: ['sit', 950],
+    } as const;
+    if (cat.pose === 'side' || cat.pose === 'front' || cat.pose === 'back') return;
+    const [pose, delay] = rest[cat.pose];
+    const timer = window.setTimeout(() => {
+      if (raf.current !== null) return;
+      current.current = { ...current.current, pose };
+      setCat(current.current);
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [cat.pose]);
 
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      const cur = posRef.current;
-      const goal = targetRef.current;
-      const dist = distance(cur, goal);
-
-      // Nếu người chơi dịch chuyển tức thời (đổi khu/vào nhà), đưa mèo tới sát bên ngay.
-      if (dist > 360) {
-        const snapped = { x: goal.x - followDistance, y: goal.y + 4 };
-        posRef.current = snapped;
-        setCat({
-          x: snapped.x,
-          y: snapped.y,
-          facingLeft: facingLeftRef.current,
-          moving: false,
-          stepFrame: 0,
-        });
-      } else if (dist > followDistance) {
-        const dx = goal.x - cur.x;
-        const dy = goal.y - cur.y;
-        const speed = Math.min(260, Math.max(95, (dist - followDistance) * 4.2));
-        const step = Math.min(dist - followDistance, speed * dt);
-        const nx = cur.x + (dx / dist) * step;
-        const ny = cur.y + (dy / dist) * step;
-        posRef.current = { x: nx, y: ny };
-
-        if (Math.abs(dx) > 1.5) facingLeftRef.current = dx < 0;
-        stepAccumRef.current += step;
-        if (stepAccumRef.current >= 14) {
-          stepAccumRef.current = 0;
-          stepFrameRef.current = stepFrameRef.current === 0 ? 1 : 0;
-        }
-
-        setCat({
-          x: nx,
-          y: ny,
-          facingLeft: facingLeftRef.current,
-          moving: true,
-          stepFrame: stepFrameRef.current,
-        });
-      } else {
-        setCat((prev) =>
-          prev.moving
-            ? {
-                ...prev,
-                moving: false,
-                stepFrame: 0,
-              }
-            : prev,
-        );
-      }
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [followDistance]);
-
-  const size = house ? 52 : 34;
-
+  const flip = cat.left && cat.pose !== 'front' && cat.pose !== 'back';
   return (
     <div
       role="img"
       aria-label="Mèo Mướp"
+      className={s.companion}
       style={{
-        position: 'absolute',
         left: cat.x,
         top: cat.y,
-        width: size,
-        height: size,
-        transform: `translate(-50%, -88%) scaleX(${cat.facingLeft ? -1 : 1})`,
-        pointerEvents: 'none',
-        zIndex: Math.round(cat.y) - 1,
-        imageRendering: 'pixelated',
+        transform: `translate(-50%, -90%) scaleX(${flip ? -1 : 1})`,
+        zIndex: cat.y < target.y ? 2 : 5,
       }}
     >
-      <svg
-        viewBox="0 0 16 16"
-        width={size}
-        height={size}
-        shapeRendering="crispEdges"
-        style={{
-          display: 'block',
-          overflow: 'visible',
-          transform: cat.moving && cat.stepFrame === 1 ? 'translateY(-1.5px)' : 'none',
-          transition: 'transform 70ms steps(1)',
-        }}
-      >
-        {/* Bóng dưới chân */}
-        <rect x="3" y="14" width="10" height="2" fill="#4f2912" opacity="0.28" />
-
-        {/* Đuôi cong (vẫy giữa 2 vị trí) */}
-        {cat.stepFrame === 0 ? (
-          <>
-            <rect x="1" y="7" width="2" height="2" fill="#c96b27" />
-            <rect x="2" y="9" width="2" height="2" fill="#e69138" />
-            <rect x="1" y="6" width="1" height="1" fill="#ffd99a" />
-          </>
-        ) : (
-          <>
-            <rect x="0" y="8" width="2" height="2" fill="#c96b27" />
-            <rect x="2" y="9" width="2" height="2" fill="#e69138" />
-            <rect x="0" y="7" width="1" height="1" fill="#ffd99a" />
-          </>
-        )}
-
-        {/* Thân mèo mướp cam */}
-        <rect x="4" y="8" width="7" height="5" fill="#f3a645" />
-        <rect x="5" y="8" width="1" height="2" fill="#b9581f" />
-        <rect x="7" y="8" width="1" height="2" fill="#b9581f" />
-        <rect x="9" y="8" width="1" height="2" fill="#b9581f" />
-        {/* Bụng trắng kem */}
-        <rect x="6" y="11" width="4" height="2" fill="#fff1d6" />
-
-        {/* Vòng cổ đỏ + chuông vàng nhỏ */}
-        <rect x="9" y="7" width="3" height="1" fill="#d93829" />
-        <rect x="11" y="8" width="2" height="2" fill="#ffe15c" />
-        <rect x="11" y="8" width="1" height="1" fill="#fff9c4" />
-
-        {/* Đầu + tai mèo */}
-        <rect x="9" y="2" width="1" height="2" fill="#c96b27" />
-        <rect x="13" y="2" width="1" height="2" fill="#c96b27" />
-        <rect x="9" y="3" width="6" height="5" fill="#ffbf61" />
-        {/* Sọc trán chữ M */}
-        <rect x="11" y="3" width="1" height="1" fill="#b9581f" />
-        <rect x="13" y="3" width="1" height="1" fill="#b9581f" />
-        {/* Mắt + mũi hồng */}
-        <rect x="11" y="5" width="1" height="1" fill="#3a2013" />
-        <rect x="14" y="5" width="1" height="1" fill="#3a2013" />
-        <rect x="13" y="6" width="1" height="1" fill="#f07b7b" />
-        <rect x="10" y="6" width="1" height="1" fill="#fff1d6" />
-
-        {/* Chân bước 2 khung hình */}
-        {cat.moving && cat.stepFrame === 1 ? (
-          <>
-            <rect x="4" y="13" width="2" height="2" fill="#fff1d6" />
-            <rect x="9" y="12" width="2" height="2" fill="#fff1d6" />
-            <rect x="10" y="13" width="2" height="2" fill="#e69138" />
-          </>
-        ) : (
-          <>
-            <rect x="5" y="13" width="2" height="2" fill="#fff1d6" />
-            <rect x="9" y="13" width="2" height="2" fill="#fff1d6" />
-          </>
-        )}
-      </svg>
+      <MuopSprite pose={cat.pose} frame={cat.frame} size={size} />
     </div>
   );
 }

@@ -10,6 +10,11 @@ export function invest(g: Game, amount: number) {
   g.feedback = '存款 · Đã gửi ' + money(amount);
 }
 export function gate(g: Game) {
+  const state = g.dodoMissions50;
+  if (state?.version === 2 && !state.floor && g.business.stage < 7) {
+    const required = [32, 33, 33, 34, 34, 34, 35][g.business.stage];
+    if (!state.completed.includes(required) && state.active?.id !== required) return 'Nhận nhiệm vụ ' + required + ' trước';
+  }
   if (level(g) < 9) return 'Cần cấp 9';
   if (g.career < 5) return 'Cần chức quản lý C5';
   if (!g.managed) return 'Hoàn thành ca quản lý';

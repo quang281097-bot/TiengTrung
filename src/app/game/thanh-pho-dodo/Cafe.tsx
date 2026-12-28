@@ -1,8 +1,8 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
 import { atCounter, schedule } from '../life/career';
-import { customerName } from '../life/counter';
+import { customerName, menuGroups } from '../life/counter';
 import { money, word } from '../life/model';
 import type { useGameSession } from '../life/useGameSession';
 import { useMapWalk } from '../life/useMapWalk';
@@ -25,21 +25,43 @@ const position = ({ x, y }: Point) => ({
   top: (y / cafeSize.height) * 100 + '%',
 });
 
+const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g, '').replace(/đ/g, 'd');
+const catalog = cafeMenu.map(([phrase, price, tile, group], index) => {
+  const item = word(phrase);
+  return { item, price, tile, group, key: 'order:' + index, terms: normalize(phrase + '|' + item.pinyin) };
+});
+
 function CafeMenu({ session, speak }: Props) {
   const { visible: g, send, setView } = session;
-  const menu = cityCommands(g);
+  const [query, setQuery] = useState('');
+  const [group, setGroup] = useState('');
+  const orders = useMemo(() => new Map(cityCommands(g).map(cmd => [cmd.key, cmd])), [g]);
+  const term = normalize(query);
+  const results = catalog.filter(row => (!group || group === row.group) && row.terms.includes(term));
   return (
     <>
-      <div className={s.heading}>
-        <h2>Thực đơn · Bàn {g.cafeTable}</h2>
-        <button type="button" onClick={() => setView('')}>
-          Đóng
-        </button>
+      <div className={c.menuHeader}>
+        <div className={s.heading}>
+          <h2>Thực đơn · Bàn {g.cafeTable}</h2>
+          <small role="status">{results.length} món</small>
+          <button type="button" onClick={() => setView('')}>Đóng</button>
+        </div>
+        <div className={c.filters}>
+          <input type="search" aria-label="Tìm món" placeholder="Tên món, 汉字, pinyin" value={query}
+            onChange={e => setQuery(e.target.value)} />
+          <select aria-label="Nhóm món" value={group} onChange={e => setGroup(e.target.value)}>
+            <option value="">Tất cả ({catalog.length})</option>
+            {Object.entries(menuGroups).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+          </select>
+        </div>
       </div>
+      {!results.length && <div className={s.heading}>
+        <p>Không tìm thấy món phù hợp.</p>
+        <button type="button" onClick={() => { setQuery(''); setGroup(''); }}>Xóa lọc</button>
+      </div>}
       <div className={c.menu}>
-        {cafeMenu.map(([phrase, price, tile], index) => {
-          const item = word(phrase);
-          const order = menu.find((cmd) => cmd.key === 'order:' + index);
+        {results.map(({ item, price, tile, key }) => {
+          const order = orders.get(key);
           if (!order) return null;
           return (
             <div className={c.card} key={item.text}>
@@ -115,7 +137,8 @@ export function Cafe({
 
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || panel || hidden || animation || step) return;
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || panel || hidden || animation || step ||
+          e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
       if (working) return;
       if (e.key === 'Escape') {
         if (open) {

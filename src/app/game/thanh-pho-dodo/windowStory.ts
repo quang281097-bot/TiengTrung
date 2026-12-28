@@ -1,10 +1,11 @@
 import { atCounter, schedule } from '../life/career';
-import { level, levels, money, type Counts, type Game } from '../life/model';
+import { level, levelsFor, money, type Counts, type Game } from '../life/model';
 import { receive, total } from '../life/wallet';
 import { fruitCount, fruitNames, fruitTask } from './fruitOrder';
 import { cityArea } from './districts';
 import { nearDodo } from './quests';
 import { townVisitors } from './residents';
+import { chapterMissions } from './missionField';
 import { pages, questions, type QuestionId } from './storyPages';
 import { visitXp } from './visits';
 import { recallKey } from '../life/recall';
@@ -68,7 +69,7 @@ export function storyView(g: Game) {
       const paid = g.shifts > 0 || g.career === 6;
       const service = d.service;
       if (!paid) note = schedule(g).label;
-      tasks.push(step('Đến quầy và vào ca', paid || !!service.guests, 'cafe'),
+      tasks.push(step('Học 5 món và vào ca tại quầy', paid || !!service.guests, 'cafe'),
         step('Phục vụ khách' + (service.guests && !paid ? ' · ' + service.completed + '/' + service.guests : ''),
           paid || (!!service.guests && service.completed === service.guests), 'cafe'),
         step('Trả tiền thối và nhận lương', paid, 'cafe'));
@@ -150,15 +151,18 @@ export function storyView(g: Game) {
       break;
   }
   const next = tasks.find(t => !t.done);
+  // Preparation can start at 32 so rent and furnishing count for chapter 9.
+  const requiredLevel = g.dodoMissions50?.version === 2 && !g.dodoMissions50.floor
+    ? (id === 9 ? 32 : chapterMissions[id - 1]) : id;
   const status = claimed === pages.length ? 'complete' : s?.active ? next ? 'active' : 'ready'
-    : level(g) >= id ? 'available' : 'locked';
-  const remaining = Math.max(0, levels[id - 1] - g.xp);
+    : level(g) >= requiredLevel ? 'available' : 'locked';
+  const remaining = Math.max(0, levelsFor(g)[requiredLevel - 1] - g.xp);
   const person = id === 1 || id === 4 ? conversations[id] : undefined;
   const venue = storyVenues[id];
   const conversation = person && person.key === next?.target && !has(person.question) ? person : undefined;
   const lessonAt = status === 'active' && !quiz && !conversation && venue && !has(venue) && next?.target
     ? townVisitors.get(next.target) : undefined;
-  return { id, page: pages[id - 1], claimed, status, tasks, next, remaining, note, venue, conversation, lessonAt,
+  return { id, requiredLevel, page: pages[id - 1], claimed, status, tasks, next, remaining, note, venue, conversation, lessonAt,
     quiz: status === 'active' ? quiz : undefined, found: tasks.filter(t => t.done).length };
 }
 export type StoryView = ReturnType<typeof storyView>;

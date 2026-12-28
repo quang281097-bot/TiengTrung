@@ -205,6 +205,7 @@ export type Game = {
   dodoQuests?: Partial<Record<QuestId, {
     day: number; found: string[]; claimed?: number; expanded?: boolean; residents?: string[];
   }>>;
+  dodoMissions50?: import('../thanh-pho-dodo/missions50').Missions50State;
 };
 export type Command = {
   key: string;
@@ -249,6 +250,9 @@ export function daily() {
     incidents: [] as string[],
     service: {
       orders: [] as string[],
+      learned: 0,
+      seed: 0,
+      replied: false,
       guests: 0,
       completed: 0,
       first: 0,
@@ -256,6 +260,7 @@ export function daily() {
       tipped: 0,
       tips: 0,
       mistaken: false,
+      departed: 0,
       slow: false,
     },
     startErrors: 0,
@@ -276,7 +281,18 @@ export function daily() {
 // more recent, for example when leaving the game halfway through a retry.
 export const attempt = () => ({ misses: 0, hint: false, late: false, elapsed: 0, checkpoint: 0, budget: 0 });
 export const elapsedTime = (g: Game) => Math.max(g.attempt.elapsed, g.attempt.checkpoint ?? 0);
-export const level = (g: Game) => levels.filter((x) => g.xp >= x).length;
+// The original ten XP thresholds remain available to games and saves outside the journey.
+export const journeyLevels = Array.from({ length: 50 }, (_, index) =>
+  100 * index + 5 * index * (index - 1) + 100 * Math.floor(index / 5));
+export const levelsFor = (g: Game) => g.dodoMissions50?.version === 2 ? journeyLevels : levels;
+export function level(g: Game) {
+  const earned = levelsFor(g).filter(x => g.xp >= x).length;
+  const state = g.dodoMissions50;
+  if (state?.version !== 2) return earned;
+  // A late shift may cost XP, but never take away an already earned activity.
+  const unlocked = Math.max(state.floor ?? 1, state.completed.length + 1);
+  return Math.min(50, Math.max(state.floor ?? 1, state.completed.length, Math.min(unlocked, earned)));
+}
 export const skill = (n: number) => Math.min(8, 1 + Math.floor(n / 3));
 export const limit = (g: Game, s: Step) =>
   (g.queue[0] === s && g.attempt.budget) ||

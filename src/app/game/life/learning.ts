@@ -142,7 +142,7 @@ export function reward(g: Game, s: Step, answer: string, elapsed: number) {
           : '答对了！ Đúng rồi!';
   }
   g.attempt = attempt();
-  if (!atCounter(g)) addTime(g, 2);
+  if (!atCounter(g) && s.id !== 'dodo-menu') addTime(g, 2);
 }
 
 const record = (value: unknown) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -257,6 +257,11 @@ export function restore(raw: string): Game {
   )
     throw Error('Dữ liệu ca làm hoặc mua sắm không hợp lệ');
   if (!Array.isArray(d.service.orders) || !d.service.orders.every(order => typeof order === 'string')) d.service.orders = [];
+  if (!count(d.service.learned) || d.service.learned > 5) d.service.learned = 0;
+  if (!count(d.service.seed)) d.service.seed = g.seed;
+  if (!count(d.service.departed) || d.service.departed > d.service.completed) d.service.departed = 0;
+  d.service.mistaken = d.service.mistaken === true;
+  d.service.replied = d.service.replied === true;
   if (!count(d.clockIn) || d.clockIn > g.time) d.clockIn = 0;
   for (const s of g.queue) {
     if (s.reviewList && (!Array.isArray(s.reviewList) || s.reviewList.length > 20 ||

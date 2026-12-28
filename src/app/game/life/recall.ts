@@ -40,7 +40,7 @@ export function requireRecall(g: Game, s: Step) {
 export function recallLine(s: Step) {
   const answer = s.choices.find(c => c.text === s.answer);
   if (s.type === 'hunt' && answer) return word('请买' + answer.text + '。|Hãy mua ' + answer.vi.toLowerCase() + '.');
-  if (answer && (s.id === 'dodo-apology' || s.id === 'dodo-review' || recallText(s.prompt).length < 2)) return answer;
+  if (answer && (s.id === 'dodo-apology' || s.id === 'dodo-situation' || s.id === 'dodo-review' || recallText(s.prompt).length < 2)) return answer;
   return s.prompt;
 }
 

@@ -3,7 +3,7 @@ import type { Scene } from './adventures';
 import s from './Phone.module.css';
 
 function Cat({ index }: { index: number }) {
-  const coat = index === 1 ? '#efa34c' : '#fffaf0';
+  const coat = index === 1 ? '#fffaf0' : '#efa34c';
   return <svg viewBox="0 0 108 110" aria-hidden stroke="#633b28" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
     <rect width="108" height="110" fill="#cce6e0" stroke="none"/>
     <path d="M0 50Q16 9 46 45Q84 -6 108 38V100H0" fill="#67965e" stroke="none"/>
@@ -37,7 +37,7 @@ export function StreetPuzzle({ scene, indices, solve }: PuzzleProps) {
   const [coffee, setCoffee] = useState(0);
   if (scene.puzzle === 'cats') return <div className={s.cats}>
     {indices.map(i => <button data-choice type="button" key={i} onClick={() => solve(String(i))} aria-label={scene.answers[i]}>
-      <Cat index={i}/><small>{['白猫','黄猫','白猫'][i]} · {i === 2 ? '篮子旁边' : '桌子下面'}</small>
+      <Cat index={i}/><small>{['橙猫','白猫','橙猫'][i]} · {i === 2 ? '篮子旁边' : '桌子下面'}</small>
     </button>)}
   </div>;
   if (scene.puzzle === 'lock') return <>

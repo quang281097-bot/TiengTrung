@@ -50,7 +50,7 @@ const quests = {
   },
   places: {
     name: 'Dạo phố', title: 'Khám phá thành phố', xp: 120, coins: 80,
-    line: word('去这三个地方看看吧！|Đến trước cửa ba địa điểm này trên bản đồ.'),
+    line: word('去这三个地方看看吧！|Đi ngang cửa ba địa điểm có dấu sao. Không cần dừng lại hay làm bài luyện từ.'),
     targets: (day: number, legacy: boolean) => (day === 1 || legacy ? placeSets[(day - 1) % placeSets.length]
       : visitSets[(day - 2) % visitSets.length]).map(key => ({ key, phrase: places.get(key)! })),
   },
@@ -94,6 +94,10 @@ export function quest(g: Game, id: QuestId) {
 }
 export type Quest = ReturnType<typeof quest>;
 
+function completedVisits(g: Game, targets: Quest['targets']) {
+  return targets.filter(t => !t.done && Object.hasOwn(venues, t.key) && visitXp(g, t.key)).map(t => t.key);
+}
+
 // Old saves have no objectives. Ignore a damaged entry without losing the rest of the city.
 export function restoreQuests(game: Game) {
   const saved = game.dodoQuests;
@@ -111,6 +115,12 @@ export function restoreQuests(game: Game) {
           (Number.isSafeInteger(entry.claimed) && entry.claimed >= entry.day && entry.claimed <= game.day))) continue;
     if (cleaned === saved) cleaned = { ...saved };
     delete cleaned[id];
+  }
+  // Earlier maps could miss a stop even after the door lesson was completed.
+  const route = cleaned.places;
+  if (route && !route.claimed) {
+    const missing = completedVisits(game, quest({ ...game, dodoQuests: cleaned }, 'places').targets);
+    if (missing.length) cleaned = { ...cleaned, places: { ...route, found: [...route.found, ...missing] } };
   }
   return cleaned === saved ? game : { ...game, dodoQuests: cleaned };
 }
@@ -151,7 +161,7 @@ export function questAction(g: Game, key: string) {
   if (action === 'accept' && q.status === 'available') {
     g.dodoQuests ??= {};
     // A door lesson already passed today cannot be played a second time.
-    const found = kind === 'shops' ? q.targets.filter(t => visitXp(g, t.key)).map(t => t.key) : [];
+    const found = kind === 'shops' || kind === 'places' ? completedVisits(g, q.targets) : [];
     g.dodoQuests[kind] = { day: g.day, found,
       ...(kind === 'places' ? { expanded: true } : {}),
       ...(kind === 'neighbors' ? { residents: q.targets.map(t => t.key) } : {}),

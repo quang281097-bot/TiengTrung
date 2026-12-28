@@ -1,4 +1,3 @@
-import { word } from '../life/model';
 import { cafeMenu } from './cityGame';
 import c from './Cafe.module.css';
 
@@ -15,7 +14,7 @@ export function CafeSprite({ index }: { index: number }) {
 
 export function CafeItem({ name }: { name: string }) {
   const item = name.replace(/^[一两三四]份/, '');
-  const index = cafeMenu.findIndex(([phrase]) => word(phrase).text === item);
+  const index = cafeMenu.findIndex(([phrase]) => phrase.startsWith(item + '|'));
   if (index === -1) return null;
   return (
     <span className={c.item}>

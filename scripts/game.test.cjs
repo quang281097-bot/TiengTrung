@@ -435,6 +435,7 @@ test('DoDo story plays all ten pages from a new save, with no scripted queue or 
       run('simple');
     }
     enter('cafe');
+    g = studyMenu(g);
     while (!g.today.paid) {
       if (storyView(g).id === 6 && storyView(g).quiz) {
         reject('dodo:story:answer:6:ice:少冰');
@@ -975,6 +976,78 @@ test('Dodo sends players beyond the center from day two and keeps old unfinished
   assert.equal(quest(g, 'places').status, 'ready');
 });
 
+test('Dạo phố counts passing each assigned door once even when another landmark shares it', () => {
+  const { quest } = require(root + '../thanh-pho-dodo/quests');
+  const { SITE_ANCHORS: sites, tourStop } = require(root + '../thanh-pho-dodo/newCityLayout');
+  for (let day = 1; day <= 10; day++) {
+    const start = { ...pixel.startCity(), day };
+    assert.equal(tourStop(sites.buns, sites, quest(start, 'places')), undefined);
+    let g = cityAction(start, 'dodo:accept:places:500:570');
+    g = cityAction(g, 'dodo:accept:shops:500:570');
+    const route = () => quest(g, 'places');
+    assert.equal(tourStop(sites.home, sites, route()), undefined);
+    for (const { key } of route().targets) {
+      const site = sites[key];
+      const passing = { x: site.doorX - 25, y: site.doorY + 10 };
+      assert.equal(tourStop(passing, sites, route()), key);
+      const action = 'dodo:find:places:' + key;
+      g = cityAction(g, action);
+      assert.equal(tourStop(site, sites, route()), undefined);
+      assert.equal(pixel.playCity(g, g.rev, action), g);
+    }
+    assert.equal(route().status, 'ready');
+    assert.equal(quest(g, 'shops').found, 0);
+    assert.equal(tourStop(sites.buns, sites, route()), undefined);
+    g = cityAction(g, 'dodo:claim:places:500:570');
+    assert.equal(route().status, 'claimed');
+  }
+});
+
+test('Dạo phố tracks two shared doors on a single walk and directs players back to Dodo at 3/3', () => {
+  const { quest } = require(root + '../thanh-pho-dodo/quests');
+  const { SITE_ANCHORS: sites, tourStop, isWalkable } = require(root + '../thanh-pho-dodo/newCityLayout');
+  const { storyView } = require(root + '../thanh-pho-dodo/windowStory');
+  let g = cityAction({ ...pixel.startCity(), day: 4 }, 'dodo:accept:places:500:570');
+  for (let x = 430; x <= 710; x += 8) {
+    assert(isWalkable(x, 369));
+    const stop = tourStop({ x, y: 369 }, sites, quest(g, 'places'));
+    if (stop) g = cityAction(g, 'dodo:find:places:' + stop);
+  }
+  assert.deepEqual(g.dodoQuests.places.found, ['teashop', 'hotel']);
+  withGameComponents(render => {
+    const { QuestTracker } = require(root + '../thanh-pho-dodo/DodoBoard');
+    const tracker = () => render(QuestTracker, { story: storyView(g), pin: 'places', quests: [quest(g, 'places')] });
+    assert.match(tracker(), /Dạo phố · Bánh bao.*2\/3/);
+    const last = tourStop(sites.restaurant, sites, quest(g, 'places'));
+    assert.equal(last, 'buns');
+    g = cityAction(g, 'dodo:find:places:' + last);
+    assert.match(tracker(), /Dạo phố · Gặp Dodo nhận thưởng.*3\/3/);
+  });
+});
+
+test('Dạo phố follows moved doors and restores missing stops from today’s lessons', () => {
+  const { quest } = require(root + '../thanh-pho-dodo/quests');
+  const { doors } = require(root + '../thanh-pho-dodo/districts');
+  const { lesson } = require(root + '../thanh-pho-dodo/visits');
+  const { SITE_ANCHORS: sites, tourStop } = require(root + '../thanh-pho-dodo/newCityLayout');
+  const start = { ...pixel.startCity(), day: 2 };
+  const accept = g => cityAction(g, 'dodo:accept:places:500:570');
+  const { x, y } = doors.florist;
+  const visit = g => cityAction(g, ['dodo', 'visit', 'florist', x, y, lesson('florist', g.day).answer].join(':'));
+  const moved = { ...sites, florist: { ...sites.florist, x: 130, y: 100, doorX: 140, doorY: 200 } };
+  const route = quest(accept(start), 'places');
+  assert.equal(tourStop(sites.florist, moved, route), undefined);
+  assert.equal(tourStop({ x: 140, y: 220 }, moved, route), 'florist');
+  assert.deepEqual(accept(visit(start)).dodoQuests.places.found, ['florist']);
+  const old = visit(accept(start));
+  assert.deepEqual(old.dodoQuests.places.found, ['florist']);
+  old.dodoQuests.places.found = ['books'];
+  const resumed = pixel.resumeCity(restore(JSON.stringify(old)));
+  assert.deepEqual(resumed.dodoQuests.places.found, ['books', 'florist']);
+  assert.equal(pixel.resumeCity(resumed).dodoQuests.places.found.length, 2);
+  assert.equal(resumed.xp, old.xp);
+});
+
 test('Each resident has their own name, sprite and three distinct bilingual lines', () => {
   const { people, spritePosition } = require(root + '../thanh-pho-dodo/residents');
   const { districtAt } = require(root + '../thanh-pho-dodo/districts');
@@ -1254,6 +1327,24 @@ function withGameComponents(run) {
     else delete require.extensions['.tsx'];
   }
 }
+
+test('Dodo uses the street sprite on the map and changes expression for practice and rewards', () => {
+  withGameComponents(render => {
+    const { QuestBoard, QuestGiver } = require(root + '../thanh-pho-dodo/DodoBoard');
+    const { quest } = require(root + '../thanh-pho-dodo/quests');
+    const { storyView } = require(root + '../thanh-pho-dodo/windowStory');
+    const g = pixel.startCity();
+    const items = quest(g, 'items');
+    const props = { g, story: storyView(g), pin: 'items', quests: [items], talking: true };
+    const sprite = render(QuestGiver, props);
+    assert.match(sprite, /data-pose="map"/);
+    assert.match(sprite, /dodo-guide-v2\.png/);
+    assert.match(render(QuestBoard, { ...props, tab: 'daily' }), /data-pose="guide"/);
+    assert.match(render(QuestBoard, { ...props, tab: 'study' }), /data-pose="curious"/);
+    const ready = { ...items, status: 'ready' };
+    assert.match(render(QuestBoard, { ...props, tab: 'daily', quests: [ready] }), /data-pose="happy"/);
+  });
+});
 
 test('DoDo buildings render at 80% with signs above the same entrances and an unscaled fountain', () => {
   withGameComponents(render => {
@@ -1629,6 +1720,29 @@ test('Red light debt survives a reload and preserves the planned grocery budget'
   assert.equal(total(next.wallet), reserved + 65);
 });
 
+test('The phone announces unlocked errands, the missing cat and the vocabulary shopping trip', () => {
+  const { location } = require(root + '../thanh-pho-dodo/cityLife');
+  withGameComponents(render => {
+    const { Phone, PhoneButton } = require(root + '../thanh-pho-dodo/Phone');
+    const g = pixel.startJourneyCity();
+    const bell = () => render(PhoneButton,{g, winter:false, atScene:false});
+    const inbox = (initial = '', at = 'home') => render(Phone,{g,initial,winter:false,p:location(at).point});
+    assert.match(bell(),/Chiếc áo đi phỏng vấn/);
+    assert.doesNotMatch(bell(),/Mèo con mất tích/);
+    assert.match(inbox(),/Chiếc áo đi phỏng vấn/);
+    g.day = 2;
+    assert.match(bell(),/Mèo con mất tích/);
+    assert.match(inbox(),/Ngày 2 · Cấp 1/);
+    g.dodoMissions50.completed = [1,2,3,4];
+    g.xp = 460;
+    assert.match(bell(),/2 món cần học/);
+    assert.match(inbox('#room'),/电饭锅/);
+    g.dodoLife.houseWords = { riceCooker: 3 };
+    assert.match(inbox('#room'),/Đến cửa hàng điện tử/);
+    assert.match(inbox('#room','tech'),/Mua · ¥38/);
+  });
+});
+
 test('The inbox times the answer at the destination, leaving travel and reviews untimed', () => {
   const { location, currentScene, catalog } = require(root + '../thanh-pho-dodo/cityLife');
   const { sceneSeconds, itinerary } = require(root + '../thanh-pho-dodo/adventures');
@@ -1707,7 +1821,7 @@ test('DoDo cafe orders require a seat and keep the tea date and shift independen
   for (const n of [1, 2, 3, 4]) {
     g = cityAction(g, 'sit:' + n);
     assert.equal(g.cafeTable, n);
-    assert.equal(pixel.cityCommands(g).filter(c => c.key.startsWith('order:')).length, 20);
+    assert.equal(pixel.cityCommands(g).filter(c => c.key.startsWith('order:')).length, 100);
   }
   const order = cityAction(g, 'order:1');
   assert.equal(order.bill.purpose, 'cafe');
@@ -1725,13 +1839,175 @@ test('DoDo cafe orders require a seat and keep the tea date and shift independen
   assert.equal(pixel.playCity(g, g.rev, 'order:1'), g);
   assert.equal(cityAction(g, 'stand').cafeTable, undefined);
   assert.equal(cityAction(g, 'home:bike').cafeTable, undefined);
-  const shift = cityAction(g, 'shift');
+  const shift = cityAction(studyMenu(g), 'shift');
   assert.equal(shift.cafeTable, undefined);
   assert.equal(shift.queue[0].id, 'dodo-customer');
 });
 
+test('all 100 cafe items have distinct bilingual names and charge the listed price', () => {
+  const { menu, menuGroups, menuItems } = require(root + 'counter');
+  const g = cityAction(cityAction(cityAtLevel(5), 'cafe:bike'), 'sit:1');
+  assert.equal(menu.length, 100);
+  assert.deepEqual(menuItems,menu.map(([name]) => name));
+  assert.equal(new Set(menuItems.map(name => word(name).text)).size,100);
+  assert.equal(new Set(menuItems.map(name => word(name).vi)).size,100);
+  assert.equal(menu.filter(row => row[3] === 'cake').length,20);
+  for (const [i, [name, price, tile, group]] of menu.entries()) {
+    assert.ok(Object.hasOwn(menuGroups,group));
+    assert.ok(Number.isInteger(tile) && tile >= 0 && tile < 8);
+    assert.ok(Number.isSafeInteger(price) && price > 0);
+    const item = word(name);
+    assert.ok(item.text && item.vi && item.pinyin);
+    const order = cityAction(g, 'order:' + i);
+    assert.equal(order.bill.item,item.text);
+    assert.equal(order.bill.price,price);
+    assert.equal(order.bill.purpose,'cafe');
+  }
+  assert.equal(pixel.playCity(g,g.rev,'order:100'),g);
+  let paid = cityAction(cityAction(cityAction(g,'order:99'),'@bill1000'),'付款');
+  if (paid.bill) paid = cityAction(paid,paid.queue[0].answer);
+  assert.equal(paid.today.coffee, '巧克力甜甜圈');
+  assert.equal(total(paid.wallet),total(g.wallet)-menu[99][1]);
+});
+
+function studyMenu(g) {
+  g = cityAction(g, 'menu-lesson');
+  while (g.queue.length) {
+    assert.equal(g.queue[0].id, 'dodo-menu');
+    g = cityAction(g, g.queue[0].answer);
+  }
+  assert.equal(g.today.service.learned, 5);
+  return g;
+}
+
+function handleSituation(g) {
+  return g.queue[0].id === 'dodo-situation' ? cityAction(g, g.queue[0].answer) : g;
+}
+
+test('five untimed words gate clock-in and progress travels from home to the counter', () => {
+  let g = cityAtLevel(5);
+  const start = g.time;
+  g = cityAction(g, 'menu-lesson');
+  withGameComponents(render => {
+    const { Interaction } = require(root + '../thanh-pho-dodo/Interaction');
+    const html = render(Interaction, { session: { visible: g, step: g.queue[0] } });
+    for (const term of g.queue[0].choices) {
+      for (const value of [term.text, term.vi, term.pinyin]) assert(html.includes(value),value);
+    }
+  });
+  const item = g.queue[0];
+  g = cityAction(g, item.choices.find(c => c.text !== item.answer).text, 99);
+  assert.equal(g.today.service.learned, 0);
+  assert.equal(pixel.playCity(g, g.rev, '@timeout', 100), g);
+  g = cityAction(g, item.answer);
+  assert.equal(g.words[item.answer].term.vi, item.prompt.vi);
+  assert.equal(g.time, start);
+  g = cityAction(cityAction(g, '@leave'), 'cafe:bike');
+  assert.equal(g.today.service.learned, 1);
+  assert.equal(pixel.playCity(g, g.rev, 'shift'), g);
+  const before = g.time;
+  g = studyMenu(g);
+  assert.equal(g.time, before);
+  assert.equal(g.today.fresh, 5);
+  assert.equal(g.today.service.guests, 0);
+  assert.equal(pixel.playCity(g, g.rev, 'menu-lesson'), g);
+  g = cityAction(g, 'shift');
+  assert.equal(pixel.playCity(g, g.rev, '@hint'), g);
+  assert.equal(pixel.playCity(g, g.rev, 'menu-lesson'), g);
+});
+
+test('20 shifts cover 100 dishes, mix in earlier lessons and vary guest requests, then review', () => {
+  const { menuGroupsByName } = require(root + 'counter');
+  const { lessonItems } = require(root + '../thanh-pho-dodo/cafeLesson');
+  const known = new Set();
+  for (let shifts = 0; shifts <= 20; shifts++) {
+    let g = { ...cityAtLevel(5), at: 'cafe', shifts };
+    const lesson = lessonItems(g);
+    assert.equal(lesson.length, 5);
+    for (const dish of lesson) {
+      assert.equal(known.has(dish), shifts === 20);
+      known.add(dish);
+    }
+    g = cityAction(studyMenu(g), 'shift');
+    const { guests } = g.today.service;
+    assert.equal(guests, Math.min(25, 6 + shifts));
+    const formats = new Set();
+    let situations = 0;
+    for (let i = 0; i < guests; i++) {
+      if (i) g = cityAction(g, 'shift');
+      if (g.queue[0].id === 'dodo-situation') situations++;
+      g = handleSituation(g);
+      const order = g.queue[0];
+      assert.equal(order.id, 'dodo-customer');
+      assert(known.has(order.value));
+      const name = word(order.value).text;
+      assert(order.prompt.text.includes(name));
+      formats.add(order.prompt.text.split(name)[0]);
+      const dishes = new Set();
+      for (const c of order.choices) {
+        assert(c.pinyin);
+        if (!shifts) assert(known.has(c.text + '|' + c.vi));
+        else {
+          assert.equal(/^[一两三四]份/.test(c.text), menuGroupsByName.get(order.value) === 'cake');
+          const dish = c.text.split('，')[0].replace(/^[一两三四]份/, '');
+          assert([...known].some(k => k.startsWith(dish + '|')));
+          dishes.add(dish);
+        }
+      }
+      assert.equal(order.choices.filter(c => c.text === order.answer).length, 1);
+      if (shifts && [...known].some(k => k !== order.value && menuGroupsByName.get(k) === menuGroupsByName.get(order.value)))
+        assert(dishes.size > 1);
+      g = cityAction(g, order.answer, 2);
+    }
+    assert(situations > 0);
+    assert(formats.size >= 4);
+    assert.equal(g.queue[0].id, 'dodo-register');
+    for (const dish of lesson) assert(g.today.service.orders.includes(dish));
+    assert.equal(new Set(g.today.service.orders).size, shifts ? guests : 5);
+  }
+  assert.equal(known.size,100);
+});
+
+test('demanding customers require a reply before ordering, without translation leaks on retries', () => {
+  let g = cityAction(studyMenu({ ...cityAtLevel(5), at: 'cafe' }), 'shift');
+  function checkChinese() {
+    withGameComponents(render => {
+      const { Interaction } = require(root + '../thanh-pho-dodo/Interaction');
+      const step = g.queue[0];
+      const visible = { ...g, attempt: { ...g.attempt, misses: 2, hint: true }, dodoStudy: { mode: 'listen' } };
+      const html = render(Interaction, { session: { visible, step, elapsed: 1 } });
+      for (const c of [step.prompt, ...step.choices]) {
+        assert(html.includes(c.text) && html.includes(c.pinyin));
+        assert(!html.includes(c.vi), c.vi);
+      }
+    });
+  }
+  checkChinese();
+  while (g.queue[0].id === 'dodo-customer') g = cityAction(cityAction(g, g.queue[0].answer), 'shift');
+  const s = g.queue[0];
+  assert.equal(s.id, 'dodo-situation');
+  checkChinese();
+  g = cityAction(cityAction(g,'@leave'),'shift');
+  assert.equal(g.queue[0].prompt.text, s.prompt.text);
+  assert.equal(pixel.playCity(g, g.rev, s.retryOrder.answer), g);
+  g = cityAction(g, s.choices.find(c => c.text !== s.answer).text);
+  assert.equal(g.today.service.completed, s.customer - 1);
+  assert(needsRecall(g, g.queue[0]));
+  g = cityAction(g, recallKey(recallLine(g.queue[0])));
+  g = cityAction(g, s.answer);
+  assert.equal(g.queue[0].answer, s.retryOrder.answer);
+  g = cityAction(cityAction(g,'@leave'),'shift');
+  assert.equal(g.queue[0].id,'dodo-customer');
+  assert.equal(g.queue[0].answer, s.retryOrder.answer);
+  assert.equal(g.today.service.completed, s.customer - 1);
+  g = cityAction(g, g.queue[0].choices.find(c => c.text !== g.queue[0].answer).text);
+  assert.equal(g.today.service.departed, 1);
+  assert.equal(g.today.service.completed, s.customer);
+  assert.match(g.feedback, /bỏ đi/);
+});
+
 test('DoDo serves one customer at a time and resumes an interrupted shift at the counter', () => {
-  let g = cityAction(cityAction(cityAtLevel(4),'cafe:bike'), 'shift');
+  let g = cityAction(studyMenu(cityAction(cityAtLevel(4),'cafe:bike')), 'shift');
   assert.equal(g.queue[0].id,'dodo-customer');
   g = cityAction(g, g.queue[0].answer, 2);
   assert(g.today.service.tips > 0);
@@ -1739,7 +2015,7 @@ test('DoDo serves one customer at a time and resumes an interrupted shift at the
   g = cityAction(g,'shift');
   g = cityAction(g,'@leave');
   assert.equal(g.today.service.completed, 1);
-  g = cityAction(g,'shift');
+  g = handleSituation(cityAction(g,'shift'));
   const wrong = g.queue[0].choices.find(c=>c.text!==g.queue[0].answer).text;
   g = cityAction(g,wrong,4);
   assert.equal(g.queue[0].id,'dodo-apology');
@@ -1751,7 +2027,7 @@ test('DoDo serves one customer at a time and resumes an interrupted shift at the
   g = cityAction(g,g.queue[0].answer,6);
   assert.equal(g.today.service.guests, 6);
   while (!g.queue.length) {
-    g = cityAction(g, 'shift');
+    g = handleSituation(cityAction(g, 'shift'));
     g = cityAction(g, g.queue[0].answer, 2);
   }
   assert.equal(g.queue[0].id,'dodo-register');
@@ -1803,9 +2079,10 @@ test('Daily schedule is stable across saves, breakfast activates only weekday ch
 function serveShift(g) {
   const start = g.time;
   const guests = g.today.service.guests;
-  assert(guests >= 6 && guests <= 12);
+  assert(guests >= 6 && guests <= 25);
   for (let i = 1; i <= guests; i++) {
     if (i > 1) g = cityAction(g,'shift');
+    g = handleSituation(g);
     assert.equal(g.queue[0].customer, i);
     const before = g.time;
     g = cityAction(g,g.queue[0].answer,2);
@@ -1828,7 +2105,7 @@ test('Morning and afternoon shifts end exactly at noon and 17:00, including earl
   g.today.shift = 480;
   const missed = { ...g, at: 'cafe', time: 720 };
   assert.equal(pixel.playCity(missed,missed.rev,'shift'),missed);
-  g = cityAction(cityAction(g, 'cafe:bike'), 'shift');
+  g = cityAction(studyMenu(cityAction(g, 'cafe:bike')), 'shift');
   assert.equal(g.time,480);
   assert.equal(g.today.lostXp,0);
   g = cityAction(g,'@timeout',800);
@@ -1837,7 +2114,7 @@ test('Morning and afternoon shifts end exactly at noon and 17:00, including earl
   assert.equal(g.time,720);
   assert.equal(g.served,6);
   assert.equal(g.accurate,5);
-  assert.equal(new Set(g.today.service.orders).size,6);
+  assert.equal(new Set(g.today.service.orders).size,5);
   g = cityAction(cityAction(cityAction(g,'home:bike'),'sleep'),'tomorrow');
   g.today.shift = 780;
   g = cityAction(g, 'city-breakfast');
@@ -1860,7 +2137,7 @@ test('Morning and afternoon shifts end exactly at noon and 17:00, including earl
   const restaurant = paidMeal.bill ? cityAction(paidMeal,paidMeal.queue[0].answer) : paidMeal;
   assert(restaurant.today.lunch);
   for (const home of [lunch,restaurant,cityAction(g,'simple')]) {
-    const work = cityAction(cityAction(home,'cafe:bike'),'shift');
+    const work = cityAction(studyMenu(cityAction(home,'cafe:bike')),'shift');
     assert.equal(work.time,780);
     assert.equal(serveShift(work).time,1020);
   }
@@ -1869,7 +2146,7 @@ test('Morning and afternoon shifts end exactly at noon and 17:00, including earl
 test('Late penalty is capped, charged once per day and never lets XP fall below zero', () => {
   for (const [time, xp, penalty] of [[480,200,0],[481,240,25],[495,210,25],[496,300,50],[670,420,150],[719,100,100]]) {
     let g = { ...pixel.startCity(), at:'cafe', xp, time };
-    g = cityAction(g,'shift');
+    g = cityAction(studyMenu(g),'shift');
     assert.equal(g.xp,xp-penalty);
     assert.equal(g.today.xp,0-penalty);
     assert.equal(g.today.lostXp,penalty);
@@ -1886,7 +2163,7 @@ test('Late penalty is capped, charged once per day and never lets XP fall below 
 test('Older saves keep interrupted shifts, a partially solved ticket, and adopted cats', () => {
   const { schedule } = require(root + 'career');
   const { foodLeft } = require(root + '../thanh-pho-dodo/petCare');
-  let g = cityAction(cityAction(cityAtLevel(6), 'cafe:bike'), 'shift');
+  let g = cityAction(studyMenu(cityAction(cityAtLevel(6), 'cafe:bike')), 'shift');
   const answer = g.queue[0].answer;
   g.day = 6;
   g.time = 570;
@@ -1896,6 +2173,8 @@ test('Older saves keep interrupted shifts, a partially solved ticket, and adopte
   g.dodoLife = { runs:{}, points:{}, chats:{}, owned:['cat'], worn:['cat'] };
   for (const field of ['shift','clockIn','catFed','litterClean','lunch']) delete g.today[field];
   delete g.today.service.orders;
+  delete g.today.service.seed;
+  delete g.today.service.learned;
   g = pixel.resumeCity(restore(JSON.stringify(g)));
   assert.equal(g.queue[0].answer,answer);
   assert.equal(g.today.lostXp,25);
@@ -1903,7 +2182,7 @@ test('Older saves keep interrupted shifts, a partially solved ticket, and adopte
   const { storyView } = require(root + '../thanh-pho-dodo/windowStory');
   g = cityAction(g,answer);
   assert.equal(storyView(g).quiz,'ice');
-  g = cityAction(g,'shift');
+  g = handleSituation(cityAction(g,'shift'));
   g = cityAction(g,g.queue[0].answer);
   const bill = g.queue[0].register;
   for (const [n,count] of Object.entries(change(bill.paid - bill.total)))
@@ -2000,7 +2279,7 @@ test('Restarting DoDo replaces a pending order and quests with a fresh city, pre
     await town.init();
     await town.save(run);
     const fresh = pixel.restartCity(run);
-    assert.deepEqual(fresh, { ...pixel.startCity(), rev: run.rev + 1 });
+    assert.deepEqual(fresh, { ...pixel.startJourneyCity(), rev: run.rev + 1 });
     assert.equal(pixel.playCity(fresh, run.rev, 'sleep'), fresh);
     await town.save(fresh);
     assert.equal(town.local.get(otherKey), story);

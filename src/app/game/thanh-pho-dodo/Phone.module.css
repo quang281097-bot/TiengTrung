@@ -126,6 +126,8 @@ button.launch.launch {
 .sentence { background: #fff7e2; border-bottom: 2px dashed #dbb780; padding: 9px; min-height: 45px; font-size: 20px; text-align: center; }
 .words { justify-content: center; }
 .phone :is(.words,.choices) button { font-size: 17px; }
+.phone :is(.words,.choices) button:has(small) { flex-wrap: wrap; }
+.phone :is(.words,.choices) button small { flex-basis: 100%; }
 .phone .words button:disabled { opacity: .32; }
 .phone kbd { font: 600 12px/1.2 system-ui; padding: 1px 4px; border: 1px solid currentColor; border-radius: 4px; opacity: .72; }
 @media (hover: none) and (pointer: coarse) { .phone kbd { display: none; } }

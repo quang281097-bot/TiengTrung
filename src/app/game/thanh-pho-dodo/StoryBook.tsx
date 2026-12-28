@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
-import { levels, money, word, type Game } from '../life/model';
+import { money, word, type Game } from '../life/model';
+import { atCounter } from '../life/career';
 import { fruitNames, fruitTask, shoppingRequest } from './fruitOrder';
 import { promotion } from './cityGame';
 import { memories, pages, promise, questions, thanks, type QuestionId } from './storyPages';
@@ -63,26 +64,29 @@ export function StoryQuiz({ g, quiz, say, send, muted }: Player & { quiz: Questi
   const q = questions[quiz];
   const { claimed, recall, mistakes } = g.dodoStory!;
   const answer = (text: string) => send(['dodo', 'story', 'answer', claimed + 1, quiz, text].join(':'));
-  if (recall) return <RecallExercise line={q.prompt} hint={q.hint} say={say} submit={answer} />;
+  const serving = atCounter(g);
+  if (recall) return <RecallExercise line={serving ? { ...q.prompt, vi: '' } : q.prompt}
+    hint={serving ? undefined : q.hint} say={say} submit={answer} />;
   const choices = shuffled(q.choices, g.day + claimed * 31 + mistakes);
   const listen = !muted && !!g.dodoStudy && g.dodoStudy.mode !== 'read';
   return (
     <div className={s.quiz}>
       <TimedRound key={quiz} seconds={20}>
       {quiz === 'profit' && <b>Hóa đơn số 1 · {g.business.menu} · {g.business.staff}</b>}
-      <Spoken line={q.prompt} say={say} hide={!show} listen={listen && !show} />
+      <Spoken line={q.prompt} say={say} hide={serving || !show} listen={!serving && listen && !show} />
       <div className={s.ask}>
         <b>{q.task}</b>
-        <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>
+        {!serving && <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>
           {show ? 'Ẩn gợi ý' : listen ? 'Xem chữ và nghĩa' : 'Xem nghĩa'}
-        </button>
+        </button>}
       </div>
       <div className={s.answers}>
         {choices.map(choice => (
           <button type="button" data-choice key={choice.text} onClick={() => answer(choice.text)}>
             {quiz === 'flower' && <Flower name={choice.text} />}
             <strong lang="zh-CN">{choice.text}</strong>
-            {(show || quiz === 'profit' || quiz === 'flower' || quiz === 'confirm') && <small>{choice.vi}</small>}
+            {serving ? <small>{choice.pinyin}</small> :
+              (show || quiz === 'profit' || quiz === 'flower' || quiz === 'confirm') && <small>{choice.vi}</small>}
           </button>
         ))}
       </div>
@@ -164,7 +168,7 @@ export function StoryPanel({ g, story, say, send, talking, act, meet, guide, dai
   return (
     <section className={s.story}>
       <div className={s.chapter}>
-        <b>Nhiệm vụ {id}/10 · Cấp {id}</b>
+        <b>Nhiệm vụ {id}/10 · Cấp {story.requiredLevel}</b>
         <Reward id={id} />
       </div>
       <h3>{page.title}</h3>
@@ -192,7 +196,7 @@ export function StoryPanel({ g, story, say, send, talking, act, meet, guide, dai
       <footer aria-live="polite">
         {active && !quiz && note && <p>{note}</p>}
         {status === 'locked' ? <>
-          <p>Cần thêm {story.remaining.toLocaleString('vi-VN')} XP để lên cấp {id} · {g.xp.toLocaleString('vi-VN')}/{levels[id - 1].toLocaleString('vi-VN')} XP</p>
+          <p>Mở ở cấp {story.requiredLevel} · {story.remaining ? 'Còn ' + story.remaining.toLocaleString('vi-VN') + ' XP' : 'Tiếp tục hành trình 50 cấp'}</p>
           <button type="button" onClick={daily}>Xem nhiệm vụ hằng ngày <Icon name="arrow-right" /></button>
         </> : active ? !quiz && next?.target && (
           <button type="button" onClick={() => guide(next.target)}>

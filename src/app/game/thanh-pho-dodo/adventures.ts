@@ -28,6 +28,7 @@ export type Adventure = {
   xp: number;
   yuan: number;
   level?: number;
+  day?: number;
   after?: string;
   condition?: Condition;
   bond?: number;

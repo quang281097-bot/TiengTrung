@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
-import { level, levels, money, word, type Game, type QuestId } from '../life/model';
+import { level, levelsFor, money, word, type Game, type QuestId } from '../life/model';
 import type { Phrase } from '../gameWords';
 import { dodo, type Quest } from './quests';
 import { StoryBook, StoryPanel } from './StoryBook';
@@ -9,6 +9,7 @@ import { duePages } from './cityStudy';
 import { fruitCount } from './fruitOrder';
 import type { StoryView } from './windowStory';
 import { Dodo } from './Dodo';
+import { Missions50Panel } from './Missions50Panel';
 import { residentByKey } from './residents';
 import s from './Dodo.module.css';
 
@@ -16,7 +17,7 @@ const greeting = word('你好，我是多多！|Chào bạn, mình là Dodo!');
 const thanks = word('太棒了！谢谢你！|Giỏi lắm! Cảm ơn bạn nhé!');
 const icons = { items: 'home', neighbors: 'users', places: 'target', dialogue: 'chat', basket: 'layers', shops: 'headphones' } as const;
 
-export type BoardTab = 'story' | 'daily' | 'book' | 'study';
+export type BoardTab = 'm50' | 'story' | 'daily' | 'book' | 'study';
 type BoardState = { quests: Quest[]; story: StoryView };
 export function QuestGiver({ quests, story, meet, winter }: BoardState & { winter: boolean; meet: () => void }) {
   const mark = story.status === 'ready' || quests.some(q => q.status === 'ready') ? '✓'
@@ -35,20 +36,22 @@ export function QuestTracker({ quests, story, open, pin }: BoardState & {
 }) {
   const job = quests.find(q => q.id === pin && (q.status === 'active' || q.status === 'ready'));
   const ready = (job ?? story).status === 'ready';
+  const nextStop = job?.id === 'places' && job.targets.find(t => !t.done)?.phrase.vi;
   const title = story.quiz ? 'Trả lời câu hỏi' : story.status === 'complete' ? 'Sách đỏ'
-    : story.status === 'active' ? story.next!.label : story.status === 'locked' ? 'Còn ' + story.remaining + ' XP' : 'Câu chuyện mới';
+    : story.status === 'active' ? story.next!.label : story.status === 'locked' ? (story.remaining ? 'Còn ' + story.remaining + ' XP' : 'Mở ở cấp ' + story.requiredLevel) : 'Câu chuyện mới';
   return (
     <button type="button" className={s.tracker} onClick={() => open(job ? 'daily' : story.status === 'complete' ? 'book' : 'story')}
       aria-label="Xem nhiệm vụ Dodo">
       <Icon name={ready ? 'check' : job ? icons[job.id] : 'book'} size={17} />
-      <span>{ready ? 'Gặp Dodo nhận thưởng' : job ? job.title : title}</span>
+      <span aria-live="polite">{ready ? (job ? job.name + ' · Gặp Dodo nhận thưởng' : 'Gặp Dodo nhận thưởng')
+        : nextStop ? 'Dạo phố · ' + nextStop : job ? job.title : title}</span>
       <b>{job ? job.found + '/' + job.targets.length : story.id + '/10'}</b>
     </button>
   );
 }
 
 export function QuestBoard({ winter, g, story, send, quests, talking, say, close, act, guide, meet, muted,
-  tab, select, pin, setPin, storyGuide, phone }: BoardState & {
+  tab, select, pin, setPin, storyGuide, phone, initialM50Id, missionPoint }: BoardState & {
   phone: () => void;
   winter: boolean;
   g: Game;
@@ -65,6 +68,8 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
   act: (action: 'accept' | 'claim', id: QuestId | 'story') => void;
   guide: (id: QuestId, key: string) => void;
   meet: () => void;
+  initialM50Id?: number;
+  missionPoint?: { x: number; y: number };
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [chosen, setChosen] = useState(() => quests.find(q => q.id === pin && (q.status === 'ready' || q.status === 'active'))?.id
@@ -74,7 +79,7 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
   const next = q.targets.find(t => !t.done);
   const line = q.status === 'claimed' ? thanks : greeting;
   const lv = level(g);
-  const floor = levels[lv - 1], cap = levels[lv];
+  const floor = levelsFor(g)[lv - 1], cap = levelsFor(g)[lv];
   const practice = q.id === 'dialogue' || q.id === 'basket';
   const { card, basket } = g.dodoStudy ?? {};
   const unfinished = (card && !card.done) || (basket && basket.picked.length < fruitCount);
@@ -91,14 +96,19 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
   const basketOpen = !!g.dodoStudy?.basket;
   useEffect(() => { dialog.current?.scrollTo(0, 0); }, [tab, story.quiz, g.dodoStudy?.card?.id, basketOpen]);
   const journal = tab === 'book' || (tab === 'story' && story.status === 'complete');
+  const celebrating = (tab === 'daily' && (q.status === 'ready' || q.status === 'claimed'))
+    || (tab === 'story' && (story.status === 'ready' || story.status === 'complete'));
+  const asking = tab === 'study' || (tab === 'story' && story.quiz);
   return (
     <dialog className={s.board} ref={dialog} aria-label="Nhiệm vụ của Dodo" onCancel={close}>
       <header className={tab !== 'daily' ? s.cover : undefined}
         style={tab !== 'daily' ? { backgroundImage: 'linear-gradient(90deg,#43151aed 0%,#53121bc4 46%,#41131033),url(' + story.page.image + ')' } : undefined}>
-        <div className={s.portrait}><Dodo winter={winter} /></div>
+        <div className={s.portrait}>
+          <Dodo winter={winter} pose={celebrating ? 'happy' : asking ? 'curious' : 'guide'} />
+        </div>
         {tab !== 'daily' ? <div>
-          <small>THÀNH PHỐ DODO · {story.claimed}/10</small>
-          <h2>{tab === 'study' ? 'Tiếng Trung mỗi ngày' : journal ? 'Sách đỏ của Dodo' : 'Chiếc bàn bên cửa sổ'}</h2>
+          <small>THÀNH PHỐ DODO · {tab === 'm50' ? `${g.dodoMissions50?.completed.length ?? 0}/50` : `${story.claimed}/10`}</small>
+          <h2>{tab === 'm50' ? 'Hành trình 50 cấp' : tab === 'study' ? 'Tiếng Trung mỗi ngày' : journal ? 'Sách đỏ của Dodo' : 'Chiếc bàn bên cửa sổ'}</h2>
         </div> : <div>
           <h2>Dodo <span lang="zh-CN">多多</span></h2>
           <button className={s.greet} type="button" onClick={() => say(line)}>
@@ -111,6 +121,9 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
         </button>
       </header>
       <div className={s.switcher} role="group" aria-label="Loại nhiệm vụ">
+        <button type="button" aria-pressed={tab === 'm50'} onClick={() => select('m50')}>
+          50 Cấp ({g.dodoMissions50?.completed.length ?? 0}/50)
+        </button>
         <button type="button" aria-pressed={tab === 'story'} onClick={() => select('story')}>Câu chuyện</button>
         <button type="button" aria-pressed={tab === 'daily'} onClick={() => select('daily')}>
           Hằng ngày{quests.some(item => item.status === 'ready') && ' ✓'}
@@ -125,7 +138,20 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
           <Icon name="chat" size={16}/> Phố kể chuyện · Xem tin nhắn <Icon name="arrow-right" size={16}/>
         </button>
       )}
-      {tab === 'study' ? <>
+      {tab === 'm50' ? (
+        <Missions50Panel
+          g={g}
+          say={say}
+          send={send}
+          muted={muted}
+          initialMissionId={initialM50Id}
+          point={missionPoint}
+          story={() => { setPin('story'); select('story'); }}
+          daily={() => select('daily')}
+          close={close}
+          guide={(at) => storyGuide(at)}
+        />
+      ) : tab === 'study' ? <>
         {practice && pin === q.id && (q.status === 'active' || q.status === 'ready') && (
           <div className={s.practiceTask} aria-live="polite">
             <strong>{q.title} · {q.found}/{q.targets.length}</strong>
@@ -150,7 +176,7 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
       <div className={s.xp} aria-live="polite">
         <strong>Cấp {lv}</strong>
         <progress aria-label="Tiến độ cấp nhân vật" value={cap ? g.xp - floor : 1} max={cap ? cap - floor : 1} />
-        <span>{cap ? 'Còn ' + (cap - g.xp).toLocaleString('vi-VN') + ' XP lên cấp ' + (lv + 1) : 'Đã đạt cấp cao nhất'}</span>
+        <span>{cap && g.xp >= cap ? 'Hoàn thành nhiệm vụ ' + lv + ' để lên cấp' : cap ? 'Còn ' + (cap - g.xp).toLocaleString('vi-VN') + ' XP lên cấp ' + (lv + 1) : 'Đã đạt cấp cao nhất'}</span>
       </div>
       <div className={s.tabs} role="group" aria-label="Chọn nhiệm vụ">
         {quests.map(item => (

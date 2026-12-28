@@ -159,8 +159,11 @@ Bấm **Thức dậy** để bắt đầu ngày mới lúc 06:30 với 100 đi�
 
 ### Hoạt động tự chọn
 
-- Trong **Quán cà phê**, chạm vào bàn hoặc ghế để Tiểu Tuyết đi tới chỗ ngồi và mở thực đơn. Có 20 món, mỗi món có nút nghe tên tiếng Trung. Chọn món rồi thanh toán để thấy món trên bàn. Đóng thực đơn để ngồi lại, mở lại bằng **Thực đơn** hoặc bấm **Đứng dậy**. Cuộc hẹn ở quán nước vẫn được giữ.
-- Chạm **Quầy phục vụ** rồi bấm **Vào ca** để đón khách đầu tiên. Một ca có 6–12 khách. Giữa các lượt khách, có thể xử lý đơn đặc biệt như **Một ly không đường** hoặc sửa phiếu ở chương 6 ngay tại quầy. Chọn **Phục vụ khách tiếp** khi sẵn sàng. Sau khách cuối cùng, dùng két để trả tiền thối và nhận lương. Bấm **Rời quầy** để đi lại trong quán.
+- Trong **Quán cà phê**, chạm vào bàn hoặc ghế để Tiểu Tuyết đi tới chỗ ngồi và mở thực đơn. Có 100 món trong 6 nhóm. Lọc theo nhóm hoặc tìm bằng tên tiếng Việt, chữ Hán hay pinyin. Bấm loa để nghe tên món. Chọn món rồi thanh toán để thấy món trên bàn. Đóng thực đơn để ngồi lại, mở lại bằng **Thực đơn** hoặc bấm **Đứng dậy**. Cuộc hẹn ở quán nước vẫn được giữ.
+- Trước ca, mở **Việc ở nhà** hoặc **Quầy phục vụ** rồi chọn **Học 5 món mới**. Chạm từng món để nghe phát âm, xem chữ Hán, pinyin và nghĩa tiếng Việt. Chọn đúng nghĩa của cả 5 món để mở **Vào ca**. Bài học không tính giờ và giữ tiến độ trong ngày.
+- Ca đầu có 6 khách gọi 5 món vừa học. Mỗi ca tiếp theo thêm 1 khách, tối đa 25 khách. Mỗi ca có đủ 5 món trong bài và từ ca thứ hai có thêm các món cũ. Sau 20 ca với 100 món, mỗi ngày làm việc sẽ ôn lại một nhóm 5 món. Nghỉ cuối tuần hoặc lỡ ca không làm mất bài.
+- Khi phục vụ, lời khách và các lựa chọn chỉ hiện chữ Hán và pinyin. Chạm loa để nghe lại. Khách có thể phàn nàn trước khi gọi món. Chọn câu trả lời phù hợp để tiếp tục nhận đơn của chính vị khách đó.
+- Giữa các lượt khách, có thể xử lý đơn đặc biệt như **Một ly không đường** hoặc sửa phiếu ở chương 6 ngay tại quầy. Chọn **Phục vụ khách tiếp** khi sẵn sàng. Sau khách cuối cùng, dùng két để trả tiền thối và nhận lương. Bấm **Rời quầy** để đi lại trong quán.
 - Tại quán nước, chọn bàn rồi chọn món. Tại nhà hàng, chọn món trực tiếp. Bấm **Trở lại** khi đang trả tiền sẽ hủy khoản chưa thanh toán. Đồ đã mua và số dư trước lần thanh toán này được giữ nguyên.
 - Trong thử thách siêu thị, bạn tự chọn quầy, món và số lượng. Hàng đã lấy vẫn ở trong giỏ khi tạm dừng. Đến quầy thu ngân khi đã đủ đồ.
 - `resumeCity` loại bỏ các màn, lộ trình, câu hỏi và khay tiền chưa thanh toán của phiên bản cũ trong bản lưu DoDo. Trạng thái chờ đi ngủ được chuyển sang tổng kết đêm. Tiến độ đã ghi nhận được giữ nguyên.
@@ -199,7 +202,7 @@ Make an original pixel-art inventory sheet for a cozy Chinese cooking game for V
 
 Original pixel art game menu sprite sheet of 16 little cooked dishes for an educational Chinese life simulator. Uniform flat pale cream #fff9e7 backdrop all the way to edges. EXACT square grid 4 equal columns times 4 equal rows, one isolated fully visible plate or bowl centered in each cell. Exact horizontal and vertical alignment, 14% clear margins in each tile. Detailed cozy 16 bit hand-dithered pixel graphics, chunky outline, three-quarter overhead view. No writing, shadows, text, dividers or frame. EXACT ORDER. Row 1 left to right fried sunny side up egg, egg noodle bowl with leafy greens, Chinese red tomato stir-fried with scrambled eggs, egg fried rice. Row 2 garlic stir fried bok choy, tomato egg drop soup, Chinese stir fry shredded pale potato and thin green pepper, sliced pork with green peppers. Row 3 glazed brown chicken wings, red-braised pork belly chunks, steamed Chinese dumplings on plate, beef noodle soup. Row 4 mapo tofu, Chinese hot pot with mushrooms, glass of pearl milk tea, latte with heart foam art in china cup.
 
-### public/game/supermarket.webp (nền gốc)
+### Nền siêu thị cũ (`supermarket.webp`, đã gỡ)
 
 Ảnh nền và nhân vật được tạo từ ảnh mẫu người dùng cung cấp bằng công cụ imagegen tích hợp và lưu dưới dạng WebP. Biển tên, hội thoại, nhiệm vụ, sơ đồ và các nút tương tác do React hiển thị.
 
@@ -225,7 +228,7 @@ Lower 60% of canvas: big cozy wooden floor with FOUR freely accessible café sea
 
 ### public/game/cafe-sprites.webp
 
-Hai hàng đầu là Tiểu Tuyết và khách, hai hàng cuối là tám hình minh họa dùng chung cho 20 món trong `life/counter.ts`. Tạo bằng ImageGen tích hợp.
+Hai hàng đầu là Tiểu Tuyết và khách, hai hàng cuối là tám hình minh họa dùng chung cho 100 món trong `life/counter.ts`. Tạo bằng ImageGen tích hợp.
 
 ```text
 An original game sprite atlas. Square sprite sheet, 4 columns by 4 rows, EXACTLY 16 individual sprites on a TRANSPARENT BACKGROUND in invisible equal-sized square cells. Crisp genuine 16-bit JRPG pixel art with strong dark plum pixel outline, cozy copper, jade, reds and amber. Visible square pixels grouped as if each character is 48x48 pixels. Above and slightly front view, NOT isometric. Leave generous transparent margins on ALL sides inside each cell. Every sprite centered within its cell, centers at 12.5%,37.5%,62.5%,87.5% on both axes. Fill only 78-82% of cell height or width. NO props outside the sprites, NO flat background, NO text or letters, no numbers, no grid lines, no shadows or floor. High quality charming expressions. Top two rows are eight cute adult chibi characters two and a half heads tall:
@@ -271,7 +274,7 @@ Row 2 left to right: bowl of white rice noodles with sliced sausages and bok cho
 Row 3 left to right: spaghetti with red tomato meat sauce; bowl of creamy mushroom soup with mushroom slices; silken white tofu cubes in soy sauce with sesame and green onions.
 ```
 
-### public/game/market-aisles.webp (bản cũ)
+### Lối đi siêu thị cũ (`market-aisles.webp`, đã gỡ)
 
 Nền siêu thị có lối đi ngang. Dùng imagegen tích hợp với nền gốc làm tham chiếu.
 
@@ -279,7 +282,7 @@ Nền siêu thị có lối đi ngang. Dùng imagegen tích hợp với nền g�
 Edit this supermarket background for better game walkability. Keep the same exact setting, children's book anime game background art, viewpoint, fluorescent lights and sunlit tiles, shelves, distant NPC shoppers and rich colors. The goal is a big empty SPACE FOR THE PLAYER to move around in the middle. Change the arrangement of the lower foreground shelf islands to leave a broad horizontal cross-aisle of empty peach tiled floor, running uninterrupted from the left to the right, all the way across the middle of the frame. The whole band from 39% to 65% of image height must be EMPTY tiled floor. Pull the camera higher so we can look down at the floor. Keep the existing wall displays, eggs & milk on the left, green veg and apple stands at the back, meat cooler and cash register on the right strictly in the UPPER 38% of the frame, shrink upper objects where necessary. Remove the posts across the checkout and move the man near the meat case back by the cooler. Only two low stocked foreground shelf islands in the lower corners. Shorten the shelves, their tops MUST start below 65% height. The low shelves with sauce jars and toiletries should be entirely at bottom left x=12-29%, and the low shelves with rice bags and yellow cooking oil bottles, soft drinks should be at bottom right x=68-84%. Keep the central vertical path clear from left x=30% to right x=67% through entire foreground. Keep all floor and walls connected and naturally perspectival, same camera axis. No protagonist, no cart, no foreground people, no text, no arrows, no HUD, no posts, no signs, no outlines. Wide 16:9 uninterrupted game background illustration.
 ```
 
-### public/game/market-walk.webp (bản cũ)
+### Chuyển động đẩy xe cũ (`market-walk.webp`, đã gỡ)
 
 Ảnh 4 cột và 3 hàng, mỗi cột là một tư thế bước và mỗi hàng là một hướng. Dùng imagegen tích hợp với ảnh market-characters.webp làm tham chiếu.
 
@@ -293,7 +296,7 @@ Within each row animate the walking LEGS. Column 1 left foot forward and right h
 
 ### public/game/nhat-tuyet-market.webp
 
-Dùng imagegen tích hợp với hàng cuối của `public/game/nhat-tuyet.webp` làm mẫu cho gương mặt, mái tóc và trang phục Tiểu Tuyết. Ảnh `public/game/market-walk.webp` chỉ dùng để tham chiếu bố cục và chuyển động. Mỗi hàng có 4 khung hình, lần lượt nhìn từ sau, bên cạnh và phía trước. Nhân viên siêu thị tiếp tục dùng `market-characters.webp`.
+Dùng imagegen tích hợp với hàng cuối của `public/game/nhat-tuyet.webp` làm mẫu cho gương mặt, mái tóc và trang phục Tiểu Tuyết. Bố cục và chuyển động dựa trên ảnh đẩy xe cũ. Mỗi hàng có 4 khung hình, lần lượt nhìn từ sau, bên cạnh và phía trước. Nhân viên siêu thị tiếp tục dùng `market-characters.webp`.
 
 ```text
 Edit the second image, a game sprite atlas. Replace the shopper in ALL 12 frames with the SAME EXACT adult woman in the BOTTOM ROW of image 1. Image 1 bottom row is the ONLY source for her character identity, body proportions, clothing and warm, crisp pixel-art illustration style. Match her softly rounded face with open forehead, large gentle dark oval eyes, slightly rosy cheeks, tiny curved smile, and very distinctive full chestnut brown WAVY hair, side parted, tied at the NAPE with a tiny ivory tie in a big, loose, wavy LOW ponytail falling to the shoulder blades, round white pearl drop earrings. In every view she wears her rust burnt-orange ribbed KNIT CARDIGAN with sleeves and buttons, plain ivory crew-neck top underneath, charcoal navy straight wide ankle trousers, brown leather flats. The back of the cardigan is plain. Absolutely NO hoodie, no backpack, no sneakers, no jeans, no high ponytail, no bangs, no apron, no pajamas. Show this precise character pushing a shiny small red-handled wire metal shopping trolley with a few grocery packages and four small wheels. Keep image 1's charming retro 2D cozy RPG look, delicate dark brown pixel edges and warm hand-shaded pixel clusters. Keep the game shopper's large chibi head and small body.

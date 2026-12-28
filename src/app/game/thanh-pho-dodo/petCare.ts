@@ -3,7 +3,9 @@ import { spending } from '../life/payment';
 import { debit } from '../life/wallet';
 
 export const packPrice = 100;
-export const hasCat = (g: Game) => !!g.dodoLife?.owned.includes('cat');
+export const missingCat = (g: Game) => !!g.dodoMissions50 && g.day >= 2 && !g.dodoLife?.runs['story-1']?.claimed;
+export const hasCat = (g: Game) => !missingCat(g) && !!g.dodoLife?.owned.includes('cat');
+export const catFollows = (g: Game) => hasCat(g) && !!g.dodoLife?.worn.includes('cat');
 export const foodLeft = (g: Game) => g.catFood ?? 3;
 export const foodLabel = 'Mua 5 phần thức ăn cho mèo · ' + money(packPrice);
 

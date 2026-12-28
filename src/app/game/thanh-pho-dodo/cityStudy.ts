@@ -58,6 +58,7 @@ export function observeMistake(before: Game, g: Game, key: string) {
     case 'dodo-quantity': problem(g, 2, 'number'); break;
     case 'dodo-basket': problem(g, 3, 'word'); break;
     case 'dodo-customer': problem(g, 2, 'word'); break;
+    case 'dodo-situation':
     case 'dodo-apology': problem(g, 8, 'word'); break;
   }
 }

@@ -1,3 +1,4 @@
+import { appliances } from './household';
 import type { Game } from '../life/model';
 
 // Decorative objects use the same 1536 × 1024 space as the house. Leave all floor hit targets intact.
@@ -5,6 +6,12 @@ export function Furnishings({ g }: { g: Game }) {
   const worn = g.dodoLife?.worn ?? [];
   return <svg aria-hidden viewBox="0 0 1536 1024" style={{ position: 'absolute', inset: 0, width: '100%', pointerEvents: 'none' }}
     stroke="#67331a" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+    {appliances.filter(item => worn.includes(item.key)).map(item =>
+      <g key={item.key} transform={'translate(' + item.x + ',' + item.y + ')'}>
+        <rect x="-41" y="-45" width="82" height="72" rx="12" fill="#ffedcc" />
+        <text fontSize="32" textAnchor="middle" stroke="none" y="-7">{item.icon}</text>
+        <text fontSize="18" textAnchor="middle" stroke="none" fill="#59331f" y="16">{item.term.split('|')[0]}</text>
+      </g>)}
     {worn.includes('chair') && <g transform="translate(595,537)">
       <ellipse cx="45" cy="119" rx="51" ry="11" fill="#662700" opacity=".24" stroke="none" />
       <path d="M8 120L6 3Q40 -6 76 3L79 120M20 0V60M40 0V60M61 0V60" fill="#c07836" strokeWidth="8"/>
@@ -31,7 +38,7 @@ export function Furnishings({ g }: { g: Game }) {
     </g>}
     {worn.includes('photo') && <g transform="translate(58,47)">
       <rect width="115" height="51" rx="3" fill="#d5984a"/>
-      <image x="6" y="6" width="103" height="39" preserveAspectRatio="xMidYMid slice" href="/game/dodo-plaza-winter.webp"/>
+      <image x="6" y="6" width="103" height="39" preserveAspectRatio="xMidYMid slice" href="/game/dodo-city-v2.jpg"/>
     </g>}
   </svg>;
 }

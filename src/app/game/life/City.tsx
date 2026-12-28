@@ -7,6 +7,8 @@ import { foodLeft, hasCat } from '../thanh-pho-dodo/petCare';
 import { DistrictArt, lots } from '../thanh-pho-dodo/DistrictArt';
 import { PlazaArt } from '../thanh-pho-dodo/PlazaArt';
 import { Snowfall } from '../thanh-pho-dodo/Snowfall';
+import { TetFestive } from '../thanh-pho-dodo/TetFestive';
+import { catFollows } from '../thanh-pho-dodo/petCare';
 import { catalog, currentScene, location, reached } from '../thanh-pho-dodo/cityLife';
 import { crossingAhead, crossingFine, lightPhase, redEntry } from '../thanh-pho-dodo/crossings';
 import { Phone, PhoneButton } from '../thanh-pho-dodo/Phone';
@@ -164,6 +166,7 @@ const Blocks = memo(function Blocks({
 type Props = {
   winter: boolean;
   toggleWinter: () => void;
+  tet?: boolean;
   g: Game;
   pin: 'story' | QuestId;
   setPin: (id: 'story' | QuestId) => void;
@@ -178,7 +181,7 @@ type Props = {
   menu: () => void;
   warnings: ReactNode;
 };
-export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, muted, toggle, say, stopSpeech, send, close, menu, warnings }: Props) {
+export function City({ winter, toggleWinter, tet = false, g, pin, setPin, initial, paused, muted, toggle, say, stopSpeech, send, close, menu, warnings }: Props) {
   const map = useRef<HTMLDialogElement>(null);
   const agenda = useRef<HTMLDialogElement>(null);
   const [agendaOpen, setAgendaOpen] = useState(false);
@@ -286,8 +289,8 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
     if (walking) setVisited(true);
   }, [walking]);
   useEffect(() => {
-    if (!idle || !here || blocked) return;
-    const promise = story.id === 1 && storyTarget === 'cafe' && here === 'cafe';
+    if (!here || blocked) return;
+    const promise = idle && story.id === 1 && storyTarget === 'cafe' && here === 'cafe';
     const arrive = quests.some(q => q.id === 'places' && q.status === 'active' && q.targets.some(t => !t.done && t.key === here));
     if (promise || arrive) send('dodo:find:places:' + here);
     if (promise && !atScene) {
@@ -418,7 +421,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
       walk={walk}
       waypoint={destination?.point}
       coat={g.dodoLife?.worn.includes('coat')}
-      cat={g.dodoLife?.worn.includes('cat')}
+      cat={catFollows(g)}
       night={g.time >= 1140}
       weather={winter ? undefined : g.weather}
       panorama={winter ? clamp((1100 - distanceToPlaza) / 850, 0, 1) : 0}
@@ -438,6 +441,7 @@ export function City({ winter, toggleWinter, g, pin, setPin, initial, paused, mu
       }
     >
       {winter && <Snowfall paused={blocked} />}
+      {tet && <TetFestive paused={blocked} />}
       {!blocked && (ticket || wait > 0) && (
         <div className={c.trafficAlert} role="alert">
           <i aria-hidden />{ticket || <>Đèn đỏ · Qua đường sẽ bị phạt {money(crossingFine)}

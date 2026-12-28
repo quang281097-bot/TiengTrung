@@ -1,5 +1,6 @@
-import { atCounter } from '../life/career';
-import { buyCatFood } from './petCare';
+import { atCounter, workUnlocked } from '../life/career';
+import { appliances, vocabularyRound } from './household';
+import { buyCatFood, missingCat } from './petCare';
 import { addTime, level, word, type Game } from '../life/model';
 import { spending } from '../life/payment';
 import { debit, receive } from '../life/wallet';
@@ -31,6 +32,7 @@ export type CityLife = {
   chats: Record<string, number>;
   owned: string[];
   worn: string[];
+  houseWords?: Record<string, number>;
 };
 
 export const goods = [
@@ -127,14 +129,23 @@ export function secretKey(g: Game, job: Adventure): [boolean, string] {
   if (i === 10) return [done('favor') >= 5, 'Giúp 5 người hàng xóm'];
   if (i === 11) return [done('event') >= 3, 'Giải quyết 3 sự kiện bất ngờ'];
   if (i === 12) return [Object.values(s?.points ?? {}).some(n => n >= 35), 'Đạt mức Bạn thân với một cư dân'];
+  if (i === 13 && g.dodoMissions50) return [!!s?.runs['story-1']?.claimed, 'Tìm lại Mướp'];
   if (i === 13) return [!!s?.owned.includes('cat'), 'Nhận nuôi Mướp'];
   return [done('secret') >= 10, 'Khám phá 10 bí mật'];
+}
+
+export function requiredLevel(g: Game, job: Adventure) {
+  if (!g.dodoMissions50) return job.kind === 'favor' ? 1 : job.level ?? 1;
+  return job.kind === 'story' ? job.day! - 1 : job.level ?? 1;
 }
 
 export function locked(g: Game, job: Adventure, winter: boolean) {
   const run = progressOf(g, job);
   if (run) return run.claimed ? 'Đã hoàn thành' : '';
-  if (job.level && level(g) < job.level) return 'Mở ở cấp ' + job.level;
+  if (g.dodoMissions50 && job.day && g.day < job.day) return 'Từ ngày ' + job.day;
+  if (job.shift && !workUnlocked(g)) return 'Hoàn thành phỏng vấn 08';
+  const required = requiredLevel(g, job);
+  if (level(g) < required) return 'Mở ở cấp ' + required;
   if (job.after && !g.dodoLife?.runs[job.after]?.claimed) return 'Xong “' + catalog.get(job.after)!.title + '”';
   if (job.bond && friendship(g, job.person).points < job.bond) return 'Cần ' + job.bond + ' điểm thân thiết';
   if (job.kind === 'daily' && !dailyJobs(g.day).includes(job)) return 'Chưa đến lượt';
@@ -152,7 +163,7 @@ function initial(): CityLife {
 
 export function restoreLife(g: Game) {
   const s = g.dodoLife;
-  if (s === undefined) return g;
+  if (s === undefined && !g.dodoMissions50) return g;
   const ok = (v: number, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(v) && v >= 0 && v <= max;
   const clean = initial();
   for (const [id, r] of Object.entries(s?.runs ?? {})) {
@@ -170,10 +181,18 @@ export function restoreLife(g: Game) {
   for (const [key, value] of Object.entries(s?.chats ?? {}))
     if (residentByKey.has(key) && ok(value, g.day)) clean.chats[key] = value;
   if (s?.pin && catalog.has(s.pin) && clean.runs[s.pin] && !clean.runs[s.pin].claimed) clean.pin = s.pin;
-  for (const { key } of goods) {
+  for (const { key } of appliances) {
+    const stage = s?.houseWords?.[key];
+    if (stage && ok(stage, 3)) (clean.houseWords ??= {})[key] = stage;
+  }
+  for (const { key } of [...goods, ...appliances]) {
     if (!Array.isArray(s?.owned) || !s.owned.includes(key)) continue;
     clean.owned.push(key);
     if (Array.isArray(s.worn) && s.worn.includes(key)) clean.worn.push(key);
+  }
+  if (g.dodoMissions50 && !clean.owned.includes('cat')) {
+    clean.owned.push('cat');
+    clean.worn.push('cat');
   }
   return JSON.stringify(clean) === JSON.stringify(s) ? g : { ...g, dodoLife: clean };
 }
@@ -187,9 +206,27 @@ export function lifeAction(g: Game, key: string) {
   const s = g.dodoLife ??= initial();
   if (atCounter(g) && (!catalog.get(id)?.shift || !['start', 'solve', 'pause'].includes(action))) return false;
   if (action === 'food') return id === 'pets' && reached('pets', { x: Number(value), y: Number(x) }) && buyCatFood(g);
+  if (action === 'house') {
+    const item = appliances.find(a => a.key === id);
+    if (!item || level(g) < item.level || s.owned.includes(id)) return false;
+    const { stage, options } = vocabularyRound(g, item);
+    if (value === 'buy') {
+      if (stage !== 3 || !x || !y || !reached('tech', { x: +x, y: +y }) || spending(g) < item.price * 10) return false;
+      debit(g, word(item.term).vi, item.price * 10);
+      s.owned.push(id);
+      s.worn.push(id);
+      addTime(g, 5);
+      return true;
+    }
+    if (value !== String(stage) || stage >= 3 || (stage === 0 ? x !== 'study' : !options.some(o => o.key === x))) return false;
+    if (!stage || x === id) (s.houseWords ??= {})[id] = stage + 1;
+    else delete s.houseWords![id];
+    return true;
+  }
   if (action === 'shop') {
     const item = goods.find(i => i.key === id);
-    if (!item || (item.after && !s.runs[item.after]?.claimed)) return false;
+    if (id === 'cat' && (missingCat(g) || (g.dodoMissions50 && value === 'buy'))) return false;
+    if (!item || (!s.owned.includes(id) && item.after && !s.runs[item.after]?.claimed)) return false;
     if (value === 'buy' && !s.owned.includes(id)) {
       if (spending(g) < item.price * 10) return false;
       if (item.price) debit(g, item.name, item.price * 10);
@@ -271,6 +308,10 @@ export function lifeAction(g: Game, key: string) {
     g.today.xp += job.xp;
     s.points[job.person] = (s.points[job.person] ?? 0) + bondReward(job);
     receive(g, 'Phố · ' + job.title, job.yuan * 10);
+    if (job.id === 'story-1' && g.dodoMissions50) {
+      if (!s.owned.includes('cat')) s.owned.push('cat');
+      if (!s.worn.includes('cat')) s.worn.push('cat');
+    }
     if (job.id === 'story-30') {
       s.owned.push('photo');
       s.worn.push('photo');

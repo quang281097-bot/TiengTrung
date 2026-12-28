@@ -1,0 +1,44 @@
+.companion {
+  position: absolute;
+  pointer-events: none;
+}
+
+.companion::before {
+  content: '';
+  position: absolute;
+  inset: 79% 10% 1%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #391c18a6 0%, #421d164d 54%, transparent 73%);
+}
+
+.sprite {
+  display: block;
+  position: relative;
+  background: url('/game/muop.png') no-repeat 0 0 / 400% 700%;
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sprite[data-pose='sit'] { animation: sit 5.6s steps(1) infinite; }
+  .sprite[data-pose='stand'] { animation: wag 1s steps(1) infinite; }
+  .sprite[data-pose='sleep'] { animation: breathe 2.6s steps(1) infinite; }
+  .sprite[data-pose='stretch'] { animation: breathe 900ms steps(1); }
+}
+
+@keyframes sit {
+  0%, 24%, 49%, 84%, 100% { background-position-x: 0%; }
+  13%, 36%, 72%, 93% { background-position-x: 33.3333%; }
+  45% { background-position-x: 100%; }
+  57% { background-position-x: 66.6667%; }
+}
+
+@keyframes wag {
+  0%, 100% { background-position-x: 0%; }
+  25%, 75% { background-position-x: 33.3333%; }
+  50% { background-position-x: 66.6667%; }
+}
+
+@keyframes breathe {
+  0%, 100% { background-position-x: 0%; }
+  50% { background-position-x: 33.3333%; }
+}

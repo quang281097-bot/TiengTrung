@@ -3,7 +3,8 @@ import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
 import { canHaveBreakfast, cityCommands } from '../thanh-pho-dodo/cityGame';
 import { houseReminder, shortShift } from '../thanh-pho-dodo/DayPlan';
-import { foodLeft, hasCat } from '../thanh-pho-dodo/petCare';
+import { catFollows, foodLeft, hasCat, missingCat } from '../thanh-pho-dodo/petCare';
+import { cleanup } from '../thanh-pho-dodo/missionField';
 import { quest } from '../thanh-pho-dodo/quests';
 import { storyView } from '../thanh-pho-dodo/windowStory';
 import type { Phrase } from '../gameWords';
@@ -226,6 +227,17 @@ export function House({
   // Thẻ từ hiển thị ngay khi chạm đồ vật, kể cả khi Tiểu Tuyết còn ở xa.
   const shown = idle && choice ? choice : undefined;
   const [showWords, setShowWords] = useState(false);
+  const run = g.dodoMissions50?.active;
+  const tidyIndex = run?.tidied ?? 0;
+  const misplaced = run?.id === 2 ? cleanup[tidyIndex] : undefined;
+  const nearItem = misplaced && distance(p, misplaced) <= 65;
+  const tidy = () => {
+    if (!misplaced || paused) return;
+    if (!nearItem) return walk.go(misplaced);
+    stop();
+    if (!muted) say(word(misplaced.name.replace(' · ', '|')));
+    send(['dodo', 'm50', 'tidy', 2, tidyIndex, p.x, p.y].join(':'));
+  };
   const food = bagFood(g);
   const task = g.dodoQuests?.items && quest(g, 'items');
   const itemName = shown?.item.phrase.text;
@@ -286,6 +298,7 @@ export function House({
   );
   function interact() {
     if (!idle || paused) return;
+    if (nearItem) return tidy();
     if (atExit) return navigate('street');
     if (shown) {
       say(shown.item.phrase);
@@ -310,12 +323,12 @@ export function House({
   const action =
     idle &&
     !shown &&
-    (atExit ? { text: '出门', vi: 'Ra phố' } : nearby?.item.phrase);
+    (nearItem && misplaced ? word(misplaced.name.replace(' · ', '|')) : atExit ? { text: '出门', vi: 'Ra phố' } : nearby?.item.phrase);
   return (
     <WalkView
       house
       coat={g.dodoLife?.worn.includes('coat')}
-      cat={g.dodoLife?.worn.includes('cat')}
+      cat={catFollows(g)}
       inspecting={shown?.item.box}
       night={g.time >= 1140}
       walk={walk}
@@ -324,6 +337,10 @@ export function House({
       scenery={<>
         <Objects select={inspect} selected={shown?.item} door={exit} />
         {g.dodoLife && <Furnishings g={g} />}
+        {misplaced && <button type="button" className={h.misplaced} aria-label={misplaced.name}
+          style={{ left: misplaced.x, top: misplaced.y }} onPointerDown={e => e.stopPropagation()} onClick={tidy}>
+          {misplaced.icon} <span>{misplaced.name.split(' · ')[0]}</span>
+        </button>}
       </>}
     >
       <header className={c.hud}>
@@ -363,7 +380,26 @@ export function House({
         )}
       </header>
       {warnings && <div className={c.warnings}>{warnings}</div>}
-      {hasCat(g) && (!g.today.catFed || !g.today.litterClean) ? (
+      {misplaced ? (
+        <button type="button" className={h.quest} onClick={tidy} aria-live="polite">
+          <b>Dọn nhà · {tidyIndex}/4</b> {nearItem ? 'Dọn ngay' : 'Đi tìm'} · {misplaced.name}
+        </button>
+      ) : run?.id === 2 ? (
+        <button type="button" className={h.quest} onClick={exit}><b>Nhà sạch rồi!</b> Ra phố hoàn tất NV 02</button>
+      ) : run?.id === 3 || run?.id === 4 ? (
+        <button type="button" className={h.quest} onClick={() => {
+          if (run.id === 4) return run.cooked ? exit() : navigate('activities');
+          if (run.stored || (run.planned && !run.paid)) return exit();
+          navigate(!run.inspected || run.paid ? 'fridge' : 'recipes');
+        }}>
+          <b>鸡蛋面 · Mì trứng</b>
+          {run.id === 4 ? run.cooked ? 'Ra phố hoàn tất NV 04' : 'Nấu trong bếp'
+            : run.stored ? 'Ra phố hoàn tất NV 03' : run.paid ? 'Cất nguyên liệu vào tủ lạnh'
+            : run.planned ? 'Ra phố đến siêu thị' : run.inspected ? 'Lập danh sách' : 'Kiểm tra tủ lạnh'}
+        </button>
+      ) : missingCat(g) ? (
+        <button type="button" className={h.quest} onClick={exit}><b>Mướp mất tích!</b> Ra phố · Mở điện thoại tìm Mướp</button>
+      ) : hasCat(g) && (!g.today.catFed || !g.today.litterClean) ? (
         <button type="button" className={h.quest} onClick={() => navigate('activities')}>
           <b>Mướp · {foodLeft(g)} phần</b> {houseReminder(g)}
         </button>

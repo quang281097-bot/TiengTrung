@@ -14,6 +14,7 @@ const { currentScene, catalog, directory, dailyJobs, friendship, location, reach
 const { itinerary } = require(base + 'adventures');
 const { cityArea, doors, entranceAt, districtAt } = require(base + 'districts');
 const { personAt, residentByKey, townVisitors } = require(base + 'residents');
+const { residentReplies } = require(base + 'residentReplies');
 const { distance, mapPreview } = require(base + '../life/walkMap');
 const { meetingPoint } = require(base + 'quests');
 const { houseArea, foyer, doorstep, homeRooms } = require(base + '../life/homeMotion');
@@ -23,6 +24,21 @@ const { recallKey } = require(base + '../life/recall');
 const { total } = require(base + '../life/wallet');
 const play = (g, action) => playCity(g, g.rev, 'dodo:life:' + action);
 const refuse = (g, action) => assert.equal(play(g, action), g, action);
+
+test('Every resident has two bilingual conversation branches, including when visiting town', () => {
+  for (const person of residentByKey.values()) {
+    const choices = residentReplies(person);
+    assert.equal(new Set(choices.map(c => c.player.text)).size, 2, person.key);
+    assert.deepEqual(choices.map(c => c.reply), person.lines.slice(1), person.key);
+    for (const { player } of choices) {
+      assert(player.text && player.pinyin && player.vi, person.key);
+    }
+  }
+  for (const visitor of townVisitors.values()) {
+    assert.deepEqual(residentReplies(visitor), residentReplies(residentByKey.get(visitor.resident)));
+  }
+});
+
 function action(g, key) {
   const next = play(g, key);
   assert.notEqual(next, g, key);
@@ -126,8 +142,8 @@ test('The kitten quest meets the visiting florist on the walk from home to the s
   g = action(g, answer(g));
   const scene = currentScene(g);
   assert.equal(scene.at, 'flowerCart');
-  const white = scene.answers.indexOf('白色');
-  const solve = (p, pick = white) => ['solve', 'story-1', 2, p.x, p.y, pick].join(':');
+  const orange = scene.answers.indexOf('橙色');
+  const solve = (p, pick = orange) => ['solve', 'story-1', 2, p.x, p.y, pick].join(':');
   let p = doors.home;
   const lan = townVisitors.get(scene.at);
   for (let i = 0; i < 220 && p.x < lan.x; i++) p = cityArea.slide(p, 3, 0);
@@ -200,6 +216,18 @@ test('Existing street saves keep their step, choice and rewards when meeting pla
   }
 });
 
+// Dodo's café chapters start only after today's five menu questions.
+function learnCafeMenu(g) {
+  const { lessonSize, menuReady } = require(base + 'cafeLesson');
+  g = playCity(g, g.rev, 'menu-lesson');
+  for (let n = 0; n < lessonSize; n++) {
+    assert.equal(g.queue[0]?.id, 'dodo-menu');
+    g = resumeCity(restore(JSON.stringify(playCity(g, g.rev, g.queue[0].answer))));
+  }
+  assert.ok(menuReady(g));
+  return g;
+}
+
 test('All Dodo objectives have local destinations and chapters 4 and 7 use nearby residents while 6 stays at the counter', () => {
   const { storyView } = require(base + 'windowStory');
   const { lesson } = require(base + 'visits');
@@ -222,6 +250,8 @@ test('All Dodo objectives have local destinations and chapters 4 and 7 use nearb
       assert.equal(storyView(g).next.target, 'cafe');
       assert(!storyView(g).quiz);
       run('cafe:bike');
+      assert(!storyView(g).quiz);
+      g = learnCafeMenu(g);
       assert(!storyView(g).quiz);
       run('shift');
       run(g.queue[0].answer);
@@ -378,6 +408,7 @@ test('Every café request stays at the counter, including both refund and takeaw
       refuse(g,answer(g));
       g = playCity(g,g.rev,'cafe:bike');
       refuse(g,answer(g));
+      g = learnCafeMenu(g);
       g = playCity(g,g.rev,'shift');
       assert.equal(g.queue[0].id,'dodo-customer');
       g = playCity(g,g.rev,g.queue[0].answer,1);
@@ -468,7 +499,8 @@ test('Friendship, secret invitations, pet adoption, wallet protection and restar
   }
   g = finish(g,directory.secret[12]);
   const reset = require(base + 'cityGame').restartCity(g);
-  assert.equal(reset.dodoLife,undefined);
+  assert.deepEqual(reset.dodoLife.runs,{});
+  assert.deepEqual(reset.dodoLife.worn,['cat']);
   assert.equal(reset.xp,0);
 });
 

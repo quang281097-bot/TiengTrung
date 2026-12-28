@@ -3,8 +3,7 @@ import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
 import type { Game } from '../life/model';
 import type { Point } from '../life/walkMap';
-import { districtAt, districts, doors, inDistrict } from './districts';
-import { DistrictArt } from './DistrictArt';
+import { useCityLayout } from './CityMapProvider';
 import { foodLabel, foodLeft, hasCat, packPrice } from './petCare';
 import { spending } from '../life/payment';
 import { lesson, visitXp } from './visits';
@@ -27,14 +26,13 @@ type Props = {
   point?: Point;
 };
 
-export function VenueVisit({ winter, g, id, name, say, answer, buyFood, close, next, story, point = doors[id] }: Props) {
+export function VenueVisit({ g, id, name, say, answer, buyFood, close, next, story }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const item = useMemo(() => lesson(id, g.day), [id, g.day]);
   const choices = shuffled(item.choices, g.day + (g.today.errors[item.answer] || 0));
   const xp = visitXp(g, id);
-  const zone = districtAt(point);
-  const district = districts[zone];
-  const door = inDistrict(point, zone);
+  const layout = useCityLayout();
+  const anchor = layout.siteAnchor(id);
   useEffect(() => {
     const node = dialog.current!;
     node.showModal();
@@ -42,11 +40,9 @@ export function VenueVisit({ winter, g, id, name, say, answer, buyFood, close, n
   }, []);
   return (
     <dialog ref={dialog} className={s.visit} aria-label={name.vi} onCancel={close}>
-      <header style={id === 'fashion' ? undefined : { backgroundImage: 'url(' + (winter ? district.winter : district.image) + ')',
-        backgroundPosition: (100 * (door.x / 1536 * 3.1 - 0.5) / 2.1) + '% ' + (door.y > 800 ? '100%' : door.y > 500 ? '44%' : '0%') }}>
-        {id === 'fashion' && <div className={s.fashion}><DistrictArt zone={zone} winter={winter} /></div>}
+      <header style={{ backgroundImage: `url('${layout.image}')`, backgroundPosition: `${anchor.cropX}% ${anchor.cropY}%`, backgroundSize: 'cover' }}>
         <button type="button" aria-label="Đóng địa điểm" onClick={close}><Icon name="x" /></button>
-        <span>{district.name}</span>
+        <span>Phố DoDo</span>
       </header>
       <section>
         <button type="button" className={s.title} onClick={() => say(name)}>

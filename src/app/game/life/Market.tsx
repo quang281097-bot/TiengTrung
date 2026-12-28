@@ -5,9 +5,10 @@ import type { Phrase } from '../gameWords';
 import { CashTray } from './CashTray';
 import { bagFood, canBrowse, cost, goods, recipe, orderLine, sections } from './kitchen';
 import { HuntShelf } from './HuntShelf';
+import { firstMeal } from './kitchen';
 import { MarketShop, shoppingNeeds } from './MarketShop';
 import { MarketFloor } from './MarketFloor';
-import { clock, level, levels, limit, money, titles, word, type Game } from './model';
+import { clock, level, levelsFor, limit, money, titles, word, type Game } from './model';
 import type { Panel } from './Panels';
 import { Product } from './Product';
 import { total } from './wallet';
@@ -104,8 +105,8 @@ export function Market({
     ...new Set([...learned, '超市', '区域', '收银台', '购物车', '结账'].filter((k): k is string => !!k)),
   ].slice(0, 5);
   const lv = level(g),
-    base = levels[lv - 1],
-    cap = levels[lv];
+    base = levelsFor(g)[lv - 1],
+    cap = levelsFor(g)[lv];
   const seconds = g.today.shoppingSeconds + (s ? Math.max(0, elapsed - a.elapsed) : 0);
   const remaining = s ? limit(g, s) - elapsed : 0;
   useEffect(() => {
@@ -149,9 +150,9 @@ export function Market({
           <button type="button" className={m.profile} onClick={() => show('Hồ sơ')} aria-label="Hồ sơ">
             <i />
             <span>
-              Lv.{lv} {ranks[lv - 1]}
+              Lv.{lv} {ranks[g.dodoMissions50?.version === 2 ? Math.floor((lv - 1) / 5) : lv - 1]}
               <small>
-                <b style={{ width: (cap ? ((g.xp - base) * 100) / (cap - base) : 100) + '%' }} />
+                <b style={{ width: (cap ? Math.max(0, Math.min(100, ((g.xp - base) * 100) / (cap - base))) : 100) + '%' }} />
                 EXP　{g.xp}
                 {cap ? ' / ' + cap : ''}
               </small>
@@ -238,7 +239,7 @@ export function Market({
                       ? food.length
                         ? 'Đã thanh toán. Về nhà, mở Túi đi chợ để cất thực phẩm vào tủ lạnh.'
                         : 'Đã thanh toán. Bạn có thể xem hàng trong Hành trang.'
-                      : 'Chào mừng bạn đến siêu thị!'}
+                      : firstMeal(g) && !shopping ? 'Về nhà mở tủ lạnh, lập danh sách mì trứng theo nhiệm vụ 03 rồi quay lại.' : 'Chào mừng bạn đến siêu thị!'}
                   </p>
                   {paid && g.feedback && <p>{g.feedback}</p>}
                   {paid && (
@@ -247,7 +248,7 @@ export function Market({
                       {food.length ? 'Xem túi đi chợ · ' + food.length + ' loại' : 'Xem hành trang'}
                     </button>
                   )}
-                  {paid && recipe(g) && !g.today.cooking && (
+                  {paid && recipe(g) && !g.today.cooking && !firstMeal(g) && (
                     <p>
                       Về nhà, chạm bếp để nấu <b>{word(recipe(g)![1]).vi}</b>.
                     </p>

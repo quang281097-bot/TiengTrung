@@ -1,0 +1,116 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9;
+}
+
+.warmGlow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 28% at 50% 0%, rgba(255, 196, 86, 0.16), transparent 72%),
+    radial-gradient(28% 24% at 6% 4%, rgba(220, 38, 38, 0.14), transparent 72%),
+    radial-gradient(28% 24% at 94% 4%, rgba(220, 38, 38, 0.14), transparent 72%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+}
+
+.lanternWrap {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: sway 4.2s ease-in-out infinite;
+}
+
+.cord {
+  display: block;
+  width: 2px;
+  height: 14px;
+  background: linear-gradient(#f59e0b, #b91c1c);
+}
+
+.lantern {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 4px 10px rgba(220, 38, 38, 0.45));
+}
+
+.capTop,
+.capBottom {
+  display: block;
+  width: 18px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #b45309, #fde047, #b45309);
+  border: 1px solid #78350f;
+}
+
+.body {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  border-radius: 46% 46% 44% 44%;
+  border: 1.5px solid #991b1b;
+  background:
+    radial-gradient(circle at 38% 35%, #ff7b54 0%, #dc2626 55%, #991b1b 100%);
+  box-shadow:
+    inset 0 0 8px rgba(254, 240, 138, 0.5),
+    0 0 14px rgba(251, 146, 60, 0.48);
+  color: #fef08a;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 2px #7f1d1d;
+}
+
+.tassel {
+  display: block;
+  width: 4px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(#facc15 0 28%, #ef4444 28% 100%);
+}
+
+@keyframes sway {
+  0%, 100% {
+    rotate: -3.2deg;
+  }
+  50% {
+    rotate: 3.2deg;
+  }
+}
+
+@media (max-width: 720px) {
+  .lanternWrap:nth-child(2),
+  .lanternWrap:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lanternWrap {
+    animation: none;
+  }
+}

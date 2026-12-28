@@ -130,21 +130,25 @@
 }
 .city {
   justify-content: flex-start;
-  background: #78512d url('/game/dodo-town.webp') center top / cover;
+  background: #352b22 url('/game/dodo-city-v2.jpg') center 34% / cover;
   padding: 95px 7vw;
 }
 .city[data-winter='true'] {
-  background: #314562;
+  background: #27374f;
   overflow: hidden;
 }
 .city > canvas {
   z-index: -1;
 }
 .city[data-winter='true']::before {
-  right: -34%;
+  right: 0;
   background:
-    linear-gradient(90deg, #1a1d30a6, #43241715 46%, transparent 80%),
-    url('/game/dodo-plaza-winter.webp') center 22% / cover;
+    linear-gradient(90deg, #162238c4, #1e325268 48%, #20375c48 100%),
+    url('/game/dodo-city-v2.jpg') center 36% / cover;
+}
+.city[data-tet='true']::before {
+  background:
+    linear-gradient(90deg, #3c120d99, #5a1c1238 52%, transparent 86%);
 }
 .city[data-winter='true'] .girl {
   height: clamp(120px, 23vh, 235px);
@@ -154,7 +158,7 @@
 @media (max-width: 860px) {
   .city[data-winter='true']::before {
     right: 0;
-    background: linear-gradient(#1924451c, #19244550), url('/game/dodo-town-winter.webp') 27% top / cover;
+    background: linear-gradient(#19244555, #19244588), url('/game/dodo-city-v2.jpg') center 34% / cover;
   }
 }
 .city[data-winter='true'] .sign > span {
@@ -162,6 +166,19 @@
 }
 .city[data-winter='true'] .enter {
   background: linear-gradient(#347360, #144838);
+}
+.city[data-tet='true'] .sign > span {
+  color: #c81e1e;
+}
+.city[data-tet='true'] .sign h1 {
+  color: #9b1c1c;
+}
+.city[data-tet='true'] .enter {
+  background: linear-gradient(#d62828, #9b1c1c);
+  border-color: #6b0f12;
+  box-shadow:
+    0 3px #5c0a0d,
+    inset 0 2px #ffe89466;
 }
 .city::before {
   content: '';

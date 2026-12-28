@@ -465,7 +465,13 @@ export function missing(g: Game, needs: Counts, basket: Counts = {}) {
   return list;
 }
 
+export function firstMeal(g: Game) {
+  const journey = g.dodoMissions50;
+  return journey?.completed.includes(2) && !journey.completed.includes(4);
+}
+
 export function canBrowse(g: Game) {
+  if (firstMeal(g)) return false;
   return (
     g.at === 'market' &&
     level(g) >= 3 &&

@@ -3,7 +3,7 @@ import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
 import { jobs } from './career';
 import { bagFood, cost, goods, orderLine } from './kitchen';
-import { level, levels, money, skill, titles, word, type Counts, type Game } from './model';
+import { level, levelsFor, money, skill, titles, word, type Counts, type Game } from './model';
 import { spending } from './payment';
 import { notes, total } from './wallet';
 import { Product } from './Product';
@@ -14,20 +14,20 @@ export type Panel = 'Sổ từ' | 'Hành trang' | 'Hồ sơ' | 'Khám phá' | 'T
 export type Props = { g: Game; send: (key: string) => void; say: (p: Phrase) => void };
 export function Xp({ g }: { g: Game }) {
   const lv = level(g),
-    floor = levels[lv - 1],
-    cap = levels[lv] || levels[9];
+    floor = levelsFor(g)[lv - 1],
+    cap = levelsFor(g)[lv] ?? floor;
   return (
     <div className={css.progress}>
       <p>
         <b>
-          Cấp {lv} · {word(titles[lv - 1]).vi}
+          Cấp {lv} · {word(titles[g.dodoMissions50?.version === 2 ? Math.floor((lv - 1) / 5) : lv - 1]).vi}
         </b>
         <span>
           {g.xp.toLocaleString('vi-VN')} / {cap.toLocaleString('vi-VN')} XP
         </span>
       </p>
       <div>
-        <i style={{ width: (lv === 10 ? 100 : (100 * (g.xp - floor)) / (cap - floor)) + '%' }} />
+        <i style={{ width: (cap === floor ? 100 : Math.min(100, Math.max(0, (100 * (g.xp - floor)) / (cap - floor)))) + '%' }} />
       </div>
     </div>
   );
@@ -128,7 +128,8 @@ export function ShiftReport({ g }: { g: Game }) {
   return (
     <section className={css.shiftReport} aria-label="Tổng kết ca">
       <h3>
-        Tổng kết ca {g.shifts} · {stat.completed} khách
+        Tổng kết ca {g.shifts} · {stat.completed - stat.departed} khách đã phục vụ
+        {stat.departed > 0 && ' · ' + stat.departed + ' bỏ đi'}
       </h3>
       <Row>
         <span>
@@ -302,6 +303,13 @@ export function Drawer({ g, panel, close, say, children, playerName = 'Tiểu Tu
                 {money(b.revenue - b.costs)}
               </p>
             )}
+            {g.dodoMissions50?.branch && (
+              <p>
+                Chi nhánh · Tồn kho {g.dodoMissions50.branch.stock} · Thu {money(g.dodoMissions50.branch.revenue)}
+                {' · '}Chi {money(g.dodoMissions50.branch.costs)}
+              </p>
+            )}
+            {g.dodoMissions50?.completed.includes(50) && <strong>Thương hiệu Ấm áp Thành phố</strong>}
             {g.history
               .slice()
               .reverse()

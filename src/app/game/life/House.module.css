@@ -180,6 +180,20 @@ button.door {
 .list .chips {
   margin-top: 5px;
 }
+.misplaced {
+  position: absolute;
+  z-index: 6;
+  transform: translate(-50%, -100%);
+  border: 3px solid #b86422;
+  border-radius: 16px;
+  padding: 5px 10px;
+  font-size: 30px;
+  color: #61371c;
+  background: #fff2bb;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #74432355;
+}
+.misplaced span { font-size: 24px; font-weight: bold; }
 button.quest {
   position: absolute;
   top: calc(86px + env(safe-area-inset-top));

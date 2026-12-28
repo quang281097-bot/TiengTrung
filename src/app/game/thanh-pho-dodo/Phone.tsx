@@ -3,17 +3,20 @@ import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
 import { DayPlan } from './DayPlan';
 import { atCounter, schedule } from '../life/career';
-import { foodLeft, hasCat } from './petCare';
+import { HouseholdTasks } from './HouseholdTasks';
+import { availableAppliances } from './household';
+import { foodLeft, hasCat, missingCat } from './petCare';
+import { MuopSprite } from '../life/PixelCat';
 import { clock, money, word, type Game } from '../life/model';
 import { spending } from '../life/payment';
 import type { Point } from '../life/walkMap';
 import { total } from '../life/wallet';
 import { people, residentByKey, spritePosition } from './residents';
-import { districtAt, districts, doors } from './districts';
+import { doors } from './districts';
 import { itinerary, kindNames, sceneSeconds, type Adventure, type Kind, type Scene } from './adventures';
 import { KeyHint, TimedRound } from './GameControls';
 import { bondReward, catalog, conditions, currentScene, dailyJobs, directory, friendship, goods, invitation, location,
-  locked, progressOf, reached, todayIncidents } from './cityLife';
+  locked, progressOf, requiredLevel, reached, todayIncidents } from './cityLife';
 import s from './Phone.module.css';
 import { StreetPuzzle } from './StreetPuzzle';
 import { RecallExercise } from '../life/RecallExercise';
@@ -34,27 +37,17 @@ function Portrait({ person }: { person: string }) {
   return <span className={s.portrait} aria-hidden><i style={{ backgroundPosition: spritePosition(profile(person).tile) }} /></span>;
 }
 
-export function PhoneButton({ g, winter, atScene, open }: Base & { atScene: boolean; open: () => void }) {
+export function PhoneButton({ g, winter, atScene, open, room }: Base & { atScene: boolean; open: () => void; room?: () => void }) {
   const scene = currentScene(g);
-  const first = !g.dodoLife?.runs['story-1'];
+  const story = directory.story.find(job => !locked(g, job, winter));
+  const favor = directory.favor.find(job => !locked(g, job, winter));
   const event = todayIncidents(g, winter).find(e => !progressOf(g, e));
-  const attention = atScene || (!scene && (first || !!event));
-  const title = scene
-    ? atScene
-      ? 'Đã đến nơi · Mở (E)'
-      : 'Nhiệm vụ · ' + location(scene.at).name.vi
-    : first
-      ? 'Nhiệm vụ mới!'
-      : event
-        ? 'Có sự kiện mới!'
-        : 'Nhiệm vụ & Tin nhắn';
-  const subtitle = scene
-    ? scene.task
-    : first
-      ? 'Bà Lâm nhắn bạn · Bấm để xem'
-      : event
-        ? event.title + ' · Bấm để xem'
-        : 'Mở điện thoại (phím P)';
+  const pending = story ?? favor ?? event ?? dailyJobs(g.day).find(a => !locked(g, a, winter));
+  const house = availableAppliances(g).length;
+  const attention = atScene || (!scene && (!!pending || house > 0));
+  const title = scene ? atScene ? 'Đã đến nơi · Mở (E)' : 'Nhiệm vụ · ' + location(scene.at).name.vi
+    : pending ? kindNames[pending.kind] + ' · Ngày ' + g.day : house ? 'Sắm đồ gia dụng' : 'Nhiệm vụ & Tin nhắn';
+  const subtitle = scene?.task ?? pending?.title ?? (house ? house + ' món đang chờ' : 'Mở điện thoại (phím P)');
   return (
     <div className={s.launchWrap}>
       <button
@@ -69,15 +62,18 @@ export function PhoneButton({ g, winter, atScene, open }: Base & { atScene: bool
         <span className={s.callIcon} data-ring={attention}>
           <Icon name={atScene ? 'chat' : 'bell'} size={17} />
         </span>
-        <span>
+        <span role="status">
           <b>{title}</b>
           <small>{subtitle}</small>
         </span>
-        {attention && <i aria-hidden>{atScene ? '!' : '1'}</i>}
+        {attention && <i aria-hidden>!</i>}
       </button>
-      {!scene && first && (
-        <button type="button" className={s.firstHint} onClick={open}>
-          Nhấn P để nhận nhiệm vụ đầu tiên ↑
+      {missingCat(g) && scene && g.dodoLife?.pin !== 'story-1' && (
+        <button type="button" className={s.firstHint} onClick={room ?? open}>Mướp mất tích · Hỏi bà Lâm</button>
+      )}
+      {!scene && house > 0 && (
+        <button type="button" className={s.firstHint} onClick={room ?? open}>
+          🏠 Nhà · {house} món cần học và mua
         </button>
       )}
     </div>
@@ -92,8 +88,9 @@ function entries(g: Game, kind: Kind, winter: boolean) {
   return list.sort((a, b) => rank(a) - rank(b));
 }
 
-function Challenge({ scene, solve, say, retry, seed }: {
+function Challenge({ scene, solve, say, retry, seed, shift }: {
   scene: Scene; solve: (answer: string) => void; say: Props['say']; retry?: boolean; seed: number;
+  shift?: boolean;
 }) {
   const [chosen, setChosen] = useState<number[]>([]);
   const [hint, showHint] = useState(false);
@@ -105,11 +102,11 @@ function Challenge({ scene, solve, say, retry, seed }: {
     <button type="button" data-game-repeat className={s.line} onClick={() => say(prompt)}>
       <Icon name="volume" size={20}/><span lang="zh-CN">{prompt.text}</span>
     </button>
-    <button type="button" className={s.translate} aria-expanded={hint} onClick={() => showHint(!hint)}>
+    {shift ? <p className={s.hint}>{prompt.pinyin}</p> : <button type="button" className={s.translate} aria-expanded={hint} onClick={() => showHint(!hint)}>
       {hint ? 'Ẩn gợi ý' : 'Xem pinyin và nghĩa'}
-    </button>
-    {hint && <p className={s.hint}>{prompt.pinyin}<br/>{prompt.vi}</p>}
-    {retry && <p className={s.error} role="alert">Chưa khớp. Hãy nghe lại hoặc mở gợi ý rồi thử tiếp.</p>}
+    </button>}
+    {!shift && hint && <p className={s.hint}>{prompt.pinyin}<br/>{prompt.vi}</p>}
+    {retry && <p className={s.error} role="alert">Chưa khớp. Hãy nghe lại rồi thử tiếp.</p>}
     {arrange && <div className={s.sentence} lang="zh-CN" aria-live="polite">
       {chosen.length ? chosen.map(n => scene.answers[n]).join(' ') : '…'}
     </div>}
@@ -117,6 +114,7 @@ function Challenge({ scene, solve, say, retry, seed }: {
       {indices.map((n, i) => <button type="button" data-choice key={n} disabled={chosen.includes(n)}
         onClick={() => arrange ? setChosen([...chosen, n]) : solve(String(n))}>
         {i < 10 && <kbd>{(i + 1) % 10}</kbd>} {scene.answers[n]}
+        {shift && <small>{word(scene.answers[n]).pinyin}</small>}
       </button>)}
     </div>}
     {arrange && <div className={s.controls}>
@@ -136,7 +134,7 @@ function JobCard({ job, g, winter, open }: Base & { job: Adventure; open: (j: Ad
     disabled={!!lock && !run} data-active={g.dodoLife?.pin === job.id} data-done={!!run?.claimed}>
     {hidden ? <span className={s.portrait}><Icon name="lock" /></span> : <Portrait person={job.person}/>}
     <span><small>{hidden ? 'Chưa khám phá' : profile(job.person).name.vi}
-      {job.level && ' · Cấp ' + job.level}{job.shift && ' · Trong ca cà phê'}</small><b>{hidden ? 'Bí mật ' + job.id.split('-')[1] : job.title}</b>
+      {job.day && g.dodoMissions50 && ' · Ngày ' + job.day}{job.level && ' · Cấp ' + requiredLevel(g, job)}{job.shift && ' · Trong ca cà phê'}</small><b>{hidden ? 'Bí mật ' + job.id.split('-')[1] : job.title}</b>
       <em>{lock || (run ? 'Đang làm · ' + itinerary(job, run.branch)[run.step].task : job.intro)}</em></span>
     <strong>{run?.claimed ? '✓' : lock ? <Icon name="lock" size={15} /> : '+' + job.xp + ' XP'}</strong>
   </button>;
@@ -184,7 +182,7 @@ function JobDetail({ job, game, act, open, switchTab }: {
       <p>{ending} {job.finish}</p>
       {next && (!counter || next.shift) && !locked(g, next, winter) && <button type="button" data-game-submit className={s.main} onClick={() => open(next)}>Tiếp theo · {next.title} →</button>}
       {(job.id === 'story-1' || job.id === 'story-30') &&
-        <button type="button" onClick={() => switchTab('room')}>{job.id === 'story-1' ? 'Nhận nuôi Mướp' : 'Xem ảnh lễ hội'}</button>}
+        <button type="button" onClick={() => switchTab('room')}>{job.id === 'story-1' ? 'Về xem Mướp' : 'Xem ảnh lễ hội'}</button>}
       <button type="button" data-game-submit onClick={() => switchTab('messages')}>{counter ? 'Trở lại quầy' : 'Về hộp thư'}</button>
     </div> : <>
       {!pinned && <p className={s.intro}>{job.intro}</p>}
@@ -192,7 +190,7 @@ function JobDetail({ job, game, act, open, switchTab }: {
         {Array.from({length: count}, (_, i) => <i key={i} data-done={i < (run?.step ?? 0)} data-active={i === (run?.step ?? 0)} />)}
       </div>
       <div className={s.detail}>
-        <small>BƯỚC {(run?.step ?? 0) + 1}/{count} · {current.at !== 'plaza' && districts[districtAt(dest.point)].name + ' · '}{dest.name.vi}</small>
+        <small>BƯỚC {(run?.step ?? 0) + 1}/{count} · Phố DoDo · {dest.name.vi}</small>
         <h3>{current.task}</h3>
         {outsideShift && <p>{schedule(g).label} · Nhận ca tại quầy cà phê để phục vụ khách.</p>}
         {!outsideShift && (!pinned || !reached(current.at, p)) && <small>{sceneSeconds(current)} giây để trả lời khi đến nơi</small>}
@@ -208,9 +206,9 @@ function JobDetail({ job, game, act, open, switchTab }: {
             <Icon name="target" size={17}/> Xem trên bản đồ · {dest.name.vi}
           </button>
         </> : run?.retry && current.mode === 'answer'
-          ? <RecallExercise line={word(current.line)} say={say} submit={solve} />
+          ? <RecallExercise line={word(job.shift ? current.line.split('|')[0] : current.line)} say={say} submit={solve} />
           : <TimedRound key={[job.id, step, run!.wrong].join('-')} seconds={sceneSeconds(current)}>
-            <Challenge scene={current} say={say} retry={run?.retry}
+            <Challenge scene={current} say={say} retry={run?.retry} shift={job.shift}
               seed={job.title.charCodeAt(0) * 71 + step * 19 + run!.day + run!.wrong} solve={solve}/>
           </TimedRound>}
       </div>
@@ -244,8 +242,10 @@ export function Phone(props: Props) {
   const body = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(initial.startsWith('@') ? '' : initial);
   const job = catalog.get(selected);
-  const [kind, setKind] = useState<Kind>(job?.kind ?? 'story');
-  const [tab, setTab] = useState<Tab>(initial.startsWith('@') ? 'contacts' : 'messages');
+  const [kind, setKind] = useState<Kind>(() => job?.kind ??
+    (['story', 'favor', 'event', 'daily', 'secret'] as Kind[]).find(k =>
+      directory[k].some(a => !locked(g, a, winter))) ?? 'story');
+  const [tab, setTab] = useState<Tab>(initial === '#room' ? 'room' : initial.startsWith('@') ? 'contacts' : 'messages');
   const [contact, setContact] = useState(initial.startsWith('@') ? initial.slice(1) : '');
   const [wait, setWait] = useState(false);
   const [search, setSearch] = useState('');
@@ -298,11 +298,13 @@ export function Phone(props: Props) {
       : tab === 'messages' ? <>
         <div className={s.categories}>
           {kinds.map(k => <button type="button" key={k} aria-pressed={kind === k} onClick={() => {setKind(k);setWait(false);}}>
-            {kindNames[k]} {k === 'event' && todayIncidents(g, winter).some(a => !progressOf(g, a)) && '•'}
+            {kindNames[k]} {(k === 'event' ? todayIncidents(g, winter) : directory[k]).some(a => !locked(g, a, winter)) && '•'}
           </button>)}
         </div>
         {kind === 'story' && !count(kind) && <div className={s.cover}>
-          <small>TIN NHẮN TỪ BÀ LÂM</small><b>Cháu có thấy Tuyết Cầu không?</b><span>10 nhiệm vụ đầu ở Khu nhà, phía trên quảng trường.</span>
+          <small>TIỂU TUYẾT · PHỐ DODO</small>
+          {g.day === 1 && g.dodoMissions50 ? <><b>Ngày đầu cùng Mướp</b><span>Hãy gặp bà Lâm trong hành trình 50 cấp. Chuyện phố đầu tiên mở vào ngày mai.</span></>
+            : <><b>Mướp đâu rồi?</b><span>Bà Lâm vừa thấy chiếc chuông nhỏ trước cổng. Gặp bà để hỏi thăm nhé!</span></>}
         </div>}
         <div className={s.counter}><b>{kindNames[kind]} · {count(kind)}/{directory[kind].length}</b>
           <small>{pending.length} đang làm</small></div>
@@ -313,7 +315,7 @@ export function Phone(props: Props) {
           <p>Cuộc gặp thay đổi theo ngày, mưa, tuyết và buổi tối. Bạn có thể đổi mùa trong menu.</p>
           {g.time < 1140 && (!wait ?
             <button type="button" onClick={() => setWait(true)}>Chờ đến 19:00</button> : <>
-            <p>Đồng hồ sẽ chuyển tới 19:00. Nếu chưa nhận ca, bạn sẽ bỏ lỡ ca hôm nay.</p>
+            <p>Đồng hồ sẽ chuyển tới 19:00. {!schedule(g).off && !g.today.paid && 'Nếu chưa nhận ca, bạn sẽ bỏ lỡ ca hôm nay.'}</p>
             <button type="button" onClick={() => setWait(false)}>Ở lại</button>
             <button type="button" onClick={() => {act('evening');setWait(false);}}>Đến tối</button></>)}
         </div>}
@@ -381,15 +383,18 @@ export function Phone(props: Props) {
           <p>{g.today.catFed ? '✓ Đã ăn' : 'Về nhà cho ăn'} · {g.today.litterClean ? '✓ Cát sạch' : 'Cần thay cát'}</p>
           <button type="button" onClick={() => props.guide('pets')}>Tìm tiệm thú cưng</button>
         </div>}
+        {missingCat(g) && <button type="button" className={s.main} onClick={() => open(directory.story[0])}>Tìm Mướp cùng bà Lâm</button>}
+        <HouseholdTasks g={g} p={props.p} say={say} act={act} guide={() => props.guide('tech', '#room')} />
         <p>Sắm đồ cho phòng khách và phòng ngủ. Chọn lại món đã sở hữu để cất hoặc dùng.</p>
         {goods.map(item => {
           const owned = s0?.owned.includes(item.key);
           const worn = s0?.worn.includes(item.key);
-          const unavailable = item.after && !s0?.runs[item.after]?.claimed;
+          if (item.key === 'cat' && missingCat(g)) return null;
+          const unavailable = !owned && item.after && !s0?.runs[item.after]?.claimed;
           return <button type="button" key={item.key} className={s.card} disabled={!!unavailable || (!owned && spending(g) < item.price * 10)}
             onClick={() => act('shop:' + item.key + (owned ? ':toggle' : ':buy'))}>
-            <span className={s.itemIcon}>{item.icon}</span>
-            <span><b>{item.name}</b><em>{unavailable ? 'Xong “' + catalog.get(item.after!)!.title + '”' :
+            <span className={s.itemIcon}>{item.key === 'cat' ? <MuopSprite /> : item.icon}</span>
+            <span><b>{item.key === 'cat' && owned ? 'Mướp' : item.name}</b><em>{unavailable ? 'Xong “' + catalog.get(item.after!)!.title + '”' :
               worn ? 'Đang dùng' : owned ? 'Đã sở hữu' : item.price ? 'Mua và sử dụng' : 'Quà kỷ niệm'}</em></span>
             <strong>{unavailable ? 'Khóa' : worn ? 'Cất' : owned ? 'Dùng' : item.price ? '¥' + item.price : 'Nhận'}</strong>
           </button>;
@@ -398,7 +403,7 @@ export function Phone(props: Props) {
     </div>
     {!atCounter(g) && <nav aria-label="Điện thoại">{(Object.keys(tabs) as Tab[]).map(t =>
       <button type="button" key={t} aria-pressed={tab === t} onClick={() => switchTab(t)}>
-        <Icon name={tabs[t][0]} size={19}/>{tabs[t][1]}
+        <Icon name={tabs[t][0]} size={19}/>{tabs[t][1]}{t === 'room' && availableAppliances(g).length > 0 && ' •'}
       </button>)}</nav>}
   </dialog>;
 }
