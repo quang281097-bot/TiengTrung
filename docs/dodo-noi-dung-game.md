@@ -4,7 +4,7 @@
 
 Tiểu Tuyết vừa chuyển đến DoDo cùng mèo Mướp. Bà Lâm dẫn cô về căn nhà số 18. Sau buổi dạo phố đầu tiên, Tiểu Tuyết có bốn lựa chọn. Khả Khả đang tìm người phụ quán, Tiểu Châu cần người soạn hàng ở siêu thị, Tiểu Mẫn có một ao cá ven hồ còn bỏ trống, còn dì Hứa đang chuẩn bị bộ sưu tập mới.
 
-**Chơi xong nhiệm vụ 05, mở Hành trình và chọn nghề.** Bạn có thể đổi ý trước khi bấm bắt đầu hoặc dẫn đường ở nhiệm vụ 06. Từ đó, 35 nhiệm vụ kế tiếp đi theo nghề đã chọn. Đến nhiệm vụ 41, cả phố cùng đi tìm chuyến hàng mất tích.
+**Chơi xong nhiệm vụ 05, mở Hành trình và chọn nghề.** Bạn có thể đổi nghề giữa hai nhiệm vụ đến hết nhiệm vụ 40. Nếu đang phục vụ ở quán, hãy kết ca và nhận lương trước. Mỗi nghề nhớ riêng tiến độ. Ví dụ, bạn vừa xong nhiệm vụ 12 ở siêu thị, thử làm nông từ nhiệm vụ 06 rồi quay lại siêu thị thì sẽ tiếp tục từ nhiệm vụ 13. Từ nhiệm vụ 41, cả phố cùng đi tìm chuyến hàng mất tích.
 
 Bạn vào vai Tiểu Tuyết. Có hôm bạn phải nghe thật kỹ xem khách muốn ít đá hay không đá. Có hôm bạn vừa ngủ dậy đã thấy chuồng gà trống trơn, còn bên quầy giống là một hàng dấu giày dính bùn.
 
@@ -12,6 +12,7 @@ Bạn vào vai Tiểu Tuyết. Có hôm bạn phải nghe thật kỹ xem khách
 
 **Mục lục**
 
+- [Chơi tự do ngay ngày đầu](#bon-mua)
 1. [Hai ngày đầu ở DoDo](#bat-dau)
 2. [Một ngày của Tiểu Tuyết](#mot-ngay)
 3. [Chọn một trong bốn nghề](#nghe-nghiep) · [So sánh nhiệm vụ 06–40](#ba-nhanh)
@@ -20,6 +21,29 @@ Bạn vào vai Tiểu Tuyết. Có hôm bạn phải nghe thật kỹ xem khách
 6. [Vụ trộm lúc rạng sáng](#tim-trom)
 7. [Cách điều khiển và lưu tiến độ](#dieu-khien)
 8. [Tra cứu 50 nhiệm vụ chính](#hanh-trinh)
+
+<a id="bon-mua"></a>
+
+## Bốn mùa · Chơi tự do ngay ngày đầu
+
+Chọn **Bốn mùa · Chơi tự do** ở màn hình đầu hoặc **Bốn mùa** trên bản đồ pixel. Khách có thể vào chơi ngay. Đường dẫn `/game/thanh-pho-dodo#bon-mua` mở thẳng sổ khi bạn đang rảnh. Nút chia sẻ gửi đường dẫn và số loài cá đã tìm thấy. Bạn bè sẽ chơi trên bản lưu của họ.
+
+**Một buổi sáng gợi ý** — Chạm vào quán cà phê để Tiểu Tuyết tự đi tới quầy. Nghe khách gọi đồ, chọn nguyên liệu rồi mời khách uống. Xong đơn, ghé hồ câu cá và thử tìm người thích món quà vừa câu được. Muốn đổi nhịp, mở **Chuyện phố** để đọc lời nhắn sáng nay. Thời gian, tiền và XP dùng chung với Hành trình.
+
+| Nơi ghé | Việc có thể làm |
+| --- | --- |
+| Quán cà phê | Chọn cà phê hoặc trà xanh, đong sữa và đá theo lời khách. |
+| Siêu thị | Soạn đúng số táo, bánh mì, trứng và cà rốt. Có thể bán cá ở đây. |
+| Tiệm quần áo | Giữ đúng màu áo, đổi lên hoặc xuống một cỡ. |
+| Nông trại | Trồng trọt, nuôi cá, chăm vật nuôi và lần dấu kẻ trộm khi có báo động. |
+| Công viên | Chọn **Thả câu** rồi **Kéo cần** khi vạch trắng vào vùng xanh. Có chế độ chậm. Mỗi ngày bắt được tối đa bốn con, mỗi con tốn 15 phút. |
+| Nhà số 18 | Bật gợi ý hoặc luyện nghe, mua và đặt đèn lồng, chậu hoa, ghế bành. Xe đạp giúp đi nhanh hơn 45%. |
+
+Mỗi tiệm nhận tối đa ba đơn mỗi ngày. Một đơn đúng tốn 30 phút, được 35 XP và từ ¥28 đến ¥74 tùy bậc nghề và thứ tự đơn. Sai thì khách sẽ nhắc phần cần sửa. Bạn được làm lại miễn phí. Nông trại có lịch chăm sóc riêng.
+
+**Bạn bè và chuyện phố** — Khả Khả thích cá vàng, Tiểu Châu thích cá lam, dì Hứa thích cá đào và Tiểu Mẫn thích cá ngọc. Mỗi người nhận một món quà mỗi ngày, được 10 điểm thân thiết hoặc 30 điểm vào sinh nhật. Sáu chuyện phố luân phiên mỗi ngày. Theo hai manh mối tới điểm hẹn cuối, bạn có thể nhận ¥65 cùng 3 điểm thân thiết hoặc ở lại giúp để được 15 điểm thân thiết. Đi ngủ sẽ khép lại chuyện hôm đó.
+
+**Ngày hội** — Một năm có bốn mùa, mỗi mùa 28 ngày. Vào ngày 7, 14, 21 và 28 của mỗi mùa, hãy hoàn tất chuyện phố và câu ít nhất một con cá trong ngày. Đến quảng trường nhận huy hiệu mùa, ¥100 và 90 XP.
 
 <a id="bat-dau"></a>
 
@@ -339,7 +363,7 @@ Nếu chơi khách, tiến độ nằm trong trình duyệt trên thiết bị �
 
 ## 8. Tra cứu 50 nhiệm vụ chính
 
-Mỗi lượt có 50 nhiệm vụ. Chặng 1 và hai chặng cuối dùng chung. Từ chặng 2 đến 8, bạn chỉ làm cột của nghề đã chọn. Tổng thưởng nhiệm vụ là **14.825 XP và ¥3.250** nếu chọn cà phê, hoặc **20.425 XP và ¥3.250** nếu chọn một trong ba nghề khác. Phần chênh lệch XP bù cho các chương truyện và ca làm riêng của quán. Lương, tiền tip, bán hàng và thưởng ngoài hành trình được tính riêng.
+Một hành trình trọn vẹn có 50 nhiệm vụ. Chặng 1 và hai chặng cuối dùng chung. Từ chặng 2 đến 8, xem cột tương ứng với nghề đang làm. Nếu đi trọn một nhánh, tổng thưởng nhiệm vụ là **14.825 XP và ¥3.250** cho cà phê hoặc **20.425 XP và ¥3.250** cho một trong ba nghề khác. Khi đổi nghề, tiền và XP đã nhận vẫn còn. Thưởng ở các nhánh phụ, lương, tiền tip và bán hàng được tính riêng.
 
 ### Chặng 1 · Đến nhà số 18
 

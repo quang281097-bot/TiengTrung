@@ -8,6 +8,13 @@ export function Furnishings({ g }: { g: Game }) {
   const worn = g.dodoLife?.worn ?? [];
   return <svg aria-hidden viewBox="0 0 1536 1024" style={{ position: 'absolute', inset: 0, width: '100%', pointerEvents: 'none' }}
     stroke="#67331a" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+    {g.dodoSeasons?.decor.slice(0,3).map((room,i)=>{
+      if(room!==1 && room!==2)return null;
+      const [x,y]=(room===1?[[380,475],[316,626],[482,770]]:[[389,105],[264,233],[463,315]])[i];
+      return <svg key={i} x={x} y={y} width="92" height="92" viewBox={i*20+' 80 20 20'} overflow="hidden">
+        <image width="80" height="100" href="/game/seasons/items.png" style={{imageRendering:'pixelated'}}/>
+      </svg>;
+    })}
     {appliances.filter(item => worn.includes(item.key)).map(item =>
       <g key={item.key} transform={'translate(' + item.x + ',' + item.y + ')'}>
         <rect x="-41" y="-45" width="82" height="72" rx="12" fill="#ffedcc" />

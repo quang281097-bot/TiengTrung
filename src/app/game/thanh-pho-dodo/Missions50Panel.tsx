@@ -164,28 +164,31 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
     setChosenWords([]);
   }
 
-  const canChoose=completed.size===5 && !activeRun;
-  if (canChoose && (needsCareer(g) || selecting)) return <section className={s.wrap}>
+  const canChoose=completed.size>=5 && completed.size<=40 && !activeRun;
+  const serving=g.today.service.guests>0 && !g.today.paid;
+  if (canChoose && !serving && (needsCareer(g) || selecting)) return <section className={s.wrap}>
     <div className={s.summary}>
-      <strong>Đã xong 5/50 · Tiểu Tuyết muốn làm nghề gì?</strong>
+      <strong>Đã xong {completed.size}/50 · Tiểu Tuyết muốn làm nghề gì?</strong>
       <span>Mỗi nghề có 35 nhiệm vụ riêng. Từ nhiệm vụ 41, cả bốn đường cùng dẫn đến bữa tiệc bên hồ.</span>
-      <small>Bạn có thể chọn lại trước khi bắt đầu nhiệm vụ 06. Sau đó nghề sẽ được giữ đến hết lượt chơi.</small>
+      <small>Đổi nghề giữa hai nhiệm vụ đến hết NV 40. Mỗi nghề nhớ riêng tiến độ. Việc làm thêm ở Bốn mùa luôn mở.</small>
     </div>
     <div className={s.careers}>
       {careers.map(key=>{
         const job=professions[key];
         const mentor=residentByKey.get(job.mentor);
         return <button type="button" key={key} aria-pressed={key===g.dodoMissions50?.path} onClick={()=>{
-          if (key!==g.dodoMissions50?.path) send('dodo:m50:choose:'+key);
+          const current=key===(g.dodoMissions50?.path??(completed.size>5?'cafe':undefined));
+          if (!current) send('dodo:m50:'+(completed.size===5?'choose':'switch')+':'+key);
           setSelecting(false);
-          setSelectedTier(2);
-          setSelectedId(6);
+          const next=(current?completed.size:g.dodoMissions50?.pausedCareers?.[key]??5)+1;
+          setSelectedTier(Math.ceil(next/5));
+          setSelectedId(next);
         }}>
           {mentor && <span className={s.avatar} aria-hidden><i style={{backgroundPosition:spritePosition(mentor.tile)}}/></span>}
           <strong>{job.name}</strong>
           <span lang="zh-CN">{job.zh}</span>
           <small>{job.intro}</small>
-          <b>Chọn nghề này →</b>
+          <b>{key===g.dodoMissions50?.path?'Tiếp tục':g.dodoMissions50?.pausedCareers?.[key]?'Quay lại NV '+(g.dodoMissions50.pausedCareers[key]!+1):'Chọn nghề này'} →</b>
         </button>;
       })}
     </div>
@@ -217,7 +220,9 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
         </p>
       </div>
 
-      {canChoose && <button type="button" className={s.secondaryBtn} onClick={()=>setSelecting(true)}>Đổi nghề trước khi bắt đầu NV 06</button>}
+      {canChoose && (serving
+        ? <small>Hãy kết thúc ca cà phê và nhận lương trước khi đổi nghề.</small>
+        : <button type="button" className={s.secondaryBtn} onClick={()=>setSelecting(true)}>Đổi nghề · Giữ tiến độ từng nhánh</button>)}
       {/* Active / Selected Mission Runner View */}
       {selectedMission ? (
         <div className={s.detail}>

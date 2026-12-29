@@ -208,6 +208,7 @@ export type Game = {
     day: number; found: string[]; claimed?: number; expanded?: boolean; residents?: string[];
   }>>;
   dodoMissions50?: import('../thanh-pho-dodo/missions50').Missions50State;
+  dodoSeasons?: import('../thanh-pho-dodo/seasons').Seasons;
 };
 export type Command = {
   key: string;

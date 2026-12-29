@@ -225,6 +225,16 @@
 .city .enter {
   color: #fffbe5;
 }
+.city .seasons {
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  background:#155e58;color:#ffefc2;font-size:16px;font-weight:800;
+  border-radius:12px;border:2px solid #42271e;box-shadow:0 3px #42271e,inset 0 2px #ffffff4a;
+  padding:7px;cursor:pointer;
+}
+.seasons i {
+  display:block;width:36px;height:36px;image-rendering:pixelated;
+  background:url('/game/seasons/items.png') 0 75% /400% 500%;
+}
 .city .second {
   background: #ffe0a2;
   box-shadow:

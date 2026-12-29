@@ -48,6 +48,7 @@ export type Missions50State = {
   completed: number[];
   meal?: FeastMeal;
   path?: Career;
+  pausedCareers?: Partial<Record<Career,number>>;
   workDay?: number;
   active?: { id: number; step: number; wrong: number; units?:number; tidied?: number; inspected?: boolean; planned?: boolean; paid?: boolean; stored?: boolean; cooked?: boolean; collected?:boolean; lake?:boolean };
 };
@@ -493,7 +494,14 @@ export function restoreMissions50(g: Game): Game {
   const paid = [...new Set([...list(raw?.paid), ...(gap < 0 ? [] : completed.splice(gap))])].filter(id => id > completed.length);
   const clean: Missions50State = { version: 2, completed };
   if (completed.length>=5 && raw?.path && careers.includes(raw.path)) clean.path=raw.path;
-  if (completed.length>=8 && (clean.path==='market' || clean.path==='fashion') &&
+  if(completed.length>=5 && raw.pausedCareers) {
+    for(const career of careers){
+      const count=raw.pausedCareers[career];
+      if(career!==(clean.path??'cafe') && count && Number.isInteger(count) && count>=6 && count<=40)
+        (clean.pausedCareers??={})[career]=count;
+    }
+  }
+  if ((completed.length>=8 || clean.pausedCareers) &&
       raw.workDay && Number.isInteger(raw.workDay) && raw.workDay>0 && raw.workDay<=g.day)
     clean.workDay=raw.workDay;
   if (paid.length) clean.paid = paid;
@@ -584,12 +592,24 @@ export function mission50Action(g: Game, key: string): boolean {
   if (g.queue.length || g.route || g.report || g.bill) return false;
   const parts = key.split(':');
   const [, , action, idStr, stepStr, x, y, input] = parts;
-  if (action==='choose') {
+  if (action==='choose' || action==='switch') {
     const state=g.dodoMissions50;
     const path=careers.find(p=>p===idStr);
-    if (parts.length!==4 || !path || !state || state.completed.length!==5 || state.active || state.path===path) return false;
+    if (parts.length!==4 || !path || !state || state.active || state.path===path || g.today.service.guests && !g.today.paid) return false;
+    const count=state.completed.length;
+    if (action==='choose' ? count!==5 : count<6 || count>40) return false;
+    const previous=state.path??'cafe';
+    if (count>5 && path===previous) return false;
+    if (count>5) (state.pausedCareers??={})[previous]=count;
+    const saved=state.pausedCareers?.[path]??5;
+    if(state.pausedCareers){
+      delete state.pausedCareers[path];
+      if(!Object.keys(state.pausedCareers).length)delete state.pausedCareers;
+    }
+    state.completed=Array.from({length:saved},(_,i)=>i+1);
     state.path=path;
-    g.today.shift=0;
+    if(!g.today.service.guests) assignShift(g);
+    else if(path!=='cafe') g.today.shift=0;
     return true;
   }
   if (action==='work') {

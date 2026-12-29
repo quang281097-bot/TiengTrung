@@ -38,6 +38,9 @@ import { FarmBuyer } from './FarmBuyer';
 import { farmGate, farmReady, farmCare } from './farm';
 import { beds, growing, postcard, stageOf, trails, tripView } from './openCity';
 import { CityBackdrop, useCityCamera } from './CityCamera';
+import SeasonBoard, {type SeasonPage} from './SeasonBoard';
+import { calendar, jobIds, locals, places, seasonKey } from './seasons';
+import { useResidentWalk } from './useResidentWalk';
 import s from './NewCityMap.module.css';
 
 const SPEED = 184;
@@ -52,7 +55,7 @@ const TET_WISHES: Phrase[] = [
 ];
 
 type Point = { x: number; y: number };
-type Waypoint = { at: string; point: Point; label: string; phone?: string; world?: WorldTab };
+type Waypoint = { at: string; point: Point; label: string; phone?: string; world?: WorldTab; season?:SeasonPage };
 type PlacedResident = { person: Resident; x: number; y: number };
 
 const minimum = (id: string) => locations[id]?.[3] ?? 1;
@@ -74,6 +77,7 @@ type Props = {
   pin: 'story' | QuestId;
   setPin: (id: 'story' | QuestId) => void;
   initial?: string;
+  seasonsOpen?:boolean;
   paused: boolean;
   muted: boolean;
   toggle: () => void;
@@ -96,6 +100,7 @@ export function NewCityMap({
   pin,
   setPin,
   initial,
+  seasonsOpen=false,
   paused,
   muted,
   toggle,
@@ -142,6 +147,9 @@ export function NewCityMap({
   const trade=tradeOf(g);
   const workSite=trade && professions[trade].site;
   const [worldTab, setWorldTab] = useState<WorldTab>();
+  const [seasonPage, setSeasonPage]=useState<SeasonPage|undefined>(seasonsOpen?'today':undefined);
+  const season=calendar(g.day);
+  const speed=g.dodoSeasons?.bike ? SPEED*1.45 : SPEED;
   const [speech, setSpeech] = useState<{ line: Phrase; speaker?: Resident }>();
   const speechTimer = useRef<ReturnType<typeof setTimeout>>();
   const wishIndex = useRef(0);
@@ -218,6 +226,7 @@ export function NewCityMap({
   }, [sites, siteAnchor]);
 
   // All visible residents on the new map: 8 core residents + any dynamically required quest/story/phone resident or visitor.
+  const walkers=useResidentWalk(g,layout,goals,paused || !!chat || !!seasonPage || !!worldTab || !!board || !!venue || phone!==undefined || mapOpen || agendaOpen);
   const placedResidents = useMemo<PlacedResident[]>(() => {
     const result: PlacedResident[] = [];
     const seen = new Set<string>();
@@ -265,8 +274,16 @@ export function NewCityMap({
       seen.add(key);
     }
 
+    for(const {id} of locals){
+      const person=residentByKey.get(id);
+      const point=walkers[id];
+      if(!person || !point || goals.has(id) || waypoint?.at===id)continue;
+      const item=result.find(r=>r.person.key===id);
+      if(item)Object.assign(item,point);
+      else if(!result.some(r=>r.person.tile===person.tile))result.push({person,...point});
+    }
     return result;
-  }, [goals, scene, shiftScene, scenePerson, story.lessonAt, waypoint, residents, sites, slots, pavement]);
+  }, [goals, scene, shiftScene, scenePerson, story.lessonAt, waypoint, residents, sites, slots, pavement,walkers]);
 
   const residentPosByKey = useMemo(
     () => new Map(placedResidents.map((item) => [item.person.key, { x: item.x, y: item.y, person: item.person }])),
@@ -293,7 +310,7 @@ export function NewCityMap({
     [residentPosByKey, owner, dodo, sites, slots, siteAnchor],
   );
 
-  const blocked = (working && !!shiftOffer) || selling || !!worldTab || paused || agendaOpen || mapOpen || !!venue || !!board || !!chat || phone !== undefined;
+  const blocked = !!seasonPage || (working && !!shiftOffer) || selling || !!worldTab || paused || agendaOpen || mapOpen || !!venue || !!board || !!chat || phone !== undefined;
   const blockedRef = useRef(blocked);
   blockedRef.current = blocked;
 
@@ -452,7 +469,20 @@ export function NewCityMap({
     setSpeech(undefined);
     setWorldTab(tab);
   }, []);
-  const welcomed = useRef(false);
+  function openSeasons(page:SeasonPage='today'){
+    targetRef.current=null;
+    setSpeech(undefined);setWaypoint(undefined);setSeasonPage(page);
+  }
+  function seasonTrip(at:string,page:SeasonPage){
+    const door=sites[at];
+    if(!door)return;
+    stopSpeech();
+    setSeasonPage(undefined);
+    const point={x:door.doorX,y:door.doorY};
+    setWaypoint({at,point,label:places[at],season:page});
+    walkToPoint(point);
+  }
+  const welcomed = useRef(seasonsOpen);
   useEffect(() => {
     if (!welcomed.current && !initial && !blocked && g.day === 1 && !g.dodoWorld && g.dodoMissions50?.completed.length === 0 && !g.dodoMissions50.active) {
       welcomed.current = true;
@@ -478,7 +508,8 @@ export function NewCityMap({
       setFacing(facingRef.current);
     }
     setWaypoint(undefined);
-    if (waypoint.world) setWorldTab(waypoint.world);
+    if (waypoint.season) setSeasonPage(waypoint.season);
+    else if (waypoint.world) setWorldTab(waypoint.world);
     else if (pendingPhone) setPhone(pendingPhone);
   }, [waypoint, blocked, idle, atWaypoint, byDodo, pos.x, dodo.x]);
 
@@ -693,7 +724,7 @@ export function NewCityMap({
         const dx = target.x - posRef.current.x;
         const dy = target.y - posRef.current.y;
         const dist = Math.hypot(dx, dy);
-        if (dist <= Math.max(0.15, SPEED * dt)) {
+        if (dist <= Math.max(0.15, speed * dt)) {
           if (isWalkable(target.x, target.y)) {
             posRef.current = target;
             setPos(target);
@@ -714,8 +745,8 @@ export function NewCityMap({
       const moving = Math.hypot(vx, vy) > 0.05;
       if (moving) {
         const cur = posRef.current;
-        const nextX = clamp(cur.x + vx * SPEED * dt, HERO_RADIUS, NEW_MAP_W - HERO_RADIUS);
-        const nextY = clamp(cur.y + vy * SPEED * dt, HERO_RADIUS, NEW_MAP_H - HERO_RADIUS);
+        const nextX = clamp(cur.x + vx * speed * dt, HERO_RADIUS, NEW_MAP_W - HERO_RADIUS);
+        const nextY = clamp(cur.y + vy * speed * dt, HERO_RADIUS, NEW_MAP_H - HERO_RADIUS);
 
         let movedX = cur.x;
         let movedY = cur.y;
@@ -757,7 +788,7 @@ export function NewCityMap({
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [isWalkable]);
+  }, [isWalkable,speed]);
 
   const { viewportRef, scale, transform } = useCityCamera(pos, zoom, 2.5);
 
@@ -812,6 +843,7 @@ export function NewCityMap({
       ref={viewportRef}
       className={s.stage}
       data-night={g.time >= 1140}
+      data-season={season.index}
       data-tet={tet || undefined}
       aria-label="Thành phố DoDo"
     >
@@ -980,10 +1012,11 @@ export function NewCityMap({
           style={{ left: pos.x, top: pos.y }}
         >
           <i style={{ backgroundPositionY: `${[0, 48, 98.5][facing.row]}%` }} />
+          {g.dodoSeasons?.bike && <span className={s.bike} aria-hidden/>}
         </div>
       </div>
 
-      {winter && <Snowfall paused={blocked} />}
+      {(winter || season.index===3) && <Snowfall paused={blocked} />}
       {tet && <TetFestive paused={blocked} />}
 
       {/* Top HUD */}
@@ -1020,7 +1053,10 @@ export function NewCityMap({
           </small>
         </button>
 
-        <button type="button" className={s.exploreBtn} title="Phố tự do (J)" onClick={() => openWorld()}>
+        <button type="button" className={s.exploreBtn} title="Bốn mùa · Làm thêm, gặp bạn và câu cá" onClick={()=>openSeasons()}>
+          {season.festival?'Ngày hội':'Bốn mùa'} <b>{season.name} {season.date}</b>
+        </button>
+        <button type="button" className={s.exploreBtn+' '+s.freeRoam} title="Phố tự do (J)" onClick={() => openWorld()}>
           <Icon name="star" size={16}/> Phố tự do <b>{destinations.length || '∞'}</b>
         </button>
         {toggleTet && (
@@ -1131,6 +1167,15 @@ export function NewCityMap({
         />
       )}
 
+      {seasonPage && <SeasonBoard g={g} page={seasonPage} change={setSeasonPage} near={nearWorld}
+        travel={seasonTrip} send={send} say={say} muted={muted}
+        close={()=>{stopSpeech();setSeasonPage(undefined)}}
+        farm={()=>{stopSpeech();setSeasonPage(undefined);if(nearWorld(farmGate))openWorld('farm');else guideTo(farmGate,undefined,'farm')}}
+        sleep={()=>{
+          stopSpeech();
+          if(nearWorld('home'))send(seasonKey(g,'sleep','home','confirm'));
+          setSeasonPage(undefined);
+        }}/>}
       {selling && <FarmBuyer outside g={g} say={say} send={send} close={()=>{stopSpeech();setSelling(false)}}/>}
       {working && shiftOffer && <RetailCounter g={g} offer={shiftOffer} say={say} send={send} close={()=>{stopSpeech();setWorking(false)}}/>}
       {worldTab === 'farm' && nearWorld(farmGate) ? (
@@ -1280,6 +1325,10 @@ export function NewCityMap({
 
       {/* Bottom Action Button */}
       <nav className={s.actions} aria-label="Tương tác địa điểm">
+        {idle && nearWorld('park') && <button type="button" className={s.enterBtn} onClick={()=>openSeasons('lake')}><span>钓鱼</span><b>Câu cá</b></button>}
+        {idle && jobIds.filter(nearWorld).map(job=><button type="button" key={job} className={s.enterBtn} onClick={()=>openSeasons(job)}>
+          <span>兼职</span><b>Làm thêm · {places[job]}</b>
+        </button>)}
         {idle && shiftOffer && nearWorld(shiftOffer.trade) && <button type="button" className={s.enterBtn} onClick={()=>setWorking(true)}>
           <span>1 giờ</span><b>Nhận ca · ¥{shiftOffer.yuan}</b>
         </button>}

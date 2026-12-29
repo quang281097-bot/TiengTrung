@@ -19,6 +19,7 @@ import { answerVisit, visitXp } from './visits';
 import { lifeAction, restoreLife } from './cityLife';
 import { mission50Action, restoreMissions50 } from './missions50';
 import { tradeOf } from './professions';
+import { restoreSeasons, seasonAction } from './seasons';
 import { restoreStory, storyAction, storyFind, storyView, updateStory } from './windowStory';
 import { fruitCount, fruitTask } from './fruitOrder';
 import { observeMistake, restoreStudy, studyAction } from './cityStudy';
@@ -48,7 +49,7 @@ export function restartCity(previous: Game, seed = 21): Game {
 }
 
 export function resumeCity(saved: Game): Game {
-  let g = restoreWorld(restoreMissions50(restoreLife(restoreStudy(restoreStory(restoreQuests(saved))))));
+  let g = restoreSeasons(restoreWorld(restoreMissions50(restoreLife(restoreStudy(restoreStory(restoreQuests(saved)))))));
   if (schedule(g).waiting && g.today.shift) g = { ...g, today: { ...g.today, shift: 0 } };
   if (g.today.shift !== morning && g.today.shift !== afternoon && !(schedule(g).off && g.today.shift === 0)) {
     g = { ...g, today: { ...g.today } };
@@ -75,6 +76,7 @@ export const canHaveBreakfast = (g: Game) =>
 function wake(g: Game) {
   endFarmDay(g);
   g.day++;
+  if(g.dodoSeasons)g.dodoSeasons=restoreSeasons(g).dodoSeasons;
   g.time = 390;
   g.energy = 100;
   g.fullness = clamp(g.fullness - 20);
@@ -273,6 +275,7 @@ export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
       !key.startsWith('dodo:life:') && !key.startsWith('dodo:story:answer:6:')) return g;
   const next = structuredClone(g);
   next.rev++;
+  if (key.startsWith('dodo:season:')) return seasonAction(next,key) ? next : g;
   if (key.startsWith('dodo:world:')) return worldAction(next, key) ? next : g;
   if (key.startsWith('dodo:cross:')) return recordCrossing(next, key) ? next : g;
   if (key.startsWith('dodo:m50:')) return mission50Action(next, key) ? next : g;

@@ -48,7 +48,13 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
     elapsed, muted, activeKey, toggleSound, stop, say, sync, warnings, conflict,
     line, open, restart, back, show, send,
   } = session;
-  const [season, setSeason] = useState<'tet' | 'winter' | 'regular'>('tet');
+  const [season, setSeason] = useState<'tet' | 'winter' | 'regular'>('regular');
+  const invited=useRef(false);
+  useEffect(()=>{
+    if(invited.current || !menu || sync.status==='loading' || conflict)return;
+    invited.current=true;
+    if(window.location.hash==='#bon-mua' && !g.report && !g.queue.length && !atCounter(g))open('seasons');
+  },[menu,sync.status,conflict,g,open]);
   useEffect(() => {
     try {
       const saved = localStorage.getItem('dodo:season');
@@ -104,7 +110,7 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
   }
 
   function renderWorld() {
-    if (!step && !visible.report && !atCounter(visible) && (view === 'map' || view === 'shopping:market')) {
+    if (!step && !visible.report && !atCounter(visible) && (view === 'map' || view === 'seasons' || view === 'shopping:market')) {
       return (
         <NewCityMap
           toggleAdmin={toggleAdmin}
@@ -119,6 +125,7 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
           setPin={setPin}
           key={'new-' + visible.at}
           initial={view === 'shopping:market' ? 'market' : undefined}
+          seasonsOpen={view==='seasons'}
           menu={back}
           toggle={toggle}
           close={(entering) => {

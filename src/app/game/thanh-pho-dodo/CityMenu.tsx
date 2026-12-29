@@ -22,7 +22,7 @@ type Props = {
   muted: boolean;
   toggle: () => void;
   warnings: ReactNode;
-  play: (view: '' | 'map') => void;
+  play: (view: '' | 'map' | 'seasons') => void;
   restart: () => void;
   enableAdmin?: () => void;
 };
@@ -138,6 +138,9 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
             <p>{weekday(g.day)} · {g.today.paid ? 'Đã tan ca' : schedule(g).label}</p>
           </div>
         </div>
+        {free && <button className={s.seasons} type="button" disabled={!ready} onClick={()=>play('seasons')}>
+          <i aria-hidden/> Bốn mùa · Chơi tự do
+        </button>}
         <button
           className={s.enter}
           type="button"
