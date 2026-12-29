@@ -35,6 +35,9 @@ export function calendar(day:number) {
   return {index,name:seasonNames[index],date,yearDay,festival:date%7===0};
 }
 
+// Every activity must end before midnight. The board disables what no longer fits.
+export const fitsToday=(g:Game,minutes:number)=>g.time+minutes<=1439;
+
 // A fresh date only clears daily limits. The collection and contacts persist.
 export type Seasons={
   day:number; shifts:number[]; experience:number[]; catches:number; bag:number[]; album:number[];
@@ -138,7 +141,7 @@ export function seasonAction(g:Game,key:string) {
   const state=seasons(g);
   const cal=calendar(g.day);
   function finish(message:string,minutes=0,xp=0,yuan=0) {
-    if(minutes && g.time+minutes>1439)return false;
+    if(minutes && !fitsToday(g,minutes))return false;
     addTime(g,minutes);
     if(yuan)receive(g,message,yuan*10);
     g.xp+=xp;g.today.xp+=xp;

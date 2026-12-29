@@ -7,7 +7,7 @@ import { spending } from '../life/payment';
 import { total } from '../life/wallet';
 import { friendship } from './cityLife';
 import { residentByKey, spritePosition } from './residents';
-import { calendar, festivals, fishing, fishNames, fishWords, incident, jobIds, localSite, locals, places,
+import { calendar, festivals, fishing, fishNames, fitsToday, fishWords, incident, jobIds, localSite, locals, places,
   seasonKey, seasons, shops, sizes, stockNames, ticket, type Gig } from './seasons';
 import { farmCare } from './farm';
 import { festivalPuzzle, festivalSolved, lights } from './festival';
@@ -98,7 +98,8 @@ function Lake({g,send,change}:Props){
   }
   return <>
     <div className={s.pond}><span className={s.ripple}/><Pixel id={12+f.type}/><b>{f.rare?'Nước động':'Nước lặng'} · {f.count}/4</b></div>
-    {f.count===4 || g.time>1424?<p>Đã hết lượt hôm nay. Mang cá tặng bạn hoặc bán tại siêu thị.</p>:<>
+    {f.count===4?<p>Đã hết lượt hôm nay. Mang cá tặng bạn hoặc bán tại siêu thị.</p>:
+      !fitsToday(g,15)?<p>Khuya rồi, cá đã ngủ. Mai quay lại nhé.</p>:<>
       <p>Kéo cần khi vạch trắng chạm vùng xanh lá. Mỗi lần câu thành công tốn 15 phút.</p>
       <div ref={bar} className={s.track}>
         <i style={{left:(f.center-f.tolerance)+'%',width:2*f.tolerance+'%'}}/>
@@ -233,11 +234,12 @@ export default function SeasonBoard(props:Props){
             <button key={at} onClick={()=>at===site?travel(site,'case'):setWrong('Chưa đúng địa điểm. Nghe lại hoặc xem nghĩa nhé.')}>{places[at]}</button>)}</div>
           {wrong && <p role="alert">{wrong}</p>}
         </>)}
-        {state.story<2 && near(site) && <button className={s.main} onClick={()=>doIt('case',site,'look')}>Tìm dấu vết tại {places[site]}</button>}
+        {state.story<3 && near(site) && !fitsToday(g,state.story<2?10:15) && <p role="status">Khuya quá rồi, không kịp làm tiếp trong hôm nay. Hãy về nhà nghỉ.</p>}
+        {state.story<2 && near(site) && <button className={s.main} disabled={!fitsToday(g,10)} onClick={()=>doIt('case',site,'look')}>Tìm dấu vết tại {places[site]}</button>}
         {state.story===2 && near(site) && <>
           <p>{event.end}</p>
-          <button onClick={()=>doIt('case',site,'pay')}>{event.paid} · +¥65</button>
-          <button onClick={()=>doIt('case',site,'help')}>{event.friend} · +15 thân thiết</button>
+          <button disabled={!fitsToday(g,15)} onClick={()=>doIt('case',site,'pay')}>{event.paid} · +¥65</button>
+          <button disabled={!fitsToday(g,15)} onClick={()=>doIt('case',site,'help')}>{event.friend} · +15 thân thiết</button>
         </>}
         {state.story>=3 && <p className={s.note}>✓ {event.end} Bạn đã chọn “{state.story===4?event.friend:event.paid}”. Hẹn ngày mai!</p>}
         <small>Đã khám phá {state.finales.filter(Boolean).length}/6 câu chuyện. Lựa chọn của bạn được lưu trong quan hệ với cư dân.</small>
@@ -249,13 +251,14 @@ export default function SeasonBoard(props:Props){
           const bond=friendship(g,person.id);
           const today=state.gifts[i]===g.day;
           const gift=state.bag[person.wish]>0;
+          const late=!fitsToday(g,gift?10:15);
           return <article key={person.id}>
             <div className={s.row}><Neighbor index={i}/><div><b>{person.name} · {bond.title} ♥ {bond.points}</b>
             <small>{places[at]} · {cal.yearDay===person.birthday?'Sinh nhật hôm nay!':'Sinh nhật ngày '+calendar(person.birthday).date+' mùa '+calendar(person.birthday).name}</small></div></div>
             <button className={s.voice} onClick={()=>say(word(person.text))}>♫ {word(person.text).text} · {fishNames[person.wish]}</button>
             <small>{state.gifts[i]?'Vẫn nhớ món quà ngày '+state.gifts[i]+' của bạn. ':''}{person.sites.map((key,j)=>['Sáng sớm','08h','12h','17h'][j]+' · '+places[key]).join(' → ')}</small>
-            <button disabled={today} onClick={()=>!gift?guide('park','lake'):near(at)?doIt('gift',at,i):travel(at,'friends')}>
-              {today?'Đã tặng hôm nay':!gift?'Đi câu cá':near(at)?'Tặng '+fishNames[person.wish]:'Tìm '+person.name}</button>
+            <button disabled={today||late} onClick={()=>!gift?guide('park','lake'):near(at)?doIt('gift',at,i):travel(at,'friends')}>
+              {today?'Đã tặng hôm nay':late?'Khuya rồi · Mai gặp nhé':!gift?'Đi câu cá':near(at)?'Tặng '+fishNames[person.wish]:'Tìm '+person.name}</button>
           </article>;
         })}
       </>}
@@ -265,7 +268,7 @@ export default function SeasonBoard(props:Props){
           <Pixel id={12+i}/><span>{name} × {state.bag[i]}<small>{fishWords[i]} · Từng câu {state.album[i]}</small></span>
         </button>)}</div>
         {state.bag.some(Boolean) && (near('market') ? fishNames.map((name,i)=>state.bag[i]>0 &&
-          <button key={name} onClick={()=>doIt('sell','market',i)}>Bán 1 {name.toLowerCase()} · ¥{15+i*5}</button>):
+          <button key={name} disabled={!fitsToday(g,5)} onClick={()=>doIt('sell','market',i)}>{fitsToday(g,5)?'Bán 1 '+name.toLowerCase()+' · ¥'+(15+i*5):'Khuya rồi · Mai bán '+name.toLowerCase()}</button>):
           <button onClick={()=>travel('market','bag')}>Bán cá tại siêu thị →</button>)}
         <button onClick={()=>guide('park','lake')}>Ra bờ hồ câu cá</button>
         <button onClick={()=>guide('home','home')}>Đồ trang trí và xe đạp</button>

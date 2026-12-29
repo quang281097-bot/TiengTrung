@@ -7,6 +7,8 @@ const verses=[
   ['月亮','照亮','了','小路'],
   ['奶奶','给我','做了','月饼'],
 ];
+// The time word may also follow the subject, so both orders are correct Chinese.
+const alsoRight=['我们今晚一起赏月。'];
 const translations=['Tối nay chúng mình cùng ngắm trăng.','Mèo con ngủ dưới gốc cây.',
   'Ánh trăng soi sáng con đường.','Bà làm bánh trung thu cho mình.'];
 const numbers=['零','一','二','三','四','五','六','七','八'];
@@ -42,7 +44,10 @@ export function festivalSolved(p:FestivalPuzzle,input:string){
   switch(p.kind){
     case 'flowers':return input===p.recipe;
     case 'fish':return /^[0-2]{3}$/.test(input) && Array.from(input,n=>+n+1).reduce((a,b)=>a+b)===p.weight;
-    case 'moon':return input.length===4 && Array.from(input,n=>p.tiles[+n]).join('')+'。'===p.zh;
+    case 'moon':{
+      const line=Array.from(input,n=>p.tiles[+n]).join('')+'。';
+      return input.length===4 && (line===p.zh || alsoRight.includes(line));
+    }
     case 'fire':return lights(p.start,input)===15;
   }
 }

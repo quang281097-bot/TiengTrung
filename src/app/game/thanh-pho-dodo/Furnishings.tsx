@@ -2,6 +2,12 @@ import { useCityLayout } from './CityMapProvider';
 import { appliances } from './household';
 import type { Game } from '../life/model';
 
+// Each entry is the top left of a 120 × 144 cell in house coordinates.
+const decorPositions = {
+  1: [[534, 467], [642, 557], [195, 754]],
+  2: [[496, 28], [330, 128], [593, 261]],
+} as const;
+
 // Decorative objects use the same 1536 × 1024 space as the house. Leave all floor hit targets intact.
 export function Furnishings({ g }: { g: Game }) {
   const layout = useCityLayout();
@@ -10,14 +16,15 @@ export function Furnishings({ g }: { g: Game }) {
     stroke="#67331a" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
     {g.dodoSeasons?.decor.slice(0,3).map((room,i)=>{
       if(room!==1 && room!==2)return null;
-      const [x,y]=(room===1?[[243,483],[218,665],[202,854]]:[[227,29],[351,196],[673,346]])[i];
-      const size=i===2?60:40;
-      return <svg key={i} x={x} y={y} width={size} height={size} viewBox={i*20+' 80 20 20'} overflow="hidden">
-        <image width="80" height="100" href="/game/seasons/items.png" style={{imageRendering:'pixelated'}}/>
+      const [baseX,y]=decorPositions[room][i];
+      const x=room===1 && i===0 && worn.includes('chair') ? 522 : baseX;
+      return <svg key={i} x={x} y={y} width="120" height="144" viewBox={i*120+' 0 120 144'} overflow="hidden">
+        <image width="360" height="144" href="/game/seasons/furnishings.png" style={{imageRendering:'pixelated'}}/>
       </svg>;
     })}
     {appliances.filter(item => worn.includes(item.key)).map(item =>
-      <g key={item.key} transform={'translate(' + item.x + ',' + item.y + ')'}>
+      <g key={item.key} transform={'translate(' +
+        (item.key==='vacuum' && g.dodoSeasons?.decor[2]===1 ? 356 : item.x) + ',' + item.y + ')'}>
         <rect x="-41" y="-45" width="82" height="72" rx="12" fill="#ffedcc" />
         <text fontSize="32" textAnchor="middle" stroke="none" y="-7">{item.icon}</text>
         <text fontSize="18" textAnchor="middle" stroke="none" fill="#59331f" y="16">{item.term.split('|')[0]}</text>

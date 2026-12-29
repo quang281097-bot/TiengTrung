@@ -343,8 +343,8 @@ export function House({
         </button>}
       </>}
     >
-      <header className={c.hud}>
-        <button type="button" className={c.profile} onClick={overview} aria-label="Xem các phòng">
+      <header className={c.hud + ' ' + h.houseHud}>
+        <button type="button" className={c.profile + ' ' + h.roomProfile} onClick={overview} aria-label="Xem các phòng">
           <i />
           <div>
             <b>
@@ -366,78 +366,80 @@ export function House({
         <button aria-label="Về menu" type="button" onClick={menu}>
           <Icon name="menu" />
         </button>
-        {(food.length > 0 || g.today.shopping) && (
-          <button type="button" className={h.delivery} onClick={() => navigate('fridge')}>
-            {food.length ? (
-              <>
-                <Product name={food[0]} />
-                <span>Túi đi chợ · {food.length} loại<small>Cất vào tủ lạnh</small></span>
-              </>
-            ) : (
-              <><Icon name="layers" size={17} /> Tủ lạnh</>
-            )}
-          </button>
-        )}
+        <div className={h.updates}>
+          {(food.length > 0 || g.today.shopping) && (
+            <button type="button" className={h.delivery} onClick={() => navigate('fridge')}>
+              {food.length ? (
+                <>
+                  <Product name={food[0]} />
+                  <span>Túi đi chợ · {food.length} loại<small>Cất vào tủ lạnh</small></span>
+                </>
+              ) : (
+                <><Icon name="layers" size={17} /> Tủ lạnh</>
+              )}
+            </button>
+          )}
+          {warnings}
+          {misplaced ? (
+            <button type="button" className={h.quest} onClick={tidy} aria-live="polite">
+              <b>Dọn nhà · {tidyIndex}/4</b> {nearItem ? 'Dọn ngay' : 'Đi tìm'} · {misplaced.name}
+            </button>
+          ) : run?.id === 2 ? (
+            <button type="button" className={h.quest} onClick={exit}><b>Nhà sạch rồi!</b> Ra phố hoàn tất NV 02</button>
+          ) : run?.id === 3 || run?.id === 4 ? (
+            <button type="button" className={h.quest} onClick={() => {
+              if (run.id === 4) return run.cooked ? exit() : navigate('activities');
+              if (run.stored || (run.planned && !run.paid)) return exit();
+              navigate(!run.inspected || run.paid ? 'fridge' : 'recipes');
+            }}>
+              <b>鸡蛋面 · Mì trứng</b>
+              {run.id === 4 ? run.cooked ? 'Ra phố hoàn tất NV 04' : 'Nấu trong bếp'
+                : run.stored ? 'Ra phố hoàn tất NV 03' : run.paid ? 'Cất nguyên liệu vào tủ lạnh'
+                : run.planned ? 'Ra phố đến siêu thị' : run.inspected ? 'Lập danh sách' : 'Kiểm tra tủ lạnh'}
+            </button>
+          ) : missingCat(g) ? (
+            <button type="button" className={h.quest} onClick={exit}><b>Mướp mất tích!</b> Ra phố · Mở điện thoại tìm Mướp</button>
+          ) : g.dodoWorld?.farm?.theft?.day === g.day && g.time < 660 ? (
+            <button type="button" className={h.quest} onClick={exit} aria-live="polite">
+              <b>Nông trại có trộm!</b> Ra phố · Về trại tìm manh mối
+            </button>
+          ) : hasCat(g) && (!g.today.catFed || !g.today.litterClean) ? (
+            <button type="button" className={h.quest} onClick={() => navigate('activities')}>
+              <b>Mướp · {foodLeft(g)} phần</b> {houseReminder(g)}
+            </button>
+          ) : findFridge ? (
+            <button type="button" className={h.quest} onClick={() => {
+              showMap({ point: homeRooms.kitchen, label: homeRooms.kitchen.phrase.vi });
+              if (!muted) say(word('菜放在哪儿？|Rau để ở đâu?'));
+            }}>
+              <b>Dodo · 1/3</b> Xem vị trí bếp · 菜放在哪儿？
+            </button>
+          ) : story && story.id === 1 && story.next?.target === 'cafe' ? (
+            <button type="button" className={h.quest} onClick={exit}>
+              <b>Dodo · 2/3</b> {atExit && idle ? 'Ra phố' : 'Xem vị trí cửa ra phố'}
+              <Icon name="arrow-right" size={15} />
+            </button>
+          ) : task && (task.status === 'active' || task.status === 'ready') ? (
+            <button type="button" className={h.quest}
+              onClick={() => {
+                if (task.status === 'ready') return exit();
+                const key = task.targets.find(t => !t.done)?.key;
+                const station = furniture.find(f => f.items.some(item => item.phrase.text === key));
+                const item = station?.items.find(i => i.phrase.text === key);
+                showMap(station && item ? itemPin({ station, item }) : undefined);
+              }}>
+              <b>Dodo · {task.found}/{task.targets.length}</b>
+              {task.status === 'ready' ? atExit && idle ? 'Ra phố nhận thưởng' : 'Xem vị trí cửa ra phố' :
+                task.targets.filter(t => !t.done).slice(0,3).map(t => <span lang="zh-CN" key={t.key}>{t.key}</span>)}
+              {task.targets.length-task.found>3 && <span>+{task.targets.length-task.found-3}</span>}
+            </button>
+          ) : (
+            <button type="button" className={h.quest} onClick={() => navigate('activities')}>
+              <b>Hôm nay</b> {houseReminder(g)}
+            </button>
+          )}
+        </div>
       </header>
-      {warnings && <div className={c.warnings}>{warnings}</div>}
-      {misplaced ? (
-        <button type="button" className={h.quest} onClick={tidy} aria-live="polite">
-          <b>Dọn nhà · {tidyIndex}/4</b> {nearItem ? 'Dọn ngay' : 'Đi tìm'} · {misplaced.name}
-        </button>
-      ) : run?.id === 2 ? (
-        <button type="button" className={h.quest} onClick={exit}><b>Nhà sạch rồi!</b> Ra phố hoàn tất NV 02</button>
-      ) : run?.id === 3 || run?.id === 4 ? (
-        <button type="button" className={h.quest} onClick={() => {
-          if (run.id === 4) return run.cooked ? exit() : navigate('activities');
-          if (run.stored || (run.planned && !run.paid)) return exit();
-          navigate(!run.inspected || run.paid ? 'fridge' : 'recipes');
-        }}>
-          <b>鸡蛋面 · Mì trứng</b>
-          {run.id === 4 ? run.cooked ? 'Ra phố hoàn tất NV 04' : 'Nấu trong bếp'
-            : run.stored ? 'Ra phố hoàn tất NV 03' : run.paid ? 'Cất nguyên liệu vào tủ lạnh'
-            : run.planned ? 'Ra phố đến siêu thị' : run.inspected ? 'Lập danh sách' : 'Kiểm tra tủ lạnh'}
-        </button>
-      ) : missingCat(g) ? (
-        <button type="button" className={h.quest} onClick={exit}><b>Mướp mất tích!</b> Ra phố · Mở điện thoại tìm Mướp</button>
-      ) : g.dodoWorld?.farm?.theft?.day === g.day && g.time < 660 ? (
-        <button type="button" className={h.quest} onClick={exit} aria-live="polite">
-          <b>Nông trại có trộm!</b> Ra phố · Về trại tìm manh mối
-        </button>
-      ) : hasCat(g) && (!g.today.catFed || !g.today.litterClean) ? (
-        <button type="button" className={h.quest} onClick={() => navigate('activities')}>
-          <b>Mướp · {foodLeft(g)} phần</b> {houseReminder(g)}
-        </button>
-      ) : findFridge ? (
-        <button type="button" className={h.quest} onClick={() => {
-          showMap({ point: homeRooms.kitchen, label: homeRooms.kitchen.phrase.vi });
-          if (!muted) say(word('菜放在哪儿？|Rau để ở đâu?'));
-        }}>
-          <b>Dodo · 1/3</b> Xem vị trí bếp · 菜放在哪儿？
-        </button>
-      ) : story && story.id === 1 && story.next?.target === 'cafe' ? (
-        <button type="button" className={h.quest} onClick={exit}>
-          <b>Dodo · 2/3</b> {atExit && idle ? 'Ra phố' : 'Xem vị trí cửa ra phố'}
-          <Icon name="arrow-right" size={15} />
-        </button>
-      ) : task && (task.status === 'active' || task.status === 'ready') ? (
-        <button type="button" className={h.quest}
-          onClick={() => {
-            if (task.status === 'ready') return exit();
-            const key = task.targets.find(t => !t.done)?.key;
-            const station = furniture.find(f => f.items.some(item => item.phrase.text === key));
-            const item = station?.items.find(i => i.phrase.text === key);
-            showMap(station && item ? itemPin({ station, item }) : undefined);
-          }}>
-          <b>Dodo · {task.found}/{task.targets.length}</b>
-          {task.status === 'ready' ? atExit && idle ? 'Ra phố nhận thưởng' : 'Xem vị trí cửa ra phố' :
-            task.targets.filter(t => !t.done).slice(0,3).map(t => <span lang="zh-CN" key={t.key}>{t.key}</span>)}
-          {task.targets.length-task.found>3 && <span>+{task.targets.length-task.found-3}</span>}
-        </button>
-      ) : (
-        <button type="button" className={h.quest} onClick={() => navigate('activities')}>
-          <b>Hôm nay</b> {houseReminder(g)}
-        </button>
-      )}
       {shown ? (
         <ItemCard
           g={g}

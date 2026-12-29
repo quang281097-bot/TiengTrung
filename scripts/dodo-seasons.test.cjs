@@ -223,6 +223,40 @@ test('Each of the 16 fairs has a playable challenge and pays once after a story 
   }
 });
 
+test('The moon festival accepts every natural word order and nothing else', () => {
+  const right = [['今晚我们一起赏月。', '我们今晚一起赏月。'], ['小猫在树下睡觉。'], ['月亮照亮了小路。'], ['奶奶给我做了月饼。']];
+  right.forEach((lines, week) => {
+    const p = festivalPuzzle(63 + week * 7);
+    const found = [];
+    for (let n = 0; n < 256; n++) {
+      const input = n.toString(4).padStart(4, '0');
+      if (festivalSolved(p, input)) found.push(Array.from(input, i => p.tiles[+i]).join('') + '。');
+    }
+    assert.deepEqual(found.sort(), lines.sort());
+  });
+});
+
+test('The board and the rules agree on what still fits before midnight', () => {
+  const { fitsToday } = require(root + 'seasons');
+  const base = { ...seasons(player().g), story: 2, bag: [1, 1, 1, 1] };
+  for (let time = 1405; time <= 1439; time++) {
+    const p = player({ time, dodoSeasons: base });
+    const at = incident(p.g).sites[2];
+    for (const [minutes, action, site, value] of [[5, 'sell', 'market', 0], [10, 'gift', localSite(p.g, 1), 1],
+      [15, 'case', at, 'pay'], [15, 'catch', 'park', fishing(p.g).center]]) {
+      const next = playCity(p.g, p.g.rev, seasonKey(p.g, action, site, value));
+      assert.equal(next !== p.g, fitsToday(p.g, minutes), action + ' at ' + time);
+    }
+  }
+});
+
+test('The house uses three detailed 120 by 144 cells separate from shop icons', () => {
+  const png=fs.readFileSync(path.join(__dirname,'../public/game/seasons/furnishings.png'));
+  assert.equal(png.readUInt32BE(16),3*120);
+  assert.equal(png.readUInt32BE(20),144);
+  assert.equal(png[25],6,'transparent RGBA sprites');
+});
+
 test('The festival sheet has 4 seasons, 4 street scenes and 4 flower colors', () => {
   const png=fs.readFileSync(path.join(__dirname,'../public/game/seasons/fair.png'));
   assert.equal(png.readUInt32BE(16),80);
