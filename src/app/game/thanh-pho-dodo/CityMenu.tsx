@@ -5,10 +5,13 @@ import { MusicControl } from '../MusicControl';
 import { atCounter, schedule, weekday } from '../life/career';
 import { clock, level, levelXP, money, type Game } from '../life/model';
 import type { SyncState } from '../life/progress';
+import { HeroSprite } from '../life/Sprites';
 import { place } from '../life/travel';
 import { total } from '../life/wallet';
 import { Snowfall } from './Snowfall';
 import { TetFestive } from './TetFestive';
+import { missionNow } from './MissionTalk';
+import { nextMission50 } from './missions50';
 import { Dodo } from './Dodo';
 import s from '../Games.module.css';
 
@@ -36,7 +39,10 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
   const ready = sync.status !== 'loading';
   const home = g.at === 'home';
   const arrival = free && home && g.day === 1 && g.dodoMissions50?.completed.length === 0;
-  const morningAtHome = free && home && !arrival && g.time < 660 && !g.today.breakfast;
+  // The first missions wait on the street, except for housework already begun.
+  const learning = !!g.dodoMissions50 && g.dodoMissions50.completed.length < 5;
+  const chore = learning && g.dodoMissions50?.active ? missionNow(g, nextMission50(g)!) : undefined;
+  const indoors = free && home && (learning ? !!chore?.inside && chore.step?.at === 'home' : g.time < 660 && !g.today.breakfast);
   const lv = level(g);
   const next = levelXP(g, lv + 1);
   const status = {
@@ -138,33 +144,25 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
             <p>{weekday(g.day)} · {g.today.paid ? 'Đã tan ca' : schedule(g).label}</p>
           </div>
         </div>
-        {free && <button className={s.seasons} type="button" disabled={!ready} onClick={()=>play('seasons')}>
-          <i aria-hidden/> Bốn mùa · Chơi tự do
-        </button>}
         <button
           className={s.enter}
           type="button"
           disabled={!ready}
-          onClick={() => play(free && home && !morningAtHome ? 'map' : '')}
+          onClick={() => play(free && home && !indoors ? 'map' : '')}
         >
-          <Icon name="play" size={19} />
-          {arrival ? 'Khám phá phố cùng Mướp' : morningAtHome ? 'Bắt đầu ngày mới' : free && home ? 'Vào thành phố' : g.report ? 'Tổng kết ngày' : 'Tiếp tục · ' + place(g.at).vi}
+          <Icon name="play" size={26} />
+          <span>
+            <b>Chơi</b>
+            <small>{arrival ? 'Bà Lâm đang đợi bạn ngoài phố' : indoors && !learning ? 'Bắt đầu ngày mới' : free && home && !indoors ? 'Ra phố' : g.report ? 'Tổng kết ngày' : 'Tiếp tục · ' + place(g.at).vi}</small>
+          </span>
         </button>
-        {free && (
-          <button
-            className={s.second}
-            type="button"
-            disabled={!ready}
-            onClick={() => play(home && !morningAtHome ? '' : 'map')}
-          >
-            <Icon name={home ? 'home' : 'target'} size={18} />
-            {morningAtHome ? 'Vào thành phố' : home ? 'Vào nhà' : 'Dạo phố'}
-          </button>
-        )}
+        {free && <button className={s.second + ' ' + s.free} type="button" disabled={!ready} onClick={() => play('seasons')}>
+          Chơi tự do
+        </button>}
         {status && !sync.localError && <small role="status">{status}</small>}
         <div className={s.notice}>{warnings}</div>
       </section>
-      <div className={s.girl} aria-hidden />
+      <div className={s.girl} aria-hidden><HeroSprite row={2} /></div>
     </main>
   );
 }

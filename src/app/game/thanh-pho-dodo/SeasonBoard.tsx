@@ -10,6 +10,8 @@ import { residentByKey, spritePosition } from './residents';
 import { calendar, festivals, fishing, fishNames, fitsToday, fishWords, incident, jobIds, localSite, locals, places,
   seasonKey, seasons, shops, sizes, stockNames, ticket, type Gig } from './seasons';
 import { farmCare } from './farm';
+import type { WorldTab } from './OpenCityPanel';
+import { ideas } from './today';
 import { festivalPuzzle, festivalSolved, lights } from './festival';
 import s from './SeasonBoard.module.css';
 
@@ -17,14 +19,15 @@ export type SeasonPage='today'|'journal'|'friends'|'bag'|'lake'|'home'|'case'|'f
 type Props={
   g:Game; page:SeasonPage; change:(p:SeasonPage)=>void; near:(site:string)=>boolean;
   travel:(site:string,p:SeasonPage)=>void; farm:()=>void; close:()=>void; send:(key:string)=>void;
-  muted:boolean; say:(p:Phrase)=>void; sleep:()=>void;
+  muted:boolean; say:(p:Phrase)=>void; sleep:()=>void; world:(tab:WorldTab)=>void;
 };
 export function Pixel({id}:{id:number}){
   return <i className={s.item} aria-hidden style={{backgroundPosition:(id%4)*100/3+'% '+Math.floor(id/4)*25+'%'}}/>;
 }
-function Neighbor({index}:{index:number}){
-  return <i className={s.avatar} aria-hidden style={{backgroundPosition:spritePosition(residentByKey.get(locals[index].id)!.tile)}}/>;
+function Face({id}:{id:string}){
+  return <i className={s.avatar} aria-hidden style={{backgroundPosition:spritePosition(residentByKey.get(id)!.tile)}}/>;
 }
+const Neighbor=({index}:{index:number})=><Face id={locals[index].id}/>;
 function Request({line,g,say,muted}:Pick<Props,'g'|'say'|'muted'> & {line:Phrase}){
   const [hint,setHint]=useState(false);
   const support=seasons(g).assisted;
@@ -158,7 +161,7 @@ function FestivalGame({g,say,send,muted}:Props){
 }
 
 export default function SeasonBoard(props:Props){
-  const {g,page,change,near,travel,farm,close,send,say,sleep}=props;
+  const {g,page,change,near,travel,farm,close,send,say,sleep,world}=props;
   const modal=useRef<HTMLDialogElement>(null);
   const previous=useRef({page,rev:g.rev});
   const [notice,setNotice]=useState<SeasonPage>();
@@ -195,31 +198,35 @@ export default function SeasonBoard(props:Props){
   const eventPage=page==='journal'||page==='case';
   const entries:[SeasonPage,string][]=[['today','Hôm nay'],['journal','Chuyện phố'],['friends','Bạn bè'],['bag','Giỏ đồ']];
   const care=farmCare(g);
-  return <dialog ref={modal} className={s.panel} onCancel={close} aria-label="Bốn mùa DoDo" data-season={cal.index}>
+  return <dialog ref={modal} className={s.panel} onCancel={close} aria-label="Hôm nay ở phố DoDo" data-season={cal.index}>
     <header><i aria-hidden className={s.emblem} style={{backgroundPosition:cal.index*100/3+'% 0%'}}/><div><small>NGÀY {g.day} · {clock(g.time)} · {money(total(g.wallet))}</small>
       <h2>Mùa {cal.name} · {cal.date}/28</h2></div>
-      <button onClick={close} aria-label="Đóng Bốn mùa">×</button></header>
+      <button onClick={close} aria-label="Đóng bảng Hôm nay">×</button></header>
     <nav>{entries.map(([id,label])=><button key={id} aria-pressed={id===page || id==='journal' && eventPage} onClick={()=>change(id)}>{label}</button>)}</nav>
     <section>
       {notice===page && state.message && <div className={s.notice} role="status" key={g.rev}>{state.message}</div>}
       {page==='today' && <>
-        <button className={s.letter} onClick={()=>change('journal')}>
-          <Neighbor index={locals.findIndex(p=>p.id===event.person)}/>
-          <span><small>{state.story>=3?'Đã khép lại':state.story?'Tin mới · '+state.story+'/2 dấu vết':'Lời nhắn sáng nay'}</small>
-          <strong>{event.title} →</strong></span>
-        </button>
-        <div className={s.caption}><b>Việc làm tự do</b><small>Chạm để đi tới nơi</small></div>
-        <div className={s.grid}>{jobIds.map((job,i)=><button key={job} onClick={()=>guide(job,job)}>
-          <Pixel id={[0,4,8][i]}/><span>{places[job]}<small>{state.shifts[i]}/3 đơn · Bậc {ticket(g,job).level+1}</small></span>
+        <h3>Gợi ý cho hôm nay</h3>
+        {ideas(g).map(idea=><button className={s.letter} key={idea.id} onClick={()=>
+          idea.world?world(idea.world):!idea.page?farm():idea.at?guide(idea.at,idea.page):change(idea.page)}>
+          {idea.face?<Face id={idea.face}/>:<Pixel id={idea.icon??0}/>}
+          <span><strong>{idea.title}</strong><small>{idea.note}</small></span>
+          <b aria-hidden>→</b>
         </button>)}
-        <button onClick={farm}><Pixel id={7}/><span>Nông trại<small>{g.dodoWorld?.farm?.theft?'Có trộm!':care.urgent?'Cần cứu ngay':'Trồng cây, nuôi cá'}</small></span></button>
-        <button onClick={()=>guide('park','lake')}><Pixel id={12}/><span>Câu cá<small>{state.catches}/4 hôm nay</small></span></button>
-        <button onClick={()=>guide('home','home')}><Pixel id={18}/><span>Nhà số 18<small>Trang trí · Nghỉ</small></span></button></div>
-        {state.review>0 && <button onClick={()=>guide(jobIds[state.review-1],jobIds[state.review-1])}>Ôn lại đơn còn nhầm tại {places[jobIds[state.review-1]]}</button>}
-        <button className={s.row} onClick={()=>cal.festival && !medal && ready?guide('plaza','festival'):change('festival')}>
-          <Pixel id={16}/><span>{festivals[cal.index]}<small>{medal?'Đã nhận huy hiệu':cal.festival?'Hôm nay ở quảng trường':'Còn '+(7-cal.date%7)+' ngày đến hội'}</small></span>
-        </button>
-        <small>Chơi bất kỳ nghề nào, không cần xin việc. Thời gian và tiền dùng chung với Hành trình 50 cấp.</small>
+        <details className={s.all}>
+          <summary>Tất cả việc trong phố</summary>
+          <div className={s.grid}>{jobIds.map((job,i)=><button key={job} onClick={()=>guide(job,job)}>
+            <Pixel id={[0,4,8][i]}/><span>{places[job]}<small>{state.shifts[i]}/3 đơn · Bậc {ticket(g,job).level+1}</small></span>
+          </button>)}
+          <button onClick={farm}><Pixel id={7}/><span>Nông trại<small>{g.dodoWorld?.farm?.theft?'Có trộm!':care.urgent?'Cần cứu ngay':'Trồng cây, nuôi cá'}</small></span></button>
+          <button onClick={()=>guide('park','lake')}><Pixel id={12}/><span>Câu cá<small>{state.catches}/4 hôm nay</small></span></button>
+          <button onClick={()=>guide('home','home')}><Pixel id={18}/><span>Nhà số 18<small>Trang trí · Nghỉ</small></span></button>
+          <button onClick={()=>cal.festival && !medal && ready?guide('plaza','festival'):change('festival')}>
+            <Pixel id={16}/><span>{festivals[cal.index]}<small>{medal?'Đã nhận huy hiệu':cal.festival?'Hôm nay ở quảng trường':'Còn '+(7-cal.date%7)+' ngày đến hội'}</small></span>
+          </button>
+          <button onClick={()=>world('square')}><Pixel id={17}/><span>Phố tự do<small>Ba chuyến giúp phố · Bưu thiếp</small></span></button></div>
+          <small>Làm việc nào trước cũng được. Thời gian và tiền dùng chung với Hành trình 50 cấp.</small>
+        </details>
       </>}
       {work && (near(work)?<Counter {...props} job={work} key={work+state.shifts[jobIds.indexOf(work)]}/>:<button onClick={()=>travel(work,work)}>Đi tới {places[work]}</button>)}
       {page==='lake' && (near('park')?<Lake key={state.catches} {...props}/>:<button onClick={()=>travel('park','lake')}>Ra hồ câu</button>)}

@@ -33,8 +33,9 @@ function beside(target: Point, gap: number): CatState {
 }
 
 export function PixelCat({ target, house = false }: { target: Point; house?: boolean }) {
-  const size = house ? 80 : 36;
-  const gap = house ? 80 : 38;
+  // Keep Mướp roughly a third of Tiểu Tuyết's height at each map scale.
+  const size = house ? 68 : 20;
+  const gap = house ? 72 : 28;
   const [cat, setCat] = useState(() => beside(target, gap));
   const current = useRef(cat);
   const goal = useRef(target);

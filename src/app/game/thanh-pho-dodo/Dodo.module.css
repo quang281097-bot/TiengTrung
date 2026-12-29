@@ -1,26 +1,52 @@
+/* The whole round portrait turns. Turning only the image would let its neighbour on the sheet show. */
 .owl {
   display: block;
   width: 100%;
   height: auto;
   overflow: hidden;
-}
-.owl:not([data-pose='map']) {
   border-radius: 50%;
   background: #fff0d9;
+  animation: nod 3.6s ease-in-out infinite;
 }
-.owl[data-winter='true']:not([data-pose='map']) {
+.owl[data-winter='true'] {
   outline: 2px solid #c5f6ff;
 }
-.owl[data-pose='map'] {
-  position: relative;
-  height: 100%;
-  animation: hop 4.2s steps(5) infinite;
+.owl[data-pose='happy'] { animation: cheer 1.1s ease-in-out infinite; }
+.owl[data-pose='curious'] { animation-name: wonder; }
+@keyframes nod {
+  0%, 100% { rotate: -2.5deg; }
+  50% { rotate: 3deg; }
 }
-/* Offset inside the scaled street so the sprite is painted at the map's zoom. */
-@keyframes hop {
-  0%, 60%, 84%, 100% { top: 0; }
-  72% { top: -5px; }
-  92% { top: -2px; }
+@keyframes cheer {
+  0%, 100% { rotate: -4deg; }
+  50% { rotate: 4deg; }
+}
+@keyframes wonder {
+  0%, 20%, 100% { rotate: 0deg; }
+  45%, 80% { rotate: 8deg; }
+}
+.street {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+/* Each 100 x 104 cell leaves room for wings and jumps, so it overflows the box Dodo stands in. */
+.sprite {
+  position: absolute;
+  left: 50%;
+  bottom: -3.6%;
+  height: 126%;
+  aspect-ratio: 100 / 104;
+  translate: -50% 0;
+  pointer-events: none;
+  background: no-repeat 0 0 / 1200% 800%;
+  animation: strip 2.6s steps(12) infinite;
+}
+/* One step past the last column, so every column gets an equal share. */
+@keyframes strip {
+  from { background-position-x: 0; }
+  to { background-position-x: 109.0909%; }
 }
 button.giver {
   position: absolute;
@@ -41,7 +67,7 @@ button.giver {
   background: #8c431961;
   border: 1px solid #fff9ad;
 }
-.giver:hover .owl { filter: drop-shadow(0 0 3px #ffde5a); }
+.giver:hover .street { filter: drop-shadow(0 0 3px #ffde5a); }
 .label {
   position: absolute;
   left: 50%;
@@ -335,5 +361,5 @@ button.tracker.tracker {
   button.tracker.tracker { max-width: 59vw; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .owl[data-pose='map'] { animation: none; }
+  .owl, .owl[data-pose='happy'], .sprite { animation: none; }
 }

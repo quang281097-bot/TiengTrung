@@ -12,6 +12,7 @@ import { streetStories } from './streetStories';
 import { deliveries, favors, incidents, secrets } from './neighborhood';
 import { itinerary, type Adventure, type Condition } from './adventures';
 import { recallKey } from '../life/recall';
+import { sentenceMatches } from './wordOrder';
 
 export const directory = { story: streetStories, favor: favors, daily: deliveries, event: incidents, secret: secrets };
 export const catalog = new Map(Object.values(directory).flat().map(job => [job.id, job]));
@@ -61,15 +62,21 @@ export function invitation(g: Game, person: string) {
   return { at: 'opera', line: word('我留了两张戏票。一起去吧！|Mình để dành hai vé xem hát. Cùng đi nhé!') };
 }
 
+// Mission commands use the 6144 × 6144 city grid. The south crossing gives
+// the stairs their own checkpoint, independent of the park and its residents.
+const farmSteps = { x: 3072, y: 6028 };
+
 export function location(at: string) {
   const resident = townVisitors.get(at) ?? residentByKey.get(at);
   if (resident) return { point: meetingSpot(resident), name: resident.name };
   if (at === 'plaza') return { point: plaza, name: word('广场|Quảng trường') };
+  if (at === 'farm') return { point: farmSteps, name: word('农场|Nông trại') };
   const seller = shopkeeper.get(at);
   if (seller) return { point: meetingSpot(seller), name: word(venues[at].name + ' · ' + seller.name.vi) };
   return { point: doors[at], name: venues[at] ? word(venues[at].name) : place(at) };
 }
 export function reached(at: string, p: Point) {
+  if (at === 'farm') return cityArea.onPath(p) && distance(farmSteps, p) <= 60;
   // A player can approach the person from either side. Keep the full doorway
   // usable too, including the sidewalk reached by walking east from home.
   const person = personAt(at);
@@ -291,7 +298,7 @@ export function lifeAction(g: Game, key: string) {
     || new Set(picks).size !== picks.length || picks.some((n, i) => !Number.isInteger(n) || String(n) !== parts[i]
       || n < 0 || n >= scene.answers.length)) return false;
   const solved = custom ? input === scene.answers[0]
-    : scene.mode === 'choose' || picks.every((n, i) => scene.answers[n] === scene.answers[i]);
+    : scene.mode === 'choose' || (scene.mode === 'arrange' ? sentenceMatches(scene.answers, picks) : scene.answers[picks[0]] === scene.answers[0]);
   if (!solved) {
     run.wrong++;
     run.retry = true;

@@ -6,7 +6,7 @@ export type Trade = Exclude<Career,'cafe'>;
 export const professions = {
   cafe:{name:'Quán cà phê',zh:'咖啡店',site:'cafe',mentor:'1388',intro:'Học thực đơn, phục vụ khách theo ca rồi mở quán cùng bà Lâm.'},
   market:{name:'Siêu thị',zh:'超市',site:'market',mentor:'633',intro:'Cùng Tiểu Châu soạn hàng, kiểm kho, thu ngân và nhận đơn cho cả phố.'},
-  farm:{name:'Nông trại',zh:'农场',site:'park',mentor:'606',intro:'Theo Tiểu Mẫn trồng rau, thả cá, chăn nuôi và bán nông sản theo mùa.'},
+  farm:{name:'Nông trại',zh:'农场',site:'farm',mentor:'606',intro:'Theo Tiểu Mẫn trồng rau, thả cá, chăn nuôi và bán nông sản theo mùa.'},
   fashion:{name:'Tiệm quần áo',zh:'服装店',site:'fashion',mentor:'1917',intro:'Cùng dì Hứa chọn màu, tìm đúng cỡ, đổi đồ và chuẩn bị bộ sưu tập.'},
 } as const;
 export function tradeOf(g:Game):Trade|undefined {

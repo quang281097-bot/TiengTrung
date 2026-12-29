@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
-import { distance, mapSize, type WalkArea, type Point } from './walkMap';
+import { mapSize, type WalkArea, type Point } from './walkMap';
 
 const zero = { x: 0, y: 0 };
 const keys: Record<string, Point> = {
@@ -11,15 +11,14 @@ const keys: Record<string, Point> = {
 const aliases: Record<string, string> = { w: 'arrowup', s: 'arrowdown', a: 'arrowleft', d: 'arrowright' };
 const velocity = 172; // Map pixels per second.
 
-export function useMapWalk(start: Point, paused: boolean, area: WalkArea, stopAtRed?: (from: Point, to: Point) => boolean) {
-  const { routeTo, slide } = area;
+export function useMapWalk(start: Point, paused: boolean, area: WalkArea) {
+  const { slide } = area;
   const [pose, setPose] = useState({
     p: start,
     row: 2,
     flip: false,
     walking: false,
     stick: zero,
-    route: [] as Point[],
   });
   const input = useRef({
     pose,
@@ -33,7 +32,7 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea, stopAt
     c.held.clear();
     c.pointer = -1;
     c.stick = zero;
-    c.pose = { ...c.pose, stick: zero, walking: false, route: [] };
+    c.pose = { ...c.pose, stick: zero, walking: false };
     setPose(c.pose);
   }, []);
   useEffect(() => {
@@ -46,15 +45,11 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea, stopAt
       last = 0;
     function advance(now: number) {
       raf = 0;
-      const goal = c.pose.route.at(-1);
-      const outside = area.bounds.width > mapSize.width;
-      const gapToEnd = goal && outside ? distance(c.pose.p, goal) : 0;
-      // Long trips accelerate, then slow down for the last few steps.
-      const pace = outside ? Math.min(3.8, 1.35 + gapToEnd / 620) : 1;
+      const pace = area.bounds.width > mapSize.width ? 1.35 : 1;
       let remaining = Math.min(0.06, Math.max(0, (now - last) / 1000)) * velocity * pace;
       last = now;
       const prev = c.pose;
-      let { p, route } = prev;
+      let { p } = prev;
       let { x, y } = c.stick;
       for (const k of c.held) {
         x += keys[k].x;
@@ -62,18 +57,9 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea, stopAt
       }
       const len = Math.max(1, Math.hypot(x, y));
       const stick = { x: x / len, y: y / len };
-      while (remaining > 0 && (route.length || x || y)) {
-        const goal = route[0];
-        const gap = goal ? distance(p, goal) : Infinity;
-        const step = Math.min(3, remaining, gap);
-        const q = goal
-          ? gap <= step
-            ? goal
-            : { x: p.x + ((goal.x - p.x) * step) / gap, y: p.y + ((goal.y - p.y) * step) / gap }
-          : slide(p, step * stick.x, step * stick.y);
-        if (goal && stopAtRed?.(p, q)) break;
-        if (q === goal) route = route.slice(1);
-        p = q;
+      while (remaining > 0 && (x || y)) {
+        const step = Math.min(3, remaining);
+        p = slide(p, step * stick.x, step * stick.y);
         remaining -= step;
       }
       const dx = p.x - prev.p.x,
@@ -82,13 +68,11 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea, stopAt
       if (
         walking ||
         prev.walking ||
-        prev.route !== route ||
         prev.stick.x !== stick.x ||
         prev.stick.y !== stick.y
       ) {
         c.pose = {
           p,
-          route,
           walking,
           stick,
           row: !walking ? prev.row : Math.abs(dx) > Math.abs(dy) ? 1 : dy > 0 ? 2 : 0,
@@ -96,7 +80,7 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea, stopAt
         };
         setPose(c.pose);
       }
-      if (x || y || route.length || walking) raf = requestAnimationFrame(advance);
+      if (x || y || walking) raf = requestAnimationFrame(advance);
     }
     c.wake = (tap = false) => {
       if (raf && !tap) return;
@@ -124,7 +108,6 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea, stopAt
         return;
       e.preventDefault();
       if (e.repeat || c.held.has(k)) return;
-      c.pose = { ...c.pose, route: [] };
       c.stick = zero;
       c.pointer = -1;
       c.held.add(k);
@@ -144,17 +127,7 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea, stopAt
       window.removeEventListener('blur', stop);
       document.removeEventListener('visibilitychange', stop);
     };
-  }, [paused, stop, slide, area, stopAtRed]);
-  const go = useCallback(
-    (point: Point) => {
-      const c = input.current;
-      stop();
-      c.pose = { ...c.pose, route: routeTo(c.pose.p, point) };
-      setPose(c.pose);
-      c.wake();
-    },
-    [stop, routeTo],
-  );
+  }, [paused, stop, slide, area]);
   function stick(e: PointerEvent<HTMLDivElement>) {
     const c = input.current;
     if (e.pointerId !== c.pointer) return;
@@ -175,7 +148,6 @@ export function useMapWalk(start: Point, paused: boolean, area: WalkArea, stopAt
     ...pose,
     bounds: area.bounds,
     stop,
-    go,
     pad: {
       onPointerDown(e: PointerEvent<HTMLDivElement>) {
         if (!e.isPrimary || e.button !== 0 || paused) return;

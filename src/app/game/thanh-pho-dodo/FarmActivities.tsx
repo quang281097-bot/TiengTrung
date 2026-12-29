@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { money, word, type Game } from '../life/model';
+import { clock, money, wakeTime, word, type Game } from '../life/model';
 import { spending } from '../life/payment';
 import { buyProblem, cellsOf, farmBasket, fieldView, livestockBudget, pens, penView, plotView, plots, produce, seeds, shop,
   type Cell, type Plot, type Seed, type Supply } from './farm';
@@ -16,6 +16,19 @@ type Props = {
   travel: Travel;
 };
 const plant = (key: Seed) => key==='rice' ? '水稻|Lúa' : produce[key].name;
+
+function timeLeft(minutes: number) {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return [hours && hours+' giờ', rest && rest+' phút'].filter(Boolean).join(' ');
+}
+
+function harvestHint(g: Game, minutes: number) {
+  const target = g.time + minutes;
+  if (target < 1440) return 'Có thể thu lúc '+clock(target)+' hôm nay.';
+  if (target <= 1440 + wakeTime) return 'Cây chín qua đêm. Thu khi thức dậy lúc '+clock(wakeTime)+' ngày mai.';
+  return 'Dự kiến chín lúc '+clock(target-1440)+' ngày mai nếu đất đủ ẩm từ lúc thức dậy.';
+}
 
 function Sprite({id}:{id:number}) {
   return <i aria-hidden className={s.preview}
@@ -38,11 +51,11 @@ export function FarmGrid({g,plot,cell,action,act,travel}:Props & {plot:Plot;cell
       {cellsOf(plot).map((key,i)=>{
         const f=fieldView(g,key);
         const info=f ? word(plant(f.seed)).vi+' · '+(f.dead?'Đã chết':f.ready?'Đã chín':f.watered?'Đã tưới':f.missed?'Đang héo':'Có thể tưới') : 'Đất trống';
-        return <button type="button" key={key} aria-label={'Ô '+(i+1)+' · '+info+(f?.hours?' · còn khoảng '+f.hours+' giờ':'')}
+        return <button type="button" key={key} aria-label={'Ô '+(i+1)+' · '+info+(f?.minutes?' · còn '+timeLeft(f.minutes):'')}
           data-watered={f?.watered} data-dry={!!f?.missed} data-dead={f?.dead} aria-pressed={selected===key} onClick={()=>select(key)}>
           <b>{i+1}</b>
           {f ? <Sprite id={shop[f.seed].sprite-2+f.stage}/> : <span>+</span>}
-          {f?.dead ? <em>×</em> : f && <time data-dry={!f.watered} data-ripe={f.ready}>{f.ready?'✓':f.hours+'h'}</time>}
+          {f?.dead ? <em>×</em> : f && <time data-dry={!f.watered} data-ripe={f.ready}>{f.timer}</time>}
         </button>;
       })}
     </div>
@@ -51,7 +64,7 @@ export function FarmGrid({g,plot,cell,action,act,travel}:Props & {plot:Plot;cell
       {owned.length>0 && <div className={s.seedChoices}>{owned.map(k=>
         <button type="button" className={s.main} key={k}
           onClick={()=>act('sow',selected,'Đã gieo 1 hạt vào ô '+pos+' · Còn '+((bag?.[k]??0)-1)+' hạt',k)}>
-          Gieo {word(plant(k)).vi.toLowerCase()} · ×{bag?.[k]}
+          Gieo {word(plant(k)).vi.toLowerCase()} · {produce[k].hours} giờ · ×{bag?.[k]}
         </button>)}</div>}
       {!owned.length && <small>Túi đã hết hạt. Đến quầy giống, mua hạt rồi quay lại chọn ô.</small>}
       <button type="button" onClick={()=>travel('barn','seeds')}>Đi mua hạt giống</button>
@@ -59,9 +72,8 @@ export function FarmGrid({g,plot,cell,action,act,travel}:Props & {plot:Plot;cell
       <strong className={s.alert}>Cây đã chết vì thiếu nước 3 ngày liên tiếp.</strong>
       <button type="button" onClick={()=>act('clear',selected,'Đã dọn ô '+pos+'. Bạn có thể gieo hạt mới.')}>Dọn cây chết · Ô {pos}</button>
     </> : <>
-      <strong>{word(plant(field.seed)).vi} · {field.ready ? 'Đã chín' :
-        'Còn '+Math.floor(minutes/60)+' giờ '+minutes%60+' phút'}</strong>
-      {!field.ready && <small>Dự kiến thu lúc 06:30 ngày {g.day+field.left} nếu tưới đủ mỗi ngày. Dấu ! báo đất khô.</small>}
+      <strong>{word(plant(field.seed)).vi} · {field.ready ? 'Đã chín' : 'Còn '+timeLeft(minutes)}</strong>
+      {!field.ready && <small>{field.watered ? harvestHint(g,minutes) : 'Đất khô. Tưới nước để cây lớn theo giờ trong game.'}</small>}
       {!!field.missed && <p className={s.alert}>{field.missed===2 ? 'Cây sắp chết! Hãy tưới ngay hoặc thu hoạch nếu đã chín.' : 'Cây đang héo vì thiếu nước.'}</p>}
       {field.ready && <button className={s.main} type="button"
         onClick={()=>act('pick',selected,'Đã cất 1 '+word(produce[field.seed].name).vi.toLowerCase()+' vào kho · +5 XP')}>
@@ -115,7 +127,7 @@ export function FarmShop({g,act,travel,action,page}:Props & {page:FarmPage}) {
         return <div key={k}>
           <Sprite id={article.sprite}/>
           <div><b>{title}{k===requested && <span aria-hidden> ★</span>}</b>
-            <small>{seed ? (produce[seed].days-1)+' ngày · Túi '+n : pen && stops[pen].title}</small>
+            <small>{seed ? produce[seed].hours+' giờ · Túi '+n : pen && stops[pen].title}</small>
             {action(article.name)}
           </div>
           {pen && (n || farm?.[pen]) ?
@@ -130,7 +142,7 @@ export function FarmShop({g,act,travel,action,page}:Props & {page:FarmPage}) {
     </div>
     {isSeed && seeds.some(k=>farm?.bag?.[k]) && <button className={s.main} type="button"
       onClick={()=>travel(empty ?? 'a')}>{empty ? 'Đánh dấu luống '+(plots.indexOf(empty)+1) : 'Xem ruộng'}</button>}
-    <small>{isSeed ? 'Một hạt cho một ô. Tưới mỗi ngày để cây lớn. Mưa tự tưới. Thiếu nước 3 ngày liên tiếp, cây sẽ chết.' :
+    <small>{isSeed ? 'Mỗi ô gieo một hạt. Cây lớn theo giờ trong game khi đất đủ ẩm. Mưa tự tưới. Thiếu nước 3 ngày liên tiếp, cây sẽ chết.' :
       'Quầy giữ hộ đến khi bạn đưa về chuồng hoặc ao. Hãy cho ăn mỗi ngày. Vật nuôi sẽ chết sau 3 ngày liên tiếp bị bỏ đói.'}</small>
   </>;
 }
@@ -150,7 +162,10 @@ function nextTask(g: Game,id: FarmQuestId):{label:string;to?:WorkSpot;page?:Farm
     if (ripe) return {label:'Thu hoạch '+name+' ở '+stops[ripe.plot].title,to:ripe.plot};
     const dry=beds.find(v=>!v.field?.watered);
     if (dry) return {label:'Tưới '+name+' ở '+stops[dry.plot].title,to:dry.plot};
-    if (beds.length) return {label:word(plant(seed)).vi+' đang lớn. Mai quay lại chăm cây.'};
+    if (beds.length) {
+      const earliest = Math.min(...beds.map(b => b.field?.minutes ?? Infinity));
+      return {label:word(plant(seed)).vi+' đang lớn. '+harvestHint(g,earliest)};
+    }
     const free=plots.find(k=>plotView(g,k).count<9);
     if (!free) return {label:'Ruộng đã đầy. Thu hoạch hoặc dọn cây chết để có ô trống.'};
     if (farm?.bag?.[seed]) return {label:'Gieo '+name+' ở '+stops[free].title,to:free};
@@ -169,7 +184,7 @@ function nextTask(g: Game,id: FarmQuestId):{label:string;to?:WorkSpot;page?:Farm
     const free=plots.find(k=>plotView(g,k).count<9);
     if (free && seeds.some(k=>bag?.[k])) return {label:'Đến '+stops[free].title+' gieo hạt',to:free};
     if (!free || quest(g,id).targets.find(t=>t.key==='sow')?.done && plots.some(k=>plotView(g,k).count))
-      return {label:'Cây đang lớn. Ngủ qua ngày để kiểm tra lại.'};
+      return {label:'Cây đang lớn. Chọn ô đất để xem giờ thu hoạch.'};
     return {label:'Đi mua hạt giống',to:'barn',page:'seeds'};
   }
   const urgent=pens.find(k=>penView(g,k)?.missed===2);

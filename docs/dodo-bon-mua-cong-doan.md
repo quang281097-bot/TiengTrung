@@ -4,7 +4,7 @@
 
 ## Tổng hợp công đoạn
 
-**16 việc đã làm · 0 việc đang làm · 0 việc chưa làm · 1 việc tạm hoãn.** Mục 09 tạm hoãn theo yêu cầu của chủ game. Bản chơi đơn có trên Vercel Preview. Production chưa cập nhật.
+**19 việc đã làm · 1 việc đang làm · 0 việc chưa làm · 1 việc tạm hoãn.** Mục 09 tạm hoãn theo yêu cầu của chủ game. Bản chơi đơn có trên Vercel Preview. Các thay đổi ở mục 13 và 14 mới có trên máy phát triển.
 
 ### Đã làm
 
@@ -26,10 +26,13 @@
 | 08 | Cảnh trí pixel | Blender xuất 12 sprite trong `fair.png`. Biển trang trí đổi theo mùa tại năm địa điểm, không chặn thao tác hoặc thay đổi đường đi. Đã so sánh ở 360 và 1280 px. |
 | 10 | Kiểm tra chéo bản 5f82ac3 | Bản d4d59cc chấp nhận cả hai trật tự từ đúng ở câu ngày 63. |
 | 11 | Rà lỗi các công đoạn đã làm | Bản d4d59cc khóa thao tác không còn đủ thời gian trước nửa đêm và giải thích cho người chơi. |
+| 12 | Kiểm tra lại bản ac0e14e | Đã thử chơi, tải lại và đồng bộ tài khoản giữa hai trình duyệt. |
+| 13 | Dọn phố, sửa điều khiển và thời gian trồng cây | Bỏ phần trồng cây ven đường. Ghim chỉ đường để người chơi tự đi. Cà rốt chín sau 6 giờ trong game kể từ lúc tưới xong. |
+| 14 | Kiểm tra liên kết nhiệm vụ | Kiểm thử logic từ hồ sơ mới đến hết 50 nhiệm vụ ở từng nghề. Đã sửa lượt đi chợ đầu tiên. [Xem các mốc đã thử trên Chrome](../output/dodo-audit-29dec/kiem-tra-luong-nhiem-vu.md). |
 
 ### Đang làm
 
-Không có công đoạn nào đang thực hiện.
+**15 · Cách chơi dễ hiểu và chơi lâu không chán** — Claude nhận ngày 29/12/2026 theo yêu cầu của chủ game. Phạm vi, file và tiêu chí nằm ở [nhật ký mục 15](#15--cách-chơi-dễ-hiểu-và-chơi-lâu-không-chán-claude-29122026).
 
 ### Chưa làm
 
@@ -39,7 +42,11 @@ Không còn việc mở trong phạm vi hiện tại.
 
 **09 · Thử trên thiết bị thật** — Chủ game yêu cầu tạm dừng kiểm tra trên Android và iPhone. Giữ phiếu bên dưới để dùng khi mở lại mục này.
 
-**Ý tưởng chưa chốt** — Chơi chung bản đồ, giao dịch giữa người chơi, khu mỏ, hẹn hò và đặt đồ tự do trong nhà. Các ý tưởng này chưa tính vào tổng số việc.
+### Kế hoạch mở rộng
+
+**Chơi cùng bạn bè** — Đã có [kế hoạch multiplayer 2–4 người](dodo-ke-hoach-multiplayer.md). Phần này chưa triển khai và được theo dõi riêng với tiến độ bản chơi đơn.
+
+**Ý tưởng chưa chốt** — Giao dịch giữa người chơi, khu mỏ, hẹn hò và đặt đồ tự do trong nhà. Các ý tưởng này chưa tính vào tổng số việc.
 
 **Cách cập nhật sổ** — Mỗi mã chỉ nằm trong một nhóm. Khi hoàn thành, chuyển dòng sang **Đã làm**, ghi kết quả kiểm tra và commit nếu có, rồi cập nhật số lượng ở đầu bảng. Giữ [nhật ký nhận việc](#nhật-ký-nhận-việc) làm lịch sử từng phiên. Trạng thái hiện tại nằm ở phần tổng hợp này.
 
@@ -183,3 +190,27 @@ Chạy lại: `node --test scripts/dodo-seasons.test.cjs`
 - **Nội thất** — Đã xuất ảnh nền trong suốt bằng Blender 4.3.2. Thử đặt cả ba món vào phòng khách, sau đó đặt trong phòng ngủ trên hồ sơ mẫu. Đi bộ từ phòng khách lên phòng ngủ, kiểm tra kích thước so với Tiểu Tuyết và vị trí của đèn so với tivi và nút thắt đỏ.
 - **Thanh nhiệm vụ** — Chrome mô phỏng 320×640, 360×740, 375×812, 430×900, 740×360, 768×1024 và 1280×800. Thử thêm trường hợp có túi đi chợ ở 320, 360 và 390 px. Đo vùng hiển thị của nút “Mướp mất tích!” so với thẻ tên, đồng hồ, nút âm thanh, túi, sơ đồ và nút thu phóng. Không chồng lấn hoặc cắt chữ. Bấm nhiệm vụ mở đúng sơ đồ chỉ cửa ra phố.
 - **Mục 09** — Chỉ thử bằng trình duyệt trên máy tính theo yêu cầu. Chưa thử Android hoặc iPhone thật.
+
+### 12 · Kiểm thử lại toàn bộ công đoạn (Claude, 29/12/2026)
+
+- **Trạng thái** — Xong trên bản `ac0e14e`. Không thấy lỗi mới, không sửa mã game. Chỉ sửa sổ này.
+- **Kiểm tra cơ chế** — TypeScript, build có bước quét từ điển và 174/174 kiểm thử game đạt. Các file kiểm thử còn lại của dự án cũng đạt, gồm sáu bài cần PostgreSQL. Chơi ngẫu nhiên thêm khoảng 4.300 ngày trong game, không thấy lỗi.
+- **Kiểm tra giao diện** — Chrome ẩn, 360×740 và 1280×800. Khách mới vào từ `#bon-mua`, làm một đơn ở mỗi tiệm, xong một chuyện phố, mua và đổi chỗ đèn lồng, ngủ sang ngày 2, tải lại. Cả bốn hội, vào nhà và nội thất đều chạy đúng. Riêng ở 360×740 đã thử câu cá, tặng quà, đổi nghề rồi quay lại, khóa nút lúc khuya và thanh nhiệm vụ trong nhà. Chia sẻ thử ở 1280×800.
+- **Đồng bộ tài khoản** — PostgreSQL tạm. Bản lưu trên Chrome và Edge khớp nhau. Khi hai máy lệch nhau, game hỏi chọn bản lưu, đã thử chọn bản tài khoản.
+- **Chưa kiểm** — Render lại sprite vì không tìm thấy Blender, Safari, điện thoại thật, bản Vercel và nông trại trên giao diện.
+
+### 13 · Phố tự do, di chuyển và thu hoạch (Codex, 29/12/2026)
+
+- **Phố tự do** — Gỡ sáu chậu cây ven đường và mục Vườn nhỏ. Bản lưu cũ vẫn giữ dữ liệu chậu cây. Ba chuyến đi, bưu thiếp và Nông trại ven hồ vẫn hoạt động.
+- **Di chuyển** — Thử bấm nền phố, chạm điểm ở xa và ghim Bến xe. Nhân vật phải đứng yên cho đến khi người chơi dùng cần, WASD hoặc phím mũi tên. Kiểm tra cả quầy siêu thị, bàn cà phê và đồ cần dọn trong nhà.
+- **Thu hoạch** — [Bảng giờ của tám cây trồng](dodo-noi-dung-game.md#nong-trai). Đã đi bộ vào trại, kiểm tra cà rốt tưới lúc 09:00 còn 5 phút lúc 14:55, thu được lúc 15:00 và vẫn có trong kho sau khi tải lại.
+- **Cổng trại** — Cầu thang cuối phố Tây giữa công viên và tiệm hoa có biển 农场. Giữ điểm `farm` riêng với `park` khi gộp các thay đổi bản đồ. Đã thử vào bằng E, ghim từ bản đồ, dẫn đường nhiệm vụ 06, quay ra đúng vị trí và đi tiếp tới điểm câu cá. Ảnh Chrome ở [1280 px](../output/dodo-audit-29dec/sau-sua/farm-steps-1280-stairs.jpg), [360 px](../output/dodo-audit-29dec/sau-sua/farm-steps-360-approach.jpg) và [390 px](../output/dodo-audit-29dec/sau-sua/farm-steps-390-bottom.jpg).
+- **Kiểm tra cục bộ** — TypeScript và 186/186 kiểm thử trong chín tệp, gồm cả trình sửa bản đồ. Đã thử trên Chrome mô phỏng kích thước màn hình điện thoại. Mục 09 vẫn tạm hoãn.
+
+### 15 · Cách chơi dễ hiểu và chơi lâu không chán (Claude, 29/12/2026)
+
+- **Trạng thái** — Đang làm. Đợt 1 đã chép vào đây và đạt 201/201 kiểm thử, chưa commit. Khi commit cần đưa cả các file mới. Đợt 2 đã xong trong bản sao ngoài repo, chờ chủ game đồng ý mới chép.
+- **Đợt 1** — Màn nói chuyện chỉ còn người nói, câu hỏi và câu trả lời. Menu có nút **Chơi** và **Chơi tự do**. Bỏ bảng tự mở khi vừa vào phố, bà Lâm gọi và đường vàng dẫn tới bà. Năm nhiệm vụ đầu chỉ hiện việc đang làm, bản đồ và menu. Sau đó gộp Phố tự do và Bốn mùa vào bảng **Hôm nay**. Sửa phím WASD khi bật bộ gõ tiếng Việt và biển địa điểm đè nhau.
+- **Đợt 2** — Quán cà phê dùng đủ 18 kiểu pha và 12 cách gọi món. Làm sai lần đầu khách nhắc lại câu, lần hai mới có gợi ý, đúng ngay thì thêm tiền. Cá theo mùa, mưa và buổi tối. Hàng mới mỗi tuần trong tiệm đồ.
+- **File sẽ sửa** — `CityMenu.tsx`, `DoDoGame.tsx`, `NewCityMap.tsx`, `NewCityMap.module.css`, `Missions50Panel.tsx`, `DodoBoard.tsx`, `SeasonBoard.tsx`, `OpenCityPanel.tsx`, `seasons.ts`, `cafeLesson.ts`, `gameKeys.ts` và các chỗ nghe phím, `Furnishings.tsx`, `tools/dodo-seasons/`, kiểm thử liên quan, hướng dẫn chơi và sổ này.
+- **Tiêu chí** — Hai lần bấm tới câu tiếng Trung đầu tiên. Ở 390×844 và 360×740, câu hỏi và đủ ba câu trả lời hiện cùng lúc. Bản lưu cũ, `#bon-mua` và việc tự đi bộ giữ nguyên.

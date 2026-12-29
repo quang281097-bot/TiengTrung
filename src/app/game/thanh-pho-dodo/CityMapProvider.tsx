@@ -13,7 +13,7 @@ type CityLayout = ReturnType<typeof previewGeometry> & { image: string };
 const original: CityLayout = {
   image: NEW_MAP_IMAGE, sites: SITE_ANCHORS, residents: CORE_RESIDENT_SPOTS,
   dodo: DODO_SPOT, slots: DYNAMIC_RESIDENT_SLOTS, isWalkable, siteAnchor, spawnFor,
-  routeTo: sidewalks.routeTo, pavement: sidewalks.pavement, visible: 0, missing: 0,
+  routeTo: sidewalks.routeTo, slide: sidewalks.slide, pavement: sidewalks.pavement, visible: 0, missing: 0,
 };
 type MapMode = 'default' | 'published' | 'local';
 type Preview = {
@@ -35,6 +35,8 @@ export function cityView(layout: CityLayout, site: string, shade = '') {
   const { cropX, cropY } = layout.siteAnchor(site);
   return {
     backgroundImage: (shade ? shade + ',' : '') + 'url("' + layout.image + '")',
+    // The map is two old maps wide. Keep storefronts at their previous size.
+    backgroundSize: (shade ? 'cover,' : '') + '200% auto',
     backgroundPosition: cropX + '% ' + cropY + '%',
     backgroundRepeat: 'no-repeat',
   };

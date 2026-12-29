@@ -8,14 +8,14 @@ import { shuffled } from '../life/recall';
 import { location } from './cityLife';
 import { spritePosition } from './residents';
 import {
-  beds, crops, growing, postcard, postcards, ranks, stageOf, stopName, thresholds, trails, tripView,
+  postcard, postcards, ranks, stageOf, stopName, thresholds, trails, tripView,
   type Encounter, type Trail, type TripView,
 } from './openCity';
 import { farmGate, farmReady, farmCare } from './farm';
 import { cityView, useCityLayout } from './CityMapProvider';
 import s from './OpenCity.module.css';
 
-export type WorldTab = 'square' | 'album' | 'garden' | 'farm' | Trail;
+export type WorldTab = 'square' | 'album' | 'farm' | Trail;
 type Props = {
   g: Game;
   tab: WorldTab;
@@ -28,6 +28,7 @@ type Props = {
   muted: boolean;
   stopSpeech: () => void;
   send: (key: string) => void;
+  today?: () => void;
 };
 
 const symbols = { kitchen: '食', detective: '信', festival: '灯' };
@@ -132,57 +133,6 @@ function Challenge({ scene, trip, muted, say, solve }: Pick<Props,'muted'|'say'>
   </div>;
 }
 
-export function Pot({ crop, stage }: { crop: number; stage: number }) {
-  const color = crops[crop].color;
-  return <svg viewBox="0 0 32 36" width="36" height="40" aria-hidden shapeRendering="crispEdges">
-    <path fill="#54301777" d="M3 31h26v4H3z"/>
-    <path fill="#a84c32" stroke="#572d1e" d="M7 22h18l-3 11H10z"/>
-    <path fill="#e89453" stroke="#633f20" d="M5 19h22v5H5z"/>
-    <path stroke="#286346" strokeWidth="3" d={stage ? 'M16 21V6' : 'M16 21v-6'}/>
-    <path fill="#65b353" stroke="#285537" d="M16 19H9v-3H6v-4h6v2h4zm1-2h5v-2h3v-4h-5v2h-3z"/>
-    {stage>0 && <path fill={stage===2 ? color : '#9dce5b'} stroke="#64371d" d="M13 2h6v3h4v6h-4v3h-6v-3H9V5h4z"/>}
-    {stage===2 && <path fill={crop===2 ? '#874023' : '#ffedbe'} d="M14 6h5v5h-5zM2 4h3v3H2zm25 4h3v3h-3z"/>}
-  </svg>;
-}
-
-function GardenPanel({g,guide,near,send,say}: Pick<Props,'g'|'guide'|'near'|'send'|'say'>) {
-  const [message,setMessage] = useState('');
-  return <>
-    <h2>Vườn nhỏ ven đường</h2>
-    <p>Hạt giống miễn phí. Mỗi chỗ trồng được một cây. Tưới một lần hoặc gặp mưa sẽ rút ngắn một ngày. Về nhà ngủ để sang ngày mới.</p>
-    {message && <p role="status">{message}</p>}
-    {[...beds].sort((a,b)=>Number(near(b))-Number(near(a))).map(bed=>{
-      const plant = growing(g,bed);
-      const ready = plant?.left===0;
-      const { x,y } = location(bed).point;
-      const act = (verb:string,v:number) => {
-        send(['dodo','world',verb,bed,v,x,y].join(':'));
-        setMessage(verb==='harvest' && plant ? 'Đã thu hoạch · +¥'+plant.crop.price+' · +'+plant.xp+' XP · '+plant.crop.effect : '');
-      };
-      return <div className={s.bed} key={bed}>
-        <div className={s.row}>
-          {plant && <Pot crop={plant.plant.crop} stage={plant.stage}/>}
-          <div><b>{stopName(bed)}</b>
-            <small>{!plant ? 'Đất trống' : word(plant.crop.name).vi + (ready ? ' · Thu hoạch được rồi!' :
-              ' · Còn '+plant.left+' ngày'+(plant.plant.watered ? ' · Đã tưới' : ''))}</small>
-          </div>
-          {!near(bed) ? <button type="button" onClick={()=>guide(bed,'garden')}>Đến đây</button>
-            : plant && (ready ? <button type="button" className={s.main}
-              onClick={()=>act('harvest',plant.plant.day)}>Thu hoạch</button> :
-              !plant.plant.watered && <button type="button" onClick={()=>act('water',plant.plant.day)}>Tưới cây</button>)}
-        </div>
-        {near(bed) && !plant && crops.map((crop,i)=><div className={s.row} key={crop.name}>
-          <Pot crop={i} stage={2}/>
-          <div><button type="button" className={s.link} onClick={()=>say(word(crop.name))}>
-            {word(crop.name).text} · {word(crop.name).vi} ♫</button>
-            <small>{crop.days} ngày · ¥{crop.price} · {crop.effect}</small></div>
-          <button type="button" className={s.main} onClick={()=>act('plant',i)}>Trồng</button>
-        </div>)}
-      </div>;
-    })}
-  </>;
-}
-
 function ProjectStatus({ trip }: { trip: TripView }) {
   const { project, track, id, journal, titles } = trip;
   const stage = stageOf(track);
@@ -200,7 +150,7 @@ function ProjectStatus({ trip }: { trip: TripView }) {
     </details>
   </>;
 }
-export function OpenCityPanel({g,tab,select,close,journey,guide,near,say,muted,stopSpeech,send}:Props) {
+export function OpenCityPanel({g,tab,select,close,journey,guide,near,say,muted,stopSpeech,send,today}:Props) {
   const layout = useCityLayout();
   const modal = useRef<HTMLDialogElement>(null);
   const [submitted,setSubmitted] = useState<TripView>();
@@ -209,7 +159,7 @@ export function OpenCityPanel({g,tab,select,close,journey,guide,near,say,muted,s
   const album = g.dodoWorld?.stamps ?? [];
   const lv = level(g);
   const next = levelXP(g,lv+1);
-  const trip = tab === 'square' || tab === 'album' || tab === 'garden' || tab === 'farm' ? undefined : tripView(g,tab);
+  const trip = tab === 'square' || tab === 'album' || tab === 'farm' ? undefined : tripView(g,tab);
   const scene = trip?.steps[trip.run.step];
   const success = submitted && trip && submitted.id===trip.id && submitted.track.count < trip.track.count ? submitted : undefined;
   const active = !!trip?.track.trip;
@@ -230,7 +180,8 @@ export function OpenCityPanel({g,tab,select,close,journey,guide,near,say,muted,s
   }
   return <dialog ref={modal} className={s.board} aria-label="Phố tự do" onCancel={close}>
     <header>
-      {tab !== 'square' && <button type="button" aria-label="Về phố tự do" onClick={()=>review('square')}><Icon name="arrow-left" size={18}/></button>}
+      {tab !== 'square' ? <button type="button" aria-label="Về phố tự do" onClick={()=>review('square')}><Icon name="arrow-left" size={18}/></button>
+        : today && <button type="button" aria-label="Về Hôm nay" onClick={today}><Icon name="arrow-left" size={18}/></button>}
       <strong>{tab === 'farm' ? 'Nông trại ven hồ' : 'Phố tự do'}</strong>
       <small>Ngày {g.day} · {g.time >= 1080 ? 'Phố lên đèn' : g.weather === 1 ? 'Trời mưa' : 'Ban ngày'}</small>
       <button type="button" onClick={close} aria-label="Đóng phố tự do"><Icon name="x" size={18}/></button>
@@ -246,7 +197,7 @@ export function OpenCityPanel({g,tab,select,close,journey,guide,near,say,muted,s
           const t=tripView(g,id);
           const {project,track,run}=t;
           return <button type="button" className={s.card} key={id} onClick={()=>review(id)}>
-            <span className={s.picture} style={cityView(layout, id === 'kitchen' ? 'bakery' : project.at)}><b>{symbols[id]}</b></span>
+            <span className={s.picture} style={{ ...cityView(layout, id === 'kitchen' ? 'bakery' : project.at), backgroundSize: undefined }}><b>{symbols[id]}</b></span>
             <span className={s.copy}>
               <small>{project.title} · {ranks[run.rank]}</small>
               <strong>{t.title}</strong>
@@ -259,16 +210,10 @@ export function OpenCityPanel({g,tab,select,close,journey,guide,near,say,muted,s
           <b><span lang="zh-CN">农场</span> Nông trại ven hồ</b>
           <span>{farmCare(g).urgent ? 'Cần cứu cây hoặc vật nuôi ngay!' : farmReady(g) ? 'Có thể thu hoạch!' : 'Ruộng · Chuồng trại · Ao cá'}</span>
         </button>
-        <div className={s.sideTrips}>
         <button className={s.album} type="button" onClick={()=>review('album')}>
           <b>✉ Bưu thiếp giấu trong phố</b>
           <span>{album.length}/{postcards.length} · {card.found ? 'Đã tìm thấy' : near(card.at) ? 'Ở ngay đây!' : 'Nghe manh mối'}</span>
         </button>
-        <button type="button" className={s.album} onClick={()=>review('garden')}>
-          <b>✿ Vườn nhỏ ven đường</b>
-          <span>{beds.some(b=>growing(g,b)?.left===0) ? 'Đến lúc thu hoạch!' : Object.keys(g.dodoWorld?.garden ?? {}).length + '/6 · Trồng cây'}</span>
-        </button>
-        </div>
         <button type="button" className={s.main} onClick={journey}>
           {g.dodoMissions50?.completed.length===50 ? 'Ôn lại 50 nhiệm vụ' : g.dodoMissions50?.completed.length ? 'Tiếp tục hành trình DoDo' : 'Gặp bà Lâm · Bắt đầu hành trình'}
         </button>
@@ -278,8 +223,8 @@ export function OpenCityPanel({g,tab,select,close,journey,guide,near,say,muted,s
         <h2>Bên kia cầu gỗ</h2>
         <p>Dùng cần điều khiển, WASD hoặc phím mũi tên để đi bộ. Đến gần rồi chạm vào quầy, luống hoặc chuồng để tương tác. Có 8 luống, mỗi luống 9 ô. Theo dõi các nhiệm vụ Trồng trọt, Đơn mùa vụ và Chăn nuôi ngay tại trại hoặc trong mục Hằng ngày của Dodo.</p>
         <button className={s.main} type="button" onClick={()=>guide(farmGate,'farm')}>Dẫn đường đến nông trại</button>
-        <button className={s.link} type="button" onClick={close}>Tự đi tới biển 农场 ở công viên</button>
-      </> : tab === 'garden' ? <GardenPanel g={g} guide={guide} near={near} send={send} say={say}/> : tab === 'album' ? <>
+        <button className={s.link} type="button" onClick={close}>Tự đi xuống cầu thang giữa công viên và tiệm hoa</button>
+      </> : tab === 'album' ? <>
         <h2>Săn bưu thiếp · {album.length}/{postcards.length}</h2>
         {card.found ? <p role="status">Đã đóng dấu “{card.title}” · +{album.length===postcards.length?90:40} XP. Ngày mai có một manh mối mới!</p> : <>
           <p>Mỗi ngày có một bưu thiếp. Nghe câu đố rồi tự tìm trên bản đồ. Tới gần, bạn sẽ thấy phong thư vàng.</p>

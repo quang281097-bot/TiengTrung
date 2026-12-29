@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useMemo, useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { HeroSprite } from '../life/Sprites';
 import { clamp, type Point } from '../life/walkMap';
 import { clock, money, type Game } from '../life/model';
 import { total } from '../life/wallet';
@@ -9,6 +10,7 @@ import { FarmPanel } from './FarmPanel';
 import { festivalJob } from './lakeFestival';
 import { currentFarmWork } from './farmWork';
 import type { FarmPage } from './FarmActivities';
+import { pressedKey } from '../pressedKey';
 import { farmQuestIds, quest, type FarmQuestId } from './quests';
 import { cellsOf, farmBasket, farmCare, fieldView, plotView, penView, pens, plots, shop, products, trailStop, type Cell } from './farm';
 import { farmSize, farmStops, lanes, nearStop, nearestStop, spawn, stops, type FarmStop, type WorkSpot } from './farmLayout';
@@ -62,7 +64,7 @@ const Scenery=memo(function Scenery({g}:{g:Game}){
         {tiles.map(({cell,crop,x,y})=>crop && !crop.dead &&
           <span key={'time-'+cell} className={s.timer} data-ripe={crop.ready} data-dry={!crop.watered}
             style={{left:x,top:y+1}} aria-hidden>
-            {crop.ready?'✓':crop.hours+'h'}
+            {crop.timer}
           </span>)}
       </div>;
     })}
@@ -108,6 +110,8 @@ export function FarmMap({g,send,say,stopSpeech,exit,home,market,meet}:Props){
   const stick=useRef(zero);
   const [knob,setKnob]=useState(zero);
   const [viewport,setViewport]=useState({w:960,h:720});
+  const controls=useRef<HTMLDivElement>(null);
+  const [controlsBottom,setControlsBottom]=useState(0);
   const [atlas,setAtlas]=useState(false);
   const [mark,setMark]=useState<Mark>();
   const [hero,setHero]=useState({...spawn,walking:false,row:0,left:false});
@@ -151,8 +155,15 @@ export function FarmMap({g,send,say,stopSpeech,exit,home,market,meet}:Props){
     const node=modal.current!;
     node.showModal();
     node.focus({preventScroll:true});
-    const size=()=>setViewport({w:node.clientWidth,h:node.clientHeight});
-    const observer=new ResizeObserver(size);observer.observe(node);size();
+    const bar=controls.current!;
+    const size=()=>{
+      setViewport({w:node.clientWidth,h:node.clientHeight});
+      setControlsBottom(bar.offsetTop+bar.offsetHeight);
+    };
+    const observer=new ResizeObserver(size);
+    observer.observe(node);
+    observer.observe(bar);
+    size();
     return ()=>{observer.disconnect();node.close();callbacks.current.stopSpeech()};
   },[]);
   useEffect(()=>{
@@ -163,13 +174,13 @@ export function FarmMap({g,send,say,stopSpeech,exit,home,market,meet}:Props){
     };
     if(spot)return;
     if(atlas){
-      const closeAtlas=(e:KeyboardEvent)=>{if(!e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase()==='m')toggleAtlas()};
+      const closeAtlas=(e:KeyboardEvent)=>{if(!e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && pressedKey(e)==='m')toggleAtlas()};
       window.addEventListener('keydown',closeAtlas);
       return ()=>window.removeEventListener('keydown',closeAtlas);
     }
     const down=(e:KeyboardEvent)=>{
       if(e.ctrlKey||e.altKey||e.metaKey)return;
-      const k=e.key.toLowerCase();
+      const k=pressedKey(e);
       if(Object.hasOwn(keys,k)){
         buttons.add(k);e.preventDefault();
       }else if(k==='e'&&!e.repeat){
@@ -178,7 +189,7 @@ export function FarmMap({g,send,say,stopSpeech,exit,home,market,meet}:Props){
         if(id && nearStop(position.current,id))go(id);
       }else if(k==='m'&&!e.repeat){e.preventDefault();toggleAtlas()}
     };
-    const up=(e:KeyboardEvent)=>buttons.delete(e.key.toLowerCase());
+    const up=(e:KeyboardEvent)=>buttons.delete(pressedKey(e));
     window.addEventListener('keydown',down);
     window.addEventListener('keyup',up);
     window.addEventListener('blur',reset);
@@ -221,6 +232,10 @@ export function FarmMap({g,send,say,stopSpeech,exit,home,market,meet}:Props){
           const herd=pen && penView(g,pen);
           const ready=field?.ready || herd?.ready;
           const center=dx+(t.left+t.width/2)*scale;
+          const bottom=dy+(t.top+t.height)*scale;
+          // Keep the northern shop signs below the controls, including wrapped tasks.
+          const north=id==='barn'||id==='coop'||id==='orchard';
+          const clearance=!atlas && north && bottom>0 ? (controlsBottom+8-bottom)/scale : undefined;
           const showLabel=atlas || (center>41 && center<viewport.w-41 && (near!==id || goal===id));
           const label=atlas && scale<1.1 ? shortNames[id] ?? t.title :
             plot&&field?.count&&!atlas ? field.count+'/9' : t.title;
@@ -236,33 +251,40 @@ export function FarmMap({g,send,say,stopSpeech,exit,home,market,meet}:Props){
               const col=clamp(Math.floor(((e.clientX-b.left)/scale-7)/32),0,2);
               go(id,undefined,cellsOf(plot)[row*3+col]);
             }}>
-            {showLabel && <span style={{fontSize:labelSize}}>{badge && <em>{badge}</em>}{label}</span>}
+            {showLabel && <span style={{
+              fontSize:labelSize,
+              pointerEvents:clearance===undefined ? undefined : 'auto',
+              transform:clearance===undefined ? undefined : `translateY(max(0px, calc(100% + ${clearance}px)))`,
+            }}>
+              {badge && <em>{badge}</em>}{label}</span>}
           </button>;
         })}
         {dest&&!near&&<i className={s.target} style={{left:dest.x,top:dest.y}}/>}
-        <div className={s.hero} aria-label="Tiểu Tuyết" role="img" data-walk={hero.walking} data-left={hero.left}
+        <div className={s.hero} aria-label="Tiểu Tuyết" role="img"
           style={{left:Math.round(hero.x),top:Math.round(hero.y)}}>
-          <i style={{backgroundPositionY:[0,48,98.5][hero.row]+'%'}}/>
+          <HeroSprite row={hero.row} walking={hero.walking} left={hero.left}/>
         </div>
       </div>
-      <div className={s.hud}>
-        <button type="button" onClick={exit} aria-label="Ra phố">← <span>Ra phố</span></button>
-        <div><b>Nông trại ven hồ</b><small>Ngày {g.day} · {clock(g.time)} · {money(total(g.wallet))}</small></div>
-        <button type="button" aria-label="Kho nông sản" onClick={()=>go('barn','sell')}>Kho · {count}</button>
-        <button type="button" onClick={toggleAtlas} aria-pressed={atlas}>{atlas?'Trở lại':'Sơ đồ'}</button>
+      <div className={s.controls} ref={controls}>
+        <div className={s.hud}>
+          <button type="button" onClick={exit} aria-label="Ra phố">← <span>Ra phố</span></button>
+          <div><b>Nông trại ven hồ</b><small>Ngày {g.day} · {clock(g.time)} · {money(total(g.wallet))}</small></div>
+          <button type="button" aria-label="Kho nông sản" onClick={()=>go('barn','sell')}>Kho · {count}</button>
+          <button type="button" onClick={toggleAtlas} aria-pressed={atlas}>{atlas?'Trở lại':'Sơ đồ'}</button>
+        </div>
+        {!atlas && <div className={s.tools}>
+          <button type="button" onClick={()=>go('barn')}>Mua giống</button>
+          {job && <button type="button" data-ready onClick={()=>go(job.spot)}>★ {job.label}</button>}
+          {theft && <button type="button" onClick={()=>setSpot('theft')} data-urgent>Tìm trộm · {theft.step}/2</button>}
+          <button type="button" onClick={tasks} data-ready={reward||readyBasket||!!work && work.done===work.count}>
+            {work ? work.title+' · '+work.done+'/'+work.count : readyBasket?'✓ Đủ giỏ':reward?'★ Nhận thưởng':'Nhiệm vụ'}
+          </button>
+          {(care.hungry>0 || care.dry>0 || care.lost>0) && <button type="button" onClick={tasks} data-urgent={!!care.urgent}>
+            {care.urgent ? 'Cần cứu ngay · '+care.urgent :
+              [care.hungry && care.hungry+' đàn đói', care.dry && care.dry+' ô khô', care.lost && care.lost+' cần dọn'].filter(Boolean).join(' · ')}
+          </button>}
+        </div>}
       </div>
-      {!atlas && <div className={s.tools}>
-        <button type="button" onClick={()=>go('barn')}>Mua giống</button>
-        {job && <button type="button" data-ready onClick={()=>go(job.spot)}>★ {job.label}</button>}
-        {theft && <button type="button" onClick={()=>setSpot('theft')} data-urgent>Tìm trộm · {theft.step}/2</button>}
-        <button type="button" onClick={tasks} data-ready={reward||readyBasket||!!work && work.done===work.count}>
-          {work ? work.title+' · '+work.done+'/'+work.count : readyBasket?'✓ Đủ giỏ':reward?'★ Nhận thưởng':'Nhiệm vụ'}
-        </button>
-        {(care.hungry>0 || care.dry>0 || care.lost>0) && <button type="button" onClick={tasks} data-urgent={!!care.urgent}>
-          {care.urgent ? 'Cần cứu ngay · '+care.urgent :
-            [care.hungry && care.hungry+' đàn đói', care.dry && care.dry+' ô khô', care.lost && care.lost+' cần dọn'].filter(Boolean).join(' · ')}
-        </button>}
-      </div>}
       {atlas ? <>
         <div className={s.legend} style={portraitAtlas ? {top:dy-61,bottom:'auto'} : undefined}>Chạm để đánh dấu vị trí</div>
         {portraitAtlas && <nav className={s.quick} style={{top:dy+height*scale+24}} aria-label="Lối tắt nông trại">

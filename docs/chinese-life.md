@@ -29,7 +29,7 @@ Trang game lấy người chơi từ phiên Next.js. `DoDoGame.tsx` hiển thị
 
 ## Tự mua nguyên liệu
 
-Từ cấp 3, vào siêu thị khi chưa có danh sách. Bản đồ có 103 mặt hàng ở 8 quầy. Chạm vào quầy hoặc dùng phím di chuyển và nhấn E. Chạm hình hàng để nghe tiếng Trung, dùng + và − để lấy hoặc trả từng đơn vị. Giỏ hàng được lưu cùng tiến độ.
+Từ cấp 3, vào siêu thị khi chưa có danh sách. Bản đồ có 103 mặt hàng ở 8 quầy. Đến gần quầy rồi chạm biển hoặc nhấn E. Chạm hình hàng để nghe tiếng Trung, dùng + và − để lấy hoặc trả từng đơn vị. Giỏ hàng được lưu cùng tiến độ.
 
 Từ cấp 4, chọn **Món sẽ nấu** để đánh dấu quầy còn thiếu nguyên liệu. Game tính cả thực phẩm đang có trong tủ lạnh, trong túi và trong giỏ hàng. Chạm tên nguyên liệu còn thiếu để mở kệ tương ứng. Bếp K1 có thêm cơm rang cà rốt, dưa leo xào trứng, cháo yến mạch sữa, bún xúc xích và gà xào tiêu đen. Bếp K2 có thêm cá hồi áp chảo, mì Ý sốt thịt, súp kem nấm và đậu hũ dầu hành.
 
@@ -40,7 +40,7 @@ Chạm **Xem giỏ** hoặc quầy thu ngân. Kiểm tra món sẽ nấu, bấm 
 Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi chưa có danh sách hay công thức. Chọn **Tìm 6 loại quả** hoặc mua 4, 6 hay 8 món ở các quầy khác nhau. Xem [các công thức và đơn giỏ nông trại](dodo-noi-dung-game.md).
 
 1. Chọn **Đi mua sắm** để nghe toàn bộ danh sách một lần. Sau đó, chọn từng món để nghe lại tên và số lượng. Ví dụ, 两串葡萄 là hai chùm nho, còn 三根香蕉 là ba quả chuối.
-2. Chạm một biển quầy trên [bản đồ](sieu-thi-ban-do.webp) để Tiểu Tuyết tự đi và mở kệ, hoặc di chuyển bằng cần, WASD hay phím mũi tên rồi nhấn E. Bạn được xem các quầy mà không bị tính sai. Bấm **Đi quầy khác** hoặc Esc để quay lại.
+2. Dùng cần, WASD hoặc phím mũi tên để đến gần quầy trên [bản đồ](sieu-thi-ban-do.webp). Chạm biển quầy hoặc nhấn E để mở kệ. Bạn được xem các quầy mà không bị tính sai. Bấm **Đi quầy khác** hoặc Esc để quay lại.
 3. Chạm từng cụm chữ Hán để nghe lại, chọn đúng hình trên [kệ trái cây](sieu-thi-ke-qua.webp) rồi bấm số lượng từ 1 đến 6. Có thể dùng phím số. Các món có thể lấy theo thứ tự bất kỳ. Siêu thị có 103 mặt hàng ở 8 quầy, trong đó có 18 loại quả.
 4. Khi chọn sai, hãy ghép lại câu tiếng Trung rồi trả lời lại. Bước ghép câu không cộng XP. Chọn sai số lượng sẽ giữ nguyên giỏ và thời gian đã dùng.
 5. Nếu hết kem đánh răng, nhiệm vụ trái cây có thêm một tuýp kem. Nhiệm vụ bốn quầy tính món này vào quầy đồ dùng. Đến 收银区 khi lấy đủ. Sau khi thanh toán, hàng nằm trong túi. Về nhà mở **Tủ lạnh** để cất thực phẩm.
@@ -79,7 +79,7 @@ Quán cà phê mở ở cấp 2, siêu thị ở cấp 3, xe đạp ở cấp 4,
 Để chơi lại, chọn **Về menu → Cài đặt → Chơi lại từ đầu**. Kiểm tra ngày, cấp và XP rồi chọn **Xác nhận chơi lại** để bắt đầu ở ngày 1, cấp 1 với 0 XP. Bản lưu DoDo cũ sẽ bị thay thế trên thiết bị này nếu chơi khách hoặc trên các thiết bị đồng bộ với tài khoản nếu đã đăng nhập. Chọn **Hủy** để giữ tiến độ.
 
 - Dùng WASD, phím mũi tên hoặc cần ảo để di chuyển. Chạm biển hiệu để xem vị trí cửa trên bản đồ tổng.
-- Nhấn **M** hoặc **Địa điểm**, chọn khu phố, chọn nơi muốn đến rồi bấm **Xem trên bản đồ tổng**. Đường vàng nối chấm xanh của Tiểu Tuyết với ghim vàng ở đích. Chọn **Đi tới ghim** hoặc đóng bản đồ rồi tự đi. Ghim vẫn hiện trên bản đồ nhỏ. Nhấn **M** để xem lại đường đi từ vị trí mới hoặc **Bỏ ghim**.
+- Nhấn **M** hoặc **Bản đồ**, chọn nơi muốn đến rồi bấm **Ghim đường đi**. Dùng cần hoặc phím di chuyển dọc đường vàng. Chọn **Bỏ ghim** để tắt chỉ đường.
 - Bấm **Vào** hoặc **E** khi đến cửa. Trong Khu nhà, di chuyển giữa hai ô liền kề bằng cách đi bộ mất 9 phút và 2 điểm thể lực. Bấm **Đi xe** để chọn xe đạp hoặc xe buýt giữa các điểm trong khu này. Xe buýt cần tuyến thẳng và tốn ¥2.
 - Chạm một trong 43 cư dân có bong bóng hội thoại để xem tên, câu tiếng Trung, pinyin và nghĩa. Mỗi người có ba câu riêng. Chạm câu để nghe lại, chạm nhân vật hoặc nút **›** để chuyển câu. [Xem các tạo hình cư dân và người đi xe đạp](../public/game/dodo-residents.webp).
 - Có mười vạch qua đường với đèn đếm ngược. Hai vạch ở giữa bản đồ nối các khu phố với quảng trường. Giữ phím hoặc cần ảo theo hướng muốn đi, Tiểu Tuyết sẽ tự chỉnh bước khi hai vỉa hè lệch nhau.
@@ -146,7 +146,7 @@ Chạm vào giường rồi bấm **Đi ngủ**, hoặc chọn **Việc ở nhà
 
 ![Tiểu Tuyết ngủ trong phòng và xem tổng kết ngày](dodo-di-ngu.webp)
 
-Bấm **Thức dậy** để bắt đầu ngày mới lúc 06:30 với 100 điểm thể lực. Chạm đồng hồ để xem **Lịch hôm nay**. Ngoài phố, chọn một điểm đến trong lịch rồi bấm **Đi tới ghim**. Tiểu Tuyết tự đi theo đường và chờ đèn xanh. Bấm **Dừng đi** hoặc dùng phím di chuyển để tự điều khiển.
+Bấm **Thức dậy** để bắt đầu ngày mới lúc 06:30 với 100 điểm thể lực. Chạm đồng hồ để xem **Lịch hôm nay**. Ngoài phố, chọn điểm đến trong lịch để ghim đường đi rồi tự điều khiển Tiểu Tuyết bằng cần hoặc bàn phím.
 
 ### Nhịp sinh hoạt
 
@@ -159,7 +159,7 @@ Bấm **Thức dậy** để bắt đầu ngày mới lúc 06:30 với 100 đi�
 
 ### Hoạt động tự chọn
 
-- Trong **Quán cà phê**, chạm vào bàn hoặc ghế để Tiểu Tuyết đi tới chỗ ngồi và mở thực đơn. Có 100 món trong 6 nhóm. Lọc theo nhóm hoặc tìm bằng tên tiếng Việt, chữ Hán hay pinyin. Bấm loa để nghe tên món. Chọn món rồi thanh toán để thấy món trên bàn. Đóng thực đơn để ngồi lại, mở lại bằng **Thực đơn** hoặc bấm **Đứng dậy**. Cuộc hẹn ở quán nước vẫn được giữ.
+- Trong **Quán cà phê**, dùng cần hoặc phím di chuyển đến gần bàn. Chạm bàn hoặc nhấn E để ngồi và mở thực đơn. Có 100 món trong 6 nhóm. Lọc theo nhóm hoặc tìm bằng tên tiếng Việt, chữ Hán hay pinyin. Bấm loa để nghe tên món. Chọn món rồi thanh toán để thấy món trên bàn. Đóng thực đơn để ngồi lại, mở lại bằng **Thực đơn** hoặc bấm **Đứng dậy**. Cuộc hẹn ở quán nước vẫn được giữ.
 - Trước ca, mở **Việc ở nhà** hoặc **Quầy phục vụ** rồi chọn **Học 5 món mới**. Chạm từng món để nghe phát âm, xem chữ Hán, pinyin và nghĩa tiếng Việt. Chọn đúng nghĩa của cả 5 món để mở **Vào ca**. Bài học không tính giờ và giữ tiến độ trong ngày.
 - Ca đầu có 6 khách gọi 5 món vừa học. Mỗi ca tiếp theo thêm 1 khách, tối đa 25 khách. Mỗi ca có đủ 5 món trong bài và từ ca thứ hai có thêm các món cũ. Sau 20 ca với 100 món, mỗi ngày làm việc sẽ ôn lại một nhóm 5 món. Nghỉ cuối tuần hoặc lỡ ca không làm mất bài.
 - Khi phục vụ, lời khách và các lựa chọn chỉ hiện chữ Hán và pinyin. Chạm loa để nghe lại. Khách có thể phàn nàn trước khi gọi món. Chọn câu trả lời phù hợp để tiếp tục nhận đơn của chính vị khách đó.

@@ -9,7 +9,7 @@
   width: 100%;
   height: 100svh;
   height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
   background: #232a24;
   user-select: none;
   touch-action: none;
@@ -47,7 +47,6 @@
   left: 0;
   top: 0;
   transform-origin: 0 0;
-  cursor: pointer;
 }
 
 .mapImg {
@@ -184,16 +183,6 @@
   background: rgba(65, 36, 20, 0.36);
 }
 
-.npc > i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-  background: url('/game/dodo-residents.webp') no-repeat 0 0 / 800% 600%;
-  filter: drop-shadow(0 1px 1px rgba(45, 24, 12, 0.45));
-  animation: npcBob 2.4s ease-in-out infinite;
-}
-
 .npc > span {
   position: absolute;
   left: 50%;
@@ -216,12 +205,6 @@
   color: #78350f;
 }
 
-@keyframes npcBob {
-  50% {
-    transform: translateY(-1.5px);
-  }
-}
-
 .waypointPin {
   position: absolute;
   z-index: 4;
@@ -242,27 +225,12 @@
   }
 }
 
-.ping {
+.guidePath {
   position: absolute;
-  z-index: 3;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2.5px solid #fff59d;
-  transform: translate(-50%, -50%);
+  inset: 0;
   pointer-events: none;
-  animation: pingOut 0.55s ease-out forwards;
-}
-
-@keyframes pingOut {
-  from {
-    opacity: 0.95;
-    transform: translate(-50%, -50%) scale(0.35);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.65);
-  }
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 .hero {
@@ -302,41 +270,6 @@
 
 .hero[data-coat='true']::after {
   background: #9efde2;
-}
-
-.hero > i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  position: relative;
-  image-rendering: pixelated;
-  background: url('/game/nhat-tuyet-street.webp') no-repeat 35.36% 0 / 400% 300%;
-  filter: drop-shadow(0 1px 1.5px rgba(45, 24, 12, 0.55));
-}
-
-.hero[data-coat='true'] > i::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  background-size: inherit;
-  clip-path: inset(36% 0 34%);
-  filter: hue-rotate(135deg) saturate(1.45);
-}
-
-.hero[data-left='true'] > i {
-  scale: -1 1;
-}
-
-.hero[data-walking='true'] > i {
-  animation: step 0.48s steps(1) infinite;
-}
-
-@keyframes step {
-  0% { background-position-x: 6.08%; }
-  25% { background-position-x: 35.36%; }
-  50% { background-position-x: 64.73%; }
-  75% { background-position-x: 93.83%; }
 }
 
 .hud {
@@ -404,6 +337,14 @@
   font-size: 13px;
 }
 
+.profile div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 4px;
+  white-space: nowrap;
+}
+.profile b { grid-column: 1 / -1; }
+
 .profile small,
 .timeBtn small {
   font-size: 11px;
@@ -451,6 +392,19 @@
   max-width: min(520px, calc(100vw - 32px));
 }
 
+.toast .pinLabel {
+  width: max-content;
+  max-width: min(360px, calc(100vw - 36px));
+  justify-content: center;
+  padding: 7px 10px;
+  font-size: 12px;
+  min-height: 38px;
+}
+@media (max-width: 620px) {
+  .toast:has(.pinLabel) { bottom: calc(146px + env(safe-area-inset-bottom)); }
+  .toast[data-farm-route="true"] { left: max(102px, calc(50% - 44px)); }
+}
+
 .speechRow {
   display: flex;
   align-items: stretch;
@@ -473,6 +427,12 @@
   box-shadow: 0 3px 0 #55311a, 0 8px 20px rgba(20, 12, 6, 0.3);
 }
 
+.toast strong[lang] {
+  flex-basis: 100%;
+  font-family: var(--font-hanzi), KaiTi, serif;
+  font-size: 19px;
+}
+.speechRow button { text-align: left; }
 .toast small {
   display: block;
   width: 100%;
@@ -659,6 +619,8 @@
   border-radius: 16px 4px 16px 16px;
 }
 
+.mapDialog { width: min(900px, 94vw); }
+
 .mapDialog::backdrop,
 .agenda::backdrop {
   background: rgba(20, 14, 10, 0.52);
@@ -739,7 +701,7 @@
 
 .mapBody {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: minmax(0, 1fr) 250px;
   gap: 14px;
   align-items: start;
 }
@@ -747,7 +709,7 @@
 .miniMap {
   position: relative;
   width: 100%;
-  aspect-ratio: 756 / 1344;
+  aspect-ratio: 1512 / 1344;
   border-radius: 14px;
   overflow: hidden;
   border: 2px solid #6b4125;
@@ -763,6 +725,7 @@
 
 .miniYou {
   position: absolute;
+  pointer-events: none;
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -776,12 +739,14 @@
 .miniPin {
   position: absolute;
   transform: translate(-50%, -50%);
+  min-height: 24px;
+  min-width: 24px;
   padding: 1px 4px;
   border-radius: 6px;
   border: 1px solid #6b4125;
   background: rgba(255, 252, 236, 0.92);
   color: #16543f;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
@@ -805,7 +770,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
-  max-height: 270px;
+  max-height: 440px;
   overflow-y: auto;
 }
 
@@ -943,10 +908,7 @@
   .mapBody {
     grid-template-columns: 1fr;
   }
-  .miniMap {
-    max-width: 220px;
-    margin-inline: auto;
-  }
+  .siteList { max-height: 270px; }
 }
 
 .tools { display:contents; }
@@ -972,14 +934,15 @@
   transform:translate(-50%,-50%);
   cursor:pointer;
   font:800 11px/1.3 var(--font-ui),sans-serif;
-  padding:5px 8px;
+  width:80px;
+  padding:3px 4px;
   color:#fff6d7;
   border:2px solid #633921;
   background:linear-gradient(#36785a,#204e3b);
   box-shadow:inset 0 0 0 1px #fdcf77,0 2px #704324;
   border-radius:7px;
 }
-.farmSign span { color:#ffe094; }
+.farmSign span { display:block; color:#ffe094; }
 .farmSign::after { content:''; position:absolute; top:100%; left:46%; width:6px; height:11px; background:#b87a44; border:1px solid #663519; }
 .stalls {
   position:absolute;
@@ -1002,8 +965,6 @@
   cursor:pointer;
 }
 .stalls b { color:#134c3b; font-size:12px; }
-.pot { position:absolute; z-index:4; background:none; padding:0; border:none; transform:translate(-50%,-55%); }
-.pot[data-ripe=true] { filter:drop-shadow(0 0 5px #ffce48); }
 .landmark, .foundStamp {
   position:absolute; z-index:4; display:grid; justify-items:center; border:0; padding:0; background:transparent;
   transform:translate(-50%,-100%); cursor:pointer;
@@ -1057,26 +1018,28 @@
   .hud .tetBtn, .hud .wishBtn { font-size:16px; gap:0; }
   .hud .seasonLabel { display:none; }
 }
-@media (max-width:520px) {
+@media (max-width:800px) {
   .hud .timeBtn small { display:none; }
   .hud .timeBtn { justify-content:center; }
-  .hud .profile { white-space:nowrap; }
   .hud .profile .playerName,.exploreBtn b { display:none; }
   .hud .profile small { font-size:12px; color:#492e20; }
   .hud { gap:4px; }
+}
+@media (max-width:520px) {
+  .hud .switchBtn { flex-direction:column; justify-content:center; gap:0; line-height:1.15; }
+  .hud .profile b { grid-column:1; }
+  .hud .profile .energy { grid-area:1 / 2; }
+  .hud .profile div > span:not(.energy) { grid-column:1 / -1; }
   .actions { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; padding:6px 2px 9px; touch-action:pan-x; }
   .actions button { flex:none; max-width:100%; }
 }
+@media (max-width:370px) {
+  .hud { gap:2px; padding-inline:0; }
+  .hud > * { padding-inline:4px; }
+  .hud .energyLimit { display:none; }
+  .hud .profile small, .hud .switchBtn { font-size:11px; }
+}
 @media (max-width:520px) and (min-height:540px) {
-  .hud .freeRoam {
-    position:fixed;
-    right:11px;
-    top:calc(343px + env(safe-area-inset-top));
-    width:44px;
-    padding:4px 3px;
-    justify-content:center;
-    line-height:1.15;
-  }
   .actions {
     width:calc(100vw - 200px);
     flex-wrap:wrap;
@@ -1090,4 +1053,36 @@
   }
   .actions button { width:100%; min-height:44px; padding:3px 5px; justify-content:center; }
   .actions button kbd { display:none; }
+}
+/* Current mission, the errand under way and the phone share one column. */
+.side {
+  position: absolute;
+  z-index: 4;
+  top: calc(82px + env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+  max-width: min(330px, 62vw);
+  pointer-events: none;
+}
+.side > * { pointer-events: auto; }
+.side.side.side > button, .side.side > div { position: static; max-width: 100%; }
+@media (max-width:740px), (max-height:540px) {
+  .side { top: calc(62px + env(safe-area-inset-top)); left: 9px; }
+}
+/* The first missions: the task, the map, sound and menu. */
+.stage[data-novice='true'] .hud { flex-wrap: nowrap; align-items: flex-start; overflow: visible; }
+.stage[data-novice='true'] .hud > * { min-height: 46px; }
+.stage[data-novice='true'] .hud > :first-child { flex: 0 1 460px; min-width: 0; margin-right: auto; padding: 0; }
+.stage[data-novice='true'] .hud .tools { position: static; display: flex; flex-direction: row; gap: 8px; padding: 0; }
+.stage[data-novice='true'] .hud .mapTool { position: static; flex-direction: row; gap: 7px; width: auto; padding: 6px 13px; }
+.stage[data-novice='true'] .hud .longLabel { display: inline; }
+.stage[data-novice='true'] .tools .iconBtn { width: 46px; min-height: 46px; padding: 0; justify-content: center; }
+@media (max-width:620px) {
+  .toast { bottom: calc(146px + env(safe-area-inset-bottom)); width: max-content; }
+  .stage[data-novice='true'] .hud { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .stage[data-novice='true'] .hud > :first-child { flex: 1 1 100%; }
+  .stage[data-novice='true'] .side { top: calc(66px + env(safe-area-inset-top)); }
+  .stage[data-novice='true'] .actions { left: 142px; right: 12px; width: auto; max-width: none; transform: none; }
 }

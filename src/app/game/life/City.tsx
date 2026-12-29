@@ -40,7 +40,6 @@ const greeting = word('圣诞快乐！|Chúc mừng Giáng sinh!');
 const square = word('广场|Quảng trường');
 const wholeCity = -1;
 const signalNow = () => Math.floor(Date.now() / 1000) % 12;
-const stopAtRed = (from: Point, to: Point) => redEntry(from, to, signalNow());
 type Waypoint = { at: string; phone?: string };
 
 const Terrain = memo(function Terrain({ winter, belt = false }: { winter: boolean; belt?: boolean }) {
@@ -211,7 +210,7 @@ export function City({ winter, toggleWinter, tet = false, g, pin, setPin, initia
     [storyTarget, dailyGoals, scenePerson, scene]);
   const completed = useMemo(() => Object.keys(venues).filter(id => visitXp(g, id)), [g]);
   const blocked = paused || agendaOpen || !!venue || !!board || phone !== undefined || mapOpen;
-  const walk = useMapWalk(doors[g.at], blocked, cityArea, stopAtRed);
+  const walk = useMapWalk(doors[g.at], blocked, cityArea);
   const { p, walking, stop } = walk;
   const [signal, setSignal] = useState(signalNow);
   const [ticketIndex, setTicketIndex] = useState<number>();
@@ -256,7 +255,7 @@ export function City({ winter, toggleWinter, tet = false, g, pin, setPin, initia
     [mapOpen, p, destination]);
   const atDestination = waypoint && (waypoint.at === 'dodo' ? byDodo : reached(waypoint.at, p));
   const distanceToPlaza = distance(p, plaza);
-  const idle = !walking && !walk.route.length;
+  const idle = !walking;
   const shiftScene = catalog.get(g.dodoLife?.pin ?? '')?.shift;
   const atScene = !!scene && !shiftScene && reached(scene.at, p);
   const questShop = atScene && scene ? scenePerson?.shop ?? (doors[scene.at] ? scene.at : undefined) : undefined;
@@ -539,9 +538,7 @@ export function City({ winter, toggleWinter, tet = false, g, pin, setPin, initia
         />
       )}
       <div className={c.info} role="status">
-        {walk.route.length > 0 ? (
-          <button type="button" onClick={stop}>Dừng đi · {destination?.label}</button>
-        ) : g.time >= 1200 ? (
+        {g.time >= 1200 ? (
           <button type="button" onClick={() => guide('home')}>Đã qua 20:00 · Về nhà nghỉ nhé!</button>
         ) : phrase ? (
           <div className={phrase.speaker ? c.conversation : undefined}>

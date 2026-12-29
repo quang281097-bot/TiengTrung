@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { approach, distance, routeTo, steer, type Point } from './marketMotion';
+import { pressedKey } from '../pressedKey';
+import { distance, steer, type Point } from './marketMotion';
 
 export const directions = [
   { key: 'ArrowUp', label: 'Lên', x: 0, y: -1 },
@@ -20,7 +21,6 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
     left: false,
     row: 0,
     frame: 1,
-    moved: false,
     stick: neutral,
   });
   const input = useRef({
@@ -28,8 +28,6 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
     keys: new Set<string>(),
     pointer: -1,
     stick: neutral,
-    path: [] as Point[],
-    arrive: undefined as (() => void) | undefined,
     wake: (_immediate = false) => {},
   });
 
@@ -52,15 +50,8 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
       }
       const scale = Math.max(1, Math.hypot(x, y));
       const stick = { x: x / scale, y: y / scale };
-      const goal = control.path[0];
       const from = current.position;
-      const position = goal ? approach(from, goal, dt) : steer(from, stick, dt);
-      if (goal && position === goal) control.path.shift();
-      if (goal && !control.path.length && control.arrive) {
-        const arrive = control.arrive;
-        control.arrive = undefined;
-        arrive();
-      }
+      const position = steer(from, stick, dt);
       const delta = distance(from, position);
       const dx = position.x - from.x;
       const dy = position.y - from.y;
@@ -72,14 +63,13 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
           position,
           stick,
           frame,
-          moved: current.moved || walking,
           left: dx ? dx < 0 : current.left,
           row: !walking ? current.row : Math.abs(dx) * 1.6 > Math.abs(dy) ? 1 : dy > 0 ? 2 : 0,
         };
         control.pose = current;
         setPose(current);
       }
-      if (x || y || control.path.length || walking) raf = requestAnimationFrame(tick);
+      if (x || y || walking) raf = requestAnimationFrame(tick);
     }
     function wake(immediate = false) {
       if (immediate) {
@@ -95,7 +85,7 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
       raf = requestAnimationFrame(tick);
     }
     function down(e: KeyboardEvent) {
-      const key = e.key.toLowerCase();
+      const key = pressedKey(e);
       if (
         !bindings.has(key) ||
         e.altKey ||
@@ -106,20 +96,16 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
         return;
       e.preventDefault();
       if (e.repeat || control.keys.has(key)) return;
-      control.path = [];
-      control.arrive = undefined;
       control.keys.add(key);
       wake(true);
     }
     function up(e: KeyboardEvent) {
-      control.keys.delete(e.key.toLowerCase());
+      control.keys.delete(pressedKey(e));
     }
     function stop() {
       control.keys.clear();
       control.pointer = -1;
       control.stick = neutral;
-      control.path = [];
-      control.arrive = undefined;
       cancelAnimationFrame(raf);
       raf = 0;
       if (current.frame !== 1 || current.stick.x || current.stick.y) {
@@ -128,20 +114,12 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
         setPose(current);
       }
     }
-    // A submitted sign may still be walking to its destination during feedback.
-    const pending = control.path;
-    const arrive = control.arrive;
     let current = control.pose;
     control.wake = wake;
     stop();
-    if (!paused) {
-      control.path = pending;
-      if (!busy) control.arrive = arrive;
-      if (pending.length) wake();
-      if (!busy) {
-        window.addEventListener('keydown', down);
-        window.addEventListener('keyup', up);
-      }
+    if (!paused && !busy) {
+      window.addEventListener('keydown', down);
+      window.addEventListener('keyup', up);
     }
     window.addEventListener('blur', stop);
     document.addEventListener('visibilitychange', stop);
@@ -153,17 +131,6 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
       document.removeEventListener('visibilitychange', stop);
     };
   }, [paused, busy]);
-
-  function goTo(point: Point, arrive?: () => void) {
-    if (paused || busy) return;
-    const control = input.current;
-    control.keys.clear();
-    control.pointer = -1;
-    control.stick = neutral;
-    control.path = routeTo(control.pose.position, point);
-    control.arrive = arrive;
-    control.wake();
-  }
 
   function push(e: PointerEvent<HTMLDivElement>) {
     const control = input.current;
@@ -183,8 +150,6 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
     if (paused || busy || e.button !== 0 || !e.isPrimary) return;
     e.preventDefault();
     const control = input.current;
-    control.path = [];
-    control.arrive = undefined;
     control.keys.clear();
     control.pointer = e.pointerId;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -198,11 +163,14 @@ export function useMarketWalk(initial: Point, paused: boolean, busy: boolean) {
     control.wake();
   }
   function nudge(direction: Point) {
-    goTo(steer(pose.position, direction, 0.12));
+    if (paused || busy) return;
+    const control = input.current;
+    control.stick = direction;
+    control.wake(true);
+    control.stick = neutral;
   }
   return {
     ...pose,
-    goTo,
     nudge,
     pad: {
       onPointerDown: press,

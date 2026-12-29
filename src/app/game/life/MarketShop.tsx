@@ -149,7 +149,7 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
         {count ? (
           <div className={m.preview}>{lines(false)}</div>
         ) : (
-          <p>Chạm vào kệ để chọn hàng. Chọn món muốn nấu để tìm nhanh nguyên liệu còn thiếu.</p>
+          <p>Đi đến gần kệ rồi chạm biển quầy hoặc nhấn E. Chọn món muốn nấu để tìm nguyên liệu còn thiếu.</p>
         )}
         <button className={m.start} type="button" onClick={() => browse(-1)}>
           Xem giỏ · {money(price)} <Icon name="arrow-right" size={17} />
@@ -184,7 +184,7 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
           </header>
           {review ? (
             <div className={m.review}>
-              {count ? lines(true) : <p>Chạm vào một trong tám quầy để thêm hàng.</p>}
+              {count ? lines(true) : <p>Đến gần một trong tám quầy rồi chạm biển để thêm hàng.</p>}
               {picker}
               {shoppingList}
               <p>Mỗi ngày thanh toán một lần. Về nhà, mở Túi đi chợ để cất thực phẩm vào tủ lạnh.</p>

@@ -1,18 +1,16 @@
 import { clamp, distance, walkableArea, type Point, type Rect } from '../life/walkMap';
 import { assets, bounds, draw, loadArt, parse, serialize, type Layer } from '../map-editor/pixel/layers';
 import {
-  CORE_RESIDENT_SPOTS, DODO_SPOT, DYNAMIC_RESIDENT_SLOTS, HERO_RADIUS, NEW_MAP_H, NEW_MAP_W,
-  PRIMARY_SITE_IDS, SITE_ANCHORS, spawnFor, type SiteAnchor,
+  CORE_RESIDENT_SPOTS, DODO_SPOT, DYNAMIC_RESIDENT_SLOTS, EAST_SITE_IDS, HERO_RADIUS, NEW_MAP_H, NEW_MAP_IMAGE, NEW_MAP_W,
+  PRIMARY_SITE_IDS, SITE_ANCHORS, WEST_MAP_W, eastPaths, spawnFor, type SiteAnchor,
 } from './newCityLayout';
 
 // IDs in saved games are stable. Only their presentation and walk targets move.
 const buildings: Record<string, string> = {
   home: 'home', cafe: 'cafe', market: 'market', tea: 'tea', bakery: 'bakery', florist: 'florist',
   books: 'books', park: 'park-fountain', station: 'shelter', store: 'tea-neighbor', restaurant: 'cafe-red',
-  pets: 'cafe-side', teashop: 'tea', fashion: 'yellow-house', stationery: 'green-shop', post: 'brick-house',
-  bank: 'tea-neighbor', school: 'north-house', library: 'north-shop', ice: 'cafe-red', bikes: 'bicycle',
-  tech: 'market-side', buns: 'cafe-red', hotel: 'tea-neighbor', gifts: 'green-shop',
-  museum: 'north-shop', fruit: 'market', candy: 'bakery',
+  pets: 'cafe-side', teashop: 'tea', fashion: 'yellow-house', stationery: 'green-shop',
+  bikes: 'bicycle', tech: 'market-side', gifts: 'green-shop', fruit: 'market', candy: 'bakery',
 };
 const neighbors: Record<string, string> = {
   '389': 'home', '633': 'market', '1155': 'tea', '1388': 'cafe',
@@ -39,7 +37,7 @@ function walkingArea(layers: Layer[]) {
   const cell = 4;
   const floor = (n: number) => Math.floor(n / cell) * cell;
   const ceil = (n: number) => Math.ceil(n / cell) * cell;
-  let paths: Rect[] = [[ceil(edge), ceil(edge), floor(NEW_MAP_W - edge), floor(NEW_MAP_H - edge)]];
+  let paths: Rect[] = [[ceil(edge), ceil(edge), floor(WEST_MAP_W - edge), floor(NEW_MAP_H - edge)]];
   for (const [left, top, right, bottom] of obstacles) {
     const x1 = floor(left), x2 = ceil(right), y1 = floor(top), y2 = ceil(bottom);
     const next: Rect[] = [];
@@ -54,6 +52,7 @@ function walkingArea(layers: Layer[]) {
     paths = next;
   }
   if (!paths.length) throw new Error('Bản đồ không còn chỗ đi bộ.');
+  paths.push(...eastPaths(floor(WEST_MAP_W - edge)));
   return walkableArea({ width: NEW_MAP_W, height: NEW_MAP_H }, paths, cell);
 }
 
@@ -112,11 +111,18 @@ export function previewGeometry(layers: Layer[]) {
       throw new Error('Không có đường từ nhà đến ' + assets.get(buildings[id])!.title + '. Hãy chừa lối đi trong trình chỉnh sửa.');
     }
   }
+  const gate = SITE_ANCHORS.farm;
+  if (!area.onPath(gate) || !area.routeTo(homeDoor, gate).length) {
+    throw new Error('Hãy chừa lối xuống nông trại ở cầu thang giữa công viên và tiệm hoa.');
+  }
+  if (EAST_SITE_IDS.some(id => !area.routeTo(homeDoor, { x: sites[id].doorX, y: sites[id].doorY }).length)) {
+    throw new Error('Không có đường từ nhà sang khu phố phía đông. Hãy chừa lối đi ở mép phải bản đồ.');
+  }
   return {
     sites, residents, dodo, slots: DYNAMIC_RESIDENT_SLOTS.map(area.pavement),
     siteAnchor: (id: string) => sites[id] ?? sites.street,
     spawnFor: spawn, isWalkable: (x: number, y: number) => area.onPath({ x, y }),
-    routeTo: area.routeTo, pavement: area.pavement,
+    routeTo: area.routeTo, slide: area.slide, pavement: area.pavement,
     missing: PRIMARY_SITE_IDS.filter(id => !placed.has(buildings[id])).length,
     visible: visible.length,
   };
@@ -127,11 +133,19 @@ export async function renderPreview(text: string) {
   try { layers = parse(text); }
   catch { throw new Error('Tệp không hợp lệ. Hãy dùng Xuất → Bố cục JSON trong City Pixel Map With Home.'); }
   const geometry = previewGeometry(layers);
-  const art = await loadArt();
+  const whole = new Image();
+  whole.src = NEW_MAP_IMAGE;
+  const [art] = await Promise.all([loadArt(), whole.decode()]);
+  const west = document.createElement('canvas');
+  west.width = WEST_MAP_W;
+  west.height = NEW_MAP_H;
+  draw(west, art, layers);
   const canvas = document.createElement('canvas');
   canvas.width = NEW_MAP_W;
   canvas.height = NEW_MAP_H;
-  draw(canvas, art, layers);
+  const ctx = canvas.getContext('2d')!;
+  ctx.drawImage(whole, 0, 0);
+  ctx.drawImage(west, 0, 0);
   const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('Không tạo được ảnh bản đồ.');
   return { geometry, blob, text: serialize(layers) };

@@ -44,18 +44,14 @@
 .place[data-atlas=true][data-here=true] span { transform:translateY(-10%); }
 .place[data-atlas=true][data-plot=true][data-here=true] { align-items:center; }
 .place[data-atlas=true][data-plot=true][data-here=true] span { transform:none; }
-.hero,.hero i,.tile,.tile i,.preview { display:block; width:48px; height:48px; image-rendering:pixelated; }
+.hero,.tile,.tile i,.preview { display:block; width:48px; height:48px; image-rendering:pixelated; }
 .hero,.tile,.target,.wave,.petal { position:absolute; }
 .tile { transform-origin:50% 92%; }
 .tile i,.preview { background:url('/game/farm/sprites.png') no-repeat; }
 .preview { margin:auto; }
 .hero { z-index:4; transform:translate(-50%,-88%); }
-.hero i { position:relative; background:url('/game/nhat-tuyet-street.webp') no-repeat 35.36% 98.5% /400% 300%; filter:drop-shadow(0 1px 1px #36181372); }
 .hero::before { content:''; position:absolute; width:21px; height:6px; background:#5739186e; border-radius:50%; left:14px; bottom:2px; }
 .hero::after { content:''; position:absolute; left:20px; top:-6px; background:#ffd339; border:1px solid #704018; width:8px; height:8px; transform:rotate(45deg); }
-.hero[data-left=true] i { transform:scaleX(-1); }
-.hero[data-walk=true] i { animation:walk .42s steps(1) infinite; }
-@keyframes walk { 0% {background-position-x:6.08%} 25% {background-position-x:35.36%} 50% {background-position-x:64.73%} 75% {background-position-x:93.83%} }
 .target { z-index:2; width:15px; height:11px; transform:translate(-50%,-50%); border-radius:50%; background:#ffcc4a; border:2px solid #fffbd7; box-shadow:0 0 0 2px #b46b19,0 0 7px #fff7b3; }
 .timer,.grid time {
   color:#fffbd3; background:#164b3f; border:1px solid #fcdf8b; border-radius:4px;
@@ -87,11 +83,13 @@
 .place[data-danger=true] span { background:#a63a27; color:#fff9dd; }
 .place[data-danger=true] em { color:#fff9dd; }
 
-.tools {
-  position:absolute; z-index:7; display:flex; align-items:flex-start; gap:6px;
-  top:calc(max(11px,env(safe-area-inset-top)) + 60px); left:max(13px,env(safe-area-inset-left));
-  flex-wrap:wrap; max-width:calc(100% - 24px);
+.controls {
+  position:absolute; z-index:7; top:max(11px,env(safe-area-inset-top));
+  left:max(13px,env(safe-area-inset-left)); right:max(13px,env(safe-area-inset-right));
+  display:grid; gap:10px; pointer-events:none;
 }
+.controls button { pointer-events:auto; }
+.tools { display:flex; align-items:flex-start; gap:6px; flex-wrap:wrap; }
 .tools button {
   background:#fff0c8; border:2px solid #663721; font-size:14px; font-weight:800;
   color:#563015; padding:7px 10px; border-radius:10px; box-shadow:inset 0 -2px #efb764,0 2px #592d14;
@@ -150,7 +148,8 @@
 .task span { font-size:14px; }
 .task span[data-done=true] { color:#1d6349; }
 @media (max-width:740px) {
-  .tools { top:calc(max(6px,env(safe-area-inset-top)) + 53px); left:8px; gap:4px; max-width:calc(100% - 16px); }
+  .controls { top:max(6px,env(safe-area-inset-top)); left:7px; right:7px; gap:8px; }
+  .tools { gap:4px; }
   .tools button { padding:6px; font-size:12px; min-height:33px; }
 }
 @media(max-width:460px) {
@@ -178,10 +177,8 @@
   @keyframes swim { 0% { transform:translate(11px,-3px); } 100% { transform:translate(-13px,3px); } }
   @keyframes petal { 0%{opacity:0} 20%,85%{opacity:.88} 65%{transform:translate(24px,58px)} 100% {opacity:0;transform:translate(13px,82px)} }
 }
-.hud,.dock,.home,.stick,.legend { position:absolute; z-index:7; }
+.dock,.home,.stick,.legend { position:absolute; z-index:7; }
 .hud,.dock { display:flex; align-items:center; gap:8px; }
-.hud { top:max(11px,env(safe-area-inset-top)); left:max(13px,env(safe-area-inset-left)); right:max(13px,env(safe-area-inset-right)); pointer-events:none; }
-.hud>* { pointer-events:auto; }
 .hud button,.hud div,.map .home,.dock button,.legend {
   border:2px solid var(--wood); border-radius:12px; padding:8px 13px; min-height:42px;
   font-weight:800; box-shadow:inset 0 -2px #d6964c,0 3px #57311d,0 4px 10px #51220e66;
@@ -238,7 +235,7 @@
 }
 
 @media (max-width:740px) {
-  .hud { left:7px; right:7px; gap:5px; top:max(6px,env(safe-area-inset-top)); }
+  .hud { gap:5px; }
   .hud button,.map .home,.dock button { min-height:37px; border-radius:9px; font-size:13px; padding:6px 8px; }
   .hud button span { display:none; }
   .hud div { font-size:13px; padding:4px 7px; }

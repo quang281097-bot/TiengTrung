@@ -28,13 +28,13 @@ Phạm vi gồm các nhiệm vụ có tiến độ riêng ở bảng Dodo và đ
 
 ### Phố tự do
 
-Trên bản đồ, chọn **Phố tự do** hoặc nhấn **J**. Có thể nhận ba chuyến cùng lúc, đi chơi ở chỗ khác rồi quay lại, kể cả sau khi sang ngày mới. Những hoạt động này mở từ ngày đầu và nằm ngoài 227 mục cố định.
+Trên phố, mở **Hôm nay** (phím **J**) → **Tất cả việc trong phố** → **Phố tự do**. Có thể nhận ba chuyến cùng lúc, đi chơi ở chỗ khác rồi quay lại, kể cả sau khi sang ngày mới. Những hoạt động này mở từ ngày đầu và nằm ngoài 227 mục cố định.
 
 - **Bếp sẻ chia** · Nghe khách đặt món, xử lý thay đổi, đóng gói rồi giao. Trời mưa cần túi chống nước, buổi tối cần túi giữ nhiệt.
 - **Bưu cục bí mật** · Ghép lời khai với màu sắc, vị trí và món đồ. Từ manh mối bằng tiếng Trung, tìm mã tủ rồi báo tin cho chủ đồ.
 - **Vườn ánh sáng** · Tính giờ vào cửa, số vé còn bán được và tiền vé. Thông báo giờ đón khách bằng tiếng Trung.
 - **Góp sức cho phố** cho 2 sao và 5 điểm thân thiết. **Nhận việc riêng** đổi điểm giao, trả nhiều tiền hơn và cho 1 sao cùng 2 điểm thân thiết. Tích 2, 6 rồi 12 sao để thay đổi diện mạo quảng trường, hiệu sách hoặc công viên.
-- **Bưu thiếp** · Mỗi ngày có một câu đố, một nơi để tìm và một lượt nhận thưởng. Bộ sưu tập gồm 10 mẫu. **Vườn nhỏ** có 6 vị trí trồng bạc hà, dâu tây hoặc hướng dương. Tưới cây hoặc gặp mưa rút ngắn một ngày, hai cách không cộng dồn.
+- **Bưu thiếp** · Mỗi ngày có một câu đố, một nơi để tìm và một lượt nhận thưởng. Bộ sưu tập gồm 10 mẫu.
 - **Đi bộ** · Chạm dấu ✦ gần một cửa tiệm để ghé quầy nhỏ. Chọn **Bản đồ** để xem các địa điểm và dẫn đường khi cần.
 
 Cấp nhân vật tăng theo XP từ nhiều hoạt động. Từ cấp 50, mỗi 700 XP mở thêm một cấp. Ba nhóm chuyến có độ khó riêng, điều chỉnh theo cấp và kết quả của từng nhóm. Nhật ký mỗi nhóm ghi đủ sáu chuyến khác nhau trước khi lặp lại. Sổ ghi chép lưu các manh mối trong chuyến. Nếu tắt tiếng, câu nghe cũng hiện bằng chữ.
@@ -43,7 +43,7 @@ Cấp nhân vật tăng theo XP từ nhiều hoạt động. Từ cấp 50, mỗ
 
 ### Nông trại ven hồ
 
-Mở **Phố tự do** (J) → **Nông trại ven hồ** → **Dẫn đường đến nông trại** hoặc chạm biển **农场** cạnh công viên. Trong trại, chọn địa điểm trên **Sơ đồ** (M) để đánh dấu. Dùng cần điều khiển, phím mũi tên hoặc WASD để di chuyển. Đến gần rồi chạm vào địa điểm hoặc bấm E.
+Đi xuống cầu thang giữa công viên và tiệm hoa, đến biển **农场** rồi bấm **E** hoặc **Vào nông trại**. Để ghim đường đi, mở **Hôm nay** (J) → **Tất cả việc trong phố** → **Nông trại** → **Dẫn đường đến nông trại**. Trong trại, chọn địa điểm trên **Sơ đồ** (M) để đánh dấu. Dùng cần điều khiển, phím mũi tên hoặc WASD để di chuyển. Đến gần rồi chạm vào địa điểm hoặc bấm E.
 
 #### Mua giống và kiếm tiền
 
@@ -56,23 +56,23 @@ Mở **Phố tự do** (J) → **Nông trại ven hồ** → **Dẫn đường �
 
 Chọn **Ra phố → Bản đồ → Siêu thị · Bán nông sản**. Đến cửa siêu thị và bấm **Bán nông sản**. Quầy thu mua mở từ cấp 1 cho người đã có nông trại. Khi đã mở khóa mua sắm, bạn cũng có thể bán trong siêu thị lúc rảnh. Chọn tên tiếng Trung để nghe. Bấm **Bán 1** hoặc bán toàn bộ số lượng của một loại. Hai nơi dùng chung kho. Siêu thị trả thêm ¥1 mỗi sản phẩm so với giá bán lẻ ở trại. Mỗi giao dịch mất 5 phút trong game.
 
-| Cây trồng | Giá hạt | Số ngày có nước | Giá tại trại | Giá siêu thị |
+| Cây trồng | Giá hạt | Giờ trong game khi đủ nước | Giá tại trại | Giá siêu thị |
 | --- | ---: | ---: | ---: | ---: |
-| Cà rốt 胡萝卜 | ¥2 | 1 | ¥5 | ¥6 |
-| Ngô 玉米 | ¥3 | 2 | ¥9 | ¥10 |
-| Cà chua 西红柿 | ¥5 | 3 | ¥14 | ¥15 |
-| Lúa 水稻 (thu gạo 大米) | ¥4 | 2 | ¥10 | ¥11 |
-| Dâu tây 草莓 | ¥5 | 2 | ¥12 | ¥13 |
-| Bí đỏ 南瓜 | ¥7 | 3 | ¥17 | ¥18 |
-| Cà tím 茄子 | ¥4 | 2 | ¥10 | ¥11 |
-| Dưa hấu 西瓜 | ¥9 | 4 | ¥23 | ¥24 |
+| Cà rốt 胡萝卜 | ¥2 | 6 | ¥5 | ¥6 |
+| Ngô 玉米 | ¥3 | 12 | ¥9 | ¥10 |
+| Cà chua 西红柿 | ¥5 | 18 | ¥14 | ¥15 |
+| Lúa 水稻 (thu gạo 大米) | ¥4 | 12 | ¥10 | ¥11 |
+| Dâu tây 草莓 | ¥5 | 12 | ¥12 | ¥13 |
+| Bí đỏ 南瓜 | ¥7 | 18 | ¥17 | ¥18 |
+| Cà tím 茄子 | ¥4 | 12 | ¥10 | ¥11 |
+| Dưa hấu 西瓜 | ¥9 | 24 | ¥23 | ¥24 |
 
 Siêu thị còn mua trứng gà (鸡蛋) ¥8/quả, sữa bò (牛奶) ¥10/chai, cá (鱼) ¥14/con, nấm (蘑菇) ¥12/cây, táo và cam ¥5/quả.
 
 #### Từng ô đất và từng đàn vật nuôi
 
 - Có 8 luống, mỗi luống gồm 9 ô, tổng cộng 72 ô. **Một hạt chỉ trồng một cây trong ô đã chọn.** Có thể trồng các loại khác nhau cạnh nhau. Chọn từng ô để gieo, tưới hoặc thu hoạch. Cây trong bản lưu cũ chuyển vào ô giữa của luống tương ứng.
-- Số giờ trên cây tính theo đồng hồ trong game và làm tròn lên. Chọn từng ô để xem số giờ, phút còn lại. Thời gian dự kiến tính đến 06:30 của ngày thu hoạch nếu tưới đủ nước. Dấu **!** báo đất khô, dấu **✓** trên cây báo đã chín. Mưa tự tưới. Cây không lớn vào ngày khô. Mỗi ô chín cho 1 sản phẩm và 5 XP. Lúa cho gạo (大米).
+- Giờ trên cây làm tròn lên, dưới một giờ sẽ hiện số phút. Chọn từng ô để xem giờ dự kiến thu. Cà rốt tưới xong lúc 09:00 chín lúc 15:00 cùng ngày. Dấu **!** báo đất khô, dấu **✓** báo cây đã chín. Đất khô thì đồng hồ tạm dừng. Mưa tự tưới. Cây đủ ẩm tiếp tục lớn khi bạn ngủ. Mỗi ô chín cho 1 sản phẩm và 5 XP. Lúa cho gạo (大米).
 - Cho ăn mỗi ngày. Sau hai bữa vào hai ngày khác nhau, hôm sau có thể nhặt trứng, vắt sữa, lấy nấm heo tìm được hoặc thu cá. Mỗi lần thu được 2 sản phẩm và 15 XP. Gà, bò và heo trưởng thành cần một bữa cho đợt tiếp theo.
 - Cây héo khi khô, vật nuôi đói khi thiếu thức ăn. Sau 2 ngày thiếu chăm sóc, hãy cứu ngay trước khi ngủ. **Sau 3 ngày liên tiếp**, cây hoặc vật nuôi sẽ chết, kể cả khi đã có thể thu hoạch. Chọn **Dọn cây chết**, **Dọn chuồng** hoặc **Dọn ao** rồi dùng giống mới. Chỉ tính ngày trong game. Tắt game không làm trôi ngày.
 
@@ -84,7 +84,7 @@ Xem ở **Nhiệm vụ** ngay trong trại hoặc **Dodo → Hằng ngày**. Tr�
 - **Đơn mùa vụ** · Mở **Hành trình 50 cấp → Nhiệm vụ trồng trọt** hoặc chọn **Đơn mùa vụ** trong mục Hằng ngày. Mua hạt có dấu ★, gieo, tưới, thu hoạch, rồi đến siêu thị bán đúng loại. Mưa cũng được tính. Loại cây được chọn theo ngày nhận đơn và giữ nguyên đến lúc trả thưởng. Đơn đầu tiên ngày 1 yêu cầu cà rốt. Bán ở trại vẫn có tiền nhưng không hoàn thành bước bán ở siêu thị. Thưởng thêm 110 XP và ¥10.
 - **Chăn nuôi** · Đưa con giống vào nuôi, cho ăn, thu sản phẩm. Thưởng 90 XP và ¥8. Có thể tiếp tục với đàn đang nuôi.
 
-**Ra phố** đưa Tiểu Tuyết về công viên. **Về nhà** dẫn tới cửa nhà để bạn vào ngủ và sang ngày mới.
+**Ra phố** đưa Tiểu Tuyết trở lại cầu thang giữa công viên và tiệm hoa. **Về nhà** dẫn tới cửa nhà để bạn vào ngủ và sang ngày mới.
 
 <a id="kiemtra"></a>
 
@@ -94,7 +94,7 @@ Xem ở **Nhiệm vụ** ngay trong trại hoặc **Dodo → Hằng ngày**. Tr�
 - **Ngày 2** · Mướp đi lạc. Mở điện thoại → Chuyện phố → Mèo con mất tích. Hỏi bà Lâm, theo dấu chân, nhận ra mèo cam dưới bàn và báo tin cho bà. Mướp tự về với Tiểu Tuyết. Nếu chưa tìm xong, nhiệm vụ vẫn còn vào hôm sau.
 - **Nhiệm vụ 03–06** · Mở tủ lạnh, lập danh sách mì trứng, mua và cất nguyên liệu. Nấu đúng món đã giao, đi dạo phố, làm quen với các cửa hàng rồi đọc tin tuyển dụng.
 - **Sau phỏng vấn 08** · Lịch mới có ca làm từ thứ Hai đến thứ Sáu. Hai lần sai với cùng khách, kể cả hết giờ hoặc xin lỗi sai, khiến khách bỏ đi và trừ tối đa 25 XP. Không có tip cho khách đó. Rời quầy không xóa lần sai.
-- **Thông báo** · Chấm trên nút Hành trình, chuông trên phố, các mục điện thoại và lịch trong ngày cho biết việc có thể làm. Ở nhà, chạm lời nhắc dọn dẹp để đi đến đồ vật, chạm lần nữa để cất.
+- **Thông báo** · Chấm trên nút Hành trình, chuông trên phố, các mục điện thoại và lịch trong ngày cho biết việc có thể làm. Ở nhà, chạm lời nhắc dọn dẹp để xem đường trên sơ đồ. Dùng cần hoặc bàn phím đến gần rồi chạm để cất.
 
 <a id="giadung"></a>
 
@@ -2025,7 +2025,7 @@ Tiểu Mẫn nghe tiếng chuông lúc trời nổi gió. Chiếc xe chở hạt
 
 **1. Gặp người giao nhiệm vụ · Tiểu Mẫn**
 
-**2. Vào nông trại · Nhặt chuông · Công viên** — Đến ao cá nhặt chuông.
+**2. Vào nông trại · Nhặt chuông · Cầu thang xuống nông trại** — Đến ao cá nhặt chuông.
 
 **3. Phân biệt điều tận mắt thấy với lời đồn · Công viên**
 
@@ -2152,7 +2152,7 @@ Bản đồ đánh dấu mái che trong vườn quả. Tìm lại xe, đối chi
 
 **1. Gặp người giao nhiệm vụ · Bà Lâm**
 
-**2. Vào nông trại · Tìm lại xe hàng · Công viên** — Vào vườn quả tìm xe.
+**2. Vào nông trại · Tìm lại xe hàng · Cầu thang xuống nông trại** — Vào vườn quả tìm xe.
 
 **3. Tìm lý do xe bị chuyển đi · Công viên**
 
@@ -2182,7 +2182,7 @@ Cả phố muốn cảm ơn bà Lâm. Gom hai cà rốt, hai bắp ngô, một t
 
 **1. Gặp người giao nhiệm vụ · Tiểu Châu**
 
-**2. Vào nông trại · Đóng giỏ tặng bà · Công viên** — Đem 2 cà rốt, 2 ngô, 1 táo và 1 cam đến quầy đóng giỏ.
+**2. Vào nông trại · Đóng giỏ tặng bà · Cầu thang xuống nông trại** — Đem 2 cà rốt, 2 ngô, 1 táo và 1 cam đến quầy đóng giỏ.
 
 **3. Kiểm tra phần rau còn thiếu · Công viên**
 

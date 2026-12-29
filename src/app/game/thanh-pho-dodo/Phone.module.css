@@ -148,6 +148,15 @@ button.launch.launch {
   .phone nav button { padding: 6px 1px; }
   .scroll { padding: 10px; }
 }
+@media (min-width:480px) and (max-height:540px) {
+  .firstHint {
+    position: fixed;
+    top: calc(63px + env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    max-width: 36vw;
+    min-height: 36px;
+  }
+}
 @media (max-height:480px) {
   .phone header small { display: none; }
   .phone nav button { flex-direction: row; }

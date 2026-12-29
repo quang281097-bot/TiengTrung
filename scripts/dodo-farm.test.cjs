@@ -121,17 +121,17 @@ test('All eight fields are independent from street gardens. Water and rain count
   p.reject('water','a3');
   const rain=()=>{p.game.weather=1;waterAfterRain(p.game);};
   rain();
-  assert.equal(fieldView(p.game,'a3').left,1);
-  assert.equal(fieldView(p.game,'b3').left,2);
-  p.tomorrow();
+  assert.equal(fieldView(p.game,'a3').hours,6);
+  assert.equal(fieldView(p.game,'b3').hours,12);
+  p.game.time+=360;
   assert(farmReady(p.game));
+  p.reject('pick','b3');
   p.run('pick','a3');
   p.reject('pick','a3');
+  p.tomorrow();
+  assert(farmReady(p.game));
   p.run('pick','d3');
-  p.reject('pick','b3');
-  rain();p.tomorrow();
   p.run('pick','b3');
-  rain();p.tomorrow();
   p.run('pick','c3');
   assert.deepEqual(p.game.dodoWorld.farm.barn,{carrot:2,corn:1,tomato:1});
   assert.equal(p.game.dodoWorld.garden,undefined);
@@ -212,6 +212,8 @@ test('Rice grows through three stages. A calf and a piglet grow up and produce m
   p.run('sow','d9','rice');
   p.run('water','d9');
   assert.equal(fieldView(p.game,'d9').stage,0);
+  p.game.time+=360;
+  assert.equal(fieldView(p.game,'d9').stage,1);
   for(const key of ['dairy','sty']){
     p.run('buy',key);
     p.run('raise',key);
@@ -219,15 +221,13 @@ test('Rice grows through three stages. A calf and a piglet grow up and produce m
     p.reject('feed',key);
   }
   p.tomorrow();
-  assert.equal(fieldView(p.game,'d9').stage,1);
-  if(!fieldView(p.game,'d9').watered)p.run('water','d9');
+  assert.equal(fieldView(p.game,'d9').stage,2);
+  p.run('pick','d9');
   for(const key of ['dairy','sty']){
     p.run('feed',key);
     p.reject('collect',key);
   }
   p.tomorrow();
-  assert.equal(fieldView(p.game,'d9').stage,2);
-  p.run('pick','d9');
   for(const key of ['dairy','sty']){
     p.run('collect',key);
     assert(penView(p.game,key).adult);
@@ -322,7 +322,7 @@ test('Three missed days kill livestock and crops, removing their yield until cle
   assert.deepEqual(farmCare(p.game),{dry:1,hungry:1,urgent:0,lost:0});
   p.reject('clear','a4');p.reject('clear','coop');
   dryMorning(p);
-  assert.equal(fieldView(p.game,'a4').left,1);
+  assert.equal(fieldView(p.game,'a4').minutes,360);
   dryMorning(p);
   assert.equal(farmCare(p.game).urgent,2);
   assert.match(cityCommands(p.game).find(cmd=>cmd.key==='sleep').label,/Sẽ mất cây hoặc vật nuôi/);
@@ -410,34 +410,78 @@ test('From the bridge a player can walk left to the eight-bed garden and up to t
   assert(!nearStop(pos,'dairy'));
 });
 
+test('A watered carrot takes exactly six game hours, including after a reload and repeated rain',()=>{
+  const p=player();
+  p.run('buy','carrot');p.run('sow','a1','carrot');
+  p.game.time=535;
+  assert.equal(fieldView(p.game,'a1').minutes,360);
+  p.run('water','a1');
+  assert.equal(p.game.time,540);
+  assert.equal(fieldView(p.game,'a1').timer,'6h');
+  p.game.time=720;
+  p.game.weather=1;
+  waterAfterRain(p.game);
+  const loaded=resumeCity(restore(JSON.stringify(p.game)));
+  assert.equal(fieldView(loaded,'a1').minutes,180);
+  assert.equal(fieldView(loaded,'a1').stage,1);
+  p.game.time=899;
+  assert.equal(fieldView(p.game,'a1').timer,'1p');
+  p.reject('pick','a1');
+  p.game.time++;
+  assert.equal(fieldView(p.game,'a1').timer,'✓');
+  p.run('pick','a1');
+  p.reject('pick','a1');
+  assert.equal(p.game.day,1);
+  assert.equal(p.game.dodoWorld.farm.barn.carrot,1);
+  p.run('buy','carrot');p.run('sow','a1','carrot');
+  assert.equal(fieldView(p.game,'a1').minutes,360);
+  assert(fieldView(p.game,'a1').watered);
+});
+
+test('Late watering grows through the night, dry soil pauses the timer, and rain resumes it',()=>{
+  const p=player();
+  p.run('buy','corn');p.run('sow','a1','corn');
+  p.game.time=1315;
+  p.run('water','a1');
+  dryMorning(p);
+  assert.equal(fieldView(p.game,'a1').minutes,210);
+  p.game.time+=180;
+  assert.equal(fieldView(p.game,'a1').minutes,210);
+  p.game.weather=1;waterAfterRain(p.game);
+  p.game.time+=209;
+  p.reject('pick','a1');
+  p.game.time++;
+  p.run('pick','a1');
+});
+
 test('Eight crop timers track game minutes. Dry nights delay harvest and all kinds can go to the supermarket',()=>{
   const p=player();
   receive(p.game,'Ca 1',1500);
   assert.equal(seeds.length,8);
-  const group=seeds.map((seed,i)=>({seed,cell:plots[i]+'4',days:produce[seed].days-1}));
-  for(const {seed,cell,days} of group) {
+  const group=seeds.map((seed,i)=>({seed,cell:plots[i]+'4',hours:produce[seed].hours}));
+  assert.deepEqual(group.map(c=>c.hours),[6,12,18,12,12,18,12,24]);
+  for(const {seed,cell,hours} of group) {
     p.run('buy',seed);p.run('sow',cell,seed);
     p.reject('sow','a1',seed);
     const planted=fieldView(p.game,cell);
-    assert.equal(planted.minutes,days*1440+390-p.game.time);
+    assert.equal(planted.minutes,hours*60);
     assert.equal(planted.hours,Math.ceil(planted.minutes/60));
   }
   dryMorning(p);
-  for(const {cell,days} of group)assert.equal(fieldView(p.game,cell).hours,24*days);
-  for(let elapsed=0;elapsed<4;elapsed++) {
-    for(const {cell,days} of group) {
-      if(days<=elapsed)continue;
-      const before=fieldView(p.game,cell);
-      assert.equal(before.left,days-elapsed);
-      assert(!before.ready);
+  for(const {cell,hours} of group) {
+    assert.equal(fieldView(p.game,cell).hours,hours);
+    p.run('water',cell);
+    assert.equal(fieldView(p.game,cell).minutes,hours*60);
+  }
+  dryMorning(p);
+  for(const {cell,hours} of group) {
+    if(hours===24) {
+      assert.equal(fieldView(p.game,cell).minutes,40);
       p.run('water',cell);
-      assert.equal(fieldView(p.game,cell).minutes,before.minutes-5);
+      p.game.time+=40;
     }
-    dryMorning(p);
-    for(const {cell,days} of group)if(days===elapsed+1) {
-      assert.equal(fieldView(p.game,cell).hours,0);
-      p.run('pick',cell);
-    }
+    assert.equal(fieldView(p.game,cell).hours,0);
+    p.run('pick',cell);
   }
   const balance=total(p.game.wallet);
   for(const seed of seeds)p.other(marketSaleKey(p.game,seed,1,true));
@@ -501,10 +545,10 @@ test('Seasonal growing orders cover all eight varieties, keep the requested crop
       if(!fieldView(p.game,cell).watered)p.run('water',cell);
     }
     assert.equal(status().found,3);
-    for(let i=0;i<produce[seed].days-1;i++){
+    for(let i=0;i<2 && !fieldView(p.game,'f2').ready;i++){
       dryMorning(p);
       assert.equal(orderSeed(p.game),seed);
-      if(!fieldView(p.game,'f1').ready)for(const cell of ['f1','f2'])p.run('water',cell);
+      for(const cell of ['f1','f2'])if(!fieldView(p.game,cell).ready)p.run('water',cell);
     }
     p.run('pick','f1');p.run('pick','f2');
     assert.equal(status().found,4);
@@ -543,13 +587,30 @@ test('Damaged farm data is repaired without losing healthy crops or supplies',()
   const g=startJourneyCity();
   g.dodoWorld={tracks:{},farm:{fields:{a:{seed:'carrot',planted:1,watered:true},b:{seed:'unknown',planted:0,watered:false}},
     coop:{adult:false,feeds:3,last:0},pond:{adult:false,feeds:0,last:0},barn:{fish:-1,eggs:2,corn:1e30},delivered:20}};
-  assert.deepEqual(resumeCity(g).dodoWorld.farm,{fields:{a5:{seed:'carrot',planted:1,watered:true,growth:0,missed:0}},pond:{adult:false,feeds:0,last:0,ready:false,missed:0},barn:{eggs:2}});
+  assert.deepEqual(resumeCity(g).dodoWorld.farm,{fields:{a5:{seed:'carrot',planted:1,wateredAt:390,grownMinutes:0,missed:0}},pond:{adult:false,feeds:0,last:0,ready:false,missed:0},barn:{eggs:2}});
+});
+
+test('Legacy day-based farms retain ripe crops, partial progress and dry soil after migration',()=>{
+  const g=startJourneyCity();
+  g.day=3;
+  g.dodoWorld={tracks:{},farm:{fields:{
+    a1:{seed:'carrot',planted:1,watered:false,growth:1,missed:1},
+    a2:{seed:'pumpkin',planted:1,watered:false,growth:2,missed:0},
+    a3:{seed:'rice',planted:3,wateredAt:9999,grownMinutes:9999,missed:0},
+  },barn:{}}};
+  const loaded=resumeCity(g);
+  assert(fieldView(loaded,'a1').ready);
+  assert.equal(fieldView(loaded,'a2').hours,6);
+  assert(!fieldView(loaded,'a2').watered);
+  assert.equal(fieldView(loaded,'a3').hours,12);
+  assert(!fieldView(loaded,'a3').watered);
+  assert.deepEqual(resumeCity(restore(JSON.stringify(loaded))),loaded);
 });
 
 function farmPlayer(count, barn={}, animals=[]) {
   const p=player();
   const fields=Object.fromEntries(cells.slice(0,count).map(key=>[key,
-    {seed:'carrot',planted:1,watered:true,growth:0,missed:0}]));
+    {seed:'carrot',planted:1,wateredAt:390,grownMinutes:0,missed:0}]));
   const farm={fields,barn};
   for (const k of animals) farm[k]={adult:true,feeds:1,last:1,ready:false,missed:0};
   p.game.dodoWorld={tracks:{},farm};
@@ -561,7 +622,7 @@ test('Only growing farms attract a thief, with living crops, harvested vegetable
   small.tomorrow();
   assert(!small.game.dodoWorld.farm.theft);
   const dry=farmPlayer(18);
-  for(const f of Object.values(dry.game.dodoWorld.farm.fields))f.watered=false;
+  for(const f of Object.values(dry.game.dodoWorld.farm.fields))f.wateredAt=null;
   dry.tomorrow();
   assert(!dry.game.dodoWorld.farm.theft);
   const p=farmPlayer(18);
@@ -660,7 +721,7 @@ test('Invalid theft data cannot create goods, overwrite a herd or reserve an occ
   assert.deepEqual(saved.coop,farm.coop);
 });
 
-test('The farm shows only the current clue, then reveals the thief and clears the alert on recovery',()=>{
+function farmRenderer() {
   const {createElement}=require('react');
   const {renderToStaticMarkup}=require('react-dom/server');
   require.extensions['.css']=mod=>{mod.exports={};};
@@ -670,6 +731,28 @@ test('The farm shows only the current clue, then reveals the thief and clears th
   const {FarmMap}=require(root+'FarmMap');
   const {FarmPanel}=require(root+'FarmPanel');
   const {DayPlan}=require(root+'DayPlan');
+  return { FarmMap, FarmPanel, DayPlan, createElement, renderToStaticMarkup };
+}
+
+test('The seed shop and field panel show game hours, minutes and the actual same-day harvest',()=>{
+  const {FarmPanel, createElement, renderToStaticMarkup}=farmRenderer();
+  const p=player();
+  const panel=spot=>renderToStaticMarkup(createElement(FarmPanel,{g:p.game,spot,cell:'a1'}));
+  assert.match(panel('barn'),/6 giờ · Túi 0/);
+  p.run('buy','carrot');p.run('sow','a1','carrot');
+  assert.match(panel('a'),/Đất khô/);
+  p.game.time=535;
+  p.run('water','a1');
+  assert.match(panel('a'),/Có thể thu lúc 15:00 hôm nay/);
+  p.game.time=895;
+  assert.match(panel('a'),/Còn 5 phút/);
+  assert.doesNotMatch(panel('a'),/Thu hoạch cà rốt/);
+  p.run('buy','carrot');
+  assert.match(panel('a').replace(/<[^>]+>/g,''),/Thu hoạch cà rốt/);
+});
+
+test('The farm shows only the current clue, then reveals the thief and clears the alert on recovery',()=>{
+  const {FarmMap, FarmPanel, DayPlan, createElement, renderToStaticMarkup}=farmRenderer();
   const p=farmPlayer(9,{apple:1},['coop','dairy']);
   const render=(component,spot)=>renderToStaticMarkup(createElement(component,{g:p.game,spot}));
   p.tomorrow();

@@ -202,11 +202,7 @@
 .player {
   width: 11.6%;
   aspect-ratio: 1;
-  background: url('/game/nhat-tuyet-street.webp') 35.36% 98.5% / 400% 300%;
   translate: -50% -91%;
-}
-.player[data-walk='true'] {
-  animation: walk 0.49s steps(1) infinite;
 }
 .barista {
   width: 10.7%;
@@ -393,20 +389,6 @@
     transform: translate(0.5cqw, -3.5cqw) scale(1.6);
   }
 }
-@keyframes walk {
-  0% {
-    background-position-x: 6.08%;
-  }
-  25% {
-    background-position-x: 35.36%;
-  }
-  50% {
-    background-position-x: 64.73%;
-  }
-  75% {
-    background-position-x: 93.83%;
-  }
-}
 @media (max-width: 1060px) {
   .scene[data-open='true'] > header button span {
     display: none;
@@ -522,11 +504,18 @@
     display: none;
   }
 }
+.scene .guide[data-walking='true'] {
+  left: auto;
+  right: max(12px,env(safe-area-inset-right));
+  bottom: max(18px,env(safe-area-inset-bottom));
+  translate: none;
+  max-width: min(305px, 55vw);
+}
+.scene .guide[data-walking='true'] span { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .world *,
   .visitor .sprite,
-  .barista .sprite,
-  .player[data-walk='true'] {
+  .barista .sprite {
     animation: none;
   }
 }

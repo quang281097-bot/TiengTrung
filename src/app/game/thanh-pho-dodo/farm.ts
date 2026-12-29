@@ -1,6 +1,6 @@
 import { seeds, products, produce, type Seed, type Product } from './farmProduce';
 import { recordFarmWork } from './farmWork';
-import { addTime, pick, type Game } from '../life/model';
+import { addTime, pick, wakeTime, type Game } from '../life/model';
 import { debit, receive } from '../life/wallet';
 import { spending } from '../life/payment';
 import { farmProgress, harvestStep } from './quests';
@@ -8,8 +8,9 @@ import { location, reached } from './cityLife';
 import { nearStop, plots, stops, type WorkSpot } from './farmLayout';
 import type { Point } from '../life/walkMap';
 import { festivalJob } from './lakeFestival';
+import { professions } from './professions';
 
-export const farmGate = 'park';
+export const farmGate = professions.farm.site;
 export { plots };
 export { seeds, products, produce, type Seed, type Product };
 export const pens = ['coop', 'pond', 'dairy', 'sty'] as const;
@@ -43,7 +44,16 @@ export const shop = {
   dairy: { name:'一头小牛|1 bê con', price:28, sprite:16 },
   sty: { name:'一只小猪|1 heo con', price:22, sprite:17 },
 } as const;
-type Field = { seed: Seed; planted: number; watered: boolean; growth: number; missed: number };
+// Credit completed days separately. Today's growth is derived from the game
+// clock, so opening the map or restoring a save never advances the timer.
+type Field = { seed: Seed; planted: number; grownMinutes: number; wateredAt: number | null; missed: number };
+type LegacyField = { seed: Seed; planted: number; watered: boolean; growth?: number; missed: number };
+const actionMinutes = 5;
+const growTime = (seed: Seed) => produce[seed].hours * 60;
+function growthAt(field: Field, time: number) {
+  const today = field.wateredAt === null ? 0 : Math.max(0, time - field.wateredAt);
+  return Math.min(growTime(field.seed), field.grownMinutes + today);
+}
 type Livestock = { adult: boolean; feeds: number; last: number; ready: boolean; missed: number };
 // The first footprint is always at the counter. Only reveal the next
 // destination once the player has examined the current one.
@@ -93,20 +103,30 @@ function restoreHerd(p: Livestock | undefined, day: number): Livestock | undefin
       ready:p.feeds === feedCount(p) && (p.ready === true || p.last < day),
       missed:p.last === day ? 0 : careDays(p.missed) };
 }
-export function restoreFarm(raw: Farm, day: number): Farm {
+export function restoreFarm(raw: Farm, day: number, time = 1439): Farm {
   const farm: Farm = { fields: {}, barn: {} };
   // One legacy plot was planted with one click. Preserve the single planting
   // in the middle cell, including its original day and watering status.
-  const rawFields = raw.fields as Partial<Record<Plot | Cell, Field>>;
+  const rawFields = raw.fields as Partial<Record<Plot | Cell, Field | LegacyField>>;
   for (const key of cells) {
     const field = rawFields?.[key] ?? (key[1] === '5' ? rawFields?.[key[0] as Plot] : undefined);
-    if (field && seeds.includes(field.seed) && validDay(field.planted, day) && typeof field.watered === 'boolean') {
-      const cap = Math.min(day - field.planted, produce[field.seed].days - 1);
-      const growth = Number.isSafeInteger(field.growth) ? Math.min(cap,Math.max(0,field.growth)) :
-        Math.min(cap,Math.max(0,day-field.planted-Number(!field.watered)));
-      const missed = careDays(field.missed);
-      farm.fields[key] = { seed:field.seed, planted:field.planted, watered:field.watered && !missed, growth, missed };
-    }
+    if (!field || !seeds.includes(field.seed) || !validDay(field.planted, day)) continue;
+    const {seed, planted} = field;
+    const age = day - planted;
+    const missed = careDays(field.missed);
+    let grownMinutes: number, wateredAt: number | null;
+    if ('watered' in field && typeof field.watered === 'boolean') {
+      // Each completed growth step on the old schedule is now six hours.
+      const steps = field.growth !== undefined && Number.isSafeInteger(field.growth) ? field.growth : age - Number(!field.watered);
+      grownMinutes = Math.min(age, Math.max(0, steps)) * 360;
+      wateredAt = field.watered ? Math.min(wakeTime, time) : null;
+    } else if ('grownMinutes' in field) {
+      grownMinutes = Number.isSafeInteger(field.grownMinutes) ? Math.max(0,field.grownMinutes) : 0;
+      wateredAt = field.wateredAt !== null && Number.isInteger(field.wateredAt) &&
+        field.wateredAt >= 0 && field.wateredAt <= time ? field.wateredAt : null;
+    } else continue;
+    farm.fields[key] = {seed, planted, grownMinutes: Math.min(growTime(seed), age * 1440, grownMinutes),
+      wateredAt: missed ? null : wateredAt, missed};
   }
   for (const key of products) {
     const n = raw.barn?.[key];
@@ -147,12 +167,14 @@ export function fieldView(g: Game, key: Cell) {
   const field = g.dodoWorld?.farm?.fields[key];
   if (!field) return;
   const dead = field.missed >= neglectLimit;
-  const left = Math.max(0, produce[field.seed].days - 1 - field.growth);
-  // Growth is credited at the next 06:30 wake-up for every watered day.
-  // Show the projected harvest if the player tends the crop each day.
-  const minutes = dead ? undefined : left ? left*1440 + 390 - g.time : 0;
+  const duration = growTime(field.seed);
+  const grown = growthAt(field,g.time);
+  const minutes = dead ? undefined : duration - grown;
   const hours = minutes === undefined ? undefined : Math.ceil(minutes/60);
-  return { ...field, left, minutes, hours, dead, ready: !dead && !left, stage: !left ? 2 : !field.growth ? 0 : 1 };
+  const ready = minutes === 0;
+  const timer = minutes === undefined ? '' : ready ? '✓' : minutes < 60 ? minutes+'p' : hours+'h';
+  return { ...field, watered:field.wateredAt !== null, minutes, hours, timer, dead, ready,
+    stage: ready ? 2 : grown >= duration / 2 ? 1 : 0 };
 }
 export function plotView(g: Game, plot: Plot) {
   const keys = cellsOf(plot);
@@ -224,9 +246,9 @@ export function endFarmDay(g:Game) {
   if (!farm) return;
   for (const f of Object.values(farm.fields)) {
     if (!f || f.missed >= neglectLimit) continue;
-    if (f.watered) f.growth = Math.min(produce[f.seed].days-1, f.growth+1);
+    if (f.wateredAt !== null) f.grownMinutes = growthAt(f,1440 + wakeTime);
     else f.missed++;
-    f.watered=false;
+    f.wateredAt=null;
   }
   for (const k of pens) {
     const p=farm[k];
@@ -239,7 +261,7 @@ export function endFarmDay(g:Game) {
 
 export function farmCare(g:Game) {
   const farm=g.dodoWorld?.farm;
-  const plants=Object.values(farm?.fields ?? {}).filter(f=>f && !f.watered && f.missed<neglectLimit);
+  const plants=Object.values(farm?.fields ?? {}).filter(f=>f && f.wateredAt===null && f.missed<neglectLimit);
   const hungry=pens.map(k=>farm?.[k]).filter(p=>p && p.last!==g.day && p.missed<neglectLimit);
   const urgent=[...plants,...hungry].filter(v=>v?.missed===neglectLimit-1).length;
   const lost=[...Object.values(farm?.fields ?? {}), ...pens.map(k=>farm?.[k])]
@@ -428,15 +450,16 @@ export function farmAction(g: Game, command: string) {
   } else if (cell) {
     const field = fieldView(g,cell);
     const crop = seeds.find(v => v === seed);
+    const finishedAt = Math.min(1439, g.time + actionMinutes);
     if (verb === 'sow' && !field && crop && consume(farm,crop)) {
-      farm.fields[cell] = { seed:crop, planted:g.day, watered:g.weather === 1, growth:0, missed:0 };
+      farm.fields[cell] = { seed:crop, planted:g.day, wateredAt:g.weather === 1 ? finishedAt : null, grownMinutes:0, missed:0 };
       farmProgress(g,'crops','seed','sow');
       harvestStep(g,crop,'sow');
       if (g.weather===1) harvestStep(g,crop,'water');
     } else if (verb==='clear' && field?.dead) {
       delete farm.fields[cell];
     } else if (verb === 'water' && field && !field.dead && !field.watered) {
-      farm.fields[cell]!.watered = true;
+      farm.fields[cell]!.wateredAt = finishedAt;
       farm.fields[cell]!.missed = 0;
       harvestStep(g,field.seed,'water');
     } else if (verb === 'pick' && field?.ready) {
@@ -476,6 +499,6 @@ export function farmAction(g: Game, command: string) {
   if (verb!=='pick') recordFarmWork(g,verb,verb==='sow'?seed:key);
   g.xp += xp;
   g.today.xp += xp;
-  addTime(g,5);
+  addTime(g,actionMinutes);
   return true;
 }

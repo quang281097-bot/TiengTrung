@@ -317,6 +317,7 @@ export const limit = (g: Game, s: Step) =>
   seconds[s.type][Math.max(s.cue === 'image' ? 2 : 0, Math.floor((rank(g, s) - 1) / 3))];
 export const rank = (g: Game, s: Step) => g.words[s.word || s.answer]?.stage || 1;
 export const clamp = (n: number) => Math.min(100, Math.max(0, n));
+export const wakeTime = 6 * 60 + 30;
 export const clock = (t: number) =>
   [Math.floor(t / 60), t % 60].map((x) => String(x).padStart(2, '0')).join(':');
 export const addTime = (g: Game, minutes: number) => {
@@ -363,7 +364,7 @@ export function profile(seed: number): Game {
     version: 1,
     rev: 0,
     day: 1,
-    time: 390,
+    time: wakeTime,
     at: 'home',
     seed,
     weather: 0,

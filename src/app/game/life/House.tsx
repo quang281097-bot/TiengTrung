@@ -25,6 +25,7 @@ import {
 import { useMapWalk } from './useMapWalk';
 import { distance, mapPreview, type Point } from './walkMap';
 import { MapMarkers, WalkView } from './WalkView';
+import { pressedKey } from '../pressedKey';
 import { Furnishings } from '../thanh-pho-dodo/Furnishings';
 import c from './City.module.css';
 import h from './House.module.css';
@@ -233,7 +234,8 @@ export function House({
   const nearItem = misplaced && distance(p, misplaced) <= 65;
   const tidy = () => {
     if (!misplaced || paused) return;
-    if (!nearItem) return walk.go(misplaced);
+    if (!nearItem) return showMap({point:misplaced, label:misplaced.name});
+    setPin(undefined);
     stop();
     if (!muted) say(word(misplaced.name.replace(' · ', '|')));
     send(['dodo', 'm50', 'tidy', 2, tidyIndex, p.x, p.y].join(':'));
@@ -313,8 +315,9 @@ export function House({
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (paused || atlas.current?.open || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
-      if (e.key.toLowerCase() === 'm') overview();
-      if (e.key.toLowerCase() === 'e') interact();
+      const k = pressedKey(e);
+      if (k === 'm') overview();
+      if (k === 'e') interact();
       if (e.key === 'Escape') cancel();
     };
     window.addEventListener('keydown', key);
@@ -403,10 +406,6 @@ export function House({
             <button type="button" className={h.quest} onClick={exit} aria-live="polite">
               <b>Nông trại có trộm!</b> Ra phố · Về trại tìm manh mối
             </button>
-          ) : hasCat(g) && (!g.today.catFed || !g.today.litterClean) ? (
-            <button type="button" className={h.quest} onClick={() => navigate('activities')}>
-              <b>Mướp · {foodLeft(g)} phần</b> {houseReminder(g)}
-            </button>
           ) : findFridge ? (
             <button type="button" className={h.quest} onClick={() => {
               showMap({ point: homeRooms.kitchen, label: homeRooms.kitchen.phrase.vi });
@@ -418,6 +417,10 @@ export function House({
             <button type="button" className={h.quest} onClick={exit}>
               <b>Dodo · 2/3</b> {atExit && idle ? 'Ra phố' : 'Xem vị trí cửa ra phố'}
               <Icon name="arrow-right" size={15} />
+            </button>
+          ) : hasCat(g) && (!g.today.catFed || !g.today.litterClean) ? (
+            <button type="button" className={h.quest} onClick={() => navigate('activities')}>
+              <b>Mướp · {foodLeft(g)} phần</b> {houseReminder(g)}
             </button>
           ) : task && (task.status === 'active' || task.status === 'ready') ? (
             <button type="button" className={h.quest}

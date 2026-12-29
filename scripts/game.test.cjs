@@ -1020,22 +1020,28 @@ test('Dạo phố counts passing each assigned door once even when another landm
   }
 });
 
-test('Dạo phố tracks two shared doors on a single walk and directs players back to Dodo at 3/3', () => {
+test('Dạo phố tracks the tea shop and the inn in the east on foot and directs players back to Dodo at 3/3', () => {
   const { quest } = require(root + '../thanh-pho-dodo/quests');
   const { SITE_ANCHORS: sites, tourStop, isWalkable } = require(root + '../thanh-pho-dodo/newCityLayout');
   const { storyView } = require(root + '../thanh-pho-dodo/windowStory');
   let g = cityAction({ ...pixel.startCity(), day: 4 }, 'dodo:accept:places:500:570');
-  for (let x = 430; x <= 710; x += 8) {
-    assert(isWalkable(x, 369));
-    const stop = tourStop({ x, y: 369 }, sites, quest(g, 'places'));
+  const walk = (x, y) => {
+    assert(isWalkable(x, y), x + ':' + y);
+    const stop = tourStop({ x, y }, sites, quest(g, 'places'));
     if (stop) g = cityAction(g, 'dodo:find:places:' + stop);
-  }
+  };
+  for (let x = 430; x <= 710; x += 8) walk(x, 369);
+  assert.deepEqual(g.dodoQuests.places.found, ['teashop']);
+  for (let x = 718; x <= 1134; x += 8) walk(x, 400);
+  for (let y = 400; y <= 704; y += 8) walk(1134, y);
+  for (let x = 1134; x <= 1300; x += 8) walk(x, 704);
   assert.deepEqual(g.dodoQuests.places.found, ['teashop', 'hotel']);
   withGameComponents(render => {
     const { QuestTracker } = require(root + '../thanh-pho-dodo/DodoBoard');
     const tracker = () => render(QuestTracker, { story: storyView(g), pin: 'places', quests: [quest(g, 'places')] });
     assert.match(tracker(), /Dạo phố · Bánh bao.*2\/3/);
-    const last = tourStop(sites.restaurant, sites, quest(g, 'places'));
+    assert.equal(tourStop(sites.restaurant, sites, quest(g, 'places')), undefined);
+    const last = tourStop({ x: sites.buns.doorX, y: sites.buns.doorY }, sites, quest(g, 'places'));
     assert.equal(last, 'buns');
     g = cityAction(g, 'dodo:find:places:' + last);
     assert.match(tracker(), /Dạo phố · Gặp Dodo nhận thưởng.*3\/3/);
@@ -1383,7 +1389,7 @@ test('Dodo uses the street sprite on the map and changes expression for practice
     const props = { g, story: storyView(g), pin: 'items', quests: [items], talking: true };
     const sprite = render(QuestGiver, props);
     assert.match(sprite, /data-pose="map"/);
-    assert.match(sprite, /dodo-guide-v2\.png/);
+    assert.match(sprite, /game\/anim\/dodo(-winter)?\.webp/);
     assert.match(render(QuestBoard, { ...props, tab: 'daily' }), /data-pose="guide"/);
     assert.match(render(QuestBoard, { ...props, tab: 'study' }), /data-pose="curious"/);
     const ready = { ...items, status: 'ready' };

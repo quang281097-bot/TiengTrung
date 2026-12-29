@@ -1,4 +1,4 @@
-import { addTime, clamp, level, pick, type Game } from '../life/model';
+import { addTime, level, pick, type Game } from '../life/model';
 import { receive } from '../life/wallet';
 import { farmAction, marketSale, neglectLimit, restoreFarm, type Farm } from './farm';
 import { harvestStep } from './quests';
@@ -33,65 +33,19 @@ export const trackOf = (g: Game, key: Trail): Track => g.dodoWorld?.tracks[key] 
 export const stageOf = (track: Track) => thresholds.filter(n => track.stars >= n).length - 1;
 export const ranks = ['Làm quen', 'Tự tin', 'Thử thách', 'Cao thủ'];
 
-export const beds = ['home','bakery','cafe','market','station','florist'] as const;
-export type Bed = typeof beds[number];
-export const crops = [
-  { name:'薄荷|Bạc hà', days: 2, price: 9, color:'#8ae58a', effect:'Hồi 15 năng lượng' },
-  { name:'草莓|Dâu tây', days: 3, price: 18, color:'#f34d48', effect:'Tăng 25 điểm no' },
-  { name:'向日葵|Hướng dương', days: 4, price: 30, color:'#ffbf27', effect:'Tăng 30 điểm vui vẻ' },
-];
-type Plant = { crop: number; day: number; watered: boolean };
-export type Garden = Partial<Record<Bed,Plant>>;
-
-export function growing(g: Game, bed: Bed) {
-  const plant = g.dodoWorld?.garden?.[bed];
-  if (!plant) return;
-  const crop = crops[plant.crop];
-  const left = Math.max(0, plant.day + crop.days - Number(plant.watered) - g.day);
-  return { plant, crop, left, xp: 10 * crop.days, stage: left === 0 ? 2 : plant.day === g.day ? 0 : 1 };
-}
+// Preserve previously saved roadside plots without exposing defunct actions.
+const legacyBeds = ['home','bakery','cafe','market','station','florist'] as const;
+type Garden = Partial<Record<typeof legacyBeds[number], { crop: number; day: number; watered: boolean }>>;
 
 export function waterAfterRain(g: Game) {
   if (g.weather !== 1) return;
   for (const field of Object.values(g.dodoWorld?.farm?.fields ?? {})) {
     if (field && field.missed < neglectLimit) {
-      field.watered = true;
+      field.wateredAt ??= g.time;
       field.missed = 0;
       harvestStep(g,field.seed,'water');
     }
   }
-  for (const p of Object.values(g.dodoWorld?.garden ?? {})) {
-    if (p) p.watered = true;
-  }
-}
-
-function tendGarden(g: Game, world: OpenCity, action: string, site: string, value: string, x: string, y: string) {
-  const bed = beds.find(k => k === site);
-  if (!bed || !x || !y || !reached(bed,{x:Number(x),y:Number(y)})) return false;
-  const garden = world.garden ??= {};
-  const plot = growing(g,bed);
-  if (action === 'plant') {
-    if (plot || !crops.some((_,i) => String(i) === value)) return false;
-    garden[bed] = { crop:Number(value), day:g.day, watered:g.weather===1 };
-  } else {
-    if (!plot || String(plot.plant.day) !== value) return false;
-    if (action === 'water') {
-      if (plot.plant.watered || !plot.left) return false;
-      plot.plant.watered = true;
-    } else {
-      if (action !== 'harvest' || plot.left) return false;
-      const { plant, crop, xp } = plot;
-      receive(g, 'Vườn phố · ' + crop.name.split('|')[1], crop.price*10);
-      g.xp += xp;
-      g.today.xp += xp;
-      if (!plant.crop) g.energy = clamp(g.energy + 15);
-      else if (plant.crop === 1) g.fullness = clamp(g.fullness + 25);
-      else g.mood = clamp(g.mood + 30);
-      delete garden[bed];
-    }
-  }
-  addTime(g,5);
-  return true;
 }
 
 export const postcards = [
@@ -317,13 +271,13 @@ export function restoreWorld(g: Game): Game {
   if (Array.isArray(raw?.stamps)) clean.stamps = [...new Set(raw.stamps.filter(n => valid(n,postcards.length-1)))];
   if (raw?.garden && typeof raw.garden === 'object') {
     clean.garden = {};
-    for (const bed of beds) {
+    for (const bed of legacyBeds) {
       const plant = raw.garden[bed];
-      if (plant && valid(plant.crop,crops.length-1) && valid(plant.day,g.day) && plant.day > 0 && typeof plant.watered === 'boolean')
+      if (plant && valid(plant.crop,2) && valid(plant.day,g.day) && plant.day > 0 && typeof plant.watered === 'boolean')
         clean.garden[bed] = { crop:plant.crop, day:plant.day, watered:plant.watered };
     }
   }
-  if (raw?.farm && typeof raw.farm === 'object') clean.farm = restoreFarm(raw.farm, g.day);
+  if (raw?.farm && typeof raw.farm === 'object') clean.farm = restoreFarm(raw.farm, g.day, g.time);
   return JSON.stringify(raw) === JSON.stringify(clean) ? g : { ...g, dodoWorld: clean };
 }
 
@@ -347,8 +301,6 @@ export function worldAction(g: Game, key: string) {
   const world = g.dodoWorld ??= { tracks: {} };
   if (action === 'farmSale') return marketSale(g, key);
   if (action === 'farm') return farmAction(g, key);
-  if (action === 'plant' || action === 'water' || action === 'harvest')
-    return y === undefined && tendGarden(g,world,action,name,serial,step,x);
   if (action === 'stamp') {
     const card = postcard(g);
     if (card.found || name !== String(g.day) || x !== undefined ||

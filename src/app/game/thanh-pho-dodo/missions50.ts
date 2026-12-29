@@ -9,6 +9,7 @@ import { receive } from '../life/wallet';
 import { careers, needsCareer, professions, tradeOf, type Career, type Trade } from './professions';
 import { correctPack, retailOrder, tradeMission, type StockLine } from './tradeMissions';
 import { farmWork } from './farmWork';
+import { sentenceMatches } from './wordOrder';
 
 export type Mission50Step = {
   task: string;
@@ -485,6 +486,16 @@ export function retailShift(g:Game) {
 
 // Only a contiguous prefix unlocks missions. Keep receipts beyond a gap
 // separately so repairing an old save cannot pay for the same work twice.
+// The list and receipt already prove these two visits. Do not send the player
+// back to confirm them, even if they shopped before answering the questions.
+export function syncGrocerySteps(state: Missions50State | undefined) {
+  const run = state?.active;
+  if (run?.id !== 3) return;
+  const step = MISSIONS_50[run.id - 1].steps[run.step];
+  if ((step?.condition === 'plan' && run.planned) || (step?.condition === 'paid' && run.paid))
+    run.step++;
+}
+
 export function restoreMissions50(g: Game): Game {
   const raw = g.dodoMissions50;
   if (raw === undefined) return g;
@@ -542,6 +553,7 @@ export function restoreMissions50(g: Game): Game {
     // Earlier saves asked the dinner question before the actual cooking step.
     if (a.id === 4 && !a.cooked && clean.active.step === 3) clean.active.step = 2;
   }
+  syncGrocerySteps(clean);
   if (raw?.meal && feastMeals.includes(raw.meal) && (completed.length>=47 || clean.active?.id===47))
     clean.meal=raw.meal;
   return JSON.stringify(clean) === JSON.stringify(raw) ? g : { ...g, dodoMissions50: clean };
@@ -676,7 +688,7 @@ export function mission50Action(g: Game, key: string): boolean {
     const picks = parts.map(Number);
     if (picks.length !== step.answers.length || new Set(picks).size !== picks.length ||
         picks.some((n, i) => !Number.isInteger(n) || String(n) !== parts[i] || n < 0 || n >= step.answers.length)) return false;
-    solved = picks.every((n, i) => step.answers[n] === step.answers[i]);
+    solved = sentenceMatches(step.answers, picks);
   }
   if (!solved) {
     run.wrong++;
@@ -684,6 +696,7 @@ export function mission50Action(g: Game, key: string): boolean {
   }
   addTime(g, step.mode === 'check' ? 1 : 4);
   run.step++;
+  syncGrocerySteps(state);
   if (run.step === mission.steps.length) finishMission(g, state, mission);
   return true;
 }

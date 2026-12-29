@@ -1,0 +1,284 @@
+/* The street stays visible above the conversation, like a caption under a scene. */
+.talk {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto 0 max(12px, env(safe-area-inset-bottom)) 0;
+  margin: 0 auto;
+  width: min(580px, calc(100vw - 16px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  user-select: text;
+  padding: 12px 14px 14px;
+  border: 3px solid #6b4125;
+  border-radius: 18px;
+  background: linear-gradient(#fffef5, #fff1cf);
+  color: #492e20;
+  box-shadow: inset 0 0 0 3px #f2d199, 0 12px 34px rgba(20, 12, 6, 0.45);
+  font-family: inherit;
+  text-align: left;
+}
+.talk:focus { outline: none; }
+.talk::backdrop { background: rgba(20, 14, 10, 0.3); }
+.talk :lang(zh-CN) { font-family: var(--font-hanzi), KaiTi, serif; }
+
+.talk header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.talk h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: normal;
+  color: #3f2617;
+}
+.face, .phone {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #c9995a;
+  border-radius: 11px;
+  background-color: #f7e4bc;
+}
+.face {
+  background-image: url('/game/dodo-residents.webp');
+  background-size: 800% 600%;
+  image-rendering: pixelated;
+}
+.phone { display: grid; place-items: center; color: #185842; }
+
+.talk button {
+  min-height: 44px;
+  border: 2px solid #8a5a32;
+  border-radius: 12px;
+  background: #fffdf5;
+  color: #3f2617;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.talk header button {
+  flex: none;
+  width: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.talk button:focus-visible,
+.line:focus-visible,
+.answers button:focus-visible { outline: 3px solid #027bab; outline-offset: 2px; }
+.talk button:disabled { opacity: 0.42; cursor: default; }
+
+.talk .line, .line {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 13px;
+  border: 2px solid #d1ae78;
+  border-radius: 4px 15px 15px;
+  background: #fffdf8;
+  text-align: left;
+}
+.line svg { flex: none; color: #185842; }
+.line span { min-width: 0; }
+.line strong { display: block; font-size: 21px; line-height: 1.4; }
+.line small, .answers small, .tiles small { display: block; font-size: 13px; font-weight: 600; color: #7a4a22; }
+.line em { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 600; color: #16543f; }
+
+.aids {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.talk .aids button, .aids button {
+  min-height: 36px;
+  padding: 4px 13px;
+  border: 2px solid #c9995a;
+  border-radius: 99px;
+  background: #fff7e2;
+  color: #5b3a22;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.talk .aids button[aria-pressed='true'], .aids button[aria-pressed='true'] {
+  background: #185842;
+  border-color: #0e3728;
+  color: #fffbe8;
+}
+.miss {
+  flex: 1 1 190px;
+  margin: 0;
+  color: #9b1c1c;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.task, .reason, .receipt {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #6b3f1d;
+}
+.reason { font-weight: 600; color: #492e20; }
+.receipt { padding: 8px 11px; border-radius: 10px; background: #fff5da; font-weight: 600; }
+
+.answers { display: grid; gap: 7px; }
+.answers button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  padding: 7px 12px;
+  border: 2px solid #63967a;
+  border-radius: 12px;
+  background: #fffef8;
+  color: #3f2617;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.answers button:hover, .answers button:focus-visible { background: #e3f4dc; border-color: #1f6e52; }
+.answers b { font-size: 19px; line-height: 1.35; }
+.answers b:not([lang]) { font-size: 15px; }
+.answers kbd {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 7px;
+  background: #185842;
+  color: #fffbe8;
+  font: 700 13px/1 inherit;
+  font-family: inherit;
+}
+
+.sentence {
+  min-height: 48px;
+  margin: 0 0 8px;
+  padding: 9px 12px;
+  border: 2px dashed #b98a50;
+  border-radius: 12px;
+  background: #fff9eb;
+  color: #16543f;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.sentence[data-empty='true'] { font-size: 14px; color: #7c5235; }
+.tiles { display: flex; flex-wrap: wrap; gap: 7px; }
+.tiles button {
+  min-height: 44px;
+  padding: 6px 13px;
+  border: 2px solid #8a5a32;
+  border-radius: 11px;
+  background: #fffdf5;
+  color: #3f2617;
+  font: inherit;
+  cursor: pointer;
+}
+.tiles button:disabled { opacity: 0.35; cursor: default; }
+.tiles b { font-size: 19px; }
+.tiles b:not([lang]) { font-size: 14px; }
+
+.row, .amount { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.row button, .amount button {
+  flex: 1 1 130px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 2px solid #8a5a32;
+  border-radius: 12px;
+  background: #fff7e2;
+  color: #492e20;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.row button:disabled, .amount button:disabled { opacity: 0.45; cursor: default; }
+.talk .main, .row .main, .amount .main {
+  border-color: #0e3728;
+  background: linear-gradient(#1f6e52, #15523d);
+  color: #fffbe8;
+}
+.row .main { flex-grow: 2; }
+.amount input {
+  flex: 2 1 9rem;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 2px solid #ad8349;
+  border-radius: 12px;
+  background: #fff;
+  color: #302114;
+  font: inherit;
+  font-size: 17px;
+}
+
+.done strong { display: block; font-size: 18px; color: #16543f; }
+.done p { margin: 7px 0 0; font-size: 14px; line-height: 1.5; }
+.done p b { white-space: nowrap; color: #14523c; }
+
+/* A short landscape phone shows the question and the answers side by side. */
+@media (max-height: 460px) and (min-width: 560px) {
+  .talk { width: min(860px, calc(100vw - 16px)); padding: 8px 12px 10px; }
+  .face, .phone { width: 34px; height: 34px; }
+  .answers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* The current task on the street. */
+.tracker { display: flex; align-items: stretch; gap: 6px; min-width: 0; max-width: 100%; }
+.tracker button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 5px 12px;
+  border: 2px solid #ffdc80;
+  border-radius: 13px;
+  background: #432621f2;
+  color: #fff9de;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #331b20a8;
+}
+.tracker button:first-child { flex: 0 1 auto; }
+.tracker svg { flex: none; color: #ffdc80; }
+.tracker span { min-width: 0; }
+.tracker small { display: block; overflow: hidden; font-size: 12px; font-weight: 600; line-height: 1.35; color: #ffe6ad; text-overflow: ellipsis; white-space: nowrap; }
+.tracker b { display: block; font-size: 14px; line-height: 1.35; }
+.tracker button + button {
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  background: #185842f2;
+  text-align: center;
+}
+.tracker button:focus-visible { outline: 3px solid #027bab; outline-offset: 2px; }
+@media (max-width: 620px) {
+  .tracker { width: 100%; }
+  .tracker button:first-child { flex: 1 1 auto; }
+}

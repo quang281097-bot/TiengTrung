@@ -49,11 +49,13 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
     line, open, restart, back, show, send,
   } = session;
   const [season, setSeason] = useState<'tet' | 'winter' | 'regular'>('regular');
+  // Set for the session when the player picks free play in the menu.
+  const [roam, setRoam] = useState(false);
   const invited=useRef(false);
   useEffect(()=>{
     if(invited.current || !menu || sync.status==='loading' || conflict)return;
     invited.current=true;
-    if(window.location.hash==='#bon-mua' && !g.report && !g.queue.length && !atCounter(g))open('seasons');
+    if(window.location.hash==='#bon-mua' && !g.report && !g.queue.length && !atCounter(g)){setRoam(true);open('seasons')}
   },[menu,sync.status,conflict,g,open]);
   useEffect(() => {
     try {
@@ -103,6 +105,7 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
         }}
         play={(initial) => {
           position.current = g.time < 420 ? homeRooms.bedroom : foyer;
+          setRoam(initial === 'seasons');
           open(initial);
         }}
       />
@@ -126,6 +129,7 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
           key={'new-' + visible.at}
           initial={view === 'shopping:market' ? 'market' : undefined}
           seasonsOpen={view==='seasons'}
+          roam={roam}
           menu={back}
           toggle={toggle}
           close={(entering) => {

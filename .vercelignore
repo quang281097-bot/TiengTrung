@@ -17,3 +17,5 @@ README.md
 .env*
 *.tsbuildinfo
 public/uploads/readings/
+tmp/
+output/

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { checkoutStop, entry, stops, distance, type Point } from './marketMotion';
 import { directions, useMarketWalk } from './useMarketWalk';
 import type { Phrase } from '../gameWords';
+import { pressedKey } from '../pressedKey';
 import { checkoutSign, goods, sections } from './kitchen';
 import { word, type Counts, type Step } from './model';
 import m from './Market.module.css';
@@ -43,7 +44,7 @@ export function MarketFloor({
   const hunting = step?.type === 'hunt';
   const shelf = step?.shelf;
   const checkout = paid || step?.effect === 'checkout' || step?.type === 'pay';
-  const { position, moved, left, row, frame, stick, pad, nudge, goTo } = useMarketWalk(
+  const { position, left, row, frame, stick, pad, nudge } = useMarketWalk(
     checkout ? checkoutStop : !aisle && shelf !== undefined ? stops[shelf] : entry,
     paused,
     busy,
@@ -56,11 +57,11 @@ export function MarketFloor({
     (best, item) => (distance(item, position) < distance(best, position) ? item : best),
     options[0] || signs[0],
   );
-  const nearby = moved && distance(active, position) < 17;
+  const nearby = distance(active, position) < 17;
   const guide = hunting ? signs[goods[step.answer].section].text : step?.answer;
   useEffect(() => {
     setInspect(undefined);
-  }, [step?.id]);
+  }, [step?.id, position]);
   useEffect(() => {
     if (!inspect) return;
     const id = window.setTimeout(() => setInspect(undefined), 2400);
@@ -74,24 +75,23 @@ export function MarketFloor({
         setInspect(word('还没买齐。|Bạn chưa lấy đủ hàng.'));
         return;
       }
-      setInspect(sign);
-      goTo(sign, () => {
-        setInspect(undefined);
-        browse(sign.index);
-      });
+      if (distance(sign, position) >= 17) {
+        setInspect({...sign, vi: sign.index < 0 ? 'Đến gần quầy để thanh toán' : 'Đến gần ' + sign.vi.toLowerCase() + ' để xem hàng'});
+        return;
+      }
+      setInspect(undefined);
+      browse(sign.index);
     } else if (aisle && step?.choices.some((c) => c.text === sign.text)) {
-      goTo(sign);
       choose(sign.text);
     } else if (!step || checkout) interact();
     else {
-      goTo(sign);
       setInspect(sign);
       say(sign);
     }
   }
   function interactNearby() {
     if (hunting || free || (aisle && nearby)) visit(active);
-    else if (aisle) goTo(active);
+    else if (aisle) setInspect({...active, vi:'Đến gần quầy để tương tác'});
     else interact();
   }
   useEffect(() => {
@@ -102,7 +102,7 @@ export function MarketFloor({
         !event.ctrlKey &&
         !event.metaKey &&
         !event.altKey &&
-        event.key.toLowerCase() === 'e' &&
+        pressedKey(event) === 'e' &&
         !(event.target as HTMLElement)?.closest('select, input, textarea,[contenteditable=true]')
       )
         interactNearby();

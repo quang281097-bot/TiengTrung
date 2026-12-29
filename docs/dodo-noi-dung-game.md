@@ -26,9 +26,13 @@ Bạn vào vai Tiểu Tuyết. Có hôm bạn phải nghe thật kỹ xem khách
 
 ## Bốn mùa · Chơi tự do ngay ngày đầu
 
-Chọn **Bốn mùa · Chơi tự do** ở màn hình đầu hoặc **Bốn mùa** trên bản đồ pixel. Khách có thể vào chơi ngay. Đường dẫn `/game/thanh-pho-dodo#bon-mua` mở thẳng sổ khi bạn đang rảnh. Nút chia sẻ gửi đường dẫn và số loài cá đã tìm thấy. Bạn bè sẽ chơi trên bản lưu của họ.
+Chọn **Chơi tự do** ở màn hình đầu để vào phố và mở bảng **Hôm nay**. Khách có thể chơi ngay từ ngày 1. Bảng gợi ý tối đa ba việc nên làm. Muốn xem đủ các nơi, mở **Tất cả việc trong phố** ở bên dưới.
 
-**Một buổi sáng gợi ý** — Chạm vào quán cà phê để Tiểu Tuyết tự đi tới quầy. Nghe khách gọi đồ, chọn nguyên liệu rồi mời khách uống. Xong đơn, ghé hồ câu cá và thử tìm người thích món quà vừa câu được. Muốn đổi nhịp, mở **Chuyện phố** để đọc lời nhắn sáng nay. Thời gian, tiền và XP dùng chung với Hành trình.
+Nếu bấm **Chơi** để theo cốt truyện, màn hình phố chỉ giữ việc đang làm, bản đồ, nút tiếng và menu cho tới hết nhiệm vụ 05. Sau đó, nút **Hôm nay** (phím **J**) xuất hiện cạnh **Hành trình**.
+
+Đường dẫn `/game/thanh-pho-dodo#bon-mua` cũng mở bảng này khi bạn đang rảnh. Nút chia sẻ gửi đường dẫn và số loài cá đã tìm thấy. Bạn bè sẽ chơi trên bản lưu của họ.
+
+**Một buổi sáng gợi ý** — Trong **Tất cả việc trong phố**, chọn quán cà phê để ghim đường đi. Dùng cần điều khiển, WASD hoặc phím mũi tên để đến quán. Nghe khách gọi đồ, chọn nguyên liệu rồi mời khách uống. Xong đơn, ghé hồ câu cá và thử tìm người thích món quà vừa câu được. Muốn đổi nhịp, mở **Chuyện phố** để đọc lời nhắn sáng nay. Thời gian, tiền và XP dùng chung với Hành trình.
 
 | Nơi ghé | Việc có thể làm |
 | --- | --- |
@@ -60,11 +64,15 @@ Bạn có thể lùi một bước hoặc làm lại miễn phí. Hoàn thành t
 
 ### Ngày 1 · Căn nhà số 18
 
-Mở **Hành trình 50 cấp** và bắt đầu nhiệm vụ 01. Bà Lâm là người đầu tiên bạn cần chào hỏi. Sau khi tìm được nhà, hãy đi qua các phòng. Một chiếc bát, một chiếc gối và một chiếc khăn đang nằm sai chỗ. Cất đồ xong, bạn còn phải quét sàn phòng khách.
+Bấm **Chơi** ở màn hình đầu. Bà Lâm gọi bạn ngay khi bạn bước ra phố. Đi theo đường vàng tới chỗ bà, cuộc trò chuyện sẽ tự mở. Nghe câu tiếng Trung rồi chọn câu trả lời. Khi cần, bấm **Pinyin** hoặc **Nghĩa**. Nếu trả lời nhầm, lần đầu bạn được nghe lại, từ lần sau có gợi ý.
 
-Bữa đầu tiên là **鸡蛋面 · jīdàn miàn · mì trứng**. Mở tủ lạnh trước khi đi chợ để biết còn thiếu gì. Ở siêu thị, chọn nguyên liệu, trả tiền rồi mang về cất vào tủ. Lúc này bạn mới có thể vào bếp nấu món đã nhận.
+Sau khi tìm được nhà, hãy đi qua các phòng. Một chiếc bát, một chiếc gối và một chiếc khăn đang nằm sai chỗ. Cất đồ xong, bạn còn phải quét sàn phòng khách.
 
-Khi ra phố, hãy ghé bến xe gặp bác Trần, đến quán cà phê chào Khả Khả và qua siêu thị làm quen với Tiểu Châu. Nếu muốn thử làm nông ngay, tìm biển **农场** ở công viên.
+Bữa đầu tiên là **鸡蛋面 · jīdàn miàn · mì trứng**. Ở nhiệm vụ 03, mở tủ lạnh, lập danh sách mì trứng rồi bấm **Đi siêu thị**. Đi theo đường vàng tới Tiểu Châu để nói chuyện, rồi đến cửa siêu thị trả lời các câu hỏi. Vào siêu thị, chọn nguyên liệu và thanh toán. Game tự ghi nhận danh sách và hóa đơn.
+
+Về nhà, mở **Tủ lạnh → Cất tất cả vào tủ lạnh**. Ra trước cửa nhà để nhận thưởng và bắt đầu nhiệm vụ 04. Vào bếp nấu mì trứng rồi quay ra cửa mời bà Lâm ăn.
+
+Khi ra phố, hãy ghé bến xe gặp bác Trần, đến quán cà phê chào Khả Khả và qua siêu thị làm quen với Tiểu Châu. Nếu muốn thử làm nông ngay, tìm biển **农场** bên cầu thang giữa công viên và tiệm hoa.
 
 ### Ngày 2 · Chiếc chuông trước cổng
 
@@ -125,11 +133,11 @@ Về sau, bạn nhận đơn đến năm loại hàng, so thực phẩm giao t�
 
 ### Nông trại · Từ hai luống cà rốt đến chủ trại
 
-Gặp Tiểu Mẫn, nghe yêu cầu rồi vào trại từ công viên. Mở **Nhiệm vụ** trong trại để xem đã làm được bao nhiêu. Các thao tác được tính từ lúc bắt đầu từng nhiệm vụ. Hạt giống mua sẵn vẫn dùng được, còn sản phẩm đã thu từ trước có thể đem bán khi nhận đơn.
+Gặp Tiểu Mẫn ở công viên, rồi ra cầu thang bên tiệm hoa để nghe yêu cầu và vào trại. Mở **Nhiệm vụ** trong trại để xem đã làm được bao nhiêu. Các thao tác được tính từ lúc bắt đầu từng nhiệm vụ. Hạt giống mua sẵn vẫn dùng được, còn sản phẩm đã thu từ trước có thể đem bán khi nhận đơn.
 
-Ở nhiệm vụ 07, gieo hai ô cà rốt. Sang nhiệm vụ 08, tưới và ngủ qua đêm rồi thu hai củ. Giữ lại một củ để bán ở siêu thị. Từ nhiệm vụ 11, mua cá giống, thả xuống ao và cho ăn trong hai ngày khác nhau. Sau khi kéo lưới, bạn cần thả giống mới cho lứa sau.
+Ở nhiệm vụ 07, gieo hai ô cà rốt. Sang nhiệm vụ 08, tưới từng ô. Cà rốt chín sau **6 giờ trong game** tính từ khi tưới xong. Ví dụ, ô tưới xong lúc 09:00 có thể thu lúc 15:00 cùng ngày. Hãy thu cả hai củ và giữ lại một củ để bán ở siêu thị. Từ nhiệm vụ 11, mua cá giống, thả xuống ao và cho ăn trong hai ngày khác nhau. Sau khi kéo lưới, bạn cần thả giống mới cho lứa sau.
 
-Khi đủ số lượng, ra phố và mở **Hành trình** để báo lại. Nếu công việc là bán cho siêu thị, hãy báo tại siêu thị. Hành trình còn có gà, bò, heo tìm nấm, tám loại cây và [các đơn giỏ](#nong-trai). Trại lớn có thể gặp [trộm lúc rạng sáng](#tim-trom).
+Khi đủ số lượng, ra phố và chọn việc đang làm ở góc màn hình để báo lại. Nếu công việc là bán cho siêu thị, hãy báo tại siêu thị. Hành trình còn có gà, bò, heo tìm nấm, tám loại cây và [các đơn giỏ](#nong-trai). Trại lớn có thể gặp [trộm lúc rạng sáng](#tim-trom).
 
 ### Tiệm quần áo · Từ kệ áo thun đến sân khấu bên hồ
 
@@ -180,7 +188,7 @@ Sau đơn hàng đầu tiên của quán riêng, bạn còn phải tuyển ngư�
 4. Mở **Sổ manh mối** trong Hành trình. Ông Lưu ở thư viện sẽ cho bạn xem quy tắc mở chiếc hộp thiếc. Ghép ba con số để tìm tấm bản đồ bên trong.
 5. Trở lại trại theo dấu trên bản đồ, kiểm tra niêm phong rồi nghe bà Lâm kể chuyện đêm mưa.
 
-Sau khi hoàn thành việc trong trại, chọn **Ra phố → Hành trình** để xác nhận. Bạn có thể chơi chặng này ngay khi mở nhiệm vụ 41, kể cả khi trại chưa từng bị trộm. Việc điều tra xe hàng diễn ra độc lập với [vụ trộm lúc rạng sáng](#tim-trom).
+Sau khi hoàn thành việc trong trại, chọn **Ra phố** rồi chọn việc đang làm ở góc màn hình để xác nhận. Bạn có thể chơi chặng này ngay khi mở nhiệm vụ 41, kể cả khi trại chưa từng bị trộm. Việc điều tra xe hàng diễn ra độc lập với [vụ trộm lúc rạng sáng](#tim-trom).
 
 ### Bữa tiệc bên hồ · Nhiệm vụ 46–50
 
@@ -229,19 +237,19 @@ Dodo giao sáu nhóm việc quanh nhà và thành phố, gồm tìm đồ, chào
 | Ngày 3–6 | 5 | Đèn bàn, khăn, tivi, bồn rửa bếp, bồn rửa mặt | 120 XP · ¥7 |
 | Từ ngày 7 | 7 | Đồng hồ báo thức, bàn chải, tủ lạnh, sofa, thớt, chăn, dầu gội | 160 XP · ¥9 |
 
-Mở **Phố tự do** bằng phím **J** để chọn một chuyến đi. Bạn có thể nhận cả ba chuyến và quay lại làm tiếp vào ngày khác.
+Trong bảng **Hôm nay** (phím **J**), mở **Tất cả việc trong phố → Phố tự do** để chọn một chuyến đi. Bạn có thể nhận cả ba chuyến và quay lại làm tiếp vào ngày khác.
 
 - **Bếp sẻ chia** — Nghe khách đổi món, đóng gói đúng cách và tìm nơi giao hàng. Khi trời mưa, nhớ để ý túi chống nước.
 - **Bưu cục bí mật** — Đối chiếu lời kể về màu sắc, vị trí và đồ vật để tìm mã tủ cho người gửi.
 - **Vườn ánh sáng** — Tính số vé còn lại, tiền vé và giờ đón khách rồi thông báo bằng tiếng Trung.
 
-Bạn cũng có thể đi tìm bộ 10 bưu thiếp hoặc trồng bạc hà, dâu tây và hướng dương ở sáu vị trí trong **Vườn nhỏ**. Khu này có tiến độ riêng, tách khỏi nông trại ven hồ.
+Bạn cũng có thể đi tìm bộ 10 bưu thiếp. Mỗi ngày có một manh mối dẫn đến nơi giấu bưu thiếp.
 
 <a id="nong-trai"></a>
 
 ## 5. Nông trại ven hồ
 
-Từ công viên, chạm biển **农场 · nóngchǎng · nông trại**. Bạn cũng có thể mở **Phố tự do → Nông trại ven hồ → Dẫn đường đến nông trại**.
+Đi xuống cầu thang giữa công viên và tiệm hoa ở cuối phố Tây. Tại biển **农场 · nóngchǎng · nông trại**, bấm **E** hoặc **Vào nông trại**. Bạn cũng có thể ghim đường đi bằng **Hôm nay → Tất cả việc trong phố → Nông trại → Dẫn đường đến nông trại**. Khi chọn **Ra phố**, bạn trở lại đúng chỗ vừa vào.
 
 ### Cách mua đàn gà đầu tiên
 
@@ -255,18 +263,18 @@ Bạn có thể dùng tiền khởi đầu để mua hạt. Muốn mua con giố
 
 Trại có **8 luống, mỗi luống 9 ô**. Mỗi hạt chiếm một ô. Bạn có thể trồng xen nhiều loại trong cùng một luống. Bảng dưới tính thời gian khi cây được tưới đủ mỗi ngày.
 
-| Cây trồng | Giá hạt | Số đêm đến lúc thu | Bán tại trại | Bán ở siêu thị |
+| Cây trồng | Giá hạt | Giờ trong game khi đủ nước | Bán tại trại | Bán ở siêu thị |
 | --- | ---: | ---: | ---: | ---: |
-| Cà rốt 胡萝卜 | ¥2 | 1 | ¥5 | ¥6 |
-| Ngô 玉米 | ¥3 | 2 | ¥9 | ¥10 |
-| Cà chua 西红柿 | ¥5 | 3 | ¥14 | ¥15 |
-| Lúa 水稻 | ¥4 | 2 | ¥10 | ¥11 |
-| Dâu tây 草莓 | ¥5 | 2 | ¥12 | ¥13 |
-| Bí đỏ 南瓜 | ¥7 | 3 | ¥17 | ¥18 |
-| Cà tím 茄子 | ¥4 | 2 | ¥10 | ¥11 |
-| Dưa hấu 西瓜 | ¥9 | 4 | ¥23 | ¥24 |
+| Cà rốt 胡萝卜 | ¥2 | 6 | ¥5 | ¥6 |
+| Ngô 玉米 | ¥3 | 12 | ¥9 | ¥10 |
+| Cà chua 西红柿 | ¥5 | 18 | ¥14 | ¥15 |
+| Lúa 水稻 | ¥4 | 12 | ¥10 | ¥11 |
+| Dâu tây 草莓 | ¥5 | 12 | ¥12 | ¥13 |
+| Bí đỏ 南瓜 | ¥7 | 18 | ¥17 | ¥18 |
+| Cà tím 茄子 | ¥4 | 12 | ¥10 | ¥11 |
+| Dưa hấu 西瓜 | ¥9 | 24 | ¥23 | ¥24 |
 
-Mưa tưới cây giúp bạn. Nếu đất khô qua đêm, cây chưa lớn thêm. Mỗi ô chín cho một sản phẩm và 5 XP. Khi thu hoạch lúa, bạn nhận gạo **大米**.
+Chọn ô đất để xem giờ dự kiến thu. Khi bạn làm việc hoặc đi lại, cây lớn theo đồng hồ trong game. Cây đủ ẩm tiếp tục lớn trong lúc ngủ đến 06:30 sáng hôm sau. Nếu cây chưa chín và đất đã khô, hãy tưới để tiếp tục đếm giờ. Mưa tự tưới. Mỗi ô chín cho một sản phẩm và 5 XP. Khi thu hoạch lúa, bạn nhận gạo **大米**.
 
 ### Chăn nuôi
 
@@ -359,12 +367,12 @@ Khi bắt được trộm, nông sản trở về kho, kể cả món bị hái 
 | Di chuyển | WASD hoặc các phím mũi tên |
 | Tương tác khi đến gần | E |
 | Xem bản đồ hoặc sơ đồ trại | M |
-| Mở Phố tự do khi đang ở ngoài phố | J |
+| Mở bảng Hôm nay khi đang ở ngoài phố | J |
 | Nghe lại khi có nút phát lại câu hỏi | R |
 | Chọn đáp án theo thứ tự | 1–9, dùng 0 cho lựa chọn thứ 10 |
 | Đóng bảng đang xem | Esc |
 
-Trên điện thoại, dùng cần điều khiển và chạm vào địa điểm hoặc nút tương tác. Trong nông trại, chạm vào nơi ở xa sẽ ghim vị trí. Bạn vẫn cần đi đến đó để thực hiện hành động.
+Chạm vào nền đường sẽ không làm Tiểu Tuyết di chuyển. Chọn một điểm đến trên phố để hiện đường vàng hoặc chạm vào vị trí ở xa trong trại để ghim. Dùng cần điều khiển hoặc bàn phím để đi đến gần rồi chạm vào nơi đó hoặc bấm E. Chọn **Bỏ ghim** khi không cần chỉ đường nữa. Các phím vẫn dùng được khi máy đang bật bộ gõ tiếng Việt. Nếu bộ gõ trên máy bạn giữ mất phím chữ, hãy dùng phím mũi tên.
 
 Nếu chơi khách, tiến độ nằm trong trình duyệt trên thiết bị đang dùng. Khi đăng nhập, bạn có thể đồng bộ để chơi tiếp trên thiết bị khác. Nếu được hỏi chọn giữa hai bản lưu, hãy so sánh ngày chơi, địa điểm và XP trước khi quyết định.
 

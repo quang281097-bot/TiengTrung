@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
 import { missionStep } from './careerCalls';
 import { fieldBlock } from './missionField';
 import { deliverySite, feastMeals } from './lakeFestival';
 import { journeyLevels, level, word, type Game } from '../life/model';
-import { shuffled } from '../life/recall';
 import { place } from '../life/travel';
 import { venues } from './districts';
 import {
@@ -21,13 +20,24 @@ import {
 import { residentByKey, spritePosition } from './residents';
 import s from './Missions50Panel.module.css';
 import { careers, needsCareer, professions, tradeOf, tradeStages } from './professions';
-import { WorkTicket } from './WorkTicket';
+import { MissionQuestion } from './MissionQuestion';
+import { sentenceMatches } from './wordOrder';
 
-function placeLabel(at: string): string {
+export function placeLabel(at: string): string {
+  if (at === professions.farm.site) return 'Cầu thang xuống nông trại';
   const res = residentByKey.get(at);
   if (res) return res.name.vi;
   if (venues[at]) return venues[at].name.split('|')[1] ?? at;
   return place(at).vi;
+}
+
+// A finished mission that changes what the town offers says so.
+export function missionNews(g: Game, id: number) {
+  const trade = tradeOf(g);
+  if (id === 5) return 'Từ giờ nút Hôm nay gợi ý việc làm thêm, câu cá và các chuyến đi trong phố.';
+  if (id !== 8 || trade === 'farm') return '';
+  return trade ? 'Đã mở ca bán hàng hằng ngày. Đến cửa tiệm trước 19:00 để nhận ca.'
+    : 'Phỏng vấn thành công! Lịch hôm nay đã mở ca làm từ thứ Hai đến thứ Sáu.';
 }
 
 type Props = {
@@ -41,34 +51,11 @@ type Props = {
   story: () => void;
   daily: () => void;
   close: () => void;
+  // On the street the questions are asked face to face, not in this list.
+  talk?: () => void;
 };
 
-function MissionPrompt({ line, say, muted, listen }: Pick<Props, 'say' | 'muted'> & { line: Phrase; listen: boolean }) {
-  // Speech starts and ends both refresh the parent callback. Only mounting
-  // a new step should schedule playback.
-  const voice = useRef({ say, muted, line });
-  voice.current = { say, muted, line };
-  const requested = useRef(false);
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const current = voice.current;
-      if (!requested.current && !current.muted && !document.hidden) current.say(current.line);
-    }, 80);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  return (
-    <button type="button" className={s.promptBtn} onClick={() => {
-      requested.current = true;
-      say(line);
-    }}>
-      <Icon name="volume" size={20} />
-      {listen && !muted ? <strong>Nghe lại cuộc gọi</strong> : <strong lang="zh-CN">{line.text}</strong>}
-    </button>
-  );
-}
-
-export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, point, story, daily, close }: Props) {
+export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, point, story, daily, close, talk }: Props) {
   const missions=journeyMissions(g);
   const trade=tradeOf(g);
   const tiers=MISSION50_TIERS.map(t=> trade && t.tier>=2 && t.tier<=8
@@ -88,12 +75,8 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
   const [selectedId, setSelectedId] = useState<number | null>(
     initialMissionId ?? activeRun?.id ?? null,
   );
-  const [chosenWords, setChosenWords] = useState<number[]>([]);
   // Free practice stays local and never calls the payout reducer.
   const [practice, setPractice] = useState<{ id: number; step: number; wrong: number }>();
-  const [amount, setAmount] = useState('');
-  const [showHint, setShowHint] = useState(false);
-  const [lastWrongCount, setLastWrongCount] = useState(0);
 
   const selectedMission: Mission50 | undefined = selectedId ? missions[selectedId-1] : undefined;
   const isSelectedActive = !!selectedMission && activeRun?.id === selectedMission.id;
@@ -105,15 +88,6 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
     [selectedMission, activeStepIdx, g.day,meal]);
   const destination=(m:Mission50)=>m.id===48 ? deliverySite(meal) : m.at;
   const wrongCount = replay?.wrong ?? (isSelectedActive ? activeRun.wrong : 0);
-  const isRetry = (isSelectedActive || !!replay) && wrongCount > lastWrongCount;
-
-  // Reset per-step UI state when mission or step changes
-  useEffect(() => {
-    setChosenWords([]);
-    setShowHint(false);
-    setAmount('');
-    setLastWrongCount(wrongCount);
-  }, [selectedId, activeStepIdx, isSelectedActive]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const tierMeta = tiers[selectedTier - 1];
   const tierMissions = useMemo(
@@ -127,14 +101,6 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
       ? tiers[Math.min(unlockedTiers, 10) - 1].unlock
       : 'Bắt đầu hành trình Chặng 1 (NV 1–5)';
 
-  const shuffledIndices = useMemo(() => {
-    if (!selectedMission || !activeStep) return [];
-    const base = activeStep.answers.map((_, i) => i);
-    const mixed = shuffled(base, selectedMission.id * 97 + activeStepIdx * 31 + wrongCount * 7);
-    if (activeStep.mode === 'arrange' && mixed.every((v, i) => v === i)) mixed.reverse();
-    return mixed;
-  }, [selectedMission, activeStep, activeStepIdx, wrongCount]);
-
   function openMission(mission: Mission50) {
     setPractice(undefined);
     setSelectedTier(mission.tier);
@@ -143,25 +109,25 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
 
   function startAndOpen(mission: Mission50) {
     send(`dodo:m50:start:${mission.id}`);
+    if (talk) return guide(target50(g, mission));
     setSelectedTier(mission.tier);
     setSelectedId(mission.id);
   }
 
   function submitAnswer(payload: string) {
-    if (activeStep?.call) setAmount('');
     if (replay && activeStep && selectedMission) {
       const expected = activeStep.mode === 'number' ? activeStep.answers[0]
         : activeStep.mode === 'pack' ? activeStep.stock!.map(l=>l.count).join(',')
-        : activeStep.mode === 'answer' ? '0' : activeStep.answers.map((_, i) => i).join(',');
+        : '0';
+      const solved = activeStep.mode === 'arrange'
+        ? sentenceMatches(activeStep.answers, payload.split(',').map(Number)) : payload === expected;
       const next = selectedMission.steps.findIndex((s, i) => i > activeStepIdx && s.mode !== 'check');
-      setPractice(payload !== expected ? { ...replay, wrong: replay.wrong + 1 }
+      setPractice(!solved ? { ...replay, wrong: replay.wrong + 1 }
         : next < 0 ? undefined : { ...replay, step: next });
-      setChosenWords([]);
       return;
     }
     if (!selectedMission || !isSelectedActive || !point) return;
     send(`dodo:m50:solve:${selectedMission.id}:${activeRun.step}:${point.x}:${point.y}:${payload}`);
-    setChosenWords([]);
   }
 
   const canChoose=completed.size>=5 && completed.size<=40 && !activeRun;
@@ -170,7 +136,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
     <div className={s.summary}>
       <strong>Đã xong {completed.size}/50 · Tiểu Tuyết muốn làm nghề gì?</strong>
       <span>Mỗi nghề có 35 nhiệm vụ riêng. Từ nhiệm vụ 41, cả bốn đường cùng dẫn đến bữa tiệc bên hồ.</span>
-      <small>Đổi nghề giữa hai nhiệm vụ đến hết NV 40. Mỗi nghề nhớ riêng tiến độ. Việc làm thêm ở Bốn mùa luôn mở.</small>
+      <small>Đổi nghề giữa hai nhiệm vụ đến hết NV 40. Mỗi nghề nhớ riêng tiến độ. Việc làm thêm trong nút Hôm nay luôn mở.</small>
     </div>
     <div className={s.careers}>
       {careers.map(key=>{
@@ -291,10 +257,9 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                 <div className={s.doneBox} role="status">
                   <strong>✓ Đã hoàn thành nhiệm vụ #{selectedMission.id}!</strong>
                   <p>
-                    {selectedMission.id === 8 && trade && trade!=='farm' ? 'Đã mở ca bán hàng hằng ngày. Đến cửa tiệm trước 19:00 để nhận ca.'
-                      : selectedMission.id === 8 && !trade ? 'Phỏng vấn thành công! Lịch hôm nay đã mở ca làm từ thứ Hai đến thứ Sáu.' : selectedMission.id === 50
+                    {missionNews(g, selectedMission.id) || (selectedMission.id === 50
                       ? 'Người giữ lửa bên hồ · Bạn đã mở luyện lại tự do và nhận bưu thiếp kỷ niệm.'
-                      : `Bạn đã nhận +${selectedMission.xp} XP và +¥${selectedMission.yuan}.`}
+                      : `Bạn đã nhận +${selectedMission.xp} XP và +¥${selectedMission.yuan}.`)}
                   </p>
                   {selectedMission.id===50 && <div className={s.postcard}>
                     <b lang="zh-CN">湖畔团圆 · 多多城</b>
@@ -361,7 +326,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                   >
                     Bắt đầu nhiệm vụ #{selectedMission.id} →
                   </button>
-                  <button
+                  {!talk && <button
                     type="button"
                     className={s.secondaryBtn}
                     onClick={() => {
@@ -370,7 +335,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                     }}
                   >
                     <Icon name="target" size={15} /> Dẫn đường tới {placeLabel(target50(g, selectedMission))}
-                  </button>
+                  </button>}
                 </div>
               );
             }
@@ -378,6 +343,13 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
             if (!activeStep) return null;
             const dest = target50(g, selectedMission);
             const reason = fieldBlock(g, activeStep);
+            if (talk && point && !replay) return (
+              <div className={s.challenge}>
+                <strong>Bước {activeStepIdx + 1}/{selectedMission.steps.length} · {activeStep.task}</strong>
+                {reason && <p>{reason}</p>}
+                <button type="button" className={s.primaryBtn} onClick={talk}>Làm tiếp tại {placeLabel(dest)} →</button>
+              </div>
+            );
             if (!atTarget || activeStep.mode === 'check') return (
               <div className={s.challenge} aria-live="polite">
                 <strong>Bước {activeStepIdx + 1}/{selectedMission.steps.length} · {activeStep.task}</strong>
@@ -401,7 +373,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
               <div className={s.challenge}>
                 <div className={s.stepBar}>
                   <span>
-                    Bước {activeStepIdx + 1}/{selectedMission.steps.length} · {activeStep.task}
+                    Bước {activeStepIdx + 1}/{selectedMission.steps.length}
                   </span>
                   {replay ? <button type="button" className={s.guideInline} onClick={() => setPractice(undefined)}>Dừng luyện</button> : <button
                     type="button"
@@ -412,98 +384,8 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                   </button>}
                 </div>
 
-                <MissionPrompt key={selectedMission.id + ':' + activeStepIdx}
-                  line={activeStep.line} say={say} muted={muted} listen={!!activeStep.call && !showHint} />
-
-                <button
-                  type="button"
-                  className={s.hintToggle}
-                  aria-expanded={showHint}
-                  onClick={() => setShowHint((v) => !v)}
-                >
-                  {showHint ? 'Ẩn Pinyin & gợi ý' : activeStep.call ? 'Hiện lời thoại, pinyin và gợi ý' : 'Xem Pinyin, nghĩa & gợi ý (miễn phí)'}
-                </button>
-
-                {showHint && (
-                  <p className={s.hintBox}>
-                    <b>{activeStep.line.pinyin}</b> — {activeStep.line.vi}
-                    <br />
-                    <em>{activeStep.hint}</em>
-                  </p>
-                )}
-
-                {isRetry && (
-                  <p className={s.retryNote} role="alert">
-                    Chưa khớp rồi — bạn có thể nghe lại hoặc mở gợi ý và thử lại miễn phí!
-                  </p>
-                )}
-
-                {activeStep.receipt && <p className={s.hintBox}>Phiếu hàng · Số lượng và đơn giá<br/>{activeStep.receipt}</p>}
-                {activeStep.mode === 'pack' && activeStep.stock ? (
-                  <WorkTicket key={selectedMission.id} lines={activeStep.stock} submit={submitAnswer}/>
-                ) : activeStep.mode === 'number' ? (
-                  <form className={s.calculation} onSubmit={e => {
-                    e.preventDefault();
-                    if (amount) submitAnswer(amount);
-                  }}>
-                    <input aria-label={activeStep.task} autoComplete="off" inputMode="numeric" placeholder="Nhập kết quả"
-                      value={amount} onChange={e => setAmount(e.target.value.replace(/\D/g, '').slice(0, 6))} />
-                    <button type="submit" disabled={!amount} className={s.primaryBtn}>Xác nhận</button>
-                  </form>
-                ) : activeStep.mode === 'answer' ? (
-                  <div className={s.choices}>
-                    {shuffledIndices.map((idx, pos) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        className={s.choiceBtn}
-                        onClick={() => submitAnswer(String(idx))}
-                      >
-                        <kbd>{pos + 1}</kbd>
-                        <span>{activeStep.answers[idx]}</span>
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <>
-                    <div className={s.sentenceBox} lang="zh-CN" aria-live="polite">
-                      {chosenWords.length
-                        ? chosenWords.map((idx) => activeStep.answers[idx]).join(' ')
-                        : 'Chọn các phần bên dưới theo đúng thứ tự…'}
-                    </div>
-                    <div className={s.wordBank}>
-                      {shuffledIndices.map((idx) => (
-                        <button
-                          key={idx}
-                          type="button"
-                          className={s.wordBtn}
-                          disabled={chosenWords.includes(idx)}
-                          onClick={() => setChosenWords((prev) => [...prev, idx])}
-                        >
-                          {activeStep.answers[idx]}
-                        </button>
-                      ))}
-                    </div>
-                    <div className={s.arrangeControls}>
-                      <button
-                        type="button"
-                        className={s.secondaryBtn}
-                        disabled={!chosenWords.length}
-                        onClick={() => setChosenWords((prev) => prev.slice(0, -1))}
-                      >
-                        Bỏ từ cuối
-                      </button>
-                      <button
-                        type="button"
-                        className={s.primaryBtn}
-                        disabled={chosenWords.length !== activeStep.answers.length}
-                        onClick={() => submitAnswer(chosenWords.join(','))}
-                      >
-                        Xác nhận câu trả lời
-                      </button>
-                    </div>
-                  </>
-                )}
+                <MissionQuestion key={selectedMission.id + ':' + activeStepIdx} id={selectedMission.id} index={activeStepIdx}
+                  step={activeStep} wrong={wrongCount} muted={muted} say={say} submit={submitAnswer} />
               </div>
             );
           })()}

@@ -85,7 +85,7 @@ export function itinerary50(id: number, at: string, speaker: string, questions: 
     answers: ['Đi thẳng, quầy bên trái', 'Rẽ phải ở cửa ra', 'Đến quầy thu ngân'], hint: '左边 là bên trái.',
   });
   if (id===41 || id===45 || id===46)
-    steps.push(check('park','Vào nông trại · '+festivalStops[id].label,'lake'));
+    steps.push(check('farm','Vào nông trại · '+festivalStops[id].label,'lake'));
   if (id===48) steps.push(check('school','Giao hộp bánh và nhận thư gửi bà Lâm','letter'));
   const speakAfterNumber = id===44 || id===49;
   steps.push(...(speakAfterNumber ? questions.slice(0,1) : questions).map(q => ({ ...q, at })));

@@ -3,7 +3,7 @@ import { gate, invest, launchStep, nextProject, sale } from '../life/business';
 import { afternoon, assignShift, atCounter, jobs, lateCost, lunchTime, morning, schedule, wages } from '../life/career';
 import { menu as cafeMenu } from '../life/counter';
 import { changeCart, cost, dishes, firstMeal, missing, plan, recipe, storageCommands } from '../life/kitchen';
-import { addTime, attempt, clamp, clock, daily, elapsedTime, level, money, pick, profile, skill, teaTables, word,
+import { addTime, attempt, clamp, clock, daily, elapsedTime, level, money, pick, profile, skill, teaTables, wakeTime, word,
   type Command, type Game, type Mode } from '../life/model';
 import { spending, ticketBudget } from '../life/payment';
 import { consumed, meals, teas } from '../life/social';
@@ -17,7 +17,7 @@ import { restoreWorld, waterAfterRain, worldAction } from './openCity';
 import { markTarget, questAction, restoreQuests } from './quests';
 import { answerVisit, visitXp } from './visits';
 import { lifeAction, restoreLife } from './cityLife';
-import { mission50Action, restoreMissions50 } from './missions50';
+import { mission50Action, restoreMissions50, syncGrocerySteps } from './missions50';
 import { tradeOf } from './professions';
 import { restoreSeasons, seasonAction } from './seasons';
 import { restoreStory, storyAction, storyFind, storyView, updateStory } from './windowStory';
@@ -77,7 +77,7 @@ function wake(g: Game) {
   endFarmDay(g);
   g.day++;
   if(g.dodoSeasons)g.dodoSeasons=restoreSeasons(g).dodoSeasons;
-  g.time = 390;
+  g.time = wakeTime;
   g.energy = 100;
   g.fullness = clamp(g.fullness - 20);
   g.mood = clamp(g.mood + 5);
@@ -317,6 +317,7 @@ export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
   if (next.at !== 'cafe' || key === 'shift' || key === 'exam' || key === 'menu-lesson') delete next.cafeTable;
   if (next.at !== g.at) markTarget(next, 'places', next.at);
   observeField(g, next, key);
+  syncGrocerySteps(next.dodoMissions50);
   updateStory(g, next, key);
   observeMistake(g, next, key);
   return next;

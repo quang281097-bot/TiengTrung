@@ -14,7 +14,95 @@ const { schedule } = require(root+'../life/career');
 const { total } = require(root+'../life/wallet');
 const { trails, tripView, stageOf, postcard, postcards } = require(root+'openCity');
 const { location, reached } = require(root+'cityLife');
-const { SITE_ANCHORS, isWalkable, spawnFor, sidewalks } = require(root+'newCityLayout');
+const { SITE_ANCHORS, PRIMARY_SITE_IDS, EAST_SITE_IDS, CORE_RESIDENT_SPOTS, isWalkable, spawnFor, sidewalks } = require(root+'newCityLayout');
+const { arrangePins } = require(root+'miniMapPins');
+const { venues } = require(root+'districts');
+const { locations } = require(root+'../life/travel');
+
+test('mini map keeps the bus stop, adjacent shops and goal labels separately clickable', () => {
+  const { NEW_MAP_W, NEW_MAP_H } = require(root+'newCityLayout');
+  // Phones, the desktop dialog, then a size where nothing needs to move.
+  for (const width of [290, 340, 580, 2400]) {
+    const height = width * NEW_MAP_H / NEW_MAP_W;
+    const sites = [...PRIMARY_SITE_IDS, ...EAST_SITE_IDS, 'farm', 'pets'];
+    // 10 px characters, the button's padding and a star on current goals.
+    const nameOf = id => id === 'farm' ? location(id).name.text : (venues[id]?.name ?? locations[id][2]).split('|')[0];
+    const pins = sites.map((id, i) => ({
+      x: SITE_ANCHORS[id].x * width / NEW_MAP_W,
+      y: SITE_ANCHORS[id].y * height / NEW_MAP_H,
+      width: 10 + 10 * nameOf(id).length + (i % 5 ? 0 : 10), height: 24,
+    }));
+    const placed = arrangePins(pins, width, height);
+    assert.equal(placed.length, sites.length);
+    if (width === 2400) assert.deepEqual(placed, pins);
+    placed.forEach((p,i) => {
+      assert.ok(p.x >= p.width / 2 && p.x <= width - p.width / 2);
+      assert.ok(p.y >= p.height / 2 && p.y <= height - p.height / 2);
+      for (const q of placed.slice(0,i)) {
+        assert.ok(Math.abs(p.x - q.x) >= (p.width + q.width) / 2 ||
+          Math.abs(p.y - q.y) >= (p.height + q.height) / 2, sites[i]);
+      }
+    });
+  }
+});
+
+test('the farm gate covers the west steps, separate from fishing and meeting Tieu Man in the park', () => {
+  const { farmGate } = require(root+'farm');
+  const { professions } = require(root+'professions');
+  const { MISSIONS_50 } = require(root+'missions50');
+  const gate = SITE_ANCHORS[farmGate];
+  const goal = { x: gate.doorX, y: gate.doorY };
+  assert.equal(goal.x, 378);
+  assert.ok(goal.y >= 1220 && goal.y <= 1334);
+  assert.equal(professions.farm.site, farmGate);
+  for (const x of [340, 416]) for (const y of [1224, 1334]) {
+    assert.ok(isWalkable(x, y) && Math.hypot(x-goal.x, y-goal.y) <= gate.radius);
+  }
+  for (const start of [spawnFor('home'), spawnFor('market'), spawnFor('park'), CORE_RESIDENT_SPOTS['606']]) {
+    assert.ok(Math.hypot(start.x-goal.x, start.y-goal.y) > gate.radius);
+    assert.deepEqual(sidewalks.routeTo(start, goal).at(-1), goal);
+  }
+  assert.ok(reached(farmGate, location(farmGate).point));
+  assert.ok(!reached(farmGate, location('park').point));
+  assert.ok(!reached('park', location(farmGate).point));
+  for (const id of [41,45,46]) {
+    assert.equal(MISSIONS_50[id-1].steps.find(step => step.condition === 'lake').at, farmGate);
+  }
+});
+
+test('the twelve eastern buildings have their own doors on one connected street network', () => {
+  const doors = EAST_SITE_IDS.map(id => SITE_ANCHORS[id]);
+  assert.equal(EAST_SITE_IDS.length, 12);
+  assert.equal(new Set(doors.map(d => d.doorX + ':' + d.doorY)).size, 12);
+  const home = spawnFor('home');
+  const targets = [...doors.map(d => [d.id, { x: d.doorX, y: d.doorY }]), ...Object.entries(CORE_RESIDENT_SPOTS)];
+  for (const [id, p] of targets) {
+    assert.ok(isWalkable(p.x, p.y), id);
+    for (const [from, to] of [[home, p], [p, home]]) {
+      let last = from;
+      const route = sidewalks.routeTo(from, to);
+      assert.deepEqual(route.at(-1), to, id);
+      for (const next of route) {
+        for (let n = 0; n <= 200; n++) {
+          assert.ok(isWalkable(last.x + (next.x-last.x)*n/200, last.y + (next.y-last.y)*n/200), id);
+        }
+        last = next;
+      }
+    }
+  }
+  for (const d of doors) {
+    assert.ok(d.x > 756, d.id);
+    // Residents within 56 px answer the action key before the doorway does.
+    for (const [key, p] of Object.entries(CORE_RESIDENT_SPOTS)) {
+      assert.ok(Math.hypot(p.x - d.doorX, p.y - d.doorY) > 58, d.id + ' ' + key);
+    }
+    assert.ok(Math.hypot(d.x - d.doorX, d.y - d.doorY) < d.radius, d.id);
+    // No other door is closer, so the prompt always names this building.
+    for (const other of Object.values(SITE_ANCHORS)) {
+      if (other.id !== d.id) assert.ok(Math.hypot(other.x - d.doorX, other.y - d.doorY) > d.radius, d.id + ' ' + other.id);
+    }
+  }
+});
 
 function act(g, key) {
   const next = playCity(g,g.rev,key);
@@ -158,41 +246,36 @@ test('Bad exploration records never discard valid saves or allow duplicate rewar
   assert.deepEqual(restored.wallet,g.wallet);
 });
 
-test('Six gardens persist across rain; harvest once and replant only at the actual plot',()=>{
-  const { beds, growing, waterAfterRain }=require(root+'openCity');
-  let g=startJourneyCity();
-  const visit=(at,verb,num)=>{
-    const {x,y}=location(at).point;
-    return ['dodo','world',verb,at,num,x,y].join(':');
-  };
-  reject(g,'dodo:world:plant:home:1:0:0');
-  reject(g,visit('home','plant',99));
-  reject(g,visit('home','plant',1)+':invalid');
-  for(const [i,bed] of beds.entries()) {
-    g=act(g,visit(bed,'plant',i%3));
-    reject(g,visit(bed,'plant',0));
-    reject(g,visit(bed,'harvest',1));
-  }
-  const water=visit('home','water',1);
-  g=act(g,water);
-  reject(g,water);
-  assert.equal(growing(g,'home').left,1);
-  g.weather=1;
-  waterAfterRain(g);
-  assert.equal(growing(g,'cafe').left,3);
-  g=act(act(g,'sleep'),'tomorrow');
-  const before=total(g.wallet);
-  const xp=g.xp;
-  g.energy=20;
-  const harvest=visit('home','harvest',1);
-  g=act(g,harvest);
-  assert.equal(g.energy,35);
-  assert.equal(total(g.wallet)-before,90);
-  assert.equal(g.xp-xp,20);
-  reject(g,harvest);
-  reject(g,visit('cafe','harvest',1));
-  g=act(g,visit('home','plant',2));
-  reject(g,harvest);
+test('Retired roadside plots stay in old saves and cannot award products or bonuses',()=>{
+  const g=startJourneyCity();
+  g.day=4;
+  const garden={home:{crop:0,day:1,watered:true}};
+  g.dodoWorld={tracks:{},garden};
+  const saved=resumeCity(restore(JSON.stringify(g)));
+  assert.deepEqual(saved.dodoWorld.garden,garden);
+  const {x,y}=location('home').point;
+  for (const verb of ['plant','water','harvest'])
+    reject(saved,['dodo','world',verb,'home',1,x,y].join(':'));
+  assert.deepEqual(act(act(saved,'sleep'),'tomorrow').dodoWorld.garden,garden);
+});
+
+test('Phố tự do keeps trips, farm and postcards without showing roadside plots in new or old saves',()=>{
+  const {createElement}=require('react');
+  const {renderToStaticMarkup}=require('react-dom/server');
+  require.extensions['.css']=mod=>{mod.exports={};};
+  require.extensions['.tsx']=(mod,file)=>mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{
+    compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX},
+  }).outputText,file);
+  const { OpenCityPanel }=require(root+'OpenCityPanel');
+  const square=g=>renderToStaticMarkup(createElement(OpenCityPanel,{g,tab:'square',near:()=>false}));
+  const g=startJourneyCity();
+  const fresh=square(g);
+  assert.doesNotMatch(fresh,/Vườn nhỏ|Trồng cây/);
+  assert.match(fresh,/Nông trại ven hồ/);
+  assert.match(fresh,/Bưu thiếp giấu trong phố/);
+  for (const id of trails) assert.ok(fresh.includes(tripView(g,id).project.title));
+  g.dodoWorld={tracks:{},garden:{home:{crop:1,day:1,watered:true}}};
+  assert.equal(square(resumeCity(restore(JSON.stringify(g)))),fresh);
 });
 
 test('Every career chapter from 10 has changing calls, while existing progress retains its indices',()=>{

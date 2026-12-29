@@ -30,7 +30,7 @@ export function QuestGiver({ quests, story, meet, winter }: BoardState & { winte
     <button type="button" className={s.giver} onClick={meet} aria-label="Dodo · Nhiệm vụ"
       style={{ left: dodo.x, top: dodo.y }}>
       <span className={s.label}>Dodo <b data-ready={mark === '✓'}>{mark}</b></span>
-      <Dodo winter={winter} />
+      <Dodo winter={winter} mood={mark === '✓' ? 'ready' : 'calm'} />
     </button>
   );
 }
@@ -55,7 +55,7 @@ export function QuestTracker({ quests, story, open, pin }: BoardState & {
 }
 
 export function QuestBoard({ winter, g, story, send, quests, talking, say, close, act, guide, meet, muted,
-  tab, select, pin, setPin, storyGuide, phone, initialM50Id, missionPoint }: BoardState & {
+  tab, select, pin, setPin, storyGuide, phone, initialM50Id, missionPoint, missionTalk }: BoardState & {
   phone: () => void;
   winter: boolean;
   g: Game;
@@ -74,6 +74,7 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
   meet: () => void;
   initialM50Id?: number;
   missionPoint?: { x: number; y: number };
+  missionTalk?: () => void;
 }) {
   const layout = useCityLayout();
   const shade = 'linear-gradient(90deg,#43151aed 0%,#53121bc4 46%,#41131033)';
@@ -148,7 +149,7 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
           <Icon name="chat" size={16}/> Phố kể chuyện · Xem tin nhắn <Icon name="arrow-right" size={16}/>
         </button>
       )}
-      {tab === 'm50' && order && (
+      {tab === 'm50' && order && ((g.dodoMissions50?.completed.length ?? 0) >= 5 || g.dodoWorld?.farm) && (
         <button type="button" className={s.phoneLink}
           onClick={()=>{setChosen('harvest');setPin('harvest');select('daily')}}>
           <Icon name="layers" size={16}/> Nhiệm vụ trồng trọt · {word(produce[orderSeed(g)].name).vi} · {order.status==='ready' ? 'Nhận thưởng' :
@@ -164,6 +165,7 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
           muted={muted}
           initialMissionId={initialM50Id}
           point={missionPoint}
+          talk={missionTalk}
           story={() => { setPin('story'); select('story'); }}
           daily={() => select('daily')}
           close={close}

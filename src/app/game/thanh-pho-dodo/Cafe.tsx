@@ -5,11 +5,14 @@ import { atCounter, schedule } from '../life/career';
 import { customerName, menuGroups } from '../life/counter';
 import { money, word } from '../life/model';
 import type { useGameSession } from '../life/useGameSession';
+import { HeroSprite } from '../life/Sprites';
+import { WalkPad } from '../life/WalkView';
 import { useMapWalk } from '../life/useMapWalk';
 import { distance, type Point } from '../life/walkMap';
 import shared from '../life/Campaign.module.css';
 import { CafeItem, CafeSprite } from './CafeArt';
 import { cafeDoor, cafeFloor, cafeSize, counter, destinations, seats, tableStops } from './cafeMotion';
+import { pressedKey } from '../pressedKey';
 import { cafeMenu, cityCommands } from './cityGame';
 import { Interaction } from './Interaction';
 import c from './Cafe.module.css';
@@ -110,30 +113,29 @@ export function Cafe({
   const paused = !!(open || animation || panel || hidden || table);
   const start = table ? tableStops[table - 1] : desk ? counter : cafeDoor;
   const focus = table ? seats[table - 1] : counter;
-  const { p, row, flip, walking, route, go } = useMapWalk(start, paused, cafeFloor);
+  const walk = useMapWalk(start, paused, cafeFloor);
+  const { p, row, flip, walking } = walk;
+  const near = destinations.find(d => distance(p, d) <= 34);
+  useEffect(() => {
+    if (walking) setTarget(undefined);
+  }, [walking]);
   // Keep both rows in view on phones. Pan only when walking into a side aisle.
   const pan = p.x - Math.min(390, Math.max(90, p.x));
   const guest = step?.customer;
   const serving = animation?.correct && step?.id === 'dodo-customer';
 
   function visit(place: Destination) {
-    if (open || panel) return;
-    if (table && place.table === table) return setView('drinks');
-    if (table) send('stand');
-    setTarget(place);
-  }
-
-  useEffect(() => {
-    if (target && !paused) go(target);
-  }, [go, paused, target]);
-
-  useEffect(() => {
-    if (paused || !target || walking || route.length || distance(p, target) > 0.1) return;
+    if (open || panel || hidden || animation) return;
+    if (table) {
+      if (place.table === table) setView('drinks');
+      return;
+    }
+    if (distance(p, place) > 34) return setTarget(place);
     setTarget(undefined);
-    if (target.table) send('sit:' + target.table);
-    else if (target === cafeDoor) setView('map');
+    if (place.table) send('sit:' + place.table);
+    else if (place === cafeDoor) setView('map');
     else setDesk(true);
-  }, [paused, target, walking, route, p, send, setView]);
+  }
 
   useEffect(() => {
     function key(e: KeyboardEvent) {
@@ -145,14 +147,11 @@ export function Cafe({
           setView('');
           setDesk(false);
         } else if (table) send('stand');
-      } else if (!paused && e.key.toLowerCase() === 'e') {
-        const near = destinations.find((d) => distance(p, d) <= 34);
-        if (near) setTarget(near);
-      } else if (e.key.startsWith('Arrow') || /^[wasd]$/i.test(e.key)) setTarget(undefined);
+      } else if (!paused && pressedKey(e) === 'e' && near) visit(near);
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [working, paused, open, table, animation, hidden, panel, step, p, send, setView]);
+  });
 
   return (
     <main className={s.room + ' ' + c.scene} data-open={open} aria-label="Quán cà phê DoDo">
@@ -239,13 +238,10 @@ export function Cafe({
               className={c.player}
               role="img"
               aria-label="Tiểu Tuyết"
-              data-walk={walking}
-              style={{
-                ...position(p),
-                backgroundPositionY: [0, 48, 98.5][row] + '%',
-                scale: flip ? '-1 1' : '1',
-              }}
-            />
+              style={position(p)}
+            >
+              <HeroSprite row={row} walking={walking} left={flip} />
+            </div>
           )}
           <button
             type="button"
@@ -261,13 +257,14 @@ export function Cafe({
         </div>
       </div>
       {hud}
+      {!paused && <WalkPad walk={walk} />}
       {!open && (
         <div className={c.sign}>
           <b lang="zh-CN">咖啡店</b> {g.today.paid ? 'Đã tan ca' : schedule(g).label}
         </div>
       )}
       {!open && (
-        <div className={c.guide}>
+        <div className={c.guide} data-walking={!table}>
           {table ? (
             <>
               <button type="button" onClick={() => setView('drinks')}>
@@ -279,13 +276,9 @@ export function Cafe({
               </button>
             </>
           ) : (
-            <span>
-              {target === cafeDoor
-                ? 'Đang ra phố…'
-                : target
-                  ? 'Đang tới ' + target.label.toLowerCase() + '…'
-                  : 'Chạm bàn để gọi món · Chạm quầy để xem ca'}
-            </span>
+            target && target !== near ? <span>Đến gần {target.label.toLowerCase()} để tương tác</span> :
+            near ? <button type="button" onClick={() => visit(near)}>{near.label} · E</button> :
+            <span>Dùng cần hoặc WASD để đến gần bàn và quầy.</span>
           )}
         </div>
       )}

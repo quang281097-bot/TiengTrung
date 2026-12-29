@@ -1,8 +1,8 @@
 import { memo, useEffect, useId, useRef, useState } from 'react';
 import { clamp, type Point } from '../life/walkMap';
-import { NEW_MAP_H, NEW_MAP_W } from './newCityLayout';
+import { NEW_MAP_H, NEW_MAP_W, WEST_MAP_W } from './newCityLayout';
 
-export function useCityCamera(pos: Point, zoom: number, maxScale: number) {
+export function useCityCamera(pos: Point, zoom: number, maxScale: number, mapWidth = NEW_MAP_W) {
   const viewportRef = useRef<HTMLElement>(null);
   const [viewport, setViewport] = useState({ w: 960, h: 720, dpr: 1 });
 
@@ -21,10 +21,11 @@ export function useCityCamera(pos: Point, zoom: number, maxScale: number) {
   }, []);
 
   const { w, h, dpr } = viewport;
-  const fitX = w / NEW_MAP_W;
+  const fitX = w / mapWidth;
   const fitY = h / NEW_MAP_H;
-  const scale = clamp(Math.max(fitX, fitY, 1) * zoom, Math.min(fitX, fitY) * 0.95, maxScale);
-  const overflowX = NEW_MAP_W * scale - w;
+  // Characters keep the size they had on the original map, however wide the city is.
+  const scale = clamp(Math.max(w / WEST_MAP_W, fitY, 1) * zoom, Math.min(fitX, fitY) * 0.95, maxScale);
+  const overflowX = mapWidth * scale - w;
   const overflowY = NEW_MAP_H * scale - h;
   const x = overflowX <= 0 ? overflowX / 2 : clamp(pos.x * scale - w / 2, 0, overflowX);
   const y = overflowY <= 0 ? overflowY / 2 : clamp(pos.y * scale - h * 0.56, 0, overflowY);
@@ -36,7 +37,7 @@ export function useCityCamera(pos: Point, zoom: number, maxScale: number) {
 }
 
 // Only the static artwork needs edge contrast. Keep the sprites and labels on their own layer.
-export const CityBackdrop = memo(function CityBackdrop({ src, className }: { src: string; className: string }) {
+export const CityBackdrop = memo(function CityBackdrop({ src, className, width = NEW_MAP_W }: { src: string; className: string; width?: number }) {
   const id = useId();
   return (
     <div className={className}>
@@ -50,7 +51,7 @@ export const CityBackdrop = memo(function CityBackdrop({ src, className }: { src
       <img
         src={src}
         alt="Bản đồ Thành phố DoDo"
-        width={NEW_MAP_W}
+        width={width}
         height={NEW_MAP_H}
         style={{ display: 'block', filter: `url(#${id})` }}
         draggable={false}

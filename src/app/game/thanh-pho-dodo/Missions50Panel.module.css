@@ -450,8 +450,7 @@
 }
 
 .startActions,
-.doneBtns,
-.arrangeControls {
+.doneBtns {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -566,28 +565,6 @@
   cursor: pointer;
 }
 
-.hintToggle {
-  align-self: flex-start;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  color: #16543f;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.hintBox {
-  margin: 0;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: #fff5da;
-  font-size: 12px;
-  line-height: 1.45;
-  color: #5b3a22;
-}
-
 .retryNote {
   margin: 0;
   padding: 7px 10px;
@@ -598,96 +575,10 @@
   font-weight: 700;
 }
 
-.choices {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.choiceBtn {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 12px;
-  border-radius: 11px;
-  border: 2px solid #c9995a;
-  background: #fffdf8;
-  color: #3f2617;
-  font-size: 14px;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-}
-
-.choiceBtn:hover {
-  border-color: #185842;
-  background: #edf9f3;
-}
-
-.choiceBtn kbd {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  display: grid;
-  place-items: center;
-  background: #f2dfb8;
-  font-family: inherit;
-  font-size: 11px;
-}
-
-.sentenceBox {
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: 11px;
-  border: 2px dashed #b98a50;
-  background: #fff9eb;
-  font-size: 16px;
-  font-weight: 700;
-  color: #16543f;
-}
-
-.wordBank {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.wordBtn {
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 2px solid #8a5a32;
-  background: #fffdf5;
-  color: #3f2617;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.wordBtn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
 @media (max-width: 560px) {
   .tierGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-.calculation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.calculation input {
-  flex: 1 1 9rem;
-  min-width: 0;
-  padding: 10px;
-  border: 2px solid #ad8349;
-  border-radius: 10px;
-  background: white;
-  color: #302114;
-  font: inherit;
 }
 
 .itinerary {

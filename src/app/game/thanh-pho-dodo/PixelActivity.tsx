@@ -20,6 +20,7 @@ import { Fridge } from '../life/Fridge';
 import { clock, level, money, word, type Game } from '../life/model';
 import { Inventory, ShiftReport, ShoppingList, Transfer } from '../life/Panels';
 import { Product } from '../life/Product';
+import { HeroSprite } from '../life/Sprites';
 import { TeaMenu, TeaRoom, TeaWelcome } from '../life/TeaShop';
 import { place } from '../life/travel';
 import type { useGameSession } from '../life/useGameSession';
@@ -59,7 +60,7 @@ function PixelScene({ session, speak, winter, tet = false }: { winter: boolean; 
             ? mapPoint(x, y)
             : {
                 ...mapPoint(x, y),
-                background: `url('${layout.image}') ${anchor.cropX}% ${anchor.cropY}% / cover no-repeat`,
+                background: `url('${layout.image}') ${anchor.cropX}% ${anchor.cropY}% / 200% auto no-repeat`,
               }
         }
         aria-hidden={tea || store}
@@ -70,7 +71,9 @@ function PixelScene({ session, speak, winter, tet = false }: { winter: boolean; 
           </div>
         ) : (
           <div className={s.hero} role="img" aria-label="Tiểu Tuyết"
-            style={house ? { width: `calc(${homeSpriteSize} * var(--u))` } : undefined} />
+            style={house ? { width: `calc(${homeSpriteSize} * var(--u))` } : undefined}>
+            <HeroSprite row={2} />
+          </div>
         )}
       </div>
       {winter && !house && !store && !tea && <Snowfall />}

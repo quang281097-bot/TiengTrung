@@ -78,7 +78,7 @@ export function DayPlan({ g }: { g: Game }) {
         {[care.dry && care.dry+' ô thiếu nước', care.hungry && care.hungry+' khu chưa cho ăn', care.lost && care.lost+' nơi cần dọn',
           care.urgent && 'Cứu trước khi ngủ!'].filter(Boolean).join(' · ')}
       </li>}
-      {trade ? <li><b>{tradeRank(g)}</b>{trade==='farm' ? 'Vào trại từ công viên · Bán tại quầy hoặc siêu thị'
+      {trade ? <li><b>{tradeRank(g)}</b>{trade==='farm' ? 'Xuống cầu thang giữa công viên và tiệm hoa · Bán tại quầy hoặc siêu thị'
         : !g.dodoMissions50?.completed.includes(8) ? 'Xong NV 08 để mở ca bán hàng'
         : g.dodoMissions50.workDay===g.day ? 'Đã nhận lương hôm nay' : 'Nhận ca 1 giờ tại cửa tiệm, muộn nhất lúc 19:00'}</li>
         : shift.waiting ? <li><b>Hành trình</b>{shift.label}</li>

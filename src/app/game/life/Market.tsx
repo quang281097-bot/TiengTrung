@@ -117,7 +117,7 @@ export function Market({
   }, [s?.id, aisle, hunting, qty]);
   useEffect(() => {
     // Keep the rack open after adding an item only while there is more to find here.
-    if (qty && g.marketTask && s.shelf !== undefined) {
+    if (qty && s.shelf !== undefined) {
       const section = s.shelf;
       setBrowsing(
         Object.keys(g.list).some((k) => k !== s.value && !g.cart[k] && goods[k].section === section)
@@ -125,7 +125,7 @@ export function Market({
           : undefined,
       );
     }
-  }, [qty, s, g.marketTask, g.cart, g.list]);
+  }, [qty, s, g.cart, g.list]);
   const talk = () => {
     if (busy) return;
     if ((hunting || qty) && target) say(word(orderLine(target, g.list[target])));
@@ -310,7 +310,7 @@ export function Market({
                   {hunting && <p className={m.tip}>Nhấn E ở quầy để mở kệ. Chọn từng món trong danh sách để nghe lại.</p>}
                   {aisle && (
                     <p className={m.tip}>
-                      Chạm biển quầy hoặc giữ cần để đi. Dùng phím mũi tên hoặc WASD và nhấn E để tương tác.
+                      Dùng cần, phím mũi tên hoặc WASD để đi. Đến gần rồi chạm biển quầy hoặc nhấn E.
                     </p>
                   )}
                   {help && (

@@ -1,51 +1,63 @@
-import { memo, useId } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { getImageProps } from 'next/image';
 import s from './Dodo.module.css';
 
-// One cached sheet for the street sprite and all three illustrated expressions.
-// Keep the view boxes in the original 1536 × 1024 coordinates, even after Next resizes it.
+// Painted portraits share one sheet. View boxes use its original 1536 × 1024 coordinates.
 const { props: atlas } = getImageProps({
   src: '/game/dodo-guide-v2.png', alt: '', width: 480, height: 320,
 });
 const frames = {
-  map: '974 447 372 534',
   guide: '70 0 764 764',
   happy: '812 29 358 358',
   curious: '1157 37 362 362',
 };
 
-// Follow the stepped outer outline, leaving the light face and feather tips opaque.
-const spriteOutline = `M1138 449H1172L1173 456L1184 462V473L1162 470V475H1156L1160 493H1167V487H1193V493H1213L1214 500
-  H1228V506L1241 505L1242 499H1249V492H1255V478L1251 475H1246V481H1232V468H1239L1240 461H1274V468
-  H1286L1287 474L1293 475V487L1301 489V503H1308V533H1302L1305 551L1299 552V557H1292V565H1298V572H1304
-  V583H1310V589H1317L1318 595L1328 594L1329 608L1323 609V614L1339 616L1336 644L1328 645L1330 667
-  L1318 668V685H1312V691H1299V700L1292 701V708L1275 709L1276 726L1269 727V733L1279 736V741L1286 742
-  L1287 747H1293L1300 758H1308V765L1319 766L1320 773H1327L1328 781H1334L1331 804H1336V811H1343V845
-  H1332V862H1326V881H1320L1319 889H1312V894H1299V889H1292V897L1286 898L1279 911H1262V917H1255
-  L1254 923H1239V930H1233V940L1252 939L1253 944H1258V951H1264V968H1259V973H1232V978H1209V972H1180V968
-  H1174L1173 950L1180 949L1182 940L1173 935V931H1162V937H1144L1140 933L1136 945L1146 950V968H1141V973
-  H1113V978H1089V973H1065V966L1057 965V950L1065 949L1068 940H1086L1083 929H1072V921L1068 920L1037 923
-  V917H1030V905H1025V893H1018L1017 899H1005L1004 893L998 892V885L992 884V856H980V820H986V811H992
-  L993 804H998L992 802V782L999 781V773L1005 772V766L1017 765V758H1027L1028 751L1038 748V741H1050V736
-  H1058L1060 728L1054 725V718L1041 717V708L1032 709L1029 699L1014 702V696H1008V681H994V677H987V671
-  H980V662H986L992 651L977 648V624H988V616L998 615L999 599H987V593L980 592V579H976V565L983 564
-  L984 558L999 559V554H1018L1013 544L1005 543V526H1014V520L1008 519V501L1015 500L1014 493L1025 487
-  V474H1031V468H1042V461H1058V455H1085L1088 471L1068 474V487H1074V499H1081V505H1087V501H1099L1100 496
-  H1112V475H1118L1120 463L1138 456Z`;
+// Rows of public/game/anim/dodo.webp, drawn by tools/dodo-animation/dodo.py. Seconds are per loop.
+const rows = {
+  idle: [0, 2.6], hello: [1, 1.5], happy: [2, 1.1], think: [3, 2.8],
+  talk: [4, 1.6], read: [5, 3.2], walk: [6, 0.9], sleep: [7, 3.6],
+} as const;
+type DodoMove = keyof typeof rows;
 
-type DodoProps = { winter?: boolean; pose?: keyof typeof frames };
+type DodoMood = 'calm' | 'near' | 'ready';
+const routines: Record<DodoMood, readonly DodoMove[]> = {
+  calm: ['idle', 'idle', 'hello', 'idle', 'read', 'read', 'idle', 'think'],
+  near: ['hello', 'talk', 'talk', 'idle', 'idle'],
+  ready: ['happy', 'happy', 'idle', 'hello', 'idle'],
+};
 
-export const Dodo = memo(function Dodo({ winter = false, pose = 'map' }: DodoProps) {
-  const clip = useId();
-  const onMap = pose === 'map';
+function DodoSprite({ move, winter = false, onLoop }: {
+  move: DodoMove; winter?: boolean; onLoop?: () => void;
+}) {
+  const [row, seconds] = rows[move];
+  return <i className={s.sprite} data-move={move} onAnimationIteration={onLoop} style={{
+    backgroundImage: `url('/game/anim/dodo${winter ? '-winter' : ''}.webp')`,
+    backgroundPositionY: row * 100 / 7 + '%',
+    animationDuration: seconds + 's',
+  }} />;
+}
+
+/** Plays one move per loop. With reduced motion no loop ever ends, so Dodo keeps still. */
+function StreetDodo({ winter, mood }: { winter: boolean; mood: DodoMood }) {
+  const [step, setStep] = useState(0);
+  useEffect(() => setStep(0), [mood]);
+  const routine = routines[mood];
+  return (
+    <span className={s.street} aria-hidden="true" data-pose="map" data-winter={winter}>
+      {/* A new key restarts the strip at its first frame. */}
+      <DodoSprite key={mood + step} move={routine[step % routine.length]} winter={winter}
+        onLoop={() => setStep(n => (n + 1) % routine.length)} />
+    </span>
+  );
+}
+
+type DodoProps = { winter?: boolean; pose?: 'map' | keyof typeof frames; mood?: DodoMood };
+
+export const Dodo = memo(function Dodo({ winter = false, pose = 'map', mood = 'calm' }: DodoProps) {
+  if (pose === 'map') return <StreetDodo winter={winter} mood={mood} />;
   return (
     <svg className={s.owl} aria-hidden="true" viewBox={frames[pose]} data-pose={pose} data-winter={winter}>
-      {onMap && <defs><clipPath id={clip}><path d={spriteOutline} /></clipPath></defs>}
-      <image href={atlas.src} width="1536" height="1024" preserveAspectRatio="none"
-        clipPath={onMap ? `url(#${clip})` : undefined} />
-      {onMap && winter && (
-        <path d="M1305 678v68m-30-51 60 34m-60 0 60-34" stroke="#c5f6ff" strokeWidth="12" strokeLinecap="round" />
-      )}
+      <image href={atlas.src} width="1536" height="1024" preserveAspectRatio="none" />
     </svg>
   );
 });

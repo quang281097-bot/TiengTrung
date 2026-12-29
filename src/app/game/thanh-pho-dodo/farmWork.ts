@@ -1,5 +1,6 @@
 import type { Game } from '../life/model';
 import { tradeOf } from './professions';
+import { produce } from './farmProduce';
 
 // Only completed operations count. Inventory and livestock stay in the
 // existing farm so one harvest can also serve a seasonal order.
@@ -7,7 +8,7 @@ type Task = [title:string, instruction:string, phrase:string, action:string, cou
 export const farmWork:Task[] = [
   ['Vườn quả đón khách','Hái một giỏ táo hoặc cam ở vườn quả.','摘一篮水果','gather',1],
   ['Hai hàng cà rốt','Mua hạt ở quầy rồi gieo cà rốt vào hai ô riêng.','种两根胡萝卜','sow:carrot',2],
-  ['Thu hoạch đầu tay','Tưới cà rốt, ngủ qua đêm rồi thu hai củ.','收两根胡萝卜','pick:carrot',2],
+  ['Thu hoạch đầu tay',`Tưới hai ô cà rốt. Mỗi củ chín sau ${produce.carrot.hours} giờ trong game. Thu cả hai củ.`,'收两根胡萝卜','pick:carrot',2],
   ['Gửi rau đến siêu thị','Mang cà rốt đến cửa siêu thị và bán ít nhất một củ.','把胡萝卜卖给超市','market:carrot',1],
   ['Quầy hàng ven hồ','Bán lẻ hai sản phẩm tại quầy trong trại. Có thể hái thêm trái cây.','在农场卖两件农产品','sell',2],
   ['Thả cá giống','Mua cá giống rồi thả xuống ao. Nếu đã có cá, hãy cho cá ăn hoặc thu lứa cũ.','去池塘放鱼苗','pond',1],
@@ -18,12 +19,12 @@ export const farmWork:Task[] = [
   ['Chuồng gà mới','Đưa gà vào chuồng, cho đàn cũ ăn hoặc nhặt trứng.','照顾鸡舍里的小鸡','coop',1],
   ['Nhặt trứng sớm','Cho gà ăn đủ bữa rồi nhặt một ổ trứng.','早上去鸡舍捡鸡蛋','collect:coop',1],
   ['Ngô cho ngày nắng','Gieo ba hạt ngô ở ba ô đất.','种下三粒玉米种子','sow:corn',3],
-  ['Bắp ngọt đầu mùa','Tưới ngô đủ hai đêm và thu ba bắp.','收获三根玉米','pick:corn',3],
+  ['Bắp ngọt đầu mùa',`Tưới ngô rồi thu ba bắp sau ${produce.corn.hours} giờ đủ nước.`,'收获三根玉米','pick:corn',3],
   ['Trứng sạch lên kệ','Bán hai quả trứng cho siêu thị.','把两个鸡蛋送到超市','market:eggs',2],
   ['Gieo mạ','Gieo lúa vào ba ô và nhớ tưới.','在三块地里播种水稻','sow:rice',3],
   ['Gạo mới','Chăm lúa rồi thu ba phần gạo.','收获三份大米','pick:rice',3],
   ['Luống dâu đỏ','Gieo ba hạt dâu tây.','种下三粒草莓种子','sow:strawberry',3],
-  ['Dâu tây chín','Thu ba quả dâu tây sau hai đêm đủ nước.','采摘三颗成熟的草莓','pick:strawberry',3],
+  ['Dâu tây chín',`Thu ba quả dâu tây sau ${produce.strawberry.hours} giờ đủ nước.`,'采摘三颗成熟的草莓','pick:strawberry',3],
   ['Đơn gạo ở chợ','Bán ba phần gạo tại siêu thị.','向超市出售三份大米','market:rice',3],
   ['Đón bê về trại','Đưa bê vào chuồng, cho bò ăn hoặc vắt sữa.','照料奶牛','dairy',1],
   ['Chai sữa buổi sáng','Chăm bò rồi vắt sữa một lần.','清晨去牛棚挤奶','collect:dairy',1],

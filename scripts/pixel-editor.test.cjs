@@ -11,7 +11,7 @@ const { atlas, width, height } = require('../src/app/game/map-editor/pixel/atlas
 const { bounds, hit, original, parse, resize, serialize, translate } = require('../src/app/game/map-editor/pixel/layers');
 const { previewGeometry } = require('../src/app/game/thanh-pho-dodo/customCity');
 const {
-  SITE_ANCHORS, PRIMARY_SITE_IDS, DODO_SPOT, dodoApproach, canMeetDodo, isWalkable,
+  SITE_ANCHORS, PRIMARY_SITE_IDS, EAST_SITE_IDS, DODO_SPOT, dodoApproach, canMeetDodo, isWalkable,
 } = require('../src/app/game/thanh-pho-dodo/newCityLayout');
 
 test('the original scene has unique layers, legal crop bounds and round-trips through JSON', () => {
@@ -134,8 +134,33 @@ test('a clone is decorative while the original exists, and hidden landmarks reta
   assert.ok(hidden.isWalkable(563, 259));
 });
 
-test('a solid row of buildings blocking access to the south cannot replace a playable layout', () => {
+test('a saved 756-pixel layout keeps every eastern building, resident and street', () => {
+  assert.equal(JSON.parse(serialize(original)).width, 756);
+  // Move the houses these sites used to share. They must stay at their own doors.
+  const ids = new Set(['tea-neighbor', 'north-house', 'brick-house', 'cafe-red']);
+  const layout = previewGeometry(parse(serialize(translate(original, ids, 6, -6))));
+  for (const id of EAST_SITE_IDS) {
+    assert.deepEqual(layout.siteAnchor(id), SITE_ANCHORS[id], id);
+    const door = { x: SITE_ANCHORS[id].doorX, y: SITE_ANCHORS[id].doorY };
+    assert.deepEqual(layout.routeTo(layout.spawnFor('home'), door).at(-1), door, id);
+  }
+  for (const id of ['379', '2165', '1169', '2421', '1165', '1677']) assert.ok(layout.residents[id].x > 756, id);
+});
+
+test('moving the fountain keeps the farm at the stairs and blocking the stairs is rejected', () => {
+  const moved = previewGeometry(original.map(l => l.id === 'park-fountain' ? {...l,x:l.x+30} : l));
+  assert.notEqual(moved.sites.park.x, SITE_ANCHORS.park.x);
+  assert.deepEqual(moved.sites.farm, SITE_ANCHORS.farm);
   const market = original.find(l => l.id === 'market');
-  const row = [0,250,500,505].map((x,i) => ({...market,x,y:430,id:'block-'+i}));
-  assert.throws(() => previewGeometry([...original,...row]), /Không có đường/);
+  assert.throws(() => previewGeometry([...original, {...market,id:'gate-block',x:300,y:1190}]), /cầu thang/);
+});
+
+test('buildings blocking the west lead around through the second avenue, but never seal off the home', () => {
+  const market = original.find(l => l.id === 'market');
+  const block = spots => spots.map(([x,y],i) => ({...market,x,y,id:'block-'+i}));
+  const detour = previewGeometry([...original,...block([[0,430],[250,430],[500,430],[505,430]])]);
+  const { doorX: x, doorY: y } = detour.sites.bakery;
+  assert.ok(detour.routeTo(detour.spawnFor('home'), { x, y }).some(p => p.x > 756));
+  const sealed = block([[0,430],[250,430],[330,100],[330,250],[330,400]]);
+  assert.throws(() => previewGeometry([...original,...sealed]), /Không có đường/);
 });

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { homeSpriteSize } from './homeMotion';
 import { PixelCat } from './PixelCat';
+import { HeroSprite } from './Sprites';
 import { clamp, mapSize, type Point, type Rect, type WalkArea } from './walkMap';
 import type { useMapWalk } from './useMapWalk';
 import c from './City.module.css';
@@ -13,7 +14,7 @@ export const perc = (p: Point, town = mapSize) => ({
   top: (p.y * 100) / town.height + '%',
 });
 
-// This route exists only on the open map. It never enters the player's movement queue.
+// The route is only a visual guide on the open map.
 export function MapMarkers({ area, player, destination, points }: {
   area: WalkArea;
   player: Point;
@@ -29,6 +30,19 @@ export function MapMarkers({ area, player, destination, points }: {
     <i className={c.you} style={perc(player, bounds)} role="img" aria-label="Vị trí của bạn" />
     {destination && <span className={c.pin} style={perc(destination, bounds)} role="img" aria-label="Điểm cần đến" />}
   </>;
+}
+
+export function WalkPad({ walk }: { walk: ReturnType<typeof useMapWalk> }) {
+  const { stick, pad } = walk;
+  return (
+    <div className={c.pad} aria-label="Cần di chuyển" {...pad}>
+      <span>▲</span>
+      <span>▼</span>
+      <span>◀</span>
+      <span>▶</span>
+      <i style={{ transform: 'translate(' + stick.x * 79 + '%,' + stick.y * 79 + '%)' }} />
+    </div>
+  );
 }
 
 export function WalkView({
@@ -65,7 +79,7 @@ export function WalkView({
   children: ReactNode;
 }) {
   const world = useRef<HTMLDivElement>(null);
-  const { p, row, flip, walking, stick, pad, bounds: town } = walk;
+  const { p, row, flip, walking, bounds: town } = walk;
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [zoom, setZoom] = useState(1);
   // At a station face the item, regardless of the last turn on the way there.
@@ -132,11 +146,9 @@ export function WalkView({
           aria-label="Tiểu Tuyết"
           className={c.hero}
           data-coat={coat}
-          data-walking={walking}
-          data-left={facing === 1 && (inspecting ? dx < 0 : flip)}
           style={{ ...at(p), width: house ? homeSpriteSize : undefined }}
         >
-          <i style={{ backgroundPositionY: [0, 48, 98.5][facing] + '%' }} />
+          <HeroSprite row={facing} walking={walking} left={facing === 1 && (inspecting ? dx < 0 : flip)} coat={coat} />
         </div>
       </div>
       <aside
@@ -178,13 +190,7 @@ export function WalkView({
         {shortcut}
       </aside>
 
-      <div className={c.pad} aria-label="Cần di chuyển" {...pad}>
-        <span>▲</span>
-        <span>▼</span>
-        <span>◀</span>
-        <span>▶</span>
-        <i style={{ transform: 'translate(' + stick.x * 79 + '%,' + stick.y * 79 + '%)' }} />
-      </div>
+      <WalkPad walk={walk} />
 
       {children}
     </main>

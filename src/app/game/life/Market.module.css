@@ -390,6 +390,9 @@
   border-bottom: 3px solid #774423;
   background: linear-gradient(#37715a, #21523f);
 }
+.return + .dialog .speaker {
+  margin-top: 12px;
+}
 .speaker b {
   margin-left: auto;
   font-size: 14px;

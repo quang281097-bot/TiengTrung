@@ -39,7 +39,7 @@ export function VenueVisit({ g, id, name, say, answer, buyFood, close, next, sto
   }, []);
   return (
     <dialog ref={dialog} className={s.visit} aria-label={name.vi} onCancel={close}>
-      <header style={{ ...cityView(layout, id), backgroundSize: 'cover' }}>
+      <header style={cityView(layout, id)}>
         <button type="button" aria-label="Đóng địa điểm" onClick={close}><Icon name="x" /></button>
         <span>Phố DoDo</span>
       </header>

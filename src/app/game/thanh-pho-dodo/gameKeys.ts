@@ -1,3 +1,5 @@
+import { pressedKey } from '../pressedKey';
+
 const directions: Record<string, [number, number]> = {
   arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0],
   arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1],
@@ -28,7 +30,7 @@ export function handleGameKey(event: KeyboardEvent, root: HTMLElement) {
   const target = event.target;
   if (!(target instanceof HTMLElement) || target.isContentEditable || target.closest('input, textarea, select')) return;
   if (target !== document.body && target !== document.documentElement && !root.contains(target)) return;
-  const key = event.key.toLowerCase();
+  const key = pressedKey(event);
   if (event.repeat && key === 'enter' && target.matches('button[data-choice], button[data-game-submit], button[data-pick]')) {
     event.preventDefault();
     return;

@@ -7,7 +7,8 @@ import type { Mission50Step, Mission50 } from './missions50';
 export function phoneCall(id: number, at: string, round: number, day: number): Mission50Step {
   const variant = (id * 17 + day * 7 + round * 23) >>> 0;
   const n = variant % 5 + 3;
-  const k = (variant % 3) + 1;
+  // Always smaller than n, so an order never changes every cup or repeats a table.
+  const k = Math.min((variant % 3) + 1, n - 1);
   const total = 30 + n * 5;
   const price = 12 + k * 2;
   const drink = ['美式咖啡','拿铁','红茶','柠檬茶','奶茶'][variant % 5];

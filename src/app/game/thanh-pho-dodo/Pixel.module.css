@@ -117,7 +117,6 @@
   left: calc(var(--x) * var(--u));
   top: calc(var(--y) * var(--u));
   transform: translate(-50%, -92%);
-  background: url('/game/nhat-tuyet-street.webp') 35.36% 98.5% / 400% 300%;
   filter: drop-shadow(0 4px 1px #2b1d1c44);
 }
 .asleep {
