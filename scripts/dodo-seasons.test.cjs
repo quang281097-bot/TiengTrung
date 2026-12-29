@@ -15,6 +15,7 @@ const { friendship, location, reached } = require(root + 'cityLife');
 const { calendar, fishing, incident, jobIds, localSite, locals, places, seasonKey, seasons, shops, sizes,
   stockNames, ticket } = require(root + 'seasons');
 const { retailShift } = require(root + 'missions50');
+const { festivalPuzzle, festivalSolved, lights } = require(root + 'festival');
 
 const reload = g => resumeCity(restore(JSON.stringify(g)));
 // Every accepted action must survive a save, and must not run twice.
@@ -185,21 +186,47 @@ test('All six stories can be finished in order with either ending, once a day', 
   assert.equal(seen.size, 6);
 });
 
-test('A festival medal needs the right day, a closed story and one fish', () => {
-  for (const day of [7, 35, 63, 91]) {
+test('Each of the 16 fairs has a playable challenge and pays once after a story and a catch', () => {
+  const solutions = [
+    ['021','132','310','203'], ['001','011','012','022'],
+    ['1302','2130','3021','3102'],
+  ];
+  for (let day=7; day<=112; day+=7) {
+    const puzzle=festivalPuzzle(day);
+    const {index,date}=calendar(day);
+    assert.deepEqual(puzzle,festivalPuzzle(day+112));
+    const answer=index===3
+      ? Array.from({length:16},(_,mask)=>[0,1,2,3].filter(n=>mask&(1<<n)).join('')).find(s=>lights(puzzle.start,s)===15)
+      : solutions[index][date/7-1];
+    assert.ok(answer && festivalSolved(puzzle,answer),'day '+day);
+    for (const invalid of ['','join','333','0000000000000','x','-1','42']) assert.equal(festivalSolved(puzzle,invalid),false);
     const early = player({ day: day - 1 });
-    early.reject('festival', 'plaza', 'join');
+    early.set({dodoSeasons:{...seasons(early.g),story:3,catches:1}});
+    early.reject('festival', 'plaza', answer);
     const p = player({ day });
-    p.reject('festival', 'plaza', 'join');
+    p.reject('festival', 'plaza', answer);
     for (const [i, site] of incident(p.g).sites.entries()) p.run('case', site, i < 2 ? 'look' : 'help');
-    p.reject('festival', 'plaza', 'join');
+    p.reject('festival', 'plaza', answer);
     catchFish(p);
+    p.reject('festival', 'park', answer);
+    p.reject('festival', 'plaza', 'join');
+    p.reject('festival', 'plaza', '000');
+    const late=player({...p.g,time:1410});
+    late.reject('festival', 'plaza', answer);
     const before = yuan(p.g);
-    p.run('festival', 'plaza', 'join');
+    const xp=p.g.xp;
+    p.run('festival', 'plaza', answer);
+    assert.equal(p.g.xp,xp+90);
     assert.equal(yuan(p.g), before + 100);
     assert.equal(p.g.dodoSeasons.medals[calendar(day).index], day);
-    p.reject('festival', 'plaza', 'join');
+    p.reject('festival', 'plaza', answer);
   }
+});
+
+test('The festival sheet has 4 seasons, 4 street scenes and 4 flower colors', () => {
+  const png=fs.readFileSync(path.join(__dirname,'../public/game/seasons/fair.png'));
+  assert.equal(png.readUInt32BE(16),80);
+  assert.equal(png.readUInt32BE(20),60);
 });
 
 test('Home items cost real money once, keep the reserve and can be moved', () => {

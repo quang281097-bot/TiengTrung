@@ -3,6 +3,7 @@ import { spending } from '../life/payment';
 import { debit, receive } from '../life/wallet';
 import { location, reached } from './cityLife';
 import { enterOnFoot } from '../life/travel';
+import { festivalPuzzle, festivalSolved } from './festival';
 
 export const seasonNames=['Xuân','Hạ','Thu','Đông'];
 export const festivals=['Hội hoa xuân','Chợ cá mùa hè','Đêm đèn trăng','Lửa ấm mùa đông'];
@@ -207,8 +208,8 @@ export function seasonAction(g:Game,key:string) {
     bond(event.person,help?15:3);
     return finish(event.title+(help?' · +15 thân thiết':' · +3 thân thiết'),15,50,help?0:65);
   }
-  if(action==='festival' && site==='plaza' && v==='join' && cal.festival && state.medals[cal.index]!==g.day &&
-      state.story>=3 && state.catches>0){
+  if(action==='festival' && site==='plaza' && cal.festival && state.medals[cal.index]!==g.day &&
+      state.story>=3 && state.catches>0 && festivalSolved(festivalPuzzle(g.day),v)){
     state.medals[cal.index]=g.day;
     return finish('Huy hiệu · '+festivals[cal.index],30,90,100);
   }

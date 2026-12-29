@@ -335,7 +335,9 @@ export function NewCityMap({
     let best = undefined as (typeof visibleSites)[number] | undefined;
     let bestDist = Infinity;
     for (const sp of visibleSites) {
-      const d = Math.hypot(pos.x - sp.x, pos.y - sp.y);
+      // The home label is above the doorway. Keep the whole doorstep usable.
+      const labelDistance = Math.hypot(pos.x - sp.x, pos.y - sp.y);
+      const d = sp.id==='home' ? Math.min(labelDistance,Math.hypot(pos.x-sp.doorX,pos.y-sp.doorY)) : labelDistance;
       // A lesson at a shared door must stay accessible after the tour passes it.
       const pendingLesson = d === bestDist && shopQuest?.targets.some(t => !t.done && t.key === sp.id);
       const selected = d === bestDist && sp.id === selectedSite;
@@ -857,6 +859,12 @@ export function NewCityMap({
         onPointerDown={handleMapClick}
       >
         <CityBackdrop src={layout.image} className={s.mapImg} />
+        {['home','cafe','market','plaza','park'].map(id=>{
+          const site=sites[id];
+          return site && [-1,1].map(side=><i aria-hidden key={id+side} className={s.fairDecor}
+            style={{left:site.doorX+side*66-12,top:site.doorY-52,
+              backgroundPosition:season.index*100/3+'% '+(side===1 && season.festival?'0%':'50%')}}/>);
+        })}
 
         <button type="button" className={s.farmSign} aria-label="Nông trại ven hồ"
           style={{left:clamp(farmEntrance.x - 56,70,NEW_MAP_W-70),top:clamp(farmEntrance.y - 123,35,NEW_MAP_H-35)}}

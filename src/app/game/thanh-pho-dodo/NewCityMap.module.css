@@ -22,8 +22,15 @@
 .stage[data-season='1'][data-night='false']:not([data-tet]) .mapImg {filter:saturate(1.18) brightness(1.04)}
 .stage[data-season='2'][data-night='false']:not([data-tet]) .mapImg {filter:sepia(.25) saturate(1.23) hue-rotate(-12deg)}
 .stage[data-season='3'][data-night='false']:not([data-tet]) .mapImg {filter:saturate(.72) brightness(1.13)}
+.fairDecor {
+  position:absolute;width:24px;height:24px;pointer-events:none;image-rendering:pixelated;
+  background:#ffdfa3 url('/game/seasons/fair.png') no-repeat 0 50% / 400% 300%;
+  outline:2px solid #673925;box-shadow:0 3px #392028;
+}
+.fairDecor::before,.fairDecor::after{content:'';position:absolute;left:-5px;top:-5px;width:34px;height:4px;background:#ad5d30;border:1px solid #472735}
+.fairDecor::after{left:10px;top:26px;width:4px;height:22px;box-shadow:inset 1px 0 #ffc369,0 3px #472735}
 .bike {
-  position:absolute;left:3px;bottom:-12px;width:50px;height:50px;
+  position:absolute;left:8px;bottom:-8px;width:40px;height:40px;
   background:url('/game/seasons/items.png') 100% 100% / 400% 500%;image-rendering:pixelated;
 }
 

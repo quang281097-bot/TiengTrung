@@ -43,7 +43,16 @@ Mỗi tiệm nhận tối đa ba đơn mỗi ngày. Một đơn đúng tốn 30 
 
 **Bạn bè và chuyện phố** — Khả Khả thích cá vàng, Tiểu Châu thích cá lam, dì Hứa thích cá đào và Tiểu Mẫn thích cá ngọc. Mỗi người nhận một món quà mỗi ngày, được 10 điểm thân thiết hoặc 30 điểm vào sinh nhật. Sáu chuyện phố luân phiên mỗi ngày. Theo hai manh mối tới điểm hẹn cuối, bạn có thể nhận ¥65 cùng 3 điểm thân thiết hoặc ở lại giúp để được 15 điểm thân thiết. Đi ngủ sẽ khép lại chuyện hôm đó.
 
-**Ngày hội** — Một năm có bốn mùa, mỗi mùa 28 ngày. Vào ngày 7, 14, 21 và 28 của mỗi mùa, hãy hoàn tất chuyện phố và câu ít nhất một con cá trong ngày. Đến quảng trường nhận huy hiệu mùa, ¥100 và 90 XP.
+**Ngày hội** — Một năm có bốn mùa, mỗi mùa 28 ngày. Vào ngày 7, 14, 21 và 28 của mỗi mùa, hãy hoàn tất chuyện phố và câu ít nhất một con cá trong ngày. Mở thẻ ngày hội trong **Hôm nay** để đi tới quảng trường. Mỗi tuần trong mùa có một đề khác nhau.
+
+| Mùa | Thử thách tại quảng trường |
+| --- | --- |
+| Xuân · Hội hoa xuân | Nghe bà Lâm gọi màu bằng tiếng Trung rồi cắm ba bông theo thứ tự. Khi cần hãy bấm **Gợi ý màu sắc**. |
+| Hạ · Chợ cá mùa hè | Chọn đúng ba con cá sao cho tổng cân nặng khớp lời khách. Có thể chọn cùng một mức cân nhiều lần. Cá trong giỏ của bạn vẫn được giữ nguyên. |
+| Thu · Đêm đèn trăng | Ghép bốn mảnh thành câu tiếng Trung. Có thể nghe lại hoặc xem câu mẫu. |
+| Đông · Lửa ấm mùa đông | Thắp sáng bốn đèn. Mỗi lần chạm sẽ đảo trạng thái của đèn đó và những đèn ngay cạnh. |
+
+Bạn có thể lùi một bước hoặc làm lại miễn phí. Hoàn thành trước 23:30 để dành đủ 30 phút nhận huy hiệu mùa, ¥100 và 90 XP. Mỗi ngày hội chỉ nhận thưởng một lần.
 
 <a id="bat-dau"></a>
 

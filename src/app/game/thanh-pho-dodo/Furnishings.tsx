@@ -10,8 +10,9 @@ export function Furnishings({ g }: { g: Game }) {
     stroke="#67331a" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
     {g.dodoSeasons?.decor.slice(0,3).map((room,i)=>{
       if(room!==1 && room!==2)return null;
-      const [x,y]=(room===1?[[380,475],[316,626],[482,770]]:[[389,105],[264,233],[463,315]])[i];
-      return <svg key={i} x={x} y={y} width="92" height="92" viewBox={i*20+' 80 20 20'} overflow="hidden">
+      const [x,y]=(room===1?[[243,483],[218,665],[202,854]]:[[227,29],[351,196],[673,346]])[i];
+      const size=i===2?60:40;
+      return <svg key={i} x={x} y={y} width={size} height={size} viewBox={i*20+' 80 20 20'} overflow="hidden">
         <image width="80" height="100" href="/game/seasons/items.png" style={{imageRendering:'pixelated'}}/>
       </svg>;
     })}

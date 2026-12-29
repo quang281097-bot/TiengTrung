@@ -10,6 +10,7 @@ import { residentByKey, spritePosition } from './residents';
 import { calendar, festivals, fishing, fishNames, fishWords, incident, jobIds, localSite, locals, places,
   seasonKey, seasons, shops, sizes, stockNames, ticket, type Gig } from './seasons';
 import { farmCare } from './farm';
+import { festivalPuzzle, festivalSolved, lights } from './festival';
 import s from './SeasonBoard.module.css';
 
 export type SeasonPage='today'|'journal'|'friends'|'bag'|'lake'|'home'|'case'|'festival'|Gig;
@@ -109,6 +110,52 @@ function Lake({g,send,change}:Props){
     <button onClick={()=>change('bag')}>Xem giỏ cá và bộ sưu tập</button>
   </>;
 }
+function FestivalGame({g,say,send,muted}:Props){
+  const p=festivalPuzzle(g.day);
+  const [input,setInput]=useState('');
+  const [hint,setHint]=useState(false);
+  const [failed,setFailed]=useState(false);
+  const limit=p.kind==='fire'?12:p.kind==='moon'?4:3;
+  const colors=['Hồng','Xanh','Vàng','Tím'];
+  const labels=p.kind==='flowers'?colors:p.kind==='fish'?['1 kg','2 kg','3 kg']:
+    p.kind==='moon'?p.tiles:['1','2','3','4'];
+  const add=(next:string)=>{setInput(next);setFailed(false)};
+  const bulbs=p.kind==='fire'?lights(p.start,input):0;
+  const solved=festivalSolved(p,input);
+  return <div className={s.puzzle}>
+    <b>{p.kind==='flowers'?'Giỏ hoa của bà Lâm':p.kind==='fish'?'Bàn cân của Tiểu Mẫn':
+      p.kind==='moon'?'Ghép câu dưới trăng':'Dãy đèn bên hồ'}</b>
+    <p>{p.vi}</p>
+    {p.kind==='fire' && <small>Còn {limit-input.length} lượt chạm · Có thể thử lại</small>}
+    {p.kind==='moon' && <small>Chạm các mảnh theo thứ tự để ghép câu tiếng Trung.</small>}
+    <button onClick={()=>say(word(p.zh+'|'+p.vi))}>♫ {p.kind==='moon' && !hint && !muted?'Nghe câu mẫu':p.zh}</button>
+    {p.kind==='flowers' && <button aria-pressed={hint} onClick={()=>setHint(!hint)}>
+      {hint?Array.from(p.recipe,n=>colors[+n]).join(' → '):'Gợi ý màu sắc'}</button>}
+    {p.kind==='moon' && !muted && <button onClick={()=>setHint(!hint)}>{hint?'Ẩn câu mẫu':'Xem câu mẫu'}</button>}
+    <div className={s.shelf}>{labels.map((label,i)=>{
+      const lit=!!(bulbs & (1<<i));
+      return <button key={i} disabled={input.length>=limit || (p.kind==='moon' && input.includes(String(i)))}
+        aria-pressed={p.kind==='fire'?lit:undefined} onClick={()=>add(input+i)}>
+        {p.kind==='flowers' && <i className={s.bloom} style={{backgroundPosition:i*100/3+'% 100%'}}/>}
+        {p.kind==='fish' && <Pixel id={12+i}/>}
+        {p.kind==='fire'?<><span style={{filter:lit?'none':'grayscale(1)'}}><Pixel id={16}/></span>{label} · {lit?'Sáng':'Tắt'}</>:label}
+      </button>;
+    })}</div>
+    <div className={s.basket} role="status">
+      {p.kind==='fire'?'Đã bật '+labels.filter((_,i)=>bulbs&(1<<i)).length+'/4 đèn':
+        Array.from(input,n=>labels[+n]).join(p.kind==='moon'?'':' · ') || 'Chọn từ hàng trên'}
+      {p.kind==='fish' && input && ' = '+Array.from(input,n=>+n+1).reduce((a,b)=>a+b,0)+' kg'}
+    </div>
+    <div className={s.grid}><button disabled={!input} onClick={()=>add(input.slice(0,-1))}>Lùi một bước</button>
+      <button disabled={!input} onClick={()=>add('')}>Làm lại</button></div>
+    {failed && <small role="alert">Chưa đúng rồi. Bạn có thể sửa lại miễn phí.</small>}
+    {p.kind==='fire' && input.length===limit && !solved && <small role="alert">Đã hết 12 lượt chạm. Lùi một bước hoặc làm lại nhé.</small>}
+    <button className={s.main} disabled={p.kind==='fire'?!solved:input.length!==limit}
+      onClick={()=>solved?send(seasonKey(g,'festival','plaza',input)):setFailed(true)}>
+      {p.kind==='fire' && !solved?'Thắp đủ bốn đèn':'Kiểm tra và nhận thưởng'}</button>
+  </div>;
+}
+
 export default function SeasonBoard(props:Props){
   const {g,page,change,near,travel,farm,close,send,say,sleep}=props;
   const modal=useRef<HTMLDialogElement>(null);
@@ -140,15 +187,15 @@ export default function SeasonBoard(props:Props){
     const url=location.origin+'/game/thanh-pho-dodo#bon-mua';
     const text='Mình đã tìm được '+count+'/4 loài cá ở DoDo. Cùng thử một ngày ở phố Bốn mùa nhé!';
     try{
-      if(navigator.share)await navigator.share({title:'DoDo · Bốn mùa',text,url});
+      if(navigator.share){await navigator.share({title:'DoDo · Bốn mùa',text,url});setCopy('')}
       else {await navigator.clipboard.writeText(text+' '+url);setCopy('Đã sao chép lời mời.')}
-    }catch(error){if((error as Error).name!=='AbortError')setCopy(url)}
+    }catch(error){setCopy((error as Error).name==='AbortError'?'':url)}
   }
   const eventPage=page==='journal'||page==='case';
   const entries:[SeasonPage,string][]=[['today','Hôm nay'],['journal','Chuyện phố'],['friends','Bạn bè'],['bag','Giỏ đồ']];
   const care=farmCare(g);
   return <dialog ref={modal} className={s.panel} onCancel={close} aria-label="Bốn mùa DoDo" data-season={cal.index}>
-    <header><div><small>NGÀY {g.day} · {clock(g.time)} · {money(total(g.wallet))}</small>
+    <header><i aria-hidden className={s.emblem} style={{backgroundPosition:cal.index*100/3+'% 0%'}}/><div><small>NGÀY {g.day} · {clock(g.time)} · {money(total(g.wallet))}</small>
       <h2>Mùa {cal.name} · {cal.date}/28</h2></div>
       <button onClick={close} aria-label="Đóng Bốn mùa">×</button></header>
     <nav>{entries.map(([id,label])=><button key={id} aria-pressed={id===page || id==='journal' && eventPage} onClick={()=>change(id)}>{label}</button>)}</nav>
@@ -223,7 +270,9 @@ export default function SeasonBoard(props:Props){
         <button onClick={()=>guide('park','lake')}>Ra bờ hồ câu cá</button>
         <button onClick={()=>guide('home','home')}>Đồ trang trí và xe đạp</button>
         <button className={s.main} onClick={share}>Chia sẻ bộ sưu tập · Mời bạn chơi</button>
-        {copy && <small role="status">{copy}</small>}
+        {copy && (copy.startsWith('http')?<label>Chọn và sao chép đường dẫn mời bạn
+          <input style={{display:'block',width:'100%',fontSize:16}} readOnly value={copy} onFocus={e=>e.currentTarget.select()}/>
+        </label>:<small role="status">{copy}</small>)}
       </>}
       {page==='home' && near('home') && <>
         <h3>Góc nhỏ của Tiểu Tuyết</h3>
@@ -242,9 +291,13 @@ export default function SeasonBoard(props:Props){
       </>}
       {page==='festival' && <>
         <h3>{festivals[cal.index]}</h3>
-        <p>Ngày 7, 14, 21 và 28 trong mùa, hãy khép lại chuyện phố và câu ít nhất một con cá trong ngày. Đến quảng trường nhận huy hiệu, ¥100 và 90 XP.</p>
-        <p>{state.story>=3?'✓':'○'} Chuyện phố · {state.catches?'✓':'○'} Câu cá</p>
-        {cal.festival && ready && !medal && <button className={s.main} onClick={()=>near('plaza')?doIt('festival','plaza','join'):travel('plaza','festival')}>{near('plaza')?'Nhận thưởng':'Tới quảng trường'}</button>}
+        {cal.festival && ready ? <small>✓ Chuyện phố · ✓ Câu cá · ¥100 và 90 XP</small> : <>
+          <p>Ngày 7, 14, 21 và 28 trong mùa, khép lại chuyện phố và câu cá trong ngày. Vượt thử thách ở quảng trường để nhận huy hiệu, ¥100 và 90 XP.</p>
+          <p>{state.story>=3?'✓':'○'} Chuyện phố · {state.catches?'✓':'○'} Câu cá</p>
+        </>}
+        {medal && <b>Đã nhận thưởng hôm nay. Hẹn gặp lại ở kỳ hội tới!</b>}
+        {cal.festival && ready && !medal && (g.time>1409?<p>Đã quá muộn để dự hội. Hãy về nhà nghỉ.</p>:
+          near('plaza')?<FestivalGame key={g.day} {...props}/>:<button className={s.main} onClick={()=>travel('plaza','festival')}>Tới quảng trường</button>)}
         {festivals.map((title,i)=><div className={s.row} key={title}><Pixel id={[17,12,16,0][i]}/>{title} · {state.medals[i]?'Đã nhận ✓':'Chưa có'}</div>)}
       </>}
       {g.time>=1410 && page!=='home' && <button onClick={()=>guide('home','home')}>Đã khuya · Về nhà nghỉ</button>}
