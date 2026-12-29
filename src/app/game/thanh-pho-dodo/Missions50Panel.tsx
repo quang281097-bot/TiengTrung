@@ -3,15 +3,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
+import { missionStep } from './careerCalls';
 import { fieldBlock } from './missionField';
-import { journeyLevels, level, type Game } from '../life/model';
+import { deliverySite, feastMeals } from './lakeFestival';
+import { journeyLevels, level, word, type Game } from '../life/model';
 import { shuffled } from '../life/recall';
 import { place } from '../life/travel';
 import { venues } from './districts';
 import {
-  MISSION50_BY_ID,
+  journeyMissions,
   MISSION50_TIERS,
-  MISSIONS_50,
   mission50Status,
   target50,
   nextMission50,
@@ -19,6 +20,8 @@ import {
 } from './missions50';
 import { residentByKey, spritePosition } from './residents';
 import s from './Missions50Panel.module.css';
+import { careers, needsCareer, professions, tradeOf, tradeStages } from './professions';
+import { WorkTicket } from './WorkTicket';
 
 function placeLabel(at: string): string {
   const res = residentByKey.get(at);
@@ -40,7 +43,7 @@ type Props = {
   close: () => void;
 };
 
-function MissionPrompt({ line, say, muted }: Pick<Props, 'say' | 'muted'> & { line: Phrase }) {
+function MissionPrompt({ line, say, muted, listen }: Pick<Props, 'say' | 'muted'> & { line: Phrase; listen: boolean }) {
   // Speech starts and ends both refresh the parent callback. Only mounting
   // a new step should schedule playback.
   const voice = useRef({ say, muted, line });
@@ -60,21 +63,26 @@ function MissionPrompt({ line, say, muted }: Pick<Props, 'say' | 'muted'> & { li
       say(line);
     }}>
       <Icon name="volume" size={20} />
-      <strong lang="zh-CN">{line.text}</strong>
+      {listen && !muted ? <strong>Nghe lại cuộc gọi</strong> : <strong lang="zh-CN">{line.text}</strong>}
     </button>
   );
 }
 
 export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, point, story, daily, close }: Props) {
+  const missions=journeyMissions(g);
+  const trade=tradeOf(g);
+  const tiers=MISSION50_TIERS.map(t=> trade && t.tier>=2 && t.tier<=8
+    ? {...t,unlock:tradeStages[trade][t.tier-2]} : t);
+  const [selecting,setSelecting]=useState(false);
   const completed = useMemo(() => new Set(g.dodoMissions50?.completed ?? []), [g.dodoMissions50?.completed]);
   const activeRun = g.dodoMissions50?.active;
   const nextUp = useMemo(() => nextMission50(g), [g]);
 
   const defaultMission =
-    (initialMissionId ? MISSION50_BY_ID.get(initialMissionId) : undefined) ??
-    (activeRun ? MISSION50_BY_ID.get(activeRun.id) : undefined) ??
+    (initialMissionId ? missions[initialMissionId-1] : undefined) ??
+    (activeRun ? missions[activeRun.id-1] : undefined) ??
     nextUp ??
-    MISSIONS_50[49];
+    missions[49];
 
   const [selectedTier, setSelectedTier] = useState<number>(defaultMission.tier);
   const [selectedId, setSelectedId] = useState<number | null>(
@@ -87,12 +95,15 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
   const [showHint, setShowHint] = useState(false);
   const [lastWrongCount, setLastWrongCount] = useState(0);
 
-  const selectedMission: Mission50 | undefined = selectedId ? MISSION50_BY_ID.get(selectedId) : undefined;
+  const selectedMission: Mission50 | undefined = selectedId ? missions[selectedId-1] : undefined;
   const isSelectedActive = !!selectedMission && activeRun?.id === selectedMission.id;
   const replay = practice && practice.id === selectedId && completed.has(50) ? practice : undefined;
   const atTarget = !!point || !!replay;
   const activeStepIdx = replay?.step ?? (isSelectedActive ? activeRun.step : 0);
-  const activeStep = selectedMission?.steps[activeStepIdx];
+  const meal=g.dodoMissions50?.meal;
+  const activeStep = useMemo(() => selectedMission && missionStep(selectedMission, activeStepIdx, g.day,meal),
+    [selectedMission, activeStepIdx, g.day,meal]);
+  const destination=(m:Mission50)=>m.id===48 ? deliverySite(meal) : m.at;
   const wrongCount = replay?.wrong ?? (isSelectedActive ? activeRun.wrong : 0);
   const isRetry = (isSelectedActive || !!replay) && wrongCount > lastWrongCount;
 
@@ -104,17 +115,17 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
     setLastWrongCount(wrongCount);
   }, [selectedId, activeStepIdx, isSelectedActive]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const tierMeta = MISSION50_TIERS[selectedTier - 1];
+  const tierMeta = tiers[selectedTier - 1];
   const tierMissions = useMemo(
-    () => MISSIONS_50.filter((item) => item.tier === selectedTier),
-    [selectedTier],
+    () => missions.filter((item) => item.tier === selectedTier),
+    [selectedTier,missions],
   );
 
   const unlockedTiers = Math.floor(completed.size / 5);
   const currentMilestone =
     unlockedTiers > 0
-      ? MISSION50_TIERS[Math.min(unlockedTiers, 10) - 1].unlock
-      : 'Bắt đầu hành trình Chặng 1 (Cấp 1–5)';
+      ? tiers[Math.min(unlockedTiers, 10) - 1].unlock
+      : 'Bắt đầu hành trình Chặng 1 (NV 1–5)';
 
   const shuffledIndices = useMemo(() => {
     if (!selectedMission || !activeStep) return [];
@@ -137,8 +148,10 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
   }
 
   function submitAnswer(payload: string) {
+    if (activeStep?.call) setAmount('');
     if (replay && activeStep && selectedMission) {
       const expected = activeStep.mode === 'number' ? activeStep.answers[0]
+        : activeStep.mode === 'pack' ? activeStep.stock!.map(l=>l.count).join(',')
         : activeStep.mode === 'answer' ? '0' : activeStep.answers.map((_, i) => i).join(',');
       const next = selectedMission.steps.findIndex((s, i) => i > activeStepIdx && s.mode !== 'check');
       setPractice(payload !== expected ? { ...replay, wrong: replay.wrong + 1 }
@@ -151,13 +164,39 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
     setChosenWords([]);
   }
 
+  const canChoose=completed.size===5 && !activeRun;
+  if (canChoose && (needsCareer(g) || selecting)) return <section className={s.wrap}>
+    <div className={s.summary}>
+      <strong>Đã xong 5/50 · Tiểu Tuyết muốn làm nghề gì?</strong>
+      <span>Mỗi nghề có 35 nhiệm vụ riêng. Từ nhiệm vụ 41, cả bốn đường cùng dẫn đến bữa tiệc bên hồ.</span>
+      <small>Bạn có thể chọn lại trước khi bắt đầu nhiệm vụ 06. Sau đó nghề sẽ được giữ đến hết lượt chơi.</small>
+    </div>
+    <div className={s.careers}>
+      {careers.map(key=>{
+        const job=professions[key];
+        const mentor=residentByKey.get(job.mentor);
+        return <button type="button" key={key} aria-pressed={key===g.dodoMissions50?.path} onClick={()=>{
+          if (key!==g.dodoMissions50?.path) send('dodo:m50:choose:'+key);
+          setSelecting(false);
+          setSelectedTier(2);
+          setSelectedId(6);
+        }}>
+          {mentor && <span className={s.avatar} aria-hidden><i style={{backgroundPosition:spritePosition(mentor.tile)}}/></span>}
+          <strong>{job.name}</strong>
+          <span lang="zh-CN">{job.zh}</span>
+          <small>{job.intro}</small>
+          <b>Chọn nghề này →</b>
+        </button>;
+      })}
+    </div>
+  </section>;
   return (
     <div className={s.wrap}>
       {/* Overall 50-Mission Progress Header */}
       <div className={s.summary}>
         <div className={s.summaryTop}>
           <div>
-            <small>LỘ TRÌNH 50 CẤP · HSK 1 → HSK 6</small>
+            <small>50 NHIỆM VỤ THÀNH PHỐ · HSK 1 → HSK 6</small>
             <strong>Đã hoàn thành {completed.size}/50 nhiệm vụ</strong>
           </div>
           {nextUp && (
@@ -172,11 +211,13 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
         </div>
         <progress className={s.bar} value={completed.size} max={50} aria-label="Tiến độ 50 nhiệm vụ" />
         <p className={s.unlockLine}>
-          Cấp {level(g)} · {g.xp.toLocaleString('vi-VN')} XP · C{g.career} · {currentMilestone}
-          {completed.has(50) && ' · Thương hiệu Ấm áp Thành phố'}
+          Cấp {level(g)} · {g.xp.toLocaleString('vi-VN')} XP · {trade ? professions[trade].name :
+            completed.size<5 ? 'Chọn nghề sau NV 05' : 'Quán cà phê · C'+g.career} · {currentMilestone}
+          {completed.has(50) && ' · Người giữ lửa bên hồ'}
         </p>
       </div>
 
+      {canChoose && <button type="button" className={s.secondaryBtn} onClick={()=>setSelecting(true)}>Đổi nghề trước khi bắt đầu NV 06</button>}
       {/* Active / Selected Mission Runner View */}
       {selectedMission ? (
         <div className={s.detail}>
@@ -185,7 +226,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
               <Icon name="arrow-left" size={15} /> Danh sách 50 nhiệm vụ
             </button>
             <span className={s.hskBadge}>{selectedMission.hsk}</span>
-            {selectedMission.milestone && <span className={s.milestoneBadge}>★ Mốc cấp {selectedMission.id}</span>}
+            {selectedMission.milestone && <span className={s.milestoneBadge}>★ Mốc {selectedMission.id}</span>}
           </div>
 
           <div className={s.missionHead}>
@@ -200,7 +241,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
             )}
             <div>
               <small>
-                Chặng {selectedMission.tier} (Cấp {selectedMission.tierRange}) · {placeLabel(selectedMission.at)}
+                Chặng {selectedMission.tier} (NV {selectedMission.tierRange}) · {placeLabel(destination(selectedMission))}
               </small>
               <h3>
                 #{selectedMission.id} · {selectedMission.title}
@@ -209,6 +250,15 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
           </div>
 
           <p className={s.missionSummary}>{selectedMission.summary}</p>
+          {selectedMission.tier===9 && <div className={s.journal} aria-label="Sổ manh mối">
+            <b>Sổ manh mối · Chuyến hàng đêm</b>
+            <div>{['Dây chuông · 3 nút','Vé gửi · Bến 1','Dấu lá · Thùng 8','Bản đồ · Vườn quả'].map((note,i)=>
+              <span key={note} data-found={completed.has(41+i)}>{completed.has(41+i)?note:'? · NV '+(41+i)}</span>)}</div>
+          </div>}
+          {selectedMission.tier===10 && meal && <div className={s.journal}>
+            <b>{meal===feastMeals[0]?'Bánh trứng ngô':'Bánh mì nướng trứng phô mai'} → {placeLabel(deliverySite(meal))}</b>
+            {(completed.has(48) || (activeRun?.id===48 && activeRun.step>=2)) && <span>✓ Đã nhận thư gửi bà Lâm</span>}
+          </div>}
           <small>Gặp {placeLabel(selectedMission.speaker)} · {selectedMission.steps.length} bước · Cần {journeyLevels[selectedMission.id - 1].toLocaleString('vi-VN')} XP</small>
 
           <details className={s.itinerary}>
@@ -217,7 +267,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
               {selectedMission.steps.map((step, i) => (
                 <li key={i} aria-current={isSelectedActive && i === activeStepIdx ? 'step' : undefined}>
                   {(completed.has(selectedMission.id) || (isSelectedActive && i < activeStepIdx)) && '✓ '}
-                  {step.task} · {placeLabel(step.at ?? selectedMission.at)}
+                  {step.task} · {placeLabel(missionStep(selectedMission,i,g.day,meal).at ?? selectedMission.at)}
                 </li>
               ))}
             </ol>
@@ -231,15 +281,25 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
           {(() => {
             const status = mission50Status(g, selectedMission.id);
             if (status === 'done' && !replay) {
-              const following = MISSION50_BY_ID.get(selectedMission.id + 1);
+              const following = missions[selectedMission.id];
               return (
                 <div className={s.doneBox} role="status">
                   <strong>✓ Đã hoàn thành nhiệm vụ #{selectedMission.id}!</strong>
                   <p>
-                    {selectedMission.id === 8 ? 'Phỏng vấn thành công! Lịch hôm nay đã mở ca làm từ thứ Hai đến thứ Sáu.' : selectedMission.id === 50
-                      ? 'Đã nhận danh hiệu Thương hiệu Ấm áp Thành phố. Bạn có thể luyện lại các bài tùy thích.'
+                    {selectedMission.id === 8 && trade && trade!=='farm' ? 'Đã mở ca bán hàng hằng ngày. Đến cửa tiệm trước 19:00 để nhận ca.'
+                      : selectedMission.id === 8 && !trade ? 'Phỏng vấn thành công! Lịch hôm nay đã mở ca làm từ thứ Hai đến thứ Sáu.' : selectedMission.id === 50
+                      ? 'Người giữ lửa bên hồ · Bạn đã mở luyện lại tự do và nhận bưu thiếp kỷ niệm.'
                       : `Bạn đã nhận +${selectedMission.xp} XP và +¥${selectedMission.yuan}.`}
                   </p>
+                  {selectedMission.id===50 && <div className={s.postcard}>
+                    <b lang="zh-CN">湖畔团圆 · 多多城</b>
+                    <div className={s.lakePhoto} role="img" aria-label="Tiểu Tuyết và bà Lâm bên hồ dưới dây đèn lồng">
+                      <i style={{backgroundPosition:spritePosition(3)}}/><i/>
+                    </div>
+                    <strong>Tiểu Tuyết, lần này cháu cũng có mặt trong ảnh rồi!</strong>
+                    <small>{meal===feastMeals[1]?'Gửi từ ca trực đêm ở phòng khám':'Gửi từ lớp học bên hồ'} · Nhà số 18</small>
+                    <button type="button" onClick={()=>say(word('小雪，这次照片里也有你了！|Tiểu Tuyết, lần này cháu cũng có mặt trong ảnh rồi!'))}>♫ Nghe lời bà Lâm</button>
+                  </div>}
                   <div className={s.doneBtns}>
                     {completed.has(50) && (
                       <button type="button" className={s.secondaryBtn} onClick={() => setPractice({
@@ -275,7 +335,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                   <Icon name="lock" size={18} />
                   <div>
                     <strong>Cần hoàn thành nhiệm vụ #{selectedMission.id - 1} trước</strong>
-                    <p>Hoàn thành từng cấp theo thứ tự để mở khóa nhiệm vụ này.</p>
+                    <p>Hoàn thành nhiệm vụ trước để tiếp tục hành trình.</p>
                   </div>
                   {nextUp && (
                     <button type="button" className={s.primaryBtn} onClick={() => openMission(nextUp)}>
@@ -326,7 +386,8 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                 ) : (
                   <button type="button" className={s.primaryBtn} onClick={() => submitAnswer('confirm')}>
                     {activeStep.condition === 'meet' ? 'Gặp ' + placeLabel(dest)
-                      : activeStep.condition === 'expand' ? 'Mở chi nhánh · Trừ ¥100 từ quỹ' : 'Xác nhận hoàn thành bước này'}
+                      : activeStep.condition === 'letter' ? 'Trao hộp bánh · Nhận thư'
+                      : activeStep.condition === 'lake' ? 'Ghi vào sổ hành trình' : 'Xác nhận hoàn thành bước này'}
                   </button>
                 )}
               </div>
@@ -347,7 +408,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                 </div>
 
                 <MissionPrompt key={selectedMission.id + ':' + activeStepIdx}
-                  line={activeStep.line} say={say} muted={muted} />
+                  line={activeStep.line} say={say} muted={muted} listen={!!activeStep.call && !showHint} />
 
                 <button
                   type="button"
@@ -355,7 +416,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                   aria-expanded={showHint}
                   onClick={() => setShowHint((v) => !v)}
                 >
-                  {showHint ? 'Ẩn Pinyin & gợi ý' : 'Xem Pinyin, nghĩa & gợi ý (miễn phí)'}
+                  {showHint ? 'Ẩn Pinyin & gợi ý' : activeStep.call ? 'Hiện lời thoại, pinyin và gợi ý' : 'Xem Pinyin, nghĩa & gợi ý (miễn phí)'}
                 </button>
 
                 {showHint && (
@@ -372,7 +433,10 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                   </p>
                 )}
 
-                {activeStep.mode === 'number' ? (
+                {activeStep.receipt && <p className={s.hintBox}>Phiếu hàng · Số lượng và đơn giá<br/>{activeStep.receipt}</p>}
+                {activeStep.mode === 'pack' && activeStep.stock ? (
+                  <WorkTicket key={selectedMission.id} lines={activeStep.stock} submit={submitAnswer}/>
+                ) : activeStep.mode === 'number' ? (
                   <form className={s.calculation} onSubmit={e => {
                     e.preventDefault();
                     if (amount) submitAnswer(amount);
@@ -443,8 +507,8 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
         <>
           {/* 10 Tier Tabs */}
           <div className={s.tierGrid} role="tablist" aria-label="10 chặng nhiệm vụ">
-            {MISSION50_TIERS.map((t) => {
-              const doneInTier = MISSIONS_50.filter((item) => item.tier === t.tier && completed.has(item.id)).length;
+            {tiers.map((t) => {
+              const doneInTier = missions.filter((item) => item.tier === t.tier && completed.has(item.id)).length;
               return (
                 <button
                   key={t.tier}
@@ -455,7 +519,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                   data-complete={doneInTier === 5}
                   onClick={() => setSelectedTier(t.tier)}
                 >
-                  <b>Cấp {t.range}</b>
+                  <b>NV {t.range}</b>
                   <small>
                     {doneInTier}/5 · {t.hsk}
                   </small>
@@ -464,11 +528,15 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
             })}
           </div>
 
+          {completed.size<5 && selectedTier>=2 && selectedTier<=8 ? <div className={s.summary}>
+            <strong>Chặng {selectedTier} · Chọn nghề sau nhiệm vụ 05</strong>
+            {careers.map(key=><span key={key}>{professions[key].name} · {key==='cafe' ? tierMeta.unlock : tradeStages[key][selectedTier-2]}</span>)}
+          </div> : <>
           <div className={s.tierBanner}>
             <strong>
-              Chặng {tierMeta.tier} · Cấp {tierMeta.range} ({tierMeta.hsk})
+              Chặng {tierMeta.tier} · NV {tierMeta.range} ({tierMeta.hsk})
             </strong>
-            <span>Mốc mở khóa: {tierMeta.unlock}</span>
+            <span>{tierMeta.unlock}</span>
           </div>
 
           {/* 5 Missions inside selected Tier */}
@@ -493,7 +561,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                     </div>
                     <p>{item.summary}</p>
                     <small>
-                      📍 {placeLabel(item.at)} · +{item.xp} XP · +¥{item.yuan}
+                      📍 {placeLabel(destination(item))} · +{item.xp} XP · +¥{item.yuan}
                     </small>
                   </div>
                   <span className={s.statusTag}>
@@ -509,6 +577,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
               );
             })}
           </div>
+          </>}
         </>
       )}
     </div>

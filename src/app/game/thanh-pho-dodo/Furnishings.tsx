@@ -1,8 +1,10 @@
+import { useCityLayout } from './CityMapProvider';
 import { appliances } from './household';
 import type { Game } from '../life/model';
 
 // Decorative objects use the same 1536 × 1024 space as the house. Leave all floor hit targets intact.
 export function Furnishings({ g }: { g: Game }) {
+  const layout = useCityLayout();
   const worn = g.dodoLife?.worn ?? [];
   return <svg aria-hidden viewBox="0 0 1536 1024" style={{ position: 'absolute', inset: 0, width: '100%', pointerEvents: 'none' }}
     stroke="#67331a" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
@@ -38,7 +40,7 @@ export function Furnishings({ g }: { g: Game }) {
     </g>}
     {worn.includes('photo') && <g transform="translate(58,47)">
       <rect width="115" height="51" rx="3" fill="#d5984a"/>
-      <image x="6" y="6" width="103" height="39" preserveAspectRatio="xMidYMid slice" href="/game/dodo-city-v2.jpg"/>
+      <image x="6" y="6" width="103" height="39" preserveAspectRatio="xMidYMid slice" href={layout.image}/>
     </g>}
   </svg>;
 }

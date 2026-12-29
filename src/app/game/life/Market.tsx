@@ -7,8 +7,9 @@ import { bagFood, canBrowse, cost, goods, recipe, orderLine, sections } from './
 import { HuntShelf } from './HuntShelf';
 import { firstMeal } from './kitchen';
 import { MarketShop, shoppingNeeds } from './MarketShop';
+import { FarmBuyer } from '../thanh-pho-dodo/FarmBuyer';
 import { MarketFloor } from './MarketFloor';
-import { clock, level, levelsFor, limit, money, titles, word, type Game } from './model';
+import { clock, level, levelXP, limit, money, levelTitle, word, type Game } from './model';
 import type { Panel } from './Panels';
 import { Product } from './Product';
 import { total } from './wallet';
@@ -45,7 +46,7 @@ const shoppingWords = Object.fromEntries(
     .map(word)
     .map((p) => [p.text, p]),
 );
-const ranks = titles.map((title) => word(title).vi);
+
 
 function timeLeft(seconds: number) {
   const n = Math.max(0, Math.ceil(seconds));
@@ -70,6 +71,7 @@ export function Market({
   city,
   warnings,
 }: Props) {
+  const [selling, setSelling] = useState(false);
   const [listOpen, setListOpen] = useState(true);
   const [dish, select] = useState(g.recipe);
   const free = canBrowse(g);
@@ -105,8 +107,8 @@ export function Market({
     ...new Set([...learned, '超市', '区域', '收银台', '购物车', '结账'].filter((k): k is string => !!k)),
   ].slice(0, 5);
   const lv = level(g),
-    base = levelsFor(g)[lv - 1],
-    cap = levelsFor(g)[lv];
+    base = levelXP(g, lv),
+    cap = levelXP(g, lv + 1);
   const seconds = g.today.shoppingSeconds + (s ? Math.max(0, elapsed - a.elapsed) : 0);
   const remaining = s ? limit(g, s) - elapsed : 0;
   useEffect(() => {
@@ -150,7 +152,7 @@ export function Market({
           <button type="button" className={m.profile} onClick={() => show('Hồ sơ')} aria-label="Hồ sơ">
             <i />
             <span>
-              Lv.{lv} {ranks[g.dodoMissions50?.version === 2 ? Math.floor((lv - 1) / 5) : lv - 1]}
+              Lv.{lv} {word(levelTitle(g, lv)).vi}
               <small>
                 <b style={{ width: (cap ? Math.max(0, Math.min(100, ((g.xp - base) * 100) / (cap - base))) : 100) + '%' }} />
                 EXP　{g.xp}
@@ -193,7 +195,7 @@ export function Market({
           step={s}
           busy={busy}
           help={help}
-          paused={paused || shelf !== undefined || (free && browsing !== undefined)}
+          paused={selling || paused || shelf !== undefined || (free && browsing !== undefined)}
           choose={answer}
           browse={setBrowsing}
           say={say}
@@ -205,6 +207,10 @@ export function Market({
         />
         <aside className={m.sidebar} key={s?.id || 'entrance'}>
           {g.time >= 1200 && <p role="status">Đã qua 20:00 · Về nhà nghỉ nhé!</p>}
+          {g.at==='market' && g.dodoWorld?.farm && !s && !g.bill && !busy && browsing===undefined && <>
+            <button type="button" className={m.return} onClick={()=>setSelling(true)}>收购 · Bán nông sản</button>
+            {selling && <FarmBuyer g={g} say={say} send={send} close={()=>setSelling(false)}/>}
+          </>}
           {foodForCat && browsing === undefined && <button type="button" className={m.return}
             disabled={!!foodForCat.disabled || busy} onClick={() => send(foodForCat.key)}>
             {foodForCat.label} · {foodForCat.disabled || foodForCat.note}

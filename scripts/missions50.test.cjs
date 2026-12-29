@@ -7,7 +7,8 @@ require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(f
 }).outputText, filename);
 const city = '../src/app/game/thanh-pho-dodo/';
 const { startJourneyCity, resumeCity, playCity, cityCommands, restartCity } = require(city + 'cityGame');
-const { MISSIONS_50, mission50Status, nextMission50 } = require(city + 'missions50');
+const { MISSIONS_50, mission50Status, nextMission50, journeyMissions, retailShift } = require(city + 'missions50');
+const { missionStep } = require(city + 'careerCalls');
 const { fieldBlock } = require(city + 'missionField');
 const { location } = require(city + 'cityLife');
 const { level, journeyLevels } = require(city + '../life/model');
@@ -66,7 +67,10 @@ test('Two errors lose one guest, preserve the XP floor and never pay a tip or co
 
 test('XP alone cannot skip a mission. Non-contiguous receipts never pay twice', () => {
   const fresh = startJourneyCity();
-  assert.equal(level({ ...fresh, xp: 30000 }), 1);
+  const explorer = { ...fresh, xp: 30000 };
+  assert.ok(level(explorer) > 50);
+  assert.equal(mission50Status(explorer, 2), 'locked');
+  assert.equal(schedule(explorer).waiting, true);
   const old = resumeCity({ ...fresh, dodoMissions50: { completed: [4,4,0,51], active: { id:7, step:1, wrong:0 } } });
   assert.deepEqual(old.dodoMissions50.completed, []);
   assert.deepEqual(old.dodoMissions50.paid, [4]);
@@ -83,7 +87,65 @@ test('XP alone cannot skip a mission. Non-contiguous receipts never pay twice', 
   assert.deepEqual(restartCity(result).dodoMissions50, fresh.dodoMissions50);
 });
 
-test('All 50 missions from a new player with actual purchases, shifts, chapters, opening and branch sales', () => {
+test('Old finale saves keep completed missions and do not pay for a branch or skip the new farm step',()=>{
+  const g=startJourneyCity();
+  g.dodoMissions50={version:2,completed:Array.from({length:45},(_,i)=>i+1),branch:{stock:10,revenue:0,costs:1000,day:0},
+    active:{id:46,step:3,wrong:0}};
+  const saved=resumeCity(g);
+  assert.equal(saved.dodoMissions50.completed.length,45);
+  assert.equal(saved.dodoMissions50.active.step,0);
+  assert.equal(saved.dodoMissions50.branch,undefined);
+  assert.equal(saved.fund,g.fund);
+  assert.equal(nextMission50(saved).id,46);
+  saved.dodoMissions50.active.step=4;
+  assert.equal(resumeCity(saved).dodoMissions50.active.step,1);
+});
+
+test('The first festival meal fixes the destination, including after sleep and reload',()=>{
+  const {target50}=require(city+'missions50');
+  const {dishes}=require(city+'../life/kitchen');
+  for(const [index,dest,other] of [[25,'school','clinic'],[26,'clinic','school']]){
+    let g=startJourneyCity();
+    g.xp=30000;
+    g.dodoMissions50.completed=Array.from({length:46},(_,i)=>i+1);
+    const act=key=>{
+      const next=playCity(g,g.rev,key);
+      assert.notEqual(next,g,key);
+      g=next;
+    };
+    const cook=i=>{
+      g.fridge={...dishes[i][2]};
+      act('plan:'+i);act('cook');act(g.queue[0].answer);
+    };
+    act('dodo:m50:start:47');
+    cook(1);
+    assert(!g.dodoMissions50.meal);
+    act('sleep');act('tomorrow');
+    cook(index);
+    act('sleep');act('tomorrow');
+    cook(index===25?26:25);
+    g=resumeCity(restore(JSON.stringify(g)));
+    assert.equal(g.dodoMissions50.meal,dishes[index][1].split('|')[0]);
+    for(const m of MISSIONS_50.slice(46,48)){
+      if(m.id===48)act('dodo:m50:start:48');
+      for(const i of m.steps.keys()){
+        const s=missionStep(m,i,g.day,g.dodoMissions50.meal);
+        const {x,y}=location(s.at).point;
+        const prefix='dodo:m50:solve:'+m.id+':'+i+':';
+        if(s.condition==='letter'){
+          assert.equal(target50(g,m),dest);
+          const wrong=location(other).point;
+          assert.equal(playCity(g,g.rev,prefix+wrong.x+':'+wrong.y+':confirm'),g);
+        }
+        const answer=s.mode==='check'?'confirm':s.mode==='number'?s.answers[0]:s.mode==='answer'?'0':s.answers.map((_,j)=>j).join(',');
+        act(prefix+x+':'+y+':'+answer);
+      }
+    }
+    assert.equal(nextMission50(g).id,49);
+  }
+});
+
+test('All 50 missions from a new player with the night shipment, harvest, cooking and lakeside party', () => {
   let g = startJourneyCity();
   function run(key) {
     const n = playCity(g,g.rev,key);
@@ -95,6 +157,8 @@ test('All 50 missions from a new player with actual purchases, shifts, chapters,
     assert.deepEqual(g.dodoMissions50,n.dodoMissions50);
   }
   const reject = key => assert.ok(playCity(g,g.rev,key) === g, 'Unexpected acceptance: ' + key);
+  const {farmKey,fieldView}=require(city+'farm');
+  const farm=(...args)=>run(farmKey(g,...args));
   const enter = id => { if (id !== g.at) run(['enter',id,doors[id].x,doors[id].y].join(':')); };
   const visit = id => run(['dodo','visit',id,doors[id].x,doors[id].y,lesson(id,g.day).answer].join(':'));
   const sleep = () => { enter('home'); run('sleep'); run('tomorrow'); assert(g.day < 90); };
@@ -163,6 +227,7 @@ test('All 50 missions from a new player with actual purchases, shifts, chapters,
   }
   assert.equal(MISSIONS_50.length,50);
   for (const m of MISSIONS_50) {
+    if (m.id===6) run('dodo:m50:choose:cafe');
     assert.equal(m.id,nextMission50(g).id);
     if (m.id <= 8) {
       assert(schedule(g).waiting);
@@ -171,13 +236,14 @@ test('All 50 missions from a new player with actual purchases, shifts, chapters,
     }
     if (m.id === 9) assert(!schedule(g).waiting && !schedule(g).off);
     if (m.id === 3 || m.id === 4) reject('plan:0');
-    assert.equal(level(g),m.id);
+    assert.ok(level(g) >= m.id);
     assert(g.xp>=journeyLevels[m.id-1]);
-    assert(m.steps.length>=3 && m.steps.length<=7);
+    assert(m.steps.length>=3 && m.steps.length<=9);
     reject('dodo:m50:start:'+(m.id+1));
     run('dodo:m50:start:'+m.id);
     reject('dodo:m50:start:'+m.id);
-    for (const [i,s] of m.steps.entries()) {
+    for (const i of m.steps.keys()) {
+      const s = missionStep(m,i,g.day);
       const point = location(s.at).point;
       const prefix = ['dodo','m50','solve',m.id,i].join(':')+':';
       const cmd = prefix+point.x+':'+point.y+':';
@@ -224,7 +290,44 @@ test('All 50 missions from a new player with actual purchases, shifts, chapters,
         case 'rent': enter('store'); run('build:0'); reject('build:0'); break;
         case 'design': run('build:0'); run('build:0'); reject('build:0'); break;
         case 'profit': while(fieldBlock(g,s)) { sleep(); enter('store'); run('operate'); } break;
-        case 'branch': run('branch-sale'); reject('branch-sale'); break;
+        case 'lake': {
+          const spot={41:'pond',45:'orchard',46:'barn'}[m.id];
+          reject(farmKey(g,'festival',spot,'-',{x:608,y:462}));
+          reject(farmKey(g,'festival',spot==='barn'?'pond':'barn'));
+          if (m.id===46) {
+            reject(farmKey(g,'festival','barn'));
+            farm('gather','apple');
+            const cells=['a1','a2','a3','a4'];
+            for(const [i,cell] of cells.entries()){
+              const seed=i<2?'carrot':'corn';
+              farm('buy',seed);farm('sow',cell,seed);
+              if (!fieldView(g,cell).watered) farm('water',cell);
+            }
+            sleep();
+            farm('gather','orange');
+            for(const cell of cells) {
+              if(fieldView(g,cell).ready) farm('pick',cell);
+              else if(!fieldView(g,cell).watered)farm('water',cell);
+            }
+            sleep();
+            farm('pick','a3');
+            reject(farmKey(g,'festival','barn'));
+            farm('pick','a4');
+          }
+          farm('festival',spot);
+          reject(farmKey(g,'festival',spot));
+          if(m.id===46)assert.deepEqual(g.dodoWorld.farm.barn,{apple:1,orange:1});
+          break;
+        }
+        case 'meal': {
+          enter('home');
+          run('plan:25');shop();
+          reject(cmd+answer);
+          run('cook');run(g.queue[0].answer);
+          assert.equal(g.dodoMissions50.meal,'玉米鸡蛋饼');
+          sleep();
+          break;
+        }
       }
       const {xp, wallet} = g;
       run(cmd+answer);
@@ -243,15 +346,14 @@ test('All 50 missions from a new player with actual purchases, shifts, chapters,
     }
     if (m.id===31) { enter('store'); reject('build:0'); }
   }
-  assert.equal(level(g),50);
+  assert.ok(level(g) >= 50);
   assert.equal(g.career,6);
   assert.equal(g.dodoStory.claimed,10);
   assert.equal(g.business.stage,7);
   assert.equal(g.business.revenue,1050);
-  assert.equal(g.dodoMissions50.branch.revenue,350);
-  assert.equal(g.dodoMissions50.branch.stock,9);
-  assert.equal(g.fund,28000);
-  assert(g.history.some(h=>h.includes('Thương hiệu Ấm áp')));
+  assert.equal(g.dodoMissions50.branch,undefined);
+  assert.equal(g.fund,29000);
+  assert(g.history.some(h=>h.includes('Người giữ lửa bên hồ')));
   assert.equal(nextMission50(g),undefined);
 });
 
@@ -283,8 +385,9 @@ test('Mướp arrives, goes missing on day two, and returns once the search is c
   assert.equal(playCity(g,g.rev,start),g);
   assert.match(locked(g,directory.story[1],false),/ngày 3/);
   send('sleep'); send('tomorrow');
-  assert.match(locked(g,directory.story[1],false),/cấp 2/);
-  g.dodoMissions50.completed = [1];
+  assert.match(locked({...g,xp:0},directory.story[1],false),/cấp 2/);
+  assert.equal(g.dodoMissions50.completed.length,0);
+  assert.ok(level(g) >= 2, 'rescuing Mướp can level up independently of the career');
   assert.equal(locked(g,directory.story[1],false),'');
   assert(directory.story.every((job,i)=>job.day===i+2));
 });
@@ -344,7 +447,8 @@ test('Every mission stop has a reachable point on the default map and a valid ci
   const { reached } = require(city + 'cityLife');
   const { residentByKey } = require(city + 'residents');
   let from = spawnFor('home');
-  for (const s of MISSIONS_50.flatMap(m => m.steps)) {
+  const extra=['market','fashion','farm'].flatMap(path=>journeyMissions({dodoMissions50:{path}}).slice(5));
+  for (const s of [...MISSIONS_50,...extra].flatMap(m => m.steps)) {
     assert.ok(reached(s.at,location(s.at).point),s.at);
     const door = SITE_ANCHORS[s.at];
     const target = door ? {x:door.doorX,y:door.doorY} : CORE_RESIDENT_SPOTS[s.at];
@@ -365,6 +469,149 @@ test('Every mission stop has a reachable point on the default map and a valid ci
   }
 });
 
+test('A new player chooses after the introduction. Old cafe runs keep their next step',()=>{
+  let g=startJourneyCity();
+  const choose=path=>playCity(g,g.rev,'dodo:m50:choose:'+path);
+  assert.equal(choose('farm'),g);
+  g.dodoMissions50.completed=[1,2,3,4,5];
+  g.xp=journeyLevels[5];
+  assert.equal(playCity(g,g.rev,'dodo:m50:start:6'),g);
+  assert.equal(choose('invalid'),g);
+  g=choose('farm');
+  assert.equal(nextMission50(g).at,'park');
+  g=choose('market');
+  assert.equal(nextMission50(g).at,'market');
+  g=choose('cafe');
+  g=playCity(g,g.rev,'dodo:m50:start:6');
+  delete g.dodoMissions50.path;
+  g=resumeCity(restore(JSON.stringify(g)));
+  assert.equal(g.dodoMissions50.active.id,6);
+  assert.equal(choose('fashion'),g);
+  assert.equal(nextMission50(g),MISSIONS_50[5]);
+});
+
+for (const path of ['market','fashion','farm']) test(path+' completes 35 jobs and the lake festival without cafe shifts, including save/restore',()=>{
+  let g=startJourneyCity();
+  g.dodoMissions50.completed=[1,2,3,4,5];
+  g.xp=journeyLevels[5];
+  function run(key){
+    const n=playCity(g,g.rev,key);
+    assert.notEqual(n,g,'NV '+nextMission50(g)?.id+' · '+key);
+    g=resumeCity(restore(JSON.stringify(n)));
+    assert.deepEqual(g.dodoMissions50,n.dodoMissions50,key);
+  }
+  function reject(key){assert.equal(playCity(g,g.rev,key),g,key)}
+  run('dodo:m50:choose:'+path);
+  assert.equal(retailShift(g),undefined);
+  const {farmKey,marketSaleKey,fieldView,penView,pens,cells,trailStop}=require(city+'farm');
+  const farm=(...args)=>run(farmKey(g,...args));
+  const sell=(item,n)=>run(marketSaleKey(g,item,n,true));
+  function sleep(){
+    for(const k of pens) if(penView(g,k) && !penView(g,k).fed) farm('feed',k);
+    for(const k of cells) if(fieldView(g,k) && !fieldView(g,k).watered) farm('water',k);
+    run('sleep'); run('tomorrow');
+    assert(g.day<70);
+    if(g.dodoWorld?.farm?.theft)
+      for(const verb of ['trace','trace','catch'])farm(verb,trailStop(g.dodoWorld.farm.theft));
+    assert.equal(g.today.shift,0);
+  }
+  function sow(item,n){
+    for(const cell of cells.slice(0,n)){farm('buy',item);farm('sow',cell,item)}
+  }
+  function harvest(n){
+    while(!fieldView(g,cells[0]).ready) sleep();
+    for(const cell of cells.slice(0,n))farm('pick',cell);
+  }
+  const raise=k=>{farm('buy',k);farm('raise',k)};
+  function collect(k){
+    while(!penView(g,k).ready) sleep();
+    farm('collect',k);
+  }
+  const fish=()=>{raise('pond');collect('pond')};
+  const grow=(k,n)=>{sow(k,n);harvest(n)};
+  const tasks=[
+    ()=>farm('gather','apple'),()=>sow('carrot',2),()=>harvest(2),()=>sell('carrot',1),
+    ()=>{farm('sell','apple');farm('sell','carrot')},
+    ()=>raise('pond'),()=>farm('feed','pond'),()=>collect('pond'),()=>sell('fish',2),fish,
+    ()=>raise('coop'),()=>collect('coop'),()=>sow('corn',3),()=>harvest(3),()=>sell('eggs',2),
+    ()=>sow('rice',3),()=>harvest(3),()=>sow('strawberry',3),()=>harvest(3),()=>sell('rice',3),
+    ()=>raise('dairy'),()=>collect('dairy'),()=>raise('sty'),()=>collect('sty'),()=>sell('milk',2),
+    ()=>grow('tomato',3),()=>grow('pumpkin',2),()=>grow('eggplant',3),()=>grow('watermelon',2),
+    ()=>{grow('carrot',2);farm('basket','barn')},
+    ()=>{fish();fish()},()=>sell('fish',4),()=>grow('carrot',6),
+    ()=>{sell('carrot',5);sell('strawberry',3)},
+    ()=>{farm('gather','orange');collect('coop');farm('basket','barn');grow('rice',2);farm('basket','barn')},
+  ];
+  const route=journeyMissions(g);
+  assert.equal(route.length,50);
+  assert(!route.slice(5).some(m=>m.steps.some(s=>['cafe','store'].includes(s.at))));
+  assert(!JSON.stringify(route).includes('undefined'));
+  assert.equal(new Set(route.map(m=>m.title)).size,50);
+  for(const m of route.slice(5)){
+    assert.equal(nextMission50(g),m);
+    assert.equal(mission50Status(g,m.id),'available');
+    assert(schedule(g).off && !schedule(g).missed && !schedule(g).waiting);
+    run('dodo:m50:start:'+m.id);
+    reject('dodo:m50:choose:cafe');
+    for(const index of m.steps.keys()){
+      const s=missionStep(m,index,g.day,g.dodoMissions50.meal);
+      assert(!['cafe','store'].includes(s.at));
+      const {x,y}=location(s.at).point;
+      const solve=input=>['dodo','m50','solve',m.id,index,x,y,input].join(':');
+      if(s.condition==='farmWork'){
+        reject(solve('confirm'));
+        tasks[m.id-6]();
+        assert.equal(fieldBlock(g,s),'');
+      }
+      if(s.condition==='lake'){
+        if(m.id===46){
+          grow('carrot',2);
+          farm('gather','apple');
+          grow('corn',2);
+          farm('gather','orange');
+        }
+        farm('festival',{41:'pond',45:'orchard',46:'barn'}[m.id]);
+      }
+      if(s.condition==='meal'){
+        const dish=path==='fashion'?26:25;
+        g.fridge={...require(city+'../life/kitchen').dishes[dish][2]};
+        run('plan:'+dish);
+        run('cook');
+        run(g.queue[0].answer);
+      }
+      if(s.mode==='pack'){
+        assert.equal(new Set(s.stock.map(l=>l.key)).size,6);
+        run(solve('0,0,0,0,0,0'));
+        assert.equal(g.dodoMissions50.active.step,index);
+      }
+      run(solve(s.mode==='check'?'confirm':s.mode==='pack'?s.stock.map(l=>l.count).join(','):
+        s.mode==='number'?s.answers[0]:s.mode==='answer'?'0':s.answers.map((_,i)=>i).join(',')));
+    }
+    if(m.id===8 && path!=='farm'){
+      const {trade,order,yuan}=retailShift(g);
+      const {x,y}=location(trade).point;
+      const work=(a,b,input)=>['dodo','m50','work',g.day,g.rev,a,b,input].join(':');
+      const input=order.lines.map(l=>l.count).join(',');
+      reject(work(0,0,input));
+      reject(work(x,y,'0,0,0,0,0,0'));
+      const before=total(g.wallet);
+      run(work(x,y,input));
+      assert.equal(total(g.wallet)-before,yuan*10);
+      reject(work(x,y,input));
+      assert.equal(retailShift(g),undefined);
+      sleep();
+      assert.equal(retailShift(g).trade,path);
+    }
+    if(g.time>=1100)sleep();
+  }
+  assert.equal(g.career,1);
+  assert.equal(g.shifts,0);
+  assert.equal(g.dodoMissions50.completed.length,50);
+  assert.equal(nextMission50(g),undefined);
+  assert.equal(g.dodoMissions50.path,path);
+  assert.equal(g.dodoMissions50.meal,path==='fashion'?'奶酪鸡蛋吐司':'玉米鸡蛋饼');
+});
+
 test('The board only displays questions at the current stop, including number and chapter controls', () => {
   const { createElement } = require('react');
   const { renderToStaticMarkup } = require('react-dom/server');
@@ -373,6 +620,18 @@ test('The board only displays questions at the current stop, including number an
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true, jsx: ts.JsxEmit.ReactJSX },
   }).outputText, file);
   const { Missions50Panel } = require(city+'Missions50Panel');
+  const intro=startJourneyCity();
+  intro.dodoMissions50.completed=[1,2,3,4,5];
+  const board=()=>renderToStaticMarkup(createElement(Missions50Panel,{g:intro,muted:true,point:location('market').point}));
+  const choice=board();
+  for(const title of ['Quán cà phê','Siêu thị','Tiệm quần áo','Nông trại'])assert(choice.includes(title));
+  for(const path of ['market','fashion']){
+    intro.dodoMissions50.path=path;
+    intro.dodoMissions50.active={id:6,step:1,wrong:0};
+    assert.match(board(),/Giao đơn/);
+    intro.dodoMissions50.active.step=2;
+    assert.match(board(),/Phiếu hàng/);
+  }
   const g = startJourneyCity();
   for (const m of MISSIONS_50) {
     for (const [step,s] of m.steps.entries()) {
@@ -389,5 +648,13 @@ test('The board only displays questions at the current stop, including number an
       }
     }
     g.dodoMissions50.completed.push(m.id);
+  }
+  delete g.dodoMissions50.active;
+  for(const [meal,source] of [['玉米鸡蛋饼','lớp học bên hồ'],['奶酪鸡蛋吐司','ca trực đêm ở phòng khám']]){
+    g.dodoMissions50.meal=meal;
+    const html=renderToStaticMarkup(createElement(Missions50Panel,{g,muted:true,initialMissionId:50}));
+    assert.match(html,/Người giữ lửa bên hồ/);
+    assert(html.includes(source));
+    assert.match(html,/Nghe lời bà Lâm/);
   }
 });

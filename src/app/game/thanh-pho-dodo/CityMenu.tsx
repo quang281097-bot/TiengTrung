@@ -3,7 +3,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
 import { atCounter, schedule, weekday } from '../life/career';
-import { clock, level, levelsFor, money, type Game } from '../life/model';
+import { clock, level, levelXP, money, type Game } from '../life/model';
 import type { SyncState } from '../life/progress';
 import { place } from '../life/travel';
 import { total } from '../life/wallet';
@@ -38,7 +38,7 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
   const arrival = free && home && g.day === 1 && g.dodoMissions50?.completed.length === 0;
   const morningAtHome = free && home && !arrival && g.time < 660 && !g.today.breakfast;
   const lv = level(g);
-  const next = levelsFor(g)[lv];
+  const next = levelXP(g, lv + 1);
   const status = {
     guest: 'Chơi khách · Lưu trên thiết bị này',
     saving: 'Đang lưu tiến độ…',
@@ -131,7 +131,7 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
           <i aria-hidden />
           <div>
             <strong>Tiểu Tuyết · Cấp {lv}</strong>
-            <p>{g.xp.toLocaleString('vi-VN')}{next && g.xp < next ? ' / ' + next.toLocaleString('vi-VN') : ''} XP{next && g.xp >= next ? ' · Hoàn thành nhiệm vụ ' + lv + ' để lên cấp' : ''}</p>
+            <p>{g.xp.toLocaleString('vi-VN')}{next && g.xp < next ? ' / ' + next.toLocaleString('vi-VN') : ''} XP</p>
             <p>
               Ngày {g.day} · {clock(g.time)} · {money(total(g.wallet))}
             </p>
@@ -145,7 +145,7 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
           onClick={() => play(free && home && !morningAtHome ? 'map' : '')}
         >
           <Icon name="play" size={19} />
-          {arrival ? 'Cùng Mướp gặp bà Lâm' : morningAtHome ? 'Bắt đầu ngày mới' : free && home ? 'Vào thành phố' : g.report ? 'Tổng kết ngày' : 'Tiếp tục · ' + place(g.at).vi}
+          {arrival ? 'Khám phá phố cùng Mướp' : morningAtHome ? 'Bắt đầu ngày mới' : free && home ? 'Vào thành phố' : g.report ? 'Tổng kết ngày' : 'Tiếp tục · ' + place(g.at).vi}
         </button>
         {free && (
           <button

@@ -3,6 +3,7 @@ import { fruits } from '../shopping';
 import { dishes, goods } from './kitchen';
 import { artFor } from './model';
 import { Pack } from './Pack';
+import { DishPlate } from './DishPlate';
 import css from './Campaign.module.css';
 
 export const tile = (i: number, cols: number, rows: number) => ({
@@ -22,6 +23,7 @@ export function Product({ name }: { name: string }) {
             : dishes.slice(0, 14).findIndex((d) => d[1].split('|')[0] === name);
   if (dish >= 0) return <i className={css.dish} style={tile(dish, 4, 4)} />;
   const meal = dishes.findIndex((d, i) => i >= 16 && d[1].split('|')[0] === name);
+  if (meal >= 25) return <DishPlate name={name} className={css.dish} />;
   if (meal >= 16)
     return (
       <i

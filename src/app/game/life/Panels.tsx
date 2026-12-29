@@ -3,7 +3,8 @@ import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
 import { jobs } from './career';
 import { bagFood, cost, goods, orderLine } from './kitchen';
-import { level, levelsFor, money, skill, titles, word, type Counts, type Game } from './model';
+import { level, levelXP, money, skill, levelTitle, word, type Counts, type Game } from './model';
+import { tradeOf, tradeRank } from '../thanh-pho-dodo/professions';
 import { spending } from './payment';
 import { notes, total } from './wallet';
 import { Product } from './Product';
@@ -14,13 +15,13 @@ export type Panel = 'Sổ từ' | 'Hành trang' | 'Hồ sơ' | 'Khám phá' | 'T
 export type Props = { g: Game; send: (key: string) => void; say: (p: Phrase) => void };
 export function Xp({ g }: { g: Game }) {
   const lv = level(g),
-    floor = levelsFor(g)[lv - 1],
-    cap = levelsFor(g)[lv] ?? floor;
+    floor = levelXP(g, lv),
+    cap = levelXP(g, lv + 1) ?? floor;
   return (
     <div className={css.progress}>
       <p>
         <b>
-          Cấp {lv} · {word(titles[g.dodoMissions50?.version === 2 ? Math.floor((lv - 1) / 5) : lv - 1]).vi}
+          Cấp {lv} · {word(levelTitle(g, lv)).vi}
         </b>
         <span>
           {g.xp.toLocaleString('vi-VN')} / {cap.toLocaleString('vi-VN')} XP
@@ -271,7 +272,7 @@ export function Drawer({ g, panel, close, say, children, playerName = 'Tiểu Tu
           <>
             <Xp g={g} />
             <h3>
-              {playerName} · C{g.career} {word(jobs[g.career - 1]).vi}
+              {playerName} · {tradeRank(g) || ('C'+g.career+' '+word(jobs[g.career - 1]).vi)}
             </h3>
             <p>
               XP tiếng Trung {g.chinese} · Nghề {g.work} · Sinh hoạt {g.life}
@@ -283,7 +284,8 @@ export function Drawer({ g, panel, close, say, children, playerName = 'Tiểu Tu
               Thể lực {g.energy} · Độ no {g.fullness} · Tâm trạng {g.mood} · Uy tín {g.rep}
             </p>
             <p>
-              {g.shifts} ca · Đúng ngay {g.served ? Math.round((100 * g.accurate) / g.served) : 0}%
+              {tradeOf(g) ? Math.min(35,g.dodoMissions50!.completed.length-5)+'/35 nhiệm vụ nghề'
+                : g.shifts+' ca · Đúng ngay '+(g.served ? Math.round((100 * g.accurate) / g.served) : 0)+'%'}
             </p>
             {g.metDay && (
               <p>
@@ -303,13 +305,7 @@ export function Drawer({ g, panel, close, say, children, playerName = 'Tiểu Tu
                 {money(b.revenue - b.costs)}
               </p>
             )}
-            {g.dodoMissions50?.branch && (
-              <p>
-                Chi nhánh · Tồn kho {g.dodoMissions50.branch.stock} · Thu {money(g.dodoMissions50.branch.revenue)}
-                {' · '}Chi {money(g.dodoMissions50.branch.costs)}
-              </p>
-            )}
-            {g.dodoMissions50?.completed.includes(50) && <strong>Thương hiệu Ấm áp Thành phố</strong>}
+            {g.dodoMissions50?.completed.includes(50) && <strong>Người giữ lửa bên hồ · 湖畔团圆</strong>}
             {g.history
               .slice()
               .reverse()

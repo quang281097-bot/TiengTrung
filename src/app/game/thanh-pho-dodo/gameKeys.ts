@@ -39,6 +39,7 @@ export function handleGameKey(event: KeyboardEvent, root: HTMLElement) {
 
   // A modal owns its keys even if it contains no answers (map, pause menu).
   const modal = Array.from(root.querySelectorAll<HTMLElement>('dialog[open], [role="dialog"][aria-modal="true"]')).at(-1);
+  if (modal?.dataset?.farmMap !== undefined) return;
   const scope = target.closest('details[open]') ?? modal ?? root;
   const visible = (selector: string) => Array.from(scope.querySelectorAll<HTMLButtonElement>(selector))
     .filter(b => b.getClientRects().length);

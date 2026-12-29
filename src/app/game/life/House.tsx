@@ -399,6 +399,10 @@ export function House({
         </button>
       ) : missingCat(g) ? (
         <button type="button" className={h.quest} onClick={exit}><b>Mướp mất tích!</b> Ra phố · Mở điện thoại tìm Mướp</button>
+      ) : g.dodoWorld?.farm?.theft?.day === g.day && g.time < 660 ? (
+        <button type="button" className={h.quest} onClick={exit} aria-live="polite">
+          <b>Nông trại có trộm!</b> Ra phố · Về trại tìm manh mối
+        </button>
       ) : hasCat(g) && (!g.today.catFed || !g.today.litterClean) ? (
         <button type="button" className={h.quest} onClick={() => navigate('activities')}>
           <b>Mướp · {foodLeft(g)} phần</b> {houseReminder(g)}
@@ -426,7 +430,8 @@ export function House({
           }}>
           <b>Dodo · {task.found}/{task.targets.length}</b>
           {task.status === 'ready' ? atExit && idle ? 'Ra phố nhận thưởng' : 'Xem vị trí cửa ra phố' :
-            task.targets.filter(t => !t.done).map(t => <span lang="zh-CN" key={t.key}>{t.key}</span>)}
+            task.targets.filter(t => !t.done).slice(0,3).map(t => <span lang="zh-CN" key={t.key}>{t.key}</span>)}
+          {task.targets.length-task.found>3 && <span>+{task.targets.length-task.found-3}</span>}
         </button>
       ) : (
         <button type="button" className={h.quest} onClick={() => navigate('activities')}>

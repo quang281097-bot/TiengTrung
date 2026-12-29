@@ -1,6 +1,8 @@
 # Thành phố DoDo · Danh sách và rà soát nhiệm vụ
 
-**28/12/2026** · Bản đang phát triển tại `/game/thanh-pho-dodo` · **227 mục** gồm 50 nhiệm vụ hành trình, 10 chương truyện, 6 nhóm hằng ngày và 155 nhiệm vụ Phố kể chuyện và 6 nhiệm vụ gia dụng.
+**29/12/2026** · Bản đang phát triển tại `/game/thanh-pho-dodo`
+
+> Sau nhiệm vụ 05, người chơi chọn một trong bốn nghề. Các bước và đáp án 06–40 bên dưới dành cho quán cà phê. Xem [bảng 105 nhiệm vụ của siêu thị, nông trại và tiệm quần áo](dodo-noi-dung-game.md#ba-nhanh). Mỗi lượt vẫn có 50 nhiệm vụ, với phần kết chung từ nhiệm vụ 41.
 
 **Đọc nhanh** · [Mạch truyện mới](#kiemtra) · [Danh sách 50 nhiệm vụ](#50) · [Các câu và đáp án](#chitiet) · [Câu chuyện](#cauchuyen) · [Hằng ngày](#ngay) · [Phố kể chuyện](#pho) · [Cách kiểm tra](#doichieu)
 
@@ -12,7 +14,7 @@
 | --- | --- | --- | --- |
 | [Hành trình 50 cấp](#50) | 50 | 14.825 XP · ¥3.250 | Theo thứ tự từ 1 đến 50 |
 | [Chiếc bàn bên cửa sổ](#cauchuyen) | 10 | 13.750 XP · ¥640 | Theo cấp nhân vật và chương đã nhận thưởng |
-| [Hằng ngày của Dodo](#ngay) | 6 | 720 XP · ¥40 | Mỗi nhóm một lần trong ngày |
+| [Hằng ngày của Dodo](#ngay) | 6 | 720–800 XP · ¥40–44 | Mỗi nhóm một lần trong ngày |
 | [Phố kể chuyện · Chuyện phố](#story) | 30 | 9.650 XP · ¥629 | Từ ngày 2 đến ngày 31, theo cấp |
 | [Phố kể chuyện · Hàng xóm](#favor) | 50 | 6.250 XP · ¥600 | Ba lượt hội thoại, mở theo cấp |
 | [Phố kể chuyện · Hôm nay](#daily) | 30 | 2.400 XP · ¥180 | 3 việc mỗi ngày, chu kỳ 10 ngày |
@@ -24,6 +26,84 @@ Tiền hiển thị theo đơn vị tệ trong game. Bảng chỉ cộng thưở
 
 Phạm vi gồm các nhiệm vụ có tiến độ riêng ở bảng Dodo và điện thoại. Các buổi luyện lại trong Sách đỏ, hoạt động tự do và bản thử nghiệm 2.5D nằm ngoài tổng này.
 
+### Phố tự do
+
+Trên bản đồ, chọn **Phố tự do** hoặc nhấn **J**. Có thể nhận ba chuyến cùng lúc, đi chơi ở chỗ khác rồi quay lại, kể cả sau khi sang ngày mới. Những hoạt động này mở từ ngày đầu và nằm ngoài 227 mục cố định.
+
+- **Bếp sẻ chia** · Nghe khách đặt món, xử lý thay đổi, đóng gói rồi giao. Trời mưa cần túi chống nước, buổi tối cần túi giữ nhiệt.
+- **Bưu cục bí mật** · Ghép lời khai với màu sắc, vị trí và món đồ. Từ manh mối bằng tiếng Trung, tìm mã tủ rồi báo tin cho chủ đồ.
+- **Vườn ánh sáng** · Tính giờ vào cửa, số vé còn bán được và tiền vé. Thông báo giờ đón khách bằng tiếng Trung.
+- **Góp sức cho phố** cho 2 sao và 5 điểm thân thiết. **Nhận việc riêng** đổi điểm giao, trả nhiều tiền hơn và cho 1 sao cùng 2 điểm thân thiết. Tích 2, 6 rồi 12 sao để thay đổi diện mạo quảng trường, hiệu sách hoặc công viên.
+- **Bưu thiếp** · Mỗi ngày có một câu đố, một nơi để tìm và một lượt nhận thưởng. Bộ sưu tập gồm 10 mẫu. **Vườn nhỏ** có 6 vị trí trồng bạc hà, dâu tây hoặc hướng dương. Tưới cây hoặc gặp mưa rút ngắn một ngày, hai cách không cộng dồn.
+- **Đi bộ** · Chạm dấu ✦ gần một cửa tiệm để ghé quầy nhỏ. Chọn **Bản đồ** để xem các địa điểm và dẫn đường khi cần.
+
+Cấp nhân vật tăng theo XP từ nhiều hoạt động. Từ cấp 50, mỗi 700 XP mở thêm một cấp. Ba nhóm chuyến có độ khó riêng, điều chỉnh theo cấp và kết quả của từng nhóm. Nhật ký mỗi nhóm ghi đủ sáu chuyến khác nhau trước khi lặp lại. Sổ ghi chép lưu các manh mối trong chuyến. Nếu tắt tiếng, câu nghe cũng hiện bằng chữ.
+
+**Hành trình nghề nghiệp** vẫn có 50 bài theo thứ tự. Từ bài 10, mỗi bài có thêm một cuộc gọi, riêng các mốc chia hết cho 5 có hai cuộc gọi. Số liệu thay đổi theo ngày trong game. Các bảng đáp án bên dưới mô tả phần cố định. Để kiểm tra phần phát sinh, chạy `node --test scripts/open-city.test.cjs scripts/dodo-farm.test.cjs scripts/missions50.test.cjs`.
+
+### Nông trại ven hồ
+
+Mở **Phố tự do** (J) → **Nông trại ven hồ** → **Dẫn đường đến nông trại** hoặc chạm biển **农场** cạnh công viên. Trong trại, chọn địa điểm trên **Sơ đồ** (M) để đánh dấu. Dùng cần điều khiển, phím mũi tên hoặc WASD để di chuyển. Đến gần rồi chạm vào địa điểm hoặc bấm E.
+
+#### Mua giống và kiếm tiền
+
+- **Mua giống** đánh dấu quầy ở ngôi nhà mái đỏ. Đến quầy và chọn **Rau & lúa** hoặc **Giống mới**. Mỗi lần mua 1 hoặc 9 hạt cùng loại. Hạt đã mua nằm trong túi.
+- **Con giống** chỉ mua được bằng tiền kiếm được còn lại sau các khoản chi, trong giới hạn chi tiêu của ví. Tiền khởi đầu không tính vào khoản này. Có thể bán nông sản, làm nhiệm vụ, nhận tiền thưởng hoặc đi làm. Ngày 1, hái táo ở **Vườn quả**, mở **Kho** rồi giao đúng đơn để kiếm ¥19, đủ mua hai gà con giá ¥14.
+- Quầy còn bán hai cá giống giá ¥8, một bê giá ¥28 và một heo con giá ¥22. Quầy giữ hộ đến khi bạn đến đúng chuồng hoặc ao và đưa con giống vào nuôi. Thu cá xong cần mua giống cho lứa mới.
+- Mỗi ngày được hái một giỏ gồm hai quả táo (苹果) hoặc cam (橙子). Đến quầy trong trại và mở **Kho** để bán lẻ hoặc giao đúng một món khách đặt bằng tiếng Trung, nhận thêm ¥15 và 30 XP mỗi ngày.
+
+#### Bán ở siêu thị
+
+Chọn **Ra phố → Bản đồ → Siêu thị · Bán nông sản**. Đến cửa siêu thị và bấm **Bán nông sản**. Quầy thu mua mở từ cấp 1 cho người đã có nông trại. Khi đã mở khóa mua sắm, bạn cũng có thể bán trong siêu thị lúc rảnh. Chọn tên tiếng Trung để nghe. Bấm **Bán 1** hoặc bán toàn bộ số lượng của một loại. Hai nơi dùng chung kho. Siêu thị trả thêm ¥1 mỗi sản phẩm so với giá bán lẻ ở trại. Mỗi giao dịch mất 5 phút trong game.
+
+| Cây trồng | Giá hạt | Số ngày có nước | Giá tại trại | Giá siêu thị |
+| --- | ---: | ---: | ---: | ---: |
+| Cà rốt 胡萝卜 | ¥2 | 1 | ¥5 | ¥6 |
+| Ngô 玉米 | ¥3 | 2 | ¥9 | ¥10 |
+| Cà chua 西红柿 | ¥5 | 3 | ¥14 | ¥15 |
+| Lúa 水稻 (thu gạo 大米) | ¥4 | 2 | ¥10 | ¥11 |
+| Dâu tây 草莓 | ¥5 | 2 | ¥12 | ¥13 |
+| Bí đỏ 南瓜 | ¥7 | 3 | ¥17 | ¥18 |
+| Cà tím 茄子 | ¥4 | 2 | ¥10 | ¥11 |
+| Dưa hấu 西瓜 | ¥9 | 4 | ¥23 | ¥24 |
+
+Siêu thị còn mua trứng gà (鸡蛋) ¥8/quả, sữa bò (牛奶) ¥10/chai, cá (鱼) ¥14/con, nấm (蘑菇) ¥12/cây, táo và cam ¥5/quả.
+
+#### Từng ô đất và từng đàn vật nuôi
+
+- Có 8 luống, mỗi luống gồm 9 ô, tổng cộng 72 ô. **Một hạt chỉ trồng một cây trong ô đã chọn.** Có thể trồng các loại khác nhau cạnh nhau. Chọn từng ô để gieo, tưới hoặc thu hoạch. Cây trong bản lưu cũ chuyển vào ô giữa của luống tương ứng.
+- Số giờ trên cây tính theo đồng hồ trong game và làm tròn lên. Chọn từng ô để xem số giờ, phút còn lại. Thời gian dự kiến tính đến 06:30 của ngày thu hoạch nếu tưới đủ nước. Dấu **!** báo đất khô, dấu **✓** trên cây báo đã chín. Mưa tự tưới. Cây không lớn vào ngày khô. Mỗi ô chín cho 1 sản phẩm và 5 XP. Lúa cho gạo (大米).
+- Cho ăn mỗi ngày. Sau hai bữa vào hai ngày khác nhau, hôm sau có thể nhặt trứng, vắt sữa, lấy nấm heo tìm được hoặc thu cá. Mỗi lần thu được 2 sản phẩm và 15 XP. Gà, bò và heo trưởng thành cần một bữa cho đợt tiếp theo.
+- Cây héo khi khô, vật nuôi đói khi thiếu thức ăn. Sau 2 ngày thiếu chăm sóc, hãy cứu ngay trước khi ngủ. **Sau 3 ngày liên tiếp**, cây hoặc vật nuôi sẽ chết, kể cả khi đã có thể thu hoạch. Chọn **Dọn cây chết**, **Dọn chuồng** hoặc **Dọn ao** rồi dùng giống mới. Chỉ tính ngày trong game. Tắt game không làm trôi ngày.
+
+**Đơn giỏ** có 8 danh sách từ 2 đến 5 loại hàng. Chọn **Đơn giỏ** ở quầy để giao trọn giỏ, mỗi ngày tối đa một giỏ ngoài đơn lẻ. Xem [mặt hàng và phần thưởng](dodo-noi-dung-game.md#nong-trai).
+
+#### Tìm trộm ở nông trại
+
+Khi thức dậy, bạn có thể phát hiện trại bị trộm nếu đạt một trong ba mốc dưới đây. Mỗi cây còn sống trên ruộng và mỗi sản phẩm từ 8 loại cây trồng trong kho được tính một đơn vị. Trái cây hái miễn phí ở vườn không tính vào mốc này.
+
+- Có từ 18 đơn vị cây trồng.
+- Có từ 9 đơn vị cây trồng và đang nuôi ở ít nhất 2 khu.
+- Đang nuôi ở cả 4 khu gồm chuồng gà, ao cá, chuồng bò và chuồng heo.
+
+Kẻ trộm lấy tối đa 2 món cùng loại trong kho và vật nuôi ở một khu. Nếu kho trống, hắn có thể hái một cây chín. Khi trại chưa có gì để lấy, vụ trộm chưa xảy ra.
+
+1. Vào trại, chọn **Tìm trộm** để xem danh sách đồ mất. Đến quầy giống, bấm **E** hoặc chạm vào quầy rồi chọn **Xem dấu giày**.
+2. Nghe câu tiếng Trung hoặc đọc gợi ý. Đi tìm dấu vết thứ hai và chọn **Tìm quanh đây**. Nếu khó tìm, bấm **Gợi ý · Đánh dấu trên bản đồ**.
+3. Tìm người quàng khăn đỏ rồi chọn **Bắt trộm và lấy lại đồ**. Nông sản về kho, vật nuôi trở về đúng chuồng hoặc ao. Nếu ô đất đã bị hái, bạn có thể trồng lại ngay cả khi đang đi tìm.
+
+Manh mối được lưu qua ngày. Vật nuôi bị bắt không bị tính thêm ngày đói, nhưng bạn vẫn cần chăm phần trại còn lại. Không có vụ mới khi đang tìm trộm. Sau khi lấy lại đồ, sớm nhất 7 đêm sau mới có thể xảy ra vụ tiếp theo.
+
+#### Ba nhiệm vụ nông trại của Dodo
+
+Xem ở **Nhiệm vụ** ngay trong trại hoặc **Dodo → Hằng ngày**. Trò chơi tự ghi tiến độ khi bạn bắt đầu. Có thể làm qua nhiều ngày. Gặp Dodo để nhận thưởng một lần, từ hôm sau có thể làm lượt mới.
+
+- **Trồng trọt** · Mua hạt giống, gieo hạt, thu hoạch. Thưởng 75 XP và ¥6.
+- **Đơn mùa vụ** · Mở **Hành trình 50 cấp → Nhiệm vụ trồng trọt** hoặc chọn **Đơn mùa vụ** trong mục Hằng ngày. Mua hạt có dấu ★, gieo, tưới, thu hoạch, rồi đến siêu thị bán đúng loại. Mưa cũng được tính. Loại cây được chọn theo ngày nhận đơn và giữ nguyên đến lúc trả thưởng. Đơn đầu tiên ngày 1 yêu cầu cà rốt. Bán ở trại vẫn có tiền nhưng không hoàn thành bước bán ở siêu thị. Thưởng thêm 110 XP và ¥10.
+- **Chăn nuôi** · Đưa con giống vào nuôi, cho ăn, thu sản phẩm. Thưởng 90 XP và ¥8. Có thể tiếp tục với đàn đang nuôi.
+
+**Ra phố** đưa Tiểu Tuyết về công viên. **Về nhà** dẫn tới cửa nhà để bạn vào ngủ và sang ngày mới.
+
 <a id="kiemtra"></a>
 
 ### Những ngày đầu của Tiểu Tuyết
@@ -32,7 +112,7 @@ Phạm vi gồm các nhiệm vụ có tiến độ riêng ở bảng Dodo và đ
 - **Ngày 2** · Mướp đi lạc. Mở điện thoại → Chuyện phố → Mèo con mất tích. Hỏi bà Lâm, theo dấu chân, nhận ra mèo cam dưới bàn và báo tin cho bà. Mướp tự về với Tiểu Tuyết. Nếu chưa tìm xong, nhiệm vụ vẫn còn vào hôm sau.
 - **Nhiệm vụ 03–06** · Mở tủ lạnh, lập danh sách mì trứng, mua và cất nguyên liệu. Nấu đúng món đã giao, đi dạo phố, làm quen với các cửa hàng rồi đọc tin tuyển dụng.
 - **Sau phỏng vấn 08** · Lịch mới có ca làm từ thứ Hai đến thứ Sáu. Hai lần sai với cùng khách, kể cả hết giờ hoặc xin lỗi sai, khiến khách bỏ đi và trừ tối đa 25 XP. Không có tip cho khách đó. Rời quầy không xóa lần sai.
-- **Thông báo** · Chấm trên nút 50 NV, chuông trên phố, các mục điện thoại và lịch trong ngày cho biết việc có thể làm. Ở nhà, chạm lời nhắc dọn dẹp để đi đến đồ vật, chạm lần nữa để cất.
+- **Thông báo** · Chấm trên nút Hành trình, chuông trên phố, các mục điện thoại và lịch trong ngày cho biết việc có thể làm. Ở nhà, chạm lời nhắc dọn dẹp để đi đến đồ vật, chạm lần nữa để cất.
 
 <a id="giadung"></a>
 
@@ -93,9 +173,9 @@ Bấm tên bài để xem câu tiếng Trung, Pinyin, nghĩa, phương án và g
 | 5 | [21–25](#chang5) | HSK 3 | Điều phối nhân viên | 1.395 XP · ¥305 |
 | 6 | [26–30](#chang6) | HSK 4 | Quản lý C5 | 1.570 XP · ¥345 |
 | 7 | [31–35](#chang7) | HSK 4 | Chủ quán C6 | 1.745 XP · ¥385 |
-| 8 | [36–40](#chang8) | HSK 5 | Đủ điều kiện mở rộng | 1.920 XP · ¥425 |
-| 9 | [41–45](#chang9) | HSK 5 | Hai cửa hàng | 2.095 XP · ¥465 |
-| 10 | [46–50](#chang10) | HSK 6 | Chơi tự do sau cốt truyện | 2.270 XP · ¥505 |
+| 8 | [36–40](#chang8) | HSK 5 | Góp sức cho khu phố | 1.920 XP · ¥425 |
+| 9 | [41–45](#chang9) | HSK 5–6 | Bí mật chuyến hàng đêm | 2.095 XP · ¥465 |
+| 10 | [46–50](#chang10) | HSK 6 | Bữa tiệc bên hồ | 2.270 XP · ¥505 |
 
 <a id="chang1"></a>
 
@@ -183,7 +263,7 @@ Bấm tên bài để xem câu tiếng Trung, Pinyin, nghĩa, phương án và g
 
 <a id="chang8"></a>
 
-### Chặng 8 · 36–40 · Đủ điều kiện mở rộng
+### Chặng 8 · 36–40 · Góp sức cho khu phố
 
 | Số | Nhiệm vụ | HSK | Điểm đến | Nhân vật | Thưởng |
 | --- | --- | --- | --- | --- | --- |
@@ -195,27 +275,27 @@ Bấm tên bài để xem câu tiếng Trung, Pinyin, nghĩa, phương án và g
 
 <a id="chang9"></a>
 
-### Chặng 9 · 41–45 · Hai cửa hàng
+### Chặng 9 · Bí mật chuyến hàng đêm
 
 | Số | Nhiệm vụ | HSK | Điểm đến | Nhân vật | Thưởng |
 | --- | --- | --- | --- | --- | --- |
-| 41 | [Khảo sát thị trường](#nv41) | 5 | Công viên | Tiểu Mẫn | 395 XP · ¥87 |
-| 42 | [Đăng ký thương hiệu](#nv42) | 5 | Ngân hàng | An Na | 395 XP · ¥87 |
-| 43 | [Chọn đối tác](#nv43) | 5 | Quán nước | Thanh Nguyệt | 395 XP · ¥87 |
-| 44 | [Ký hợp đồng](#nv44) | 5 | Mặt bằng | Ông chủ Mã | 395 XP · ¥87 |
-| 45 ★ | [Mở chi nhánh](#nv45) | 6 | Mặt bằng | Tiểu Lan | 515 XP · ¥117 |
+| 41 | [Chiếc chuông bên ao](#nv41) | 5 | Công viên | Tiểu Mẫn | 395 XP · ¥87 |
+| 42 | [Tấm vé không có khách](#nv42) | 5 | Bến xe | Bác Trần | 395 XP · ¥87 |
+| 43 | [Hai kiện cùng người nhận](#nv43) | 5 | Bưu điện | Chú Hà | 395 XP · ¥87 |
+| 44 | [Ổ khóa trong cuốn sổ](#nv44) | 5 | Thư viện | Ông Lưu | 395 XP · ¥87 |
+| 45 ★ | [Người đẩy xe trong mưa](#nv45) | 6 | Công viên | Bà Lâm | 515 XP · ¥117 |
 
 <a id="chang10"></a>
 
-### Chặng 10 · 46–50 · Chơi tự do sau cốt truyện
+### Chặng 10 · Bữa tiệc bên hồ
 
 | Số | Nhiệm vụ | HSK | Điểm đến | Nhân vật | Thưởng |
 | --- | --- | --- | --- | --- | --- |
-| 46 | [Tuyển quản lý](#nv46) | 6 | Mặt bằng | Bác Trần | 430 XP · ¥95 |
-| 47 | [Xử lý khủng hoảng](#nv47) | 6 | Mặt bằng | Chị Phương | 430 XP · ¥95 |
-| 48 | [Dự hội chợ](#nv48) | 6 | Công viên | Ngọc Linh | 430 XP · ¥95 |
-| 49 | [Mở rộng chuỗi](#nv49) | 6 | Ngân hàng | An Na | 430 XP · ¥95 |
-| 50 ★ | [Nhận danh hiệu thành phố](#nv50) | 6 | Công viên | Bà Lâm | 550 XP · ¥125 |
+| 46 | [Giỏ quà của bốn mùa](#nv46) | 6 | Công viên | Tiểu Châu | 430 XP · ¥95 |
+| 47 | [Hai công thức, một lời mời](#nv47) | 6 | Nhà | Bác Ngô | 430 XP · ¥95 |
+| 48 | [Chuyến giao trước giờ tiệc](#nv48) | 6 | Trường học hoặc phòng khám | Khả Khả | 430 XP · ¥95 |
+| 49 | [Đường đèn về phía hồ](#nv49) | 6 | Tiệm hoa | Tiểu Lan | 430 XP · ¥95 |
+| 50 ★ | [Chiếc ghế cạnh bà Lâm](#nv50) | 6 | Công viên | Bà Lâm | 550 XP · ¥125 |
 
 <a id="cauchuyen"></a>
 
@@ -266,14 +346,14 @@ Quay lại gặp Dodo để nhận thưởng khi đủ mục tiêu. Việc chưa
 
 | Nhóm | Nhiệm vụ | Cách hoàn thành | Mục tiêu ngày 1 | Thưởng |
 | --- | --- | --- | --- | --- |
-| Trong nhà | Tìm đồ cho Dodo | Chạm vào ba món đồ này trong nhà để mở thẻ từ. | Đồng hồ báo thức · Bàn chải đánh răng · Tủ lạnh | 80 XP · ¥5 |
+| Trong nhà | Tìm đồ cho Dodo | Chạm vào 3, 5 hoặc 7 món đồ trong nhà để mở thẻ từ. | Đồng hồ báo thức · Bàn chải đánh răng · Tủ lạnh | 80–160 XP · ¥5–9 |
 | Hàng xóm | Lời chào đầu phố | Chạm vào ba người có dấu sao để nghe họ nói. | Bà Lâm · Tiểu Châu · A Kiệt | 100 XP · ¥6 |
 | Dạo phố | Khám phá thành phố | Đến trước cửa ba địa điểm này trên bản đồ. | Siêu thị · Bến xe · Quán cà phê | 120 XP · ¥8 |
 | Hội thoại | Ba lời đáp | Trả lời đúng một câu ở mỗi chủ đề dưới đây. Bạn có thể thử lại. | Rau để ở đâu? · Cho tôi hai ly trà. · Hãy mua táo. | 120 XP · ¥6 |
 | Giỏ quả | Đơn hàng trái cây | Chọn đúng loại và số lượng trong một giỏ luyện tập. Bạn không mất tiền. | Hoàn thành một giỏ gồm 6 loại quả | 140 XP · ¥7 |
 | Ghé tiệm | Nghe lời người bán | Đến từng địa điểm có dấu sao, nghe và chọn đúng từ ở cửa. | Tiệm bánh · Hiệu sách · Tiệm hoa | 160 XP · ¥8 |
 
-**Tổng một lượt sáu nhóm** · 720 XP · ¥40. Danh sách đồ trong nhà xoay vòng 6 bộ. Ghé tiệm xoay vòng 9 bộ. Dạo phố dùng bộ riêng ngày đầu rồi lần lượt dùng 9 bộ địa điểm từ ngày thứ hai.
+**Tổng một lượt sáu nhóm** · 720–800 XP và ¥40–44. Danh sách đồ trong nhà xoay vòng 6 bộ. Ngày 1–2 tìm 3 đồ vật, ngày 3–6 tìm 5, từ ngày 7 tìm 7. Nhiệm vụ đã nhận giữ nguyên yêu cầu. Ghé tiệm xoay vòng 9 bộ. Dạo phố dùng bộ riêng ngày đầu rồi lần lượt dùng 9 bộ địa điểm từ ngày thứ hai.
 
 <a id="pho"></a>
 
@@ -1484,7 +1564,7 @@ Giữ vững bản sắc chất lượng riêng thay vì chạy đua giảm giá
 
 **HSK 5** · Ngân hàng · An Na · 480 XP · ¥109 · [Về chặng 8](#chang8)
 
-Thử thách mốc cấp 40: Tổng kết quý kinh doanh đạt biên lợi nhuận mục tiêu để đủ điều kiện mở rộng.
+Bán ba đơn, kiểm tra tiền lãi và nhận lời giúp hội làm vườn chuẩn bị ngày hội bên hồ.
 
 **1. Đọc báo cáo tài chính quý đầu tiên**
 
@@ -1503,241 +1583,329 @@ Thử thách mốc cấp 40: Tổng kết quý kinh doanh đạt biên lợi nhu
 
 <a id="nv41"></a>
 
-### 41 · Khảo sát thị trường
+### 41 · Chiếc chuông bên ao
 
 **HSK 5** · Công viên · Tiểu Mẫn · 395 XP · ¥87 · [Về chặng 9](#chang9)
 
-Khảo sát cư dân quanh công viên để chọn vị trí mở cửa hàng thứ hai.
+Tiểu Mẫn nghe tiếng chuông lúc trời nổi gió. Chiếc xe chở hạt giống của cả phố đã biến mất. Vào nông trại tìm dấu vết bên ao cá.
 
-**1. Rút ra kết luận từ phiếu khảo sát**
+**1. Gặp người giao nhiệm vụ · Tiểu Mẫn**
 
-- 超过七成受访者希望公园附近有安静的茶饮空间。 · chāo guò qī chéng shòu fǎng zhě xī wàng gōng yuán fù jìn yǒu ān jìng de chá yǐn kōng jiān。
-- Hơn 70% người được hỏi mong gần công viên có không gian trà yên tĩnh.
-- **Đáp án đúng** · Hơn 70% muốn quán trà yên tĩnh gần công viên
-- Hai lựa chọn còn lại · Khách chỉ muốn quán mở lúc nửa đêm · Không ai uống trà quanh công viên
-- Gợi ý · 超过七成 = hơn 70% (7 phần 10).
+**2. Vào nông trại · Nhặt chuông · Công viên** — Đến ao cá nhặt chuông.
 
-**2. Hỏi ý kiến cư dân về mức giá mong muốn**
+**3. Phân biệt điều tận mắt thấy với lời đồn · Công viên**
 
-- 您平时在公园散步后会买饮料吗？ · nín píng shí zài gōng yuán sàn bù hòu huì mǎi yǐn liào ma？
-- Bình thường đi dạo công viên xong bạn có mua đồ uống không?
-- **Ghép đúng** · 请问 / 您 / 最看重 / 饮品的 / 哪些特点
-- Gợi ý · 请问您最看重饮品的哪些特点 = Xin hỏi bạn coi trọng đặc điểm nào nhất của đồ uống?
+- 我只听见车铃响，并没亲眼看见谁把车推走了。 · wǒ zhī tīng jiàn chē líng xiǎng， bìng méi qīn yǎn kàn jiàn shuí bǎ chē tuī zǒu le。
+- Tớ chỉ nghe tiếng chuông xe, không tận mắt thấy ai đẩy xe đi.
+- **Đáp án** · Chưa thể xác định ai đẩy xe
+- Gợi ý · 亲眼 là tận mắt chứng kiến.
+
+**4. Nhờ giữ lại sợi dây buộc chuông · Công viên**
+
+- 这根绳子上为什么打了三个结？ · zhè gēn shéng zi shàng wèi shén me dǎ le sān gè jié？
+- Vì sao sợi dây này có ba nút thắt?
+- **Ghép đúng** · 先把 / 这根绳子 / 收好 / 等找到车主 / 再问清楚
+- Gợi ý · 先…再… diễn tả hai hành động theo thứ tự.
+
+**5. Cuộc gọi 1 · Công viên** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
 
 <a id="nv42"></a>
 
-### 42 · Đăng ký thương hiệu
+### 42 · Tấm vé không có khách
 
-**HSK 5** · Ngân hàng · An Na · 395 XP · ¥87 · [Về chặng 9](#chang9)
+**HSK 5** · Bến xe · Bác Trần · 395 XP · ¥87 · [Về chặng 9](#chang9)
 
-Hoàn tất thủ tục đăng ký tên thương hiệu và bộ nhận diện quán DoDo.
+Bác Trần nhặt được một vé gửi hàng kẹp trong lịch xe. Mực đã nhòe, chỉ còn đọc được lời nhắn của tài xế.
 
-**1. Hiểu mục đích của việc đăng ký nhãn hiệu**
+**1. Gặp người giao nhiệm vụ · Bác Trần**
 
-- 完成商标注册后，品牌名称和标识将受到法律保护。 · wán chéng shāng biāo zhù cè hòu， pǐn pái míng chēng hé biāo shí jiāng shòu dào fǎ lǜ bǎo hù。
-- Sau khi đăng ký nhãn hiệu, tên thương hiệu và biểu trưng sẽ được pháp luật bảo hộ.
-- **Đáp án đúng** · Tên và logo thương hiệu được pháp luật bảo hộ
-- Hai lựa chọn còn lại · Được miễn toàn bộ tiền thuê nhà · Không cần đóng thuế kinh doanh
-- Gợi ý · 商标注册 = đăng ký nhãn hiệu.
+**2. Xác định bến nhận hàng · Bến xe**
 
-**2. Xác nhận đã nộp đủ hồ sơ đăng ký**
+- 乘客在二号站台上车，寄存的货物却得去一号站台领取。 · chéng kè zài èr hào zhàn tái shàng chē， jì cún de huò wù què dé qù yī hào zhàn tái lǐng qǔ。
+- Khách lên xe ở sân số hai, còn hàng ký gửi phải nhận ở sân số một.
+- **Đáp án** · Bến 1
+- Gợi ý · 却 báo hiệu sự khác biệt giữa hai vế.
 
-- 品牌标识和申请材料都带齐了吗？ · pǐn pái biāo shí hé shēn qǐng cái liào dōu dài qí le ma？
-- Logo thương hiệu và hồ sơ đăng ký mang đủ hết chưa?
-- **Ghép đúng** · 商标 / 注册 / 材料 / 已经 / 提交完毕
-- Gợi ý · 商标注册材料已经提交完毕 = Hồ sơ đăng ký nhãn hiệu đã được nộp hoàn tất.
+**3. Xin xem sổ nhận hàng · Bến xe**
+
+- 您能证明这张票属于那批货吗？ · nín néng zhèng míng zhè zhāng piào shǔ yú nà pī huò ma？
+- Cháu có thể chứng minh tấm vé này thuộc lô hàng đó không?
+- **Ghép đúng** · 能否 / 让我 / 核对一下 / 当天的 / 签收记录
+- Gợi ý · 核对 là đối chiếu, 签收记录 là sổ ký nhận.
+
+**4. Lần theo vé gửi hàng tới bưu điện · Bưu điện**
+
+- 请按顺序完成。 · qǐng àn shùn xù wán chéng。
+- Sắp xếp các thao tác theo thứ tự.
+- **Ghép đúng** · 出示车票 / 核对日期 / 查找签名 / 抄下地址
+- Gợi ý · Lần theo vé gửi hàng tới bưu điện
+
+**5. Cuộc gọi 1 · Bưu điện** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
 
 <a id="nv43"></a>
 
-### 43 · Chọn đối tác
+### 43 · Hai kiện cùng người nhận
 
-**HSK 5** · Quán nước · Thanh Nguyệt · 395 XP · ¥87 · [Về chặng 9](#chang9)
+**HSK 5** · Bưu điện · Chú Hà · 395 XP · ¥87 · [Về chặng 9](#chang9)
 
-Lựa chọn đối tác cung ứng trà hữu cơ và bánh tươi đồng hành cho hai cửa hàng.
+Chú Hà tìm thấy hai phiếu mang tên bà Lâm. Chỉ một kiện có dấu hình chiếc lá của trại.
 
-**1. Đánh giá tiêu chí chọn đối tác cung ứng**
+**1. Gặp người giao nhiệm vụ · Chú Hà**
 
-- 供应商必须提供质检报告，并保证旺季不断货。 · gōng yìng shāng bì xū tí gōng zhì jiǎn bào gào， bìng bǎo zhèng wàng jì bú duàn huò。
-- Nhà cung ứng phải cung cấp giấy kiểm định chất lượng và đảm bảo mùa cao điểm không đứt hàng.
-- **Đáp án đúng** · Có kiểm định chất lượng và không đứt hàng mùa cao điểm
-- Hai lựa chọn còn lại · Chỉ cần giao giá rẻ nhất · Chỉ giao vào ngày mưa
-- Gợi ý · 不断货 = không bị đứt hàng.
+**2. Nhận ra kiện hạt giống · Bưu điện**
 
-**2. Đề xuất thử nghiệm giao hàng trong một tháng**
+- 六号箱装的是灯笼，八号箱才盖着叶子形的印章。 · liù hào xiāng zhuāng de shì dēng long， bā hào xiāng cái gài zhe yè zi xíng de yìn zhāng。
+- Thùng số sáu đựng đèn lồng, chỉ thùng số tám có dấu hình lá.
+- **Đáp án** · Thùng số 8
+- Gợi ý · 才 nhấn mạnh đúng thùng mang con dấu.
 
-- 我们非常期待与贵店合作。 · wǒ men fēi cháng qī dài yǔ guì diàn hé zuò。
-- Chúng tôi rất mong được hợp tác với quý tiệm.
-- **Ghép đúng** · 我们可以 / 先 / 试合作 / 一个月 / 看看
-- Gợi ý · 我们可以先试合作一个月看看 = Chúng ta có thể hợp tác thử một tháng xem sao.
+**3. Nhờ chú Hà giữ lại nhãn gốc · Bưu điện**
+
+- 这张标签还能派上用场吗？ · zhè zhāng biāo qiān hái néng pài shàng yòng chǎng ma？
+- Nhãn này còn dùng được không?
+- **Ghép đúng** · 请 / 保留原件 / 以便 / 查明 / 货物的去向
+- Gợi ý · 以便 có nghĩa là để tiện cho việc gì.
+
+**4. Chép lại con dấu ở thư viện · Thư viện**
+
+- 请按顺序完成。 · qǐng àn shùn xù wán chéng。
+- Sắp xếp các thao tác theo thứ tự.
+- **Ghép đúng** · 铺上薄纸 / 用铅笔轻擦 / 揭下薄纸 / 比对图案
+- Gợi ý · Chép lại con dấu ở thư viện
+
+**5. Cuộc gọi 1 · Thư viện** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
 
 <a id="nv44"></a>
 
-### 44 · Ký hợp đồng
+### 44 · Ổ khóa trong cuốn sổ
 
-**HSK 5** · Mặt bằng · Ông chủ Mã · 395 XP · ¥87 · [Về chặng 9](#chang9)
+**HSK 5** · Thư viện · Ông Lưu · 395 XP · ¥87 · [Về chặng 9](#chang9)
 
-Rà soát kỹ quyền lợi, trách nhiệm và điều khoản chấm dứt hợp đồng trước khi đặt bút ký.
+Ông Lưu giữ một hộp thiếc của hội làm vườn. Ghép ba con số đã ghi trong sổ manh mối để mở hộp.
 
-**1. Kiểm tra điều khoản quan trọng trong hợp đồng**
+**1. Gặp người giao nhiệm vụ · Ông Lưu**
 
-- 双方须明确违约责任、保密义务以及收益分配比例。 · shuāng fāng xū míng què wéi yuē zé rèn 、 bǎo mì yì wù yǐ jí shōu yì fēn pèi bǐ lì。
-- Hai bên cần nêu rõ trách nhiệm vi phạm, nghĩa vụ bảo mật và tỷ lệ chia lợi nhuận.
-- **Đáp án đúng** · Rõ ràng về vi phạm, bảo mật và chia lợi nhuận
-- Hai lựa chọn còn lại · Chỉ cần thỏa thuận miệng không cần giấy tờ · Bỏ qua phần trách nhiệm hai bên
-- Gợi ý · 违约责任 = trách nhiệm vi phạm hợp đồng.
+**2. Đọc quy tắc ghi mã · Thư viện**
 
-**2. Chốt ký kết hợp đồng hợp tác chính thức**
+- 先数绳结，再看站台，最后填箱号。 · xiān shù shéng jié， zài kàn zhàn tái， zuì hòu tián xiāng hào。
+- Đếm nút thắt trước, xem số bến sau, cuối cùng điền số thùng.
+- **Đáp án** · Nút thắt → bến → thùng
+- Gợi ý · 最后 là bước cuối cùng.
 
-- 所有条款双方都核对无误了。 · suǒ yǒu tiáo kuǎn shuāng fāng dōu hé duì wú wù le。
-- Tất cả điều khoản hai bên đều đã đối chiếu chính xác.
-- **Ghép đúng** · 祝我们 / 合作愉快 / 共创 / 双赢
-- Gợi ý · 祝我们合作愉快，共创双赢 = Chúc chúng ta hợp tác vui vẻ, cùng tạo thành công đôi bên.
+**3. Nhập mã ba chữ số để mở hộp · Thư viện**
+
+- 绳结、站台、箱号。 · shéng jié 、 zhàn tái 、 xiāng hào。
+- Nút thắt, bến, số thùng.
+- **Đáp án** · 318
+- Gợi ý · Xem lại ba dấu vết trong sổ. Viết liền các chữ số.
+
+**4. Giải thích vì sao cần xem bản đồ cũ · Thư viện**
+
+- 箱底压着一张泛黄的地图。 · xiāng dǐ yā zhe yì zhāng fàn huáng de dì tú。
+- Dưới đáy hộp có một tấm bản đồ đã ngả vàng.
+- **Ghép đúng** · 或许 / 这张旧地图 / 能帮我们 / 找到 / 避雨的地方
+- Gợi ý · 或许 là có lẽ. 避雨 là trú mưa.
+
+**5. Cuộc gọi 1 · Thư viện** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
 
 <a id="nv45"></a>
 
-### 45 · Mở chi nhánh ★
+### 45 · Người đẩy xe trong mưa ★
 
-**HSK 6** · Mặt bằng · Tiểu Lan · 515 XP · ¥117 · [Về chặng 9](#chang9)
+**HSK 6** · Công viên · Bà Lâm · 515 XP · ¥117 · [Về chặng 9](#chang9)
 
-Thử thách mốc cấp 45: Khai trương cửa hàng thứ hai và chính thức vận hành mô hình hai cửa hàng!
+Bản đồ đánh dấu mái che trong vườn quả. Tìm lại xe, đối chiếu niêm phong rồi nghe bà Lâm kể vì sao bà ra ngoài giữa đêm.
 
-**1. Phân biệt doanh thu từng cửa hàng**
+**1. Gặp người giao nhiệm vụ · Bà Lâm**
 
-- 总店与分店独立核算，便于精准分析各自的客单价。 · zǒng diàn yǔ fēn diàn dú lì hé suàn， biàn yú jīng zhǔn fēn xī gè zì de kè dān jià。
-- Cửa hàng chính và chi nhánh hạch toán riêng để phân tích chính xác giá trị đơn từng nơi.
-- **Đáp án đúng** · Hạch toán tách biệt từng quán để theo dõi hiệu quả
-- Hai lựa chọn còn lại · Gộp chung không cần biết quán nào lãi · Chỉ tính doanh thu quán mới
-- Gợi ý · 独立核算 = hạch toán độc lập.
+**2. Vào nông trại · Tìm lại xe hàng · Công viên** — Vào vườn quả tìm xe.
 
-**2. Tuyên bố khai trương chi nhánh thứ hai**
+**3. Tìm lý do xe bị chuyển đi · Công viên**
 
-- 分店今天正式剪彩开业啦！ · fēn diàn jīn tiān zhèng shì jiǎn cǎi kāi yè lā！
-- Chi nhánh hôm nay chính thức cắt băng khai trương rồi!
-- **Ghép đúng** · 欢迎 / 光临 / 多多茶馆 / 第二家 / 分店
-- Gợi ý · 欢迎光临多多茶馆第二家分店 = Chào mừng đến với chi nhánh thứ hai của Tiệm trà DoDo!
+- 眼看湖水就要漫过小路，我只好把车推到果园的棚子里。 · yǎn kàn hú shuǐ jiù yào màn guò xiǎo lù， wǒ zhǐ hǎo bǎ chē tuī dào guǒ yuán de péng zǐ lǐ。
+- Thấy nước hồ sắp tràn qua đường, bà đành đẩy xe vào mái che trong vườn quả.
+- **Đáp án** · Bà chuyển xe để cứu hạt giống
+- Gợi ý · 只好 nghĩa là đành phải làm vậy.
+
+**4. Đính chính tin đồn với hàng xóm · Công viên**
+
+- 大家还以为种子被偷了呢！ · dà jiā hái yǐ wéi zhǒng zi bèi tōu le ne！
+- Mọi người vẫn tưởng hạt giống bị trộm!
+- **Ghép đúng** · 多亏 / 林奶奶 / 及时转移了 / 种子 / 我们才 / 保住了收成
+- Gợi ý · 多亏…才… diễn tả nhờ có ai đó mới đạt được kết quả.
+
+**5. Cuộc gọi 1 · Công viên** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
+
+**6. Cuộc gọi 2 · Công viên** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
 
 <a id="nv46"></a>
 
-### 46 · Tuyển quản lý
+### 46 · Giỏ quà của bốn mùa
 
-**HSK 6** · Mặt bằng · Bác Trần · 430 XP · ¥95 · [Về chặng 10](#chang10)
+**HSK 6** · Công viên · Tiểu Châu · 430 XP · ¥95 · [Về chặng 10](#chang10)
 
-Đào tạo và trao quyền cho quản lý chi nhánh để bạn tập trung chiến lược dài hạn.
+Cả phố muốn cảm ơn bà Lâm. Gom hai cà rốt, hai bắp ngô, một táo và một cam trong kho trại, rồi đóng giỏ tại quầy.
 
-**1. Xác định năng lực cốt lõi của quản lý chi nhánh**
+**1. Gặp người giao nhiệm vụ · Tiểu Châu**
 
-- 优秀的分店经理既要统筹日常运营，又要具备危机预判意识。 · yōu xiù de fēn diàn jīng lǐ jì yào tǒng chóu rì cháng yùn yíng， yòu yào jù bèi wēi jī yù pàn yì shí。
-- Quản lý chi nhánh giỏi vừa điều phối vận hành hằng ngày vừa có tư duy dự báo rủi ro.
-- **Đáp án đúng** · Vừa vận hành tốt vừa biết dự báo rủi ro
-- Hai lựa chọn còn lại · Chỉ cần biết pha một loại trà · Không cần báo cáo định kỳ
-- Gợi ý · 统筹 = điều phối tổng thể, 预判 = dự báo trước.
+**2. Vào nông trại · Đóng giỏ tặng bà · Công viên** — Đem 2 cà rốt, 2 ngô, 1 táo và 1 cam đến quầy đóng giỏ.
 
-**2. Trao quyền quản lý chi nhánh cho cộng sự tin cậy**
+**3. Kiểm tra phần rau còn thiếu · Công viên**
 
-- 谢谢老板信任，我一定不负所托。 · xiè xie lǎo bǎn xìn rèn， wǒ yí dìng bú fù suǒ tuō。
-- Cảm ơn chị chủ tin tưởng, em nhất định không phụ kỳ vọng.
-- **Ghép đúng** · 从今天起 / 分店的 / 日常运营 / 交给你了
-- Gợi ý · 从今天起，分店的日常运营交给你了 = Từ hôm nay, việc vận hành hằng ngày của chi nhánh giao cho bạn.
+- 清单上的水果已经凑齐，蔬菜还差两根胡萝卜。 · qīng dān shàng de shuǐ guǒ yǐ jīng còu qí， shū cài hái chà liǎng gēn hú luó bo。
+- Trái cây đã đủ, rau còn thiếu hai củ cà rốt.
+- **Đáp án** · Bổ sung hai cà rốt
+- Gợi ý · 还差 là vẫn còn thiếu.
+
+**4. Ghi tên người góp quà · Công viên**
+
+- 这么多礼物，该署谁的名字？ · zhè me duō lǐ wù， gāi shǔ shuí de míng zì？
+- Bao nhiêu quà thế này, nên ghi tên ai?
+- **Ghép đúng** · 这份礼物 / 凝聚了 / 大家的心意 / 就写 / 全体邻居吧
+- Gợi ý · 凝聚了大家的心意 là chứa đựng tấm lòng của mọi người.
+
+**5. Cuộc gọi 1 · Công viên** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
 
 <a id="nv47"></a>
 
-### 47 · Xử lý khủng hoảng
+### 47 · Hai công thức, một lời mời
 
-**HSK 6** · Mặt bằng · Chị Phương · 430 XP · ¥95 · [Về chặng 10](#chang10)
+**HSK 6** · Nhà · Bác Ngô · 430 XP · ¥95 · [Về chặng 10](#chang10)
 
-Bình tĩnh xử lý tin đồn thất thiệt về nguyên liệu bằng sự minh bạch và kiểm định rõ ràng.
+Bác Ngô nhờ bạn nấu một món ở nhà. Bánh trứng ngô dành cho trường học. Bánh mì nướng trứng phô mai dành cho ca trực phòng khám.
 
-**1. Chọn bước ứng phó khủng hoảng truyền thông chuẩn mực**
+**1. Gặp người giao nhiệm vụ · Bác Ngô**
 
-- 第一时间公布检测报告并开放透明厨房，用事实消除公众疑虑。 · dì yī shí jiān gōng bù jiǎn cè bào gào bìng kāi fàng tòu míng chú fáng， yòng shì shí xiāo chú gōng zhòng yí lǜ。
-- Công bố báo cáo kiểm định ngay lập tức và mở khu pha chế minh bạch để xóa tan nghi ngờ bằng sự thật.
-- **Đáp án đúng** · Công khai kiểm định & khu pha chế minh bạch ngay lập tức
-- Hai lựa chọn còn lại · Đóng tài khoản và chờ dư luận quên · Đổ lỗi cho khách hàng
-- Gợi ý · 消除疑虑 = xóa tan nghi ngờ.
+**2. Tách đơn của hai nhóm khách · Nhà**
 
-**2. Gửi thông cáo minh bạch tới toàn thể khách hàng**
+- 学校订的是玉米鸡蛋饼，诊所值夜班的同事想吃奶酪鸡蛋吐司。 · xué jiào dìng de shì yù mǐ jī dàn bǐng， zhěn suǒ zhí yè bān de tóng shì xiǎng chī nǎi lào jī dàn tǔ sī。
+- Trường đặt bánh trứng ngô, người trực đêm ở phòng khám muốn bánh mì trứng phô mai.
+- **Đáp án** · Bánh trứng ngô đến trường
+- Gợi ý · 值夜班 là trực đêm.
 
-- 顾客都在询问原料是否安全。 · gù kè dōu zài xún wèn yuán liào shì fǒu ān quán。
-- Khách hàng đang hỏi liệu nguyên liệu có an toàn không.
-- **Ghép đúng** · 我们 / 郑重承诺 / 所有原料 / 均可溯源
-- Gợi ý · 我们郑重承诺，所有原料均可溯源 = Chúng tôi trịnh trọng cam kết toàn bộ nguyên liệu đều truy xuất được.
+**3. Nhờ bác Ngô lo phần còn lại · Nhà**
+
+- 你只能做一道，另一道怎么办？ · nǐ zhǐ néng zuò yí dào， lìng yí dào zěn me bàn？
+- Cháu chỉ làm được một món, còn món kia thì sao?
+- **Ghép đúng** · 剩下的 / 那一份 / 就麻烦您 / 帮忙 / 准备了
+- Gợi ý · 麻烦您 là lời nhờ giúp lịch sự.
+
+**4. Nấu một trong hai món để chọn nơi giao · Nhà**
+
+**5. Cuộc gọi 1 · Nhà** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
 
 <a id="nv48"></a>
 
-### 48 · Dự hội chợ
+### 48 · Chuyến giao trước giờ tiệc
 
-**HSK 6** · Công viên · Ngọc Linh · 430 XP · ¥95 · [Về chặng 10](#chang10)
+**HSK 6** · Trường học hoặc phòng khám · Khả Khả · 430 XP · ¥95 · [Về chặng 10](#chang10)
 
-Đại diện thương hiệu DoDo tham dự hội chợ ẩm thực và văn hóa lớn nhất thành phố.
+Khả Khả cùng bạn mang món vừa nấu đến người nhận. Đổi hộp bánh lấy một lá thư gửi bà Lâm.
 
-**1. Hiểu nội dung lời mời từ ban tổ chức hội chợ**
+**1. Gặp người giao nhiệm vụ · Khả Khả**
 
-- 组委会诚邀贵品牌在主舞台分享社区茶饮的创业故事。 · zǔ wěi huì chéng yāo guì pǐn pái zài zhǔ wǔ tái fēn xiǎng shè qū chá yǐn de chuàng yè gù shì。
-- Ban tổ chức trân trọng mời thương hiệu chia sẻ câu chuyện khởi nghiệp trà cộng đồng trên sân khấu chính.
-- **Đáp án đúng** · Mời chia sẻ hành trình khởi nghiệp trên sân khấu chính
-- Hai lựa chọn còn lại · Mời đến dọn dẹp gian hàng · Chỉ gửi tờ rơi không cần thuyết trình
-- Gợi ý · 诚邀 = trân trọng kính mời.
+**2. Giao hộp bánh và nhận thư gửi bà Lâm · Trường học hoặc phòng khám**
 
-**2. Giới thiệu triết lý thương hiệu trước khán giả hội chợ**
+**3. Giữ kín tên người viết thư · Trường học hoặc phòng khám**
 
-- 请问多多品牌最打动人心的是什么？ · qǐng wèn duō duō pǐn pái zuì dǎ dòng rén xīn de shì shén me？
-- Xin hỏi điều lay động lòng người nhất ở thương hiệu DoDo là gì?
-- **Ghép đúng** · 我们 / 始终 / 以诚待客 / 用心 / 做好每杯茶
-- Gợi ý · 我们始终以诚待客，用心做好每杯茶 = Chúng tôi luôn đãi khách bằng sự chân thành, tận tâm làm tốt từng ly trà.
+Nếu giao bánh mì trứng phô mai đến phòng khám, bạn nghe lời nhắn riêng của ca trực đêm. “这封信是夜班同事一起写的。请亲手交给林奶奶，先别透露我们的名字。” Cả ca cùng viết thư, nhờ bạn trao tận tay bà và giữ kín tên. Nếu giao bánh trứng ngô, các bạn nhỏ ở trường nhắn như sau.
+
+- 请把信亲手交给林奶奶，暂时别透露是谁写的。 · qǐng bǎ xìn qīn shǒu jiāo gěi lín nǎi nai， zàn shí bié tòu lù shì shuí xiě de。
+- Hãy trao tận tay bà Lâm, tạm thời đừng tiết lộ người viết.
+- **Đáp án** · Giao tận tay bà và giữ kín tên
+- Gợi ý · 亲手 là tự tay, 透露 là tiết lộ.
+
+**4. Hẹn giờ mở thư · Trường học hoặc phòng khám**
+
+- 什么时候拆开这封信最合适？ · shén me shí hòu chāi kāi zhè fēng xìn zuì hé shì？
+- Lúc nào mở lá thư này là thích hợp nhất?
+- **Ghép đúng** · 等到 / 湖边的灯 / 全部亮起 / 再请奶奶 / 拆开吧
+- Gợi ý · 等到…再… là đợi tới khi… rồi mới…
+
+**5. Gửi lời nhắn về quán · Mặt bằng**
+
+- 请按顺序完成。 · qǐng àn shùn xù wán chéng。
+- Sắp xếp các thao tác theo thứ tự.
+- **Ghép đúng** · 核对收件人 / 交出餐盒 / 收下信封 / 回复可可
+- Gợi ý · Gửi lời nhắn về quán
+
+**6. Cuộc gọi 1 · Mặt bằng** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
 
 <a id="nv49"></a>
 
-### 49 · Mở rộng chuỗi
+### 49 · Đường đèn về phía hồ
 
-**HSK 6** · Ngân hàng · An Na · 430 XP · ¥95 · [Về chặng 10](#chang10)
+**HSK 6** · Tiệm hoa · Tiểu Lan · 430 XP · ¥95 · [Về chặng 10](#chang10)
 
-Chuẩn hóa công thức, đào tạo và chuỗi cung ứng để sẵn sàng nhân rộng thành chuỗi thương hiệu.
+Tiểu Lan mang đèn lồng tới tiệm hoa. Tính số đèn còn dùng được rồi đến công viên ghép lời nhắn dẫn bà ra bờ hồ.
 
-**1. Nhận diện yếu tố quyết định khi nhân rộng chuỗi**
+**1. Gặp người giao nhiệm vụ · Tiểu Lan**
 
-- 只有将配方、培训与品控彻底标准化，连锁扩张才能行稳致远。 · zhǐ yǒu jiāng pèi fāng 、 péi xùn yǔ pǐn kòng chè dǐ biāo zhǔn huà， lián suǒ kuò zhāng cái néng xíng wěn zhì yuǎn。
-- Chỉ khi chuẩn hóa triệt để công thức, đào tạo và kiểm soát chất lượng thì mở rộng chuỗi mới bền vững lâu dài.
-- **Đáp án đúng** · Chuẩn hóa triệt để công thức, đào tạo và kiểm soát chất lượng
-- Hai lựa chọn còn lại · Mỗi chi nhánh tự pha theo ý thích · Mở thật nhanh rồi sửa chất lượng sau
-- Gợi ý · 标准化 = chuẩn hóa, 行稳致远 = đi vững tiến xa.
+**2. Chọn lối đi theo lời Tiểu Lan · Tiệm hoa**
 
-**2. Phê duyệt bộ quy chuẩn vận hành chuỗi DoDo**
+- 近路虽然省时，但台阶太陡，还是沿湖边的缓坡走吧。 · jìn lù suī rán shěng shí， dàn tái jiē tài dǒu， hái shì yán hú biān de huǎn pō zǒu ba。
+- Đường tắt nhanh hơn nhưng bậc quá dốc, hãy đi theo dốc thoải ven hồ.
+- **Đáp án** · Đi theo dốc thoải ven hồ
+- Gợi ý · 虽然…但… diễn đạt sự nhượng bộ.
 
-- 连锁门店的运营手册已经定稿。 · lián suǒ mén diàn de yùn yíng shǒu cè yǐ jīng dìng gǎo。
-- Sổ tay vận hành chuỗi cửa hàng đã hoàn thiện bản cuối.
-- **Ghép đúng** · 标准 / 已定 / 让我们 / 稳步 / 迈向新阶段
-- Gợi ý · 标准已定，让我们稳步迈向新阶段 = Tiêu chuẩn đã định, hãy cùng vững bước sang giai đoạn mới.
+**3. Tính số đèn treo quanh hồ · Tiệm hoa**
+
+- 四串灯笼，每串十二盏，其中五盏坏了，另留三盏备用。 · sì chuàn dēng long， měi chuàn shí èr zhǎn， qí zhōng wǔ zhǎn huài le， lìng liú sān zhǎn bèi yòng。
+- Bốn dây, mỗi dây 12 đèn. Năm đèn hỏng và ba đèn để dự phòng.
+- **Đáp án** · 40
+- Gợi ý · Trừ cả đèn hỏng và đèn dự phòng.
+
+**4. Hẹn bà tại nơi thắp đèn · Công viên**
+
+- 我怎么知道你们在哪儿？ · wǒ zěn me zhī dào nǐ men zài nǎr？
+- Làm sao bà biết các cháu ở đâu?
+- **Ghép đúng** · 您 / 沿着灯笼 / 一直往前走 / 就能看见 / 我们了
+- Gợi ý · 沿着 là đi men theo.
+
+**5. Cuộc gọi 1 · Công viên** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
 
 <a id="nv50"></a>
 
-### 50 · Nhận danh hiệu thành phố ★
+### 50 · Chiếc ghế cạnh bà Lâm ★
 
 **HSK 6** · Công viên · Bà Lâm · 550 XP · ¥125 · [Về chặng 10](#chang10)
 
-Thử thách mốc cấp 50: Vinh danh Thương hiệu tiêu biểu Thành phố DoDo cùng bà Lâm và toàn thể cư dân — mở chế độ chơi tự do!
+Chiếc bàn số một đã được đưa ra hồ. Bên cạnh bà Lâm còn một ghế trống. Mở thư, tìm người được mời và chụp tấm ảnh cuối cùng.
 
-**1. Nghe lời vinh danh tại lễ trao giải thành phố**
+**1. Gặp người giao nhiệm vụ · Bà Lâm**
 
-- 谨授予多多茶馆“城市温度品牌”称号，感谢你们凝聚邻里温情。 · jǐn shòu yǔ duō duō chá guǎn “ chéng shì wēn dù pǐn pái ” chēng hào， gǎn xiè nǐ men níng jù lín lǐ wēn qíng。
-- Trân trọng trao danh hiệu “Thương hiệu Ấm áp Thành phố” cho Tiệm trà DoDo, cảm ơn các bạn đã gắn kết tình làng nghĩa xóm.
-- **Đáp án đúng** · Vinh danh thương hiệu gắn kết tình cảm cộng đồng
-- Hai lựa chọn còn lại · Trao giải thi chạy công viên · Thông báo đổi tên đường phố
-- Gợi ý · 谨授予 = trân trọng trao tặng, 凝聚 = gắn kết.
+**2. Đọc dòng cuối lá thư · Công viên**
 
-**2. Phát biểu nhận giải và tri ân cả khu phố DoDo**
+- 每次合影，小雪总忙着拍照。这一次，请把她身边的位置留给小雪。 · měi cì hé yǐng， xiǎo xuě zǒng máng zhe pāi zhào。 zhè yí cì， qǐng bǎ tā shēn biān de wèi zhì liú gěi xiǎo xuě。
+- Mỗi lần chụp ảnh, Tiểu Tuyết luôn bận cầm máy. Lần này hãy dành ghế cạnh bà cho Tiểu Tuyết.
+- **Đáp án** · Để Tiểu Tuyết ngồi cạnh bà
+- Gợi ý · 留给 nghĩa là dành cho.
 
-- 请您发表获奖感言！ · qǐng nín fā biǎo huò jiǎng gǎn yán！
-- Xin mời bạn phát biểu cảm nghĩ khi nhận giải!
-- **Ghép đúng** · 这份荣誉 / 属于 / 一路 / 陪伴我的 / 每个人
-- Gợi ý · 这份荣誉属于一路陪伴我的每个人 = Vinh dự này thuộc về tất cả mọi người đã đồng hành cùng tôi suốt chặng đường.
+**3. Hẹn nhau trở lại vào mùa sau · Công viên**
+
+- 明年这个时候，咱们还来吗？ · míng nián zhè ge shí hòu， zán men hái lái ma？
+- Giờ này năm sau, chúng ta lại tới đây nhé?
+- **Ghép đúng** · 等到 / 明年丰收的时候 / 我们 / 还在这张桌旁 / 团聚
+- Gợi ý · 团聚 là sum họp sau thời gian xa cách.
+
+**4. Chụp ảnh bằng chế độ hẹn giờ · Công viên**
+
+- 请按顺序完成。 · qǐng àn shùn xù wán chéng。
+- Sắp xếp các thao tác theo thứ tự.
+- **Ghép đúng** · 架好相机 / 设定倒计时 / 坐到奶奶身边 / 看着镜头微笑
+- Gợi ý · Chụp ảnh bằng chế độ hẹn giờ
+
+**5. Cuộc gọi 1 · Công viên** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
+
+**6. Cuộc gọi 2 · Công viên** — Nghe số liệu và lời nhắn trong ngày rồi trả lời. Nội dung thay đổi khi qua ngày.
 
 <a id="doichieu"></a>
 
 ## Cách kiểm tra và tệp đối chiếu
 
-- Chạy 3 bộ kiểm thử trong dự án gồm `scripts/game.test.cjs`, `scripts/city-life.test.cjs` và `scripts/admin-city.test.cjs`. Cả 91 kiểm thử đều đạt.
-- Chạy riêng cả 50 bài với nhân vật mới qua `playCity`, lưu và tải lại sau mỗi thao tác được chấp nhận. Kiểm tra khóa bài kế, thử sai rồi sửa ở cả hai bước, từ chối gửi lại bước cũ, đối chiếu XP, tiền và thời gian. Tổng thời gian tăng 400 phút trong game.
-- Đối chiếu 13 nhân vật và 12 điểm đến khác nhau của 50 bài với dữ liệu cư dân và vùng đi bộ của bản đồ mặc định. Kiểm tra này xác nhận tọa độ đích hợp lệ. Chưa đi thử từng tuyến trên giao diện hoặc kiểm tra bản đồ tùy chỉnh.
+- Chạy các bộ kiểm thử game, nhiệm vụ thành phố, nông trại và hành trình 50 cấp.
+- Chạy cả 50 bài bằng nhân vật mới. Kiểm tra bản lưu, thưởng, vị trí, đơn giỏ, hai món bánh và cả hai nơi giao trong `scripts/missions50.test.cjs`.
+- Kiểm tra tọa độ trên bản đồ mặc định bằng kiểm thử tự động. Chưa đi thử từng tuyến trên giao diện hoặc kiểm tra bản đồ tùy chỉnh.
 - Đối chiếu nội dung và đáp án theo dữ liệu đang chạy. Chưa thẩm định độc lập từng từ theo chuẩn HSK hay nghe thử giọng đọc.
 
 **Tệp liên quan**

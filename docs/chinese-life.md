@@ -37,7 +37,7 @@ Chạm **Xem giỏ** hoặc quầy thu ngân. Kiểm tra món sẽ nấu, bấm 
 
 ## Thử thách tìm hàng trong siêu thị
 
-Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi chưa có danh sách hay công thức. Chọn **Tìm 6 loại quả** hoặc **Mua 4 món ở 4 quầy**.
+Từ cấp 3, mở **Lập danh sách** ở nhà hoặc vào siêu thị khi chưa có danh sách hay công thức. Chọn **Tìm 6 loại quả** hoặc mua 4, 6 hay 8 món ở các quầy khác nhau. Xem [các công thức và đơn giỏ nông trại](dodo-noi-dung-game.md).
 
 1. Chọn **Đi mua sắm** để nghe toàn bộ danh sách một lần. Sau đó, chọn từng món để nghe lại tên và số lượng. Ví dụ, 两串葡萄 là hai chùm nho, còn 三根香蕉 là ba quả chuối.
 2. Chạm một biển quầy trên [bản đồ](sieu-thi-ban-do.webp) để Tiểu Tuyết tự đi và mở kệ, hoặc di chuyển bằng cần, WASD hay phím mũi tên rồi nhấn E. Bạn được xem các quầy mà không bị tính sai. Bấm **Đi quầy khác** hoặc Esc để quay lại.
@@ -116,11 +116,11 @@ Chọn **Câu chuyện** để bắt đầu [Chiếc bàn bên cửa sổ](dodo-
 
 **Sách đỏ** cho xem trước 10 trang, nghe lại hội thoại đã mở và xem kỷ niệm sau mỗi lần nhận thưởng. Loài hoa chọn ở cấp 4 xuất hiện trên bàn của bà Lâm ở cấp 10. Bạn vẫn có thể tự do khám phá sau khi nhận danh hiệu **Người giữ lời hứa**.
 
-Chọn **Hằng ngày** để xem sáu nhóm nhiệm vụ với tổng thưởng 720 XP. Bạn có thể nhận cả sáu cùng lúc với nhiệm vụ chính. Tìm được một mục tiêu chung sẽ cập nhật cả hai tiến độ.
+Chọn **Hằng ngày** để xem sáu nhóm nhiệm vụ trong nhà và ngoài phố với tổng thưởng từ 720 đến 800 XP. Bạn có thể nhận cả sáu cùng lúc với nhiệm vụ chính. Tìm được một mục tiêu chung sẽ cập nhật cả hai tiến độ.
 
 | Nhóm | Cách thực hiện | Phần thưởng |
 | --- | --- | --- |
-| Trong nhà | Chạm vào ba đồ vật được giao để mở thẻ từ. | 80 XP và ¥5 |
+| Trong nhà | Tìm 3 đồ vật ngày 1–2, 5 đồ vật ngày 3–6 và 7 đồ vật từ ngày 7. | 80, 120 hoặc 160 XP và ¥5, ¥7 hoặc ¥9 |
 | Hàng xóm | Chạm vào ba người có dấu sao để nghe lời chào. Dodo đổi nhóm theo ngày và giữ nguyên những người đã giao cho đến khi bạn hoàn thành. | 100 XP và ¥6 |
 | Dạo phố | Đến ba địa điểm được giao. Từ ngày 2, Dodo hướng dẫn khám phá các khu mới. | 120 XP và ¥8 |
 | Hội thoại | Trả lời đúng một câu ở mỗi chủ đề được giao. Có thể thử lại. | 120 XP và ¥6 |

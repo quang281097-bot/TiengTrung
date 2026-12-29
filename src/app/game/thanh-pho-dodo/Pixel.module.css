@@ -39,7 +39,7 @@
   }
 }
 .conflict > main {
-  background: linear-gradient(#112234ab,#112234ab), url('/game/town.webp') center / cover;
+  background: linear-gradient(135deg,#18352e,#224555);
   justify-content: center;
 }
 .stage {
@@ -57,7 +57,7 @@
   height: calc(1024 * var(--u));
   left: clamp(calc(100cqw - var(--side) - 1536 * var(--u)), calc((100cqw - var(--side)) / 2 - var(--x) * var(--u)), 0px);
   top: clamp(calc(100cqh - 1024 * var(--u)), calc(64cqh - var(--y) * var(--u)), 0px);
-  background: url('/game/town.webp') center / cover;
+  background: #18302b center / cover no-repeat;
 }
 .map[data-house='false'] {
   background-size: 100% 100%;

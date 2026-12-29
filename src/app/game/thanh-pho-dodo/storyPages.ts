@@ -1,13 +1,14 @@
 import { word } from '../life/model';
 
-function page(title: string, xp: number, yuan: number, image: string, speaker: string,
+function page(title: string, xp: number, yuan: number, scene: string | { site: string }, speaker: string,
   line: string, intro: string, memory: string) {
-  return { title, xp, coins: yuan * 10, image: image.includes('.') ? '/game/' + image : '/game/' + image + '.webp',
+  return { title, xp, coins: yuan * 10, image: typeof scene === 'string' ? '/game/' + scene + '.webp' : undefined,
+    site: typeof scene === 'string' ? undefined : scene.site,
     speaker, line: word(line), intro, memory };
 }
 
 export const pages = [
-  page('Lời hứa trước cửa quán', 200, 10, 'cafe-corner', 'Bà Lâm',
+  page('Lời hứa trước cửa quán', 200, 10, { site: 'home' }, 'Bà Lâm',
     '我刚买了新鲜的菜。|Bà vừa mua rau tươi.',
     'Bà Lâm đang xách một túi rau về nhà. Chào bà và giúp bà tìm chỗ cất rau nhé!',
     '“Bà thích ngồi cạnh cửa sổ lắm.” Tiểu Tuyết hứa sẽ dành cho bà một bàn khi mở quán.'),
@@ -19,7 +20,7 @@ export const pages = [
     '请帮我买水果。|Cháu mua trái cây giúp bà nhé.',
     'Bà muốn làm đĩa trái cây. Lập danh sách ở nhà hoặc siêu thị, rồi nghe bà dặn từng món.',
     'Giỏ đã trống, tủ lạnh đã đầy. Bà Lâm giữ lại phần quả ngọt nhất cho Tiểu Tuyết.'),
-  page('Bông hoa bên cửa sổ', 700, 25, 'dodo-city-v2.jpg', 'Tiểu Lan',
+  page('Bông hoa bên cửa sổ', 700, 25, { site: 'florist' }, 'Tiểu Lan',
     '这束花送给谁？|Bạn tặng bó hoa này cho ai?',
     'Đạp xe tới quán cà phê rồi gặp Tiểu Lan ở tiệm hoa trên phố DoDo. Cô ấy có ba loại hoa cho chiếc bàn của bà.',
     'Tiểu Lan ép một bông hoa vào sổ. Ngày khai trương, bình hoa này sẽ ở trên bàn số một.'),
@@ -31,7 +32,7 @@ export const pages = [
     '我要一杯奶茶，五分糖，少冰。|Cho tôi một ly trà sữa, 50% đường, ít đá.',
     'Trong ca ở quán cà phê, hãy nghe khách gọi món rồi giúp Thanh Nguyệt sửa phiếu tại quầy.',
     'Thanh Nguyệt đóng dấu vào trang công thức. Ít đá là 少冰, còn bỏ hết đá là 去冰.'),
-  page('Khoản vốn đầu tiên', 2000, 50, 'dodo-city-v2.jpg', 'Tiểu Tuyết',
+  page('Khoản vốn đầu tiên', 2000, 50, { site: 'bank' }, 'Tiểu Tuyết',
     '我想存钱。|Tôi muốn gửi tiền.',
     'An Na mở quầy tiết kiệm lưu động gần nhà. Học cách gửi tiền rồi về nhà dùng “Gửi tiết kiệm” để tích vốn.',
     'Đã dành dụm được ¥500 đầu tiên. Tiểu Tuyết viết mục tiêu ¥10.000 lên trang kế tiếp.'),
@@ -39,7 +40,7 @@ export const pages = [
     '今天你来当店长。|Hôm nay em làm quản lý nhé.',
     'Thi thăng chức tại quầy cà phê. Hoàn thành một ca quản lý để chứng minh bạn đã sẵn sàng tự mở quán.',
     'Quản lý Vương trao chiếc bảng tên 店长. Từ nay Tiểu Tuyết có thể tự điều hành một ca.'),
-  page('Chìa khóa quán nhỏ', 4500, 150, 'cafe-corner', 'Tiểu Tuyết',
+  page('Chìa khóa quán nhỏ', 4500, 150, { site: 'store' }, 'Tiểu Tuyết',
     '我要租这家店。|Tôi muốn thuê cửa hàng này.',
     'Đi xem mặt bằng, sắm đồ rồi chọn món và nhân viên. Có thể đợi tới cấp 10 mới khai trương để tiếp tục nhận ca.',
     'Cầm chiếc chìa khóa trong tay, Tiểu Tuyết kê chiếc bàn đầu tiên sát cửa sổ.'),

@@ -76,7 +76,7 @@ button.launch.launch {
 .phone .categories button[aria-pressed=true] { background: #66381f; color: #ffedc8; }
 .cover {
   padding: 16px; color: #fffbeb; border-radius: 16px; display: grid; gap: 6px;
-  background: linear-gradient(95deg,#311c14ed,#4b280f9c 70%,#5b241643),url(/game/neighborhood.webp) center 55%/cover;
+  background-color: #452814; background-size: cover; text-shadow: 0 1px 3px #311c14;
 }
 .cover small { font-size: 11px; color: #ffd48a; font-weight: 800; letter-spacing: 1px; }
 .cover b { max-width: 250px; font-size: 20px; line-height: 1.25; }

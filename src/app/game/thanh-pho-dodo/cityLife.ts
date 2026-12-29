@@ -143,7 +143,7 @@ export function locked(g: Game, job: Adventure, winter: boolean) {
   const run = progressOf(g, job);
   if (run) return run.claimed ? 'Đã hoàn thành' : '';
   if (g.dodoMissions50 && job.day && g.day < job.day) return 'Từ ngày ' + job.day;
-  if (job.shift && !workUnlocked(g)) return 'Hoàn thành phỏng vấn 08';
+  if (job.shift && !workUnlocked(g)) return 'Nhánh cà phê · Hoàn thành phỏng vấn 08';
   const required = requiredLevel(g, job);
   if (level(g) < required) return 'Mở ở cấp ' + required;
   if (job.after && !g.dodoLife?.runs[job.after]?.claimed) return 'Xong “' + catalog.get(job.after)!.title + '”';

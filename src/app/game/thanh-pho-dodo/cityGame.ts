@@ -10,12 +10,15 @@ import { consumed, meals, teas } from '../life/social';
 import { entranceAt } from './districts';
 import { recordCrossing } from './crossings';
 import { enterOnFoot, lineFor, locations } from '../life/travel';
-import { debit, receive, total } from '../life/wallet';
+import { debit, total } from '../life/wallet';
 import { observeField } from './missionField';
+import { endFarmDay, farmCare, missingStock } from './farm';
+import { restoreWorld, waterAfterRain, worldAction } from './openCity';
 import { markTarget, questAction, restoreQuests } from './quests';
 import { answerVisit, visitXp } from './visits';
 import { lifeAction, restoreLife } from './cityLife';
 import { mission50Action, restoreMissions50 } from './missions50';
+import { tradeOf } from './professions';
 import { restoreStory, storyAction, storyFind, storyView, updateStory } from './windowStory';
 import { fruitCount, fruitTask } from './fruitOrder';
 import { observeMistake, restoreStudy, studyAction } from './cityStudy';
@@ -45,7 +48,7 @@ export function restartCity(previous: Game, seed = 21): Game {
 }
 
 export function resumeCity(saved: Game): Game {
-  let g = restoreMissions50(restoreLife(restoreStudy(restoreStory(restoreQuests(saved)))));
+  let g = restoreWorld(restoreMissions50(restoreLife(restoreStudy(restoreStory(restoreQuests(saved))))));
   if (schedule(g).waiting && g.today.shift) g = { ...g, today: { ...g.today, shift: 0 } };
   if (g.today.shift !== morning && g.today.shift !== afternoon && !(schedule(g).off && g.today.shift === 0)) {
     g = { ...g, today: { ...g.today } };
@@ -70,6 +73,7 @@ export const canHaveBreakfast = (g: Game) =>
   g.at === 'home' && g.time < 660 && !g.today.breakfast && !g.today.meal && !g.report && !g.queue.length;
 
 function wake(g: Game) {
+  endFarmDay(g);
   g.day++;
   g.time = 390;
   g.energy = 100;
@@ -77,7 +81,13 @@ function wake(g: Game) {
   g.mood = clamp(g.mood + 5);
   g.report = false;
   g.weather = pick(g, 6);
+  waterAfterRain(g);
   g.today = daily();
+  const theft = g.dodoWorld?.farm?.theft;
+  if (theft?.day === g.day) {
+    g.feedback = 'Nông trại có trộm! Mất '+missingStock(theft)+'. Về trại xem dấu chân ở quầy giống.';
+    g.today.incidents.push(g.feedback);
+  }
   assignShift(g);
   g.today.priceRound = g.day - 1;
   const costs = g.transactions.filter(t => t.day >= g.day - 3 && ['购物', '车票'].includes(t.label));
@@ -117,6 +127,13 @@ export function cityCommands(g: Game): Command[] {
   }
   const d = g.today;
   const lv = level(g);
+  function shoppingChallenges(home:boolean) {
+    add(home?'plan:-1':'hunt:fruit',fruitTask,p=>plan(p,-1,fruitCount), '水果');
+    for (const n of [4,6,8] as const) {
+      const key = home ? 'plan:'+(-n/2) : n===4 ? 'hunt:mixed' : 'hunt:mixed'+n;
+      add(key,'Mua '+n+' món ở '+n+' quầy',p=>plan(p,-2,fruitCount,n),'购物');
+    }
+  }
   const shift = schedule(g);
   if ((g.at === 'home' || g.at === 'cafe') && !d.paid && !shift.off && !shift.missed && !shift.working && !menuReady(g)) {
     add('menu-lesson', reviewingMenu(g) ? 'Ôn 5 món trước ca' : 'Học 5 món mới', menuLesson,
@@ -154,8 +171,7 @@ export function cityCommands(g: Game): Command[] {
       add('wait-lunch', 'Chờ đến bữa trưa', p => { p.time = lunchTime; }, '午饭 · ' + clock(lunchTime));
     }
     if (!d.shopping && lv >= 3) {
-      add('plan:-1', fruitTask, p => plan(p, -1, fruitCount), '水果');
-      add('plan:-2', 'Mua 4 món ở 4 quầy', p => plan(p, -2), '购物');
+      shoppingChallenges(true);
       dishes.forEach(([k, name, needs], i) => add('plan:' + i, word(name).vi, p => plan(p, i),
         word(name).text + ' · ' + money(cost(missing(g, needs), g)), skill(g.cooking) < k ? 'Cần bếp K' + k : ''));
     }
@@ -175,20 +191,20 @@ export function cityCommands(g: Game): Command[] {
       addTime(p, 15);
       p.feedback = '吃完了！ Đã ăn trưa.';
     }, '家常饭 · 15 phút');
-    add('sleep', 'Đi ngủ', p => {
+    const urgent = farmCare(g).urgent;
+    add('sleep', urgent ? 'Đi ngủ · Sẽ mất cây hoặc vật nuôi!' : 'Đi ngủ', p => {
       p.time = Math.max(1320, p.time);
       p.report = true;
-    }, '睡觉 · Tổng kết ngày');
+    }, urgent ? '睡觉 · Còn '+urgent+' nơi cần cứu trong trại' : '睡觉 · Tổng kết ngày');
   }
   if (g.at === 'market') result.push(...catCommands(g));
   if (g.at === 'market' && !d.shopping && lv >= 3) {
     if (!g.recipe && !Object.keys(g.list).length) {
-      add('hunt:fruit', fruitTask, p => plan(p, -1, fruitCount));
-      add('hunt:mixed', 'Mua 4 món ở 4 quầy', p => plan(p, -2));
+      shoppingChallenges(false);
     }
     if (Object.keys(g.list).length) add('shop', 'Đi mua sắm', market, '', total(g.wallet) < cost(g.list, g) ? 'Không đủ tiền' : '');
   }
-  if (g.at === 'cafe' && !shift.waiting && g.career < 6) {
+  if (!tradeOf(g) && g.at === 'cafe' && !shift.waiting && g.career < 6) {
     if (g.career < 5) add('exam', 'Thi thăng chức', p => {
       p.today.exam = true;
       p.today.startErrors = p.today.wrong;
@@ -215,27 +231,7 @@ export function cityCommands(g: Game): Command[] {
     p.today.meeting = p.today.invited = true;
     p.feedback = '饮品店见！ Hẹn gặp ở quán nước!';
   }, '一起喝茶');
-  if (g.at === 'store') {
-    const branch = g.dodoMissions50?.branch;
-    if (branch && g.business.stage === 7) {
-      const stats = 'Chi nhánh · Thu ' + money(branch.revenue) + ' · Chi ' + money(branch.costs);
-      if (!branch.stock) add('branch-restock', 'Nhập 10 phần cho chi nhánh', p => {
-        const shop = p.dodoMissions50!.branch!;
-        p.fund -= 1000;
-        shop.costs += 1000;
-        shop.stock = 10;
-      }, stats + ' · ¥100', g.fund < 1000 ? 'Quỹ chưa đủ' : '');
-      else add('branch-sale', 'Bán tại chi nhánh', p => {
-        const shop = p.dodoMissions50!.branch!;
-        shop.day = p.day;
-        shop.stock--;
-        shop.revenue += 350;
-        shop.costs += 100;
-        receive(p, 'Chi nhánh · Bán hàng', 350, 100);
-        debit(p, 'Chi nhánh · Trả lương', 100);
-        p.feedback = 'Chi nhánh · Thu ¥35 · Lương ¥10 · Giá vốn ¥10 · Lãi ¥15';
-      }, stats + ' · Còn ' + branch.stock + ' phần', branch.day === g.day ? 'Hôm nay đã bán' : '');
-    }
+  if (g.at === 'store' && !tradeOf(g)) {
     const project = nextProject(g);
     if (project) {
       const [label, price, , primary, others] = project;
@@ -277,6 +273,7 @@ export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
       !key.startsWith('dodo:life:') && !key.startsWith('dodo:story:answer:6:')) return g;
   const next = structuredClone(g);
   next.rev++;
+  if (key.startsWith('dodo:world:')) return worldAction(next, key) ? next : g;
   if (key.startsWith('dodo:cross:')) return recordCrossing(next, key) ? next : g;
   if (key.startsWith('dodo:m50:')) return mission50Action(next, key) ? next : g;
   if (key.startsWith('dodo:life:')) return lifeAction(next, key) ? next : g;
@@ -306,7 +303,7 @@ export function playCity(g: Game, rev: number, key: string, elapsed = 0): Game {
           !enterOnFoot(next, dest)) return g;
     } else if (!g.report && /^save:[1-9]\d*$/.test(key)) {
       const amount = Number(key.slice(5));
-      if (level(g) < 7 || !Number.isSafeInteger(amount) || amount > spending(g)) return g;
+      if (tradeOf(g) || level(g) < 7 || !Number.isSafeInteger(amount) || amount > spending(g)) return g;
       invest(next, amount);
     } else {
       const cmd = cityCommands(g).find(c => c.key === key);

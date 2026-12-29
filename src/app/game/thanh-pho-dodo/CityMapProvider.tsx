@@ -29,6 +29,17 @@ export function useCityLayout() {
   return useContext(MapContext)?.layout ?? original;
 }
 
+// Bind exterior illustrations to the same image and anchor as the street,
+// including maps published or previewed in the editor.
+export function cityView(layout: CityLayout, site: string, shade = '') {
+  const { cropX, cropY } = layout.siteAnchor(site);
+  return {
+    backgroundImage: (shade ? shade + ',' : '') + 'url("' + layout.image + '")',
+    backgroundPosition: cropX + '% ' + cropY + '%',
+    backgroundRepeat: 'no-repeat',
+  };
+}
+
 export function CityMapProvider({ children }: { children: ReactNode }) {
   const [layout, setLayout] = useState(original);
   const [mode, setMode] = useState<MapMode>('default');

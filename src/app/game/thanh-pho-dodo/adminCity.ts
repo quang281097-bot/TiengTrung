@@ -3,7 +3,7 @@ import { itinerary } from './adventures';
 import { startJourneyCity } from './cityGame';
 import { catalog } from './cityLife';
 import { MISSIONS_50 } from './missions50';
-import { quest, questIds } from './quests';
+import { quest, dailyQuestIds } from './quests';
 import { pages } from './storyPages';
 
 // Only the server page supplies the authenticated role. This is a separate
@@ -16,10 +16,10 @@ export function adminCityFor(role?: string): Game | undefined {
   g.managed = true;
   g.rep = 100;
   g.business = { stage: 7, design: '暖色', menu: '拿铁', staff: '小李', stock: 10, costs: 71000, revenue: 0 };
-  g.dodoMissions50 = { version: 2, completed: MISSIONS_50.map(m => m.id), branch: { stock: 10, revenue: 0, costs: 1000, day: 0 } };
+  g.dodoMissions50 = { version: 2, completed: MISSIONS_50.map(m => m.id), meal:'玉米鸡蛋饼' };
   g.dodoStory = { claimed: pages.length, active: false, marks: [], mistakes: 0, openingDay: g.day };
   g.dodoQuests = {};
-  for (const id of questIds) {
+  for (const id of dailyQuestIds) {
     const found = quest(g,id).targets.map(t => t.key);
     g.dodoQuests[id] = { day: g.day, claimed: g.day, found, expanded: true,
       ...(id === 'neighbors' ? { residents: found } : {}) };

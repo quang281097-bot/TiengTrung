@@ -1,4 +1,5 @@
 import { gamePinyin } from './pronunciation';
+import { professions, tradeOf } from '../thanh-pho-dodo/professions';
 import { actions, type Action, type Phrase, type Place } from '../gameWords';
 
 // Cumulative character XP. The first story reward alone opens the café.
@@ -128,7 +129,7 @@ export type Bill = {
   offered: number;
   item: string;
 };
-export type QuestId = 'items' | 'neighbors' | 'places' | 'dialogue' | 'basket' | 'shops';
+export type QuestId = 'items' | 'neighbors' | 'places' | 'dialogue' | 'basket' | 'shops' | 'crops' | 'harvest' | 'animals';
 export type Game = {
   version: 1;
   rev: number;
@@ -190,6 +191,7 @@ export type Game = {
   unlocked: number[];
   favorite?: string;
   metDay?: number;
+  dodoWorld?: import('../thanh-pho-dodo/openCity').OpenCity;
   dodoLife?: import('../thanh-pho-dodo/cityLife').CityLife;
   dodoStudy?: import('../thanh-pho-dodo/cityStudy').Study;
   dodoStory?: {
@@ -285,13 +287,28 @@ export const elapsedTime = (g: Game) => Math.max(g.attempt.elapsed, g.attempt.ch
 export const journeyLevels = Array.from({ length: 50 }, (_, index) =>
   100 * index + 5 * index * (index - 1) + 100 * Math.floor(index / 5));
 export const levelsFor = (g: Game) => g.dodoMissions50?.version === 2 ? journeyLevels : levels;
+// Character XP and career chapters progress independently. The initial
+// thresholds remain stable for existing saves, with no array sized by XP.
+const extraLevelXP = 700;
+export function levelXP(g: Game, lv: number) {
+  const table = levelsFor(g);
+  if ((g.dodoMissions50?.version === 2 || g.dodoWorld) && lv > table.length)
+    return table[table.length - 1] + (lv - table.length) * extraLevelXP;
+  return table[lv - 1];
+}
 export function level(g: Game) {
-  const earned = levelsFor(g).filter(x => g.xp >= x).length;
   const state = g.dodoMissions50;
-  if (state?.version !== 2) return earned;
-  // A late shift may cost XP, but never take away an already earned activity.
-  const unlocked = Math.max(state.floor ?? 1, state.completed.length + 1);
-  return Math.min(50, Math.max(state.floor ?? 1, state.completed.length, Math.min(unlocked, earned)));
+  const table = levelsFor(g);
+  const earned = table.filter(x => g.xp >= x).length;
+  const extra = Math.max(0, Math.floor((g.xp - table[table.length - 1]) / extraLevelXP));
+  if (state?.version !== 2) return earned + (g.dodoWorld ? extra : 0);
+  return Math.max(state.floor ?? 1, state.completed.length, earned + extra);
+}
+export function levelTitle(g: Game, lv: number) {
+  if (lv > levelsFor(g).length) return '城市之星|Ngôi sao thành phố';
+  const trade=tradeOf(g);
+  if (trade) return professions[trade].zh+'|'+professions[trade].name;
+  return titles[g.dodoMissions50?.version === 2 ? Math.floor((lv - 1) / 5) : lv - 1];
 }
 export const skill = (n: number) => Math.min(8, 1 + Math.floor(n / 3));
 export const limit = (g: Game, s: Step) =>

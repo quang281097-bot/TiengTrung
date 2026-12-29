@@ -101,6 +101,23 @@ test('DoDo cooks every recipe from paid stock exactly once', () => {
   }
 });
 
+test('The six new meals have complete grocery lists, individual illustrations and reachable kitchen levels',()=>{
+  const {goods}=require(root+'kitchen');
+  withGameComponents(render=>{
+    const {Product}=require(root+'Product');
+    const images=new Set();
+    for(const [rank,name,needs] of dishes.slice(25)){
+      assert(rank>=1 && rank<=3);
+      assert(Object.keys(needs).length>=5);
+      for(const key of Object.keys(needs))assert(goods[key],key);
+      const html=render(Product,{name:word(name).text});
+      assert.match(html,/<svg/);
+      images.add(html);
+    }
+    assert.equal(images.size,6);
+  });
+});
+
 test('The counter rejects forged notes, protects the budget and settles once', () => {
   const { purchase } = require(root + '../thanh-pho-dodo/interactions');
   const { settle } = require(root + 'payment');
@@ -1151,6 +1168,34 @@ test('Dodo rewards a quest once, only in person, and does not replace an unfinis
   assert.notDeepEqual(quest(g, 'items').targets.map(t => t.key), ids);
 });
 
+test('New item hunts grow from three to seven objects, cover every room and preserve accepted lists',()=>{
+  const {quest,morningQuests}=require(root+'../thanh-pho-dodo/quests');
+  const {furniture}=require(root+'homeMotion');
+  const all=new Set();
+  for(let day=1;day<=12;day++){
+    let g={...pixel.startCity(),day};
+    const keys=()=>quest(g,'items').targets.map(t=>t.key);
+    const expected=keys();
+    const n=day<3?3:day<7?5:7;
+    assert.equal(new Set(expected).size,n);
+    if(day%2)morningQuests(g);
+    else g=cityAction(g,'dodo:accept:items:500:570');
+    assert.deepEqual(keys(),expected);
+    g=cityAction(g,'dodo:find:items:'+expected[0]);
+    g=cityAction(cityAction(g,'sleep'),'tomorrow');
+    assert.deepEqual(keys(),expected);
+    for(const key of expected.slice(1))g=cityAction(g,'dodo:find:items:'+key);
+    assert.equal(quest(g,'items').status,'ready');
+    const reward=cityAction(g,'dodo:claim:items:500:570');
+    assert.equal(reward.xp-g.xp,80+(n-3)*20);
+    assert.equal(total(reward.wallet)-total(g.wallet),50+(n-3)*10);
+    expected.forEach(k=>all.add(k));
+  }
+  assert.deepEqual(all,new Set(furniture.flatMap(f=>f.items.map(i=>i.phrase.text))));
+  const old={...pixel.startCity(),day:10,dodoQuests:{items:{day:7,found:['闹钟','牙刷','冰箱']}}};
+  assert.equal(quest(pixel.resumeCity(old),'items').status,'ready');
+});
+
 test('A damaged Dodo task does not prevent opening a save or discard another objective', () => {
   const g = cityAction(pixel.startCity(), 'dodo:accept:items:500:570');
   g.dodoQuests.neighbors = { day: 0, found: null };
@@ -1652,6 +1697,30 @@ test('Study reviews mistakes without sleeping and awards stamps only for two ind
   assert.equal(g.dodoStudy.errors.order, 1);
   assert.equal(g.xp, 0);
   assert.equal(g.dodoStory, undefined);
+});
+
+test('Mixed shopping challenges allow four, six or eight distinct aisles from home or the supermarket',()=>{
+  const {goods}=require(root+'kitchen');
+  for(const n of [4,6,8])for(const home of [true,false])for(const toothpaste of [true,false]){
+    let g=cityAtLevel(4);
+    if(toothpaste)g.bag.needPaste=1;
+    if(!home)g.at='market';
+    const key=home?'plan:'+(-n/2):n===4?'hunt:mixed':'hunt:mixed'+n;
+    assert(pixel.cityCommands(g).some(c=>c.key===key && c.label.includes(n+' quầy')));
+    g=cityAction(g,key);
+    const keys=Object.keys(g.list);
+    assert.equal(keys.length,n);
+    assert.equal(new Set(keys.map(k=>goods[k].section)).size,n);
+    if(toothpaste)assert.equal(g.list.牙膏,1);
+    if(home)g=cityAction(g,'market:bike');
+    g=cityAction(g,'shop');
+    for(const k of keys){
+      g=cityAction(g,k);
+      g=cityAction(g,g.queue[0].answer);
+    }
+    assert.deepEqual(g.cart,g.list);
+    assert.equal(g.queue[0].answer,'收银区');
+  }
 });
 
 test('Only the initial basket announces a complete order, never a quantity or a partial basket', () => {

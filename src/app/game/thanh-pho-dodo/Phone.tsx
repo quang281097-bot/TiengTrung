@@ -17,6 +17,7 @@ import { itinerary, kindNames, sceneSeconds, type Adventure, type Kind, type Sce
 import { KeyHint, TimedRound } from './GameControls';
 import { bondReward, catalog, conditions, currentScene, dailyJobs, directory, friendship, goods, invitation, location,
   locked, progressOf, requiredLevel, reached, todayIncidents } from './cityLife';
+import { cityView, useCityLayout } from './CityMapProvider';
 import s from './Phone.module.css';
 import { StreetPuzzle } from './StreetPuzzle';
 import { RecallExercise } from '../life/RecallExercise';
@@ -238,6 +239,8 @@ export function ShiftOrders({ g, send, say, muted, stopSpeech }: Pick<Props, 'g'
 
 export function Phone(props: Props) {
   const { initial, g, winter, close, send, say } = props;
+  const layout = useCityLayout();
+  const cover = (site: string) => cityView(layout, site, 'linear-gradient(95deg,#311c14ed,#4b280fac 70%,#5b241682)');
   const dialog = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(initial.startsWith('@') ? '' : initial);
@@ -301,7 +304,7 @@ export function Phone(props: Props) {
             {kindNames[k]} {(k === 'event' ? todayIncidents(g, winter) : directory[k]).some(a => !locked(g, a, winter)) && '•'}
           </button>)}
         </div>
-        {kind === 'story' && !count(kind) && <div className={s.cover}>
+        {kind === 'story' && !count(kind) && <div className={s.cover} style={cover('home')}>
           <small>TIỂU TUYẾT · PHỐ DODO</small>
           {g.day === 1 && g.dodoMissions50 ? <><b>Ngày đầu cùng Mướp</b><span>Hãy gặp bà Lâm trong hành trình 50 cấp. Chuyện phố đầu tiên mở vào ngày mai.</span></>
             : <><b>Mướp đâu rồi?</b><span>Bà Lâm vừa thấy chiếc chuông nhỏ trước cổng. Gặp bà để hỏi thăm nhé!</span></>}
@@ -366,7 +369,7 @@ export function Phone(props: Props) {
           })}
       </> : tab === 'clues' ? <>
         <div className={s.counter}><b>Đang làm · {pending.length}</b><small>{count('secret')}/15 bí mật</small></div>
-        {s0?.runs['story-30']?.claimed && <div className={s.cover}><small>DANH HIỆU</small><b>Người thắp đèn</b></div>}
+        {s0?.runs['story-30']?.claimed && <div className={s.cover} style={cover('park')}><small>DANH HIỆU</small><b>Người thắp đèn</b></div>}
         {!pending.length && <p>Nhận một lời nhắn để bắt đầu thu thập vật phẩm.</p>}
         {[...pending, ...finished.reverse()].map(item => {
           const run = progressOf(g, item)!;

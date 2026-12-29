@@ -1,5 +1,6 @@
 import { clamp, clock, money, pick, type Game } from './model';
 import { receive } from './wallet';
+import { tradeOf, professions } from '../thanh-pho-dodo/professions';
 
 export const jobs = [
   '实习生|Thực tập sinh',
@@ -17,7 +18,7 @@ export const weekday = (day: number) => ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', '
 export const weekend = (day: number) => (day - 1) % 7 >= 5;
 
 export function workUnlocked(g: Game) {
-  return !g.dodoMissions50 || g.dodoMissions50.completed.includes(8);
+  return !g.dodoMissions50 || (!tradeOf(g) && g.dodoMissions50.completed.includes(8));
 }
 
 export function assignShift(g: Game) {
@@ -28,11 +29,14 @@ export function schedule(g: Game) {
   const d = g.today;
   // An interrupted shift from an older save can still be settled, even on a new day off.
   const working = !!d.service.guests && !d.paid;
-  const waiting = !workUnlocked(g) && !working;
-  const off = waiting || (weekend(g.day) && !working);
+  const trade=tradeOf(g);
+  const waiting = !trade && !workUnlocked(g) && !working;
+  const off = !!trade || waiting || (weekend(g.day) && !working);
   const start = d.shift === afternoon ? afternoon : morning;
   const end = start + 240;
-  const label = waiting ? 'Chưa nhận việc · Xong NV 08 để mở ca' : off ? 'Nghỉ cuối tuần' : (start === morning ? 'Ca sáng ' : 'Ca chiều ') + clock(start) + '–' + clock(end);
+  const label = trade ? professions[trade].name+' · Giờ tự chọn'
+    : waiting ? g.dodoMissions50?.path ? 'Xong NV 08 để mở ca' : 'Chọn nghề sau NV 05'
+    : off ? 'Nghỉ cuối tuần' : (start === morning ? 'Ca sáng ' : 'Ca chiều ') + clock(start) + '–' + clock(end);
   const missed = !off && !working && !d.paid && g.time >= end;
   const needsLunch = !off && !working && !d.paid && start === afternoon && !d.lunch;
   const late = !off && !working && !d.paid && g.time > start && !missed;

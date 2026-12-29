@@ -3,7 +3,7 @@ import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
 import type { Game } from '../life/model';
 import type { Point } from '../life/walkMap';
-import { useCityLayout } from './CityMapProvider';
+import { cityView, useCityLayout } from './CityMapProvider';
 import { foodLabel, foodLeft, hasCat, packPrice } from './petCare';
 import { spending } from '../life/payment';
 import { lesson, visitXp } from './visits';
@@ -32,7 +32,6 @@ export function VenueVisit({ g, id, name, say, answer, buyFood, close, next, sto
   const choices = shuffled(item.choices, g.day + (g.today.errors[item.answer] || 0));
   const xp = visitXp(g, id);
   const layout = useCityLayout();
-  const anchor = layout.siteAnchor(id);
   useEffect(() => {
     const node = dialog.current!;
     node.showModal();
@@ -40,7 +39,7 @@ export function VenueVisit({ g, id, name, say, answer, buyFood, close, next, sto
   }, []);
   return (
     <dialog ref={dialog} className={s.visit} aria-label={name.vi} onCancel={close}>
-      <header style={{ backgroundImage: `url('${layout.image}')`, backgroundPosition: `${anchor.cropX}% ${anchor.cropY}%`, backgroundSize: 'cover' }}>
+      <header style={{ ...cityView(layout, id), backgroundSize: 'cover' }}>
         <button type="button" aria-label="Đóng địa điểm" onClick={close}><Icon name="x" /></button>
         <span>Phố DoDo</span>
       </header>

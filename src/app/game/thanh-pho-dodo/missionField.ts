@@ -1,6 +1,9 @@
 import { money, word, type Game } from '../life/model';
 import { pages } from './storyPages';
 import type { Mission50Step } from './missions50';
+import { feastMeals, festivalStops, festivalJob } from './lakeFestival';
+import { stops } from './farmLayout';
+import { currentFarmWork } from './farmWork';
 
 // A chapter has a single claim in the red book. The journey reads that claim,
 // including chapters already finished before the player joined the journey.
@@ -23,10 +26,8 @@ const amounts: Record<number, [string, string, number, string]> = {
   32: ['Tính số tháng tiền cọc và tiền thuê trả lần đầu', '押二付三。|Cọc hai tháng, trả trước ba tháng.', 5, 'Cộng cả tiền cọc.'],
   37: ['Tính giá ưu đãi cho khách quen bằng tệ', '原价四十元，老顾客打八五折。|Giá gốc 40 tệ, khách quen trả 85%.', 34, '40 × 0,85.'],
   40: ['Tính lãi của ba đơn bằng tệ', '每单净赚十五元。|Lãi 15 tệ mỗi đơn.', 45, 'Nhân lãi mỗi đơn với 3.'],
-  41: ['Đếm số người đồng ý mở tiệm', '五十人中有八成支持。|80% trong 50 người đồng ý.', 40, '八成 là tám phần mười.'],
-  44: ['Tính phần lợi nhuận của đối tác bằng tệ', '利润两千元，合作方分三成。|Lãi 2.000 tệ, đối tác nhận 30%.', 600, '三成 là ba phần mười.'],
-  45: ['Tính giá trị đơn trung bình của chi nhánh bằng tệ', '分店十单共收三百五十元。|Chi nhánh thu 350 tệ từ mười đơn.', 35, 'Chia doanh thu cho số đơn.'],
-  49: ['Tính tổng đơn của hai cửa hàng', '总店四十八单，分店三十二单。|Quán chính 48 đơn, chi nhánh 32 đơn.', 80, 'Cộng đơn của hai cửa hàng.'],
+  44: ['Nhập mã ba chữ số để mở hộp', '绳结、站台、箱号。|Nút thắt, bến, số thùng.', 318, 'Xem lại ba dấu vết trong sổ. Viết liền các chữ số.'],
+  49: ['Tính số đèn treo quanh hồ', '四串灯笼，每串十二盏，其中五盏坏了，另留三盏备用。|Bốn dây, mỗi dây 12 đèn. Năm đèn hỏng và ba đèn để dự phòng.', 40, 'Trừ cả đèn hỏng và đèn dự phòng.'],
 };
 
 const procedures: Record<number, [string, string]> = {
@@ -44,12 +45,10 @@ const procedures: Record<number, [string, string]> = {
   36: ['Tiếp nhận nhân viên mới', 'Đọc hồ sơ/Phỏng vấn/Gửi thư nhận việc/Hướng dẫn ngày đầu'],
   38: ['Phản hồi khách chờ lâu', 'Cảm ơn góp ý/Xác nhận vấn đề/Nêu cách khắc phục/Mời khách trở lại'],
   39: ['Thử công thức trà mới', 'Chọn lá trà/Pha thử/Mời khách nếm/Ghi nhận phản hồi'],
-  42: ['Nộp hồ sơ thương hiệu', 'Chuẩn bị tên và biểu trưng/Điền đơn/Nộp hồ sơ/Nhận biên nhận'],
-  43: ['Đánh giá nhà cung ứng', 'Yêu cầu hồ sơ kiểm định/Đối chiếu kết quả/Đặt thử/Đánh giá lô thử'],
-  46: ['Bàn giao chi nhánh', 'Chọn quản lý/Bàn giao sổ sách/Trao quyền điều hành/Nhận báo cáo đầu tiên'],
-  47: ['Ứng phó phản ánh về nguyên liệu', 'Xác định lô hàng/Đối chiếu kết quả kiểm nghiệm/Công bố kết quả/Mời khách tham quan'],
-  48: ['Chuẩn bị gian hàng', 'Xác nhận thư mời/Nhận vị trí/Dựng quầy/Đón khách'],
-  50: ['Hoàn thành lễ vinh danh', '走上舞台/领取奖杯/发表感言/鞠躬致谢'],
+  42: ['Lần theo vé gửi hàng tới bưu điện', '出示车票/核对日期/查找签名/抄下地址'],
+  43: ['Chép lại con dấu ở thư viện', '铺上薄纸/用铅笔轻擦/揭下薄纸/比对图案'],
+  48: ['Gửi lời nhắn về quán', '核对收件人/交出餐盒/收下信封/回复可可'],
+  50: ['Chụp ảnh bằng chế độ hẹn giờ', '架好相机/设定倒计时/坐到奶奶身边/看着镜头微笑'],
 };
 
 // Standing points in the house, in walking order. The items disappear as they are put away.
@@ -85,7 +84,11 @@ export function itinerary50(id: number, at: string, speaker: string, questions: 
     line: word('请问青菜在哪儿？往前走，左边就是蔬菜区。|Xin hỏi rau xanh ở đâu? Đi thẳng, quầy rau ở bên trái.'),
     answers: ['Đi thẳng, quầy bên trái', 'Rẽ phải ở cửa ra', 'Đến quầy thu ngân'], hint: '左边 là bên trái.',
   });
-  steps.push(...questions.map(q => ({ ...q, at })));
+  if (id===41 || id===45 || id===46)
+    steps.push(check('park','Vào nông trại · '+festivalStops[id].label,'lake'));
+  if (id===48) steps.push(check('school','Giao hộp bánh và nhận thư gửi bà Lâm','letter'));
+  const speakAfterNumber = id===44 || id===49;
+  steps.push(...(speakAfterNumber ? questions.slice(0,1) : questions).map(q => ({ ...q, at })));
   const amount = amounts[id], procedure = procedures[id];
   if (amount) {
     const [task, line, result, hint] = amount;
@@ -93,7 +96,8 @@ export function itinerary50(id: number, at: string, speaker: string, questions: 
   }
   if (procedure) {
     const [task, sequence] = procedure;
-    steps.push({ mode: 'arrange', at: id === 18 ? 'books' : id === 7 ? 'cafe' : at, task,
+    const destination:Record<number,string>={7:'cafe',18:'books',42:'post',43:'library',48:'store'};
+    steps.push({ mode: 'arrange', at: destination[id] ?? at, task,
       line: word('请按顺序完成。|Sắp xếp các thao tác theo thứ tự.'), answers: sequence.split('/'), hint: task });
   }
   if (id === 3) steps.push(check('market', 'Vào siêu thị, lấy đúng nguyên liệu và thanh toán', 'paid'),
@@ -111,8 +115,8 @@ export function itinerary50(id: number, at: string, speaker: string, questions: 
   if (id === 32) steps.push(check('store', 'Vào mặt bằng và ký hợp đồng thuê', 'rent'));
   if (id === 33) steps.push(check('store', 'Trang trí và mua thiết bị cho quán', 'design'));
   if (id === 40) steps.push(check('store', 'Mở bán đủ ba đơn tại quán của bạn', 'profit'));
-  if (id === 45) steps.push(check('store', 'Xác nhận mở chi nhánh và nhập hàng', 'expand'));
-  if (id === 46) steps.push(check('store', 'Mở bán đơn đầu của chi nhánh', 'branch'));
+  if (speakAfterNumber) steps.push({...questions[1],at:id===49?'park':at});
+  if (id===47) steps.push(check('home','Nấu một trong hai món để chọn nơi giao','meal'));
   const chapter = chapterMissions.indexOf(id) + 1;
   if (chapter) steps.push(check(at, 'Chương ' + chapter + ' · ' + pages[chapter - 1].title, 'chapter', chapter));
   return steps;
@@ -122,6 +126,11 @@ export function fieldBlock(g: Game, step: Mission50Step) {
   const run = g.dodoMissions50?.active;
   const b = g.business;
   switch (step.condition) {
+    case 'farmWork': {
+      const work=currentFarmWork(g);
+      if (!work) return 'Nhận nhiệm vụ nông trại trước.';
+      return work.done===work.count ? '' : work.done+'/'+work.count+' · '+work.instruction;
+    }
     case 'tidy': return cleanup[run?.tidied ?? 0] ? 'Vào nhà · ' + (run?.tidied ?? 0) + '/4 · ' + cleanup[run?.tidied ?? 0].name : '';
     case 'chapter': return (g.dodoStory?.claimed ?? 0) >= step.chapter! ? '' : 'Mở Câu chuyện, hoàn thành chương và gặp Dodo nhận thưởng.';
     case 'plan': return !run?.inspected ? 'Về nhà và mở Tủ lạnh để kiểm tra nguyên liệu trước.'
@@ -142,8 +151,14 @@ export function fieldBlock(g: Game, step: Mission50Step) {
     case 'rent': return b.stage >= 1 ? '' : 'Thuê mặt bằng tại cửa hàng. Giữ đủ tiền dự phòng trong ví.';
     case 'design': return b.stage >= 3 ? '' : 'Vào mặt bằng, chọn phong cách và sắm thiết bị.';
     case 'profit': return b.revenue >= 1050 ? '' : 'Đã bán ' + Math.floor(b.revenue / 350) + '/3 đơn. Mỗi ngày bán một đơn.';
-    case 'expand': return b.stage < 7 ? 'Cần khai trương quán chính.' : g.fund < 1000 ? 'Gửi đủ ¥100 vào quỹ để nhập 10 phần.' : '';
-    case 'branch': return g.dodoMissions50?.branch?.revenue ? '' : 'Chọn Bán tại chi nhánh trong cửa hàng.';
+    case 'lake': {
+      const job=festivalJob(g);
+      if (run?.collected) return '';
+      if (!job) return 'Hãy nhận nhiệm vụ trước.';
+      const stock=job.goods.map(l=>l.name+' '+l.have+'/'+l.count).join(' · ');
+      return 'Vào trại → '+stops[job.spot].title+' → '+job.label+'. '+stock;
+    }
+    case 'meal': return g.dodoMissions50?.meal ? '' : 'Vào nhà → Lập danh sách → Bánh trứng ngô hoặc Bánh mì nướng trứng phô mai. Mua đủ nguyên liệu rồi về bếp nấu. Nếu đã nấu hôm nay, hãy ngủ một đêm.';
     default: return '';
   }
 }
@@ -162,4 +177,8 @@ export function observeField(before: Game, g: Game, key: string) {
     if (run.paid && key.startsWith('stow:') && ['鸡蛋', '面条', '青菜'].every(k => g.fridge[k] > 0)) run.stored = true;
   }
   if (run?.id === 4 && before.recipe === '鸡蛋面' && !before.today.cooking && g.today.cooking) run.cooked = true;
+  if (run?.id===47 && !before.today.cooking && g.today.cooking && !g.dodoMissions50?.meal) {
+    const meal=feastMeals.find(name=>name===before.recipe);
+    if (meal) g.dodoMissions50!.meal=meal;
+  }
 }

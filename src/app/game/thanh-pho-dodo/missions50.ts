@@ -1,17 +1,25 @@
+import { missionStep, phoneCall } from './careerCalls';
+import { feastMeals, festivalStops, type FeastMeal } from './lakeFestival';
 import { assignShift } from '../life/career';
 import type { Phrase } from '../gameWords';
 import { addTime, journeyLevels, level, word, type Game } from '../life/model';
 import { reached } from './cityLife';
 import { cleanup, fieldBlock, itinerary50 } from './missionField';
 import { receive } from '../life/wallet';
+import { careers, needsCareer, professions, tradeOf, type Career, type Trade } from './professions';
+import { correctPack, retailOrder, tradeMission, type StockLine } from './tradeMissions';
+import { farmWork } from './farmWork';
 
 export type Mission50Step = {
   task: string;
   line: Phrase;
-  mode: 'answer' | 'arrange' | 'check' | 'number';
+  mode: 'answer' | 'arrange' | 'check' | 'number' | 'pack';
+  stock?: StockLine[];
+  receipt?: string;
   at?: string;
   condition?: string;
   chapter?: number;
+  call?: number;
   /** Index 0 is always the correct answer for 'answer'; ordered words for 'arrange'. */
   answers: string[];
   hint: string;
@@ -38,8 +46,10 @@ export type Missions50State = {
   floor?: number;
   paid?: number[];
   completed: number[];
-  branch?: { stock: number; revenue: number; costs: number; day: number };
-  active?: { id: number; step: number; wrong: number; tidied?: number; inspected?: boolean; planned?: boolean; paid?: boolean; stored?: boolean; cooked?: boolean };
+  meal?: FeastMeal;
+  path?: Career;
+  workDay?: number;
+  active?: { id: number; step: number; wrong: number; units?:number; tidied?: number; inspected?: boolean; planned?: boolean; paid?: boolean; stored?: boolean; cooked?: boolean; collected?:boolean; lake?:boolean };
 };
 
 export type TierMeta = {
@@ -59,9 +69,9 @@ export const MISSION50_TIERS: TierMeta[] = [
   { tier: 5, range: '21–25', from: 21, to: 25, hsk: 'HSK 3', unlock: 'Barista cao cấp C4 · Điều phối ca' },
   { tier: 6, range: '26–30', from: 26, to: 30, hsk: 'HSK 4', unlock: 'Quản lý C5' },
   { tier: 7, range: '31–35', from: 31, to: 35, hsk: 'HSK 4', unlock: 'Chủ quán C6' },
-  { tier: 8, range: '36–40', from: 36, to: 40, hsk: 'HSK 5', unlock: 'Đủ điều kiện mở rộng' },
-  { tier: 9, range: '41–45', from: 41, to: 45, hsk: 'HSK 5–6', unlock: 'Hai cửa hàng' },
-  { tier: 10, range: '46–50', from: 46, to: 50, hsk: 'HSK 6', unlock: 'Chơi tự do sau cốt truyện' },
+  { tier: 8, range: '36–40', from: 36, to: 40, hsk: 'HSK 5', unlock: 'Góp sức cho khu phố' },
+  { tier: 9, range: '41–45', from: 41, to: 45, hsk: 'HSK 5–6', unlock: 'Bí mật chuyến hàng đêm' },
+  { tier: 10, range: '46–50', from: 46, to: 50, hsk: 'HSK 6', unlock: 'Bữa tiệc bên hồ' },
 ];
 
 const q = (
@@ -107,6 +117,13 @@ function m(
   const tier = Math.ceil(id / 5);
   const meta = MISSION50_TIERS[tier - 1];
   const milestone = id % 5 === 0;
+  const path = itinerary50(id, at, speaker, steps);
+  // Append so existing save indices still refer to the same stops.
+  if (id >= 10) {
+    const last = path[path.length - 1].at ?? at;
+    path.push(phoneCall(id, last, 1, 1));
+    if (milestone) path.push(phoneCall(id, last, 2, 1));
+  }
   return {
     id,
     tier,
@@ -120,7 +137,7 @@ function m(
     speaker,
     xp: 80 + tier * 35 + (milestone ? 120 : 0),
     yuan: 15 + tier * 8 + (milestone ? 30 : 0),
-    steps: itinerary50(id, at, speaker, steps),
+    steps: path,
   };
 }
 
@@ -369,76 +386,101 @@ export const MISSIONS_50: Mission50[] = [
     say('Khẳng định giá trị cốt lõi của quán DoDo', '对面新店半价促销，我们怎么办？|Quán đối diện giảm nửa giá, mình làm sao đây?',
       '我们/靠/稳定品质/留住/回头客', '我们靠稳定品质留住回头客 = Chúng ta giữ khách quen bằng chất lượng ổn định.')),
 
-  m(40, 'Đạt lợi nhuận mục tiêu', 'bank', '903', 'Thử thách mốc cấp 40: Bán ba đơn, kiểm tra tiền lãi và chuẩn bị mở rộng.',
+  m(40, 'Đạt lợi nhuận mục tiêu', 'bank', '903', 'Bán ba đơn, kiểm tra tiền lãi và nhận lời giúp hội làm vườn chuẩn bị ngày hội bên hồ.',
     q('Đọc báo cáo tài chính quý đầu tiên', '连续三个月实现盈利，现金流充足，具备扩张条件。|Ba tháng liên tiếp có lãi, dòng tiền dồi dào, đủ điều kiện mở rộng.',
       'Lãi 3 tháng liên tiếp, đủ điều kiện mở rộng', 'Còn đang lỗ nhẹ tháng thứ ba', 'Chưa đủ dòng tiền trả lương', '连续 = liên tiếp, 现金流 = dòng tiền.'),
     say('Chia sẻ tin vui đạt mốc lợi nhuận cùng cả nhóm', '这个季度的净利率达标了吗？|Tỷ suất lợi nhuận ròng quý này đạt chỉ tiêu chưa?',
       '我们已经/顺利/达成/季度/盈利目标', '我们已经顺利达成季度盈利目标 = Chúng ta đã hoàn thành suôn sẻ mục tiêu lợi nhuận quý.')),
 
-  // ==================== CHẶNG 9: CẤP 41–45 (HSK 5 — HAI CỬA HÀNG) ====================
-  m(41, 'Khảo sát thị trường', 'park', '606', 'Khảo sát cư dân quanh công viên để chọn vị trí mở cửa hàng thứ hai.',
-    q('Rút ra kết luận từ phiếu khảo sát', '超过七成受访者希望公园附近有安静的茶饮空间。|Hơn 70% người được hỏi mong gần công viên có không gian trà yên tĩnh.',
-      'Hơn 70% muốn quán trà yên tĩnh gần công viên', 'Khách chỉ muốn quán mở lúc nửa đêm', 'Không ai uống trà quanh công viên', '超过七成 = hơn 70% (7 phần 10).'),
-    say('Hỏi ý kiến cư dân về mức giá mong muốn', '您平时在公园散步后会买饮料吗？|Bình thường đi dạo công viên xong bạn có mua đồ uống không?',
-      '请问/您/最看重/饮品的/哪些特点', '请问您最看重饮品的哪些特点 = Xin hỏi bạn coi trọng đặc điểm nào nhất của đồ uống?')),
+  // Chặng 9 · Bí mật chuyến hàng đêm
+  m(41, 'Chiếc chuông bên ao', 'park', '606', 'Tiểu Mẫn nghe tiếng chuông lúc trời nổi gió. Chiếc xe chở hạt giống của cả phố đã biến mất. Vào nông trại tìm dấu vết bên ao cá.',
+    q('Phân biệt điều tận mắt thấy với lời đồn', '我只听见车铃响，并没亲眼看见谁把车推走了。|Tớ chỉ nghe tiếng chuông xe, không tận mắt thấy ai đẩy xe đi.',
+      'Chưa thể xác định ai đẩy xe', 'Tiểu Mẫn đã nhận mặt người đẩy xe', 'Chiếc xe không có chuông', '亲眼 là tận mắt chứng kiến.'),
+    say('Nhờ giữ lại sợi dây buộc chuông', '这根绳子上为什么打了三个结？|Vì sao sợi dây này có ba nút thắt?',
+      '先把/这根绳子/收好/等找到车主/再问清楚', '先…再… diễn tả hai hành động theo thứ tự.')),
 
-  m(42, 'Đăng ký thương hiệu', 'bank', '903', 'Hoàn tất thủ tục đăng ký tên thương hiệu và bộ nhận diện quán DoDo.',
-    q('Hiểu mục đích của việc đăng ký nhãn hiệu', '完成商标注册后，品牌名称和标识将受到法律保护。|Sau khi đăng ký nhãn hiệu, tên thương hiệu và biểu trưng sẽ được pháp luật bảo hộ.',
-      'Tên và logo thương hiệu được pháp luật bảo hộ', 'Được miễn toàn bộ tiền thuê nhà', 'Không cần đóng thuế kinh doanh', '商标注册 = đăng ký nhãn hiệu.'),
-    say('Xác nhận đã nộp đủ hồ sơ đăng ký', '品牌标识和申请材料都带齐了吗？|Logo thương hiệu và hồ sơ đăng ký mang đủ hết chưa?',
-      '商标/注册/材料/已经/提交完毕', '商标注册材料已经提交完毕 = Hồ sơ đăng ký nhãn hiệu đã được nộp hoàn tất.')),
+  m(42, 'Tấm vé không có khách', 'station', '797', 'Bác Trần nhặt được một vé gửi hàng kẹp trong lịch xe. Mực đã nhòe, chỉ còn đọc được lời nhắn của tài xế.',
+    q('Xác định bến nhận hàng', '乘客在二号站台上车，寄存的货物却得去一号站台领取。|Khách lên xe ở sân số hai, còn hàng ký gửi phải nhận ở sân số một.',
+      'Bến 1', 'Bến 2', 'Bến 12', '却 báo hiệu sự khác biệt giữa hai vế.'),
+    say('Xin xem sổ nhận hàng', '您能证明这张票属于那批货吗？|Cháu có thể chứng minh tấm vé này thuộc lô hàng đó không?',
+      '能否/让我/核对一下/当天的/签收记录', '核对 là đối chiếu, 签收记录 là sổ ký nhận.')),
 
-  m(43, 'Chọn đối tác', 'tea', '2933', 'Lựa chọn đối tác cung ứng trà hữu cơ và bánh tươi đồng hành cho hai cửa hàng.',
-    q('Đánh giá tiêu chí chọn đối tác cung ứng', '供应商必须提供质检报告，并保证旺季不断货。|Nhà cung ứng phải cung cấp giấy kiểm định chất lượng và đảm bảo mùa cao điểm không đứt hàng.',
-      'Có kiểm định chất lượng và không đứt hàng mùa cao điểm', 'Chỉ cần giao giá rẻ nhất', 'Chỉ giao vào ngày mưa', '不断货 = không bị đứt hàng.'),
-    say('Đề xuất thử nghiệm giao hàng trong một tháng', '我们非常期待与贵店合作。|Chúng tôi rất mong được hợp tác với quý tiệm.',
-      '我们可以/先/试合作/一个月/看看', '我们可以先试合作一个月看看 = Chúng ta có thể hợp tác thử một tháng xem sao.')),
+  m(43, 'Hai kiện cùng người nhận', 'post', '171', 'Chú Hà tìm thấy hai phiếu mang tên bà Lâm. Chỉ một kiện có dấu hình chiếc lá của trại.',
+    q('Nhận ra kiện hạt giống', '六号箱装的是灯笼，八号箱才盖着叶子形的印章。|Thùng số sáu đựng đèn lồng, chỉ thùng số tám có dấu hình lá.',
+      'Thùng số 8', 'Thùng số 6', 'Cả hai thùng', '才 nhấn mạnh đúng thùng mang con dấu.'),
+    say('Nhờ chú Hà giữ lại nhãn gốc', '这张标签还能派上用场吗？|Nhãn này còn dùng được không?',
+      '请/保留原件/以便/查明/货物的去向', '以便 có nghĩa là để tiện cho việc gì.')),
 
-  m(44, 'Ký hợp đồng hợp tác', 'store', '2419', 'Rà soát kỹ quyền lợi, trách nhiệm và điều khoản chấm dứt hợp đồng trước khi đặt bút ký.',
-    q('Kiểm tra điều khoản quan trọng trong hợp đồng', '双方须明确违约责任、保密义务以及收益分配比例。|Hai bên cần nêu rõ trách nhiệm vi phạm, nghĩa vụ bảo mật và tỷ lệ chia lợi nhuận.',
-      'Rõ ràng về vi phạm, bảo mật và chia lợi nhuận', 'Chỉ cần thỏa thuận miệng không cần giấy tờ', 'Bỏ qua phần trách nhiệm hai bên', '违约责任 = trách nhiệm vi phạm hợp đồng.'),
-    say('Chốt ký kết hợp đồng hợp tác chính thức', '所有条款双方都核对无误了。|Tất cả điều khoản hai bên đều đã đối chiếu chính xác.',
-      '祝我们/合作愉快/共创/双赢', '祝我们合作愉快，共创双赢 = Chúc chúng ta hợp tác vui vẻ, cùng tạo thành công đôi bên.')),
+  m(44, 'Ổ khóa trong cuốn sổ', 'library', '625', 'Ông Lưu giữ một hộp thiếc của hội làm vườn. Ghép ba con số đã ghi trong sổ manh mối để mở hộp.',
+    q('Đọc quy tắc ghi mã', '先数绳结，再看站台，最后填箱号。|Đếm nút thắt trước, xem số bến sau, cuối cùng điền số thùng.',
+      'Nút thắt → bến → thùng', 'Bến → thùng → nút thắt', 'Thùng → bến → nút thắt', '最后 là bước cuối cùng.'),
+    say('Giải thích vì sao cần xem bản đồ cũ', '箱底压着一张泛黄的地图。|Dưới đáy hộp có một tấm bản đồ đã ngả vàng.',
+      '或许/这张旧地图/能帮我们/找到/避雨的地方', '或许 là có lẽ. 避雨 là trú mưa.')),
 
-  m(45, 'Mở chi nhánh', 'store', '2703', 'Thử thách mốc cấp 45: Khai trương cửa hàng thứ hai và chính thức vận hành mô hình hai cửa hàng!',
-    q('Phân biệt doanh thu từng cửa hàng', '总店与分店独立核算，便于精准分析各自的客单价。|Cửa hàng chính và chi nhánh hạch toán riêng để phân tích chính xác giá trị đơn từng nơi.',
-      'Hạch toán tách biệt từng quán để theo dõi hiệu quả', 'Gộp chung không cần biết quán nào lãi', 'Chỉ tính doanh thu quán mới', '独立核算 = hạch toán độc lập.'),
-    say('Tuyên bố khai trương cửa hàng thứ hai', '分店今天正式剪彩开业啦！|Chi nhánh hôm nay chính thức cắt băng khai trương rồi!',
-      '欢迎/光临/多多茶馆的/第二家/店', '欢迎光临多多茶馆的第二家店 = Chào mừng đến với cửa hàng thứ hai của Tiệm trà DoDo!')),
+  m(45, 'Người đẩy xe trong mưa', 'park', '389', 'Bản đồ đánh dấu mái che trong vườn quả. Tìm lại xe, đối chiếu niêm phong rồi nghe bà Lâm kể vì sao bà ra ngoài giữa đêm.',
+    q('Tìm lý do xe bị chuyển đi', '眼看湖水就要漫过小路，我只好把车推到果园的棚子里。|Thấy nước hồ sắp tràn qua đường, bà đành đẩy xe vào mái che trong vườn quả.',
+      'Bà chuyển xe để cứu hạt giống', 'Bà đã bán xe cho bưu điện', 'Bà đem xe ra bến đón khách', '只好 nghĩa là đành phải làm vậy.'),
+    say('Đính chính tin đồn với hàng xóm', '大家还以为种子被偷了呢！|Mọi người vẫn tưởng hạt giống bị trộm!',
+      '多亏/林奶奶/及时转移了/种子/我们才/保住了收成', '多亏…才… diễn tả nhờ có ai đó mới đạt được kết quả.')),
 
-  // ==================== CHẶNG 10: CẤP 46–50 (HSK 6 — THƯƠNG HIỆU THÀNH PHỐ) ====================
-  m(46, 'Tuyển quản lý', 'store', '797', 'Đào tạo và trao quyền cho quản lý chi nhánh để bạn tập trung chiến lược dài hạn.',
-    q('Xác định năng lực cốt lõi của quản lý chi nhánh', '优秀的分店经理既要统筹日常运营，又要具备危机预判意识。|Quản lý chi nhánh giỏi vừa điều phối vận hành hằng ngày vừa có tư duy dự báo rủi ro.',
-      'Vừa vận hành tốt vừa biết dự báo rủi ro', 'Chỉ cần biết pha một loại trà', 'Không cần báo cáo định kỳ', '统筹 = điều phối tổng thể, 预判 = dự báo trước.'),
-    say('Trao quyền quản lý chi nhánh cho cộng sự tin cậy', '谢谢老板信任，我一定不负所托。|Cảm ơn chị chủ tin tưởng, em nhất định không phụ kỳ vọng.',
-      '从今天起/分店的/日常运营/交给你了', '从今天起，分店的日常运营交给你了 = Từ hôm nay, việc vận hành hằng ngày của chi nhánh giao cho bạn.')),
+  // Chặng 10 · Bữa tiệc bên hồ
+  m(46, 'Giỏ quà của bốn mùa', 'park', '633', 'Cả phố muốn cảm ơn bà Lâm. Gom hai cà rốt, hai bắp ngô, một táo và một cam trong kho trại, rồi đóng giỏ tại quầy.',
+    q('Kiểm tra phần rau còn thiếu', '清单上的水果已经凑齐，蔬菜还差两根胡萝卜。|Trái cây đã đủ, rau còn thiếu hai củ cà rốt.',
+      'Bổ sung hai cà rốt', 'Bổ sung hai táo', 'Bỏ hai bắp ngô ra', '还差 là vẫn còn thiếu.'),
+    say('Ghi tên người góp quà', '这么多礼物，该署谁的名字？|Bao nhiêu quà thế này, nên ghi tên ai?',
+      '这份礼物/凝聚了/大家的心意/就写/全体邻居吧', '凝聚了大家的心意 là chứa đựng tấm lòng của mọi người.')),
 
-  m(47, 'Xử lý khủng hoảng', 'store', '1155', 'Bình tĩnh xử lý tin đồn thất thiệt về nguyên liệu bằng sự minh bạch và kiểm định rõ ràng.',
-    q('Chọn bước ứng phó khủng hoảng truyền thông chuẩn mực', '第一时间公布检测报告并开放透明厨房，用事实消除公众疑虑。|Công bố báo cáo kiểm định ngay lập tức và mở khu pha chế minh bạch để xóa tan nghi ngờ bằng sự thật.',
-      'Công khai kiểm định & khu pha chế minh bạch ngay lập tức', 'Đóng tài khoản và chờ dư luận quên', 'Đổ lỗi cho khách hàng', '消除疑虑 = xóa tan nghi ngờ.'),
-    say('Gửi thông cáo minh bạch tới toàn thể khách hàng', '顾客都在询问原料是否安全。|Khách hàng đang hỏi liệu nguyên liệu có an toàn không.',
-      '我们/郑重承诺/所有原料/均可溯源', '我们郑重承诺，所有原料均可溯源 = Chúng tôi trịnh trọng cam kết toàn bộ nguyên liệu đều truy xuất được.')),
+  m(47, 'Hai công thức, một lời mời', 'home', '1906', 'Bác Ngô nhờ bạn nấu một món ở nhà. Bánh trứng ngô dành cho trường học. Bánh mì nướng trứng phô mai dành cho ca trực phòng khám.',
+    q('Tách đơn của hai nhóm khách', '学校订的是玉米鸡蛋饼，诊所值夜班的同事想吃奶酪鸡蛋吐司。|Trường đặt bánh trứng ngô, người trực đêm ở phòng khám muốn bánh mì trứng phô mai.',
+      'Bánh trứng ngô đến trường', 'Cả hai món tới trường', 'Bánh mì tới trường', '值夜班 là trực đêm.'),
+    say('Nhờ bác Ngô lo phần còn lại', '你只能做一道，另一道怎么办？|Cháu chỉ làm được một món, còn món kia thì sao?',
+      '剩下的/那一份/就麻烦您/帮忙/准备了', '麻烦您 là lời nhờ giúp lịch sự.')),
 
-  m(48, 'Dự hội chợ', 'park', '2421', 'Đại diện thương hiệu DoDo tham dự hội chợ ẩm thực và văn hóa lớn nhất thành phố.',
-    q('Hiểu nội dung lời mời từ ban tổ chức hội chợ', '组委会诚邀贵品牌在主舞台分享社区茶饮的创业故事。|Ban tổ chức trân trọng mời thương hiệu chia sẻ câu chuyện khởi nghiệp trà cộng đồng trên sân khấu chính.',
-      'Mời chia sẻ hành trình khởi nghiệp trên sân khấu chính', 'Mời đến dọn dẹp gian hàng', 'Chỉ gửi tờ rơi không cần thuyết trình', '诚邀 = trân trọng kính mời.'),
-    say('Giới thiệu triết lý thương hiệu trước khán giả hội chợ', '请问多多品牌最打动人心的是什么？|Xin hỏi điều lay động lòng người nhất ở thương hiệu DoDo là gì?',
-      '我们/始终/以诚待客/用心/做好每杯茶', '我们始终以诚待客，用心做好每杯茶 = Chúng tôi luôn đãi khách bằng sự chân thành, tận tâm làm tốt từng ly trà.')),
+  m(48, 'Chuyến giao trước giờ tiệc', 'school', '1388', 'Khả Khả cùng bạn mang món vừa nấu đến người nhận. Đổi hộp bánh lấy một lá thư gửi bà Lâm.',
+    q('Giữ kín tên người viết thư', '请把信亲手交给林奶奶，暂时别透露是谁写的。|Hãy trao tận tay bà Lâm, tạm thời đừng tiết lộ người viết.',
+      'Giao tận tay bà và giữ kín tên', 'Đọc to tên tác giả', 'Để thư ở bến xe', '亲手 là tự tay, 透露 là tiết lộ.'),
+    say('Hẹn giờ mở thư', '什么时候拆开这封信最合适？|Lúc nào mở lá thư này là thích hợp nhất?',
+      '等到/湖边的灯/全部亮起/再请奶奶/拆开吧', '等到…再… là đợi tới khi… rồi mới…')),
 
-  m(49, 'Mở rộng chuỗi', 'bank', '903', 'Chuẩn hóa công thức, đào tạo và chuỗi cung ứng để sẵn sàng nhân rộng thành chuỗi thương hiệu.',
-    q('Nhận diện yếu tố quyết định khi nhân rộng chuỗi', '只有将配方、培训与品控彻底标准化，连锁扩张才能行稳致远。|Chỉ khi chuẩn hóa triệt để công thức, đào tạo và kiểm soát chất lượng thì mở rộng chuỗi mới bền vững lâu dài.',
-      'Chuẩn hóa triệt để công thức, đào tạo và kiểm soát chất lượng', 'Mỗi chi nhánh tự pha theo ý thích', 'Mở thật nhanh rồi sửa chất lượng sau', '标准化 = chuẩn hóa, 行稳致远 = đi vững tiến xa.'),
-    say('Phê duyệt bộ quy chuẩn vận hành chuỗi DoDo', '连锁门店的运营手册已经定稿。|Sổ tay vận hành chuỗi cửa hàng đã hoàn thiện bản cuối.',
-      '标准/已定/让我们/稳步/迈向新阶段', '标准已定，让我们稳步迈向新阶段 = Tiêu chuẩn đã định, hãy cùng vững bước sang giai đoạn mới.')),
+  m(49, 'Đường đèn về phía hồ', 'florist', '2703', 'Tiểu Lan mang đèn lồng tới tiệm hoa. Tính số đèn còn dùng được rồi đến công viên ghép lời nhắn dẫn bà ra bờ hồ.',
+    q('Chọn lối đi theo lời Tiểu Lan', '近路虽然省时，但台阶太陡，还是沿湖边的缓坡走吧。|Đường tắt nhanh hơn nhưng bậc quá dốc, hãy đi theo dốc thoải ven hồ.',
+      'Đi theo dốc thoải ven hồ', 'Leo bậc thang đường tắt', 'Đi đến nhà ga', '虽然…但… diễn đạt sự nhượng bộ.'),
+    say('Hẹn bà tại nơi thắp đèn', '我怎么知道你们在哪儿？|Làm sao bà biết các cháu ở đâu?',
+      '您/沿着灯笼/一直往前走/就能看见/我们了', '沿着 là đi men theo.')),
 
-  m(50, 'Nhận danh hiệu thành phố', 'park', '389', 'Thử thách mốc cấp 50: Vinh danh Thương hiệu tiêu biểu Thành phố DoDo cùng bà Lâm và toàn thể cư dân — mở chế độ chơi tự do!',
-    q('Nghe lời vinh danh tại lễ trao giải thành phố', '谨授予多多茶馆“城市温度品牌”称号，感谢你们凝聚邻里温情。|Trân trọng trao danh hiệu “Thương hiệu Ấm áp Thành phố” cho Tiệm trà DoDo, cảm ơn các bạn đã gắn kết tình làng nghĩa xóm.',
-      'Vinh danh thương hiệu gắn kết tình cảm cộng đồng', 'Trao giải thi chạy công viên', 'Thông báo đổi tên đường phố', '谨授予 = trân trọng trao tặng, 凝聚 = gắn kết.'),
-    say('Phát biểu nhận giải và tri ân cả khu phố DoDo', '请您发表获奖感言！|Xin mời bạn phát biểu cảm nghĩ khi nhận giải!',
-      '这份荣誉/属于/一路/陪伴我的/每个人', '这份荣誉属于一路陪伴我的每个人 = Vinh dự này thuộc về tất cả mọi người đã đồng hành cùng tôi suốt chặng đường.')),
+  m(50, 'Chiếc ghế cạnh bà Lâm', 'park', '389', 'Chiếc bàn số một đã được đưa ra hồ. Bên cạnh bà Lâm còn một ghế trống. Mở thư, tìm người được mời và chụp tấm ảnh cuối cùng.',
+    q('Đọc dòng cuối lá thư', '每次合影，小雪总忙着拍照。这一次，请把她身边的位置留给小雪。|Mỗi lần chụp ảnh, Tiểu Tuyết luôn bận cầm máy. Lần này hãy dành ghế cạnh bà cho Tiểu Tuyết.',
+      'Để Tiểu Tuyết ngồi cạnh bà', 'Nhờ Tiểu Tuyết tiếp tục chụp ảnh', 'Cất chiếc ghế trống', '留给 nghĩa là dành cho.'),
+    say('Hẹn nhau trở lại vào mùa sau', '明年这个时候，咱们还来吗？|Giờ này năm sau, chúng ta lại tới đây nhé?',
+      '等到/明年丰收的时候/我们/还在这张桌旁/团聚', '团聚 là sum họp sau thời gian xa cách.')),
 ];
 
 export const MISSION50_BY_ID = new Map(MISSIONS_50.map((item) => [item.id, item]));
+
+const routes = new Map<Trade, Mission50[]>();
+export function journeyMissions(g:Game) {
+  const trade=tradeOf(g);
+  if (!trade) return MISSIONS_50;
+  let route=routes.get(trade);
+  if (!route) {
+    route=MISSIONS_50.map(m=>{
+      if (m.id>=6 && m.id<=40) return tradeMission(m,trade);
+      if (m.id===48) return {...m,steps:m.steps.map(s=>s.at==='store'
+        ? {...s,at:professions[trade].site,task:s.call?s.task:'Báo tin cho Khả Khả từ nơi làm việc'} : s)};
+      return m;
+    });
+    routes.set(trade,route);
+  }
+  return route;
+}
+
+export function retailShift(g:Game) {
+  const trade=tradeOf(g);
+  const state=g.dodoMissions50;
+  if (!trade || trade==='farm' || !state?.completed.includes(8) || state.workDay===g.day || g.time>19*60) return;
+  const index=(g.day-1)%Math.min(35,state.completed.length-5);
+  return {trade,order:retailOrder(trade,index,g.day),yuan:80+10*Math.floor((Math.min(40,state.completed.length)-5)/5)};
+}
 
 // Only a contiguous prefix unlocks missions. Keep receipts beyond a gap
 // separately so repairing an old save cannot pay for the same work twice.
@@ -450,14 +492,35 @@ export function restoreMissions50(g: Game): Game {
   const gap = completed.findIndex((id, i) => id !== i + 1);
   const paid = [...new Set([...list(raw?.paid), ...(gap < 0 ? [] : completed.splice(gap))])].filter(id => id > completed.length);
   const clean: Missions50State = { version: 2, completed };
+  if (completed.length>=5 && raw?.path && careers.includes(raw.path)) clean.path=raw.path;
+  if (completed.length>=8 && (clean.path==='market' || clean.path==='fashion') &&
+      raw.workDay && Number.isInteger(raw.workDay) && raw.workDay>0 && raw.workDay<=g.day)
+    clean.workDay=raw.workDay;
   if (paid.length) clean.paid = paid;
-  const floor = raw?.version === 2 ? raw.floor : Math.max(level(g), completed.length);
+  const floor = raw?.version === 2 ? raw.floor : Math.max(Math.min(50,level(g)), completed.length);
   if (floor && Number.isInteger(floor) && floor >= 1 && floor <= 50) clean.floor = floor;
   const a = raw?.active;
   if (a && a.id === completed.length + 1 && a.id <= 50 && Number.isSafeInteger(a.wrong) && a.wrong >= 0 &&
-      Number.isInteger(a.step) && a.step >= 0 && a.step < (raw.version === 2 ? MISSIONS_50[a.id - 1].steps.length : 2)) {
+      Number.isInteger(a.step) && a.step >= 0 && a.step < (raw.version !== 2 ? 2 :
+        a.id>=41 && !a.lake ? 9 : journeyMissions(g)[a.id - 1].steps.length)) {
     // The earlier two-question format did not record any map interaction.
     clean.active = { id: a.id, step: raw.version === 2 ? a.step : 0, wrong: a.wrong };
+    if (clean.path==='farm' && a.id>=6 && a.id<=40) {
+      const count=farmWork[a.id-6][4];
+      if (a.units && Number.isInteger(a.units) && a.units>0 && a.units<=count) clean.active.units=a.units;
+      const gate=journeyMissions(g)[a.id-1].steps.findIndex(s=>s.condition==='farmWork');
+      if (clean.active.step>gate && clean.active.units!==count) clean.active.step=gate;
+    }
+    // Pre-festival steps described a different story. Keep completed missions
+    // and restart just the unfinished one when its old index no longer applies.
+    if (a.id>=41) {
+      clean.active.lake=true;
+      if (!a.lake) clean.active.step=0;
+      if (a.lake && a.step>0 && a.collected===true && Object.hasOwn(festivalStops,a.id)) clean.active.collected=true;
+      const gate=MISSIONS_50[a.id-1].steps.findIndex(s=>s.condition==='lake' || s.condition==='meal');
+      if (gate>=0 && clean.active.step>gate &&
+          (a.id===47 ? !raw.meal || !feastMeals.includes(raw.meal) : !clean.active.collected)) clean.active.step=gate;
+    }
     if (a.id === 2 && a.tidied !== cleanup.length) clean.active.step = 0;
     if (a.id === 2 && a.tidied && Number.isInteger(a.tidied) && a.tidied <= cleanup.length && a.tidied > 0)
       clean.active.tidied = a.tidied;
@@ -471,18 +534,14 @@ export function restoreMissions50(g: Game): Game {
     // Earlier saves asked the dinner question before the actual cooking step.
     if (a.id === 4 && !a.cooked && clean.active.step === 3) clean.active.step = 2;
   }
-  const branch = raw?.branch;
-  if (completed.length >= 45 && g.business.stage >= 7) {
-    if (branch && [branch.stock, branch.revenue, branch.costs, branch.day].every(n => Number.isSafeInteger(n) && n >= 0)
-        && branch.day <= g.day && branch.stock <= 10) clean.branch = branch;
-    else clean.branch = { stock: 0, revenue: 0, costs: 0, day: 0 };
-  }
+  if (raw?.meal && feastMeals.includes(raw.meal) && (completed.length>=47 || clean.active?.id===47))
+    clean.meal=raw.meal;
   return JSON.stringify(clean) === JSON.stringify(raw) ? g : { ...g, dodoMissions50: clean };
 }
 
 export function nextMission50(g: Game): Mission50 | undefined {
   const done = new Set(g.dodoMissions50?.completed ?? []);
-  return MISSIONS_50.find(item => !done.has(item.id));
+  return journeyMissions(g).find(item => !done.has(item.id));
 }
 
 export function mission50Status(g: Game, id: number): 'done' | 'active' | 'available' | 'locked' {
@@ -495,7 +554,7 @@ export function mission50Status(g: Game, id: number): 'done' | 'active' | 'avail
 
 export function target50(g: Game, mission: Mission50) {
   const active = g.dodoMissions50?.active;
-  return mission.steps[active?.id === mission.id ? active.step : 0].at ?? mission.at;
+  return missionStep(mission,active?.id === mission.id ? active.step : 0,g.day,g.dodoMissions50?.meal).at ?? mission.at;
 }
 
 function finishMission(g: Game, state: Missions50State, mission: Mission50) {
@@ -509,24 +568,45 @@ function finishMission(g: Game, state: Missions50State, mission: Mission50) {
   } else {
     g.xp += xp;
     g.today.xp += xp;
+    if (tradeOf(g) && id>=6 && id<=40) {
+      g.work+=xp;
+      g.today.work+=xp;
+    }
     receive(g, 'NV #' + id + ' · ' + title, yuan * 10);
   }
   const promotion: Record<number, number> = { 15: 2, 20: 3, 25: 4, 29: 5 };
-  g.career = Math.max(g.career, promotion[id] ?? 1);
-  if (id === 45 && !state.branch) {
-    g.fund -= 1000;
-    state.branch = { stock: 10, revenue: 0, costs: 1000, day: 0 };
-  }
+  if (!tradeOf(g)) g.career = Math.max(g.career, promotion[id] ?? 1);
   if (mission.milestone) g.history.push('Ngày ' + g.day + ' · Mốc ' + id + ' · ' + mission.unlock);
-  if (id === 50) g.history.push('Thương hiệu Ấm áp Thành phố · 多多茶馆');
+  if (id === 50) g.history.push('Người giữ lửa bên hồ · 湖畔团圆');
 }
 
 export function mission50Action(g: Game, key: string): boolean {
   if (g.queue.length || g.route || g.report || g.bill) return false;
   const parts = key.split(':');
   const [, , action, idStr, stepStr, x, y, input] = parts;
+  if (action==='choose') {
+    const state=g.dodoMissions50;
+    const path=careers.find(p=>p===idStr);
+    if (parts.length!==4 || !path || !state || state.completed.length!==5 || state.active || state.path===path) return false;
+    state.path=path;
+    g.today.shift=0;
+    return true;
+  }
+  if (action==='work') {
+    const shift=retailShift(g);
+    if (!shift || parts.length!==8 || idStr!==String(g.day) || stepStr!==String(g.rev-1) ||
+        !x || !y || !reached(shift.trade,{x:+x,y:+y}) || !correctPack(shift.order.lines,input)) return false;
+    g.dodoMissions50!.workDay=g.day;
+    receive(g,'Ca bán hàng · '+professions[shift.trade].name,shift.yuan*10);
+    g.xp+=60;
+    g.today.xp+=60;
+    g.work+=60;
+    g.today.work+=60;
+    addTime(g,60);
+    return true;
+  }
   const id = Number(idStr);
-  const mission = MISSION50_BY_ID.get(id);
+  const mission = journeyMissions(g)[id-1];
   if (!mission || idStr !== String(id) || nextMission50(g)?.id !== id) return false;
   if (action === 'tidy') {
     const run = g.dodoMissions50?.active;
@@ -546,22 +626,25 @@ export function mission50Action(g: Game, key: string): boolean {
     return true;
   }
   if (action === 'start') {
-    if (parts.length !== 4 || mission50Status(g, id) !== 'available' || g.dodoMissions50?.active) return false;
-    const state: Missions50State = g.dodoMissions50 ??= { version: 2, completed: [], ...(level(g) > 1 ? { floor: level(g) } : {}) };
-    state.active = { id, step: 0, wrong: 0 };
+    if (parts.length !== 4 || needsCareer(g) || mission50Status(g, id) !== 'available' || g.dodoMissions50?.active) return false;
+    const state: Missions50State = g.dodoMissions50 ??= { version: 2, completed: [], ...(level(g) > 1 ? { floor: Math.min(50,level(g)) } : {}) };
+    state.active = { id, step: 0, wrong: 0, ...(id>=41 ? {lake:true} : {}) };
     return true;
   }
   const state = g.dodoMissions50;
   const run = state?.active;
   if (action !== 'solve' || parts.length !== 8 || !state || !run || run.id !== id || String(run.step) !== stepStr ||
       !input || !x || !y || !Number.isFinite(+x) || !Number.isFinite(+y)) return false;
-  const step = mission.steps[run.step];
+  const step = missionStep(mission, run.step, g.day,state.meal);
   if (id === 4 && run.step === 3 && !run.cooked) return false;
   if (!step || !reached(step.at ?? mission.at, { x: +x, y: +y })) return false;
   let solved: boolean;
   if (step.mode === 'check') {
     if (input !== 'confirm' || fieldBlock(g, step)) return false;
     solved = true;
+  } else if (step.mode === 'pack') {
+    if (!step.stock || !/^[0-3](,[0-3]){5}$/.test(input)) return false;
+    solved=correctPack(step.stock,input);
   } else if (step.mode === 'number') {
     if (!/^(0|[1-9]\d{0,5})$/.test(input)) return false;
     solved = input === step.answers[0];

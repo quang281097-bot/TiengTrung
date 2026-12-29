@@ -422,6 +422,47 @@ export const dishes: Recipe[] = [
       '撒葱花|Rắc hành',
     ],
   ],
+  [
+    1, '玉米鸡蛋饼|Bánh trứng ngô',
+    { 玉米:1, 鸡蛋:2, 面粉:1, 牛奶:1, 油:1 },
+    ['剥玉米粒|Tách hạt ngô', egg, '倒牛奶|Rót sữa', '加面粉|Thêm bột mì', '加玉米粒|Thêm ngô',
+      stir, hot, oil, '倒入面糊|Đổ bột vào chảo', '煎至两面金黄|Chiên vàng hai mặt', off, serve],
+  ],
+  [
+    1, '奶酪鸡蛋吐司|Bánh mì nướng trứng phô mai',
+    { 吐司:1, 鸡蛋:2, 奶酪:1, 黄油:1, 西红柿:1 },
+    ['洗西红柿|Rửa cà chua','切西红柿|Thái cà chua', hot, '放黄油|Cho bơ vào chảo',
+      '煎吐司|Áp chảo bánh mì', egg, '煎鸡蛋|Chiên trứng', '放奶酪|Thêm phô mai', off,
+      '夹入鸡蛋和西红柿|Kẹp trứng và cà chua vào bánh', serve],
+  ],
+  [
+    2, '西兰花炒虾仁|Tôm xào bông cải xanh',
+    { 西兰花:1, 虾:2, 蒜:1, 生抽:1, 油:1, 黑胡椒:1 },
+    [wash, '切西兰花|Cắt bông cải', '剥虾|Bóc vỏ tôm', '切蒜|Băm tỏi', hot, oil,
+      '炒蒜末|Phi tỏi', '放虾仁|Cho tôm vào', '放西兰花|Thêm bông cải', '加生抽|Thêm xì dầu',
+      '撒黑胡椒|Rắc tiêu đen', fry, off, serve],
+  ],
+  [
+    2, '肉末茄子|Cà tím xào thịt băm',
+    { 茄子:2, 肉馅:1, 蒜:1, 葱:1, 油:1, 生抽:1 },
+    [wash, '切茄子|Thái cà tím', '切蒜|Băm tỏi', '切葱|Thái hành', hot, oil,
+      '炒蒜末|Phi tỏi', '炒肉末|Xào thịt băm', '放茄子|Cho cà tím vào',
+      '加生抽|Thêm xì dầu', fry, '撒葱花|Rắc hành', off, serve],
+  ],
+  [
+    3, '蜂蜜柠檬鸡腿|Đùi gà sốt chanh mật ong',
+    { 鸡腿:2, 柠檬:1, 蜂蜜:1, 姜:1, 生抽:1, 油:1, 黑胡椒:1 },
+    ['切姜|Thái gừng', '挤柠檬汁|Vắt chanh', '加蜂蜜|Thêm mật ong', '加生抽|Thêm xì dầu', stir,
+      hot, oil, '放姜片|Cho gừng vào', '煎鸡腿|Áp chảo đùi gà', '倒入酱汁|Rưới sốt',
+      '焖熟鸡腿|Om gà đến khi chín', '撒黑胡椒|Rắc tiêu đen', off, serve],
+  ],
+  [
+    3, '蘑菇牛肉盖饭|Cơm bò xào nấm',
+    { 米饭:2, 牛肉:1, 蘑菇:1, 胡萝卜:1, 葱:1, 生抽:1, 香油:1, 油:1 },
+    [wash, '切蘑菇|Thái nấm', '切胡萝卜|Thái cà rốt', '切牛肉|Thái thịt bò', hot, oil,
+      '炒牛肉|Xào thịt bò', '加蘑菇和胡萝卜|Cho nấm và cà rốt vào', '加生抽|Thêm xì dầu', fry,
+      '淋香油|Rưới dầu mè', off, '盖在米饭上|Trút lên cơm', '撒葱花|Rắc hành', serve],
+  ],
 ];
 export const recipe = (g: Game) => dishes.find((d) => word(d[1]).text === g.recipe);
 
@@ -525,7 +566,7 @@ export function drawFruitOrder(random: Pick<Game, 'seed'>, count: 3 | 6): Counts
   return list;
 }
 
-export function plan(g: Game, i: number, fruitCount: 3 | 6 = 3) {
+export function plan(g: Game, i: number, fruitCount: 3 | 6 = 3, aisles: 4 | 6 | 8 = 4) {
   const atEntrance = g.at === 'market' && (i === -1 || i === -2) && !g.recipe && !Object.keys(g.list).length;
   if ((!atEntrance && g.at !== 'home') || g.bill || g.queue.length || level(g) < 3 || g.today.shopping)
     return;
@@ -536,9 +577,9 @@ export function plan(g: Game, i: number, fruitCount: 3 | 6 = 3) {
     if (g.marketTask === 'fruit') {
       g.list = drawFruitOrder(g, fruitCount);
     } else {
-      // Include mandatory toothpaste in one of the four aisles.
+      // Mandatory toothpaste takes the household slot, even in a full-store order.
       const pool = stock.filter((items) => !g.bag.needPaste || !items.includes('牙膏'));
-      for (let n = 0; n < (g.bag.needPaste ? 3 : 4); n++) {
+      for (let n = 0; n < aisles - (g.bag.needPaste ? 1 : 0); n++) {
         const [aisle] = pool.splice(pick(g, pool.length), 1);
         const key = aisle[pick(g, aisle.length)];
         g.list[key] = 1 + pick(g, 3);

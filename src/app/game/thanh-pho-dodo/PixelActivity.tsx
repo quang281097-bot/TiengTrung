@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { tradeOf } from './professions';
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
 import type { Phrase } from '../gameWords';
@@ -225,7 +226,7 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
             {cmd.label}<small>{cmd.disabled || cmd.note}</small>
           </button>
         ))}
-        {!sub && !working && level(g) >= 7 && (
+        {!sub && !working && !tradeOf(g) && level(g) >= 7 && (
           <button type="button" onClick={() => setView('fund')}>Gửi tiết kiệm<small>Quỹ {money(g.fund)}</small></button>
         )}
         {!sub && home && <button type="button" onClick={() => setView('map')}>Ra phố<small>出门</small></button>}
