@@ -1,10 +1,10 @@
 # DoDo Bốn Mùa · Tổng hợp tiến độ và bàn giao
 
-**Cập nhật ngày 29/12/2026** · Nhánh `feat/dodo-living-city` · [Bản game 5f82ac3](https://github.com/quang281097-bot/TiengTrung/commit/5f82ac313a35f4a9d12d3e07507199bf9e9dea71) · [Chơi thử trên Vercel](https://chinese-learning-learner-6aak6fba3-tonydtran1.vercel.app/game/thanh-pho-dodo#bon-mua) · [Hướng dẫn chơi](dodo-noi-dung-game.md#bon-mua)
+**Cập nhật ngày 29/12/2026** · Nhánh `feat/dodo-living-city` · [Bản game d4d59cc](https://github.com/quang281097-bot/TiengTrung/commit/d4d59cc5c91c5171e277d82025826343b67d4f52) · [Chơi thử trên Vercel](https://chinese-learning-learner-8aike6q4f-tonydtran1.vercel.app/game/thanh-pho-dodo#bon-mua) · [Hướng dẫn chơi](dodo-noi-dung-game.md#bon-mua)
 
 ## Tổng hợp công đoạn
 
-**12 việc đã làm · 0 việc đang làm · 1 việc chưa làm.** Còn mục 09 cần điện thoại thật. Bản chơi đơn có trên Vercel Preview. Production chưa cập nhật. Mã công việc phát triển game tách biệt với các chặng nhiệm vụ của người chơi.
+**16 việc đã làm · 0 việc đang làm · 0 việc chưa làm · 1 việc tạm hoãn.** Mục 09 tạm hoãn theo yêu cầu của chủ game. Bản chơi đơn có trên Vercel Preview. Production chưa cập nhật.
 
 ### Đã làm
 
@@ -13,25 +13,31 @@
 | 01 | Tách nhánh | Tạo `feat/dodo-living-city` từ `36d7738`, giữ thành phố pixel, Hành trình 50 nhiệm vụ, nông trại và vụ trộm. |
 | 02 | Mỹ thuật pixel 2D | Tạo 20 vật phẩm 20×20 bằng Blender. |
 | 02a | Chỉnh nội thất và xe đạp | Đặt đèn tránh tivi, chuyển ghế khỏi điểm xuất hiện, chỉnh kích thước ba đồ nội thất và xe đạp. |
+| 02b | Vẽ lại nội thất | Đèn lồng có giá đỡ, chậu hoa gốm và ghế bành có đệm dùng bộ hình riêng 120×144 pixel mỗi món. Đã xem trong phòng khách và phòng ngủ. |
 | 03 | Nghề và lưu tiến độ | Bốn nhánh nghề, đổi giữa các nhiệm vụ 06–40, nhớ mốc từng nghề, dùng chung giờ, ví và XP. Đã thêm lời nhắc kết ca cà phê trước khi đổi nghề. |
 | 04 | Chơi tự do | Ba quầy hàng, nông trại, câu cá, tặng quà, sáu chuyện phố, bốn mùa, ngày hội, nội thất và xe đạp. |
 | 05 | Vào game và chia sẻ | Khách vào từ menu hoặc `#bon-mua`. Có giao diện cảm ứng và nút mời bạn trong Giỏ đồ. |
 | 05a | Vào nhà | Tính cả khoảng cách tới cửa lẫn nhãn nhà. Đã bấm **Vào Nhà** ngay tại điểm xuất hiện ở cả bốn mùa. |
-| 06 | Kiểm thử và bản thử | TypeScript, build và 171/171 kiểm thử trong bộ lệnh bên dưới đã đạt. |
+| 05b | Thanh nhiệm vụ trong nhà | Nhiệm vụ tự xuống dòng bên dưới thông tin nhân vật và túi đi chợ, chừa chỗ cho sơ đồ. Đã thử ở 360×740 và sáu kích thước khác. |
+| 06 | Kiểm thử và bản thử | Build Next.js, kiểm tra kiểu và 174/174 kiểm thử trong bộ lệnh bên dưới đã đạt. |
 | 06c | Đồng bộ tài khoản | Đăng ký và tặng cá trong Chrome, đăng nhập lại trên Edge. Nghề siêu thị, 12 nhiệm vụ đã xong, ví ¥200, XP, giỏ cá và tình bạn khớp qua PostgreSQL cục bộ. |
 | 06d | Quà, ngày hội và chia sẻ | Đã thử trên giao diện cả bốn hội, kiểm tra sau tải lại, chặn tặng quà lần hai. Đã mô phỏng chia sẻ và quyền sao chép. Khi bị từ chối, người chơi có thể chọn đường dẫn để sao chép thủ công. |
 | 07 | Thử thách ngày hội | Xuân cắm hoa, hạ cân cá, thu ghép câu, đông thắp đèn. Đã kiểm tra 16 kỳ hội, gồm trả lời sai, quá giờ và nhận thưởng lặp. |
 | 08 | Cảnh trí pixel | Blender xuất 12 sprite trong `fair.png`. Biển trang trí đổi theo mùa tại năm địa điểm, không chặn thao tác hoặc thay đổi đường đi. Đã so sánh ở 360 và 1280 px. |
+| 10 | Kiểm tra chéo bản 5f82ac3 | Bản d4d59cc chấp nhận cả hai trật tự từ đúng ở câu ngày 63. |
+| 11 | Rà lỗi các công đoạn đã làm | Bản d4d59cc khóa thao tác không còn đủ thời gian trước nửa đêm và giải thích cho người chơi. |
 
 ### Đang làm
 
-Chưa có người nhận thêm việc. Khi bắt đầu, chuyển dòng tương ứng vào đây và ghi người nhận, ngày, nhánh, file sẽ sửa cùng vướng mắc nếu có.
+Không có công đoạn nào đang thực hiện.
 
 ### Chưa làm
 
-| Mã | Việc cần làm | Khi nào có thể đánh dấu xong |
-| --- | --- | --- |
-| 09 | Thử trên thiết bị thật | Kiểm tra Android cấu hình thấp và Safari trên iPhone. Ghi độ mượt khi cư dân di chuyển, cảm ứng, phóng to chữ, tắt âm, chia sẻ và thao tác bằng bàn phím khi có. |
+Không còn việc mở trong phạm vi hiện tại.
+
+### Tạm hoãn
+
+**09 · Thử trên thiết bị thật** — Chủ game yêu cầu tạm dừng kiểm tra trên Android và iPhone. Giữ phiếu bên dưới để dùng khi mở lại mục này.
 
 **Ý tưởng chưa chốt** — Chơi chung bản đồ, giao dịch giữa người chơi, khu mỏ, hẹn hò và đặt đồ tự do trong nhà. Các ý tưởng này chưa tính vào tổng số việc.
 
@@ -80,11 +86,14 @@ Trong `src/app/game/thanh-pho-dodo/` có các nhóm sau.
 ```sh
 blender --background --factory-startup --python-exit-code 1 --python tools/dodo-seasons/pixel_items.py
 blender --background --factory-startup --python-exit-code 1 --python tools/dodo-seasons/fair.py
+blender --background --factory-startup --python-exit-code 1 --python tools/dodo-seasons/furnishings.py
 ```
 
 Nguồn Python dùng bảng màu phẳng, viền tối, nền trong suốt và ghi thẳng từng điểm ảnh vào `public/game/seasons/items.png`. Ảnh 80×100 gồm 4 cột × 5 hàng. Mỗi ô 20×20, đánh số từ 0 theo hàng ngang. Hàng đầu là nguyên liệu pha chế, tiếp theo là hàng siêu thị, áo, cá và đồ nhà kèm xe. Khi thêm vật phẩm, giữ nguyên ID cũ. Nếu đổi kích thước, sửa đồng thời `Pixel`, CSS, nội thất và bài kiểm tra kích thước ảnh. Commit cả nguồn lẫn PNG. Người chơi chỉ tải PNG.
 
 Ảnh `public/game/seasons/fair.png` 80×60 có ba hàng. Hàng đầu là biểu tượng bốn hội, hàng hai là cảnh trí đường phố, hàng cuối là bốn màu hoa. Mỗi ô 20×20. `NewCityMap` và `SeasonBoard` đọc cùng ảnh.
+
+Trong nhà, `Furnishings.tsx` đọc `public/game/seasons/furnishings.png` kích thước 360×144. Từ trái sang phải là đèn lồng, chậu hoa và ghế bành. Giữ nguyên thứ tự ID và các giá trị lưu phòng. Cửa hàng vẫn dùng biểu tượng nhỏ từ `items.png`.
 
 ### Kiểm tra trước khi gộp
 
@@ -102,9 +111,9 @@ Biên bản Codex ngày 29/12/2026 trên bản tách riêng của nhánh này �
 3. Mở **Chuyện phố** ngày đầu, tìm hai dấu vết ở công viên và quán cà phê, đến bến xe chọn nhận tiền. Kiểm tra không nhận tiền lần hai.
 4. Khi kiểm thử bổ sung, thử ca chưa trả lương, quay lại một nghề đã tạm dừng, mở bản lưu trước Bốn mùa và thử chia sẻ khi thiết bị từ chối quyền sao chép.
 
-### Phiếu kiểm tra cho mục 09
+### Phiếu kiểm tra cho mục 09 · Tạm hoãn
 
-Mở bản Preview trên thiết bị, vào Bốn mùa bằng chế độ khách. Thử đi bộ qua khu đông người, vào nhà, ra hồ câu, tắt âm, tăng cỡ chữ, mở bảng chia sẻ rồi hủy. Tải lại và đối chiếu số cá. Thử bàn phím ngoài nếu có. Ghi thiết bị, hệ điều hành, trình duyệt và bước tái hiện nếu thấy lỗi.
+Khi chủ game mở lại mục 09, vào bản Preview bằng chế độ khách. Thử đi bộ qua khu đông người, vào nhà, ra hồ câu, tắt âm, tăng cỡ chữ, mở bảng chia sẻ rồi hủy. Tải lại và đối chiếu số cá. Thử bàn phím ngoài nếu có. Ghi thiết bị, hệ điều hành, trình duyệt và bước tái hiện nếu thấy lỗi.
 
 | Thiết bị | Đi bộ và cảm ứng | Âm thanh và chữ | Chia sẻ và lưu | Kết quả |
 | --- | --- | --- | --- | --- |
@@ -149,3 +158,28 @@ Chạy lại: `node --test scripts/dodo-seasons.test.cjs`
 - **Kiểm tra đồng bộ** — Chạy ứng dụng và PostgreSQL 17 trong môi trường thử riêng. Dùng tài khoản thử và dữ liệu mẫu ở nghề siêu thị. So sánh bản lưu sau khi tặng cá vàng cho Khả Khả giữa Chrome và Edge. Đã dừng máy chủ thử. Các lệnh kiểm thử tự động ở trên không bao gồm lượt thử trình duyệt này.
 - **Preview** — Ảnh `fair.png` trả HTTP 200 và trùng khớp ảnh Blender. Đã thử hội xuân ngày 7 bằng hồ sơ khách mẫu, kiểm tra huy hiệu sau tải lại và vào nhà từ hồ sơ khách mới. Đã dọn cụm PostgreSQL tạm sau khi kiểm thử cục bộ.
 - **Phần còn lại** — Đã thử giả lập cảm ứng, tăng chữ lên 18 px, tắt tiếng và chơi bằng bàn phím trên Chrome. Đã mô phỏng API chia sẻ, sao chép thành công và bị từ chối. Chưa kiểm tra bảng chia sẻ hệ thống hoặc hiệu năng trên điện thoại thật. Dùng phiếu 09 cho hai thiết bị này.
+
+### 10 · Kiểm tra chéo bản 5f82ac3 (Claude, 29/12/2026)
+
+- **Trạng thái** — Xong. Bản sửa đang nằm trong thư mục làm việc, chưa commit và chưa có trên Vercel Preview.
+- **File đã sửa** — `festival.ts`, `scripts/dodo-seasons.test.cjs` và sổ này.
+- **Lỗi đã sửa** — Đề ghép câu ngày 63 chỉ nhận “今晚我们一起赏月”. “我们今晚一起赏月” cũng đúng ngữ pháp nhưng bị báo sai. Nay nhận cả hai. Kiểm thử mới duyệt mọi cách xếp của cả bốn đề thu.
+- **Kiểm tra cơ chế** — TypeScript và 172/172 kiểm thử trong tám file đạt. Build Next.js đạt trên bản sao ngoài repo, chưa chạy bước `prebuild` quét từ điển.
+- **Kiểm tra giao diện** — Chrome ẩn, hồ sơ khách mẫu, 360×740 giả lập cảm ứng và 1280×800. Ngày 7, 35, 63 và 91 đều đi được tới quảng trường, giải đề và nhận đúng ¥100. Huy hiệu còn sau khi tải lại. Nút **Vào Nhà** dùng được ngay khi ra phố. Không có lỗi console.
+- **Còn lại** — Hai lỗi hiển thị 02b, 05b và phiếu 09. Chưa thử Safari.
+
+### 11 · Rà lỗi các công đoạn đã làm (Claude, 29/12/2026)
+
+- **Trạng thái** — Xong, chưa commit. File đã sửa: `seasons.ts`, `SeasonBoard.tsx`, `scripts/dodo-seasons.test.cjs` và sổ này.
+- **Lỗi đã sửa** — Gần nửa đêm, các nút tặng quà, bán cá và chuyện phố vẫn sáng nhưng bấm không có gì xảy ra. Nay nút bị khóa và nói rõ lý do. Hồ câu báo đã khuya thay vì báo nhầm là hết lượt. Giao diện và cơ chế dùng chung `fitsToday`.
+- **Kiểm tra cơ chế** — TypeScript và 173/173 kiểm thử trong tám file đạt. Chơi ngẫu nhiên khoảng 7.700 ngày trong game, gồm Bốn mùa, đổi nghề và các lệnh trong phố. Không thấy ví âm, giờ chạy lùi, lỗi lưu hoặc lệnh bị từ chối sai.
+- **Kiểm tra giao diện** — Bản build tạm ngoài repo, dùng CSS trong nhà của commit b590a91. Đã thử câu cá, bán cá lúc 23:52 và 23:57, vào nhà, hội ngày 7, 63 và 91.
+- **Không phải lỗi** — Vạch câu cá vẫn chạy khi thiết bị bật Giảm chuyển động.
+- **Chưa kiểm** — Đồng bộ tài khoản, Safari và các thay đổi 02b, 05b đang làm dở.
+
+### 02b và 05b · Nội thất và thanh nhiệm vụ (Codex, 29/12/2026)
+
+- **Đã hoàn thành** — Commit `d4d59cc` gồm 02b, 05b và hai sửa lỗi 10, 11 do Claude ghi ở trên. Bộ tám file kiểm thử đạt 174/174. Build riêng đã chạy cả bước quét từ điển.
+- **Nội thất** — Đã xuất ảnh nền trong suốt bằng Blender 4.3.2. Thử đặt cả ba món vào phòng khách, sau đó đặt trong phòng ngủ trên hồ sơ mẫu. Đi bộ từ phòng khách lên phòng ngủ, kiểm tra kích thước so với Tiểu Tuyết và vị trí của đèn so với tivi và nút thắt đỏ.
+- **Thanh nhiệm vụ** — Chrome mô phỏng 320×640, 360×740, 375×812, 430×900, 740×360, 768×1024 và 1280×800. Thử thêm trường hợp có túi đi chợ ở 320, 360 và 390 px. Đo vùng hiển thị của nút “Mướp mất tích!” so với thẻ tên, đồng hồ, nút âm thanh, túi, sơ đồ và nút thu phóng. Không chồng lấn hoặc cắt chữ. Bấm nhiệm vụ mở đúng sơ đồ chỉ cửa ra phố.
+- **Mục 09** — Chỉ thử bằng trình duyệt trên máy tính theo yêu cầu. Chưa thử Android hoặc iPhone thật.
