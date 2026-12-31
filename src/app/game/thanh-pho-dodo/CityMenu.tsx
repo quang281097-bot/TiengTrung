@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ReadingSettings, useReading } from './Reading';
 import { useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
@@ -26,11 +27,14 @@ type Props = {
   toggle: () => void;
   warnings: ReactNode;
   play: (view: '' | 'map' | 'seasons') => void;
+  editAvatar: () => void;
+  picker: ReactNode;
   restart: () => void;
   enableAdmin?: () => void;
 };
 
-export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g, sync, muted, toggle, play, warnings, restart, enableAdmin }: Props) {
+export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g, sync, muted, toggle, play, editAvatar, picker, warnings, restart, enableAdmin }: Props) {
+  const {t, short, meaning} = useReading();
   const settings = useRef<HTMLDialogElement>(null);
   // A save arriving from another tab or device needs a fresh confirmation.
   const [pending, setPending] = useState<Game>();
@@ -54,19 +58,23 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
     offline: '',
     conflict: '',
   }[sync.status];
+  const syncText = { guest:'游客 · 进度保存在本机', saving:'正在保存进度…', synced:'已同步', loading:'正在读取进度…', session:'', offline:'', conflict:'' }[sync.status];
+  const start = arrival ? t('林奶奶在街上等你','Bà Lâm đang đợi bạn ngoài phố')
+    : indoors && !learning ? t('开始新的一天','Bắt đầu ngày mới') : free && home && !indoors ? t('上街','Ra phố')
+    : g.report ? t('今日总结','Tổng kết ngày') : t('继续 · '+place(g.at).text, 'Tiếp tục · '+place(g.at).vi);
   return (
     <main className={s.city} data-winter={winter} data-tet={tet || undefined}>
       {winter && <Snowfall />}
       {tet && <TetFestive />}
       <Link className={s.back} href="/">
-        <Icon name="arrow-left" size={18} /> Trang chủ
+        <Icon name="arrow-left" size={18} /> {short('首页','Trang chủ')}
       </Link>
       <div className={s.controls}>
         <button type="button" onClick={toggle} aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'}>
           <Icon name={muted ? 'muted' : 'volume'} />
         </button>
-        <button type="button" aria-haspopup="dialog" onClick={() => settings.current?.showModal()}>
-          <Icon name="settings" size={19} /> Cài đặt
+        <button type="button" aria-label="Cài đặt" aria-haspopup="dialog" onClick={() => settings.current?.showModal()}>
+          <Icon name="settings" size={19} /> {short('设置','Cài đặt')}
         </button>
       </div>
       <dialog ref={settings} className={s.settings} aria-labelledby="settings-title"
@@ -74,8 +82,8 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
         <header>
           <div className={s.owl}><Dodo winter={winter} pose={confirming ? 'curious' : 'guide'} /></div>
           <div>
-            <small>Thành phố DoDo</small>
-            <h2 id="settings-title">{confirming ? 'Chơi lại từ đầu?' : 'Cài đặt'}</h2>
+            <small>多多城 · DoDo</small>
+            <h2 id="settings-title">{confirming ? '重新开始？' : short('设置','Cài đặt')}</h2>
           </div>
           <button type="button" aria-label="Đóng cài đặt" onClick={() => settings.current?.close()}>
             <Icon name="x" size={19} />
@@ -98,10 +106,11 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
           </>
         ) : (
           <>
+            <ReadingSettings className={s.second}/>
             <button type="button" className={s.second} role="switch" aria-label="Âm thanh"
               aria-checked={!muted} onClick={toggle}>
               <Icon name={muted ? 'muted' : 'volume'} size={19} />
-              Âm thanh <b>{muted ? 'Tắt' : 'Bật'}</b>
+              {short('声音','Âm thanh')} <b>{muted ? short('关','Tắt') : short('开','Bật')}</b>
             </button>
             <MusicControl className={s.second} label />
             {enableAdmin && <>
@@ -117,31 +126,37 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
             {toggleTet && (
               <button type="button" className={s.second} role="switch" aria-label="Tết Nguyên Đán"
                 aria-checked={tet} onClick={toggleTet}>
-                <span aria-hidden>🏮</span> Tết Nguyên Đán <b>{tet ? 'Bật' : 'Tắt'}</b>
+                <span aria-hidden>🏮</span> {short('春节','Tết Nguyên Đán')} <b>{tet ? short('开','Bật') : short('关','Tắt')}</b>
               </button>
             )}
             <button type="button" className={s.second} role="switch" aria-label="Giáng sinh"
               aria-checked={winter} onClick={toggleWinter}>
-              <span aria-hidden>❄</span> Giáng sinh <b>{winter ? 'Bật' : 'Tắt'}</b>
+              <span aria-hidden>❄</span> {short('圣诞节','Giáng sinh')} <b>{winter ? short('开','Bật') : short('关','Tắt')}</b>
             </button>
             <button type="button" className={s.reset} disabled={!ready} onClick={() => setPending(g)}>
-              <Icon name="rotate" size={19} /> Chơi lại từ đầu
+              <Icon name="rotate" size={19} /> {t('重新开始','Chơi lại từ đầu')}
             </button>
           </>
         )}
       </dialog>
+      {picker}
       <section className={s.sign}>
-        <span lang="zh-CN">{tet ? '新年快乐' : winter ? '圣诞快乐' : '多多城'}</span>
-        <h1>Thành phố DoDo</h1>
+        <span lang="zh-CN">{tet ? '新年快乐' : winter ? '圣诞快乐' : 'DoDo'}</span>
+        <h1>{t('多多城','Thành phố DoDo')}</h1>
         <div className={s.player}>
-          <i aria-hidden />
+          <button type="button" className={s.changeAvatar} disabled={!ready} aria-haspopup="dialog"
+            aria-label="Chọn diện mạo nhân vật" onClick={editAvatar}>
+            <span><HeroSprite game={g} row={2} /></span>
+            {short('换造型','Đổi kiểu')}
+          </button>
           <div>
-            <strong>Tiểu Tuyết · Cấp {lv}</strong>
+            <strong>{t('小雪','Tiểu Tuyết')} · Lv.{lv}</strong>
             <p>{g.xp.toLocaleString('vi-VN')}{next && g.xp < next ? ' / ' + next.toLocaleString('vi-VN') : ''} XP</p>
             <p>
-              Ngày {g.day} · {clock(g.time)} · {money(total(g.wallet))}
+              {short('第'+g.day+'天','Ngày '+g.day)} · {clock(g.time)} · {money(total(g.wallet))}
             </p>
-            <p>{weekday(g.day)} · {g.today.paid ? 'Đã tan ca' : schedule(g).label}</p>
+            <p>{meaning ? weekday(g.day) : '星期'+'日一二三四五六'[g.day%7]} · {meaning ? (g.today.paid ? 'Đã tan ca' : schedule(g).label)
+                : g.today.paid ? '已下班' : learning ? '完成第五个任务后选职业' : schedule(g).off ? '休息日' : '今天上班'}</p>
           </div>
         </div>
         <button
@@ -152,17 +167,17 @@ export function CityMenu({ winter, toggleWinter, tet = false, toggleTet, game: g
         >
           <Icon name="play" size={26} />
           <span>
-            <b>Chơi</b>
-            <small>{arrival ? 'Bà Lâm đang đợi bạn ngoài phố' : indoors && !learning ? 'Bắt đầu ngày mới' : free && home && !indoors ? 'Ra phố' : g.report ? 'Tổng kết ngày' : 'Tiếp tục · ' + place(g.at).vi}</small>
+            <b>{t('开始游戏','Chơi')}</b>
+            <small>{start}</small>
           </span>
         </button>
         {free && <button className={s.second + ' ' + s.free} type="button" disabled={!ready} onClick={() => play('seasons')}>
-          Chơi tự do
+          {t('自由探索','Chơi tự do')}
         </button>}
-        {status && !sync.localError && <small role="status">{status}</small>}
+        {status && !sync.localError && <small role="status">{short(syncText,status)}</small>}
         <div className={s.notice}>{warnings}</div>
       </section>
-      <div className={s.girl} aria-hidden><HeroSprite row={2} /></div>
+      <div className={s.girl} aria-hidden><HeroSprite game={g} row={2} greeting /></div>
     </main>
   );
 }

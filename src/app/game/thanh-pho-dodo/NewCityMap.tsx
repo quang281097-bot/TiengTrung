@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react';
 import Icon from '../../../components/ui/Icon';
@@ -8,12 +9,15 @@ import type { Phrase } from '../gameWords';
 import { pressedKey } from '../pressedKey';
 import { clock, level, money, word, type Game, type QuestId } from '../life/model';
 import { PixelCat } from '../life/PixelCat';
+import { CatLook } from './Doll';
+import { currentAvatar } from './avatar';
 import { HeroSprite, ResidentSprite } from '../life/Sprites';
 import { locations, place, walkingMinutes } from '../life/travel';
 import { total } from '../life/wallet';
 import { DayPlan, shortShift } from './DayPlan';
 import { Dodo } from './Dodo';
 import { QuestBoard, QuestTracker, type BoardTab } from './DodoBoard';
+import { useReading } from './Reading';
 import { MissionTalk, MissionTracker, missionHost, missionNow } from './MissionTalk';
 import { Phone, PhoneButton } from './Phone';
 import { Snowfall } from './Snowfall';
@@ -24,13 +28,14 @@ import { catalog, currentScene, location } from './cityLife';
 import { doors, plaza, venues } from './districts';
 import { EAST_SITE_IDS, NEW_MAP_H, NEW_MAP_W, PRIMARY_SITE_IDS, canMeetDodo, dodoApproach, tourStop } from './newCityLayout';
 import { MapImport, useCityLayout } from './CityMapProvider';
-import { arrangePins } from './miniMapPins';
+import { actorBounds, arrangePins, type Pin } from './miniMapPins';
 import { catFollows, foodLeft, hasCat, missingCat } from './petCare';
 import { journeyMissions, mission50Status, nextMission50, target50, retailShift, type Mission50Step } from './missions50';
 import { needsCareer, professions, tradeOf } from './professions';
 import { RetailCounter } from './WorkTicket';
 import { meetingPoint, quest, dailyQuestIds } from './quests';
 import { ResidentChat } from './ResidentChat';
+import { memory, sequels, waiting as waitingLetters } from './letters';
 import { personAt, residentByKey, townVisitors, type Resident } from './residents';
 import { questions } from './storyPages';
 import { lesson, visitXp } from './visits';
@@ -43,7 +48,7 @@ import { postcard, stageOf, trails, tripView } from './openCity';
 import { CityBackdrop, useCityCamera } from './CityCamera';
 import SeasonBoard, {type SeasonPage} from './SeasonBoard';
 import { calendar, jobIds, locals, places, seasonKey } from './seasons';
-import { useResidentWalk } from './useResidentWalk';
+import { streetResidents, useResidentWalk } from './useResidentWalk';
 import s from './NewCityMap.module.css';
 
 const SPEED = 184;
@@ -58,7 +63,7 @@ const TET_WISHES: Phrase[] = [
 ];
 
 type Point = { x: number; y: number };
-type Waypoint = { path?: string; at: string; point: Point; label: string; phone?: string; world?: WorldTab; season?:SeasonPage; mission?: boolean };
+type Waypoint = { at: string; point: Point; label: string; phone?: string; world?: WorldTab; season?:SeasonPage; mission?: boolean };
 type PlacedResident = { person: Resident; x: number; y: number };
 
 const minimum = (id: string) => locations[id]?.[3] ?? 1;
@@ -70,9 +75,36 @@ function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
+// Both map sizes share the same street coordinates. The small one crops to the trip.
+function MapRoute({player,route,image}: {player:Point;route:Point[];image?:string}) {
+  if(!route.length)return null;
+  const points=[player,...route];
+  const goal=route[route.length-1];
+  let width=NEW_MAP_W,height=NEW_MAP_H,x=0,y=0;
+  if(image){
+    const xs=points.map(p=>p.x), ys=points.map(p=>p.y);
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+    const scale=Math.min(1,Math.max(.24,(right-left)/width*1.28,(bottom-top)/height*1.28));
+    width*=scale;
+    height*=scale;
+    x=clamp((left+right-width)/2,0,NEW_MAP_W-width);
+    y=clamp((top+bottom-height)/2,0,NEW_MAP_H-height);
+  }
+  const path=points.map(p=>p.x+','+p.y).join(' ');
+  return <svg className={s.mapRoute} aria-hidden="true" viewBox={[x,y,width,height].join(' ')} preserveAspectRatio="none">
+    {image && <image href={image} width={NEW_MAP_W} height={NEW_MAP_H}/>}
+    <polyline points={path} stroke="#50342b" strokeWidth={image?5:6}/>
+    <polyline points={path} stroke="#ffeb73" strokeWidth={image?2.5:3.5}/>
+    <circle cx={goal.x} cy={goal.y} r={width*(image ? .042 : .014)} fill="#ffcb36" stroke="#542f1d" strokeWidth="2"/>
+    {image && <circle cx={player.x} cy={player.y} r={width*.033} fill="#ed443d" stroke="white" strokeWidth="2"/>}
+  </svg>;
+}
+
 // Names of neighboring places share the pavement. Spread them so that every one
 // stays readable, on the street and in the diagram alike.
-function useSpreadSigns(box: RefObject<HTMLElement>, sites: { x: number; y: number }[], shown = true) {
+function useSpreadSigns(box: RefObject<HTMLElement>, sites: Point[], shown = true, obstacles?: Pin[]) {
+  const obstaclesOnStreet = !!obstacles;
+  const [size, setSize] = useState<{ width: number; height: number; pins: Pin[] }>();
   useEffect(() => {
     const map = box.current;
     if (!shown || !map) return;
@@ -80,23 +112,26 @@ function useSpreadSigns(box: RefObject<HTMLElement>, sites: { x: number; y: numb
     const layout = () => {
       const width = map.clientWidth, height = map.clientHeight;
       if (!width || !height || signs.length !== sites.length) return;
-      arrangePins(sites.map((site, i) => ({
+      // Measure only on resize, never on each movement of the player.
+      const scale = obstaclesOnStreet ? 1.1 : 1;
+      const pins = sites.map((site, i) => ({
         x: site.x / NEW_MAP_W * width, y: site.y / NEW_MAP_H * height,
-        width: signs[i].offsetWidth, height: signs[i].offsetHeight,
-      })), width, height).forEach(({ x, y }, i) => {
-        signs[i].style.left = x + 'px';
-        signs[i].style.top = y + 'px';
-      });
+        width: Math.ceil(signs[i].offsetWidth * scale), height: Math.ceil(signs[i].offsetHeight * scale),
+      }));
+      setSize({ width, height, pins });
     };
     const observer = new ResizeObserver(layout);
     observer.observe(map);
     signs.forEach(sign => observer.observe(sign));
     return () => observer.disconnect();
-  }, [box, sites, shown]);
+  }, [box, sites, shown, obstaclesOnStreet]);
+  return useMemo(() => size && shown ? arrangePins(size.pins, size.width, size.height, obstacles) : [],
+    [size, shown, obstacles]);
 }
 
 type Props = {
   adminActive?: boolean;
+  trial?: boolean;
   toggleAdmin?: () => void;
   winter: boolean;
   toggleWinter: () => void;
@@ -107,6 +142,7 @@ type Props = {
   setPin: (id: 'story' | QuestId) => void;
   initial?: string;
   seasonsOpen?:boolean;
+  fashionEntry?:boolean;
   // Free play shows the whole city from the first day.
   roam?: boolean;
   paused: boolean;
@@ -122,6 +158,7 @@ type Props = {
 
 export function NewCityMap({
   adminActive = false,
+  trial = false,
   toggleAdmin,
   winter,
   toggleWinter,
@@ -132,6 +169,7 @@ export function NewCityMap({
   setPin,
   initial,
   seasonsOpen=false,
+  fashionEntry=false,
   roam=false,
   paused,
   muted,
@@ -143,6 +181,7 @@ export function NewCityMap({
   menu,
   warnings,
 }: Props) {
+  const {t, short, pinyin, meaning} = useReading();
   const agendaRef = useRef<HTMLDialogElement>(null);
   const mapDialogRef = useRef<HTMLDialogElement>(null);
   const miniMapRef = useRef<HTMLDivElement>(null);
@@ -150,7 +189,8 @@ export function NewCityMap({
 
   const layout = useCityLayout();
   const { sites, residents, slots, dodo, isWalkable, siteAnchor, pavement, routeTo, slide } = layout;
-  const initialPos = useMemo(() => layout.spawnFor(g.at), [layout, g.at]);
+  const [startAtShop]=useState(fashionEntry);
+  const initialPos = useMemo(() => layout.spawnFor(startAtShop?'fashion':g.at), [layout, g.at,startAtShop]);
   const posRef = useRef<Point>(initialPos);
   const keysRef = useRef(new Set<string>());
   const stickRef = useRef({ x: 0, y: 0 });
@@ -173,15 +213,27 @@ export function NewCityMap({
   const [m50OpenId, setM50OpenId] = useState<number>();
   const [talk, setTalk] = useState<number>();
   const [phone, setPhone] = useState<string>();
-  const [waypoint, setWaypoint] = useState<Waypoint>();
+  const [waypoint, setWaypoint] = useState<(Waypoint & {end:Point})>();
+  const [sample,setSample]=useState(initialPos);
+  // The player dot moves every frame. Limit street searches while walking.
+  useEffect(()=>{
+    if(!walking || !waypoint)return;
+    setSample(posRef.current);
+    const id=window.setInterval(()=>setSample(posRef.current),250);
+    return ()=>window.clearInterval(id);
+  },[walking,waypoint]);
+  const origin=walking && !mapOpen?sample:pos;
+  const route=useMemo(()=>waypoint?routeTo(origin,waypoint.end):[],[waypoint,origin,routeTo]);
   const [selling,setSelling] = useState(false);
   const [working,setWorking]=useState(false);
   const shiftOffer=useMemo(()=>retailShift(g),[g]);
   const trade=tradeOf(g);
   const workSite=trade && professions[trade].site;
   const [worldTab, setWorldTab] = useState<WorldTab>();
-  const [seasonPage, setSeasonPage]=useState<SeasonPage|undefined>(seasonsOpen?'today':undefined);
+  const [seasonPage, setSeasonPage]=useState<SeasonPage|undefined>(startAtShop?'fashion':seasonsOpen?'today':undefined);
   const season=calendar(g.day);
+  const letters=g.dodoSeasons?.mail?waitingLetters(g.dodoSeasons.mail,g.day):[];
+  const invitation=letters.find(id=>sequels[id].person===chat?.key);
   const speed=g.dodoSeasons?.bike ? SPEED*1.45 : SPEED;
   const [speech, setSpeech] = useState<{ line: Phrase; speaker?: Resident }>();
   const speechTimer = useRef<ReturnType<typeof setTimeout>>();
@@ -262,11 +314,10 @@ export function NewCityMap({
     return [...pins.values()];
   }, [visibleSites, waypoint, selectedSite, goals]);
 
-  useSpreadSigns(miniMapRef, mapPins, mapOpen);
+  const mapPositions = useSpreadSigns(miniMapRef, mapPins, mapOpen);
   // The farm has its own sign. Destinations keep their exact place.
   const signs = useMemo(() => mapPins.filter(pin => pin.id !== farmGate)
     .sort((a, b) => Number(goals.has(b.id)) - Number(goals.has(a.id))), [mapPins, goals]);
-  useSpreadSigns(worldRef, signs);
 
   // Some venues share a storefront. List every one without
   // stacking all their markers over the same few pixels on the map.
@@ -275,15 +326,17 @@ export function NewCityMap({
     return [...ids].filter(id => sites[id]).map(siteAnchor);
   }, [sites, siteAnchor]);
 
-  // All visible residents on the new map: 8 core residents + any dynamically required quest/story/phone resident or visitor.
-  // Whoever gives the mission waits until it is done instead of strolling off.
-  const waiting = useMemo(() => host ? new Set([...goals, host]) : goals, [goals, host]);
+  const street = useMemo(() => streetResidents(g, layout), [g, layout]);
+  // Contacts and mission speakers always appear, even on their day off.
+  const waiting = useMemo(() => new Set([...goals, host, story.lessonAt?.key, waypoint?.at]
+    .filter((key): key is string => !!key)), [goals, host, story.lessonAt, waypoint?.at]);
   const walkers=useResidentWalk(g,layout,waiting,paused || !!chat || talk !== undefined || !!seasonPage || !!worldTab || !!board || !!venue || phone!==undefined || mapOpen || agendaOpen);
   const placedResidents = useMemo<PlacedResident[]>(() => {
     const result: PlacedResident[] = [];
     const seen = new Set<string>();
 
     for (const [key, pt] of Object.entries(residents)) {
+      if (!street.has(key) && !waiting.has(key)) continue;
       const person = residentByKey.get(key);
       if (person) {
         result.push({ person, x: pt.x, y: pt.y });
@@ -333,13 +386,28 @@ export function NewCityMap({
     for(const {id} of locals){
       const person=residentByKey.get(id);
       const point=walkers[id];
-      if(!person || !point || waiting.has(id) || waypoint?.at===id)continue;
+      if(!person || !point || waiting.has(id))continue;
       const item=result.find(r=>r.person.key===id);
       if(item)Object.assign(item,point);
       else if(!result.some(r=>r.person.tile===person.tile))result.push({person,...point});
     }
+    // A route to a walker must end where they stopped, even away from home.
+    const destination = waypoint && result.find(item => item.person.key === waypoint.at);
+    if (destination) Object.assign(destination, waypoint.point);
     return result;
-  }, [goals, waiting, host, mission?.step?.at, scene, shiftScene, scenePerson, story.lessonAt, waypoint, residents, sites, slots, pavement,walkers]);
+  }, [street, goals, waiting, host, mission?.step?.at, scene, shiftScene, scenePerson, story.lessonAt, waypoint, residents, sites, slots, pavement,walkers]);
+
+  const heroX = Math.round(pos.x / 16) * 16;
+  const heroY = Math.round(pos.y / 16) * 16;
+  const obstacles = useMemo(() => {
+    const bounds = [actorBounds(heroX, heroY, 'hero'), actorBounds(dodo.x, dodo.y, 'dodo')];
+    for (const { person, x, y } of placedResidents) {
+      if (!escort || person.key !== '389') bounds.push(actorBounds(x, y, 'resident'));
+    }
+    if (escort) bounds.push(actorBounds(heroX + (facing.left ? -34 : 34), heroY - 6, 'resident'));
+    return bounds;
+  }, [heroX, heroY, dodo, placedResidents, escort, facing.left]);
+  const streetPositions = useSpreadSigns(worldRef, signs, true, obstacles);
 
   const residentPosByKey = useMemo(
     () => new Map(placedResidents.map((item) => [item.person.key, { x: item.x, y: item.y, person: item.person }])),
@@ -354,6 +422,8 @@ export function NewCityMap({
       if (res) return { point: { x: res.x, y: res.y }, label: res.person.name.vi };
       const p = personAt(at);
       if (p) {
+        const spot = residents[townVisitors.get(at)?.resident ?? at];
+        if (spot) return { point: spot, label: p.name.vi };
         if (p.shop && sites[p.shop]) {
           const sa = sites[p.shop];
           return { point: { x: sa.doorX, y: sa.doorY }, label: p.name.vi };
@@ -363,7 +433,7 @@ export function NewCityMap({
       const sa = siteAnchor(at);
       return { point: { x: sa.doorX, y: sa.doorY }, label: nameFor(at, owner).vi };
     },
-    [residentPosByKey, owner, dodo, sites, slots, siteAnchor],
+    [residentPosByKey, residents, owner, dodo, sites, slots, siteAnchor],
   );
 
   const blocked = talk !== undefined || !!seasonPage || (working && !!shiftOffer) || selling || !!worldTab || paused || agendaOpen || mapOpen || !!venue || !!board || !!chat || phone !== undefined;
@@ -515,9 +585,7 @@ export function NewCityMap({
     const start = posRef.current;
     const end = target.at === 'dodo' ? dodoApproach(dodo, visibleSites,
       p => isWalkable(p.x, p.y) && routeTo(start, p).length > 0) : target.point;
-    const route = routeTo(start, end);
-    const path = [start, ...route].map(p => p.x + ',' + p.y).join(' ');
-    setWaypoint({ ...target, path });
+    setWaypoint({ ...target, end });
   }, [dodo, visibleSites, isWalkable, routeTo]);
 
   const openPhone = useCallback((id = '') => {
@@ -704,8 +772,10 @@ export function NewCityMap({
         return;
       }
       setSpeech(undefined);
+      const remembered=memory(g,key);
+      const greeting=remembered?word(remembered):lines[0];
       setChat(person);
-      if (!muted) say(lines[0]);
+      if (!muted) say(greeting);
     },
     [
       scene,
@@ -714,8 +784,7 @@ export function NewCityMap({
       storyTarget,
       atScene,
       openPhone,
-      g.dodoLife?.pin,
-      g.day,
+      g,
       guideTo,
       askHere,
       missionPerson?.key,
@@ -738,12 +807,16 @@ export function NewCityMap({
     ],
   );
 
-  const visitStall = useCallback((id: string) => {
+  const visitStall = useCallback((id: string,lessonOnly=false) => {
+    if(id==='fashion'&&!lessonOnly&&story.venue!==id&&!shopQuest?.targets.some(t=>!t.done&&t.key===id)){
+      openSeasons('fashion');
+      return;
+    }
     setWaypoint(undefined);
     setSpeech(undefined);
     if (!muted) say(lesson(id, g.day).prompt);
     setVenue(id);
-  }, [g.day, muted, say]);
+  }, [g.day, muted, say,story.venue,shopQuest,openSeasons]);
 
   const enterSite = useCallback((id: string) => {
     if (id === farmGate) return openWorld('farm');
@@ -928,6 +1001,12 @@ export function NewCityMap({
   const errand = quests.some(q => q.id === pin && (q.status === 'active' || q.status === 'ready'))
     || (!hideCafeStory && (story.status === 'active' || story.status === 'ready' || !!story.quiz));
 
+  const destination=waypoint && (escort && waypoint.at==='home' ? short('跟林奶奶去十八号','Theo bà Lâm đến số 18') :
+    short(waypoint.world==='farm'?'农场':waypoint.at==='dodo'?'多多':residentPosByKey.get(waypoint.at)?.person.name.text ?? personAt(waypoint.at)?.name.text ?? nameFor(waypoint.at,owner).text,waypoint.world==='farm'?'Nông trại ven hồ':waypoint.label));
+  function showMap(){
+    setMapOpen(true);
+    mapDialogRef.current?.showModal();
+  }
   function visitNow(id: string) {
     if (!adminActive) return;
     setWaypoint(undefined);
@@ -969,7 +1048,7 @@ export function NewCityMap({
           style={{left:farmEntrance.doorX + 92,top:farmSignY}}
           onClick={()=>nearWorld(farmGate) ? openWorld('farm') : guideTo(farmGate,undefined,'farm')}>
           <span lang="zh-CN">{goals.has(farmGate) ? '★' : '↙'} 农场</span>
-          {care.urgent ? 'Cứu ngay!' : theft ? 'Có trộm!' : care.lost ? 'Cần dọn trại' : readyFarm ? 'Có thu hoạch!' : care.hungry || care.dry ? 'Chăm trại' : 'Nông trại'}
+          {care.urgent ? short('快来帮忙！','Cứu ngay!') : theft ? short('有小偷！','Có trộm!') : care.lost ? short('需清理','Cần dọn trại') : readyFarm ? short('能收获了','Có thu hoạch!') : care.hungry || care.dry ? short('去照料','Chăm trại') : meaning ? 'Nông trại' : pinyin ? 'nóng chǎng' : ''}
         </button>
         {trips.map(({ id, project, track }) => {
           const site = sites[project.at];
@@ -978,7 +1057,7 @@ export function NewCityMap({
             style={{ left: site.x + 64, top: site.y - 16 }} data-stage={stage}
             onClick={() => openWorld(id)}
             aria-label={project.title + ' · ' + project.stages[stage]}>
-            <span>{track.trip ? '● ' : '+ '}{stage ? project.stages[stage] : project.title}</span>
+            <span>{track.trip ? '● ' : '+ '}{short({kitchen:['爱心厨房','小吃车','糕点摊','夜市'],detective:['秘密邮局','信箱','失物招领处','老邮局'],festival:['灯光花园','花架','灯园','舞台']}[id][stage],stage ? project.stages[stage] : project.title)}</span>
             <Landmark id={id} stage={stage}/>
           </button>;
         })}
@@ -994,7 +1073,7 @@ export function NewCityMap({
             {stalls.map(({id}) => <button type="button" key={id}
               onClick={()=>visitStall(id)}
               aria-label={'Ghé ' + nameFor(id,owner).vi}>
-              <b lang="zh-CN">✦ {nameFor(id,owner).text}</b> {nameFor(id,owner).vi}
+              <b lang="zh-CN">✦ {nameFor(id,owner).text}</b> {pinyin && nameFor(id,owner).pinyin} {meaning && nameFor(id,owner).vi}
             </button>)}
           </div>
         )}
@@ -1017,7 +1096,8 @@ export function NewCityMap({
         </button>
 
         {/* Interactive building & quest pins */}
-        {signs.map((sp) => {
+        {signs.map((sp, index) => {
+          const label = streetPositions[index] ?? sp;
           const info = nameFor(sp.id, owner);
           const req = minimum(sp.id);
           const isNear = here === sp.id;
@@ -1033,7 +1113,7 @@ export function NewCityMap({
               data-goal={isGoal}
               data-done={isDone}
               data-locked={req > lv}
-              style={{ left: sp.x, top: sp.y }}
+              style={{ left: label.x, top: label.y }}
               onClick={() => {
                 if (atScene && scene?.at === sp.id) openPhone(g.dodoLife?.pin);
                 else if (isNear) enterHere();
@@ -1045,7 +1125,7 @@ export function NewCityMap({
                 {isGoal ? '★ ' : isDone ? '✓ ' : ''}
                 {info.text}
               </b>
-              <span>{info.vi}</span>
+              {(meaning || pinyin) && <span>{pinyin && <span lang="zh-Latn">{info.pinyin}</span>}{pinyin && meaning && <br/>}{meaning && <span lang="vi">{info.vi}</span>}</span>}
               {req > lv && <small>Lv.{req}</small>}
             </button>
           );
@@ -1065,24 +1145,17 @@ export function NewCityMap({
               data-goal={isGoal}
               style={{ left: x, top: y }}
               aria-label={`Trò chuyện · ${person.name.vi} · ${person.lines[0].text}`}
-              title={`${person.name.text} · ${person.name.vi}`}
+              title={short(person.name.text,person.name.vi)}
               onClick={() => talkTo(person)}
             >
               <ResidentSprite tile={person.tile} x={x} y={y} />
-              <span data-goal={isGoal}>{isGoal ? '★' : '•••'}</span>
+              {isGoal && <span data-goal="true" aria-hidden>★</span>}
             </button>
           );
         })}
 
-        {waypoint?.path && <svg aria-hidden className={s.guidePath} width={NEW_MAP_W} height={NEW_MAP_H}>
-          <polyline points={waypoint.path} fill="none" stroke="#593a25" strokeWidth="6" />
-          <polyline points={waypoint.path} fill="none" stroke="#ffdc67" strokeWidth="4" strokeDasharray="7 4" />
-        </svg>}
-        {waypoint && (
-          <span className={s.waypointPin} style={{ left: waypoint.point.x, top: waypoint.point.y }} aria-hidden />
-        )}
-
-        {catFollows(g) && <PixelCat target={pos} />}
+        {catFollows(g) && <PixelCat target={pos}>{g.dodoSeasons?.boutique?.pet ?
+          <CatLook item={g.dodoSeasons.boutique.pet} width={24}/>:undefined}</PixelCat>}
 
         {escort && <div className={s.npc} style={{ left: pos.x + (facing.left ? -34 : 34), top: pos.y - 6, pointerEvents: 'none' }}
           role="img" aria-label="Bà Lâm dẫn Tiểu Tuyết về nhà">
@@ -1097,7 +1170,7 @@ export function NewCityMap({
           data-coat={g.dodoLife?.worn.includes('coat')}
           style={{ left: pos.x, top: pos.y }}
         >
-          <HeroSprite row={facing.row} walking={walking} left={facing.row === 1 && facing.left}
+          <HeroSprite game={g} row={facing.row} walking={walking} left={facing.row === 1 && facing.left}
             coat={g.dodoLife?.worn.includes('coat')} />
           {g.dodoSeasons?.bike && <span className={s.bike} aria-hidden/>}
         </div>
@@ -1114,10 +1187,11 @@ export function NewCityMap({
         </button>
 
         <div className={s.profile}>
-          <i aria-hidden />
+          {currentAvatar(g) === 'pixel' ? <i aria-hidden /> :
+            <span className={s.portrait}><HeroSprite game={g} row={2} still /></span>}
           <div>
             <b>
-              <span className={s.playerName}>{adminActive ? 'Admin · Thử' : 'Tiểu Tuyết'} </span><small>Lv.{lv}</small>
+              <span className={s.playerName}>{adminActive ? 'Admin' : short('小雪','Tiểu Tuyết')} </span><small>Lv.{lv}</small>
             </b>
             <span>{money(total(g.wallet))}</span>
             <span className={s.energy} title={`Năng lượng ${g.energy}/100`}>
@@ -1137,12 +1211,12 @@ export function NewCityMap({
         >
           <b>{clock(g.time)}</b>
           <small>
-            Ngày {g.day} · {shortShift(g)}
+            {meaning ? 'Ngày '+g.day+' · '+shortShift(g) : '第'+g.day+'天'+(trade ? ' · '+professions[trade].zh : '')}
           </small>
         </button>
 
         <button type="button" className={s.exploreBtn} title="Việc gợi ý, làm thêm, câu cá và các chuyến đi (J)" onClick={() => openSeasons()}>
-          <Icon name="star" size={16}/> Hôm nay <b>{season.festival ? 'Ngày hội' : season.name + ' ' + season.date}</b>
+          <Icon name="star" size={16}/> {short('今天','Hôm nay')} <b>{letters.length?short('来信','Thư')+' '+letters.length:season.festival ? short('节日','Ngày hội') : short('春夏秋冬'[season.index],season.name) + ' ' + season.date}</b>
         </button>
         {toggleTet && (
           <button
@@ -1152,7 +1226,7 @@ export function NewCityMap({
             onClick={toggleTet}
             title="Bật hoặc tắt hiệu ứng Tết Nguyên Đán"
           >
-            🏮<span className={s.seasonLabel}>Tết</span>
+            🏮<span className={s.seasonLabel}>{short('春节','Tết')}</span>
           </button>
         )}
 
@@ -1167,7 +1241,7 @@ export function NewCityMap({
             }}
             title="Nghe câu chúc Tết tiếng Trung"
           >
-            🧨<span className={s.seasonLabel}>Chúc Tết</span>
+            🧨<span className={s.seasonLabel}>{short('拜年','Chúc Tết')}</span>
           </button>
         )}
 
@@ -1178,7 +1252,7 @@ export function NewCityMap({
           aria-label={(needsCareer(g) ? 'Chọn nghề · ' : '') + 'Hành trình thành phố ' + m50Count + '/50'}
           title="Mở lộ trình 50 nhiệm vụ (HSK 1 → HSK 6)"
         >
-          {needsCareer(g) ? <span>Chọn nghề</span> : <span className={s.longLabel}>🏆 Hành trình</span>}
+          {needsCareer(g) ? <span>{short('选职业','Chọn nghề')}</span> : <span className={s.longLabel}>🏆 {short('旅程','Hành trình')}</span>}
           <span>{m50Count}/50{missionOpen && ' •'}</span>
         </button>
         </>}
@@ -1186,13 +1260,10 @@ export function NewCityMap({
         <button
           type="button"
           className={s.switchBtn + ' ' + s.mapTool}
-          onClick={() => {
-            setMapOpen(true);
-            mapDialogRef.current?.showModal();
-          }}
+          onClick={showMap}
           title="Xem sơ đồ phố và tìm nhanh địa điểm (M)" aria-label="Bản đồ"
         >
-          <Icon name="target" size={15} /> <span className={s.longLabel}>Bản đồ</span>
+          <Icon name="target" size={15} /> <span className={s.longLabel}>{short('地图','Bản đồ')}</span>
         </button>
 
         <div className={s.tools}>
@@ -1207,8 +1278,10 @@ export function NewCityMap({
           <Icon name={muted ? 'muted' : 'volume'} size={18} />
         </button>
 
-        <button type="button" className={s.iconBtn} aria-label="Về menu" onClick={menu}>
-          <Icon name="menu" size={18} />
+        <button type="button" className={trial ? s.switchBtn : s.iconBtn} onClick={menu}
+          aria-label={trial ? 'Thoát chơi thử' : 'Về menu'} title={trial ? 'Thoát chơi thử · Không lưu tiến độ' : undefined}>
+          <Icon name={trial ? 'x' : 'menu'} size={18} />
+          {trial && <span className={s.longLabel}>{short('退出试玩','Thoát thử')}</span>}
         </button>
         </div>
       </header>
@@ -1255,6 +1328,7 @@ export function NewCityMap({
       )}
 
       {seasonPage && <SeasonBoard g={g} page={seasonPage} change={setSeasonPage} near={nearWorld}
+        fashionLesson={()=>{setSeasonPage(undefined);visitStall('fashion',true)}}
         travel={seasonTrip} send={send} say={say} muted={muted}
         close={()=>{stopSpeech();setSeasonPage(undefined)}}
         farm={()=>{stopSpeech();setSeasonPage(undefined);if(nearWorld(farmGate))openWorld('farm');else guideTo(farmGate,undefined,'farm')}}
@@ -1403,24 +1477,35 @@ export function NewCityMap({
       )}
 
       {chat && (
-        <ResidentChat person={chat} muted={muted} say={say} onClose={() => {
+        <ResidentChat person={chat} muted={muted} say={say}
+          memoryLine={memory(g,chat.key)}
+          readLetter={invitation===undefined?undefined:()=>{
+            stopSpeech();
+            setChat(undefined);
+            openSeasons(`letter-${invitation}`);
+          }} onClose={() => {
           stopSpeech();
           setChat(undefined);
         }} />
       )}
 
-      {/* Speech / Info status pill */}
-      {(speech || waypoint || g.time >= 1200) && (
-        <div className={s.toast} role="status" data-farm-route={waypoint?.at === farmGate && !speech}>
+      {waypoint && !blocked && route.length>0 && (
+        <button type="button" className={s.routePreview} aria-label={'Mở bản đồ · '+waypoint.label}
+          title={destination} onClick={showMap}>
+          <MapRoute player={pos} route={route} image={layout.image}/>
+        </button>
+      )}
+      {(speech || (!waypoint && g.time >= 1200)) && (
+        <div className={s.toast} role="status">
           {speech ? (
             <div className={s.speechRow}>
               <button type="button" onClick={() => say(speech.line)}>
                 {speech.speaker && (
                   <small>
-                    {speech.speaker.name.text} · {speech.speaker.name.vi}
+                    {speech.speaker.name.text}{meaning && ' · '+speech.speaker.name.vi}
                   </small>
                 )}
-                <strong lang="zh-CN">{speech.line.text}</strong> {speech.line.pinyin} · {speech.line.vi}
+                <strong lang="zh-CN">{speech.line.text}</strong> {pinyin && speech.line.pinyin}{meaning && ' · '+speech.line.vi}
               </button>
               {speech.speaker && !novice && (
                 <button
@@ -1433,10 +1518,6 @@ export function NewCityMap({
                 </button>
               )}
             </div>
-          ) : waypoint ? (
-            <button className={s.pinLabel} type="button" onClick={() => setWaypoint(undefined)}>
-              <Icon name="target" size={15} /> {escort && waypoint.at === 'home' ? 'Theo bà Lâm đến số 18' : waypoint.world === 'farm' ? 'Nông trại ven hồ' : waypoint.label} · Bỏ ghim
-            </button>
           ) : (
             <button type="button" onClick={() => guideTo('home')}>
               Đã qua 20:00 · Về nhà nghỉ nhé!
@@ -1449,15 +1530,15 @@ export function NewCityMap({
       <nav className={s.actions} aria-label="Tương tác địa điểm"
         style={actionsBottom ? {bottom:`min(52vh, ${actionsBottom}px)`} : undefined}>
         {!novice && idle && <>
-          {nearWorld('park') && <button type="button" className={s.enterBtn} onClick={()=>openSeasons('lake')}><span lang="zh-CN">钓鱼</span><b>Câu cá</b></button>}
+          {nearWorld('park') && <button type="button" className={s.enterBtn} onClick={()=>openSeasons('lake')}><span lang="zh-CN">钓鱼</span><b>{short('去钓鱼','Câu cá')}</b></button>}
           {jobIds.filter(nearWorld).map(job=><button type="button" key={job} className={s.enterBtn} onClick={()=>openSeasons(job)}>
-            <span lang="zh-CN">兼职</span><b>Làm thêm · {places[job]}</b>
+            <span lang="zh-CN">兼职</span><b>{short(nameFor(job,owner).text,job==='fashion'?'Vào tiệm thời trang':'Làm thêm · '+places[job])}</b>
           </button>)}
           {shiftOffer && nearWorld(shiftOffer.trade) && <button type="button" className={s.enterBtn} onClick={()=>setWorking(true)}>
-            <span>1 giờ</span><b>Nhận ca · ¥{shiftOffer.yuan}</b>
+            <span>{short('1小时','1 giờ')}</span><b>{short('接班','Nhận ca')} · ¥{shiftOffer.yuan}</b>
           </button>}
           {nearWorld('market') && g.dodoWorld?.farm && <button type="button" className={s.enterBtn} onClick={()=>setSelling(true)}>
-            <span lang="zh-CN">收购</span><b>Bán nông sản</b>
+            <span lang="zh-CN">收购</span><b>{short('卖农产品','Bán nông sản')}</b>
           </button>}
           {nearbyTrips.map(t => <button type="button" className={s.enterBtn} key={t.id}
             onClick={() => openWorld(t.id)}><span>★</span><b>{t.title}</b></button>)}
@@ -1465,21 +1546,21 @@ export function NewCityMap({
         {nearest === 'mission' && missionPerson && (
           <button type="button" className={s.enterBtn} onClick={openTalk}>
             <span lang="zh-CN">{missionPerson.name.text}</span>
-            <b>{mission?.step?.call ? 'Nghe điện thoại' : mission?.step?.condition === 'chapter' ? 'Tiếp tục nhiệm vụ' : 'Nói chuyện với ' + missionPerson.name.vi}</b>
+            <b>{mission?.step?.call ? t('接电话','Nghe điện thoại') : mission?.step?.condition === 'chapter' ? t('继续任务','Tiếp tục nhiệm vụ') : t('对话','Nói chuyện với ' + missionPerson.name.vi)}</b>
             <kbd>E</kbd>
           </button>
         )}
         {atScene && scene && (
           <button type="button" className={s.enterBtn} onClick={() => openPhone(g.dodoLife?.pin)}>
             <span lang="zh-CN">{scenePerson?.name.text ?? nameFor(scene.at, owner).text}</span>
-            <b>Nhiệm vụ · {scene.task}</b>
+            <b>{short('继续任务','Nhiệm vụ · '+scene.task)}</b>
             <kbd>E</kbd>
           </button>
         )}
         {byDodo && idle && (nearest === 'dodo' || (!novice && !atScene)) && (
           <button type="button" className={s.enterBtn} onClick={meetDodo}>
             <span lang="zh-CN">多多</span>
-            <b>Gặp Dodo</b>
+            <b>{t('找多多','Gặp Dodo')}</b>
             {nearest === 'dodo' && <kbd>E</kbd>}
           </button>
         )}
@@ -1487,7 +1568,7 @@ export function NewCityMap({
           && !(askHere && nearbyResident.person === missionPerson))) && (
           <button type="button" className={s.enterBtn} onClick={() => talkTo(nearbyResident.person)}>
             <span lang="zh-CN">{nearbyResident.person.name.text}</span>
-            <b>{goals.has(nearbyResident.person.key) ? 'Gặp' : 'Trò chuyện với'} {nearbyResident.person.name.vi}</b>
+            <b>{t('对话','Trò chuyện với '+nearbyResident.person.name.vi)}</b>
             {nearest === 'person' && <kbd>E</kbd>}
           </button>
         )}
@@ -1495,9 +1576,9 @@ export function NewCityMap({
           <button type="button" className={s.enterBtn} onClick={enterHere}>
             <span lang="zh-CN">{nameFor(here, owner).text}</span>
             <b>
-              {here === farmGate ? 'Vào nông trại' : locked
-                ? 'Cấp ' + minimum(here)
-                : (venues[here] ? 'Luyện từ · ' : 'Vào ') + nameFor(here, owner).vi + arrival}
+              {here === farmGate ? t('进入农场','Vào nông trại',true) : locked
+                ? short('需要等级 ','Cấp ') + minimum(here)
+                : venues[here] ? t('学词语','Luyện từ · '+nameFor(here,owner).vi,true) : t('进入','Vào '+nameFor(here,owner).vi,true)}{arrival}
             </b>
             {nearest === 'site' && <kbd>E</kbd>}
           </button>
@@ -1557,15 +1638,15 @@ export function NewCityMap({
       {/* New City Overview Map & Transit Dialog */}
       <dialog ref={mapDialogRef} className={s.mapDialog} aria-label="Bản đồ khu phố DoDo" onClose={() => setMapOpen(false)}>
         <header>
-          <h2>Khu phố DoDo</h2>
+          <h2>{short('多多街','Khu phố DoDo')}</h2>
           <div className={s.seasonRow}>
             {toggleTet && (
               <button type="button" role="switch" aria-checked={tet} onClick={toggleTet}>
-                🏮 Tết · {tet ? 'Bật' : 'Tắt'}
+                🏮 {short('春节','Tết')} · {tet ? '✓' : '–'}
               </button>
             )}
             <button type="button" role="switch" aria-checked={winter} onClick={toggleWinter}>
-              ❄ Noel · {winter ? 'Bật' : 'Tắt'}
+              ❄ {short('圣诞节','Noel')} · {winter ? '✓' : '–'}
             </button>
             <button type="button" aria-label="Đóng bản đồ" onClick={() => mapDialogRef.current?.close()}>
               <Icon name="x" />
@@ -1588,22 +1669,24 @@ export function NewCityMap({
         <MapImport />
         <div className={s.mapBody}>
           <div className={s.miniMap} ref={miniMapRef}>
-            <img src={layout.image} alt="Sơ đồ khu phố DoDo" draggable={false} />
+            <Image src={layout.image} alt="Sơ đồ khu phố DoDo" width={NEW_MAP_W} height={NEW_MAP_H} unoptimized draggable={false} />
+            {mapOpen && waypoint && <MapRoute player={pos} route={route}/>}
             <span
               className={s.miniYou}
               style={{ left: `${(pos.x / NEW_MAP_W) * 100}%`, top: `${(pos.y / NEW_MAP_H) * 100}%` }}
               title="Vị trí Tiểu Tuyết"
             />
-            {mapPins.map((sp) => (
+            {mapPins.map((sp, index) => (
               <button
                 key={sp.id}
                 type="button"
                 data-sign
                 className={s.miniPin}
+                style={{ left: mapPositions[index]?.x, top: mapPositions[index]?.y }}
                 data-selected={selectedSite === sp.id}
-                data-goal={goals.has(sp.id)}
+                data-goal={goals.has(sp.id) || waypoint?.at===sp.id}
                 onClick={() => setSelectedSite(sp.id)}
-                title={nameFor(sp.id, owner).vi}
+                title={short(nameFor(sp.id,owner).text,nameFor(sp.id,owner).vi)}
               >
                 {goals.has(sp.id) ? '★' : ''}
                 {nameFor(sp.id, owner).text}
@@ -1611,15 +1694,18 @@ export function NewCityMap({
             ))}
           </div>
           <div className={s.mapSide}>
+            {waypoint && <button type="button" className={s.goBtn} onClick={()=>setWaypoint(undefined)}>
+              {destination} · {short('取消标记','Bỏ ghim')}
+            </button>}
             <div className={s.siteList}>
               <button type="button" onClick={() => guideTo('dodo')}>
-                <b>多多</b> Dodo · Nhiệm vụ
+                {t('多多 · 任务','Dodo · Nhiệm vụ')}
               </button>
               <button type="button" onClick={()=>guideTo(farmGate,undefined,'farm')}>
-                <b>农场</b> Nông trại ven hồ{theft && ' · Tìm trộm'}
+                {t('湖边农场','Nông trại ven hồ')}{theft && short(' · 找小偷',' · Tìm trộm')}
               </button>
               {g.dodoWorld?.farm && <button type="button" onClick={()=>guideTo('market')}>
-                <b>收购</b> Siêu thị · Bán nông sản
+                {t('超市 · 卖农产品','Siêu thị · Bán nông sản')}
               </button>}
               {listedSites.map((sp) => {
                 const info = nameFor(sp.id, owner);
@@ -1632,7 +1718,8 @@ export function NewCityMap({
                     onClick={() => setSelectedSite(sp.id)}
                   >
                     <b lang="zh-CN">{goals.has(sp.id) ? '★ ' : completed.has(sp.id) ? '✓ ' : ''}{info.text}</b>
-                    <span>{info.vi}</span>
+                    {pinyin && <span lang="zh-Latn">{info.pinyin}</span>}
+                    {meaning && <span lang="vi">{info.vi}</span>}
                   </button>
                 );
               })}
@@ -1642,7 +1729,7 @@ export function NewCityMap({
                 <button type="button" className={s.speakSite} onClick={() => say(nameFor(selectedSite, owner))}>
                   <Icon name="volume" size={16} />
                   <strong lang="zh-CN">{nameFor(selectedSite, owner).text}</strong>
-                  <span>{nameFor(selectedSite, owner).pinyin} · {nameFor(selectedSite, owner).vi}</span>
+                  {pinyin && <span>{nameFor(selectedSite, owner).pinyin}</span>}{meaning && <span>{nameFor(selectedSite, owner).vi}</span>}
                 </button>
                 {lv < minimum(selectedSite) && (
                   <p>
@@ -1657,7 +1744,7 @@ export function NewCityMap({
                     </button>
                   )}
                   <button type="button" className={s.goBtn} onClick={() => guideTo(selectedSite)}>
-                    Ghim đường đi
+                    {t('标记路线','Ghim đường đi')}
                   </button>
                   {transitOptions.map((opt) => (
                     <button
@@ -1682,7 +1769,7 @@ export function NewCityMap({
       {/* Day Plan Dialog */}
       <dialog ref={agendaRef} className={s.agenda} aria-label="Lịch hôm nay" onClose={() => setAgendaOpen(false)}>
         <header>
-          <h2>Lịch hôm nay</h2>
+          <h2>{short('今日安排','Lịch hôm nay')}</h2>
           <button type="button" aria-label="Đóng lịch" onClick={() => agendaRef.current?.close()}>
             <Icon name="x" />
           </button>
@@ -1699,7 +1786,7 @@ export function NewCityMap({
                   guideTo(at,undefined,trade==='farm' && at===workSite ? 'farm' : undefined);
                 }}
               >
-                {at === 'dodo' ? 'Dodo' : trade && at===workSite ? professions[trade].name : nameFor(at, owner).vi}
+                {at === 'dodo' ? '多多' : trade && at===workSite ? short(professions[trade].zh,professions[trade].name) : short(nameFor(at,owner).text,nameFor(at, owner).vi)}
               </button>
             ),
           )}

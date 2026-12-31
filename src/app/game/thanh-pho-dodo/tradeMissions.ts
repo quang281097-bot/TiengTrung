@@ -95,11 +95,11 @@ function atShop(trade:Retail,index:number):Mission50Step[] {
     ['Đối soát doanh thu','今天已收了'+stock+'元，算上这一单，一共收了多少钱？|Đã thu ¥'+stock+'. Cộng đơn này vào doanh thu hôm nay.',stock+order.total],
   ];
   const [task,question,result]=cases[trade==='fashion' ? [0,1,2,4,3,5,6][stage] : stage];
-  const receipt=order.lines.filter(l=>l.count).map(l=>l.label.split('|')[1]+' × '+l.count+' · ¥'+l.price).join(' / ');
+  const receipt=(language:0|1)=>order.lines.filter(l=>l.count).map(l=>l.label.split('|')[language]+' × '+l.count+' · ¥'+l.price).join(' / ');
   const steps:Mission50Step[]=[
     {at,mode:'pack',task:trade==='market'?'Soạn hàng theo phiếu':'Chọn đúng màu, cỡ và số lượng',line:order.line,stock:order.lines,
-      answers:[],hint:'Chạm + hoặc − để điều chỉnh số lượng, rồi xác nhận cả đơn.'},
-    {at,mode:'number',task,line:word(question),receipt,answers:[String(result)],
+      answers:[],hint:trade==='market'?'Chọn món và quét mã từng lần. Chạm vào phiếu để bớt.':'Chọn màu, cỡ rồi gói từng chiếc. Chạm vào món đã gói để bớt.'},
+    {at,mode:'number',task,line:word(question),receipt:receipt(1),receiptZh:receipt(0),answers:[String(result)],
       hint:'Phiếu ghi số lượng và đơn giá của từng mặt hàng.'},
   ];
   const item=order.lines.find(l=>l.count)!;

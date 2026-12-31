@@ -3,6 +3,7 @@ import { farmCare, farmReady } from './farm';
 import { postcard, stopName, trails, tripView } from './openCity';
 import type { WorldTab } from './OpenCityPanel';
 import type { SeasonPage } from './SeasonBoard';
+import { sequels, waiting } from './letters';
 import { calendar, festivals, fishing, fishNames, fitsToday, incident, jobIds, locals, places, seasons, ticket } from './seasons';
 
 export type Idea = {
@@ -45,6 +46,12 @@ export function ideas(g: Game): Idea[] {
       : { note: 'Xong chuyện phố và câu một con cá để dự hội' }) });
   // Both open the way to the fair, so they stay in view until it is ready.
   if (party) urgent.push(...story, ...(state.catches ? [] : lake));
+  const [next]=waiting(state.mail,g.day);
+  if(next!==undefined){
+    const letter=sequels[next];
+    urgent.push({id:'letter',face:letter.person,title:letter.title.split('|')[1],page:'letter-'+next as SeasonPage,
+      note:locals.find(p=>p.id===letter.person)?.name+' đã viết thư cho bạn'});
+  }
 
   const trip = trails.map(id => tripView(g, id)).find(t => t.track.trip);
   if (trip) urgent.push({ id: 'trip', face: trip.host.key, title: trip.title, world: trip.id,

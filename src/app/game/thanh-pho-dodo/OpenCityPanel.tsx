@@ -60,11 +60,15 @@ export function Landmark({ id, stage }: { id: Trail; stage: number }) {
   </svg>;
 }
 
+import { useReading } from './Reading';
+
 function Prompt({ value, muted, say, listen }: Pick<Props,'say'|'muted'> & { value: string; listen: boolean }) {
+  const {pinyin,meaning}=useReading();
   const latest = useRef({ say, muted });
   latest.current = { say, muted };
   const tapped = useRef(false);
-  const [reveal,setReveal] = useState(!listen || muted);
+  const [show,setReveal] = useState(false);
+  const reveal=show || !listen || muted || pinyin || meaning;
   const phrase = word(value);
   useEffect(() => {
     const id = window.setTimeout(() => {
@@ -76,8 +80,9 @@ function Prompt({ value, muted, say, listen }: Pick<Props,'say'|'muted'> & { val
     <button type="button" onClick={() => { tapped.current = true; say(phrase); }}>
       <Icon name="volume" size={19}/>{reveal ? <b lang="zh-CN">{phrase.text}</b> : 'Nghe lại lời nhắn'}
     </button>
-    {reveal ? <span>{phrase.pinyin}</span> :
-      <button type="button" className={s.link} onClick={() => setReveal(true)}>Hiện chữ Hán và pinyin</button>}
+    {pinyin && <span lang="zh-Latn">{phrase.pinyin}</span>}
+    {meaning && <span lang="vi">{phrase.vi}</span>}
+    {!reveal && <button type="button" className={s.link} onClick={() => setReveal(true)}>Hiện chữ Hán</button>}
   </div>;
 }
 
@@ -127,8 +132,8 @@ function Challenge({ scene, trip, muted, say, solve }: Pick<Props,'muted'|'say'>
         <button type="button" className={s.main} disabled={picks.length!==scene.parts.length} onClick={() => solve(picks.join(','))}>Gửi câu trả lời</button>
       </div>
     </>}
-    <button type="button" className={s.link} onClick={() => setHint(!hint)}>{hint ? 'Ẩn gợi ý' : 'Xem nghĩa và gợi ý'}</button>
-    {hint && <p>{word(scene.line).vi} {scene.tip}</p>}
+    <button type="button" className={s.link} onClick={() => setHint(!hint)}>{hint ? 'Ẩn gợi ý' : 'Xem gợi ý'}</button>
+    {hint && <p>{scene.tip}</p>}
     {run.misses >= 2 && scene.mode === 'tiles' && <p>Thử bắt đầu bằng “{scene.parts[0]} {scene.parts[1]}”.</p>}
   </div>;
 }

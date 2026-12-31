@@ -670,13 +670,13 @@ test('The board only displays questions at the current stop, including number an
   intro.dodoMissions50.completed=[1,2,3,4,5];
   const board=()=>renderToStaticMarkup(createElement(Missions50Panel,{g:intro,muted:true,point:location('market').point}));
   const choice=board();
-  for(const title of ['Quán cà phê','Siêu thị','Tiệm quần áo','Nông trại'])assert(choice.includes(title));
+  for(const title of ['咖啡店','超市','服装店','农场'])assert(choice.includes(title));
   for(const path of ['market','fashion']){
     intro.dodoMissions50.path=path;
     intro.dodoMissions50.active={id:6,step:1,wrong:0};
-    assert.match(board(),/Giao đơn/);
+    assert.match(board(),/交货/);
     intro.dodoMissions50.active.step=2;
-    assert.match(board(),/Phiếu hàng/);
+    assert.match(board(),/订单 · 数量和单价/);
   }
   const g = startJourneyCity();
   for (const m of MISSIONS_50) {
@@ -685,22 +685,22 @@ test('The board only displays questions at the current stop, including number an
       const props = { g, muted:true, initialMissionId:m.id };
       const html = renderToStaticMarkup(createElement(Missions50Panel,{ ...props,point:location(s.at).point }));
       if (s.mode==='number') assert.match(html,/inputMode="numeric"/i);
-      if (s.chapter) assert.match(html,/Mở Câu chuyện/);
+      if (s.chapter) assert.match(html,/打开故事/);
       if (s.mode!=='check') {
         assert.ok(html.includes(s.line.text),s.task);
         const away = renderToStaticMarkup(createElement(Missions50Panel,props));
         assert.ok(!away.includes(s.line.text),s.task);
-        assert.match(away,/Dẫn đường tới/);
+        assert.match(away,/带路去/);
       }
     }
     g.dodoMissions50.completed.push(m.id);
   }
   delete g.dodoMissions50.active;
-  for(const [meal,source] of [['玉米鸡蛋饼','lớp học bên hồ'],['奶酪鸡蛋吐司','ca trực đêm ở phòng khám']]){
+  for(const [meal,source] of [['玉米鸡蛋饼','湖边教室'],['奶酪鸡蛋吐司','诊所夜班']]){
     g.dodoMissions50.meal=meal;
     const html=renderToStaticMarkup(createElement(Missions50Panel,{g,muted:true,initialMissionId:50}));
-    assert.match(html,/Người giữ lửa bên hồ/);
+    assert.match(html,/湖畔守灯人/);
     assert(html.includes(source));
-    assert.match(html,/Nghe lời bà Lâm/);
+    assert.match(html,/听林奶奶说/);
   }
 });

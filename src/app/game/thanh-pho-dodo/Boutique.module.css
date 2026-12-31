@@ -1,0 +1,108 @@
+.shop {
+  --ink:#492f28;--edge:#dfbc91;--jade:#15594b;--cream:#fff9eb;
+  position:fixed;inset:0;margin:auto;width:min(1000px,96vw);max-width:none;
+  height:min(780px,94dvh);max-height:none;padding:0;overflow:hidden;
+  background:#fff1d8;color:var(--ink);border:3px solid #59342b;border-radius:22px;
+  box-shadow:0 5px #37202b,0 15px 60px #24181b59;
+  font:600 15px/1.45 var(--font-ui),sans-serif;text-align:left;touch-action:pan-y;
+}
+.shop[open]{display:flex;flex-direction:column}
+.shop::backdrop{background:#20172bd1}
+.shop,.shop *{box-sizing:border-box}
+.shop button,.shop input{
+  font:inherit;border:1.5px solid var(--edge);border-radius:12px;
+  color:var(--ink);background:var(--cream);padding:8px 10px;min-height:40px;
+}
+.shop button{cursor:pointer;white-space:normal;line-height:1.32}
+.shop button:disabled{opacity:.55;cursor:default}
+.shop button:focus-visible,.shop input:focus-visible,.room:focus-visible{outline:3px solid #1284bc;outline-offset:1px}
+.shop button:enabled:hover{border-color:var(--jade);box-shadow:inset 0 0 0 1px var(--jade)}
+.shop button[aria-pressed=true]{border-color:var(--jade);background:#def2db;color:#15443a;box-shadow:inset 0 0 0 1px var(--jade)}
+.shop header,.shop nav,.stock,.turn,.row,.order>div{display:flex;align-items:center;gap:8px}
+.shop header{background:var(--jade);color:white;padding:12px 18px;gap:14px}
+.shop header>div{flex:1}
+.shop header strong{font-size:20px}
+.shop header>span{text-align:right}
+.shop header small{color:#fbe3bb}
+.shop header button,.turn button{font-size:26px;width:42px;padding:0}
+.shop small{display:block;font-size:13px;color:#735341;margin:3px 0}
+.shop h3,.shop p{margin:4px 0;line-height:1.4;letter-spacing:normal}
+.shop h3{font-size:18px}
+.shop nav{padding:9px 15px;background:#f6dbb3;border-bottom:1px solid var(--edge)}
+.shop nav button{flex:1;padding:6px 3px}
+.shop nav button[aria-pressed=true],.shop button.primary{
+  background:var(--jade);color:white;border-color:#0d4637;box-shadow:0 2px 0 #0e4238;
+}
+.shop section{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px;scrollbar-width:thin}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:16px;align-items:start}
+.split:has(.room){grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.card,.mirror,.notice{padding:14px;background:var(--cream);border:1.5px solid var(--edge);border-radius:18px;box-shadow:0 3px 0 #d6905529}
+.card,.shop aside{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card>button,.shop button.speech,.shop button.quick{width:100%}
+.shop button.speech{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;background:#ffefd1}
+.question button.speech{background:#dff0d6;text-align:right;justify-content:flex-end}
+.question{padding-left:10%;margin-bottom:6px}
+.notice{background:#dff0d6;color:#0f523e;margin-bottom:12px}
+.quick{margin-top:14px}
+.row{flex-wrap:wrap;gap:6px;margin:6px 0}
+.row>button{flex:1;min-width:60px}
+.row>strong{min-width:106px}
+.row>div{flex:1}
+.room{position:relative;aspect-ratio:3/2;background:url(/game/boutique/atelier.webp) center/contain no-repeat;cursor:pointer}
+.display{position:absolute;left:86%;top:73%;transform:translate(-50%,-98%);width:16%;pointer-events:none}
+.runway{position:relative;aspect-ratio:3/2;background:url(/game/boutique/runway.webp) center/cover;border-radius:16px;overflow:hidden}
+.runway>div{position:absolute;left:50%;top:95%;width:37%;transform:translate(-50%,-100%)}
+@media(prefers-reduced-motion:no-preference){
+  .runway>div{animation:walk 2.1s linear}
+  @keyframes walk{from{top:60%;width:23%}to{top:95%;width:37%}}
+}
+.shop .room button{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:800;
+  padding:6px 11px;border:2px solid #743d2c;min-height:34px;box-shadow:0 3px #52291f;white-space:nowrap}
+.room button[data-near=true]{background:#ffdf93}
+.walker{position:absolute;transform:translate(-50%,-98%);width:16%;transition:left .25s linear,top .25s linear;pointer-events:none}
+.mirror{background:#f8dbb5;text-align:center;border:4px double #ae6b48}
+.turn{justify-content:space-evenly}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.shop .items button{display:flex;align-items:center;gap:4px;font-size:14px;padding:4px 6px;text-align:left}
+.items button>span{flex-shrink:0}
+.items button>div,.stock>span{flex:1;min-width:0}
+.items small{font-size:12px}
+.stock,.order>div{justify-content:space-between;border-bottom:1px dashed var(--edge);padding:5px 0}
+.shop input{margin-top:6px;width:100%;background:white;font-size:18px}
+.shop summary{cursor:pointer;color:var(--jade)}
+.shop [role=alert]{color:#923128}
+.mobile{display:none}
+@media(min-width:761px){
+  .split>aside:first-child{align-self:stretch}
+  .split>aside:first-child .mirror{position:sticky;top:0;z-index:1}
+}
+@media(max-width:760px){
+  .shop{font-size:14px;width:98vw;height:97dvh;border-radius:16px}
+  .shop header{padding:7px 10px;gap:8px}
+  .shop header strong,.shop h3{font-size:16px}
+  .shop header>span{display:none}
+  .shop nav{padding:6px;gap:4px;flex-wrap:wrap}
+  .shop nav button{font-size:13px;flex:1 0 22%;min-height:33px;padding:4px 2px}
+  .shop section{padding:9px}
+  .shop small{font-size:12px}
+  .split,.split:has(.room){grid-template-columns:minmax(0,1fr);gap:9px}
+  .card,.mirror{padding:10px;gap:7px}
+  .turn>span{max-width:125px}
+  .mobile{display:block}
+  .split[data-fitting=true]>aside{display:contents}
+  .split[data-fitting=true] .mirror{position:sticky;top:-9px;z-index:1;display:grid;grid-template-columns:52% 1fr;align-items:center;gap:2px;padding:2px 5px}
+  .split[data-fitting=true] .turn{grid-row:span 2;gap:2px}
+  .split[data-fitting=true] .turn>span{max-width:min(82px,15dvh)}
+  .split[data-fitting=true] .turn button{width:32px;min-height:32px;font-size:20px}
+  .split[data-fitting=true] h3{font-size:14px}
+  .shop .room button{font-size:12px;padding:4px 6px;min-height:30px}
+  .shop .items button{font-size:13px;padding:4px;gap:2px}
+  .items button>span{max-width:36px}
+  .row>button{padding:7px 4px;font-size:13px}
+  .shop header button{width:35px}
+}
+@media(max-width:359px){
+  .shop header small{font-size:11px}
+  .shop .room button{font-size:11px;padding:4px}
+  .items button>span{max-width:28px}
+}

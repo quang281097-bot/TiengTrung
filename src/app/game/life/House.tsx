@@ -2,6 +2,8 @@ import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from '
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
 import { canHaveBreakfast, cityCommands } from '../thanh-pho-dodo/cityGame';
+import { useReading } from '../thanh-pho-dodo/Reading';
+import FashionShop from '../thanh-pho-dodo/FashionShop';
 import { houseReminder, shortShift } from '../thanh-pho-dodo/DayPlan';
 import { catFollows, foodLeft, hasCat, missingCat } from '../thanh-pho-dodo/petCare';
 import { cleanup } from '../thanh-pho-dodo/missionField';
@@ -63,6 +65,7 @@ const Objects = memo(function Objects({
   selected?: HomeItem;
   door: () => void;
 }) {
+  const {short}=useReading();
   return (
     <>
       {furniture.map((station) =>
@@ -85,13 +88,14 @@ const Objects = memo(function Objects({
         }),
       )}
       <button type="button" className={h.door} onClick={door}>
-        <Icon name="arrow-left" size={16} /> <b lang="zh-CN">出门</b> Ra phố
+        <Icon name="arrow-left" size={16} /> <b>{short('出门','Ra phố')}</b>
       </button>
     </>
   );
 });
 
 function ItemCard({
+  openCloset,
   choice,
   g,
   select,
@@ -101,10 +105,12 @@ function ItemCard({
   close,
 }: {
   choice: Choice;
+  openCloset: () => void;
   g: Game;
   select: (next: Choice) => void;
   close: () => void;
 } & Pick<Props, 'say' | 'navigate' | 'send'>) {
+  const {pinyin,meaning,short}=useReading();
   const { station, item } = choice;
   const phrase = item.phrase;
   const options = station.items.filter(
@@ -140,8 +146,8 @@ function ItemCard({
           <Icon name="volume" size={19} />
           <strong lang="zh-CN">{phrase.text}</strong>
           <span>
-            {phrase.pinyin}
-            <b>{phrase.vi}</b>
+            {pinyin && phrase.pinyin}
+            {meaning && <b>{phrase.vi}</b>}
           </span>
         </button>
         <button type="button" aria-label="Đóng thẻ từ" onClick={close}>
@@ -164,7 +170,7 @@ function ItemCard({
         {station.room === 'kitchen' && ['椅子', '碗', '盘子', '筷子'].includes(phrase.text) &&
           canHaveBreakfast(g) && (
             <button type="button" className={h.do} onClick={() => send('city-breakfast')}>
-              Ăn sáng
+              {short('吃早饭','Ăn sáng')}
             </button>
         )}
         {action && (
@@ -174,22 +180,27 @@ function ItemCard({
             disabled={!!action.disabled}
             onClick={() => send(action.key)}
           >
-            {action.disabled || action.label}
+            {short(action.disabled?'暂不可用':({sleep:'睡觉',rest:'休息',invite:'邀请朋友',cook:'做饭',simple:'吃饭'} as Record<string,string>)[action.key]??'使用',action.disabled || action.label)}
+          </button>
+        )}
+        {phrase.text === '衣柜' && (
+          <button type="button" className={h.do} onClick={openCloset}>
+            {short('打开衣柜','Mở tủ đồ cá nhân')}
           </button>
         )}
         {phrase.text === '冰箱' && (
           <button type="button" className={h.do} onClick={() => navigate('fridge')}>
-            Mở tủ lạnh
+            {short('打开冰箱','Mở tủ lạnh')}
           </button>
         )}
         {phrase.text === '冰箱' && !g.today.shopping && level(g) >= 3 && (
           <button type="button" className={h.do} onClick={() => navigate('recipes')}>
-            Lập danh sách
+            {short('列清单','Lập danh sách')}
           </button>
         )}
         {phrase.text === '书' && (
           <button type="button" className={h.do} onClick={() => navigate('words')}>
-            Sổ từ
+            {short('生词本','Sổ từ')}
           </button>
         )}
       </div>
@@ -211,10 +222,13 @@ export function House({
   warnings,
 }: Props) {
   const [mapOpen, setMapOpen] = useState(false);
+  const [closet,setCloset]=useState(false);
+  const closeCloset=()=>setCloset(false);
   const [pin, setPin] = useState<HousePin>();
-  const walk = useMapWalk(start, paused || mapOpen, houseArea);
+  const walk = useMapWalk(start, paused || mapOpen || closet, houseArea);
   const { p, walking, stop } = walk;
   const room = roomAt(p);
+  const {t,short,meaning}=useReading();
   const label = homeRooms[room].phrase;
   const near = closestStation(p);
   const nearby = pin?.choice && withinReach(p, pin.choice.station)
@@ -314,7 +328,7 @@ export function House({
   }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (paused || atlas.current?.open || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (paused || closet || atlas.current?.open || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
       const k = pressedKey(e);
       if (k === 'm') overview();
       if (k === 'e') interact();
@@ -330,6 +344,7 @@ export function House({
   return (
     <WalkView
       house
+      game={g}
       coat={g.dodoLife?.worn.includes('coat')}
       cat={catFollows(g)}
       inspecting={shown?.item.box}
@@ -351,16 +366,16 @@ export function House({
           <i />
           <div>
             <b>
-              <span lang="zh-CN">{label.text}</span> {label.vi}
+              {t(label.text,label.vi,true)}
             </b>
             <span>
-              Tiểu Tuyết · Lv.{level(g)} · ✦ {g.energy}
+              {short('小雪','Tiểu Tuyết')} · Lv.{level(g)} · ✦ {g.energy}
             </span>
           </div>
         </button>
         <button type="button" className={c.time} aria-label="Lịch hôm nay" onClick={() => navigate('activities')}>
           <b>{clock(g.time)}</b>
-          <small>Ngày {g.day} · {shortShift(g)}</small>
+          <small>{short('第'+g.day+'天','Ngày '+g.day)}{meaning && ' · '+shortShift(g)}</small>
         </button>
         <MusicControl />
         <button aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'} type="button" onClick={toggle}>
@@ -375,52 +390,52 @@ export function House({
               {food.length ? (
                 <>
                   <Product name={food[0]} />
-                  <span>Túi đi chợ · {food.length} loại<small>Cất vào tủ lạnh</small></span>
+                  <span>{short('购物袋','Túi đi chợ')} · {food.length} {short('种','loại')}<small>{short('放进冰箱','Cất vào tủ lạnh')}</small></span>
                 </>
               ) : (
-                <><Icon name="layers" size={17} /> Tủ lạnh</>
+                <><Icon name="layers" size={17} /> {short("冰箱","Tủ lạnh")}</>
               )}
             </button>
           )}
           {warnings}
           {misplaced ? (
             <button type="button" className={h.quest} onClick={tidy} aria-live="polite">
-              <b>Dọn nhà · {tidyIndex}/4</b> {nearItem ? 'Dọn ngay' : 'Đi tìm'} · {misplaced.name}
+              <b>{short('打扫','Dọn nhà')} · {tidyIndex}/4</b> {t(nearItem?['收好碗','放好枕头','挂好毛巾','扫地'][tidyIndex]:['去卧室找碗','去浴室找枕头','去厨房找毛巾','去客厅扫地'][tidyIndex],(nearItem?'Dọn ngay':'Đi tìm')+' · '+misplaced.name,true)}
             </button>
           ) : run?.id === 2 ? (
-            <button type="button" className={h.quest} onClick={exit}><b>Nhà sạch rồi!</b> Ra phố hoàn tất NV 02</button>
+            <button type="button" className={h.quest} onClick={exit}>{t('家里干净了！回街上完成任务二。','Nhà sạch rồi! Ra phố hoàn tất NV 02')}</button>
           ) : run?.id === 3 || run?.id === 4 ? (
             <button type="button" className={h.quest} onClick={() => {
               if (run.id === 4) return run.cooked ? exit() : navigate('activities');
               if (run.stored || (run.planned && !run.paid)) return exit();
               navigate(!run.inspected || run.paid ? 'fridge' : 'recipes');
             }}>
-              <b>鸡蛋面 · Mì trứng</b>
-              {run.id === 4 ? run.cooked ? 'Ra phố hoàn tất NV 04' : 'Nấu trong bếp'
+              <b>{t('鸡蛋面','Mì trứng',true)}</b>
+              {short(run.id===4 ? run.cooked?'回街上完成任务四':'去厨房做饭' : run.stored?'回街上完成任务三':run.paid?'把食材放进冰箱':run.planned?'去超市':run.inspected?'列购物清单':'查看冰箱',run.id === 4 ? run.cooked ? 'Ra phố hoàn tất NV 04' : 'Nấu trong bếp'
                 : run.stored ? 'Ra phố hoàn tất NV 03' : run.paid ? 'Cất nguyên liệu vào tủ lạnh'
-                : run.planned ? 'Ra phố đến siêu thị' : run.inspected ? 'Lập danh sách' : 'Kiểm tra tủ lạnh'}
+                : run.planned ? 'Ra phố đến siêu thị' : run.inspected ? 'Lập danh sách' : 'Kiểm tra tủ lạnh')}
             </button>
           ) : missingCat(g) ? (
-            <button type="button" className={h.quest} onClick={exit}><b>Mướp mất tích!</b> Ra phố · Mở điện thoại tìm Mướp</button>
+            <button type="button" className={h.quest} onClick={exit}>{t('小猫不见了！上街打开手机找猫。','Mướp mất tích! Ra phố · Mở điện thoại tìm Mướp')}</button>
           ) : g.dodoWorld?.farm?.theft?.day === g.day && g.time < 660 ? (
             <button type="button" className={h.quest} onClick={exit} aria-live="polite">
-              <b>Nông trại có trộm!</b> Ra phố · Về trại tìm manh mối
+              {t('农场有小偷！去农场找线索。','Nông trại có trộm! Ra phố · Về trại tìm manh mối')}
             </button>
           ) : findFridge ? (
             <button type="button" className={h.quest} onClick={() => {
               showMap({ point: homeRooms.kitchen, label: homeRooms.kitchen.phrase.vi });
               if (!muted) say(word('菜放在哪儿？|Rau để ở đâu?'));
             }}>
-              <b>Dodo · 1/3</b> Xem vị trí bếp · 菜放在哪儿？
+              <b>多多 · 1/3</b> {t('菜放在哪儿？','Rau để ở đâu? · Xem vị trí bếp')}
             </button>
           ) : story && story.id === 1 && story.next?.target === 'cafe' ? (
             <button type="button" className={h.quest} onClick={exit}>
-              <b>Dodo · 2/3</b> {atExit && idle ? 'Ra phố' : 'Xem vị trí cửa ra phố'}
+              <b>多多 · 2/3</b> {atExit && idle ? short('出门','Ra phố') : short('找出口','Xem vị trí cửa ra phố')}
               <Icon name="arrow-right" size={15} />
             </button>
           ) : hasCat(g) && (!g.today.catFed || !g.today.litterClean) ? (
             <button type="button" className={h.quest} onClick={() => navigate('activities')}>
-              <b>Mướp · {foodLeft(g)} phần</b> {houseReminder(g)}
+              <b>{short('小猫','Mướp')} · {foodLeft(g)} {short('份','phần')}</b> {t(!g.today.catFed&&!foodLeft(g)?'猫粮吃完了，去买猫粮！':[!g.today.catFed&&'喂猫',!g.today.litterClean&&'换猫砂'].filter(Boolean).join(' · '),houseReminder(g),true)}
             </button>
           ) : task && (task.status === 'active' || task.status === 'ready') ? (
             <button type="button" className={h.quest}
@@ -432,19 +447,21 @@ export function House({
                 showMap(station && item ? itemPin({ station, item }) : undefined);
               }}>
               <b>Dodo · {task.found}/{task.targets.length}</b>
-              {task.status === 'ready' ? atExit && idle ? 'Ra phố nhận thưởng' : 'Xem vị trí cửa ra phố' :
+              {task.status === 'ready' ? atExit && idle ? short('出门领奖','Ra phố nhận thưởng') : short('找出口','Xem vị trí cửa ra phố') :
                 task.targets.filter(t => !t.done).slice(0,3).map(t => <span lang="zh-CN" key={t.key}>{t.key}</span>)}
               {task.targets.length-task.found>3 && <span>+{task.targets.length-task.found-3}</span>}
             </button>
           ) : (
             <button type="button" className={h.quest} onClick={() => navigate('activities')}>
-              <b>Hôm nay</b> {houseReminder(g)}
+              <b>{short('今天','Hôm nay')}</b> {short(g.time>=1200?'该休息了':g.time<660&&!g.today.breakfast?'选择早餐':'查看今天的安排',houseReminder(g))}
             </button>
           )}
         </div>
       </header>
+      {closet&&<FashionShop g={g} home muted={muted} send={send} say={say} close={closeCloset} back={closeCloset} quick={closeCloset}/>}
       {shown ? (
         <ItemCard
+          openCloset={()=>{stop();setCloset(true)}}
           g={g}
           choice={shown}
           navigate={navigate}
@@ -457,11 +474,11 @@ export function House({
         <div className={c.info} role="status">
           {pin ? (
             <button type="button" onClick={overview}>
-              <Icon name="target" size={15} /> {pin.label} · Sơ đồ
+              <Icon name="target" size={15} /> {short('查看路线',pin.label+' · Sơ đồ')}
             </button>
           ) : !moved ? (
             <span>
-              Dùng cần để đi · Chạm đồ vật để học <em>· WASD / ↑ ↓ ← →</em>
+              {short('摇杆移动，点击物品学中文','Dùng cần để đi · Chạm đồ vật để học')} <em>· WASD / ↑ ↓ ← →</em>
             </span>
           ) : null}
         </div>
@@ -469,23 +486,22 @@ export function House({
       <nav className={c.actions} aria-label="Di chuyển trong nhà">
         {action && (
           <button type="button" className={c.enter} onClick={interact}>
-            <span lang="zh-CN">{action.text}</span>
-            <b>{action.vi}</b>
+            <b>{t(action.text,action.vi,true)}</b>
             <kbd>E</kbd>
           </button>
         )}
         <button type="button" onClick={overview}>
           <Icon name="target" />
-          Các phòng
+          {short('房间','Các phòng')}
         </button>
         <button type="button" onClick={() => navigate('activities')}>
           <Icon name="home" />
-          Việc ở nhà
+          {short('家务','Việc ở nhà')}
         </button>
       </nav>
       <dialog ref={atlas} className={c.atlas} aria-label="Sơ đồ nhà" onClose={() => setMapOpen(false)}>
         <header>
-          <h2>Sơ đồ nhà</h2>
+          <h2>{short('户型图','Sơ đồ nhà')}</h2>
           <button type="button" aria-label="Đóng sơ đồ" onClick={() => atlas.current?.close()}>
             <Icon name="x" />
           </button>
@@ -500,27 +516,27 @@ export function House({
               onClick={() => setPin({ point: homeRooms[key], label: homeRooms[key].phrase.vi })}
             >
               <strong lang="zh-CN">{homeRooms[key].phrase.text}</strong>
-              {homeRooms[key].phrase.vi}
+              {short(homeRooms[key].phrase.text,homeRooms[key].phrase.vi)}
             </button>
           ))}
           {mapOpen && <MapMarkers area={houseArea} player={p} destination={pin?.point}
             points={pin && mapPreview(houseArea, p, pin.point).points} />}
         </div>
-        <p>{pin ? <><b>{pin.label}</b> · Đóng sơ đồ và dùng cần hoặc phím mũi tên để đi đến ghim vàng.</>
+        <p>{!meaning ? pin?'关闭地图，沿着路线走到黄色标记。':'选择房间或物品，查看从蓝点出发的路线。' : pin ? <><b>{pin.label}</b> · Đóng sơ đồ và dùng cần hoặc phím mũi tên để đi đến ghim vàng.</>
           : 'Chọn phòng hoặc đồ vật để xem đường đi từ chấm xanh.'}</p>
         <div className={c.choices}>
-          <button type="button" onClick={() => atlas.current?.close()}>Trở lại nhà</button>
+          <button type="button" onClick={() => atlas.current?.close()}>{short("回家","Trở lại nhà")}</button>
           {pin && <button type="button" onClick={() => setPin(undefined)}>Bỏ ghim</button>}
-          <button type="button" onClick={() => setPin(frontDoor)}>Cửa ra phố</button>
+          <button type="button" onClick={() => setPin(frontDoor)}>{short("出门","Cửa ra phố")}</button>
           <button type="button" aria-expanded={showWords} onClick={() => setShowWords(!showWords)}>
-            Đồ vật trong nhà
+            {short('家里的物品','Đồ vật trong nhà')}
           </button>
         </div>
         {showWords && (
           <div className={h.list}>
             {roomIds.map((key) => (
               <div key={key}>
-                <b>{homeRooms[key].phrase.vi}</b>
+                <b>{short(homeRooms[key].phrase.text,homeRooms[key].phrase.vi)}</b>
                 <div className={h.chips}>
                   {furniture
                     .filter((f) => f.room === key)
@@ -531,7 +547,7 @@ export function House({
                     )
                     .map((entry) => (
                       <button type="button" key={entry.item.phrase.text} onClick={() => showMap(itemPin(entry))}>
-                        <b lang="zh-CN">{entry.item.phrase.text}</b> {entry.item.phrase.vi}
+                        {t(entry.item.phrase.text,entry.item.phrase.vi)}
                       </button>
                     ))}
                 </div>

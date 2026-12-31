@@ -3,29 +3,25 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
+import { journeyText, useReading } from './Reading';
 import { word } from '../life/model';
 import { shuffled } from '../life/recall';
 import type { Mission50Step } from './missions50';
 import { WorkTicket } from './WorkTicket';
 import s from './MissionTalk.module.css';
 
+import answerMeanings from './answerMeanings.json';
+
+const glosses: Record<string,string> = answerMeanings;
 const han = /\p{Script=Han}/u;
-const pinyinKey = 'dodo:pinyin';
-
-// Pinyin is a reading aid the player keeps on. The game also works without storage.
-function savedPinyin() {
-  try {
-    return localStorage.getItem(pinyinKey) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function Chinese({ text, pinyin }: { text: string; pinyin: boolean }) {
+function Chinese({ answer, pinyin, meaning }: { answer: string; pinyin: boolean; meaning: boolean }) {
+  const text = journeyText(answer);
   const chinese = han.test(text);
+  const gloss = answer === text ? glosses[answer] : answer;
   return <span>
     <b lang={chinese ? 'zh-CN' : undefined}>{text}</b>
     {pinyin && chinese && <small lang="zh-Latn">{word(text).pinyin}</small>}
+    {meaning && gloss && <small lang="vi">{gloss}</small>}
   </span>;
 }
 
@@ -53,9 +49,7 @@ export function MissionQuestion({ id, index, step, wrong, muted, say, submit }: 
   const { line, mode, answers } = step;
   const [first] = useState(wrong);
   const misses = wrong - first;
-  const [pinyin, setPinyin] = useState(() => !step.call && savedPinyin());
-  // The meaning gives many answers away, so it closes again with every question.
-  const [meaning, setMeaning] = useState(false);
+  const {pinyin,meaning}=useReading();
   const [picks, setPicks] = useState<number[]>([]);
   const [amount, setAmount] = useState('');
   // A phone call stays a listening exercise until the player asks to read it.
@@ -88,13 +82,7 @@ export function MissionQuestion({ id, index, step, wrong, muted, say, submit }: 
     setPicks([]);
     submit(answer);
   }
-  function togglePinyin() {
-    setPinyin(!pinyin);
-    if (step.call) return;
-    try {
-      localStorage.setItem(pinyinKey, pinyin ? '0' : '1');
-    } catch { /* Keep the choice for this question. */ }
-  }
+
 
   return <>
     <button type="button" className={s.line} data-game-repeat title="Nghe lại" onClick={() => {
@@ -103,54 +91,52 @@ export function MissionQuestion({ id, index, step, wrong, muted, say, submit }: 
     }}>
       <Icon name="volume" size={20} />
       <span>
-        {listen ? <strong>Nghe lại cuộc gọi</strong> : <strong lang="zh-CN">{line.text}</strong>}
+        {listen ? <strong lang="zh-CN">再听一遍</strong> : <strong lang="zh-CN">{line.text}</strong>}
         {pinyin && <small lang="zh-Latn">{line.pinyin}</small>}
-        {meaning && <em>{line.vi}</em>}
+        {meaning && <em lang="vi">{line.vi}</em>}
       </span>
     </button>
-    <div className={s.aids}>
-      <button type="button" aria-pressed={pinyin} onClick={togglePinyin}>Pinyin</button>
-      <button type="button" aria-pressed={meaning} onClick={() => setMeaning(!meaning)}>Nghĩa</button>
-      {misses > 0 && <p className={s.miss} role="alert">{missLine(step, misses)}</p>}
-    </div>
-    {task && <p className={s.task}>{step.task}</p>}
-    {step.receipt && <p className={s.receipt}>Phiếu hàng · Số lượng và đơn giá<br/>{step.receipt}</p>}
+    {misses > 0 && <p className={s.miss} role="alert">{meaning ? missLine(step, misses) : misses === 1 ? '再听一遍，试试看。' : '请在设置里打开越南语释义。'}</p>}
+    {task && <p className={s.task}><span lang="zh-CN">{journeyText(step.task)}</span>
+      {pinyin && <small lang="zh-Latn"> {word(journeyText(step.task)).pinyin}</small>}
+      {meaning && <small lang="vi"> · {step.task}</small>}</p>}
+    {step.receipt && <p className={s.receipt}>{meaning ? 'Phiếu hàng · Số lượng và đơn giá' : '订单 · 数量和单价'}<br/>{meaning ? step.receipt : step.receiptZh}</p>}
     {mode === 'pack' && step.stock ? (
-      <WorkTicket lines={step.stock} submit={reply}/>
+      <WorkTicket lines={step.stock} submit={reply} pinyin={pinyin} meaning={meaning}/>
     ) : mode === 'number' ? (
       <form className={s.amount} onSubmit={e => {
         e.preventDefault();
         if (amount) reply(amount);
       }}>
-        <input aria-label={step.task} autoComplete="off" inputMode="numeric" placeholder="Nhập kết quả"
+        <input aria-label={step.task} autoComplete="off" inputMode="numeric" placeholder={meaning ? 'Nhập kết quả' : '输入答案'}
           value={amount} onChange={e => setAmount(e.target.value.replace(/\D/g, '').slice(0, 6))} />
-        <button type="submit" disabled={!amount} className={s.main}>Trả lời</button>
+        <button type="submit" disabled={!amount} className={s.main}>{meaning?'Trả lời':'回答'}</button>
       </form>
     ) : mode === 'answer' ? (
       <div className={s.answers} role="group" aria-label={step.task}>
         {order.map((i, n) => (
           <button key={i} type="button" data-choice onClick={() => reply(String(i))}>
             <kbd>{n + 1}</kbd>
-            <Chinese text={answers[i]} pinyin={pinyin} />
+            <Chinese answer={answers[i]} pinyin={pinyin} meaning={meaning} />
           </button>
         ))}
       </div>
     ) : (
       <>
         <p className={s.sentence} aria-live="polite" data-empty={!picks.length}>
-          {picks.length ? picks.map(i => answers[i]).join(han.test(answers[0]) ? ' ' : ' → ') : 'Chọn từng phần theo đúng thứ tự'}
+          {picks.length ? picks.map(i => journeyText(answers[i])).join(han.test(answers[0]) ? ' ' : ' → ') : meaning ? 'Chọn từng phần theo đúng thứ tự' : '按顺序选择'}
         </p>
         <div className={s.tiles} role="group" aria-label={step.task}>
           {order.map(i => (
             <button key={i} type="button" data-pick disabled={picks.includes(i)} onClick={() => setPicks([...picks, i])}>
-              <Chinese text={answers[i]} pinyin={pinyin} />
+              <Chinese answer={answers[i]} pinyin={pinyin} meaning={meaning} />
             </button>
           ))}
         </div>
         <div className={s.row}>
-          <button type="button" data-game-undo disabled={!picks.length} onClick={() => setPicks(picks.slice(0, -1))}>Bỏ từ cuối</button>
+          <button type="button" data-game-undo disabled={!picks.length} onClick={() => setPicks(picks.slice(0, -1))}>{meaning?'Bỏ từ cuối':'撤销'}</button>
           <button type="button" className={s.main} data-game-submit disabled={picks.length !== answers.length}
-            onClick={() => reply(picks.join(','))}>Trả lời</button>
+            onClick={() => reply(picks.join(','))}>{meaning?'Trả lời':'回答'}</button>
         </div>
       </>
     )}

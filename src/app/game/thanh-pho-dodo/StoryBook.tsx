@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useReading } from './Reading';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
 import { money, word, type Game } from '../life/model';
@@ -16,12 +17,14 @@ import s from './StoryBook.module.css';
 type Voice = { say: (phrase: Phrase) => void };
 type Player = Voice & { g: Game; send: (key: string) => void; muted: boolean };
 
-function Spoken({ line, say, hide, listen }: Voice & { line: Phrase; hide?: boolean; listen?: boolean }) {
+function Spoken({ line, say, listen }: Voice & { line: Phrase; listen?: boolean }) {
+  const {pinyin,meaning}=useReading();
   return (
     <button type="button" data-game-repeat className={s.spoken} onClick={() => say(line)}>
       <Icon name="volume" size={18} />
-      {listen ? <span>Nghe lại · 请再说一遍</span> : <span><strong lang="zh-CN">{line.text}</strong><small>{line.pinyin}</small>
-        {!hide && <span>{line.vi}</span>}
+      {listen && !meaning && !pinyin ? <span>Nghe lại · 请再说一遍</span> : <span><strong lang="zh-CN">{line.text}</strong>
+        {pinyin && <small lang="zh-Latn">{line.pinyin}</small>}
+        {meaning && <span lang="vi">{line.vi}</span>}
       </span>}
     </button>
   );
@@ -60,6 +63,7 @@ export function Keepsake({ g, id }: { g: Game; id: number }) {
 }
 
 export function StoryQuiz({ g, quiz, say, send, muted }: Player & { quiz: QuestionId }) {
+  const {pinyin,meaning}=useReading();
   const [show, setShow] = useState(false);
   const q = questions[quiz];
   const { claimed, recall, mistakes } = g.dodoStory!;
@@ -73,11 +77,11 @@ export function StoryQuiz({ g, quiz, say, send, muted }: Player & { quiz: Questi
     <div className={s.quiz}>
       <TimedRound key={quiz} seconds={20}>
       {quiz === 'profit' && <b>Hóa đơn số 1 · {g.business.menu} · {g.business.staff}</b>}
-      <Spoken line={q.prompt} say={say} hide={serving || !show} listen={!serving && listen && !show} />
+      <Spoken line={q.prompt} say={say} listen={!serving && listen && !show} />
       <div className={s.ask}>
         <b>{q.task}</b>
-        {!serving && <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>
-          {show ? 'Ẩn gợi ý' : listen ? 'Xem chữ và nghĩa' : 'Xem nghĩa'}
+        {!serving && listen && !pinyin && !meaning && <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>
+          {show ? 'Ẩn chữ' : 'Xem chữ Hán'}
         </button>}
       </div>
       <div className={s.answers}>
@@ -85,8 +89,8 @@ export function StoryQuiz({ g, quiz, say, send, muted }: Player & { quiz: Questi
           <button type="button" data-choice key={choice.text} onClick={() => answer(choice.text)}>
             {quiz === 'flower' && <Flower name={choice.text} />}
             <strong lang="zh-CN">{choice.text}</strong>
-            {serving ? <small>{choice.pinyin}</small> :
-              (show || quiz === 'profit' || quiz === 'flower' || quiz === 'confirm') && <small>{choice.vi}</small>}
+            {pinyin && <small lang="zh-Latn">{choice.pinyin}</small>}
+            {meaning && <small lang="vi">{choice.vi}</small>}
           </button>
         ))}
       </div>
@@ -161,6 +165,7 @@ export function StoryPanel({ g, story, say, send, talking, act, meet, guide, dai
   const list = g.dodoStory?.receipt ?? (g.marketTask === 'fruit' ? g.list : undefined);
   const fruits = list && Object.keys(list).filter(k => fruitNames.includes(k));
   const listen = !muted && !!g.dodoStudy && g.dodoStudy.mode !== 'read';
+  const {pinyin,meaning}=useReading();
   const [show, reveal] = useState(false);
   const note = id === 8 && g.career < 5 ? 'C' + g.career + ' → C' + (g.career + 1) + ' · ' +
     (promotion(g) || 'Đủ điều kiện thi tại quầy.') : story.note;
@@ -181,7 +186,7 @@ export function StoryPanel({ g, story, say, send, talking, act, meet, guide, dai
             <Spoken line={id === 3 && list && fruits?.length ? shoppingRequest(list, fruits)
               : ready && id === 1 ? promise : ready && id === 10 ? thanks : page.line} say={say} listen={listen && !show} />
           </div>
-          {listen && <button type="button" onClick={() => reveal(!show)}>{show ? 'Ẩn chữ' : 'Xem chữ và nghĩa'}</button>}
+          {listen && !pinyin && !meaning && <button type="button" onClick={() => reveal(!show)}>{show ? 'Ẩn chữ' : 'Xem chữ Hán'}</button>}
           {id === 3 && !list && <p>Chọn “{fruitTask}” để nhận đơn của bà.</p>}
           {id === 3 && list?.牙膏 && <Spoken line={word('一支牙膏|Món phụ · Một tuýp kem đánh răng')} say={say} />}
           <ol className={s.todo}>

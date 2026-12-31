@@ -1,0 +1,20 @@
+.term.term {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+  font-family: var(--font-hanzi), "Microsoft YaHei", sans-serif;
+  font-size: inherit;
+  line-height: 1.35;
+  color: inherit;
+  letter-spacing: normal;
+  vertical-align: middle;
+}
+.term.term > span[lang] {
+  display: block;
+  margin-top: 1px;
+  font: 600 max(11px, .78em)/1.25 var(--font-ui), sans-serif;
+  color: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.term.term[data-compact] > span[lang] {margin-top:0;line-height:1.15}

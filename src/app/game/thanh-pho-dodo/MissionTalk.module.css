@@ -96,30 +96,6 @@
 .line small, .answers small, .tiles small { display: block; font-size: 13px; font-weight: 600; color: #7a4a22; }
 .line em { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 600; color: #16543f; }
 
-.aids {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 8px 0;
-}
-.talk .aids button, .aids button {
-  min-height: 36px;
-  padding: 4px 13px;
-  border: 2px solid #c9995a;
-  border-radius: 99px;
-  background: #fff7e2;
-  color: #5b3a22;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.talk .aids button[aria-pressed='true'], .aids button[aria-pressed='true'] {
-  background: #185842;
-  border-color: #0e3728;
-  color: #fffbe8;
-}
 .miss {
   flex: 1 1 190px;
   margin: 0;

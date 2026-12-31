@@ -1,8 +1,11 @@
+import { useReading } from '../thanh-pho-dodo/Reading';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { homeSpriteSize } from './homeMotion';
 import { PixelCat } from './PixelCat';
 import { HeroSprite } from './Sprites';
+import { CatLook } from '../thanh-pho-dodo/Doll';
+import type { Game } from './model';
 import { clamp, mapSize, type Point, type Rect, type WalkArea } from './walkMap';
 import type { useMapWalk } from './useMapWalk';
 import c from './City.module.css';
@@ -46,6 +49,7 @@ export function WalkPad({ walk }: { walk: ReturnType<typeof useMapWalk> }) {
 }
 
 export function WalkView({
+  game,
   walk,
   waypoint,
   coat,
@@ -65,6 +69,7 @@ export function WalkView({
   walk: ReturnType<typeof useMapWalk>;
   waypoint?: Point;
   coat?: boolean;
+  game: Game;
   cat?: boolean;
   house?: boolean;
   district?: string;
@@ -78,6 +83,8 @@ export function WalkView({
   panorama?: number;
   children: ReactNode;
 }) {
+  const {short}=useReading();
+  const boutique = game.dodoSeasons?.boutique;
   const world = useRef<HTMLDivElement>(null);
   const { p, row, flip, walking, bounds: town } = walk;
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -140,7 +147,8 @@ export function WalkView({
       >
         {backdrop}
         {scenery}
-        {cat && <PixelCat target={p} house={house} />}
+        {cat && <PixelCat target={p} house={house}>{boutique?.pet ?
+          <CatLook item={boutique.pet} width={house?76:24}/>:undefined}</PixelCat>}
         <div
           role="img"
           aria-label="Tiểu Tuyết"
@@ -148,7 +156,7 @@ export function WalkView({
           data-coat={coat}
           style={{ ...at(p), width: house ? homeSpriteSize : undefined }}
         >
-          <HeroSprite row={facing} walking={walking} left={facing === 1 && (inspecting ? dx < 0 : flip)} coat={coat} />
+          <HeroSprite game={game} row={facing} walking={walking} left={facing === 1 && (inspecting ? dx < 0 : flip)} coat={coat} />
         </div>
       </div>
       <aside
@@ -166,7 +174,7 @@ export function WalkView({
           <span style={perc(p, town)} />
           {waypoint && <i style={perc(waypoint, town)} />}
           <b>
-            <Icon name="target" size={14} /> {house ? 'Sơ đồ' : district || 'Bản đồ'}
+            <Icon name="target" size={14} /> {house ? short('户型图','Sơ đồ') : district || 'Bản đồ'}
           </b>
         </button>
         <div className={c.zooms}>

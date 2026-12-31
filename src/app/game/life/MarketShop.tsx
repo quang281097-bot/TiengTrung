@@ -1,3 +1,4 @@
+import { useReading } from '../thanh-pho-dodo/Reading';
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
@@ -60,6 +61,7 @@ function Stepper({ g, item, send }: Pick<Props, 'g' | 'send'> & { item: string }
 }
 
 export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }: Props) {
+  const {t,short,pinyin,meaning}=useReading();
   const ref = useRef<HTMLDialogElement>(null);
   const cart = Object.keys(g.cart);
   const count = Object.values(g.cart).reduce((sum, n) => sum + n, 0);
@@ -77,11 +79,11 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
   const choice = dish || suggested?.text || '';
   const shortage = Object.keys(needs);
   const message = !count
-    ? 'Giỏ hàng còn trống'
+    ? short('购物车是空的','Giỏ hàng còn trống')
     : price > balance
-      ? 'Còn thiếu ' + money(price - balance)
+      ? short('还差 ','Còn thiếu ') + money(price - balance)
       : shortage.length
-        ? 'Chưa đủ nguyên liệu hoặc đồ cần mua'
+        ? short('还没买齐','Chưa đủ nguyên liệu hoặc đồ cần mua')
         : '';
   useEffect(() => {
     setQuery('');
@@ -95,28 +97,28 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
   const picker = available.length > 0 && (
     <div className={m.recipe}>
       <label>
-        <span>{choice && choice !== '-' && <Product name={choice} />} Món sẽ nấu</span>
+        <span>{choice && choice !== '-' && <Product name={choice} />} {short("要做的菜","Món sẽ nấu")}</span>
         <select value={choice} onChange={(e) => select(e.target.value)} aria-label="Món sẽ nấu">
-          <option value="">Gợi ý theo giỏ</option>
+          <option value="">{short("根据购物车推荐","Gợi ý theo giỏ")}</option>
           {available.map((r) => (
             <option key={r.text} value={r.text}>
-              {r.vi}
+              {short(r.text,r.vi)}
               {ready.includes(r) ? ' ✓' : ''}
             </option>
           ))}
-          <option value="-">Chỉ mua hàng</option>
+          <option value="-">{short("只购物","Chỉ mua hàng")}</option>
         </select>
       </label>
-      {choice && choice !== '-' && !shortage.length && <p>✓ Đã đủ nguyên liệu để nấu.</p>}
+      {choice && choice !== '-' && !shortage.length && <p>{short("✓ 食材齐了。","✓ Đã đủ nguyên liệu để nấu.")}</p>}
     </div>
   );
   const shoppingList = shortage.length > 0 && (
     <div className={m.need}>
-      <b>Còn thiếu</b>
+      <b>{short("还缺","Còn thiếu")}</b>
       {shortage.map((k) => (
         <button key={k} type="button" onClick={() => browse(goods[k].section)}>
           <Product name={k} />
-          {catalog[k].vi} × {needs[k]} <small>{word(sections[goods[k].section]).vi} ›</small>
+          {t(catalog[k].text,catalog[k].vi)} × {needs[k]} <small>{short(word(sections[goods[k].section]).text,word(sections[goods[k].section]).vi)} ›</small>
         </button>
       ))}
     </div>
@@ -127,9 +129,8 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
         <button type="button" onClick={() => (edit ? say(catalog[k]) : browse(goods[k].section))}>
           <Product name={k} />
           <span>
-            {catalog[k].vi}
+            {t(catalog[k].text,catalog[k].vi)}
             {!edit && ' × ' + g.cart[k]}
-            <small lang="zh-CN">{k}</small>
           </span>
         </button>
         {edit && <Stepper g={g} item={k} send={send} />}
@@ -140,19 +141,19 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
   return (
     <>
       <div className={m.speaker}>
-        <span lang="zh-CN">购物车</span> Giỏ hàng <b>{count} món</b>
+        {t('购物车','Giỏ hàng')} <b>{count} {short('件','món')}</b>
       </div>
       <div className={m.basket}>
         <button type="button" className={m.arrivals} onClick={() => browse(newShelf)}>
-          <Product name="樱桃" /> {arrivals.length} món mới · {searchIndex.length} mặt hàng <Icon name="arrow-right" size={16} />
+          <Product name="樱桃" /> {arrivals.length} {short('件新品','món mới')} · {searchIndex.length} {short('种商品','mặt hàng')} <Icon name="arrow-right" size={16} />
         </button>
         {count ? (
           <div className={m.preview}>{lines(false)}</div>
         ) : (
-          <p>Đi đến gần kệ rồi chạm biển quầy hoặc nhấn E. Chọn món muốn nấu để tìm nguyên liệu còn thiếu.</p>
+          <p>{short("走近货架，点击招牌或按 E。选择要做的菜，看看还缺什么。","Đi đến gần kệ rồi chạm biển quầy hoặc nhấn E. Chọn món muốn nấu để tìm nguyên liệu còn thiếu.")}</p>
         )}
         <button className={m.start} type="button" onClick={() => browse(-1)}>
-          Xem giỏ · {money(price)} <Icon name="arrow-right" size={17} />
+          {short('查看购物车','Xem giỏ')} · {money(price)} <Icon name="arrow-right" size={17} />
         </button>
         {picker}
         {shoppingList}
@@ -171,23 +172,22 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
             {section ? (
               <button type="button" onClick={() => say(section)}>
                 <Icon name="volume" size={18} />
-                <b lang="zh-CN">{section.text}</b>
-                {section.vi}
+                <b>{t(section.text,section.vi,true)}</b>
               </button>
             ) : (
-              <b>购物车 · Giỏ hàng</b>
+              <b>{short("购物车","购物车 · Giỏ hàng")}</b>
             )}
-            <span>Ví {money(balance)}</span>
+            <span>{short('钱包','Ví')} {money(balance)}</span>
             <button type="button" onClick={() => browse()} aria-label="Trở lại siêu thị">
               <Icon name="x" size={22} />
             </button>
           </header>
           {review ? (
             <div className={m.review}>
-              {count ? lines(true) : <p>Đến gần một trong tám quầy rồi chạm biển để thêm hàng.</p>}
+              {count ? lines(true) : <p>{short("走近八个柜台中的一个，点击招牌选购。","Đến gần một trong tám quầy rồi chạm biển để thêm hàng.")}</p>}
               {picker}
               {shoppingList}
-              <p>Mỗi ngày thanh toán một lần. Về nhà, mở Túi đi chợ để cất thực phẩm vào tủ lạnh.</p>
+              <p>{short("每天只能结账一次。回家打开购物袋，把食物放进冰箱。","Mỗi ngày thanh toán một lần. Về nhà, mở Túi đi chợ để cất thực phẩm vào tủ lạnh.")}</p>
             </div>
           ) : (
             <>
@@ -197,17 +197,17 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
                   const index = i ? i - 1 : newShelf;
                   return <button type="button" key={item.text} aria-pressed={!term && shelf === index}
                     onClick={() => { setQuery(''); browse(index); }}>
-                    {item.vi} <small>{(i ? stock[index] : arrivals).length}</small>
+                    {short(item.text,item.vi)} <small>{(i ? stock[index] : arrivals).length}</small>
                   </button>;
                 })}
               </div>
               <label>
                 <input type="search" value={query} onChange={e => setQuery(e.target.value)}
-                  aria-label="Tìm hàng ở tất cả quầy" placeholder="Tìm ở mọi quầy · Táo, pingguo, 苹果…" />
-                <span role="status">{products.length} món</span>
+                  aria-label="Tìm hàng ở tất cả quầy" placeholder={short("搜索商品 · 苹果…","Tìm ở mọi quầy · Táo, pingguo, 苹果…")} />
+                <span role="status">{products.length} {short('件','món')}</span>
               </label>
             </div>
-            {!products.length && <p className={m.empty}>Chưa tìm thấy món này. Thử tên tiếng Việt hoặc pinyin nhé.</p>}
+            {!products.length && <p className={m.empty}>{short("没找到商品，请试试拼音或越南语。","Chưa tìm thấy món này. Thử tên tiếng Việt hoặc pinyin nhé.")}</p>}
             <div className={m.products}>
               {products.map((k) => {
                 const item = catalog[k];
@@ -218,15 +218,15 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
                       <strong lang="zh-CN">
                         {k} <Icon name="volume" size={13} />
                       </strong>
-                      <small>{item.pinyin}</small>
-                      <span>{item.vi}</span>
-                      {(term || shelf === newShelf) && <small>{aisles[goods[k].section + 1].vi}</small>}
+                      {pinyin && <small lang="zh-Latn">{item.pinyin}</small>}
+                      {meaning && <span lang="vi">{item.vi}</span>}
+                      {(term || shelf === newShelf) && <small>{short(aisles[goods[k].section + 1].text,aisles[goods[k].section + 1].vi)}</small>}
                       <b>
                         {money(unitPrice(k, g))} / {goods[k].unit}
                       </b>
                     </button>
                     <Stepper g={g} item={k} send={send} />
-                    {needs[k] && <em>Cần {needs[k]}</em>}
+                    {needs[k] && <em>{short('需要','Cần')} {needs[k]}</em>}
                   </article>
                 );
               })}
@@ -235,10 +235,10 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
           )}
           <footer className={m.shopFoot}>
             <strong aria-live="polite">
-              {count} món · {money(price)}
+              {count} {short('件','món')} · {money(price)}
             </strong>
             <button type="button" className={m.return} onClick={() => browse()}>
-              Mua tiếp
+              {short('继续购物','Mua tiếp')}
             </button>
             {review ? (
               <button
@@ -247,11 +247,11 @@ export function MarketShop({ g, shelf, browse, dish, select, needs, say, send }:
                 disabled={!!message}
                 onClick={() => send('cart:pay:' + (choice === '-' ? '' : choice))}
               >
-                Thanh toán
+                {short('结账','Thanh toán')}
               </button>
             ) : (
               <button type="button" className={m.start} onClick={() => browse(-1)}>
-                Xem giỏ
+                {short('查看购物车','Xem giỏ')}
               </button>
             )}
             {(review || price > balance) && message && <small role="status">{message}</small>}

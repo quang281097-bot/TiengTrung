@@ -1,0 +1,20 @@
+.game {display:grid;gap:9px;font-size:14px;min-width:0;color:#422c20}
+.game .display {display:flex;gap:10px;align-items:center;min-height:102px;background:#fff4d4;padding:6px 10px;border:2px solid #996947;border-radius:10px}
+.display img {flex:none;object-fit:contain}
+.game small {display:block;line-height:1.35;font-weight:600;font-size:12px;overflow-wrap:anywhere}
+.game .goods,.game .sizes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.game .sizes,.goods:has(>button:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.game .goods button,.game .sizes button,.game .cart button,.game .controls button,.game button.active {
+  cursor:pointer;display:grid;align-content:center;justify-items:center;min-height:40px;min-width:0;
+  background:#fffdf3;color:#422c20;border:2px solid #946643;padding:5px 3px;border-radius:8px;
+  font:inherit;font-size:13px;line-height:1.35;font-weight:750;overflow-wrap:anywhere
+}
+.game .goods button[aria-pressed=true],.game .sizes button[aria-pressed=true],.game button.active,.game .controls button.active {background:#176752;color:white;border-color:#164336}
+.game button:disabled {opacity:.4;cursor:default}
+.game button:focus-visible {outline:3px solid #1f80a0;outline-offset:1px}
+.game .product {display:grid;place-items:center;width:36px;height:36px;overflow:hidden}
+.game .product>i,.game .product>span {height:34px;width:34px}
+.game .controls,.game .cart {display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.game .cart {justify-content:flex-start;padding:5px;border:1px dashed #946643;border-radius:7px}
+.game .cart button {display:flex;gap:4px;align-items:center;font-size:12px;padding:4px;min-height:34px}
+.game .controls button {padding-inline:9px}

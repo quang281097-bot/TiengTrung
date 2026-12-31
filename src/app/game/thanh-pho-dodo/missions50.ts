@@ -17,6 +17,7 @@ export type Mission50Step = {
   mode: 'answer' | 'arrange' | 'check' | 'number' | 'pack';
   stock?: StockLine[];
   receipt?: string;
+  receiptZh?: string;
   at?: string;
   condition?: string;
   chapter?: number;

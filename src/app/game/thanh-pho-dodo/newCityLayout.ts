@@ -263,7 +263,7 @@ export function dodoApproach(dodo: typeof DODO_SPOT, sites: SiteAnchor[], reacha
     .find(p => canMeetDodo(p, dodo, sites) && reachable(p)) ?? dodo;
 }
 
-// 8 permanent neighborhood residents placed naturally along the sidewalks.
+// Home spots for rotating residents and anyone needed for a task.
 export const CORE_RESIDENT_SPOTS: Record<string, Point> = {
   '389': { x: 126, y: 358 }, // Bà Lâm near Home (家)
   '633': { x: 484, y: 704 }, // Tiểu Châu beside Supermarket (超市)

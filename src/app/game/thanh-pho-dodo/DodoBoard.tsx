@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useReading } from './Reading';
 import Icon from '../../../components/ui/Icon';
 import { level, levelXP, money, word, type Game, type QuestId } from '../life/model';
 import type { Phrase } from '../gameWords';
@@ -81,6 +82,7 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
   const mission = needsCareer(g) ? undefined : journeyMissions(g)[(initialM50Id ?? 0)-1] ?? nextMission50(g);
   const site = tab === 'm50' ? mission?.at ?? 'park' : tab === 'study' ? 'books' : story.page.site;
   const cover = site ? cityView(layout, site, shade) : { backgroundImage: shade + ',url(' + story.page.image + ')' };
+  const {t,short,pinyin,meaning}=useReading();
   const dialog = useRef<HTMLDialogElement>(null);
   const [chosen, setChosen] = useState(() => quests.find(q => q.id === pin && (q.status === 'ready' || q.status === 'active'))?.id
     ?? (quests.find(q => q.status === 'ready')
@@ -118,14 +120,14 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
           <Dodo winter={winter} pose={celebrating ? 'happy' : asking ? 'curious' : 'guide'} />
         </div>
         {tab !== 'daily' ? <div>
-          <small>THÀNH PHỐ DODO · {tab === 'm50' ? `${g.dodoMissions50?.completed.length ?? 0}/50` : `${story.claimed}/10`}</small>
-          <h2>{tab === 'm50' ? 'Hành trình 50 cấp' : tab === 'study' ? 'Tiếng Trung mỗi ngày' : journal ? 'Sách đỏ của Dodo' : 'Chiếc bàn bên cửa sổ'}</h2>
+          <small>{short('多多城','THÀNH PHỐ DODO')} · {tab === 'm50' ? `${g.dodoMissions50?.completed.length ?? 0}/50` : `${story.claimed}/10`}</small>
+          <h2>{tab === 'm50' ? t('城市旅程','Hành trình 50 cấp') : tab === 'study' ? t('每日中文','Tiếng Trung mỗi ngày') : journal ? t('多多的红皮书','Sách đỏ của Dodo') : t('窗边的桌子','Chiếc bàn bên cửa sổ')}</h2>
         </div> : <div>
           <h2>Dodo <span lang="zh-CN">多多</span></h2>
           <button className={s.greet} type="button" onClick={() => say(line)}>
-            <b lang="zh-CN">{line.text}</b><Icon name="volume" size={17} />
+            <b lang="zh-CN">{t(line.text,line.vi)}</b><Icon name="volume" size={17} />
           </button>
-          <p>{line.vi}</p>
+
         </div>}
         <button type="button" className={s.close} aria-label="Đóng nhiệm vụ" onClick={close}>
           <Icon name="x" size={21} />
@@ -133,27 +135,27 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
       </header>
       <div className={s.switcher} role="group" aria-label="Loại nhiệm vụ">
         <button type="button" aria-pressed={tab === 'm50'} onClick={() => select('m50')}>
-          50 Cấp ({g.dodoMissions50?.completed.length ?? 0}/50)
+          {short('旅程','50 Cấp')} ({g.dodoMissions50?.completed.length ?? 0}/50)
         </button>
-        <button type="button" aria-pressed={tab === 'story'} onClick={() => select('story')}>Câu chuyện</button>
+        <button type="button" aria-pressed={tab === 'story'} onClick={() => select('story')}>{short('故事','Câu chuyện')}</button>
         <button type="button" aria-pressed={tab === 'daily'} onClick={() => select('daily')}>
-          Hằng ngày{quests.some(item => item.status === 'ready') && ' ✓'}
+          {short('日常','Hằng ngày')}{quests.some(item => item.status === 'ready') && ' ✓'}
         </button>
-        <button type="button" aria-pressed={tab === 'book'} onClick={() => select('book')}>Sách đỏ</button>
+        <button type="button" aria-pressed={tab === 'book'} onClick={() => select('book')}>{short('红皮书','Sách đỏ')}</button>
         <button type="button" aria-pressed={tab === 'study'} onClick={() => select('study')}>
-          Luyện tập{duePages(g).length > 0 && ' •'}
+          {short('练习','Luyện tập')}{duePages(g).length > 0 && ' •'}
         </button>
       </div>
       {(tab === 'story' || tab === 'daily') && (
         <button type="button" className={s.phoneLink} onClick={phone}>
-          <Icon name="chat" size={16}/> Phố kể chuyện · Xem tin nhắn <Icon name="arrow-right" size={16}/>
+          <Icon name="chat" size={16}/> {short('街坊消息','Phố kể chuyện · Xem tin nhắn')} <Icon name="arrow-right" size={16}/>
         </button>
       )}
       {tab === 'm50' && order && ((g.dodoMissions50?.completed.length ?? 0) >= 5 || g.dodoWorld?.farm) && (
         <button type="button" className={s.phoneLink}
           onClick={()=>{setChosen('harvest');setPin('harvest');select('daily')}}>
-          <Icon name="layers" size={16}/> Nhiệm vụ trồng trọt · {word(produce[orderSeed(g)].name).vi} · {order.status==='ready' ? 'Nhận thưởng' :
-            order.status==='claimed' ? 'Đã nhận' : order.found+'/'+order.targets.length}
+          <Icon name="layers" size={16}/> {short('种植任务','Nhiệm vụ trồng trọt')} · {short(word(produce[orderSeed(g)].name).text,word(produce[orderSeed(g)].name).vi)} · {order.status==='ready' ? short('领奖','Nhận thưởng') :
+            order.status==='claimed' ? short('已领取','Đã nhận') : order.found+'/'+order.targets.length}
           <Icon name="arrow-right" size={16}/>
         </button>
       )}
@@ -215,15 +217,16 @@ export function QuestBoard({ winter, g, story, send, quests, talking, say, close
         <h3>{q.title}<span>+{q.xp} XP　{money(q.coins)}</span></h3>
         <button type="button" className={s.instruction} onClick={() => say(q.line)}>
           <b lang="zh-CN">{q.line.text}</b> <Icon name="volume" size={15} />
-          <small>{q.line.vi}</small>
+          {pinyin && <small lang="zh-Latn">{q.line.pinyin}</small>}
+          {meaning && <small lang="vi">{q.line.vi}</small>}
         </button>
         <div className={s.list}>
           {q.targets.map(({ key, phrase, done }, i) => (
             <button key={key} type="button" onClick={() => say(phrase)} data-done={done}>
               <i>{done ? '✓' : i + 1}</i>
-              <span>{q.id === 'neighbors' && <small>{residentByKey.get(key)?.name.vi} · </small>}
-                <b lang="zh-CN">{phrase.text}</b> <small>{phrase.pinyin}</small>
-                <em>{phrase.vi}</em>
+              <span>{q.id === 'neighbors' && <small>{meaning?residentByKey.get(key)?.name.vi:residentByKey.get(key)?.name.text} · </small>}
+                <b lang="zh-CN">{phrase.text}</b> {pinyin && <small lang="zh-Latn">{phrase.pinyin}</small>}
+                {meaning && <em lang="vi">{phrase.vi}</em>}
               </span>
               <Icon name="volume" size={17} />
             </button>

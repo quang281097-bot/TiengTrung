@@ -23,6 +23,12 @@ export const stops = {
   exit:stop('Cầu về phố',608,562,578,517,60,91),
 };
 export type FarmStop = keyof typeof stops;
+const names: Partial<Record<FarmStop,string>> = {
+  orchard:'果园', barn:'农场商店', coop:'鸡舍', dairy:'牛棚', sty:'猪圈', pond:'鱼塘', exit:'回城桥',
+};
+export function farmName(id: FarmStop) {
+  return names[id] ?? (plots.findIndex(plot=>plot===id)+1)+'号田';
+}
 export type WorkSpot = Exclude<FarmStop,'exit'>;
 export const farmStops = Object.keys(stops) as FarmStop[];
 export const spawn = { x:608,y:462 };

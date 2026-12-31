@@ -738,17 +738,17 @@ test('The seed shop and field panel show game hours, minutes and the actual same
   const {FarmPanel, createElement, renderToStaticMarkup}=farmRenderer();
   const p=player();
   const panel=spot=>renderToStaticMarkup(createElement(FarmPanel,{g:p.game,spot,cell:'a1'}));
-  assert.match(panel('barn'),/6 giờ · Túi 0/);
+  assert.match(panel('barn'),/6小时 · 背包 0/);
   p.run('buy','carrot');p.run('sow','a1','carrot');
-  assert.match(panel('a'),/Đất khô/);
+  assert.match(panel('a'),/土干了/);
   p.game.time=535;
   p.run('water','a1');
-  assert.match(panel('a'),/Có thể thu lúc 15:00 hôm nay/);
+  assert.match(panel('a'),/今天 15:00 可以收获/);
   p.game.time=895;
-  assert.match(panel('a'),/Còn 5 phút/);
-  assert.doesNotMatch(panel('a'),/Thu hoạch cà rốt/);
+  assert.match(panel('a'),/还剩5分钟/);
+  assert.doesNotMatch(panel('a'),/收获胡萝卜/);
   p.run('buy','carrot');
-  assert.match(panel('a').replace(/<[^>]+>/g,''),/Thu hoạch cà rốt/);
+  assert.match(panel('a').replace(/<[^>]+>/g,''),/收获胡萝卜/);
 });
 
 test('The farm shows only the current clue, then reveals the thief and clears the alert on recovery',()=>{
@@ -757,23 +757,23 @@ test('The farm shows only the current clue, then reveals the thief and clears th
   const render=(component,spot)=>renderToStaticMarkup(createElement(component,{g:p.game,spot}));
   p.tomorrow();
   const theft=()=>p.game.dodoWorld.farm.theft;
-  assert.match(render(DayPlan),/Có trộm!/);
-  assert.match(render(FarmPanel,'theft'),/Táo × 1/);
-  assert.match(render(FarmPanel,theft().animal.pen),/Đang giữ chỗ/);
-  for(const action of ['Xem dấu giày','Tìm quanh đây','Bắt trộm và lấy lại đồ']){
+  assert.match(render(DayPlan),/有小偷！/);
+  assert.match(render(FarmPanel,'theft'),/苹果 × 1/);
+  assert.match(render(FarmPanel,theft().animal.pen),/给被偷的动物留着位置/);
+  for(const action of ['查看脚印','在附近找找','抓住小偷，拿回东西']){
     const id=trailStop(theft());
     const map=render(FarmMap);
     const clue=render(FarmPanel,'theft');
     const here=render(FarmPanel,id);
-    assert.match(map,/Tìm trộm/);
+    assert.match(map,/找小偷/);
     assert.equal(map.includes('Kẻ trộm quàng khăn đỏ'),theft().step===2);
-    assert.match(clue,/Gợi ý · Đánh dấu/);
+    assert.match(clue,/在地图上标记线索/);
     assert(!clue.includes(action));
     assert(here.includes(action));
     p.run(theft().step===2?'catch':'trace',id);
   }
-  assert.doesNotMatch(render(FarmMap),/Tìm trộm|Kẻ trộm quàng khăn đỏ/);
-  assert.doesNotMatch(render(DayPlan),/Có trộm!/);
+  assert.doesNotMatch(render(FarmMap),/找小偷|Kẻ trộm quàng khăn đỏ/);
+  assert.doesNotMatch(render(DayPlan),/有小偷！/);
 });
 
 test('Farm baskets use live stock, persist overnight, pay once and rotate through all products',()=>{

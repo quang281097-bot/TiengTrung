@@ -89,7 +89,10 @@ export function TeaRoom({
   );
 }
 
+import { useReading } from '../thanh-pho-dodo/Reading';
+
 export function TeaWelcome({ g, say, open }: { g: Game; say: Speak; open: () => void }) {
+  const {pinyin,meaning}=useReading();
   return (
     <>
       {g.teaTable ? (
@@ -101,8 +104,8 @@ export function TeaWelcome({ g, say, open }: { g: Game; say: Speak; open: () => 
           <Drink index={1} />
           <span>
             <strong lang="zh-CN">{welcome.text}</strong>
-            <small>{welcome.pinyin}</small>
-            {welcome.vi}
+            {pinyin && <small lang="zh-Latn">{welcome.pinyin}</small>}
+            {meaning && welcome.vi}
           </span>
           <Icon name="volume" size={18} />
         </button>
@@ -126,6 +129,7 @@ export function TeaMenu({
   say: Speak;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const {pinyin,meaning}=useReading();
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
     heading.current?.scrollIntoView({ block: 'nearest' });
@@ -161,8 +165,8 @@ export function TeaMenu({
             >
               <Drink index={i} />
               <span>
-                <strong lang="zh-CN">{drink.text}</strong> <small>{drink.pinyin}</small>
-                <span>{drink.vi}</span>
+                <strong lang="zh-CN">{drink.text}</strong> {pinyin && <small lang="zh-Latn">{drink.pinyin}</small>}
+                {meaning && <span lang="vi">{drink.vi}</span>}
                 {order?.disabled && <small className={t.reason}>{order.disabled}</small>}
               </span>
               <b>{money(teas[i][1])}</b>

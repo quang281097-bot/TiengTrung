@@ -32,7 +32,7 @@ function beside(target: Point, gap: number): CatState {
   return { x: target.x + (left ? gap : -gap), y: target.y + 4, left, pose: 'sit', frame: 0 };
 }
 
-export function PixelCat({ target, house = false }: { target: Point; house?: boolean }) {
+export function PixelCat({ target, house = false, children }: { target: Point; house?: boolean; children?: React.ReactNode }) {
   // Keep Mướp roughly a third of Tiểu Tuyết's height at each map scale.
   const size = house ? 68 : 20;
   const gap = house ? 72 : 28;
@@ -114,7 +114,7 @@ export function PixelCat({ target, house = false }: { target: Point; house?: boo
         zIndex: cat.y < target.y ? 2 : 5,
       }}
     >
-      <MuopSprite pose={cat.pose} frame={cat.frame} size={size} />
+      {children ?? <MuopSprite pose={cat.pose} frame={cat.frame} size={size} />}
     </div>
   );
 }

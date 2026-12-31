@@ -1,16 +1,28 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import c from './Sprites.module.css';
+import type { Game } from './model';
+import { currentAvatar, playerLook, type Avatar, type Style } from '../thanh-pho-dodo/avatar';
+import { Chibi } from '../thanh-pho-dodo/Chibi';
 
 /** Tiểu Tuyết. Rows: 0 away from the camera, 1 sideways, 2 facing the camera. */
-export function HeroSprite({ row, walking = false, left = false, coat = false }: {
+export const HeroSprite = memo(function HeroSprite({ game, avatar = currentAvatar(game), shirt, row, walking = false, left = false, coat = false, greeting, still }: {
+  game: Game;
+  avatar?: Style;
+  shirt?: Avatar['shirt'];
   row: number;
   walking?: boolean;
   left?: boolean;
   coat?: boolean;
+  greeting?: boolean;
+  still?: boolean;
 }) {
-  return <em aria-hidden className={c.hero} data-walking={walking} data-left={left} data-coat={coat}
+  if (avatar !== 'pixel') {
+    return <Chibi styleId={avatar} look={playerLook(game, shirt)} greeting={greeting} still={still}
+      walking={walking} view={row === 1 ? (left ? 3 : 1) : row === 0 ? 2 : 0} />;
+  }
+  return <em aria-hidden className={c.hero} data-still={still} data-walking={walking} data-left={left} data-coat={coat}
     style={{ backgroundPositionY: (walking ? row + 3 : row) * 20 + '%' }} />;
-}
+});
 
 // The other residents are drawn facing left.
 const facesRight = new Set([20, 22, 24, 25, 26, 27, 28, 30]);

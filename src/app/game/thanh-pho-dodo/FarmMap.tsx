@@ -13,7 +13,8 @@ import type { FarmPage } from './FarmActivities';
 import { pressedKey } from '../pressedKey';
 import { farmQuestIds, quest, type FarmQuestId } from './quests';
 import { cellsOf, farmBasket, farmCare, fieldView, plotView, penView, pens, plots, shop, products, trailStop, type Cell } from './farm';
-import { farmSize, farmStops, lanes, nearStop, nearestStop, spawn, stops, type FarmStop, type WorkSpot } from './farmLayout';
+import { useReading } from './Reading';
+import { farmName, farmSize, farmStops, lanes, nearStop, nearestStop, spawn, stops, type FarmStop, type WorkSpot } from './farmLayout';
 import s from './Farm.module.css';
 
 const {width,height}=farmSize;
@@ -90,6 +91,8 @@ function direction(p:Point,goal:Point) {
   return ['→','↘','↓','↙','←','↖','↑','↗'][(Math.round(angle*4/Math.PI)+8)%8];
 }
 export function FarmMap({g,send,say,stopSpeech,exit,home,market,meet}:Props){
+  const { t:read,short,meaning }=useReading();
+  const stopLabel=(id:FarmStop)=>read(farmName(id),stops[id].title,true);
   const modal=useRef<HTMLDialogElement>(null);
   const [spot,setSpot]=useState<WorkSpot|'tasks'|'theft'>();
   const [entry,setEntry]=useState<{cell?:Cell;page?:FarmPage}>({});
@@ -256,43 +259,45 @@ export function FarmMap({g,send,say,stopSpeech,exit,home,market,meet}:Props){
               pointerEvents:clearance===undefined ? undefined : 'auto',
               transform:clearance===undefined ? undefined : `translateY(max(0px, calc(100% + ${clearance}px)))`,
             }}>
-              {badge && <em>{badge}</em>}{label}</span>}
+              {badge && <em>{badge}</em>}{plot && field?.count && !atlas ? label : atlas ? short(farmName(id),label) : stopLabel(id)}</span>}
           </button>;
         })}
         {dest&&!near&&<i className={s.target} style={{left:dest.x,top:dest.y}}/>}
         <div className={s.hero} aria-label="Tiểu Tuyết" role="img"
           style={{left:Math.round(hero.x),top:Math.round(hero.y)}}>
-          <HeroSprite row={hero.row} walking={hero.walking} left={hero.left}/>
+          <HeroSprite game={g} row={hero.row} walking={hero.walking} left={hero.left}/>
         </div>
       </div>
       <div className={s.controls} ref={controls}>
         <div className={s.hud}>
-          <button type="button" onClick={exit} aria-label="Ra phố">← <span>Ra phố</span></button>
-          <div><b>Nông trại ven hồ</b><small>Ngày {g.day} · {clock(g.time)} · {money(total(g.wallet))}</small></div>
-          <button type="button" aria-label="Kho nông sản" onClick={()=>go('barn','sell')}>Kho · {count}</button>
-          <button type="button" onClick={toggleAtlas} aria-pressed={atlas}>{atlas?'Trở lại':'Sơ đồ'}</button>
+          <button type="button" onClick={exit} aria-label="Ra phố">← <span>{short('回城','Ra phố')}</span></button>
+          <div><b>{short('湖边农场','Nông trại ven hồ')}</b><small>{short('第'+g.day+'天','Ngày '+g.day)} · {clock(g.time)} · {money(total(g.wallet))}</small></div>
+          <button type="button" aria-label="Kho nông sản" onClick={()=>go('barn','sell')}>{short('仓库','Kho')} · {count}</button>
+          <button type="button" onClick={toggleAtlas} aria-pressed={atlas}>{atlas?short('返回','Trở lại'):short('地图','Sơ đồ')}</button>
         </div>
-        {!atlas && <div className={s.tools}>
-          <button type="button" onClick={()=>go('barn')}>Mua giống</button>
-          {job && <button type="button" data-ready onClick={()=>go(job.spot)}>★ {job.label}</button>}
-          {theft && <button type="button" onClick={()=>setSpot('theft')} data-urgent>Tìm trộm · {theft.step}/2</button>}
+        <div className={s.tools}>
+          {!atlas && <>
+          <button type="button" onClick={()=>go('barn')}>{read('买种子','Mua giống',true)}</button>
+          {job && <button type="button" data-ready onClick={()=>go(job.spot)}>★ {short(({pond:'捡铃铛',orchard:'找货车',barn:'装礼篮'} as Record<string,string>)[job.spot],job.label)}</button>}
+          {theft && <button type="button" onClick={()=>setSpot('theft')} data-urgent>{short('找小偷','Tìm trộm')} · {theft.step}/2</button>}
           <button type="button" onClick={tasks} data-ready={reward||readyBasket||!!work && work.done===work.count}>
-            {work ? work.title+' · '+work.done+'/'+work.count : readyBasket?'✓ Đủ giỏ':reward?'★ Nhận thưởng':'Nhiệm vụ'}
+            {work ? short(work.phrase,work.title)+' · '+work.done+'/'+work.count : readyBasket?short('✓ 已装满','✓ Đủ giỏ'):reward?short('★ 领奖','★ Nhận thưởng'):read('任务','Nhiệm vụ',true)}
           </button>
           {(care.hungry>0 || care.dry>0 || care.lost>0) && <button type="button" onClick={tasks} data-urgent={!!care.urgent}>
-            {care.urgent ? 'Cần cứu ngay · '+care.urgent :
+            {!meaning ? care.urgent?'紧急 · '+care.urgent:'喂食或浇水' : care.urgent ? 'Cần cứu ngay · '+care.urgent :
               [care.hungry && care.hungry+' đàn đói', care.dry && care.dry+' ô khô', care.lost && care.lost+' cần dọn'].filter(Boolean).join(' · ')}
           </button>}
-        </div>}
+          </>}
+        </div>
       </div>
       {atlas ? <>
-        <div className={s.legend} style={portraitAtlas ? {top:dy-61,bottom:'auto'} : undefined}>Chạm để đánh dấu vị trí</div>
+        <div className={s.legend} style={portraitAtlas ? {top:dy-61,bottom:'auto'} : undefined}>{short('点击标记位置','Chạm để đánh dấu vị trí')}</div>
         {portraitAtlas && <nav className={s.quick} style={{top:dy+height*scale+24}} aria-label="Lối tắt nông trại">
-          <button type="button" aria-label="Lối tắt đến vườn quả" onClick={()=>go('orchard')}><i className={s.preview} style={{backgroundPosition:'-192px -96px'}}/>Vườn quả</button>
+          <button type="button" aria-label="Lối tắt đến vườn quả" onClick={()=>go('orchard')}><i className={s.preview} style={{backgroundPosition:'-192px -96px'}}/>{short('果园','Vườn quả')}</button>
           <button type="button" onClick={()=>go(plots.find(k=>plotView(g,k).ready) ?? plots.find(k=>plotView(g,k).count<9) ?? 'a')}>
-            <i className={s.preview} style={{backgroundPosition:'-240px 0'}}/>Ruộng</button>
+            <i className={s.preview} style={{backgroundPosition:'-240px 0'}}/>{short('农田','Ruộng')}</button>
           <button type="button" onClick={()=>go(pens.find(k=>penView(g,k)?.ready) ?? pens.find(k=>!penView(g,k)?.fed) ?? 'coop')}>
-            <i className={s.preview} style={{backgroundPosition:'-192px -48px'}}/>Vật nuôi</button>
+            <i className={s.preview} style={{backgroundPosition:'-192px -48px'}}/>{short('动物','Vật nuôi')}</button>
         </nav>}
       </> : <>
         <div className={s.stick} onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);joystick(e)}} onPointerMove={joystick}
@@ -300,13 +305,13 @@ export function FarmMap({g,send,say,stopSpeech,exit,home,market,meet}:Props){
           <i style={{transform:'translate('+knob.x*28+'px,'+knob.y*28+'px)'}}/>
         </div>
         <nav className={s.dock} aria-label="Tương tác trong nông trại">
-          {near ? <button type="button" onClick={()=>go(near)}>{near===target ? theft?.step===2?'Bắt trộm':'Điều tra' : stops[near].title} · E</button> :
+          {near ? <button type="button" onClick={()=>go(near)}>{near===target ? theft?.step===2?short('抓小偷','Bắt trộm'):short('调查','Điều tra') : stopLabel(near)} · E</button> :
             goal && dest ? <button type="button" aria-label="Bỏ đánh dấu" onClick={()=>setMark(undefined)}>
-              {direction(hero,dest)} {stops[goal].title} · ✕
-            </button> : <span className={s.hint}>Di chuyển bằng cần hoặc WASD</span>}
+              {direction(hero,dest)} {stopLabel(goal)} · ✕
+            </button> : <span className={s.hint}>{short('摇杆或 WASD 移动','Di chuyển bằng cần hoặc WASD')}</span>}
         </nav>
       </>}
-      <button type="button" className={s.home} aria-label="Dẫn đường về nhà" onClick={home}>Về nhà</button>
+      <button type="button" className={s.home} aria-label="Dẫn đường về nhà" onClick={home}>{read('回家','Về nhà',true)}</button>
     </div>
     {spot&&<FarmPanel key={spot+':'+entry.page} g={g} spot={spot} player={position.current} say={say} send={send}
       cell={entry.cell} page={entry.page} meet={meet} market={market} travel={(id,page)=>{dismiss();go(id,page)}} close={dismiss}/>}

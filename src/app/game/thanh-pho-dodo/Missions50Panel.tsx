@@ -20,8 +20,21 @@ import {
 import { residentByKey, spritePosition } from './residents';
 import s from './Missions50Panel.module.css';
 import { careers, needsCareer, professions, tradeOf, tradeStages } from './professions';
+import { journeyText, useReading } from './Reading';
 import { MissionQuestion } from './MissionQuestion';
 import { sentenceMatches } from './wordOrder';
+
+const jobIntros = {
+  cafe:'学习菜单，轮班接待顾客，最后和林奶奶一起开店。',
+  market:'跟小周一起配货、盘点、收银，接下街坊们的订单。',
+  farm:'跟小敏种菜、养鱼、照顾动物，出售当季农产品。',
+  fashion:'和许阿姨挑颜色、找尺码、换货，准备新系列。',
+};
+
+function placeZh(at: string) {
+  if (at === professions.farm.site) return '农场入口';
+  return residentByKey.get(at)?.name.text ?? venues[at]?.name.split('|')[0] ?? place(at).text;
+}
 
 export function placeLabel(at: string): string {
   if (at === professions.farm.site) return 'Cầu thang xuống nông trại';
@@ -56,6 +69,9 @@ type Props = {
 };
 
 export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, point, story, daily, close, talk }: Props) {
+  const {t:read,short}=useReading();
+  const site=(at:string)=>short(placeZh(at),placeLabel(at));
+  const term=(vi:string)=>read(journeyText(vi),vi);
   const missions=journeyMissions(g);
   const trade=tradeOf(g);
   const tiers=MISSION50_TIERS.map(t=> trade && t.tier>=2 && t.tier<=8
@@ -134,9 +150,9 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
   const serving=g.today.service.guests>0 && !g.today.paid;
   if (canChoose && !serving && (needsCareer(g) || selecting)) return <section className={s.wrap}>
     <div className={s.summary}>
-      <strong>Đã xong {completed.size}/50 · Tiểu Tuyết muốn làm nghề gì?</strong>
-      <span>Mỗi nghề có 35 nhiệm vụ riêng. Từ nhiệm vụ 41, cả bốn đường cùng dẫn đến bữa tiệc bên hồ.</span>
-      <small>Đổi nghề giữa hai nhiệm vụ đến hết NV 40. Mỗi nghề nhớ riêng tiến độ. Việc làm thêm trong nút Hôm nay luôn mở.</small>
+      <strong>{completed.size}/50 · {read('小雪想做什么工作？','Tiểu Tuyết muốn làm nghề gì?')}</strong>
+      <span>{read("每个职业有三十五个专属任务。从第四十一个任务起，大家一起去参加湖畔宴会。","Mỗi nghề có 35 nhiệm vụ riêng. Từ nhiệm vụ 41, cả bốn đường cùng dẫn đến bữa tiệc bên hồ.")}</span>
+      <small>{read("前四十个任务之间可以换职业，进度分别保存。打开“今天”就能找兼职。","Đổi nghề giữa hai nhiệm vụ đến hết NV 40. Mỗi nghề nhớ riêng tiến độ. Việc làm thêm trong nút Hôm nay luôn mở.")}</small>
     </div>
     <div className={s.careers}>
       {careers.map(key=>{
@@ -151,10 +167,10 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
           setSelectedId(next);
         }}>
           {mentor && <span className={s.avatar} aria-hidden><i style={{backgroundPosition:spritePosition(mentor.tile)}}/></span>}
-          <strong>{job.name}</strong>
+          <strong>{read(job.zh,job.name)}</strong>
           <span lang="zh-CN">{job.zh}</span>
-          <small>{job.intro}</small>
-          <b>{key===g.dodoMissions50?.path?'Tiếp tục':g.dodoMissions50?.pausedCareers?.[key]?'Quay lại NV '+(g.dodoMissions50.pausedCareers[key]!+1):'Chọn nghề này'} →</b>
+          <small>{read(jobIntros[key],job.intro)}</small>
+          <b>{key===g.dodoMissions50?.path?short('继续','Tiếp tục'):g.dodoMissions50?.pausedCareers?.[key]?short('回到任务','Quay lại NV')+' '+(g.dodoMissions50.pausedCareers[key]!+1):short('选择这个职业','Chọn nghề này')} →</b>
         </button>;
       })}
     </div>
@@ -165,8 +181,8 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
       <div className={s.summary}>
         <div className={s.summaryTop}>
           <div>
-            <small>50 NHIỆM VỤ THÀNH PHỐ · HSK 1 → HSK 6</small>
-            <strong>Đã hoàn thành {completed.size}/50 nhiệm vụ</strong>
+            <small>{read("城市任务 · HSK 1 → HSK 6","50 NHIỆM VỤ THÀNH PHỐ · HSK 1 → HSK 6")}</small>
+            <strong>{short('已完成','Đã hoàn thành')} {completed.size}/50</strong>
           </div>
           {nextUp && (
             <button
@@ -174,30 +190,30 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
               className={s.nextJumpBtn}
               onClick={() => openMission(nextUp)}
             >
-              NV #{nextUp.id}: {nextUp.title} →
+              #{nextUp.id} · {term(nextUp.title)} →
             </button>
           )}
         </div>
         <progress className={s.bar} value={completed.size} max={50} aria-label="Tiến độ 50 nhiệm vụ" />
         <p className={s.unlockLine}>
-          Cấp {level(g)} · {g.xp.toLocaleString('vi-VN')} XP · {trade ? professions[trade].name :
-            completed.size<5 ? 'Chọn nghề sau NV 05' : 'Quán cà phê · C'+g.career} · {currentMilestone}
-          {completed.has(50) && ' · Người giữ lửa bên hồ'}
+          Lv.{level(g)} · {g.xp.toLocaleString('vi-VN')} XP · {trade ? short(professions[trade].zh,professions[trade].name) :
+            completed.size<5 ? short('完成任务五后选职业','Chọn nghề sau NV 05') : short('咖啡店','Quán cà phê')+' · C'+g.career} · {unlockedTiers?short(journeyText(currentMilestone),currentMilestone):short('第一章','Chặng 1')}
+          {completed.has(50) && short(' · 湖畔守灯人',' · Người giữ lửa bên hồ')}
         </p>
       </div>
 
       {canChoose && (serving
-        ? <small>Hãy kết thúc ca cà phê và nhận lương trước khi đổi nghề.</small>
-        : <button type="button" className={s.secondaryBtn} onClick={()=>setSelecting(true)}>Đổi nghề · Giữ tiến độ từng nhánh</button>)}
+        ? <small>{read("先下班领工资，再换职业。","Hãy kết thúc ca cà phê và nhận lương trước khi đổi nghề.")}</small>
+        : <button type="button" className={s.secondaryBtn} onClick={()=>setSelecting(true)}>{read("换职业 · 分别保存进度","Đổi nghề · Giữ tiến độ từng nhánh")}</button>)}
       {/* Active / Selected Mission Runner View */}
       {selectedMission ? (
         <div className={s.detail}>
           <div className={s.detailTop}>
             <button type="button" className={s.backBtn} onClick={() => setSelectedId(null)}>
-              <Icon name="arrow-left" size={15} /> Danh sách 50 nhiệm vụ
+              <Icon name="arrow-left" size={15} /> {short('任务列表','Danh sách 50 nhiệm vụ')}
             </button>
             <span className={s.hskBadge}>{selectedMission.hsk}</span>
-            {selectedMission.milestone && <span className={s.milestoneBadge}>★ Mốc {selectedMission.id}</span>}
+            {selectedMission.milestone && <span className={s.milestoneBadge}>★ {short('里程碑','Mốc')} {selectedMission.id}</span>}
           </div>
 
           <div className={s.missionHead}>
@@ -212,41 +228,41 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
             )}
             <div>
               <small>
-                Chặng {selectedMission.tier} (NV {selectedMission.tierRange}) · {placeLabel(destination(selectedMission))}
+                {short('章节','Chặng')} {selectedMission.tier} ({selectedMission.tierRange}) · {site(destination(selectedMission))}
               </small>
               <h3>
-                #{selectedMission.id} · {selectedMission.title}
+                #{selectedMission.id} · {term(selectedMission.title)}
               </h3>
             </div>
           </div>
 
-          <p className={s.missionSummary}>{selectedMission.summary}</p>
+          <p className={s.missionSummary}>{term(selectedMission.summary)}</p>
           {selectedMission.tier===9 && <div className={s.journal} aria-label="Sổ manh mối">
-            <b>Sổ manh mối · Chuyến hàng đêm</b>
+            <b>{read("线索本 · 夜间货运","Sổ manh mối · Chuyến hàng đêm")}</b>
             <div>{['Dây chuông · 3 nút','Vé gửi · Bến 1','Dấu lá · Thùng 8','Bản đồ · Vườn quả'].map((note,i)=>
-              <span key={note} data-found={completed.has(41+i)}>{completed.has(41+i)?note:'? · NV '+(41+i)}</span>)}</div>
+              <span key={note} data-found={completed.has(41+i)}>{completed.has(41+i)?short(['铃绳 · 三个结','托运单 · 一号站台','树叶标记 · 八号箱','地图 · 果园'][i],note):'? · '+(41+i)}</span>)}</div>
           </div>}
           {selectedMission.tier===10 && meal && <div className={s.journal}>
-            <b>{meal===feastMeals[0]?'Bánh trứng ngô':'Bánh mì nướng trứng phô mai'} → {placeLabel(deliverySite(meal))}</b>
-            {(completed.has(48) || (activeRun?.id===48 && activeRun.step>=2)) && <span>✓ Đã nhận thư gửi bà Lâm</span>}
+            <b>{short(meal,meal===feastMeals[0]?'Bánh trứng ngô':'Bánh mì nướng trứng phô mai')} → {site(deliverySite(meal))}</b>
+            {(completed.has(48) || (activeRun?.id===48 && activeRun.step>=2)) && <span>{read("✓ 已收到给林奶奶的信","✓ Đã nhận thư gửi bà Lâm")}</span>}
           </div>}
-          <small>Gặp {placeLabel(selectedMission.speaker)} · {selectedMission.steps.length} bước · Cần {journeyLevels[selectedMission.id - 1].toLocaleString('vi-VN')} XP</small>
+          <small>{short('见','Gặp')} {site(selectedMission.speaker)} · {selectedMission.steps.length} {short('步 · 需要','bước · Cần')} {journeyLevels[selectedMission.id - 1].toLocaleString('vi-VN')} XP</small>
 
           <details className={s.itinerary}>
-            <summary>Các bước và địa điểm</summary>
+            <summary>{read("步骤与地点","Các bước và địa điểm")}</summary>
             <ol>
               {selectedMission.steps.map((step, i) => (
                 <li key={i} aria-current={isSelectedActive && i === activeStepIdx ? 'step' : undefined}>
                   {(completed.has(selectedMission.id) || (isSelectedActive && i < activeStepIdx)) && '✓ '}
-                  {step.task} · {placeLabel(missionStep(selectedMission,i,g.day,meal).at ?? selectedMission.at)}
+                  {term(step.task)} · {site(missionStep(selectedMission,i,g.day,meal).at ?? selectedMission.at)}
                 </li>
               ))}
             </ol>
           </details>
           <div className={s.rewards}>
-            <b>{g.dodoMissions50?.paid?.includes(selectedMission.id) && 'Đã nhận trước · '}+{selectedMission.xp} XP</b>
+            <b>{g.dodoMissions50?.paid?.includes(selectedMission.id) && short('已领取 · ','Đã nhận trước · ')}+{selectedMission.xp} XP</b>
             <b>+¥{selectedMission.yuan}</b>
-            <span>Mốc chặng: {selectedMission.unlock}</span>
+            <span>{term(selectedMission.unlock)}</span>
           </div>
 
           {(() => {
@@ -255,26 +271,26 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
               const following = missions[selectedMission.id];
               return (
                 <div className={s.doneBox} role="status">
-                  <strong>✓ Đã hoàn thành nhiệm vụ #{selectedMission.id}!</strong>
+                  <strong>✓ {short('已完成任务','Đã hoàn thành nhiệm vụ')} #{selectedMission.id}!</strong>
                   <p>
-                    {missionNews(g, selectedMission.id) || (selectedMission.id === 50
-                      ? 'Người giữ lửa bên hồ · Bạn đã mở luyện lại tự do và nhận bưu thiếp kỷ niệm.'
-                      : `Bạn đã nhận +${selectedMission.xp} XP và +¥${selectedMission.yuan}.`)}
+                    {missionNews(g,selectedMission.id) ? term(missionNews(g,selectedMission.id)) : selectedMission.id===50
+                      ? read('湖畔守灯人 · 已解锁自由练习，收到纪念明信片。','Người giữ lửa bên hồ · Bạn đã mở luyện lại tự do và nhận bưu thiếp kỷ niệm.')
+                      : <>{short('获得','Bạn đã nhận')} +{selectedMission.xp} XP · +¥{selectedMission.yuan}</>}
                   </p>
                   {selectedMission.id===50 && <div className={s.postcard}>
                     <b lang="zh-CN">湖畔团圆 · 多多城</b>
                     <div className={s.lakePhoto} role="img" aria-label="Tiểu Tuyết và bà Lâm bên hồ dưới dây đèn lồng">
                       <i style={{backgroundPosition:spritePosition(3)}}/><i/>
                     </div>
-                    <strong>Tiểu Tuyết, lần này cháu cũng có mặt trong ảnh rồi!</strong>
-                    <small>{meal===feastMeals[1]?'Gửi từ ca trực đêm ở phòng khám':'Gửi từ lớp học bên hồ'} · Nhà số 18</small>
-                    <button type="button" onClick={()=>say(word('小雪，这次照片里也有你了！|Tiểu Tuyết, lần này cháu cũng có mặt trong ảnh rồi!'))}>♫ Nghe lời bà Lâm</button>
+                    <strong>{read("小雪，这次照片里也有你了！","Tiểu Tuyết, lần này cháu cũng có mặt trong ảnh rồi!")}</strong>
+                    <small>{meal===feastMeals[1]?short('来自诊所夜班','Gửi từ ca trực đêm ở phòng khám'):short('来自湖边教室','Gửi từ lớp học bên hồ')} · {short('十八号','Nhà số 18')}</small>
+                    <button type="button" onClick={()=>say(word('小雪，这次照片里也有你了！|Tiểu Tuyết, lần này cháu cũng có mặt trong ảnh rồi!'))}>{read("♫ 听林奶奶说","♫ Nghe lời bà Lâm")}</button>
                   </div>}
                   <div className={s.doneBtns}>
                     {completed.has(50) && (
                       <button type="button" className={s.secondaryBtn} onClick={() => setPractice({
                         id: selectedMission.id, step: selectedMission.steps.findIndex(s => s.mode !== 'check'), wrong: 0,
-                      })}>Luyện lại tự do · Không cộng thưởng</button>
+                      })}>{read("自由练习 · 无奖励","Luyện lại tự do · Không cộng thưởng")}</button>
                     )}
                     {following && (
                       <button
@@ -282,11 +298,11 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                         className={s.primaryBtn}
                         onClick={() => openMission(following)}
                       >
-                        Nhiệm vụ #{following.id}: {following.title} →
+                        {short('任务','Nhiệm vụ')} #{following.id} · {term(following.title)} →
                       </button>
                     )}
                     <button type="button" className={s.secondaryBtn} onClick={() => setSelectedId(null)}>
-                      Xem toàn bộ 50 nhiệm vụ
+                      {short('全部五十个任务','Xem toàn bộ 50 nhiệm vụ')}
                     </button>
                   </div>
                 </div>
@@ -296,20 +312,20 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
             if (status === 'locked') {
               if (selectedMission.id === nextUp?.id) return (
                 <div className={s.lockedBox}>
-                  <strong>Còn thiếu {(journeyLevels[selectedMission.id - 1] - g.xp).toLocaleString('vi-VN')} XP</strong>
-                  <button type="button" className={s.secondaryBtn} onClick={daily}>Làm nhiệm vụ hằng ngày</button>
+                  <strong>{short("还差","Còn thiếu")} {(journeyLevels[selectedMission.id - 1] - g.xp).toLocaleString('vi-VN')} XP</strong>
+                  <button type="button" className={s.secondaryBtn} onClick={daily}>{read("做日常任务","Làm nhiệm vụ hằng ngày")}</button>
                 </div>
               );
               return (
                 <div className={s.lockedBox}>
                   <Icon name="lock" size={18} />
                   <div>
-                    <strong>Cần hoàn thành nhiệm vụ #{selectedMission.id - 1} trước</strong>
-                    <p>Hoàn thành nhiệm vụ trước để tiếp tục hành trình.</p>
+                    <strong>{short('请先完成任务','Cần hoàn thành nhiệm vụ trước')} #{selectedMission.id - 1}</strong>
+                    <p>{read("完成上一个任务后再继续旅程。","Hoàn thành nhiệm vụ trước để tiếp tục hành trình.")}</p>
                   </div>
                   {nextUp && (
                     <button type="button" className={s.primaryBtn} onClick={() => openMission(nextUp)}>
-                      Tới NV #{nextUp.id} →
+                      {short('前往任务','Tới NV')} #{nextUp.id} →
                     </button>
                   )}
                 </div>
@@ -324,7 +340,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                     className={s.primaryBtn}
                     onClick={() => startAndOpen(selectedMission)}
                   >
-                    Bắt đầu nhiệm vụ #{selectedMission.id} →
+                    {short('开始任务','Bắt đầu nhiệm vụ')} #{selectedMission.id} →
                   </button>
                   {!talk && <button
                     type="button"
@@ -334,7 +350,7 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                       guide(target50(g, selectedMission));
                     }}
                   >
-                    <Icon name="target" size={15} /> Dẫn đường tới {placeLabel(target50(g, selectedMission))}
+                    <Icon name="target" size={15} /> {short('带路去','Dẫn đường tới')} {site(target50(g, selectedMission))}
                   </button>}
                 </div>
               );
@@ -345,26 +361,26 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
             const reason = fieldBlock(g, activeStep);
             if (talk && point && !replay) return (
               <div className={s.challenge}>
-                <strong>Bước {activeStepIdx + 1}/{selectedMission.steps.length} · {activeStep.task}</strong>
+                <strong>{short('步骤','Bước')} {activeStepIdx + 1}/{selectedMission.steps.length} · {term(activeStep.task)}</strong>
                 {reason && <p>{reason}</p>}
-                <button type="button" className={s.primaryBtn} onClick={talk}>Làm tiếp tại {placeLabel(dest)} →</button>
+                <button type="button" className={s.primaryBtn} onClick={talk}>{short('继续','Làm tiếp tại')} {site(dest)} →</button>
               </div>
             );
             if (!atTarget || activeStep.mode === 'check') return (
               <div className={s.challenge} aria-live="polite">
-                <strong>Bước {activeStepIdx + 1}/{selectedMission.steps.length} · {activeStep.task}</strong>
-                <p>{placeLabel(dest)} · {reason || (point ? 'Đã tới đúng điểm.' : 'Hãy đến đúng vị trí để tiếp tục.')}</p>
+                <strong>{short('步骤','Bước')} {activeStepIdx + 1}/{selectedMission.steps.length} · {term(activeStep.task)}</strong>
+                <p>{site(dest)} · {short(reason?'请先完成本步要求。':point?'已到达。':'请先到达目的地。',reason || (point ? 'Đã tới đúng điểm.' : 'Hãy đến đúng vị trí để tiếp tục.'))}</p>
                 {reason && activeStep.chapter ? (
-                  <button type="button" className={s.primaryBtn} onClick={story}>Mở Câu chuyện</button>
+                  <button type="button" className={s.primaryBtn} onClick={story}>{read("打开故事","Mở Câu chuyện")}</button>
                 ) : !point ? (
-                  <button type="button" className={s.primaryBtn} onClick={() => guide(dest)}>{selectedMission.id === 1 && activeStep.condition === 'arrive' ? 'Theo bà Lâm về nhà số 18' : 'Dẫn đường tới ' + placeLabel(dest)}</button>
+                  <button type="button" className={s.primaryBtn} onClick={() => guide(dest)}>{selectedMission.id === 1 && activeStep.condition === 'arrive' ? read('跟林奶奶去十八号','Theo bà Lâm về nhà số 18') : read('带路去'+placeZh(dest),'Dẫn đường tới ' + placeLabel(dest))}</button>
                 ) : reason ? (
-                  <button type="button" className={s.secondaryBtn} onClick={close}>Trở lại phố để thực hiện</button>
+                  <button type="button" className={s.secondaryBtn} onClick={close}>{read("回到街上完成任务","Trở lại phố để thực hiện")}</button>
                 ) : (
                   <button type="button" className={s.primaryBtn} onClick={() => submitAnswer('confirm')}>
-                    {activeStep.condition === 'meet' ? 'Gặp ' + placeLabel(dest)
-                      : activeStep.condition === 'letter' ? 'Trao hộp bánh · Nhận thư'
-                      : activeStep.condition === 'lake' ? 'Ghi vào sổ hành trình' : 'Xác nhận hoàn thành bước này'}
+                    {activeStep.condition === 'meet' ? short('去见','Gặp ') + site(dest)
+                      : activeStep.condition === 'letter' ? short('送点心，取信','Trao hộp bánh · Nhận thư')
+                      : activeStep.condition === 'lake' ? short('记入日记','Ghi vào sổ hành trình') : short('确认完成','Xác nhận hoàn thành bước này')}
                   </button>
                 )}
               </div>
@@ -373,14 +389,14 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
               <div className={s.challenge}>
                 <div className={s.stepBar}>
                   <span>
-                    Bước {activeStepIdx + 1}/{selectedMission.steps.length}
+                    {short('步骤','Bước')} {activeStepIdx + 1}/{selectedMission.steps.length}
                   </span>
-                  {replay ? <button type="button" className={s.guideInline} onClick={() => setPractice(undefined)}>Dừng luyện</button> : <button
+                  {replay ? <button type="button" className={s.guideInline} onClick={() => setPractice(undefined)}>{read("停止练习","Dừng luyện")}</button> : <button
                     type="button"
                     className={s.guideInline}
                     onClick={() => guide(target50(g, selectedMission))}
                   >
-                    <Icon name="target" size={13} /> Xem trên phố
+                    <Icon name="target" size={13} /> {short('在街上查看','Xem trên phố')}
                   </button>}
                 </div>
 
@@ -416,14 +432,14 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
           </div>
 
           {completed.size<5 && selectedTier>=2 && selectedTier<=8 ? <div className={s.summary}>
-            <strong>Chặng {selectedTier} · Chọn nghề sau nhiệm vụ 05</strong>
-            {careers.map(key=><span key={key}>{professions[key].name} · {key==='cafe' ? tierMeta.unlock : tradeStages[key][selectedTier-2]}</span>)}
+            <strong>{short('章节','Chặng')} {selectedTier} · {short('完成任务五后选职业','Chọn nghề sau nhiệm vụ 05')}</strong>
+            {careers.map(key=><span key={key}>{short(professions[key].zh,professions[key].name)} · {term(key==='cafe' ? tierMeta.unlock : tradeStages[key][selectedTier-2])}</span>)}
           </div> : <>
           <div className={s.tierBanner}>
             <strong>
-              Chặng {tierMeta.tier} · NV {tierMeta.range} ({tierMeta.hsk})
+              {short('章节','Chặng')} {tierMeta.tier} · {tierMeta.range} ({tierMeta.hsk})
             </strong>
-            <span>{tierMeta.unlock}</span>
+            <span>{term(tierMeta.unlock)}</span>
           </div>
 
           {/* 5 Missions inside selected Tier */}
@@ -442,23 +458,23 @@ export function Missions50Panel({ g, say, send, muted, guide, initialMissionId, 
                   <span className={s.numBadge}>{status === 'done' ? '✓' : item.id}</span>
                   <div className={s.cardBody}>
                     <div className={s.cardHead}>
-                      <strong>{item.title}</strong>
+                      <strong>{term(item.title)}</strong>
                       <em>{item.hsk}</em>
-                      {item.milestone && <b className={s.starTag}>★ Mốc</b>}
+                      {item.milestone && <b className={s.starTag}>★ {short('里程碑','Mốc')}</b>}
                     </div>
-                    <p>{item.summary}</p>
+                    <p>{term(item.summary)}</p>
                     <small>
-                      📍 {placeLabel(destination(item))} · +{item.xp} XP · +¥{item.yuan}
+                      📍 {site(destination(item))} · +{item.xp} XP · +¥{item.yuan}
                     </small>
                   </div>
                   <span className={s.statusTag}>
                     {status === 'done'
-                      ? 'Xong'
+                      ? short('完成','Xong')
                       : status === 'active'
-                        ? 'Đang làm'
+                        ? short('进行中','Đang làm')
                         : status === 'available'
-                          ? 'Chơi ngay'
-                          : 'Khóa'}
+                          ? short('开始','Chơi ngay')
+                          : short('未解锁','Khóa')}
                   </span>
                 </button>
               );

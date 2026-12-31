@@ -1,0 +1,136 @@
+.figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  overflow: visible;
+  position: relative;
+  filter: drop-shadow(0 1px 1px #44213440);
+  --cycle: .62s;
+}
+.head { transform-origin: 0 60px; }
+.locks { transform-origin: 0 37px; }
+.eye, .arm, .leg, .forearm, .shin, .foot, .bun { transform-origin: 0 0; }
+.arm { transform: rotate(-11deg); }
+.arm[data-far=true] { transform: rotate(11deg); }
+.figure[data-side=true] .arm { transform: rotate(7deg); }
+.figure[data-side=true] .arm[data-far=true] { transform: rotate(0deg); }
+.figure[data-side=true] :is(.leg,.arm)[data-far=true] { filter: brightness(.78); }
+
+/* Origin of each joint is local to its translated parent group. */
+.figure:not([data-motion=still]) .eye { animation: blink 3.7s infinite; }
+.figure:is([data-motion=idle],[data-motion=hello]) .body { animation: breathe 2.5s ease-in-out infinite; }
+.figure:is([data-motion=idle],[data-motion=hello]) .head { animation: glance 5s ease-in-out infinite; }
+.figure:is([data-motion=idle],[data-motion=hello]) :is(.locks,.tail) { animation: sway 2.5s ease-in-out infinite; }
+.figure[data-motion=hello] .arm[data-far=false] { animation: lift 4.8s ease-in-out infinite; }
+.figure[data-motion=hello] .arm[data-far=false] .forearm { animation: wave 4.8s ease-in-out infinite; }
+.figure[data-motion=hello] .head { animation: nod 4.8s ease-in-out infinite; }
+.smile { opacity: 0; }
+.figure[data-motion=hello] .smile { animation: smile 4.8s ease-in-out infinite; }
+@keyframes smile {
+  0%,5%,38%,100% { opacity: 0; }
+  8%,35% { opacity: 1; }
+}
+
+@keyframes breathe {
+  0%,100% { transform: translateY(0); }
+  44% { transform: translateY(-1.35px); }
+}
+@keyframes blink {
+  0%,23%,27%,81%,85%,100% { transform: scaleY(1); }
+  25%,83% { transform: scaleY(.09); }
+}
+@keyframes glance {
+  0%,55%,100% { transform: rotate(0); }
+  25% { transform: rotate(-3deg); }
+  82% { transform: rotate(3deg); }
+}
+@keyframes sway {
+  0%,100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes nod {
+  0%,42%,100% { transform: rotate(0); }
+  12%,29% { transform: rotate(-6deg) translateY(-1px); }
+  62% { transform: rotate(2deg); }
+}
+@keyframes lift {
+  0%,41%,100% { transform: rotate(-11deg); }
+  10%,32% { transform: rotate(-84deg); }
+}
+@keyframes wave {
+  0%,41%,100% { transform: rotate(0); }
+  10%,20%,30% { transform: rotate(-73deg); }
+  15%,25% { transform: rotate(-39deg); }
+}
+
+/* One cycle is two steps. The far limbs follow exactly half a cycle later. */
+.figure[data-motion=walk] .body { animation: bounce calc(var(--cycle) / 2) ease-in-out infinite; }
+.figure[data-motion=walk] .head { animation: balance var(--cycle) ease-in-out infinite; }
+.figure[data-motion=walk] :is(.locks,.tail) { animation: sway var(--cycle) ease-in-out infinite; }
+.figure[data-motion=walk] .bun { animation: spring calc(var(--cycle) / 2) ease-in-out infinite; }
+.figure[data-motion=walk] .leg { animation: stride var(--cycle) linear infinite; }
+.figure[data-motion=walk] .arm { animation: swing var(--cycle) ease-in-out infinite; }
+.figure[data-motion=walk] .arm[data-far=true] { animation-name: swingOther; }
+.figure[data-motion=walk][data-side=true] .leg { animation-name: thigh; }
+.figure[data-motion=walk][data-side=true] .shin { animation: knee var(--cycle) linear infinite; }
+.figure[data-motion=walk][data-side=true] .foot { animation: ankle var(--cycle) linear infinite; }
+.figure[data-motion=walk][data-side=true] .arm { animation-name: pendulum; }
+.figure[data-motion=walk][data-side=true] .forearm { transform: rotate(-20deg); }
+.figure[data-motion=walk] :is(.leg,.arm)[data-far=true],
+.figure[data-motion=walk] .leg[data-far=true] :is(.shin,.foot),
+.figure[data-motion=walk][data-side=true] .arm[data-far=true] {
+  animation-delay: calc(var(--cycle) / -2);
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(1px); }
+  52% { transform: translateY(-1.6px); }
+}
+@keyframes balance {
+  0%,100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes spring {
+  0%,100% { transform: translateY(1.5px); }
+  65% { transform: translateY(-1.5px); }
+}
+@keyframes stride {
+  0%,100% { transform: translateY(1px) scaleY(1.02); }
+  50% { transform: translateY(-1px) scaleY(.94); }
+  75% { transform: translateY(-4px) scaleY(.84); }
+}
+@keyframes swing {
+  0%,100% { transform: rotate(-6deg) scaleY(1.04); }
+  50% { transform: rotate(-16deg) scaleY(.81); }
+}
+@keyframes swingOther {
+  0%,100% { transform: rotate(6deg) scaleY(1.04); }
+  50% { transform: rotate(16deg) scaleY(.81); }
+}
+@keyframes thigh {
+  0%,100% { transform: translateY(3px) rotate(-24deg); }
+  25% { transform: rotate(-5deg); }
+  50% { transform: translateY(3px) rotate(17deg); }
+  75% { transform: rotate(-19deg) translateY(-2px); }
+}
+@keyframes knee {
+  0%,100% { transform: rotate(6deg); }
+  25% { transform: rotate(10deg); }
+  50% { transform: rotate(9deg); }
+  68% { transform: rotate(49deg); }
+  85% { transform: rotate(33deg); }
+}
+@keyframes ankle {
+  0%,100% { transform: rotate(20deg); }
+  25% { transform: rotate(-5deg); }
+  50% { transform: rotate(-22deg); }
+  70% { transform: rotate(-12deg); }
+  85% { transform: rotate(0deg); }
+}
+@keyframes pendulum {
+  0%,100% { transform: rotate(32deg); }
+  50% { transform: rotate(-21deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .figure g { animation: none !important; }
+}

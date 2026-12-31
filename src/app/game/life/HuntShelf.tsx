@@ -22,7 +22,10 @@ type Props = {
   close: () => void;
 };
 
+import { useReading } from '../thanh-pho-dodo/Reading';
+
 export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, choose, close, cancelItem, listen }: Props) {
+  const {pinyin,meaning,t}=useReading();
   const ref = useRef<HTMLDialogElement>(null);
   const s = g.queue[0];
   const qty = s.effect === 'cart';
@@ -55,7 +58,7 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
     >
       <div className={m.shopTitle}>
         <button type="button" disabled={busy} onClick={() => say(section)}>
-          <Icon name="volume" size={17} /> <b lang="zh-CN">{section.text}</b> {section.vi}
+          <Icon name="volume" size={17} /> {t(section.text,section.vi)}
         </button>
         {timer && (
           <span>
@@ -81,14 +84,11 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
           <>
             <button data-game-repeat className={m.readOrder} type="button" onClick={() => say(s.prompt)} disabled={busy}>
               <Product name={target} />
-              {listen ? <span>Nghe số lượng</span> : <span>
-                <b lang="zh-CN">{s.prompt.text}</b>
-                <small>{s.prompt.pinyin}</small>
-              </span>}
+              {listen && !pinyin && !meaning ? <span>Nghe số lượng</span> : t(s.prompt.text,s.prompt.vi)}
               <Icon name="volume" size={20} />
             </button>
             <p>
-              {item.text} · {item.pinyin} · {item.vi} · {money(price)}/{goods[target].unit}
+              {t(item.text,item.vi)} · {money(price)}/{goods[target].unit}
             </p>
           </>
         ) : (
@@ -98,7 +98,7 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
               return (
                 <button data-game-repeat key={k} type="button" disabled={busy} onClick={() => say(line)}>
                   <Icon name="volume" size={15} />
-                  {listen ? 'Món ' + (i + 1) : <b lang="zh-CN">{line.text}</b>}
+                  {listen && !pinyin && !meaning ? 'Món ' + (i + 1) : t(line.text,line.vi)}
                 </button>
               );
             })}
@@ -106,15 +106,7 @@ export function HuntShelf({ g, shelf, help, busy, feedback, error, timer, say, c
         )}
         {help && (
           <p className={m.clue}>
-            {qty
-              ? s.prompt.vi
-              : item.text +
-                ' · ' +
-                item.pinyin +
-                ' · ' +
-                item.vi +
-                ' — ' +
-                word(sections[goods[target].section]).vi}
+            {qty ? t(s.prompt.text,s.prompt.vi) : <>{t(item.text,item.vi)} — {word(sections[goods[target].section]).text}</>}
           </p>
         )}
         {shown && (

@@ -13,6 +13,7 @@ import { shuffled } from '../life/recall';
 import { fruitCount, fruitNames, shoppingRequest } from './fruitOrder';
 import { practiceCards } from './practiceCards';
 import { pages } from './storyPages';
+import { useReading } from './Reading';
 import s from './Study.module.css';
 
 type Voice = { say: (line: Phrase) => void; muted: boolean };
@@ -20,14 +21,15 @@ type Props = Voice & { g: Game; send: (key: string) => void };
 type Round = Voice & { state: Study; act: (command: string) => void };
 
 function Prompt({ line, state, muted, say, act }: Round & { line: Phrase }) {
-  const [stage, setStage] = useState(0);
-  const show = Math.max(stage, muted || state.mode === 'read' ? 2 : 0);
+  const {pinyin,meaning}=useReading();
+  const [reveal,setReveal]=useState(false);
+  const show = reveal || muted || state.mode === 'read' || pinyin || meaning;
   const a = state.card ?? state.basket!;
   const list = state.basket && !state.basket.selected;
   const text = <span>
     {show ? <strong lang="zh-CN">{line.text}</strong> : list ? 'Chọn từng món bên dưới để nghe lại' : 'Nghe yêu cầu'}
-    {show >= 2 && <small>{line.pinyin}</small>}
-    {show >= 3 && <small>{line.vi}</small>}
+    {pinyin && <small lang="zh-Latn">{line.pinyin}</small>}
+    {meaning && <small lang="vi">{line.vi}</small>}
   </span>;
   return <div className={s.prompt}>
     {list ? text : <button data-game-repeat type="button" onClick={() => {
@@ -37,14 +39,15 @@ function Prompt({ line, state, muted, say, act }: Round & { line: Phrase }) {
       <Icon name="volume" size={20} />
       {text}
     </button>}
-    {show < 3 && <button type="button" className={s.hint} onClick={() => {
+    {!show && <button type="button" className={s.hint} onClick={() => {
       if (!a.help) act('help');
-      setStage(show + 1);
-    }}>{['Xem chữ Hán', 'Xem pinyin', 'Xem nghĩa'][show]}</button>}
+      setReveal(true);
+    }}>Xem chữ Hán</button>}
   </div>;
 }
 
 function Repeat({ line, say }: { line: Phrase; say: Voice['say'] }) {
+  const {pinyin,meaning}=useReading();
   const { setQuiet } = useContext(MusicContext);
   useEffect(() => {
     setQuiet(true);
@@ -55,7 +58,8 @@ function Repeat({ line, say }: { line: Phrase; say: Voice['say'] }) {
     <button type="button" onClick={() => say(line)}>
       <Icon name="volume" size={17} /><span lang="zh-CN">{line.text}</span>
     </button>
-    <small>{line.pinyin} · {line.vi}</small>
+    {pinyin && <small lang="zh-Latn">{line.pinyin}</small>}
+    {meaning && <small lang="vi">{line.vi}</small>}
     {mic.support?.record ? <>
       <button type="button" disabled={mic.phase === 'opening' || mic.phase === 'processing'}
         onClick={() => mic.phase === 'recording' ? mic.finish() : void mic.start(line.text)}>
@@ -90,6 +94,7 @@ function Assemble({ parts, submit }: { parts: string[]; submit: (answer: string)
 }
 
 function Dialogue(props: Round & { rev: number }) {
+  const {t}=useReading();
   const { state, act, say } = props;
   const c = state.card!;
   const q = practiceCards[c.id - 1][c.variant];
@@ -110,7 +115,7 @@ function Dialogue(props: Round & { rev: number }) {
       <Prompt {...props} line={q.prompt} />
       {assemble ? <Assemble parts={q.parts} submit={answer => act('answer:' + answer)} />
         : choices.map(choice => <button data-choice key={choice.text} type="button" lang="zh-CN"
-          onClick={() => act('answer:' + choice.text)}>{choice.text}</button>)}
+          onClick={() => act('answer:' + choice.text)}>{t(choice.text,choice.vi)}</button>)}
       {c.wrong && assemble && <p role="status" className={s.tip}>Thử lại nhé. {q.tip}</p>}
       <KeyHint />
     </TimedRound>}
@@ -197,7 +202,7 @@ export function StudyPanel({ g, send, say, muted }: Props) {
         {Object.entries(modes).map(([key, label]) => <button key={key} type="button"
           aria-pressed={mode === key} onClick={() => act('mode:' + key)}>{label}</button>)}
       </div>
-      <p>{mode === 'read' ? 'Xem chữ Hán và pinyin. Chạm để nghe hoặc mở nghĩa tiếng Việt.'
+      <p>{mode === 'read' ? 'Chạm vào chữ Hán để nghe. Chọn Pinyin và Nghĩa tiếng Việt trong Cài đặt.'
         : (muted ? 'Đang tắt tiếng. Game sẽ hiện chữ để bạn đọc. ' : 'Nghe trước, mở gợi ý khi cần. ') +
           (mode === 'speak' ? 'Ghép từ thành câu trong bài hội thoại.' : 'Áp dụng cả ở siêu thị và quán cà phê.')}</p>
       {!!due.length && <div className={s.review}>

@@ -1,12 +1,33 @@
 # Thành phố DoDo · Kế hoạch chơi cùng bạn bè
 
-**29/12/2026 · Đề xuất để duyệt · Chưa triển khai multiplayer**
+**Cập nhật 31/12/2026 · Đề xuất để duyệt · Chưa triển khai multiplayer**
 
-[Bảng công đoạn](#cong-doan) · [Tiến độ bản chơi đơn](dodo-bon-mua-cong-doan.md) · [Nội dung game](dodo-noi-dung-game.md) · [Thiết kế Giỏ quả](dodo-lo-trinh-phat-trien.md)
+[Nhà của nhân vật](#nha-so-18) · [Bảng công đoạn](#cong-doan) · [Tiến độ bản chơi đơn](dodo-bon-mua-cong-doan.md) · [Nội dung game](dodo-noi-dung-game.md) · [Thiết kế Giỏ quả](dodo-lo-trinh-phat-trien.md)
 
 **Bản thử đầu tiên** — Phòng riêng cho 2–4 người. Một người tạo phòng, bạn bè mở liên kết hoặc nhập mã, cả nhóm đi bộ trên phố pixel và cùng hoàn thành **Giỏ quả của bà Lâm** trong 5–8 phút. Người mới có thể chơi cùng bạn đã hoàn thành 50 nhiệm vụ. Rời phòng thì mỗi người tiếp tục đúng phần chơi riêng của mình.
 
 Các con số về quy mô, thời gian, tải và phần thưởng dưới đây là mục tiêu thử nghiệm. Chưa có hạ tầng mới, chi phí thuê dịch vụ hoặc lịch phát hành nào được chốt.
+
+<a id="nha-so-18"></a>
+
+## Nhà của nhân vật ở đâu?
+
+**Giữ nhà số 18 ở góc trên bên trái phố Tây.** Từ cầu thang đá phía bắc đi xuống, rẽ trái ở vỉa hè đầu tiên là tới cổng nhà cạnh bà Lâm. Cả nhóm nhìn thấy cùng một cổng trên [bản đồ phố](../public/game/dodo-city-v3.webp). Mỗi người có một căn nhà riêng phía sau cổng đó, gắn với bản lưu của mình. Bà Lâm vẫn đưa Tiểu Tuyết về đúng địa chỉ trong nhiệm vụ 01.
+
+| Khi chơi | Người chơi thấy và làm gì? |
+| --- | --- |
+| Vào phòng | Gặp nhau trên vỉa hè cạnh bà Lâm. Khi đi lạc, bất kỳ ai cũng có thể gửi ghim **Tập hợp · Nhà số 18**. Mỗi người tự đi theo chỉ dẫn về cổng. |
+| Đến cửa trong bản thử | Chọn **Tập hợp ở đây** để gửi ghim hoặc **Rời nhóm và về nhà** để xem xác nhận. Nếu đang giao giỏ cho bà Lâm, ưu tiên **Giao giỏ** khi đứng gần bà. Đi ngang cửa không tự rời nhóm. |
+| Xác nhận về nhà | Chỉ người xác nhận rời phòng. Tải lại bản lưu cá nhân mới nhất, xử lý xung đột nếu có rồi dùng luồng **Dẫn đường về nhà** của chơi đơn. Giữ nguyên bước nhiệm vụ đang dở. Khách chưa có bản chơi đơn thấy **Rời nhóm về menu**. |
+| Người tạo phòng rời đi | Chuyển quyền quản lý phòng cho người kế tiếp. Cổng, giỏ và vị trí những người còn lại giữ nguyên. Quyền quản lý phòng không cấp quyền vào nhà bất kỳ ai. |
+
+Ví dụ, An đã treo đèn lồng, Bình mới nhận nhà. Khi cùng chơi, cả hai thấy mặt tiền mặc định. Khi về nhà riêng, An thấy đèn đã treo, Bình thấy căn nhà ban đầu. Bản thử chỉ đồng bộ hoạt động ngoài phố. Trang trí, tủ lạnh, giấc ngủ, Mướp và nông trại vẫn theo từng bản lưu.
+
+### Sau bản thử · Mời bạn vào nhà
+
+1. **Mời** — Giữa hai lượt, An chọn **Mời thăm nhà mình** và chọn Bình trong nhóm. Bình thấy **Đến nhà An · Số 18** hoặc **Ở lại phố**. Người khác vẫn đi lại ngoài phố được. Chỉ mở lượt mới khi cả nhóm đã trở ra và sẵn sàng.
+2. **Vào thăm** — Máy chủ kiểm tra lời mời còn hiệu lực, đúng người, đúng phòng và chủ nhà còn trực tuyến. Tạo một phiên thăm riêng cho An và người đã nhận lời. Chỉ gửi bố cục cùng đồ trang trí được phép xem. Khách có thể đi lại và dùng câu mẫu “你家真漂亮！” (Nhà bạn đẹp quá!). Khách không thể mở kho, đổi đồ, ngủ qua ngày hoặc ghi vào bản lưu của chủ nhà.
+3. **Trở ra** — Khách ra cửa thì trở lại vỉa hè trước nhà số 18 trong chính phòng cũ. Khi chủ nhà kết thúc chuyến thăm, thoát hoặc hết thời gian nối lại, thu hồi lời mời và đưa khách ra phố. Chuyển chủ phòng không chuyển quyền sở hữu nhà.
 
 ## 1. Một lượt chơi thử
 
@@ -25,6 +46,10 @@ Các con số về quy mô, thời gian, tải và phần thưởng dưới đâ
 **Giữ phố gọn** — Chỉ thêm một nút ở menu chính và một thẻ nhóm thu gọn trong phòng. Đến gần đúng người hoặc quầy thì hiện hành động tiếp theo ngay cạnh nút E. Không cần mở lại bảng nhiệm vụ sau mỗi bước. Giữ WASD, phím mũi tên và cần ảo. Chạm nền không di chuyển, chạm điểm xa chỉ đặt ghim. Bạn bè không chắn đường hay che nút tương tác.
 
 ## 2. Ranh giới giữa phòng và bản lưu cá nhân
+
+**Thiết kế nhân vật lần đầu** — Bản chơi đơn đã có màn hình chọn bốn kiểu tóc, bốn màu áo hoặc mẫu pixel gốc. Người chơi có thể chọn **换造型 · Đổi kiểu** ở menu để sửa. Khi thêm lối vào phòng trong MP02, dùng chung màn hình này cho người mới trước khi nhận chỗ. Sau khi xác nhận, tiếp tục lời mời đang chờ. Nếu đóng màn hình, quay về menu và giữ nguyên bản lưu.
+
+Trong phòng, gửi mã kiểu tóc và màu áo hiển thị đã kiểm tra theo [danh sách mẫu](../src/app/game/thanh-pho-dodo/avatar.ts). Dùng biệt danh và màu viền để phân biệt hai người chọn cùng diện mạo. Không gửi tủ đồ, tiền hay toàn bộ hồ sơ cho người khác.
 
 | Thành phần | Quy tắc đề xuất cho bản đầu |
 | --- | --- |
@@ -49,10 +74,17 @@ Các con số về quy mô, thời gian, tải và phần thưởng dưới đâ
 | [CityMenu.tsx](../src/app/game/thanh-pho-dodo/CityMenu.tsx), [DoDoGame.tsx](../src/app/game/thanh-pho-dodo/DoDoGame.tsx), [SeasonBoard.tsx](../src/app/game/thanh-pho-dodo/SeasonBoard.tsx) | Thêm lối vào phòng, đọc mã mời, kiểm tra trạng thái trước khi vào. Tách rõ chia sẻ bộ sưu tập và mời vào phòng đang chơi. |
 | [useGameSession.tsx](../src/app/game/life/useGameSession.tsx), [progress.ts](../src/app/game/life/progress.ts), [gameRepo.ts](../src/lib/gameRepo.ts) | Giữ luồng lưu riêng theo người chơi và cơ chế `save_id` và `base`. Tách `useRoomSession` khỏi `playCity` và API tiến độ. Không gửi di chuyển hoặc giỏ nhóm qua API bản lưu. |
 | [NewCityMap.tsx](../src/app/game/thanh-pho-dodo/NewCityMap.tsx), [newCityLayout.ts](../src/app/game/thanh-pho-dodo/newCityLayout.ts), [CityMapProvider.tsx](../src/app/game/thanh-pho-dodo/CityMapProvider.tsx) | Tách phần vẽ bản đồ, điều khiển và va chạm để hai chế độ dùng chung. Thêm lớp nhân vật bạn bè. Tắt các thao tác tự ghi nhận nhiệm vụ cá nhân trong phòng. |
+| [NewCityMap.tsx](../src/app/game/thanh-pho-dodo/NewCityMap.tsx), [DoDoGame.tsx](../src/app/game/thanh-pho-dodo/DoDoGame.tsx) | Trong phòng, thay hành động vào nhà tại `home` bằng bảng lựa chọn ở cổng. Chỉ gọi luồng chỉ đường cá nhân sau khi rời phòng và tải xong hồ sơ. Khi chọn **Về chơi đơn** thông thường, tiếp tục vị trí cá nhân thay vì ghim nhà. |
 | [Sprites.tsx](../src/app/game/life/Sprites.tsx), [PixelCat.tsx](../src/app/game/life/PixelCat.tsx) | Dùng lại nhân vật pixel và tỉ lệ hiện tại. Mỗi người thấy Mướp của mình nếu có. Thử bật mèo của bạn bè sau khi đo độ rối trên màn hình nhỏ. |
 | [fruitOrder.ts](../src/app/game/thanh-pho-dodo/fruitOrder.ts), [kitchen.ts](../src/app/game/life/kitchen.ts), [HuntShelf.tsx](../src/app/game/life/HuntShelf.tsx) | Tái sử dụng tên hàng, lượng từ, câu đặt hàng và hình trên kệ. Tạo bảng chọn hàng riêng cho đội ngay tại điểm siêu thị ngoài phố. Giữ nhiệm vụ 03 và hóa đơn cá nhân độc lập. |
 
 **Điểm dễ gây lỗi** — [API tiến độ](../src/app/api/game/dodo/progress/route.ts) nhận bản lưu từ máy người chơi. Nếu cho hai người cùng sửa một bản `Game`, hai thao tác đồng thời có thể gây xung đột. Nếu dùng kho trên máy để giao dịch giữa người chơi, máy chủ cũng không có lịch sử giao dịch đáng tin cậy. Vì vậy bản đầu tách trạng thái phòng và giới hạn thưởng ở bưu thiếp.
+
+### Điểm xuất hiện ở nhà số 18 cho MP01
+
+Trên bản đồ mặc định, giữ cửa `home` tại (190, 304) và điểm tập hợp `spawnFor('home')` tại (190, 356). Máy chủ xếp người mới vào các chỗ trống theo thứ tự (164, 356), (202, 356), (240, 356), (88, 356). Bà Lâm đứng ở (126, 358), giữa chỗ thứ tư và thứ nhất. Khi nối lại, khôi phục vị trí trong phòng thay vì xếp lại từ đầu.
+
+Đã đối chiếu bốn điểm bằng `isWalkable` và `sidewalks.routeTo` trên bản đồ mặc định. Từ từng điểm đều có đường đi và về tới cửa nhà, bà Lâm và siêu thị. MP01 cần kiểm tra thêm độ che khuất của tên và nút tương tác khi hiển thị đủ bốn người.
 
 ## 4. Kiến trúc đề xuất
 
@@ -97,10 +129,10 @@ Giữ website và API hiện tại trên Vercel. Chạy máy chủ Colyseus riê
 
 | Mã | Trạng thái | Phạm vi và thứ tự | Điều kiện hoàn thành | Ngày công |
 | --- | --- | --- | --- | --- |
-| MP01 | Chưa làm | Tách luật đi bộ và va chạm. Chạy một phòng cố định cục bộ, ghép hai trình duyệt. | Hai người nhìn thấy nhau, đi qua hai khu phố, dừng đúng trước tường, ra vào phòng không thay đổi bản lưu. | 2–3 |
+| MP01 | Chưa làm | Tách luật đi bộ và va chạm. Chạy một phòng cố định cục bộ, ghép hai trình duyệt. Bố trí bốn chỗ trước cổng số 18, khóa thao tác cá nhân trong phòng. | Hai người nhìn thấy nhau, đi qua hai khu phố, dừng đúng trước tường, ra vào phòng không thay đổi bản lưu. Kiểm tra bốn vị trí bằng nhân vật mô phỏng. | 2–3 |
 | MP02 | Chưa làm | Sau MP01, thêm sảnh, vé, mã mời, khách, tài khoản, chủ phòng và nút sẵn sàng. | Vào được bằng mã và link. Nhóm 2–4 người tự bắt đầu khi tất cả sẵn sàng. Người thứ năm nhận thông báo phòng đầy. | 2–3 |
 | MP03 | Chưa làm | Sau MP02, làm Giỏ quả, chia vai, câu mẫu, nghe lại, sửa món và đổi vai. | Hoàn thành hai lượt liên tiếp với từng cỡ nhóm. Mỗi thành viên có phần việc. Tất cả cùng thấy đúng một kết quả. | 4–6 |
-| MP04 | Chưa làm | Sau MP03, xử lý mất mạng, thoát, đổi chủ, lưu bưu thiếp và quay về chơi đơn. | Nối lại đúng bước, không mắc kẹt khi thiếu người, không nhận trùng bưu thiếp hoặc mất tiến độ. | 3–4 |
+| MP04 | Chưa làm | Sau MP03, xử lý mất mạng, thoát, đổi chủ, lưu bưu thiếp và lựa chọn ở cổng số 18. | Nối lại đúng bước, không mắc kẹt khi thiếu người, không nhận trùng bưu thiếp hoặc mất tiến độ. Một người về nhà riêng, những người khác vẫn ở phòng cũ. | 3–4 |
 | MP05 | Chưa làm | Sau MP04, thử tải, kiểm tra hồi quy và mở cho nhóm được mời. | Đạt các kiểm tra ở mục 6, có số đo hiệu năng và đã thử tắt chế độ nhóm an toàn. | 2–4 |
 
 **Mốc quyết định sau MP01** — Mở hai cửa sổ với hai hồ sơ độc lập, thử đi bộ từ nhà số 18 đến siêu thị rồi quay về. Nếu một máy thấy bạn xuyên tường, giật lùi liên tục hoặc bản chơi đơn bị thay đổi, xử lý ngay trước khi làm sảnh và phần thưởng.
@@ -123,6 +155,7 @@ Dùng các phiên trình duyệt tách biệt, lưu lại các bước và ảnh
 
 - [ ] **Vào phòng** — Thử hai khách, khách với tài khoản, hai tài khoản khác cấp, cùng tài khoản ở hai tab, mã sai, hết hạn, phòng đã khóa, khác phiên bản và hai người cùng tranh chỗ thứ tư.
 - [ ] **Chơi hết lượt** — Thử nhóm 2, 3 và 4 người. Nghe lại, chọn sai lượng từ, đổi món, lấy trùng, giao thiếu, đổi vai và nhận đơn hàng tiếp theo. Không lộ đáp án cho người lấy hàng trước khi bạn gửi gợi ý.
+- [ ] **Nhà số 18** — Dùng hai hồ sơ có nội thất và đồ ăn khác nhau. Thử ghim, giao giỏ cạnh cổng, hủy xác nhận, chủ phòng về nhà và khách về menu. Kiểm tra người ở lại vẫn chơi được, người về nhà thấy đúng đồ của mình và không có dữ liệu nội thất hay tủ lạnh trong thông điệp phòng.
 - [ ] **Quyền thao tác** — Thử lấy hàng từ xa, gửi lại lệnh cũ, dùng vé đã dùng, xem kết quả phòng khác. Máy chủ từ chối mà không thay đổi giỏ, vai hoặc phần thưởng.
 - [ ] **Mất kết nối** — Tắt mạng 10 giây và 60 giây, tải lại tab, chủ phòng rời lúc giao, máy chủ dừng giữa đơn, cơ sở dữ liệu lỗi ngay lúc ghi thưởng. Kiểm tra cả trường hợp đã ghi xong nhưng phản hồi bị mất.
 - [ ] **Bản chơi đơn** — So sánh tiến độ trước và sau khi vào phòng, kể cả nhiệm vụ 03, nghề, ví, Mướp, cây cà rốt 6 giờ và vụ trộm đang dở. Thử mở `#bon-mua`, lời mời khi đang có hóa đơn và bản lưu mới từ máy khác.
@@ -137,7 +170,7 @@ Dùng các phiên trình duyệt tách biệt, lưu lại các bước và ảnh
 | --- | --- | --- |
 | 1 | Ca làm theo bốn nghề | Quán cà phê chia người nghe đơn, pha và giao. Siêu thị chia người tìm hàng và tính tiền. Tiệm quần áo ghép màu, cỡ và mẫu. Nông trại chia người hái rau, câu cá và đóng giỏ. Cho chọn riêng từng nghề. |
 | 2 | Vụ trộm ở nông trại lớn | Một người nghe lời nhân chứng, một người lần theo dấu chân, cả nhóm đối chiếu manh mối để tìm kẻ trộm do game điều khiển. Thu hồi nông sản hoặc con vật của nhiệm vụ. Không cho phép lấy tài sản của người chơi khác. |
-| 3 | Thăm nhà và nông trại | Chủ nhà chọn quyền xem hoặc giúp tưới. Trước khi cho phép thay đổi tài sản thật, chuyển các hành động liên quan sang máy chủ kiểm tra và ghi lịch sử từng lần. |
+| 3 | Thăm nhà và nông trại | Làm [thăm nhà theo lời mời](#nha-so-18) trước. Thử hai nhóm thăm hai nhà cùng lúc, lời mời bị thu hồi và chủ nhà mất mạng. Sau đó mới xem xét giúp tưới tại nông trại khi máy chủ có thể kiểm tra và ghi lịch sử từng lần. |
 | 4 | Nhiều nhóm cùng chơi | Tăng số phòng độc lập theo kết quả đo tải. Thử ghép nhóm theo trình độ tiếng Trung khi có công cụ chặn, báo cáo và quản lý hành vi. Giữ lựa chọn phòng riêng cho bạn bè. |
 
 **Nên đo trước khi thêm nhiều nhiệm vụ** — Sau buổi chơi thử, hỏi từng người đã hiểu mình cần làm gì, có lúc nào phải chờ quá lâu và có muốn đổi vai chơi lại không. Dùng câu trả lời cùng số lượt chơi tiếp để quyết định nên sửa nhịp phối hợp hay mở thêm nghề.

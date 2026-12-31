@@ -417,6 +417,7 @@ export function City({ winter, toggleWinter, tet = false, g, pin, setPin, initia
     ? ' · ' + clock(Math.min(1439, g.time + walkingMinutes(g.at, active))) : '';
   return (
     <WalkView
+      game={g}
       walk={walk}
       waypoint={destination?.point}
       coat={g.dodoLife?.worn.includes('coat')}

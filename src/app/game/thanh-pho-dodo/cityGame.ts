@@ -19,7 +19,10 @@ import { answerVisit, visitXp } from './visits';
 import { lifeAction, restoreLife } from './cityLife';
 import { mission50Action, restoreMissions50, syncGrocerySteps } from './missions50';
 import { tradeOf } from './professions';
-import { restoreSeasons, seasonAction } from './seasons';
+import { restoreSeasons, seasonAction, seasons } from './seasons';
+import { chooseAvatar, type Avatar } from './avatar';
+import { restoreBoutique, sku } from './boutique';
+import { waiting } from './letters';
 import { restoreStory, storyAction, storyFind, storyView, updateStory } from './windowStory';
 import { fruitCount, fruitTask } from './fruitOrder';
 import { observeMistake, restoreStudy, studyAction } from './cityStudy';
@@ -43,9 +46,23 @@ export function startJourneyCity(seed = 21): Game {
   return g;
 }
 
+// Start on the home street with only the clothes visible in the mirror.
+export function startAvatarTrial(source: Game, avatar: Avatar): Game {
+  const game = startJourneyCity();
+  const outfit = source.dodoSeasons?.boutique?.wearing;
+  if (outfit && avatar.style !== 'pixel') {
+    const boutique = restoreBoutique(undefined, game.day);
+    boutique.wearing = [...outfit];
+    boutique.owned = [...new Set([...boutique.owned, ...outfit.map((id, i) => sku(i, id))])];
+    game.dodoSeasons = { ...seasons(game), boutique };
+  }
+  return chooseAvatar(game, avatar);
+}
+
 export function restartCity(previous: Game, seed = 21): Game {
   // Invalidate any pending input from the previous run, even on its first day.
-  return { ...startJourneyCity(seed), rev: previous.rev + 1 };
+  return { ...startJourneyCity(seed), rev: previous.rev + 1,
+    ...(previous.dodoAvatar !== undefined ? { dodoAvatar: previous.dodoAvatar } : {}) };
 }
 
 export function resumeCity(saved: Game): Game {
@@ -85,6 +102,11 @@ function wake(g: Game) {
   g.weather = pick(g, 6);
   waterAfterRain(g);
   g.today = daily();
+  const mail=g.dodoSeasons?.mail;
+  if(mail && waiting(mail,g.day).length){
+    g.feedback='Có thư từ người quen. Mở Hôm nay → Hộp thư để đọc.';
+    g.today.incidents.push(g.feedback);
+  }
   const theft = g.dodoWorld?.farm?.theft;
   if (theft?.day === g.day) {
     g.feedback = 'Nông trại có trộm! Mất '+missingStock(theft)+'. Về trại xem dấu chân ở quầy giống.';

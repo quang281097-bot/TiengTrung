@@ -6,6 +6,7 @@ import { CashTray } from './CashTray';
 import { bagFood, canBrowse, cost, goods, recipe, orderLine, sections } from './kitchen';
 import { HuntShelf } from './HuntShelf';
 import { firstMeal } from './kitchen';
+import { useReading } from '../thanh-pho-dodo/Reading';
 import { MarketShop, shoppingNeeds } from './MarketShop';
 import { FarmBuyer } from '../thanh-pho-dodo/FarmBuyer';
 import { MarketFloor } from './MarketFloor';
@@ -71,6 +72,7 @@ export function Market({
   city,
   warnings,
 }: Props) {
+  const {t,short,pinyin,meaning}=useReading();
   const [selling, setSelling] = useState(false);
   const [listOpen, setListOpen] = useState(true);
   const [dish, select] = useState(g.recipe);
@@ -152,7 +154,7 @@ export function Market({
           <button type="button" className={m.profile} onClick={() => show('Hồ sơ')} aria-label="Hồ sơ">
             <i />
             <span>
-              Lv.{lv} {word(levelTitle(g, lv)).vi}
+              Lv.{lv} {short(word(levelTitle(g, lv)).text,word(levelTitle(g, lv)).vi)}
               <small>
                 <b style={{ width: (cap ? Math.max(0, Math.min(100, ((g.xp - base) * 100) / (cap - base))) : 100) + '%' }} />
                 EXP　{g.xp}
@@ -170,7 +172,7 @@ export function Market({
             {money(total(g.wallet))}
           </button>
           <div className={m.tools}>
-            <span>{'Ngày ' + g.day}</span>
+            <span>{short('第'+g.day+'天','Ngày '+g.day)}</span>
             <button type="button" aria-label="Tạm dừng" onClick={() => show('Tạm dừng')}>
               <Icon name="clock" size={17} />
               {clock(g.time)}
@@ -206,14 +208,14 @@ export function Market({
           paid={paid}
         />
         <aside className={m.sidebar} key={s?.id || 'entrance'}>
-          {g.time >= 1200 && <p role="status">Đã qua 20:00 · Về nhà nghỉ nhé!</p>}
+          {g.time >= 1200 && <p role="status">{short("已经过了晚上八点，回家休息吧！","Đã qua 20:00 · Về nhà nghỉ nhé!")}</p>}
           {g.at==='market' && g.dodoWorld?.farm && !s && !g.bill && !busy && browsing===undefined && <>
-            <button type="button" className={m.return} onClick={()=>setSelling(true)}>收购 · Bán nông sản</button>
+            <button type="button" className={m.return} onClick={()=>setSelling(true)}>{short("出售农产品","收购 · Bán nông sản")}</button>
             {selling && <FarmBuyer g={g} say={say} send={send} close={()=>setSelling(false)}/>}
           </>}
           {foodForCat && browsing === undefined && <button type="button" className={m.return}
             disabled={!!foodForCat.disabled || busy} onClick={() => send(foodForCat.key)}>
-            {foodForCat.label} · {foodForCat.disabled || foodForCat.note}
+            {short('购买猫粮',foodForCat.label+' · '+(foodForCat.disabled || foodForCat.note))}
           </button>}
           {free ? (
             <MarketShop
@@ -230,33 +232,33 @@ export function Market({
             <div className={m.dialog}>
               <div className={m.speaker}>
                 {checkout
-                  ? 'Thu ngân'
+                  ? short('收银员','Thu ngân')
                   : hunting
                     ? '购物清单 · ' + done + '/' + keys.length
                     : qty
-                      ? sections[s?.shelf ?? 0].replace('|', ' · ')
-                      : 'Nhân viên siêu thị'}
+                      ? sections[s?.shelf ?? 0].split('|')[meaning?1:0]
+                      : short('超市员工','Nhân viên siêu thị')}
               </div>
               {!s ? (
                 <>
                   <h2 lang="zh-CN">{paid ? '欢迎下次光临！' : '欢迎光临！'}</h2>
                   <p>
-                    {paid
+                    {!meaning ? paid ? food.length?'已结账。回家打开购物袋，把食物放进冰箱。':'已结账。可以在背包里查看商品。' : firstMeal(g) && !shopping?'回家打开冰箱，按任务三列好鸡蛋面购物清单再来。':'欢迎来到超市。' : paid
                       ? food.length
                         ? 'Đã thanh toán. Về nhà, mở Túi đi chợ để cất thực phẩm vào tủ lạnh.'
                         : 'Đã thanh toán. Bạn có thể xem hàng trong Hành trang.'
                       : firstMeal(g) && !shopping ? 'Về nhà mở tủ lạnh, lập danh sách mì trứng theo nhiệm vụ 03 rồi quay lại.' : 'Chào mừng bạn đến siêu thị!'}
                   </p>
-                  {paid && g.feedback && <p>{g.feedback}</p>}
+                  {paid && meaning && g.feedback && <p>{g.feedback}</p>}
                   {paid && (
                     <button type="button" className={m.return} onClick={() => show('Hành trang')}>
                       <Icon name="layers" size={17} />
-                      {food.length ? 'Xem túi đi chợ · ' + food.length + ' loại' : 'Xem hành trang'}
+                      {food.length ? short('查看购物袋 · '+food.length+'种','Xem túi đi chợ · ' + food.length + ' loại') : short('查看背包','Xem hành trang')}
                     </button>
                   )}
                   {paid && recipe(g) && !g.today.cooking && !firstMeal(g) && (
                     <p>
-                      Về nhà, chạm bếp để nấu <b>{word(recipe(g)![1]).vi}</b>.
+                      {t('回家点炉灶做'+word(recipe(g)![1]).text,'Về nhà, chạm bếp để nấu '+word(recipe(g)![1]).vi)}
                     </p>
                   )}
                   {shopping && !paid && !tasks.length && (
@@ -267,7 +269,7 @@ export function Market({
                       disabled={!!shopping.disabled}
                       onClick={() => send('shop')}
                     >
-                      {shopping.disabled || 'Đi mua sắm · ' + money(cost(g.list, g))}
+                      {shopping.disabled ? short('暂时无法购物',shopping.disabled) : short('去购物','Đi mua sắm')+' · '+money(cost(g.list,g))}
                     </button>
                   )}
                 </>
@@ -289,8 +291,8 @@ export function Market({
                       <p>Chọn từng món để nghe lại · Còn {keys.length - done} món</p>
                     </div> : <div>
                       <h2 lang="zh-CN">{s.prompt.text}</h2>
-                      <span>{s.prompt.pinyin}</span>
-                      {!hunting && !(g.marketTask && qty) && <p>{s.prompt.vi}</p>}
+                      {pinyin && <span>{s.prompt.pinyin}</span>}
+                      {meaning && !hunting && !(g.marketTask && qty) && <p>{s.prompt.vi}</p>}
                     </div>}
                     <div className={m.toolsMini}>
                       <b>
@@ -307,10 +309,10 @@ export function Market({
                       </button>
                     </div>
                   </div>
-                  {hunting && <p className={m.tip}>Nhấn E ở quầy để mở kệ. Chọn từng món trong danh sách để nghe lại.</p>}
+                  {hunting && <p className={m.tip}>{short("在柜台按 E 打开货架。点清单上的商品再听一次。","Nhấn E ở quầy để mở kệ. Chọn từng món trong danh sách để nghe lại.")}</p>}
                   {aisle && (
                     <p className={m.tip}>
-                      Dùng cần, phím mũi tên hoặc WASD để đi. Đến gần rồi chạm biển quầy hoặc nhấn E.
+                      {short('用摇杆、方向键或 WASD 移动。走近后点招牌或按 E。','Dùng cần, phím mũi tên hoặc WASD để đi. Đến gần rồi chạm biển quầy hoặc nhấn E.')}
                     </p>
                   )}
                   {help && (
@@ -348,7 +350,7 @@ export function Market({
                           <b>{s.effect === 'pay' ? '↵' : i + 1}</b>
                           <span>
                             <strong lang="zh-CN">{c.text}</strong>
-                            <small>{c.pinyin}</small>
+                            {pinyin && <small>{c.pinyin}</small>}{meaning && <small>{c.vi}</small>}
                           </span>
                         </button>
                       ))}
@@ -373,7 +375,7 @@ export function Market({
                 aria-expanded={listOpen}
                 onClick={() => setListOpen(!listOpen)}
               >
-                <Icon name="layers" /> Danh sách cần mua <Icon name="chevron-right" />
+                <Icon name="layers" /> {short("购物清单","Danh sách cần mua")} <Icon name="chevron-right" />
               </button>
               {listOpen && (
                 <div className={m.list}>
@@ -393,9 +395,9 @@ export function Market({
                       >
                         <i>{n === g.list[k] ? '✓' : ''}</i>
                         {hidden ? <Icon name="volume" /> : <Product name={k} />}
-                        {hidden && listen ? <span>Nghe món {index + 1}</span> : <span>
+                        {hidden && listen ? <span>{short('听商品','Nghe món')} {index + 1}</span> : <span>
                           <b lang="zh-CN">{hidden ? line.text : item.text}</b>{' '}
-                          <small>{hidden ? line.pinyin : '(' + item.vi + ')'}</small>
+                          {pinyin && <small>{hidden?line.pinyin:item.pinyin}</small>}{meaning && <small>{hidden?line.vi:item.vi}</small>}
                         </span>}
                         {!hidden && (
                           <strong>
@@ -405,9 +407,9 @@ export function Market({
                       </button>
                     );
                   })}
-                  {!keys.length && <p>{paid ? 'Đã mua đủ hàng.' : 'Chưa có danh sách.'}</p>}
+                  {!keys.length && <p>{paid ? short('已买齐。','Đã mua đủ hàng.') : short('暂无清单。','Chưa có danh sách.')}</p>}
                   <button type="button" className={m.sum} onClick={() => show('Hành trang')}>
-                    Giỏ hàng <b>{money(cost(g.cart, g))}</b>
+                    {short('购物车','Giỏ hàng')} <b>{money(cost(g.cart, g))}</b>
                   </button>
                 </div>
               )}
@@ -416,7 +418,7 @@ export function Market({
           {free && tasks.length > 0 && !Object.keys(g.cart).length && (
             <section className={m.missions}>
               <h2>
-                <Icon name="exam" size={18} /> Thử thách nghe
+                <Icon name="exam" size={18} /> {short('听力挑战','Thử thách nghe')}
               </h2>
               {tasks.map((c) => (
                 <button
@@ -436,21 +438,21 @@ export function Market({
           )}
           {!s && (
             <button type="button" className={m.return} onClick={city}>
-              Bản đồ thành phố <Icon name="arrow-right" size={17} />
+              {short('城市地图','Bản đồ thành phố')} <Icon name="arrow-right" size={17} />
             </button>
           )}
           <details className={m.vocab}>
-            <summary>Từ vựng siêu thị</summary>
+            <summary>{short("超市词汇","Từ vựng siêu thị")}</summary>
             <button className={m.title} type="button" onClick={() => show('Sổ từ')}>
-              <Icon name="book" /> {paid ? 'Ôn từ vừa mua' : 'Từ vựng gợi ý'}
+              <Icon name="book" /> {paid ? short('复习刚买的商品','Ôn từ vừa mua') : short('推荐词汇','Từ vựng gợi ý')}
             </button>
             {vocab.map((k) => {
               const item = shoppingWords[k];
               return (
                 <button key={k} type="button" onClick={() => say(item)} disabled={busy}>
                   <strong lang="zh-CN">{k}</strong>
-                  <span>{item.pinyin}</span>
-                  <span>{item.vi}</span>
+                  {pinyin && <span>{item.pinyin}</span>}
+                  {meaning && <span>{item.vi}</span>}
                 </button>
               );
             })}

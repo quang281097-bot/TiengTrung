@@ -191,6 +191,7 @@ export type Game = {
   unlocked: number[];
   favorite?: string;
   metDay?: number;
+  dodoAvatar?: import('../thanh-pho-dodo/avatar').Avatar;
   dodoWorld?: import('../thanh-pho-dodo/openCity').OpenCity;
   dodoLife?: import('../thanh-pho-dodo/cityLife').CityLife;
   dodoStudy?: import('../thanh-pho-dodo/cityStudy').Study;

@@ -1,3 +1,4 @@
+import { useReading } from '../thanh-pho-dodo/Reading';
 import { useEffect, useState } from 'react';
 import { checkoutStop, entry, stops, distance, type Point } from './marketMotion';
 import { directions, useMarketWalk } from './useMarketWalk';
@@ -49,6 +50,7 @@ export function MarketFloor({
     paused,
     busy,
   );
+  const {t,short}=useReading();
   const [inspect, setInspect] = useState<Phrase>();
   const options = (aisle || free ? [...signs, cashier] : signs).filter(
     (p) => !aisle || step?.choices.some((c) => c.text === p.text),
@@ -130,8 +132,7 @@ export function MarketFloor({
               disabled={busy || paused}
             >
               <span>
-                <b lang="zh-CN">{sign.text}</b>
-                {sign.vi}
+                <b>{t(sign.text,sign.vi,true)}</b>
               </span>
             </button>
           );
@@ -147,7 +148,7 @@ export function MarketFloor({
         </div>
         {inspect && (
           <div className={m.wordBubble} role="status">
-            {inspect.text} · {inspect.pinyin} · {inspect.vi}
+            {t(inspect.text,inspect.vi)}
           </div>
         )}
         <div className={m.pad} aria-label="Di chuyển xe" {...pad}>
@@ -167,11 +168,11 @@ export function MarketFloor({
       </div>
       <nav className={m.actions} aria-label="Thao tác siêu thị">
         <button type="button" onClick={talk} disabled={busy} aria-label="Nhân viên siêu thị">
-          <span>•••</span> Nói chuyện
+          <span>•••</span> {short("对话","Nói chuyện")}
         </button>
-        <small>WASD / ↑ ↓ ← → để di chuyển</small>
+        <small>WASD / ↑ ↓ ← → {short('移动','để di chuyển')}</small>
         <button type="button" onClick={interactNearby} disabled={busy} title="Phím E">
-          <kbd>E</kbd> {nearby && (free || hunting || aisle) ? active.vi : 'Tương tác'}
+          <kbd>E</kbd> {nearby && (free || hunting || aisle) ? short(active.text,active.vi) : short('互动','Tương tác')}
         </button>
       </nav>
     </div>

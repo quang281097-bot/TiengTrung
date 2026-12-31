@@ -8,6 +8,8 @@ import { total } from '../life/wallet';
 import { missionStep } from './careerCalls';
 import { farmGate } from './farm';
 import { fieldBlock } from './missionField';
+import { journeyText, useReading } from './Reading';
+import { location } from './cityLife';
 import { MissionQuestion } from './MissionQuestion';
 import { missionNews, placeLabel } from './Missions50Panel';
 import { mission50Status, nextMission50, type Mission50, type Mission50Step } from './missions50';
@@ -50,22 +52,36 @@ export function missionHint(g: Game, mission: Mission50) {
     + (residentByKey.has(at) ? '' : ' · ' + placeLabel(at));
 }
 
+function nextAction(g: Game, mission: Mission50) {
+  const {step} = missionNow(g, mission);
+  if (!step) return journeyText(mission.title);
+  const host = missionHost(mission, step)?.name.text ?? '';
+  if (step.condition === 'meet') return '去见' + host;
+  if (step.condition === 'arrive' && mission.id === 1) return '跟林奶奶去十八号';
+  if (step.mode === 'check') return journeyText(step.task);
+  return step.call ? '接电话' : '和' + host + '说话' + (residentByKey.has(step.at ?? mission.at) ? '' : ' · ' + location(step.at ?? mission.at).name.text);
+}
+
 // The current task. On the reduced screen it also carries the way to the full journey.
 export function MissionTracker({ g, go, board }: { g: Game; go: () => void; board?: () => void }) {
+  const {t, short} = useReading();
   const count = g.dodoMissions50?.completed.length ?? 0;
   const mission = needsCareer(g) ? undefined : nextMission50(g);
   const missing = mission && mission50Status(g, mission.id) === 'locked' ? journeyLevels[mission.id - 1] - g.xp : 0;
   const title = mission ? 'Nhiệm vụ ' + mission.id + ' · ' + mission.title : 'Đã xong ' + count + ' nhiệm vụ';
   const task = !mission ? count === 50 ? 'Xem bưu thiếp của bà Lâm' : 'Chọn nghề của bạn'
     : missing > 0 ? 'Cần thêm ' + missing.toLocaleString('vi-VN') + ' XP · Xem việc hôm nay' : missionHint(g, mission);
+  const zhTask = !mission ? count === 50 ? '看林奶奶的明信片' : '选择职业'
+    : missing > 0 ? '还差 ' + missing + ' XP · 看今日任务' : nextAction(g, mission);
+  const zhTitle = mission ? '任务 ' + mission.id + ' · ' + journeyText(mission.title) : '已完成 ' + count + ' 个任务';
   return (
     <div className={s.tracker}>
       <button type="button" onClick={go} aria-label={'Việc cần làm: ' + task}>
         <Icon name="star" size={18} />
-        <span aria-live="polite"><small>{title}</small><b>{task}</b></span>
+        <span aria-live="polite"><small>{short(zhTitle,title)}</small><b>{t(zhTask,task,true)}</b></span>
       </button>
       {board && <button type="button" onClick={board} aria-label={'Mở Hành trình 50 nhiệm vụ, đã xong ' + count}>
-        <small>Hành trình</small><b>{count}/50</b>
+        <small>{short('旅程','Hành trình')}</small><b>{count}/50</b>
       </button>}
     </div>
   );
@@ -93,6 +109,7 @@ type Props = {
 };
 
 export function MissionTalk({ g, mission, spot, muted, say, send, close, travel, enter, story, onward }: Props) {
+  const {t, short, meaning} = useReading();
   const dialog = useRef<HTMLDialogElement>(null);
   const [prepaid] = useState(() => !!g.dodoMissions50?.paid?.includes(mission.id));
   const done = !!g.dodoMissions50?.completed.includes(mission.id);
@@ -145,19 +162,20 @@ export function MissionTalk({ g, mission, spot, muted, say, send, close, travel,
       <header>
         {caller ? <span className={s.phone} aria-hidden><Icon name="bell" size={22} /></span>
           : host && <i className={s.face} aria-hidden style={{ backgroundPosition: spritePosition(host.tile) }} />}
-        <h2>{caller ? <>Cuộc gọi đến · <span lang="zh-CN">来电</span></>
-          : host ? <>{host.name.vi} · <span lang="zh-CN">{host.name.text}</span></> : mission.title}</h2>
+        <h2>{caller ? t('来电','Cuộc gọi đến')
+          : host ? t(host.name.text,host.name.vi,true) : journeyText(mission.title)}</h2>
         <button type="button" onClick={close} aria-label="Đóng trò chuyện"><Icon name="x" size={20} /></button>
       </header>
+
       {done ? (
         <div className={s.done} role="status">
-          <strong>✓ {mission.title}</strong>
-          <p>{prepaid ? 'Phần thưởng này bạn đã nhận trước đó.' : <><b>+{mission.xp} XP</b> · <b>+¥{mission.yuan}</b></>} · Trong ví có {money(total(g.wallet))}.</p>
-          {news && <p>{news}</p>}
+          <strong>✓ {t(journeyText(mission.title),mission.title)}</strong>
+          <p>{prepaid ? short('奖励已领取','Phần thưởng này bạn đã nhận trước đó.') : <><b>+{mission.xp} XP</b> · <b>+¥{mission.yuan}</b></>} · {short('余额','Trong ví có')} {money(total(g.wallet))}.</p>
+          {news && <p>{t(journeyText(news),news)}</p>}
           <div className={s.row}>
-            <button type="button" onClick={close}>Dạo phố</button>
+            <button type="button" onClick={close}>{t('逛街','Dạo phố')}</button>
             <button type="button" className={s.main} data-game-submit autoFocus onClick={onward}>
-              {needsCareer(g) ? 'Chọn nghề của bạn' : ready ? 'Tiếp · ' + up.title : up ? 'Xem việc hôm nay' : 'Xem bưu thiếp'}
+              {needsCareer(g) ? t('选择职业','Chọn nghề của bạn') : ready ? t('继续 · '+journeyText(up.title),'Tiếp · '+up.title) : up ? t('今日任务','Xem việc hôm nay') : t('看明信片','Xem bưu thiếp')}
               <Icon name="arrow-right" size={17} />
             </button>
           </div>
@@ -168,21 +186,21 @@ export function MissionTalk({ g, mission, spot, muted, say, send, close, travel,
           {hello ? (
             <button type="button" className={s.line} data-game-repeat title="Nghe lại" onClick={() => say(hello)}>
               <Icon name="volume" size={20} />
-              <span><strong lang="zh-CN">{hello.text}</strong><small lang="zh-Latn">{hello.pinyin}</small><em>{hello.vi}</em></span>
+              <strong>{t(hello.text,hello.vi)}</strong>
             </button>
-          ) : <p className={s.task}>{step.task}</p>}
-          {reason && <p className={s.reason}>{reason}</p>}
+          ) : <p className={s.task}>{t(journeyText(step.task),step.task)}</p>}
+          {reason && <p className={s.reason}>{meaning ? reason : step.condition === 'farmWork' ? journeyText(mission.summary) : '完成这一步后再继续。'}</p>}
           <div className={s.row}>
             {reason && step.condition === 'chapter' ? (
-              <button type="button" className={s.main} data-game-submit onClick={story}>Mở Câu chuyện <Icon name="arrow-right" size={17} /></button>
+              <button type="button" className={s.main} data-game-submit onClick={story}>{t('读故事','Mở Câu chuyện')} <Icon name="arrow-right" size={17} /></button>
             ) : inside ? (
-              <button type="button" className={s.main} data-game-submit onClick={enter}>{enterLabel(step, step.at ?? mission.at)} <Icon name="arrow-right" size={17} /></button>
+              <button type="button" className={s.main} data-game-submit onClick={enter}>{t(step.condition === 'farmWork' && step.at === 'market' ? '去卖农产品' : '进入'+location(step.at ?? mission.at).name.text,enterLabel(step, step.at ?? mission.at))} <Icon name="arrow-right" size={17} /></button>
             ) : reason ? (
-              <button type="button" className={s.main} data-game-submit onClick={close}>Đã hiểu</button>
+              <button type="button" className={s.main} data-game-submit onClick={close}>{t('知道了','Đã hiểu')}</button>
             ) : confirm && (
               <button type="button" className={s.main} data-game-submit onClick={() => send(confirm)}>
-                {greeting ? 'Đi tới ' + placeLabel(after?.at ?? mission.at)
-                  : step.condition === 'letter' ? 'Trao hộp bánh và nhận thư' : 'Ghi vào sổ hành trình'}
+                {greeting ? t('去'+location(after?.at ?? mission.at).name.text,'Đi tới '+placeLabel(after?.at ?? mission.at))
+                  : step.condition === 'letter' ? t('送蛋糕，取信','Trao hộp bánh và nhận thư') : t('记入日记','Ghi vào sổ hành trình')}
                 <Icon name="arrow-right" size={17} />
               </button>
             )}

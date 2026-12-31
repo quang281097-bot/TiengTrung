@@ -7,6 +7,22 @@ import { locals, localSite } from './seasons';
 type Layout=ReturnType<typeof useCityLayout>;
 type Walker={point:Point; path:Point[]; wait:number; side:number; site:string};
 
+// Rotate the fixed spots across both sides of town. Keep clear of the
+// walkers' scheduled doors without changing the crowd on every animation tick.
+export function streetResidents(g: Game, layout: Layout) {
+  const visible = new Set(locals.map(person => person.id));
+  const doors = locals.map((_, i) => layout.sites[localSite(g, i)]);
+  const fixed = Object.entries(layout.residents)
+    .filter(([key]) => !visible.has(key))
+    .sort(([, a], [, b]) => a.x - b.x);
+  fixed.forEach(([key, pt], index) => {
+    if (index % 3 !== (g.day - 1) % 3) return;
+    if (doors.some(door => door && Math.hypot(pt.x - door.doorX, pt.y - door.doorY) < 96)) return;
+    visible.add(key);
+  });
+  return visible;
+}
+
 // Move along the same pavement graph as the player, including custom city maps.
 // The hit box and the sprite always use the same coordinate. Freeze a pinned
 // resident during an approach so they cannot walk out of a conversation.

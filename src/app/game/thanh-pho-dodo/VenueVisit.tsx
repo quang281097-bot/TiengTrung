@@ -26,7 +26,10 @@ type Props = {
   point?: Point;
 };
 
+import { useReading } from './Reading';
+
 export function VenueVisit({ g, id, name, say, answer, buyFood, close, next, story }: Props) {
+  const {pinyin,meaning,t}=useReading();
   const dialog = useRef<HTMLDialogElement>(null);
   const item = useMemo(() => lesson(id, g.day), [id, g.day]);
   const choices = shuffled(item.choices, g.day + (g.today.errors[item.answer] || 0));
@@ -45,7 +48,7 @@ export function VenueVisit({ g, id, name, say, answer, buyFood, close, next, sto
       </header>
       <section>
         <button type="button" className={s.title} onClick={() => say(name)}>
-          <b lang="zh-CN">{name.text}</b> {name.vi} <Icon name="volume" size={16} />
+          {t(name.text,name.vi)} <Icon name="volume" size={16} />
         </button>
         {id === 'pets' && hasCat(g) && <button type="button" className={s.line}
           disabled={spending(g) < packPrice} onClick={buyFood}>
@@ -55,9 +58,10 @@ export function VenueVisit({ g, id, name, say, answer, buyFood, close, next, sto
         <button type="button" data-game-repeat className={s.line} onClick={() => say(item.prompt)}>
           <Icon name="volume" size={20} />
           <strong lang="zh-CN">{item.prompt.text}</strong>
-          <span>{item.prompt.pinyin}</span>
+          {pinyin && <span lang="zh-Latn">{item.prompt.pinyin}</span>}
         </button>
-        <p role="status">{xp ? item.prompt.vi : 'Chọn nghĩa đúng cho câu trên.'}</p>
+        {meaning && <p lang="vi">{item.prompt.vi}</p>}
+        {!xp && <p role="status">Chọn nghĩa đúng cho câu trên.</p>}
         <div className={s.answers}>
           {choices.map(c => (
             <button key={c.text} type="button" data-choice={!xp || undefined} data-right={!!xp && c.text === item.answer}

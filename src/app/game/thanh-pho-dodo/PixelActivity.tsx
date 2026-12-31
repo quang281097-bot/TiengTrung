@@ -1,4 +1,7 @@
 import type { CSSProperties } from 'react';
+import { useReading } from './Reading';
+import { farmCare } from './farm';
+import { foodLeft } from './petCare';
 import { tradeOf } from './professions';
 import Icon from '../../../components/ui/Icon';
 import { MusicControl } from '../MusicControl';
@@ -72,7 +75,7 @@ function PixelScene({ session, speak, winter, tet = false }: { winter: boolean; 
         ) : (
           <div className={s.hero} role="img" aria-label="Tiểu Tuyết"
             style={house ? { width: `calc(${homeSpriteSize} * var(--u))` } : undefined}>
-            <HeroSprite row={2} />
+            <HeroSprite game={g} row={2} />
           </div>
         )}
       </div>
@@ -98,34 +101,36 @@ function PixelScene({ session, speak, winter, tet = false }: { winter: boolean; 
 
 function Night({ g, wake, show, speak }: { g: Game; wake: () => void; show: Session['show']; speak: Speak }) {
   const d = g.today;
+  const {t,short}=useReading();
   const review = Object.keys(d.errors).length;
   return (
     <section className={s.night} aria-label="Tổng kết ngày">
-      <div className={s.day}>✦　Thành phố DoDo · Ngày {g.day}　✦</div>
+      <div className={s.day}>✦　{short('多多城 · 第'+g.day+'天','Thành phố DoDo · Ngày '+g.day)}　✦</div>
       <button type="button" className={s.greeting} onClick={() => speak(goodNight)} aria-label="Nghe lời chúc ngủ ngon">
         <span lang="zh-CN">晚安！</span><Icon name="volume" size={19} />
       </button>
-      <h1>Ngủ ngon, Tiểu Tuyết!</h1>
+      <h1>{t("晚安，小雪！","Ngủ ngon, Tiểu Tuyết!")}</h1>
       <dl>
-        <div><dt>Kinh nghiệm</dt><dd>{d.xp >= 0 && '+'}{d.xp} XP</dd></div>
-        <div><dt>Từ mới</dt><dd>{d.fresh}</dd></div>
-        <div><dt>Đúng lần đầu</dt><dd>{d.first}/{d.correct}</dd></div>
-        <div><dt>Trong ví</dt><dd>{money(total(g.wallet))}</dd></div>
+        <div><dt>{short("经验","Kinh nghiệm")}</dt><dd>{d.xp >= 0 && '+'}{d.xp} XP</dd></div>
+        <div><dt>{short("生词","Từ mới")}</dt><dd>{d.fresh}</dd></div>
+        <div><dt>{short("一次答对","Đúng lần đầu")}</dt><dd>{d.first}/{d.correct}</dd></div>
+        <div><dt>{short("钱包","Trong ví")}</dt><dd>{money(total(g.wallet))}</dd></div>
       </dl>
-      <p>Thu {money(d.plus)}　·　Chi {money(d.minus)}　·　Chuỗi đúng {d.best}</p>
-      {d.paid && <p>Đã phục vụ {d.service.completed} khách · Tip {money(d.service.tips)}</p>}
+      <p>{short('收入','Thu')} {money(d.plus)} · {short('支出','Chi')} {money(d.minus)} · {short('连对','Chuỗi đúng')} {d.best}</p>
+      {d.paid && <p>{short('接待','Đã phục vụ')} {d.service.completed} {short('位顾客 · 小费','khách · Tip')} {money(d.service.tips)}</p>}
       {d.incidents.map((line, i) => <p key={i}>{line}</p>)}
       {review > 0 && <button className={s.review} type="button" onClick={() => show('Sổ từ')}>
-        Ôn lại {review} từ đã nhầm
+        {t('复习'+review+'个错词','Ôn lại '+review+' từ đã nhầm')}
       </button>}
       <button className={s.wake} type="button" onClick={wake}>
-        <Icon name="clock" size={19} /> Thức dậy · Ngày {g.day + 1} <Icon name="arrow-right" size={18} />
+        <Icon name="clock" size={19} /> {t('起床 · 第'+(g.day+1)+'天','Thức dậy · Ngày '+(g.day+1))} <Icon name="arrow-right" size={18} />
       </button>
     </section>
   );
 }
 
 function Activities({ session, speak, close }: { session: Session; speak: Speak; close?: () => void }) {
+  const {t,short,meaning}=useReading();
   const { visible: g, view, setView, send } = session;
   const home = g.at === 'home', tea = g.at === 'tea';
   const menu = cityCommands(g);
@@ -137,9 +142,9 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
     return (
       <>
         <div className={s.heading}>
-          <h2>Tủ lạnh</h2>
+          <h2>{t('冰箱','Tủ lạnh')}</h2>
           <button type="button" onClick={() => setView('')}>
-            <Icon name="arrow-left" size={17} /> Về nhà
+            <Icon name="arrow-left" size={17} /> {short("回家","Về nhà")}
           </button>
         </div>
         <Fridge g={g} menu={menu} say={speak} send={send} />
@@ -150,6 +155,26 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
   const sub = view === 'shopping' || view === 'recipes' || view === 'fund';
   const title = view === 'shopping' ? 'Danh sách cần mua' : view === 'recipes' ? 'Lập danh sách'
     : view === 'fund' ? 'Gửi tiết kiệm' : close ? 'Quầy phục vụ' : home ? 'Việc ở nhà' : place(g.at).vi;
+  const titleZh = view==='shopping'?'购物清单':view==='recipes'?'列购物清单':view==='fund'?'存钱':close?'服务台':home?'家务':place(g.at).text;
+  const shift=schedule(g);
+  const urgent=farmCare(g).urgent;
+  const labels:Record<string,string>={
+    'city-breakfast':'吃早饭', 'wait-lunch':'等到午饭时间', simple:'在家吃午饭', rest:'休息', shop:'去购物',
+    'menu-lesson':'学习五种饮料', 'feed-cat':'喂猫', 'clean-litter':'换猫砂', 'change-shift':'换班',
+    shift:working ? g.today.service.completed===g.today.service.guests?'打开收银机':'继续接待客人':'上班',
+    sleep:urgent?'睡觉会损失作物或动物！':'睡觉', review:'复习生词', exam:'参加晋升考试', stand:'离座',
+    cook:dish?'做'+word(dish[1]).text:'做饭', 'plan:-1':'水果挑战', invite:'约小美见面', operate:'营业', restock:'补货十份',
+  };
+  function activity(cmd:ReturnType<typeof cityCommands>[number]){
+    const [name,price]=cmd.note?.split(' · ') ?? [];
+    const zh=labels[cmd.key] ?? (cmd.key.startsWith('plan:') && name==='购物'?'购物挑战 '+cmd.key.split(':').pop():name && /\p{Script=Han}/u.test(name)?name:cmd.label);
+    const note=cmd.key==='feed-cat'?'还剩'+foodLeft(g)+'份':cmd.key==='clean-litter'?'5分钟':cmd.key==='rest'?'30分钟':
+      cmd.key==='sleep'?(urgent?'农场还有'+urgent+'处需要照料':'今日总结'):cmd.key==='shift'?clock(shift.start)+' · '+g.today.service.completed+'/'+shift.guests:
+      cmd.key==='menu-lesson'?g.today.service.learned+'/5':price?.startsWith('¥')?price:'';
+    const disabled=cmd.disabled && (cmd.key==='feed-cat'?(g.today.catFed?'今天喂过了':'请购买猫粮'):cmd.key==='clean-litter'?'已经清理过了':
+      cmd.key==='cook'?(pending?'先把食材放进冰箱':'需要买食材'):cmd.disabled.startsWith('Cần bếp')?'需要厨艺 '+cmd.disabled.split(' ').pop():'暂不可用');
+    return <>{t(zh,cmd.label,true)}<small>{short(disabled || note,cmd.disabled || cmd.note || '')}</small></>;
+  }
   const actions = menu.filter(({ key }) => {
     if (view === 'recipes') return key.startsWith('plan:');
     if (sub) return false;
@@ -161,13 +186,13 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
   return (
     <>
       <div className={s.heading}>
-        <h2>{title}</h2>
+        <h2>{t(titleZh,title,true)}</h2>
         {!working && <button type="button" aria-label={sub ? 'Trở lại' : close ? 'Rời quầy' : home ? 'Đi lại trong nhà' : 'Ra phố'}
           onClick={() => close && !sub ? close() : setView(sub ? view === 'shopping' ? 'recipes' : home ? 'activities' : '' : home ? '' : 'map')}>
-          <Icon name="arrow-left" size={17} /> {sub ? 'Trở lại' : close ? 'Rời quầy' : home ? 'Về nhà' : 'Ra phố'}
+          <Icon name="arrow-left" size={17} /> {sub ? short('返回','Trở lại') : close ? short('离开柜台','Rời quầy') : home ? short('回家','Về nhà') : short('出门','Ra phố')}
         </button>}
       </div>
-      {g.at === 'cafe' && !sub && <b>{schedule(g).label}{g.today.paid ? ' · Đã tan ca' : ''}</b>}
+      {g.at === 'cafe' && !sub && <b>{short(clock(shift.start),shift.label)}{g.today.paid && short(' · 已下班',' · Đã tan ca')}</b>}
       {story?.id === 10 && g.at === 'store' && !sub && g.business.stage === 7 && <Keepsake g={g} id={10} />}
       {story && !sub && (!working || story.id === 6) && (story.quiz ? (
         <StoryQuiz key={story.quiz} g={g} quiz={story.quiz} send={send} say={speak} muted={session.muted} />
@@ -178,14 +203,14 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
       {home && !sub && <DayPlan g={g} />}
       {view === 'fund' ? <Transfer g={g} send={send} /> : view === 'recipes' ? (
         <>
-          <b>Tủ lạnh</b>
+          <b>{short("冰箱","Tủ lạnh")}</b>
           <Inventory items={g.fridge} say={speak} />
-          {pending > 0 && <button type="button" onClick={() => setView('fridge')}>Cất đồ trong túi đi chợ · {pending} loại</button>}
-          <small>Chọn thử thách hoặc món ăn. Giá chỉ tính nguyên liệu còn thiếu.</small>
+          {pending > 0 && <button type="button" onClick={() => setView('fridge')}>{short('收好购物袋里的食材','Cất đồ trong túi đi chợ')} · {pending}</button>}
+          <small>{short("选择挑战或菜品。只计算缺少的食材的价格。","Chọn thử thách hoặc món ăn. Giá chỉ tính nguyên liệu còn thiếu.")}</small>
         </>
       ) : (
         <>
-          {!sub && g.feedback && !g.feedback.startsWith('我到了') && <p role="status">{g.feedback}</p>}
+          {!sub && meaning && g.feedback && !g.feedback.startsWith('我到了') && <p role="status">{g.feedback}</p>}
           {working && <ShiftOrders g={g} send={send} say={speak} muted={session.muted} stopSpeech={session.stop} />}
           {g.at === 'cafe' && <ShiftReport g={g} />}
           {g.at === 'cafe' && g.today.lostXp > 0 && !g.today.paid && <small>Vào ca trễ · −{g.today.lostXp} XP</small>}
@@ -193,22 +218,22 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
           {tea && <TeaWelcome g={g} say={speak} open={() => setView('drinks')} />}
           {home && dish && (
             <details>
-              <summary>{word(dish[1]).vi} · Xem công thức</summary>
+              <summary>{t(word(dish[1]).text,word(dish[1]).vi)} · {short('查看食谱','Xem công thức')}</summary>
               <Inventory items={dish[2]} say={speak} />
-              <p>{dish[3].map(item => word(item).vi).join(' → ')}</p>
+              <p>{dish[3].map(item => short(word(item).text,word(item).vi)).join(' → ')}</p>
             </details>
           )}
           {home && hasList && (
             <>
-              <b>Cần mua · {money(cost(g.list, g))}</b>
+              <b>{short('购物清单','Cần mua')} · {money(cost(g.list, g))}</b>
               <ShoppingList g={g} say={speak} listen={!session.muted && !!g.dodoStudy && g.dodoStudy.mode !== 'read'} />
               <button type="button" className={s.primary} onClick={() => setView('shopping:market')}>
-                去超市 · Đi siêu thị <Icon name="arrow-right" size={18} />
+                {t('去超市','Đi siêu thị')} <Icon name="arrow-right" size={18} />
               </button>
             </>
           )}
-          {view === 'shopping' && !hasList && <p>Đã có đủ nguyên liệu để nấu.</p>}
-          {view === 'shopping' && <button type="button" onClick={() => setView('')}>Về nhà</button>}
+          {view === 'shopping' && !hasList && <p>{short("食材已经齐了。","Đã có đủ nguyên liệu để nấu.")}</p>}
+          {view === 'shopping' && <button type="button" onClick={() => setView('')}>{short("回家","Về nhà")}</button>}
         </>
       )}
       <div className={s.options}>
@@ -216,23 +241,23 @@ function Activities({ session, speak, close }: { session: Session; speak: Speak;
           <button type="button" onClick={() => {
             if (g.dodoMissions50?.active?.id === 3) send('dodo:m50:fridge:3');
             setView('fridge');
-          }}>Tủ lạnh
-            <small>{pending ? 'Cất đồ · ' + pending + ' loại' : 'Xem nguyên liệu'}</small>
+          }}>{t('冰箱','Tủ lạnh')}
+            <small>{pending ? short('存放食材 · '+pending+'种','Cất đồ · ' + pending + ' loại') : short('查看食材','Xem nguyên liệu')}</small>
           </button>
         )}
         {!sub && home && menu.some(cmd => cmd.key.startsWith('plan:')) && (
-          <button type="button" onClick={() => setView('recipes')}>Lập danh sách<small>Đi siêu thị</small></button>
+          <button type="button" onClick={() => setView('recipes')}>{t('列购物清单','Lập danh sách')}<small>{short('去超市','Đi siêu thị')}</small></button>
         )}
         {actions.map(cmd => (
           <button data-choice type="button" key={cmd.key} disabled={!!cmd.disabled} onClick={() => send(cmd.key)}>
             {cmd.note && <Product name={cmd.note.split(' · ')[0]} />}
-            {cmd.label}<small>{cmd.disabled || cmd.note}</small>
+            {activity(cmd)}
           </button>
         ))}
         {!sub && !working && !tradeOf(g) && level(g) >= 7 && (
-          <button type="button" onClick={() => setView('fund')}>Gửi tiết kiệm<small>Quỹ {money(g.fund)}</small></button>
+          <button type="button" onClick={() => setView('fund')}>{t('存钱','Gửi tiết kiệm')}<small>{short('存款','Quỹ')} {money(g.fund)}</small></button>
         )}
-        {!sub && home && <button type="button" onClick={() => setView('map')}>Ra phố<small>出门</small></button>}
+        {!sub && home && <button type="button" onClick={() => setView('map')}>{t('出门','Ra phố')}</button>}
       </div>
     </>
   );
@@ -265,12 +290,13 @@ export function PixelActivity({ session, speak, toggle, wake, winter, tet = fals
   session: Session; speak: Speak; toggle: () => void; wake: () => void;
 }) {
   const { visible: g, show, step, muted, back, warnings, view } = session;
+  const {short}=useReading();
   const hud = (
     <>
       <header className={s.hud}>
         <button type="button" onClick={back} aria-label="Về menu"><Icon name="menu" size={19} /></button>
         <button type="button" aria-label="Tạm dừng" onClick={() => show('Tạm dừng')}>
-          Ngày {g.day} · {clock(g.time)}
+          {short('第'+g.day+'天','Ngày '+g.day)} · {clock(g.time)}
         </button>
         <button type="button" aria-label="Hồ sơ" onClick={() => show('Hồ sơ')}>
           <Icon name="star" size={17} /><span>Lv.{level(g)}</span>
@@ -285,7 +311,7 @@ export function PixelActivity({ session, speak, toggle, wake, winter, tet = fals
         </button>
       </header>
       <div className={s.warnings}>{warnings}
-        {!g.report && g.at !== 'home' && g.time >= 1200 && <p className={shared.warning} role="status">Đã qua 20:00 · Về nhà nghỉ nhé!</p>}
+        {!g.report && g.at !== 'home' && g.time >= 1200 && <p className={shared.warning} role="status">{short("晚上八点了，回家休息吧！","Đã qua 20:00 · Về nhà nghỉ nhé!")}</p>}
       </div>
     </>
   );

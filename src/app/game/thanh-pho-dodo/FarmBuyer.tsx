@@ -17,7 +17,10 @@ type Props = {
 const icons: Partial<Record<Product,number>> = { eggs:19, fish:15, milk:36, mushroom:37, apple:20, orange:21 };
 for (const seed of seeds) icons[seed] = shop[seed].sprite;
 
+import { useReading } from './Reading';
+
 export function FarmBuyer({g, say, send, close, outside}: Props) {
+  const {pinyin,meaning}=useReading();
   const dialog = useRef<HTMLDialogElement>(null);
   const [sale, setSale] = useState<{rev:number; receipt:string}>();
   const barn = g.dodoWorld?.farm?.barn;
@@ -51,9 +54,9 @@ export function FarmBuyer({g, say, send, close, outside}: Props) {
         return <div className={s.row} key={item} role="group" aria-label={name.vi}>
           <i aria-hidden style={{backgroundPosition:-(icon%8)*48+'px '+(-48*Math.floor(icon/8))+'px'}}/>
           <div>
-            <b>{name.vi} × {count}{requested===item && ' ★'}</b>
+            <b>{meaning && name.vi} × {count}{requested===item && ' ★'}</b>
             <button type="button" className={s.word} onClick={()=>say(name)} aria-label={'Nghe '+name.text}>
-              <span lang="zh-CN">{name.text}</span> ♫
+              <span lang="zh-CN">{name.text}</span> {pinyin && name.pinyin} ♫
             </button>
           </div>
           <button type="button" onClick={()=>sell(item,1)}>Bán 1<br/>¥{price}</button>

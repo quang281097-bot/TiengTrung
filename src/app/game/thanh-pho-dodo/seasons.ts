@@ -4,6 +4,8 @@ import { debit, receive } from '../life/wallet';
 import { location, reached } from './cityLife';
 import { enterOnFoot } from '../life/travel';
 import { festivalPuzzle, festivalSolved } from './festival';
+import { challenge, dailyId, restoreMail, waiting, type Mail } from './letters';
+import { boutiqueAction, client, restoreBoutique, type Boutique } from './boutique';
 
 export const seasonNames=['Xuân','Hạ','Thu','Đông'];
 export const festivals=['Hội hoa xuân','Chợ cá mùa hè','Đêm đèn trăng','Lửa ấm mùa đông'];
@@ -40,6 +42,8 @@ export const fitsToday=(g:Game,minutes:number)=>g.time+minutes<=1439;
 
 // A fresh date only clears daily limits. The collection and contacts persist.
 export type Seasons={
+  boutique?:Boutique;
+  mail:Mail;
   day:number; shifts:number[]; experience:number[]; catches:number; bag:number[]; album:number[];
   decor:number[]; bike:boolean; gifts:number[]; story:number; finales:number[]; medals:number[];
   retries:number; review:number; assisted:boolean; message:string;
@@ -51,11 +55,19 @@ export function seasons(g:Game):Seasons {
   const raw=g.dodoSeasons;
   const today=raw?.day===g.day;
   const list=(data:unknown,n:number,max:number)=>Array.from({length:n},(_,i)=>fit(Array.isArray(data)?data[i]:0,max));
+  const finales=list(raw?.finales,stories.length,2);
+  const mail=restoreMail(raw?.mail,g.day,today);
+  // Legacy saves kept the most recent choice but no date. Start its wait on upgrade.
+  if(raw && raw.mail===undefined)finales.forEach((choice,i)=>{
+    if(choice)mail.opened[2*i+choice-1]=g.day;
+  });
   return {
+    mail,
+    ...(raw?.boutique?{boutique:restoreBoutique(raw.boutique,g.day)}:{}),
     day:g.day,shifts:list(today && raw?.shifts,3,3),experience:list(raw?.experience,3,g.day*3),
     catches:today?fit(raw?.catches,4):0,bag:list(raw?.bag,4,g.day*4),album:list(raw?.album,4,g.day*4),
     decor:list(raw?.decor,4,3),bike:raw?.bike===true && raw.decor?.[3]===1,
-    gifts:list(raw?.gifts,4,g.day),story:today?fit(raw?.story,4):0,finales:list(raw?.finales,stories.length,2),
+    gifts:list(raw?.gifts,4,g.day),story:today?fit(raw?.story,4):0,finales,
     medals:list(raw?.medals,4,g.day),retries:today?fit(raw?.retries,1000):0,review:fit(raw?.review,3),
     assisted:raw?.assisted!==false,
     message:today && typeof raw?.message==='string'?raw.message.slice(0,200):'',
@@ -154,6 +166,7 @@ export function seasonAction(g:Game,key:string) {
     const life=g.dodoLife??={runs:{},points:{},chats:{},owned:[],worn:[]};
     life.points[id]=(life.points[id]??0)+n;
   }
+  if(action==='boutique')return boutiqueAction(g,state,site,v,finish,bond);
   const job=jobIds.find(j=>j===site);
   if(action==='sleep' && site==='home' && v==='confirm'){
     if(g.at!=='home' && !enterOnFoot(g,'home'))return false;
@@ -163,6 +176,7 @@ export function seasonAction(g:Game,key:string) {
     return true;
   }
   if(action==='work' && job){
+    if(job==='fashion'&&client(g,state).exchange)return false;
     const order=ticket(g,job);
     if(order.round>=3 || !/^[0-3](,[0-3])+$/.test(v) || v.split(',').length!==order.target.length)return false;
     if(v!==order.target.join(',')){
@@ -197,6 +211,19 @@ export function seasonAction(g:Game,key:string) {
     bond(person.id,points);
     return finish(person.name+' nhận quà · +'+points+' thân thiết',10,20);
   }
+  if(action==='letter'){
+    if(!/^(0|[1-9]\d?)\.[0-2]$/.test(v) || !fitsToday(g,15))return false;
+    const [id,choice]=v.split('.').map(Number);
+    const daily=id===dailyId;
+    if(daily ? state.mail.dailyDone : !waiting(state.mail,g.day).includes(id))return false;
+    const task=challenge(g,id);
+    if(site!==task.at || choice!==task.answer)return false;
+    if(daily)state.mail.dailyDone=true;
+    else state.mail.completed[id]=g.day;
+    const points=daily?3:8;
+    bond(task.person,points);
+    return finish(word(task.title).vi+' · +'+points+' thân thiết',15,daily?20:45,daily?15:30);
+  }
   if(action==='case'){
     const event=incident(g);
     const step=state.story;
@@ -208,6 +235,8 @@ export function seasonAction(g:Game,key:string) {
     if(step!==2 || !['pay','help'].includes(v))return false;
     const help=v==='help';
     state.story=help?4:3;state.finales[event.index]=help?2:1;
+    const id=event.index*2+(help?1:0);
+    state.mail.opened[id] ||= g.day;
     bond(event.person,help?15:3);
     return finish(event.title+(help?' · +15 thân thiết':' · +3 thân thiết'),15,50,help?0:65);
   }
@@ -231,7 +260,7 @@ export function seasonAction(g:Game,key:string) {
   }
   if(action==='assist' && site==='home' && (v==='on'||v==='off') && state.assisted!==(v==='on')){
     state.assisted=v==='on';
-    return finish(state.assisted?'Bật hỗ trợ tiếng Việt':'Thử thách nghe tiếng Trung');
+    return finish(state.assisted?'Câu cá · Dễ':'Câu cá · Khó');
   }
   return false;
 }

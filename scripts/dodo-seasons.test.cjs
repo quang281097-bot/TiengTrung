@@ -16,6 +16,8 @@ const { calendar, fishing, incident, jobIds, localSite, locals, places, seasonKe
   stockNames, ticket } = require(root + 'seasons');
 const { retailShift } = require(root + 'missions50');
 const { festivalPuzzle, festivalSolved, lights } = require(root + 'festival');
+const { challenge, dailyId, due, errand, memory, sequels, waiting } = require(root + 'letters');
+const { ideas } = require(root + 'today');
 
 const reload = g => resumeCity(restore(JSON.stringify(g)));
 // Every accepted action must survive a save, and must not run twice.
@@ -43,6 +45,89 @@ function player(change = {}) {
 }
 const catchFish = p => p.run('catch', 'park', fishing(p.g).center);
 const yuan = g => total(g.wallet) / 10;
+
+test('All twelve choices lead to distinct persistent mail, memories and one payout after sleeping', () => {
+  const seen = new Set();
+  for(let day=1;day<=6;day++) for(const ending of ['pay','help']){
+    const p=player({day});
+    const event=incident(p.g);
+    const id=event.index*2+Number(ending==='help');
+    for(const [i,site] of event.sites.entries())p.run('case',site,i===2?ending:'look');
+    assert.equal(sequels[id].person,event.person);
+    assert.equal(p.g.dodoSeasons.mail.opened[id],day);
+    assert.ok(memory(p.g,event.person));
+    while(p.g.day<due(day,id)){
+      const task=challenge(p.g,id);
+      p.reject('letter',task.at,id+'.'+task.answer);
+      p.tomorrow();
+    }
+    assert.deepEqual(waiting(p.g.dodoSeasons.mail,p.g.day),[id]);
+    assert.ok(p.g.today.incidents.some(x=>x.includes('Hộp thư')));
+    assert.equal(memory(p.g,event.person),sequels[id].prompt);
+    if(p.g.day%7)assert.ok(ideas(p.g).some(x=>x.page==='letter-'+id));
+    p.tomorrow();
+    const task=challenge(p.g,id);
+    seen.add(task.title);
+    assert.ok(places[task.at]);
+    assert.equal(task.choices[task.answer],task.options[0]);
+    const value=id+'.'+task.answer;
+    p.reject('letter','home',value);
+    p.reject('letter',task.at,id+'.'+((task.answer+1)%3));
+    p.reject('letter',task.at,(id^1)+'.'+task.answer);
+    const before=p.g;
+    p.run('letter',task.at,value);
+    assert.equal(memory(p.g,event.person),task.reply);
+    assert.equal(p.g.xp,before.xp+45);
+    assert.equal(yuan(p.g),yuan(before)+30);
+    assert.equal(friendship(p.g,event.person).points,friendship(before,event.person).points+8);
+    p.reject('letter',task.at,value);
+    p.tomorrow();
+    assert.deepEqual(waiting(p.g.dodoSeasons.mail,p.g.day),[]);
+    assert.equal(memory(p.g,event.person),task.reply);
+  }
+  assert.equal(seen.size,12);
+});
+
+test('Daily requests rotate, stay fixed on reload and reject wrong, late and duplicate replies',()=>{
+  const p=player();
+  const titles=new Set();
+  for(let i=0;i<8;i++){
+    const task=challenge(p.g,dailyId);
+    titles.add(task.title);
+    assert.deepEqual(errand(reload(p.g)),errand(p.g));
+    assert.ok(task.prompt.includes(task.options[0].split('|')[0]));
+    assert.ok(places[task.at]);
+    const value=dailyId+'.'+task.answer;
+    p.reject('letter',task.at,'99.0');
+    p.reject('letter',task.at,dailyId+'.'+((task.answer+1)%3));
+    p.set({time:1425});
+    p.reject('letter',task.at,value);
+    p.set({time:800});
+    p.run('letter',task.at,value);
+    p.reject('letter',task.at,value);
+    assert.equal(p.g.dodoSeasons.mail.dailyDone,true);
+    p.tomorrow();
+    assert.equal(p.g.dodoSeasons.mail.dailyDone,false);
+  }
+  assert.equal(titles.size,8);
+});
+
+test('Pre-mail saves and malformed dates cannot create a completed sequel',()=>{
+  const g=startJourneyCity();
+  const old=seasons(g);
+  delete old.mail;
+  const legacy=reload({...g,dodoSeasons:{...old,finales:[2,1,0,0,0,0]}});
+  assert.deepEqual(legacy.dodoSeasons.mail.opened.slice(0,4),[0,g.day,g.day,0]);
+  assert.deepEqual(reload(legacy),legacy);
+  assert.deepEqual(legacy.wallet,g.wallet);
+  assert.equal(legacy.xp,g.xp);
+  for(const mail of [undefined,null,{opened:[-1,2,'x',1],completed:[1,2,1,1],dailyDone:'yes'}]){
+    const clean=reload({...g,dodoSeasons:{...old,mail}});
+    assert.deepEqual(reload(clean),clean);
+    assert.equal(clean.dodoSeasons.mail.completed.some(Boolean),false);
+    assert.equal(clean.dodoSeasons.mail.dailyDone,false);
+  }
+});
 
 test('The calendar covers four 28-day seasons, repeats yearly and holds a festival every week', () => {
   assert.deepEqual(calendar(1), { index: 0, name: 'Xuân', date: 1, yearDay: 1, festival: false });

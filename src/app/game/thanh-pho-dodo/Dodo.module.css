@@ -263,8 +263,9 @@ button.tracker.tracker {
 }
 .tabs small { width: 100%; font-size: 11px; }
 .board section { padding: 16px 18px; }
+.board .switcher { margin-top: 5px; }
 .board h3 { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 18px; }
-.board h3 span {
+.board h3 > span:not([lang]) {
   background: #fce1a1;
   border: 1px solid #d29036;
   color: #71411c;
@@ -345,7 +346,7 @@ button.tracker.tracker {
   .tabs { gap: 5px; padding: 9px 8px 0; }
   .board .tabs button { font-size: 12px; gap: 2px 3px; }
   .board h3 { font-size: 16px; }
-  .board h3 span { font-size: 12px; }
+  .board h3 > span:not([lang]) { font-size: 12px; }
   .board section { padding: 11px; }
   .board .list button { gap: 7px; }
 }

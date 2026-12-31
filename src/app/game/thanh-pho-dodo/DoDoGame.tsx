@@ -10,20 +10,26 @@ import { Drawer } from '../life/Panels';
 import { foyer, homeRooms } from '../life/homeMotion';
 import { useGameSession } from '../life/useGameSession';
 import shared from '../life/Campaign.module.css';
+import { ReadingProvider } from './Reading';
 import { CityMenu } from './CityMenu';
+import { AvatarPicker } from './AvatarPicker';
+import { firstPlay, validAvatar, type Avatar } from './avatar';
 import { NewCityMap } from './NewCityMap';
-import { cityCommands, restartCity } from './cityGame';
+import { cityCommands, restartCity, startAvatarTrial } from './cityGame';
 import { PixelActivity } from './PixelActivity';
 import { GameControls } from './GameControls';
 import s from './Pixel.module.css';
 
-export default function DoDoGame({ player, adminGame }: { player: string; adminGame?: Game }) {
+export default function DoDoGame(props: { player: string; adminGame?: Game }) {
+  return <ReadingProvider><GameSession {...props}/></ReadingProvider>;
+}
+
+function GameSession({player,adminGame}: {player:string; adminGame?:Game}) {
   const session = useGameSession(player);
   const [preview, setPreview] = useState(false);
-  // Keep the real session mounted, including any pending saves. The preview
-  // uses a separate hook instance and is discarded when the admin exits.
+  // Keep the real session mounted, including any pending saves.
   if (preview && adminGame && session.sync.status !== 'session') {
-    return <AdminRun initial={adminGame} exit={() => setPreview(false)} />;
+    return <PreviewRun initial={adminGame} exit={() => setPreview(false)} admin />;
   }
   const enable = adminGame && session.sync.status !== 'session' ? () => {
     session.stop();
@@ -32,16 +38,18 @@ export default function DoDoGame({ player, adminGame }: { player: string; adminG
   return <GameView session={session} toggleAdmin={enable} />;
 }
 
-function AdminRun({ initial, exit }: { initial: Game; exit: () => void }) {
+function PreviewRun({ initial, exit, admin = false }: { initial: Game; exit: () => void; admin?: boolean }) {
   const session = useGameSession({ preview: initial });
   const end = () => { session.stop(); exit(); };
-  return <GameView session={{ ...session, back: end }} toggleAdmin={end} adminActive />;
+  return <GameView session={{ ...session, back: end }} toggleAdmin={admin ? end : undefined}
+    adminActive={admin} trial={!admin} />;
 }
 
-function GameView({ session, toggleAdmin, adminActive = false }: {
+function GameView({ session, toggleAdmin, adminActive = false, trial = false }: {
   session: ReturnType<typeof useGameSession>;
   toggleAdmin?: () => void;
   adminActive?: boolean;
+  trial?: boolean;
 }) {
   const {
     g, visible, menu, panel, setPanel, view, setView, step, hidden, animation,
@@ -51,12 +59,35 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
   const [season, setSeason] = useState<'tet' | 'winter' | 'regular'>('regular');
   // Set for the session when the player picks free play in the menu.
   const [roam, setRoam] = useState(false);
+  const [fashionEntry,setFashionEntry]=useState(false);
+  const [picker, setPicker] = useState<{
+    game: Game; initial?: '' | 'map' | 'seasons'; fashion?: boolean; draft?: Avatar; preview?: Game;
+  }>();
   const invited=useRef(false);
   useEffect(()=>{
     if(invited.current || !menu || sync.status==='loading' || conflict)return;
     invited.current=true;
-    if(window.location.hash==='#bon-mua' && !g.report && !g.queue.length && !atCounter(g)){setRoam(true);open('seasons')}
+    const link = /^#thu-chibi(?:-(\d)-(\d))?$/.exec(window.location.hash);
+    if (link) {
+      const draft = { style: Number(link[1] ?? 0), shirt: Number(link[2] ?? 0) };
+      if (validAvatar(draft)) {
+        setPicker({ game: g, initial: firstPlay(g) ? 'map' : undefined, draft, preview: startAvatarTrial(g, draft) });
+        window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+        return;
+      }
+    }
+    const fashion=window.location.hash==='#tiem-quan-ao';
+    if((fashion||window.location.hash==='#bon-mua') && !g.report && !g.queue.length && !atCounter(g)){
+      if (firstPlay(g)) {
+        setPicker({ game: g, initial: 'seasons', fashion });
+        return;
+      }
+      setFashionEntry(fashion);
+      setRoam(true);
+      open('seasons');
+    }
   },[menu,sync.status,conflict,g,open]);
+  useEffect(()=>{if(view!=='seasons' || menu)setFashionEntry(false)},[view,menu]);
   useEffect(() => {
     try {
       const saved = localStorage.getItem('dodo:season');
@@ -86,6 +117,9 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
 
   if (conflict) return <div className={s.conflict}>{conflict}</div>;
   if (menu) {
+    if (picker?.preview) {
+      return <PreviewRun initial={picker.preview} exit={() => setPicker({ ...picker, preview: undefined })} />;
+    }
     return (
       <CityMenu
         winter={winter}
@@ -103,7 +137,26 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
           position.current = homeRooms.bedroom;
           restart(restartCity(g, crypto.getRandomValues(new Uint32Array(1))[0]), 'map');
         }}
-        play={(initial) => {
+        editAvatar={() => setPicker({ game: g })}
+        picker={picker?.game === g && <AvatarPicker game={g} draft={picker.draft} entering={picker.initial !== undefined}
+          tryOn={draft => {
+            stop();
+            setPicker({ ...picker, draft, preview: startAvatarTrial(g, draft) });
+          }}
+          cancel={() => setPicker(undefined)} confirm={avatar => {
+            setPicker(undefined);
+            if (picker.initial !== undefined) {
+              position.current = g.time < 420 ? homeRooms.bedroom : foyer;
+              setRoam(picker.initial === 'seasons');
+              setFashionEntry(!!picker.fashion);
+            }
+            session.applyAvatar(avatar, picker.initial);
+          }} />}
+        play={initial => {
+          if (firstPlay(g)) {
+            setPicker({ game: g, initial });
+            return;
+          }
           position.current = g.time < 420 ? homeRooms.bedroom : foyer;
           setRoam(initial === 'seasons');
           open(initial);
@@ -116,6 +169,7 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
     if (!step && !visible.report && !atCounter(visible) && (view === 'map' || view === 'seasons' || view === 'shopping:market')) {
       return (
         <NewCityMap
+          trial={trial}
           toggleAdmin={toggleAdmin}
           adminActive={adminActive}
           stopSpeech={stop}
@@ -129,6 +183,7 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
           key={'new-' + visible.at}
           initial={view === 'shopping:market' ? 'market' : undefined}
           seasonsOpen={view==='seasons'}
+          fashionEntry={fashionEntry}
           roam={roam}
           menu={back}
           toggle={toggle}
@@ -196,6 +251,9 @@ function GameView({ session, toggleAdmin, adminActive = false }: {
   return (
     <GameControls paused={paused || !!activeKey || !!animation}>
       {renderWorld()}
+      {trial && (view !== 'map' || step || visible.report || atCounter(visible)) && (
+        <button className={s.exitPreview} type="button" onClick={back}>Thoát chơi thử</button>
+      )}
       {adminActive && view !== 'map' && view !== 'shopping:market' && (
         <button className={s.exitPreview} type="button" onClick={toggleAdmin}>Thoát thử nghiệm admin</button>
       )}

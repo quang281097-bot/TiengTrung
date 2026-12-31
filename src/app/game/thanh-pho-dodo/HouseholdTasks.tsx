@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useReading } from './Reading';
 import { level, type Game } from '../life/model';
 import { shuffled } from '../life/recall';
 import { spending } from '../life/payment';
@@ -12,6 +13,7 @@ export function HouseholdTasks({ g, act, p, guide, say }: {
   g: Game; act: (action: string) => void; p: Point; guide: () => void; say: (term: Phrase) => void;
 }) {
   const [retry, setRetry] = useState('');
+  const {pinyin,short}=useReading();
   const atShop = reached('tech', p);
   return <>
     <div className={s.counter}><b>Sắm đồ gia dụng</b><small>Học từ → Kiểm tra → Đến tiệm</small></div>
@@ -21,12 +23,12 @@ export function HouseholdTasks({ g, act, p, guide, say }: {
       const locked = level(g) < item.level;
       const send = (action: string) => act('house:' + item.key + ':' + action);
       return <section className={s.notice} key={item.key}>
-        <b>{item.icon} {stage === 2 ? 'Chọn nghĩa đúng' : term.vi} · ¥{item.price}</b>
+        <b>{item.icon} {stage === 2 ? 'Chọn nghĩa đúng' : stage === 1 ? term.vi : short(term.text,term.vi)} · ¥{item.price}</b>
         {owned ? <p>✓ {term.text} · Đã giao về nhà</p>
           : locked ? <p>Mở ở cấp {item.level}</p>
           : !stage ? <>
             {retry === item.key && <p role="alert">Chưa đúng, hãy nghe lại rồi thử nhé.</p>}
-            <p><button type="button" onClick={() => say(term)}>🔊 {term.text} · {term.pinyin}</button>
+            <p><button type="button" onClick={() => say(term)}>🔊 {term.text}{pinyin && ' · '+term.pinyin}</button>
               <button type="button" onClick={() => send('0:study')}>Đã học · Kiểm tra</button></p>
           </> : stage < 3 ? <>
             <p aria-live="polite">{stage}/2 · {question}</p>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { playCity, resumeCity, startJourneyCity as startCity } from '../thanh-pho-dodo/cityGame';
 import { newShoppingOrder } from '../thanh-pho-dodo/fruitOrder';
+import { chooseAvatar, type Avatar } from '../thanh-pho-dodo/avatar';
 import type { Phrase } from '../gameWords';
 import { useGameSound } from '../useGameSound';
 import { clock, elapsedTime, limit, type Game } from './model';
@@ -235,6 +236,13 @@ export function useGameSession(source: string | { preview: Game }) {
     enter(g, initialView);
   }
 
+  function applyAvatar(avatar: Avatar, initialView?: string) {
+    if (!menu || !ready || sync.conflict || rev.current !== g.rev) return;
+    const next = chooseAvatar(g, avatar);
+    if (initialView !== undefined) enter(next, initialView);
+    if (next !== g) keep(next);
+  }
+
   function restart(next: Game, initialView: string) {
     if (!menu || !ready || sync.conflict || rev.current !== g.rev || next.rev !== g.rev + 1) return;
     lastOrder.current = '';
@@ -290,7 +298,7 @@ export function useGameSession(source: string | { preview: Game }) {
   return {
     g, visible, step, menu, sync,
     view, setView, animation, panel, setPanel, elapsed, hidden,
-    activeKey, line, muted, say, stop, toggleSound, open, restart, back, send, show,
+    activeKey, line, muted, say, stop, toggleSound, open, applyAvatar, restart, back, send, show,
     warnings, conflict, recall,
   };
 }

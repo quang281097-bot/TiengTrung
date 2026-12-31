@@ -16,6 +16,7 @@ import { locations } from './travel';
 import { restoreReading } from './pronunciation';
 import { sections } from './kitchen';
 import { atCounter, lunchTime } from './career';
+import { validAvatar } from '../thanh-pho-dodo/avatar';
 
 function entry(g: Game, s: Step, answer: string) {
   const key = s.word || (s.free ? answer : s.answer);
@@ -199,6 +200,7 @@ export function restore(raw: string): Game {
     !Object.values(g.wallet).every((n) => Number.isSafeInteger(n) && n >= 0)
   )
     throw Error('Bản lưu không hợp lệ');
+  if (!validAvatar(g.dodoAvatar)) delete g.dodoAvatar;
   const previous = g.today;
   g.today = { ...daily(), ...previous };
   if (typeof previous.lunch !== 'boolean') g.today.lunch = g.time >= lunchTime && !!(previous.cooking || previous.meal);

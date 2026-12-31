@@ -34,7 +34,10 @@ const catalog = cafeMenu.map(([phrase, price, tile, group], index) => {
   return { item, price, tile, group, key: 'order:' + index, terms: normalize(phrase + '|' + item.pinyin) };
 });
 
+import { useReading } from './Reading';
+
 function CafeMenu({ session, speak }: Props) {
+  const {pinyin,meaning}=useReading();
   const { visible: g, send, setView } = session;
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('');
@@ -76,7 +79,8 @@ function CafeMenu({ session, speak }: Props) {
               >
                 <CafeSprite index={tile + 8} />
                 <b lang="zh-CN">{item.text}</b>
-                <span>{item.vi}</span>
+                {pinyin && <span lang="zh-Latn">{item.pinyin}</span>}
+                {meaning && <span lang="vi">{item.vi}</span>}
                 <small>{order.disabled || money(price)}</small>
               </button>
               <button
@@ -240,7 +244,7 @@ export function Cafe({
               aria-label="Tiểu Tuyết"
               style={position(p)}
             >
-              <HeroSprite row={row} walking={walking} left={flip} />
+              <HeroSprite game={g} row={row} walking={walking} left={flip} />
             </div>
           )}
           <button

@@ -1486,7 +1486,7 @@ test('Christmas mode switches all city tiles and snowfall without moving residen
     for (const winter of [true, false]) {
       const html = render(City, { g, winter, pin: 'story', muted: true, paused: false });
       const menu = render(CityMenu, { game: g, winter, sync: { status: 'guest' } });
-      assert(menu.includes('href="/"') && menu.includes('Trang chủ'));
+      assert(menu.includes('href="/"') && menu.includes('首页'));
       assert(!menu.includes('Chọn game'));
       for (const tile of [...districts, garden]) {
         assert(html.includes(winter ? tile.winter : tile.image));
@@ -1802,15 +1802,15 @@ test('The phone announces unlocked errands, the missing cat and the vocabulary s
     const g = pixel.startJourneyCity();
     const bell = () => render(PhoneButton,{g, winter:false, atScene:false});
     const inbox = (initial = '', at = 'home') => render(Phone,{g,initial,winter:false,p:location(at).point});
-    assert.match(bell(),/Chiếc áo đi phỏng vấn/);
-    assert.doesNotMatch(bell(),/Mèo con mất tích/);
-    assert.match(inbox(),/Chiếc áo đi phỏng vấn/);
+    assert.match(bell(),/面试穿的衣服/);
+    assert.doesNotMatch(bell(),/小猫不见了/);
+    assert.match(inbox(),/面试穿的衣服/);
     g.day = 2;
-    assert.match(bell(),/Mèo con mất tích/);
-    assert.match(inbox(),/Ngày 2 · Cấp 1/);
+    assert.match(bell(),/小猫不见了/);
+    assert.match(inbox(),/第2天 · Lv\.1/);
     g.dodoMissions50.completed = [1,2,3,4];
     g.xp = 460;
-    assert.match(bell(),/2 món cần học/);
+    assert.match(bell(),/2件物品待购买/);
     assert.match(inbox('#room'),/电饭锅/);
     g.dodoLife.houseWords = { riceCooker: 3 };
     assert.match(inbox('#room'),/Đến cửa hàng điện tử/);
@@ -1967,7 +1967,10 @@ test('five untimed words gate clock-in and progress travels from home to the cou
     const { Interaction } = require(root + '../thanh-pho-dodo/Interaction');
     const html = render(Interaction, { session: { visible: g, step: g.queue[0] } });
     for (const term of g.queue[0].choices) {
-      for (const value of [term.text, term.vi, term.pinyin]) assert(html.includes(value),value);
+      assert(html.includes(term.text),term.text);
+      assert(!html.includes(term.vi),term.vi);
+      assert(!html.includes(term.pinyin),term.pinyin);
+      assert.doesNotMatch(html,/Pinyin<\/button>|Nghĩa<\/button>/);
     }
   });
   const item = g.queue[0];
@@ -2052,7 +2055,7 @@ test('demanding customers require a reply before ordering, without translation l
       const visible = { ...g, attempt: { ...g.attempt, misses: 2, hint: true }, dodoStudy: { mode: 'listen' } };
       const html = render(Interaction, { session: { visible, step, elapsed: 1 } });
       for (const c of [step.prompt, ...step.choices]) {
-        assert(html.includes(c.text) && html.includes(c.pinyin));
+        assert(html.includes(c.text) && !html.includes(c.pinyin));
         assert(!html.includes(c.vi), c.vi);
       }
     });
@@ -2274,11 +2277,11 @@ test('Schedule and phone show weekend, lunch and evening reminders at the right 
     const { Phone } = require(root + '../thanh-pho-dodo/Phone');
     const g = cityAtLevel(4);
     g.today.shift = 780;
-    assert.match(render(DayPlan,{g}),/Ăn trưa từ 11:30/);
-    assert.match(render(DayPlan,{g:{...g,day:6}}),/Nghỉ cuối tuần/);
+    assert.match(render(DayPlan,{g}),/十一点半开始吃午饭/);
+    assert.match(render(DayPlan,{g:{...g,day:6}}),/休息日/);
     const show = time => render(Phone,{g:{...g,time},initial:'',winter:false,p:{x:0,y:0}});
-    assert(!show(1199).includes('Tìm đường về nhà'));
-    assert(show(1200).includes('Tìm đường về nhà'));
+    assert(!show(1199).includes('找路回家'));
+    assert(show(1200).includes('找路回家'));
   });
 });
 

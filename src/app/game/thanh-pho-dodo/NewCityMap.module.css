@@ -205,33 +205,40 @@
   color: #78350f;
 }
 
-.waypointPin {
-  position: absolute;
-  z-index: 4;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2.5px solid #fffef5;
-  background: #f59e0b;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.55);
-  pointer-events: none;
-  animation: pulsePin 1.1s ease-in-out infinite;
+.routePreview {
+  position: fixed;
+  z-index: 19;
+  right: max(14px,env(safe-area-inset-right));
+  bottom: calc(136px + env(safe-area-inset-bottom));
+  width: clamp(104px,15vw,166px);
+  aspect-ratio: 1512 / 1344;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #fff3d4;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px #603922,0 3px 7px #2c170964;
+  background: #25432b;
+  cursor: pointer;
 }
-
-@keyframes pulsePin {
-  50% {
-    transform: translate(-50%, -50%) scale(1.25);
-  }
+.routePreview:focus-visible {outline: 3px solid white;outline-offset: 3px}
+@media (max-width: 620px) {
+  .routePreview {bottom:calc(166px + env(safe-area-inset-bottom));width:clamp(88px,26vw,114px)}
 }
-
-.guidePath {
+@media (max-height: 560px) {
+  .routePreview {width:88px;bottom:max(18px,env(safe-area-inset-bottom));right:calc(68px + env(safe-area-inset-right))}
+}
+.mapRoute {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  fill: none;
   pointer-events: none;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
+.mapRoute polyline,.mapRoute circle {vector-effect:non-scaling-stroke}
 
 .hero {
   position: absolute;
@@ -316,13 +323,21 @@
   padding: 4px 11px 4px 6px;
 }
 
-.profile i {
+.profile > i, .portrait {
   width: 34px;
   height: 34px;
   border-radius: 9px;
   background: #efd594 url('/game/nhat-tuyet-street.webp') 37% 77% / 700% auto no-repeat;
   border: 1px solid #ae8255;
   image-rendering: pixelated;
+}
+.portrait {
+  overflow: hidden;
+  background-image: none;
+}
+.portrait > svg {
+  scale: 2.25;
+  transform-origin: 50% 7%;
 }
 
 .profile div,
@@ -390,19 +405,6 @@
   transform: translateX(-50%);
   z-index: 22;
   max-width: min(520px, calc(100vw - 32px));
-}
-
-.toast .pinLabel {
-  width: max-content;
-  max-width: min(360px, calc(100vw - 36px));
-  justify-content: center;
-  padding: 7px 10px;
-  font-size: 12px;
-  min-height: 38px;
-}
-@media (max-width: 620px) {
-  .toast:has(.pinLabel) { bottom: calc(146px + env(safe-area-inset-bottom)); }
-  .toast[data-farm-route="true"] { left: max(102px, calc(50% - 44px)); }
 }
 
 .speechRow {
@@ -844,7 +846,7 @@
   gap: 7px;
 }
 
-.selectedBtns button {
+.selectedBtns button, .mapSide > .goBtn {
   padding: 7px 11px;
   border-radius: 10px;
   border: 2px solid #6b4125;
@@ -859,6 +861,7 @@
   opacity: 0.55;
   cursor: not-allowed;
 }
+.mapSide > .goBtn {min-height:42px;font-size:14px}
 
 .goBtn {
   background: #185842 !important;
@@ -995,7 +998,7 @@
   .hud .tools { display:flex; gap:5px; padding:0; }
   .tools .iconBtn { padding:4px 6px; min-height:38px; }
   .hud > * { font-size:12px; }
-  .hud .profile i { display:none; }
+  .hud .profile > i, .hud .profile > .portrait { display:none; }
 }
 @media (max-width:740px), (max-height:540px) {
   .hud { top:max(4px, env(safe-area-inset-top)); left:5px; right:5px; }
@@ -1083,6 +1086,6 @@
   .toast { bottom: calc(146px + env(safe-area-inset-bottom)); width: max-content; }
   .stage[data-novice='true'] .hud { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   .stage[data-novice='true'] .hud > :first-child { flex: 1 1 100%; }
-  .stage[data-novice='true'] .side { top: calc(66px + env(safe-area-inset-top)); }
+  .stage[data-novice='true'] .side { top: calc(84px + env(safe-area-inset-top)); }
   .stage[data-novice='true'] .actions { left: 142px; right: 12px; width: auto; max-width: none; transform: none; }
 }

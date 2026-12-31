@@ -90,3 +90,11 @@
 @keyframes cast{from{left:0}to{left:100%}}
 @media(max-width:390px){.panel section{padding:12px 10px}.grid button{gap:3px;font-size:12px}.grid .item{width:32px;height:32px}.panel nav{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){.pond .item{animation:none}}
+@media(max-width:420px){
+ .panel header{padding:8px;gap:6px}
+ .panel header h2{font-size:16px}
+ .panel header small{letter-spacing:0;font-size:11px}
+ .panel .emblem{display:none}
+ .panel section{gap:8px}
+ .panel .request{padding:8px;margin:0}
+}

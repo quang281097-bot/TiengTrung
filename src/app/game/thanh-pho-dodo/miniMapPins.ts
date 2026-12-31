@@ -1,14 +1,25 @@
-type Pin = { x: number; y: number; width: number; height: number };
+export type Pin = { x: number; y: number; width: number; height: number };
 
-// Coordinates are centers in CSS pixels. Only the diagram moves labels,
-// never the storefronts or the walking targets in the city.
-export function arrangePins(pins: Pin[], width: number, height: number) {
-  const placed: Pin[] = [];
+// Sprite coordinates are at the feet. Leave space above for the diamond
+// or quest star, and on either side for movement within a 16 px grid cell.
+export function actorBounds(x: number, y: number, kind: 'hero' | 'resident' | 'dodo'): Pin {
+  const width = kind === 'hero' ? 56 : kind === 'resident' ? 38 : 80;
+  const top = kind === 'hero' ? 64 : kind === 'resident' ? 54 : 72;
+  return { x, y: y + (8 - top) / 2, width: width + 16, height: top + 8 + 16 };
+}
+
+// Only labels move. The obstacles, doors and walking targets stay in place.
+export function arrangePins(pins: Pin[], width: number, height: number, obstacles: Pin[] = []) {
+  const placed = [...obstacles];
   const gap = 3;
   for (const pin of pins) {
     const w = pin.width / 2, h = pin.height / 2;
     const x = Math.max(w, Math.min(width - w, pin.x));
     const y = Math.max(h, Math.min(height - h, pin.y));
+    if (!placed.some(p => Math.abs(x - p.x) < w + p.width / 2 + gap && Math.abs(y - p.y) < h + p.height / 2 + gap)) {
+      placed.push({ ...pin, x, y });
+      continue;
+    }
     // On a wide city map a whole column can fill up on a phone. Search the
     // edges of nearby labels in both directions, keeping the closest free spot.
     const rows = [y, ...placed.flatMap(p => [p.y - p.height / 2 - h - gap, p.y + p.height / 2 + h + gap])];
@@ -29,5 +40,5 @@ export function arrangePins(pins: Pin[], width: number, height: number) {
     }
     placed.push(best);
   }
-  return placed;
+  return placed.slice(obstacles.length);
 }

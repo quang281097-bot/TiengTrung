@@ -1,3 +1,4 @@
+import { useReading } from '../thanh-pho-dodo/Reading';
 import { useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
@@ -37,6 +38,7 @@ export function Row({ children }: { children: ReactNode }) {
   return <div className={css.row}>{children}</div>;
 }
 export function ShoppingList({ g, say, listen }: { g: Game; say: Props['say']; listen?: boolean }) {
+  const {t,short}=useReading();
   if (!g.marketTask) return <Inventory items={g.list} say={say} />;
   return (
     <div className={css.inventory}>
@@ -44,9 +46,8 @@ export function ShoppingList({ g, say, listen }: { g: Game; say: Props['say']; l
         const line = word(orderLine(key, n));
         return (
           <button type="button" key={key} onClick={() => say(line)}>
-            {listen ? <span>Nghe món {i + 1}</span> : <span>
-              <strong lang="zh-CN">{line.text}</strong>
-              <small>{line.pinyin}</small>
+            {listen ? <span>{short('听商品','Nghe món')} {i + 1}</span> : <span>
+              {t(line.text,line.vi)}
             </span>}
             <Icon name="volume" size={15} />
           </button>
@@ -56,21 +57,19 @@ export function ShoppingList({ g, say, listen }: { g: Game; say: Props['say']; l
   );
 }
 export function Inventory({ items, say }: { items: Counts; say: Props['say'] }) {
+  const {t,short}=useReading();
   const keys = Object.keys(items).filter((k) => items[k] > 0 && k !== 'needPaste');
   return (
     <div className={css.inventory}>
       {!keys.length
-        ? 'Trống'
+        ? short('空','Trống')
         : keys.map((k) => {
             const p = word(goods[k]?.name || k);
             return (
               <button type="button" key={k} onClick={() => say(p)}>
                 <Product name={k} />
                 <span>
-                  <strong lang="zh-CN">{k}</strong> × {items[k]}
-                  <small>
-                    {p.pinyin} · {p.vi}
-                  </small>
+                  {t(p.text,p.vi)} × {items[k]}
                 </span>
                 <Icon name="volume" size={15} />
               </button>
@@ -161,6 +160,8 @@ export function Incidents({ g }: { g: Game }) {
   );
 }
 export function Drawer({ g, panel, close, say, children, playerName = 'Tiểu Tuyết', muted }: { panel: Panel; children?: ReactNode; close: () => void; playerName?: string; muted?: boolean } & Omit<Props, 'send'>) {
+  const {t:read,short,meaning,pinyin}=useReading();
+  const panels:Record<string,string>={'Sổ từ':'生词本','Hành trang':'背包','Tạm dừng':'暂停','Hồ sơ':'个人资料','Khám phá':'探索'};
   const [filter, setFilter] = useState(g.report ? 'Cần ôn' : 'Tất cả');
   const b = g.business;
   const terms = Object.values(g.words)
@@ -186,7 +187,7 @@ export function Drawer({ g, panel, close, say, children, playerName = 'Tiểu Tu
         onClick={(e) => e.stopPropagation()}
       >
         <div className={css.heading}>
-          <h2>{panel}</h2>
+          <h2>{short(panels[panel]??panel,panel)}</h2>
           <button type="button" aria-label="Đóng" onClick={close} autoFocus>
             <Icon name="x" />
           </button>
@@ -195,13 +196,13 @@ export function Drawer({ g, panel, close, say, children, playerName = 'Tiểu Tu
         {panel === 'Sổ từ' && (
           <>
             <Row>
-              {['Tất cả', 'Mới', 'Đang học', 'Đã nhớ', 'Cần ôn'].map((k) => (
+              {['Tất cả', 'Mới', 'Đang học', 'Đã nhớ', 'Cần ôn'].map((k,i) => (
                 <button type="button" key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}>
-                  {k}
+                  {short(['全部','新词','学习中','已记住','待复习'][i],k)}
                 </button>
               ))}
             </Row>
-            {!terms.length && <p>Chưa có từ trong nhóm này.</p>}
+            {!terms.length && <p>{short("这组还没有生词。","Chưa có từ trong nhóm này.")}</p>}
             {terms.map((e) => (
               <article key={e.term.text} className={css.entry}>
                 <button type="button" onClick={() => say(e.term)}>
@@ -210,10 +211,10 @@ export function Drawer({ g, panel, close, say, children, playerName = 'Tiểu Tu
                   <Icon name="volume" />
                 </button>
                 <b>
-                  {e.term.pinyin} · {e.term.vi}
+                  {pinyin && e.term.pinyin}{meaning && ' · '+e.term.vi}
                 </b>
                 <button type="button" onClick={() => say(e.example)}>
-                  <span lang="zh-CN">{e.example.text}</span> {e.example.vi}
+                  {read(e.example.text,e.example.vi)}
                 </button>
                 <small>
                   {roomNames[e.room]} · {e.seen} lượt · {e.right} đúng · {e.wrong} sai · {e.hints} gợi ý ·{' '}

@@ -37,31 +37,8 @@
 }
 .counter::backdrop {background:#20150dc4}
 .counter details {margin:10px 0;font-size:14px;cursor:pointer}
-.ticket {display:grid;gap:5px}
-.ticket > div {
-  display:grid;
-  grid-template-columns:38px minmax(0,1fr) 34px 22px 34px;
-  align-items:center;
-  padding:6px;
-  background:#fffef8;
-  border:1px solid #d4ba8f;
-  border-radius:10px;
-  font-size:14px;
-  color:#422d23;
-}
-.ticket > div > span:first-child {display:grid;place-items:center;width:34px;height:36px;overflow:hidden}
-.ticket > div button {
-  background:#e2f4e6;
-  color:#195a44;
-  font-weight:800;
-  font-size:18px;
-  border:1px solid #72ac8c;
-  border-radius:9px;
-  min-height:36px;
-  cursor:pointer;
-}
+.ticket {display:grid;gap:10px;min-width:0}
 .ticket button:disabled {opacity:.45}
-.ticket output {text-align:center}
 .summary {
   padding: 12px 14px;
   border-radius: 14px;

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useReading } from '../thanh-pho-dodo/Reading';
 import Icon from '../../../components/ui/Icon';
 import type { Phrase } from '../gameWords';
 import { recallKey, recallText, recallTiles } from './recall';
@@ -25,6 +26,7 @@ export function RecallDialog({ back, ...props }: Props & { back: () => void }) {
 }
 
 export function RecallExercise({ line, say, submit, hint }: Props) {
+  const {pinyin,meaning}=useReading();
   const [round, setRound] = useState<ReturnType<typeof recallTiles>>();
   const [picked, setPicked] = useState<number[]>([]);
   const [missed, setMissed] = useState(false);
@@ -45,9 +47,9 @@ export function RecallExercise({ line, say, submit, hint }: Props) {
     <strong role="status">{round ? 'Ghép lại câu vừa học' : missed ? 'Chưa khớp. Xem lại thứ tự nhé!' : 'Chưa đúng. Ôn lại một chút nhé!'}</strong>
     <button data-game-repeat className={s.sound} type="button" onClick={() => say(line)} aria-label="Nghe lại câu tiếng Trung">
       <Icon name="volume" size={19} />
-      {round ? 'Nghe lại' : <span><b lang="zh-CN">{line.text}</b><small>{line.pinyin}</small></span>}
+      {round ? 'Nghe lại' : <span><b lang="zh-CN">{line.text}</b>{pinyin && <small lang="zh-Latn">{line.pinyin}</small>}</span>}
     </button>
-    {line.vi && <span>{line.vi}</span>}
+    {meaning && line.vi && <span lang="vi">{line.vi}</span>}
     {!round ? <>
       {hint && <span>{hint}</span>}
       <span>Ghi nhớ câu này rồi ghép lại để mở lượt trả lời mới.</span>
