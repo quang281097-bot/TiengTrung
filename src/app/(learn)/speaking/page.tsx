@@ -66,7 +66,7 @@ export default function SpeakingPage() {
           { label: 'Bảng Pinyin tiếng Trung đầy đủ', href: '/bang-pinyin-tieng-trung' },
           { label: 'Luyện nghe tiếng Trung', href: '/listening' },
           { label: 'Hội thoại giao tiếp theo tình huống', href: '/dialogues' },
-          { label: 'Game giao tiếp Thành phố DoDo', href: '/game/thanh-pho-dodo' },
+          { label: 'Game giao tiếp Thành phố DoDo', href: '/game' },
         ]}
       />
     </>

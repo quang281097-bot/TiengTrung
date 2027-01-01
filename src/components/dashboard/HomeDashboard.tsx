@@ -91,9 +91,9 @@ const ECOSYSTEM_HIGHLIGHTS = [
   },
   {
     title: 'Thành phố DoDo · Game nhập vai học tiếng Trung',
-    body: 'Khám phá 4 khu phố, gặp gỡ 43 cư dân, đi siêu thị, quán trà và hoàn thành 50 nhiệm vụ giao tiếp tiếng Trung trực tiếp trên trình duyệt.',
-    href: '/game/thanh-pho-dodo',
-    cta: 'Chơi Thành phố DoDo',
+    body: 'Khám phá khu phố Kênh Hoa, gặp gỡ cư dân, đi siêu thị, quán trà và hoàn thành 50 nhiệm vụ giao tiếp tiếng Trung trực tiếp trên trình duyệt.',
+    href: '/game',
+    cta: 'Chọn game & chơi ngay',
   },
   {
     title: 'Bảng Pinyin tiếng Trung có âm thanh trực tiếp',
@@ -138,7 +138,7 @@ export default async function HomeDashboard() {
             <p className="home-intro-description">
               Cùng {SITE_NAME} học trọn bộ <Link href="/lessons">68 bài giáo trình HSK 1 đến HSK 4</Link>, luyện{' '}
               <Link href="/hsk">79 đề thi thử HSK 1–5</Link>, tra <Link href="/vocabulary">từ điển 100.000+ từ</Link> và chơi{' '}
-              <Link href="/game/thanh-pho-dodo">game Thành phố DoDo</Link>.
+              <Link href="/game">game Thành phố DoDo</Link>.
             </p>
           </div>
           <Link href="/hoc-tieng-trung" className="home-catalog">

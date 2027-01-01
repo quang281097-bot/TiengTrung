@@ -334,12 +334,12 @@ export const publicPages: Record<string, PublicPageConfig> = {
     priority: 0.8,
     changeFrequency: 'monthly',
   },
-  '/game/thanh-pho-dodo': {
-    title: 'Thành phố DoDo (多多城) · Game Nhập Vai Học Tiếng Trung Online Miễn Phí',
+  '/game': {
+    title: 'Trung Tâm Game Học Tiếng Trung Online Miễn Phí · Thành phố DoDo',
     description:
-      'Chơi game học tiếng Trung Thành phố DoDo hoàn toàn miễn phí ngay trên trình duyệt: nhập vai Tiểu Tuyết khám phá 4 khu phố, trò chuyện với 43 cư dân, đi siêu thị, quán trà và hoàn thành 50 nhiệm vụ giao tiếp.',
+      'Chọn và chơi game học tiếng Trung online miễn phí cùng DoDo Tiếng Trung: khám phá Thành phố DoDo (多多城) với 50 nhiệm vụ giao tiếp đời sống trực tiếp trên trình duyệt.',
     image: OG_IMAGES.game,
-    imageAlt: 'Thành phố DoDo — Game nhập vai học tiếng Trung online miễn phí',
+    imageAlt: 'Trung tâm game học tiếng Trung — Thành phố DoDo',
     keywords: [
       'game học tiếng trung',
       'chơi game học tiếng trung',

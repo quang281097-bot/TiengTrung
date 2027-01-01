@@ -158,7 +158,7 @@ export default function BeginnerGuide() {
           <a href="#lo-trinh">Lộ trình 7 ngày</a>
           <Link href="/bang-pinyin-tieng-trung">Bảng Pinyin</Link>
           <Link href="/giao-trinh-hsk-1">Giáo trình HSK 1</Link>
-          <Link href="/game/thanh-pho-dodo">Game học tiếng Trung</Link>
+          <Link href="/game">Game học tiếng Trung</Link>
           <Link href="/vocabulary">Từ điển</Link>
           <Link href="/" className={styles.homePill}><Icon name="home" size={15} /> Trang chủ</Link>
         </nav>

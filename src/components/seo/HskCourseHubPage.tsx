@@ -173,7 +173,7 @@ export default function HskCourseHubPage({ data }: { data: SeoCourseHubData }) {
           <Link href="/hsk" className="seo-link-pill">35 Đề thi thử HSK 5 online</Link>
           <Link href="/vocabulary" className="seo-link-pill">Từ điển Trung – Việt 100.000+ từ</Link>
           <Link href="/listening" className="seo-link-pill">Luyện nghe qua video</Link>
-          <Link href="/game/thanh-pho-dodo" className="seo-link-pill">Game học tiếng Trung Thành phố DoDo</Link>
+          <Link href="/game" className="seo-link-pill">Game học tiếng Trung Thành phố DoDo</Link>
         </nav>
       </section>
 

@@ -114,7 +114,7 @@ export default function PinyinGuidePage() {
           <Link href="/giao-trinh-hsk-2" className="seo-link-pill">Giáo trình HSK 2 (15 bài)</Link>
           <Link href="/writing" className="seo-link-pill">Tập viết chữ Hán &amp; Phiếu A4</Link>
           <Link href="/vocabulary" className="seo-link-pill">Từ điển Trung – Việt</Link>
-          <Link href="/game/thanh-pho-dodo" className="seo-link-pill">Game Thành phố DoDo</Link>
+          <Link href="/game" className="seo-link-pill">Game Thành phố DoDo</Link>
         </nav>
       </section>
     </div>

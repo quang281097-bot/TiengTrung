@@ -24,7 +24,7 @@ export default function DialoguesPage() {
         heading="Luyện giao tiếp tiếng Trung qua hội thoại tình huống thực tế"
         lead="Các tình huống chào hỏi, gọi món, mua sắm, hỏi đường được gắn trực tiếp vào Giáo trình HSK 1–4 và trò chơi nhập vai Thành phố DoDo để bạn vừa đọc, vừa nghe, vừa phản xạ nói."
         links={[
-          { label: 'Chơi game giao tiếp Thành phố DoDo', href: '/game/thanh-pho-dodo' },
+          { label: 'Chơi game giao tiếp Thành phố DoDo', href: '/game' },
           { label: 'Giáo trình HSK 1 (15 bài)', href: '/giao-trinh-hsk-1' },
           { label: 'Giáo trình HSK 2 (15 bài)', href: '/giao-trinh-hsk-2' },
           { label: 'Luyện nói & phát âm', href: '/speaking' },

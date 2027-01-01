@@ -42,7 +42,7 @@ export const learner = {
 
 export const todayLabel = 'Thứ Hai, 23/11/2026';
 
-const gameNav: NavLink = { id: 'game', label: 'Game', href: '/game/thanh-pho-dodo', icon: 'gamepad' };
+const gameNav: NavLink = { id: 'game', label: 'Game', href: '/game', icon: 'gamepad' };
 
 export const primaryNav: NavLink[] = [
   { id: 'home', label: 'Trang chủ', href: '/', icon: 'home' },
@@ -118,7 +118,6 @@ export const adminNav: NavLink[] = [
   { id: 'admin-courses', label: 'Quản lý khóa học', href: '/admin/courses', icon: 'book' },
   { id: 'admin-listening', label: 'Phụ đề luyện nghe', href: '/admin/listening', icon: 'headphones' },
   { id: 'admin-support', label: 'Quản lý hỗ trợ', href: '/admin/support', icon: 'chat' },
-  { id: 'admin-game-map', label: 'Sửa bản đồ game', href: '/game/map-editor/pixel', icon: 'target' },
 ];
 
 /** Tên trang hiển thị trên breadcrumb của thanh trên cùng. */
@@ -127,7 +126,7 @@ export const pageTitles: Record<string, string> = {
   '/admin/courses': 'Quản lý khóa học',
   '/admin/listening': 'Phụ đề luyện nghe',
   '/admin/support': 'Quản lý hỗ trợ',
-  '/game/map-editor/pixel': 'Sửa bản đồ game',
+  '/game': 'Game',
   '/support': 'Chat và góp ý',
   '/': 'Trang chủ',
   '/dashboard': 'Trang chủ',
