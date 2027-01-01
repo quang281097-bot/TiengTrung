@@ -118,6 +118,7 @@ export const adminNav: NavLink[] = [
   { id: 'admin-courses', label: 'Quản lý khóa học', href: '/admin/courses', icon: 'book' },
   { id: 'admin-listening', label: 'Phụ đề luyện nghe', href: '/admin/listening', icon: 'headphones' },
   { id: 'admin-support', label: 'Quản lý hỗ trợ', href: '/admin/support', icon: 'chat' },
+  { id: 'admin-game-map', label: 'Sửa bản đồ game', href: '/game/map-editor/pixel', icon: 'target' },
 ];
 
 /** Tên trang hiển thị trên breadcrumb của thanh trên cùng. */
@@ -126,12 +127,18 @@ export const pageTitles: Record<string, string> = {
   '/admin/courses': 'Quản lý khóa học',
   '/admin/listening': 'Phụ đề luyện nghe',
   '/admin/support': 'Quản lý hỗ trợ',
+  '/game/map-editor/pixel': 'Sửa bản đồ game',
   '/support': 'Chat và góp ý',
   '/': 'Trang chủ',
   '/dashboard': 'Trang chủ',
   '/profile': 'Tài khoản',
   '/learn': 'Học ngay',
   '/lessons': 'Khoá học',
+  '/giao-trinh-hsk-1': 'Giáo trình HSK 1',
+  '/giao-trinh-hsk-2': 'Giáo trình HSK 2',
+  '/giao-trinh-hsk-3': 'Giáo trình HSK 3',
+  '/giao-trinh-hsk-4': 'Giáo trình HSK 4',
+  '/bang-pinyin-tieng-trung': 'Bảng Pinyin tiếng Trung',
   '/practice': 'Luyện đọc',
   '/practice/manage': 'Quản lý bài đọc',
   '/writing': 'Luyện chữ',

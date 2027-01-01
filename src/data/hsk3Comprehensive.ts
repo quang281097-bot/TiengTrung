@@ -1,7 +1,7 @@
 import type { SupportedHsk3LessonNumber } from './hsk3Types';
 import type { ComprehensiveLesson } from './comprehensiveTypes';
 
-export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveLesson> = {
+export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveLesson<3>> = {
   1: {
     startPage: 8,
     banks: [
@@ -28,21 +28,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [9, 246, 253, 186, 205], alt: 'Hai bạn gái đang xem ảnh',
+        page: 9, art: ['dialogue01-04', 1], alt: 'Hai bạn gái đang xem ảnh',
         text: 'A：照片上的这个人是你男朋友吗？\nB：不是，他是我同学。\nA：我_他是你男朋友。我好像_。\nB：你应该没见过。他今天来北京，下午我去机场_。',
         samples: [
           [['以为'], ['见过他', '在哪儿见过他', '见过他一次'], ['接他', '接他了', '接的他']],
         ],
       },
       {
-        crop: [9, 246, 506, 186, 159], alt: 'Hành khách hỏi nhân viên sân bay về hành lý',
+        page: 9, art: ['dialogue01-04', 2], alt: 'Hành khách hỏi nhân viên sân bay về hành lý',
         text: 'A：我的行李箱_，里面有很多重要的东西。\nB：你_问一问。\nA：请问，我的行李丢了，可以帮我找找吗？\nC：好的，给我看一下您的_。',
         samples: [
           [['丢了', '不见了', '找不到了'], ['应该去服务台', '去服务台', '到服务台去'], ['行李票', '护照']],
         ],
       },
       {
-        crop: [9, 246, 711, 186, 156], alt: 'Một nhóm khách đứng quay lưng ở sân bay',
+        page: 9, art: ['dialogue01-04', 3], alt: 'Một nhóm khách đứng quay lưng ở sân bay',
         text: 'A：_的那个人是小文吗？\nB：前面站着好几个人，你说的是哪个？\nA：那个_。\nB：不是，小文比她高，头发也_。',
         samples: [
           [['站在前面', '前面', '穿黑衣服'], ['穿黑衣服的', '短头发的', '头发短的', '穿着黑衣服的'], ['比她长', '比她的长', '长一些', '比她的长一些']],
@@ -76,21 +76,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [17, 247, 1216, 202, 163], alt: 'Hai người xem thực đơn tại bàn',
+        page: 17, art: ['dialogue01-04', 4], alt: 'Hai người xem thực đơn tại bàn',
         text: 'A：这是菜单，你看看，_就点什么。\nB：谢谢，您点吧，我_都可以。\nA：我发现有不少新菜，你想不想_？\nB：好，这些菜看起来很好吃。',
         samples: [
           [['想吃什么', '喜欢吃什么'], ['吃什么', '什么'], ['尝尝', '尝一下', '尝一尝']],
         ],
       },
       {
-        crop: [17, 247, 1434, 202, 157], alt: 'Nhân viên giao đồ ăn',
+        page: 17, art: ['dialogue01-04', 5], alt: 'Nhân viên giao đồ ăn',
         text: 'A：今天我有点儿累，不想做饭，点个_吧。\nB：好，我来点。_。\nA：我吃什么都可以。我们现在点，什么时候能送到？\nB：应该很快，我看看。_就能到。',
         samples: [
           [['外卖'], ['你想吃什么', '想吃什么', '你想吃点儿什么'], ['马上', '半个小时', '三十分钟', '一会儿']],
         ],
       },
       {
-        crop: [18, 172, 185, 200, 220], alt: 'Hai người cân nhắc chọn món',
+        page: 18, art: ['dialogue01-04', 6], alt: 'Hai người cân nhắc chọn món',
         text: 'A：你想喝什么_？\nB：我_没喝茶了，来一杯吧。你看看想吃什么？\nA：_上有这么多菜，我不知道点什么，还是你来吧。\nB：那就点第一个，小王说那个菜_。',
         samples: [
           [['饮料', '茶', '呢'], ['好久', '很久'], ['菜单'], ['很好吃', '不错', '特别好吃']],
@@ -124,21 +124,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [26, 173, 549, 338, 254], alt: 'Khu nhà ở có sân vườn',
+        page: 26, art: ['dialogue01-04', 7], alt: 'Khu nhà ở có sân vườn',
         text: 'A：这个_很新，买东西方便吗？\nB：_就有一个大超市。\nA：那真的_。我也喜欢这里的环境，每家都有一个小花园。\nB：是。后面的房子有两层，_再上去看看。',
         samples: [
           [['小区'], ['旁边', '小区旁边', '附近', '门口'], ['挺方便的', '很方便', '太方便了'], ['我们', '咱们', '我们一起']],
         ],
       },
       {
-        crop: [26, 173, 864, 338, 250], alt: 'Khách cầm thẻ ngân hàng trước máy tính',
+        page: 26, art: ['dialogue01-04', 8], alt: 'Khách cầm thẻ ngân hàng trước máy tính',
         text: 'A：你知道_？\nB：用护照就能办，你想在哪家银行办？\nA：北京银行不错，今天下午我_。\nB：我也听说_，咱们一起去吧。',
         samples: [
           [['怎么办信用卡', '办信用卡需要什么', '怎么办银行卡'], ['就去办', '去办', '想去办'], ['北京银行不错', '那家银行不错', '北京银行挺好的']],
         ],
       },
       {
-        crop: [26, 173, 1175, 338, 253], alt: 'Hai người sắp dọn đến nhà mới',
+        page: 26, art: ['dialogue01-04', 9], alt: 'Hai người sắp dọn đến nhà mới',
         text: 'A：你们已经_？\nB：还没有，我们_，也买了很多东西，每天都非常累。\nA：我们什么时候去你的新家看看？\nB：好啊，_就_，到时候来我家吃饭吧。',
         samples: [
           [['搬家了吗', '搬家了', '搬到新家了吗'], ['一直在打扫新家', '最近一直在打扫新家', '正在打扫新家'], ['下周', '明天', '下个月', '我们下周'], ['搬家', '搬家了', '可以了', '搬过去了']],
@@ -172,21 +172,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [36, 176, 1217, 261, 253], alt: 'Cô gái mệt mỏi bên bàn làm việc',
+        page: 36, art: ['dialogue01-04', 10], alt: 'Cô gái mệt mỏi bên bàn làm việc',
         text: 'A：这几个月累坏了，每天除了工作，_。\nB：_马上就要到了，你想去哪儿玩？\nA：我_，都听你的吧。\nB：好吧，我上网看看，咱们去哪儿休息休息。',
         samples: [
           [['还是工作', '就是睡觉', '还要学习'], ['假期', '周末', '暑假'], ['去哪儿都可以', '去哪儿都行', '没有什么特别想去的地方']],
         ],
       },
       {
-        crop: [37, 244, 208, 260, 255], alt: 'Hai người bạn kéo hành lý trò chuyện',
+        page: 37, art: ['dialogue01-04', 11], alt: 'Hai người bạn kéo hành lý trò chuyện',
         text: 'A：你觉得咱们去海边怎么样？找一个_，多住几天。\nB：每次旅游都去海边，能不能看看_？\nA：除了_，还_，但是要坐飞机去。\nB：这个主意好，我早就想去了。',
         samples: [
           [['宾馆', '好一点儿的宾馆', '特别的宾馆'], ['别的地方', '别的'], ['海边', '去海边'], ['可以去草原', '可以去看看草原', '有草原']],
         ],
       },
       {
-        crop: [37, 244, 510, 260, 305], alt: 'Căn phòng nhìn ra biển',
+        page: 37, art: ['dialogue01-04', 12], alt: 'Căn phòng nhìn ra biển',
         text: 'A：你们怎么这么晚才到宾馆？_，别的人都到了。\nB：我们的飞机_三个多小时。\nA：你们一定累坏了吧，来，看看房间喜欢不喜欢？\nB：太漂亮了，这个房间_。我觉得_。',
         samples: [
           [['除了你们', '除了你们以外'], ['晚点了', '晚了'], ['很特别', '真漂亮', '我很满意'], ['非常满意', '很满意', '这里很好']],
@@ -220,21 +220,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [45, 248, 1067, 285, 190], alt: 'Hai người cầm sách và trò chuyện',
+        page: 45, art: ['dialogue05-08', 1], alt: 'Hai người cầm sách và trò chuyện',
         text: 'A：我_一本书，是你买的吗？\nB：对，我昨天看了一个电影，特别好看，所以我_就上网买了这本书。\nA：你这么说，我也对_了。\nB：你一定会喜欢的。',
         samples: [
           [['收到', '收到了'], ['看完电影', '看完以后', '马上'], ['这本书感兴趣', '这本书很感兴趣']],
         ],
       },
       {
-        crop: [45, 249, 1305, 284, 254], alt: 'Những tấm ảnh đặt cạnh máy tính',
+        page: 45, art: ['dialogue05-08', 2], alt: 'Những tấm ảnh đặt cạnh máy tính',
         text: 'A：这些照片_好看得很。都是你照的吗？\nB：对，我喜欢_，但是经常没时间出去。\nA：你的水平很高啊，下次给我照几张。\nB：我今天也带着相机呢，咱们_。',
         samples: [
           [['照得', '拍得'], ['照相', '拍照', '照照片'], ['现在就照吧', '现在就照几张吧', '现在就拍吧']],
         ],
       },
       {
-        crop: [46, 172, 186, 284, 255], alt: 'Hai người nghỉ ngơi trên ghế sofa',
+        page: 46, art: ['dialogue05-08', 3], alt: 'Hai người nghỉ ngơi trên ghế sofa',
         text: 'A：假期_过得这么快，还有两天就要_了。\nB：是啊，我真想_都休息。\nA：邮箱（yóuxiāng）里_一封新邮件，我看看。\nB：别看了，现在是假期，不应该工作。',
         samples: [
           [['怎么', '总是'], ['结束', '上班'], ['每天', '天天'], ['又收到', '又有', '又收到了', '又来了', '收到']],
@@ -268,21 +268,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [54, 177, 844, 264, 209], alt: 'Đường đông xe vào giờ cao điểm',
+        page: 54, art: ['dialogue05-08', 4], alt: 'Đường đông xe vào giờ cao điểm',
         text: 'A：现在路上的车_，我觉得咱们可能会_。\nB：别急，现在八点半，还早呢。\nA：但是车站的人可能很多，我们需要_。\nB：我知道，_就到了。',
         samples: [
           [['太多了', '很多', '真多'], ['迟到', '晚点', '来不及'], ['早点儿到', '早点到', '排队买票'], ['马上', '很快', '一会儿']],
         ],
       },
       {
-        crop: [54, 177, 1112, 264, 254], alt: 'Kiểm tra hành lý trước khi đi',
+        page: 54, art: ['dialogue05-08', 5], alt: 'Kiểm tra hành lý trước khi đi',
         text: 'A：你再_，必须带在身上的是护照和手机。\nB：都在这个小包里。高铁上不_的东西我放在行李箱里了。\nA：_，咱们就走吧。\nB：行，我已经准备好了。',
         samples: [
           [['检查一下', '检查检查'], ['需要', '用'], ['要是准备好了', '如果准备好了', '准备好了']],
         ],
       },
       {
-        crop: [54, 177, 1426, 264, 162], alt: 'Hai người vẫy tay tạm biệt ở sân bay',
+        page: 54, art: ['dialogue05-08', 6], alt: 'Hai người vẫy tay tạm biệt ở sân bay',
         text: 'A：还有半个多小时，你_。\nB：真不想跟你们_。\nA：_，就给我们打电话。\nB：好的。谢谢你们送我，咱们下次见。',
         samples: [
           [['该走了', '该进去了', '该上飞机了'], ['分开', '分别'], ['到了以后', '一到北京', '到了那儿']],
@@ -316,21 +316,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [65, 250, 775, 300, 213], alt: 'Hai người so sánh màu giày',
+        page: 65, art: ['dialogue05-08', 7], alt: 'Hai người so sánh màu giày',
         text: 'A：你觉得哪双鞋_？\nB：都挺好看的，我也不知道怎么决定。\nA：我觉得那双白色的_。\nB：这几个颜色的鞋你都_着_。',
         samples: [
           [['更好看', '好看', '合适', '更合适'], ['更好看', '更合适', '挺好看的'], ['试'], ['穿穿', '穿一下', '穿一穿', '看看']],
         ],
       },
       {
-        crop: [65, 250, 1048, 300, 213], alt: 'Người mua chọn dưa hấu',
+        page: 65, art: ['dialogue05-08', 8], alt: 'Người mua chọn dưa hấu',
         text: 'A：这些西瓜看起来很新鲜，_？\nB：两块五一斤。今天的西瓜不但_，_。\nA：那我要两个大的，多少钱？\nB：_四十六块五毛。',
         samples: [
           [['多少钱一斤', '怎么卖', '一斤多少钱'], ['新鲜', '好吃', '便宜'], ['而且很甜', '而且很便宜', '还很甜', '而且很好吃'], ['一共', '总共']],
         ],
       },
       {
-        crop: [65, 250, 1321, 300, 213], alt: 'Hai người thử tivi điều khiển bằng giọng nói',
+        page: 65, art: ['dialogue05-08', 9], alt: 'Hai người thử tivi điều khiển bằng giọng nói',
         text: 'A：你站在这儿，试着_“小天小天，我要看电视”。\nB：小天小天，我要看电视。\nA：你看！你一_，它就_。\nB：是啊，方便_。买这个吧。',
         samples: [
           [['说', '说一声', '说一下'], ['说', '说话', '说完'], ['开机了', '开机', '打开了'], ['极了', '多了', '得很']],
@@ -364,21 +364,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [74, 177, 1181, 208, 209], alt: 'Ông đang nằm nghỉ trên giường bệnh',
+        page: 74, art: ['dialogue05-08', 10], alt: 'Ông đang nằm nghỉ trên giường bệnh',
         text: 'A：爷爷最近身体不太舒服，昨天晚上发低烧了，如果再_。\nB：别_，你爷爷身体很健康，不会有问题。\nA：他上次去医院已经_，我早就想让他再去检查一下。\nB：那这次让医生给你爷爷好好检查检查。',
         samples: [
           [['发烧就得去医院了', '不好就得去医院了', '发烧就去医院吧'], ['担心', '着急'], ['是很久以前的事了', '是一年前了', '是半年前了']],
         ],
       },
       {
-        crop: [74, 177, 1443, 208, 140], alt: 'Một ông cụ tập thể dục ngoài trời',
+        page: 74, art: ['dialogue05-08', 11], alt: 'Một ông cụ tập thể dục ngoài trời',
         text: 'A：您看起来真年轻，有什么_？\nB：我每天_都要锻炼一个小时。\nA：这个习惯太好了，我以后吃完早饭也出来运动。\nB：只锻炼几天没用，你要一直_。',
         samples: [
           [['好方法', '好的锻炼方法', '方法'], ['早上', '吃完早饭以后', '早饭以后'], ['锻炼', '坚持', '坚持锻炼']],
         ],
       },
       {
-        crop: [75, 248, 174, 208, 184], alt: 'Chân bó bột và đôi nạng',
+        page: 75, art: ['dialogue05-08', 12], alt: 'Chân bó bột và đôi nạng',
         text: 'A：医生说你_？我去医院接你。\nB：医生说明天。很多病人等着住院呢，不能再_。\nA：你要记住医生的话，_要多休息。\nB：放心吧，我会记住的。',
         samples: [
           [['什么时候出院', '什么时候能出院', '哪天出院'], ['住了', '住院了', '等了'], ['出院以后', '以后', '回家以后']],
@@ -412,21 +412,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [83, 246, 777, 208, 256], alt: 'Học sinh tập bóng rổ trong nhà',
+        page: 83, art: ['dialogue09-12', 1], alt: 'Học sinh tập bóng rổ trong nhà',
         text: 'A：今天你们去_吗？\nB：去。为了_，我们每天下课后都去球场练习。\nA：我觉得这次_，你们一定能得到好成绩。\nB：谢谢。虽然_不是最重要的，但是我们也要努力。',
         samples: [
           [['打篮球', '球场', '练习'], ['参加比赛', '参加篮球比赛', '得到好成绩'], ['比赛', '篮球比赛'], ['成绩', '得到好成绩']],
         ],
       },
       {
-        crop: [83, 246, 1092, 208, 163], alt: 'Một người tập chơi quần vợt',
+        page: 83, art: ['dialogue09-12', 2], alt: 'Một người tập chơi quần vợt',
         text: 'A：我看你每天都去打网球，你打得怎么样？\nB：我最近才开始学，打得不太好。\nA：_没关系，你的身体越_。\nB：你说得对，我运动只是为了_。',
         samples: [
           [['打得不好', '打得好不好', '打得怎么样'], ['来越好', '来越健康', '来越棒'], ['身体健康', '健康', '锻炼身体']],
         ],
       },
       {
-        crop: [83, 246, 1313, 208, 208], alt: 'Khán giả theo dõi bóng đá trên màn hình',
+        page: 83, art: ['dialogue09-12', 3], alt: 'Khán giả theo dõi bóng đá trên màn hình',
         text: 'A：为了_，我没吃饭就来了。没想到到现在一个球也没踢进去。\nB：可能受到_，每个运动员都很紧张。\nA：他们现在好好休息，一会儿一定会得分的。\nB：我不想看了，越_。',
         samples: [
           [['看比赛', '看足球比赛', '看球'], ['天气的影响', '观众的影响', '比赛的影响'], ['看越着急', '看越生气', '看越紧张']],
@@ -460,21 +460,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [93, 249, 1392, 191, 161], alt: 'Một học sinh đang học chữ Hán',
+        page: 93, art: ['dialogue09-12', 4], alt: 'Một học sinh đang học chữ Hán',
         text: 'A：你觉得汉字难写吗？\nB：_，除了我，同学们也觉得汉字不好写。\nA：我有一个好办法，我把_，有时间就看看。\nB：谢谢你把这个好办法_。',
         samples: [
           [['很难', '挺难的', '当然难', '难'], ['汉字写在本子上', '生词写在本子上', '汉字写在纸上'], ['告诉我', '告诉了我']],
         ],
       },
       {
-        crop: [94, 170, 190, 188, 162], alt: 'Thầy giáo trò chuyện với học sinh',
+        page: 94, art: ['dialogue09-12', 5], alt: 'Thầy giáo trò chuyện với học sinh',
         text: 'A：听说这次考试你的成绩_。\nB：对，这还要谢谢您的帮助。\nA：别客气。最重要的是_。\nB：在_下，我越来越喜欢历史课了。',
         samples: [
           [['提高了', '提高了很多', '很好', '不错'], ['你自己的努力', '你很努力', '你自己努力'], ['您的帮助', '您的帮助和影响', '老师的帮助']],
         ],
       },
       {
-        crop: [94, 170, 412, 188, 204], alt: 'Hai người cùng xem bài tập',
+        page: 94, art: ['dialogue09-12', 6], alt: 'Hai người cùng xem bài tập',
         text: 'A：昨天的外语作业_，我好几个题都不会写。\nB：你可以把_，我帮你看看。\nA：行，就是这几个题不会。\nB：这几个句子老师上课讲过，我把_，你先自己学一下。',
         samples: [
           [['太难了', '很难', '有点儿难'], ['作业给我', '作业拿过来', '不会的题给我看看'], ['笔记给你', '书给你', '我的笔记给你']],
@@ -508,21 +508,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [103, 244, 263, 201, 161], alt: 'Hai đồng nghiệp bàn cách giải quyết vấn đề',
+        page: 103, art: ['dialogue09-12', 7], alt: 'Hai đồng nghiệp bàn cách giải quyết vấn đề',
         text: 'A：已经好几天了，看来_。\nB：我有一个办法，不知道_。\nA：咱们试一试吧，做错事也是一种学习。\nB：对_来说，什么办法都比没办法好。',
         samples: [
           [['这个问题很难解决', '我们解决不了这个问题了', '没什么办法了'], ['行不行', '好不好', '能不能解决这个问题'], ['我', '我们']],
         ],
       },
       {
-        crop: [103, 245, 488, 199, 201], alt: 'Hai người thảo luận về công việc mới',
+        page: 103, art: ['dialogue09-12', 8], alt: 'Hai người thảo luận về công việc mới',
         text: 'A：这个工作机会挺好的，但是要一个人去上海，你_吗？\nB：不行，对_，家人比工作更重要。\nA：我也是。如果_，我也不愿意去。\nB：看来_。',
         samples: [
           [['愿意去', '愿意'], ['我来说', '我来讲'], ['要离开家人', '只有我一个人去', '要一个人去上海'], ['我们想得一样', '我们的想法一样', '家人更重要']],
         ],
       },
       {
-        crop: [103, 245, 750, 199, 210], alt: 'Nhân viên nghe điện thoại tại bàn làm việc',
+        page: 103, art: ['dialogue09-12', 9], alt: 'Nhân viên nghe điện thoại tại bàn làm việc',
         text: 'A：你看见小王和小李了吗？\nB：小王感冒了，他今天_；小李上个星期就_。\nA：那你来第一会议室吧，马上要_了。\nB：好的，我把这几封_。',
         samples: [
           [['请假了', '没来上班', '不能来'], ['离开公司了', '出差了', '离开了'], ['开会', '开始开会'], ['邮件发完就去', '邮件发了就来', '邮件发完就来']],
@@ -556,21 +556,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [112, 174, 270, 202, 195], alt: 'Hàng cây nghiêng trong gió mạnh',
+        page: 112, art: ['dialogue09-12', 10], alt: 'Hàng cây nghiêng trong gió mạnh',
         text: 'A：每次出门前我都会看一下天气，_忘了看。\nB：不用看也知道，现在_，可能要下雨。\nA：最近天气_。\nB：对，咱们还有很多时间，或者_，或者_去那里，对咱们来说都可以。',
         samples: [
           [['今天', '这次', '刚才'], ['刮起风来了', '刮大风了', '风很大'], ['变化很大', '常常下雨', '不太好'], ['明天去', '等一会儿', '明天'], ['后天', '晚一点儿', '下午']],
         ],
       },
       {
-        crop: [112, 174, 525, 203, 196], alt: 'Mây đen và mưa ngoài ban công',
+        page: 112, art: ['dialogue09-12', 11], alt: 'Mây đen và mưa ngoài ban công',
         text: 'A：今天早上还很热，刚才下完雨天气_多了。\nB：是啊，现在_，很舒服。\nA：下午可以出去拍照了吧？\nB：不一定，现在_，一会儿可能越刮越大。',
         samples: [
           [['凉快', '凉'], ['不冷不热', '很凉快'], ['刮风了', '刮起风来了', '开始刮风了']],
         ],
       },
       {
-        crop: [112, 175, 780, 203, 240], alt: 'Hoa nở trong công viên',
+        page: 112, art: ['dialogue09-12', 12], alt: 'Hoa nở trong công viên',
         text: 'A：_说百花公园的花都开了，很多人都去拍照。\nB：_去过一次，看来我应该找机会去玩一玩。\nB：咱们今天下午就去吧？\nA：公园太大了，_要五个多小时，咱们还是周末（zhōumò）再去吧。',
         samples: [
           [['听', '我听'], ['我只', '我以前只', '我'], ['走一遍', '逛一遍', '玩一次']],
@@ -604,21 +604,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [123, 250, 364, 193, 171], alt: 'Hai người tới nhà bạn làm khách',
+        page: 123, art: ['dialogue13-16', 1], alt: 'Hai người tới nhà bạn làm khách',
         text: 'A：你去_，一般会带什么礼物？\nB：我们会带水果、蛋糕，也可以带自己做的菜。\nA：在中国，_不会带自己做的菜，主人会准备吃的东西。\nB：你们的文化跟我们的_。',
         samples: [
           [['别人家做客', '朋友家做客', '做客'], ['客人', '一般', '客人一般'], ['不同', '不一样', '很不一样']],
         ],
       },
       {
-        crop: [123, 250, 596, 193, 135], alt: 'Hai bạn mới quen đang trò chuyện',
+        page: 123, art: ['dialogue13-16', 2], alt: 'Hai bạn mới quen đang trò chuyện',
         text: 'A：今天我看见你和新同学聊天儿了。\nB：她告诉我她来自_，对中国文化很感兴趣。\nA：_，让她尝尝中国菜，我还可以教她做中国菜。\nB：那太好了！她可以_。',
         samples: [
           [['美国', '英国', '法国', '越南'], ['请她来家里做客吧', '请她来我家吧', '我们请她来家里做客吧'], ['一边吃一边学', '一边吃中国菜一边学做中国菜', '跟你学做中国菜']],
         ],
       },
       {
-        crop: [123, 250, 794, 193, 209], alt: 'Nguyên liệu nấu ăn và máy tính bảng',
+        page: 123, art: ['dialogue13-16', 3], alt: 'Nguyên liệu nấu ăn và máy tính bảng',
         text: 'A：上个周末，我在你家玩得很开心。你妈妈做的中国菜也特别好吃。\nB：别客气，你有时间的话，就_。\nA：我已经把喜欢吃的菜买_，下午我也试着做一做。\nB：你可以一边_，一边_。',
         samples: [
           [['再来我家做客吧', '来我家玩吧', '常来吧'], ['回来了', '好了', '齐了'], ['看视频', '看', '看着视频'], ['做', '学', '做菜']],
@@ -652,21 +652,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [131, 245, 1260, 212, 185], alt: 'Cô gái cầm micro tập hát',
+        page: 131, art: ['dialogue13-16', 4], alt: 'Cô gái cầm micro tập hát',
         text: 'A：明天的晚会你_什么节目？\nB：我想唱歌，但是一想到_我就紧张。\nA：_！你要相信自己，大家一定会喜欢的！\nB：好吧，那我再练习一下。',
         samples: [
           [['表演', '要表演', '打算表演'], ['要在大家面前唱歌', '要在很多人面前表演', '上台'], ['别紧张', '别担心', '放心吧']],
         ],
       },
       {
-        crop: [132, 177, 183, 208, 199], alt: 'Lấy sách trên giá ở thư viện',
+        page: 132, art: ['dialogue13-16', 5], alt: 'Lấy sách trên giá ở thư viện',
         text: 'A：上次从图书馆借的书你还了吗？\nB：还没有，那本书被_，他说今天晚上还给我。\nA：明天是最后一天，你一定要带去图书馆。\nB：好的，我回家先_，_。',
         samples: [
           [['同学借走了', '朋友借走了', '小王借走了', '他借走了'], ['把书放进书包里', '把书放在书包里', '找找'], ['这样就不会忘记了', '不会忘记的', '明天就不会忘了']],
         ],
       },
       {
-        crop: [132, 177, 451, 208, 189], alt: 'Phòng ngủ về đêm',
+        page: 132, art: ['dialogue13-16', 6], alt: 'Phòng ngủ về đêm',
         text: 'A：昨天妈妈讲的故事你听完了吗？后来怎么样了？\nB：我没听完，你听到哪里了？\nA：我听到他们去找苹果，_我就睡着了。\nB：苹果被_，但是后面的故事我_。',
         samples: [
           [['后来', '然后', '最后'], ['他们找到了', '吃了', '拿走了'], ['也没听完', '忘记了', '也不知道']],
@@ -700,21 +700,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [141, 248, 775, 289, 210], alt: 'Một du khách mang máy ảnh',
+        page: 141, art: ['dialogue13-16', 7], alt: 'Một du khách mang máy ảnh',
         text: 'A：你平时_吗？\nB：喜欢，我已经去过_了。\nA：给我讲讲你遇到的有意思的事吧。\nB：没问题，我_给你讲。',
         samples: [
           [['喜欢旅游', '喜欢去外地旅游'], ['很多地方', '很多城市', '不少地方'], ['慢慢', '一件一件', '有时间就']],
         ],
       },
       {
-        crop: [141, 249, 1046, 288, 253], alt: 'Nhóm bạn cùng chơi trò chơi trên bàn',
+        page: 141, art: ['dialogue13-16', 8], alt: 'Nhóm bạn cùng chơi trò chơi trên bàn',
         text: 'A：你根据什么_？\nB：如果能让我学到东西，我就会想玩一玩。\nA：那你玩游戏的时候，有没有_一些有意思的人？\nB：当然有！在_，人们一起玩的时候最容易（róngyì）变成朋友。',
         samples: [
           [['选择游戏', '选择玩什么游戏', '选游戏'], ['遇见', '认识', '遇到'], ['我看来', '游戏里', '我们这里']],
         ],
       },
       {
-        crop: [141, 249, 1359, 288, 208], alt: 'Đường phố trong khu dân cư',
+        page: 141, art: ['dialogue13-16', 9], alt: 'Đường phố trong khu dân cư',
         text: 'A：你住在蓝天小区吗？这个小区很有名。\nB：是的，这几年小区_我们的需要有了很多变化。\nA：小区附近买东西方便吗？\nB：很方便，_就是超市。',
         samples: [
           [['根据'], ['出了小区', '小区门口', '过了马路', '对面', '旁边']],
@@ -748,21 +748,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [152, 174, 1120, 209, 204], alt: 'Bác sĩ thú y khám cho mèo',
+        page: 152, art: ['dialogue13-16', 10], alt: 'Bác sĩ thú y khám cho mèo',
         text: 'A：已经晚上11点了，你比以前_。\nB：我去动物医院帮忙_了。\nA：你看起来很累。\nB：今天新来了几只生病的小猫，一会儿_，_。我们都累得不得了。',
         samples: [
           [['回来得晚多了', '回来得晚', '回来得晚了'], ['照顾小猫', '照顾生病的小猫', '照顾小动物'], ['给它们吃东西', '给它们喂药', '这只叫'], ['一会儿给它们喂药', '一会儿给它们吃东西', '一会儿那只叫']],
         ],
       },
       {
-        crop: [152, 174, 1383, 209, 205], alt: 'Hai con gấu trúc đang ăn',
+        page: 152, art: ['dialogue13-16', 11], alt: 'Hai con gấu trúc đang ăn',
         text: 'A：你看，那只大熊猫_，好像在找吃的。\nB：是啊，它身边的那只好像也_。\nA：它们刚才已经吃了半天了，应该吃饱了吧？\nB：_，它们一天要吃十几个小时呢。',
         samples: [
           [['走来走去', '看来看去', '张着嘴'], ['没吃饱', '在找吃的', '没吃饱呢'], ['其实没有', '其实还没吃饱', '不一定']],
         ],
       },
       {
-        crop: [153, 240, 180, 208, 251], alt: 'Cổng vườn thú',
+        page: 153, art: ['dialogue13-16', 12], alt: 'Cổng vườn thú',
         text: 'A：老师让我们写一个关于_，我还没想好写什么。\nB：我也没想好。动物园里什么动物都有，咱们去看看吧。\nA：都五点了，动物园是不是快关门了？\nB：夏天比冬天_。咱们现在就去。',
         samples: [
           [['动物的故事', '小动物的故事'], ['关门晚', '关门晚一些', '关门晚一个小时']],
@@ -796,21 +796,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [162, 171, 258, 183, 172], alt: 'Một buổi họp ở trường về du học',
+        page: 162, art: ['dialogue17-18', 1], alt: 'Một buổi họp ở trường về du học',
         text: 'A：学校的网站上说昨天有一个关于留学的会议。你参加了吗？\nB：我参加了，昨天没开完，所以今天下午_。\nA：你觉得他们的_吗？\nB：有些_，有些没用。可是只有_，才_。',
         samples: [
           [['继续开', '继续开会', '还要继续开会'], ['回答有用', '建议有用'], ['有用', '很有用'], ['参加了', '问了', '多了解'], ['知道', '能知道', '能解决问题']],
         ],
       },
       {
-        crop: [162, 171, 477, 181, 136], alt: 'Cô gái cầm giấy tờ và gọi điện thoại',
+        page: 162, art: ['dialogue17-18', 2], alt: 'Cô gái cầm giấy tờ và gọi điện thoại',
         text: 'A：你知道她要去留学吗？\nB：她不是_吗？我们大家都知道。\nA：我刚听说。你跟我说说她为什么要去中国。\nB：在她看来，_，更_。',
         samples: [
           [['早就说了', '早就告诉大家了', '到处说了'], ['在中国学中文', '去中国留学', '中国的大学很好'], ['容易学好中文', '有用', '适合她']],
         ],
       },
       {
-        crop: [162, 171, 659, 182, 135], alt: 'Cô gái đeo túi đi trên đường',
+        page: 162, art: ['dialogue17-18', 3], alt: 'Cô gái đeo túi đi trên đường',
         text: 'A：我下午给小王打了几次电话，她的手机_。\nB：我中午看见她一个人向_。\nA：你知道她去哪儿了吗？\nB：不知道，_，才能_。',
         samples: [
           [['一直关机', '关机了', '一直没开机'], ['学校的方向走去', '前面走去', '车站的方向走去'], ['只有问问她', '只有等她回来', '只有给她打电话'], ['知道', '知道她去哪儿了']],
@@ -844,21 +844,21 @@ export const hsk3Comprehensive: Record<SupportedHsk3LessonNumber, ComprehensiveL
     ],
     pictures: [
       {
-        crop: [171, 246, 956, 229, 160], alt: 'Hai người trò chuyện về kế hoạch đón Tết',
+        page: 171, art: ['dialogue17-18', 4], alt: 'Hai người trò chuyện về kế hoạch đón Tết',
         text: 'A：马上就要过春节了，你_？\nB：我刚刚_，要和家人一起过。\nA：太好了，你和家人已经很久没_了吧？\nB：是啊，我大概_没回家过春节了。',
         samples: [
           [['打算怎么过', '怎么过', '有什么打算'], ['买了回家的票', '买了机票', '决定回家'], ['见面', '见过面'], ['三年', '两年', '五年', '好几年']],
         ],
       },
       {
-        crop: [171, 246, 1155, 229, 175], alt: 'Vali đã xếp sẵn cạnh cửa sổ',
+        page: 171, art: ['dialogue17-18', 5], alt: 'Vali đã xếp sẵn cạnh cửa sổ',
         text: 'A：行李都准备好了吗？什么时候_？\nB：还有大概_。我一想到自己在外国生活就难过。\nA：别难过，你_，就跟我视频。\nB：好的。从_，我要学会照顾自己。',
         samples: [
           [['出发', '走', '出国'], ['一个小时', '两天', '一天'], ['想我的时候', '只要想我', '有时间'], ['现在起', '今天起', '明天起']],
         ],
       },
       {
-        crop: [171, 246, 1367, 229, 206], alt: 'Một thành phố bên hồ',
+        page: 171, art: ['dialogue17-18', 6], alt: 'Một thành phố bên hồ',
         text: 'A：你是在哪儿_的？\nB：在一个小城市，那里这几年_。\nA：我听说你们国家工作机会很多，_，就能找到好工作。\nB：没错，所以你应该从_努力学习，以后来我们国家。',
         samples: [
           [['长大', '出生'], ['发生了很大的变化', '变化很大', '发展得很快'], ['只要努力', '只要你努力学习', '只要学好中文'], ['现在起', '今天起']],

@@ -109,7 +109,8 @@ for (let lesson = 1; lesson <= 20; lesson++) {
   }
   for (const [kind, list] of [['warm', warmup.answers], ['sentence', task.pictures]]) {
     for (const i of list.keys()) {
-      const asset = join('public/lessons/hsk4-practice', `${lesson}-${kind}-${i+1}.webp`);
+      const version = kind === 'sentence' ? '-v2' : '';
+      const asset = join('public/lessons/hsk4-practice', `${lesson}-${kind}-${i+1}${version}.webp`);
       assert.ok(statSync(asset).size > 500, asset);
       extra.photos++;
     }

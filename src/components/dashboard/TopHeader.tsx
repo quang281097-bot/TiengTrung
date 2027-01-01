@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import NavigationStatus from './NavigationStatus';
 import { pageTitles } from '../../data/homeData';
 import Icon from '../ui/Icon';
 import { useSidebar } from './SidebarContext';
@@ -57,11 +58,7 @@ export default function TopHeader() {
 
   return (
     <header className="lx-topbar">
-      {pendingHref && (
-        <div className="lx-loading-overlay" role="status" aria-label="Đang tải trang">
-          <span className="lx-loading-spinner" aria-hidden="true" />
-        </div>
-      )}
+      {pendingHref && <NavigationStatus key={pendingHref} href={pendingHref} />}
       <div className="lx-topbar-left">
         <button
           type="button"
@@ -75,7 +72,7 @@ export default function TopHeader() {
         </button>
 
         <Link href="/" className={`lx-topbar-brand${isCollapsed ? ' is-visible' : ''}`}>
-          <img src="/logo.png" alt="DoDo logo" className="lx-topbar-logo" width={26} height={26} />
+          <img src="/favicon-96x96.png" alt="DoDo Tiếng Trung" className="lx-topbar-logo" width={26} height={26} />
           <span>DoDo<span className="lx-brand-dot">.</span></span>
         </Link>
 
@@ -137,19 +134,19 @@ export default function TopHeader() {
                   </Link></li>
                 )}
                 <li>
-                  <Link href="/review" onClick={() => setBellOpen(false)}>
+                  <Link prefetch={false} href="/review" onClick={() => setBellOpen(false)}>
                     <strong>Sổ tay HSK 1–9 đã sẵn sàng</strong>
                     <span>11.462 từ vựng kèm Quiz, Phát âm, Tập viết và Flashcard.</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/writing" onClick={() => setBellOpen(false)}>
+                  <Link prefetch={false} href="/writing" onClick={() => setBellOpen(false)}>
                     <strong>Luyện chữ Hán A4</strong>
                     <span>Tạo phiếu tập viết theo thứ tự nét bút chuẩn.</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/practice" onClick={() => setBellOpen(false)}>
+                  <Link prefetch={false} href="/practice" onClick={() => setBellOpen(false)}>
                     <strong>Mục tiêu học hôm nay</strong>
                     <span>Dành 15–30 phút luyện đọc hoặc ôn từ để giữ chuỗi Streak!</span>
                   </Link>

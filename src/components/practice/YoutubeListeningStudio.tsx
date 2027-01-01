@@ -8,6 +8,7 @@ import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import { readSubtitleCache, writeSubtitleCache } from '../../lib/youtubeSubtitleCache';
 import { recognizeVideo, progressLabel, type RecognitionProgress } from '../../lib/listeningRecognition';
+import { applyMeanings, canAutoTranslate, nextTranslationBatch, requestMeanings, translatable } from '../../lib/subtitleTranslation';
 import { localSubtitleLesson, localSubtitleVideoId } from '../../lib/localListeningSubtitles';
 import {
   extractYoutubeVideoId,
@@ -171,6 +172,8 @@ export default function YoutubeListeningStudio({
   const [recognition, setRecognition] = useState<RecognitionProgress | null>(null);
   const [edit, setEdit] = useState<{ index: number; hanzi: string; meaningVi: string } | null>(null);
   const lessonRequest = useRef<AbortController | null>(null);
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [translationAttempt, setTranslationAttempt] = useState(0);
 
   useEffect(() => () => lessonRequest.current?.abort(), []);
 
@@ -327,25 +330,39 @@ export default function YoutubeListeningStudio({
           return;
         }
         if (!preset && !retry && !refresh) setLesson(preview);
-        const res = await fetch(`/api/listening/youtube?url=${encodeURIComponent(videoId)}`, {
+        const load = () => fetch(`/api/listening/youtube?url=${encodeURIComponent(videoId)}${refresh ? '&refresh=1' : ''}`, {
           cache: 'no-store',
           signal: controller.signal,
         });
-        const data = (await res.json()) as {
+        let res = await load();
+        let data = (await res.json()) as {
           lesson?: YoutubeListeningLesson;
           error?: string;
           code?: string;
           videoMeta?: VideoMeta;
         };
+        const isTemporary = () => data.code === 'CAPTION_EMPTY' || data.code === 'YOUTUBE_UNAVAILABLE';
+        if (isTemporary()) {
+          await new Promise(resolve => window.setTimeout(resolve, 1200));
+          if (controller.signal.aborted) return;
+          res = await load();
+          data = await res.json();
+        }
 
         if (controller.signal.aborted) return;
         if (!res.ok || !hasChineseSubtitles(data.lesson) || data.lesson.videoId !== videoId) {
+          if (isTemporary() || data.code === 'RATE_LIMITED') {
+            const meta = data.videoMeta?.videoId === videoId ? data.videoMeta : preview;
+            setLesson(previous || { ...preview, ...meta });
+            setPendingVideo({ ...meta, reason: data.error + (previous ? ' Bản phụ đề trước vẫn được giữ lại.' : '') });
+            return;
+          }
           if (data.code === 'NO_CHINESE_CAPTIONS' && data.videoMeta?.videoId === videoId) {
             const meta = data.videoMeta;
             if (!canRecognize) {
               setLesson(previous || { ...preview, ...meta });
               setPendingVideo({ ...meta, reason: previous ? 'Chưa có bản mới. Bạn vẫn có thể dùng bản trước.'
-                : 'Chưa lấy được phụ đề tiếng Trung. Bạn có thể nghe ngay hoặc mở SRT/VTT trên máy.' });
+                : 'Video này không có phụ đề tiếng Trung riêng. Bạn có thể nghe ngay hoặc mở SRT/VTT trên máy.' });
               return;
             }
             setPendingVideo(null);
@@ -405,6 +422,55 @@ export default function YoutubeListeningStudio({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialVideoParam]);
+
+  const missingMeanings = useMemo(
+    () => canAutoTranslate(lesson) ? lesson.lines.filter(translatable).length : 0, [lesson]);
+  const translateVideoId = !isLoading && !isSubmittingCustomSub && missingMeanings ? lesson?.videoId : undefined;
+
+  // Dịch dần quanh câu đang nghe. Dừng ngay khi đổi video, tải lại hoặc thay bằng phụ đề riêng.
+  useEffect(() => {
+    if (!translateVideoId) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const owner = lessonRequest.current;
+    const tried = new Set<string>();
+    async function translate(id: string) {
+      let failures = 0;
+      while (failures < 3) {
+        const before = lessonRef.current;
+        if (before?.videoId !== id) return;
+        const batch = nextTranslationBatch(before.lines, activeLineIdxRef.current, tried);
+        if (!batch.length) return;
+        let meanings: string[];
+        try {
+          meanings = await requestMeanings(id, batch, signal);
+        } catch {
+          failures += 1;
+          if (!signal.aborted && failures < 3) await new Promise(resolve => window.setTimeout(resolve, failures * 4000));
+          if (signal.aborted) return;
+          continue;
+        }
+        const current = lessonRef.current;
+        if (signal.aborted || lessonRequest.current !== owner || current?.videoId !== id) return;
+        batch.forEach(line => tried.add(line.id));
+        if (!meanings.some(Boolean)) {
+          failures += 1;
+          continue;
+        }
+        failures = 0;
+        const next = applyMeanings(current, batch, meanings);
+        lessonRef.current = next;
+        setLesson(next);
+        void writeSubtitleCache(cacheScope, next);
+      }
+    }
+    setIsTranslating(true);
+    void translate(translateVideoId).finally(() => { if (!signal.aborted) setIsTranslating(false); });
+    return () => {
+      controller.abort();
+      setIsTranslating(false);
+    };
+  }, [translateVideoId, translationAttempt, cacheScope]);
 
   const playerVideoId = lesson?.videoId;
   const captionLanguage = lesson?.captionLanguage ?? 'zh';
@@ -824,19 +890,24 @@ export default function YoutubeListeningStudio({
   }
 
   async function saveLineEdit() {
-    if (!edit || !lesson?.lines[edit.index] || !/\p{Script=Han}/u.test(edit.hanzi)) return;
-    const id = lesson.lines[edit.index].id;
+    // Bản mới nhất có thể vừa nhận thêm nghĩa mà chưa kịp hiển thị.
+    const current = lessonRef.current;
+    if (!edit || !current?.lines[edit.index] || !/\p{Script=Han}/u.test(edit.hanzi)) return;
+    const id = current.lines[edit.index].id;
     const hanzi = edit.hanzi.trim();
     const { tokens, sentencePinyin } = tokenizeChineseSentence(hanzi);
-    const lines = lesson.lines.map(line => line.id !== id ? line : {
+    const lines = current.lines.map(line => line.id !== id ? line : {
       ...line, hanzi, tokens, pinyin: sentencePinyin, meaningVi: edit.meaningVi.trim(), confidence: undefined,
     });
-    const next = { ...lesson, lines, personalEdit: true };
+    const next = { ...current, lines, personalEdit: true };
+    lessonRef.current = next;
     setEdit(null);
     setLesson(next);
     const saved = await writeSubtitleCache(cacheScope, next);
     if (lessonRef.current === next) setCacheStatus(saved ? 'saved' : 'unavailable');
   }
+
+  const missingLabel = isTranslating ? 'Đang dịch nghĩa…' : 'Cần kiểm tra nghĩa tiếng Việt';
 
   const subtitleToggles = (
     <div className="yt-sub-toggles" role="group" aria-label="Bật tắt hiển thị phụ đề">
@@ -910,7 +981,7 @@ export default function YoutubeListeningStudio({
       </div>
 
       {showMeaning && needsTranslation.has(activeLine.id) ? (
-        <p className="yt-live-meaning-vi">Cần kiểm tra nghĩa tiếng Việt</p>
+        <p className="yt-live-meaning-vi">{missingLabel}</p>
       ) : showMeaning && activeLine.meaningVi && (
         <p className="yt-live-meaning-vi">{activeLine.meaningVi}</p>
       )}
@@ -1098,7 +1169,12 @@ export default function YoutubeListeningStudio({
                 <span className="yt-presets-label" role="status">{cacheMessages[cacheStatus]}</span>
                 {lesson.approximateTiming && <span>Thời gian chỉ là ước tính từ lời thoại đã dán.</span>}
                 {lesson.captionSource === 'speech' && <span>Lời thoại được nhận diện từ âm thanh.</span>}
-                {needsTranslation.size > 0 && (
+                {isTranslating && <span role="status">Đang dịch nghĩa, còn {missingMeanings} câu</span>}
+                {!isTranslating && missingMeanings > 0 && (
+                  <button type="button" className="yt-preset-chip" disabled={!!edit}
+                    onClick={() => setTranslationAttempt(attempt => attempt + 1)}>Dịch câu còn thiếu ({missingMeanings})</button>
+                )}
+                {!isTranslating && needsTranslation.size > 0 && (
                   <button type="button" className="yt-preset-chip" disabled={!!edit} onClick={() => {
                     const line = lesson.lines.find(item => needsTranslation.has(item.id));
                     if (!line) return;
@@ -1474,7 +1550,7 @@ export default function YoutubeListeningStudio({
 
                           {showPinyin && <p className="yt-sentence-pinyin">{line.pinyin}</p>}
                           {showMeaning && (needsTranslation.has(line.id)
-                            ? <p className="yt-sentence-vi">Cần kiểm tra nghĩa tiếng Việt</p>
+                            ? <p className="yt-sentence-vi">{missingLabel}</p>
                             : line.meaningVi && <p className="yt-sentence-vi">{line.meaningVi}</p>)}
                         </>
                       )}

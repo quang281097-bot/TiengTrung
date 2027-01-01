@@ -530,20 +530,46 @@ body:has(.lx-shell) {
   min-width: 0;
 }
 
-.lx-loading-overlay {
+.lx-navigation-status {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 32px auto;
+  color: var(--lx-forest);
+  font-weight: 600;
+}
+
+.lx-navigation-status.is-pending {
   position: fixed;
-  inset: 0;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 30;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 250, 240, 0.56);
-  backdrop-filter: blur(1px);
+  margin: 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border: 1px solid var(--lx-line);
+  border-radius: 16px;
+  background: var(--lx-bg);
+  box-shadow: 0 4px 16px rgb(47 33 26 / 12%);
+  pointer-events: none;
+}
+
+.lx-navigation-status button {
+  pointer-events: auto;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .lx-loading-spinner {
-  width: 48px;
-  height: 48px;
-  border: 4px solid rgba(112, 9, 0, 0.16);
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(112, 9, 0, 0.16);
   border-top-color: #700900;
   border-radius: 50%;
   animation: lx-spin 0.75s linear infinite;

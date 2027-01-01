@@ -1,6 +1,10 @@
 import { translateBatchZhToVi } from '../../../../lib/listeningTranslation';
 import { publishedLesson } from '../../../../lib/listeningLibraryDb';
 import { importTimedText, type Cue } from '../../../../lib/listeningLibrary';
+import { mergeCaptionFragments } from '../../../../lib/captionSentences';
+import { allowRequest } from '../../../../lib/requestLimit';
+import { TRANSLATION_BATCH } from '../../../../lib/subtitleTranslation';
+import { addMeanings, readCaptions, writeCaptions, type CachedCaptions } from '../../../../lib/youtubeCaptionCache';
 import { NextRequest, NextResponse } from 'next/server';
 
 import {
@@ -22,16 +26,8 @@ const UA_ANDROID = 'com.google.android.youtube/20.10.38 (Linux; U; Android 14) g
 
 const HANZI_RE = /[\u3400-\u9fff\uF900-\uFAFF]/;
 
-const lessonCache = new Map<string, YoutubeListeningLesson>();
-const MAX_CACHE = 80;
-
-function saveToCache(videoId: string, lesson: YoutubeListeningLesson) {
-  if (lessonCache.size >= MAX_CACHE) {
-    const firstKey = lessonCache.keys().next().value;
-    if (firstKey) lessonCache.delete(firstKey);
-  }
-  lessonCache.set(videoId, lesson);
-}
+const BUSY = 'Có quá nhiều yêu cầu trong một phút. Hãy đợi một chút rồi thử lại.';
+const curatedLessons = new Map<string, YoutubeListeningLesson>();
 
 type RawCue = {
   start: number;
@@ -446,14 +442,15 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  const refresh = request.nextUrl.searchParams.get('refresh') === '1';
   // Read the reviewed snapshot on every request. Never put it in the CC cache.
-  const shared = await publishedLesson(videoId).catch(() => null);
+  const [shared, stored] = await Promise.all([
+    publishedLesson(videoId).catch(() => null),
+    readCaptions(videoId),
+  ]);
   if (shared) return NextResponse.json({ lesson: shared }, { headers: { 'Cache-Control': 'no-store' } });
-  // Kiểm tra bộ nhớ đệm RAM
-  const cached = lessonCache.get(videoId);
-  if (cached) {
-    return NextResponse.json({ lesson: cached });
-  }
+  const prepared = curatedLessons.get(videoId);
+  if (prepared) return NextResponse.json({ lesson: prepared });
 
   // Kiểm tra kho phụ đề biên soạn sẵn (cho video không bật YouTube CC)
   const curated = getBoonieCubsLesson(videoId);
@@ -470,74 +467,87 @@ export async function GET(request: NextRequest) {
       openingWordCount: opening.length,
       lines: buildSubtitleLinesFromRaw(curated.cues, opening),
     };
-    saveToCache(videoId, lesson);
+    curatedLessons.set(videoId, lesson);
     return NextResponse.json({ lesson });
   }
 
-  // Tải phụ đề trực tiếp từ YouTube
-  const { title, channelTitle, durationSeconds, captionLanguage, captionIssue, zhCues, viCues } = await fetchYoutubeTracksAndMeta(videoId);
-
-  if (zhCues.length === 0) {
-    return NextResponse.json(
-      {
-        code: 'NO_CHINESE_CAPTIONS',
-        error: captionIssue === 'empty'
-          ? 'Có phụ đề tiếng Trung nhưng chưa tải được nội dung. Bạn có thể thử lại.'
-          : captionIssue === 'missing'
-            ? 'Không tìm thấy bản phụ đề tiếng Trung riêng cho video này. Chữ trong hình vẫn xem được khi phát video.'
-            : 'Chưa kết nối được với dịch vụ phụ đề. Bạn có thể thử lại.',
-        videoMeta: {
-          videoId,
-          title,
-          channelTitle,
-          durationSeconds,
-          thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
-        },
-      },
-      { status: 422 },
-    );
+  if (stored && !stored.stale && !refresh) return NextResponse.json({ lesson: captionLesson(stored) });
+  if (!allowRequest(request.headers, 'captions', 30)) {
+    if (stored && !refresh) return NextResponse.json({ lesson: captionLesson(stored) });
+    return NextResponse.json({ code: 'RATE_LIMITED', error: BUSY }, { status: 429 });
   }
+
+  // Nhiều người mở cùng một video thì chỉ tải từ YouTube một lần.
+  let loading = loadingCaptions.get(videoId);
+  if (!loading) {
+    loading = loadCaptions(videoId).finally(() => loadingCaptions.delete(videoId));
+    loadingCaptions.set(videoId, loading);
+  }
+  const result = await loading;
+  if ('cues' in result) return NextResponse.json({ lesson: captionLesson(result) });
+  if (stored && !refresh) return NextResponse.json({ lesson: captionLesson(stored) });
+  const { captionIssue, ...meta } = result;
+  const { status, ...problem } = CAPTION_PROBLEMS[captionIssue];
+  return NextResponse.json({
+    ...problem,
+    videoMeta: { ...meta, thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` },
+  }, { status });
+}
+
+const CAPTION_PROBLEMS = {
+  missing: { status: 422, code: 'NO_CHINESE_CAPTIONS',
+    error: 'Không tìm thấy bản phụ đề tiếng Trung riêng cho video này. Chữ trong hình vẫn xem được khi phát video.' },
+  empty: { status: 422, code: 'CAPTION_EMPTY',
+    error: 'Có phụ đề tiếng Trung nhưng chưa tải được nội dung. Bạn có thể thử lại.' },
+  unavailable: { status: 503, code: 'YOUTUBE_UNAVAILABLE',
+    error: 'Chưa kết nối được với dịch vụ phụ đề. Bạn có thể thử lại.' },
+};
+
+const loadingCaptions = new Map<string, ReturnType<typeof loadCaptions>>();
+
+async function loadCaptions(videoId: string) {
+  const { title, channelTitle, durationSeconds, captionLanguage, captionIssue, zhCues, viCues } =
+    await fetchYoutubeTracksAndMeta(videoId);
+  const meta = { videoId, title, channelTitle, durationSeconds };
+
+  if (!zhCues.length) return { ...meta, captionIssue: captionIssue ?? 'unavailable' };
 
   const alignedVi = alignViMeaningForCues(zhCues, viCues);
-  const missingIndices: number[] = [];
-  const missingTexts: string[] = [];
+  // Nghĩa còn thiếu được trình duyệt xin dịch sau, để người học bắt đầu nghe ngay.
+  const captions = {
+    ...meta, captionLanguage: captionLanguage ?? 'zh', stale: false,
+    cues: mergeCaptionFragments(zhCues.map((cue, i) => ({
+      start: cue.start, end: cue.end, hanzi: cue.text, meaningVi: alignedVi[i] ?? '',
+    }))),
+  };
+  await writeCaptions(captions);
+  return captions;
+}
 
-  alignedVi.forEach((val, idx) => {
-    if (!val) {
-      missingIndices.push(idx);
-      missingTexts.push(zhCues[idx].text);
-    }
-  });
-
-  if (missingTexts.length > 0) {
-    const autoTranslated = await translateBatchZhToVi(missingTexts);
-    missingIndices.forEach((cueIdx, i) => {
-      alignedVi[cueIdx] = autoTranslated[i] || '';
-    });
-  }
-
-  const lines = buildSubtitleLinesFromRaw(
-    zhCues.map((cue, idx) => ({
-      start: cue.start,
-      end: cue.end,
-      hanzi: cue.text,
-      meaningVi: alignedVi[idx] ?? '',
-    })),
-  );
-
-  const lesson: YoutubeListeningLesson = {
-    videoId,
-    title,
-    channelTitle,
-    durationSeconds,
+function captionLesson(captions: CachedCaptions): YoutubeListeningLesson {
+  const { videoId, title, channelTitle, durationSeconds, captionLanguage, cues } = captions;
+  return {
+    videoId, title, channelTitle, durationSeconds, captionLanguage,
     thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
     captionSource: 'youtube-cc',
-    captionLanguage,
-    lines,
+    lines: buildSubtitleLinesFromRaw(cues),
   };
+}
 
-  if (lines.every(line => line.meaningVi)) saveToCache(videoId, lesson);
-  return NextResponse.json({ lesson });
+async function translateLines(request: NextRequest, videoId: string, texts: string[]) {
+  const captions = await readCaptions(videoId);
+  const meanings = new Map(captions?.cues.map(cue => [cue.hanzi, cue.meaningVi]));
+  const missing = [...new Set(texts.filter(text => !meanings.get(text)))];
+  if (missing.length) {
+    if (!allowRequest(request.headers, 'translate', 120)) {
+      return NextResponse.json({ code: 'RATE_LIMITED', error: BUSY }, { status: 429 });
+    }
+    const translated = await translateBatchZhToVi(missing);
+    const added = new Map(missing.map((text, i) => [text, translated[i]]));
+    added.forEach((meaning, text) => meanings.set(text, meaning));
+    if (captions) await addMeanings(captions, added);
+  }
+  return NextResponse.json({ videoId, meanings: texts.map(text => meanings.get(text) || '') });
 }
 
 /**
@@ -562,11 +572,11 @@ export async function POST(request: NextRequest) {
 
     if (body.translateLines !== undefined) {
       const texts = body.translateLines;
-      if (!Array.isArray(texts) || !texts.length || texts.length > 8 ||
+      if (!Array.isArray(texts) || !texts.length || texts.length > TRANSLATION_BATCH ||
           texts.some(s => typeof s !== 'string' || s.length > 200 || !HANZI_RE.test(s) || /[\r\n]/.test(s))) {
         return NextResponse.json({ error: 'Câu cần dịch không hợp lệ.' }, { status: 400 });
       }
-      return NextResponse.json({ videoId, meanings: await translateBatchZhToVi(texts) });
+      return await translateLines(request, videoId, texts);
     }
     const rawSubtitles = (body.rawSubtitles ?? '').trim();
     if (!rawSubtitles || rawSubtitles.length > 30000) {
@@ -601,6 +611,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Mốc phụ đề không khớp thời lượng video. Hãy kiểm tra lại tệp.' }, { status: 400 });
     }
     const missing = parsed.filter(row => !row.meaningVi);
+    if (missing.length && !allowRequest(request.headers, 'paste', 20)) {
+      return NextResponse.json({ code: 'RATE_LIMITED', error: BUSY }, { status: 429 });
+    }
     const meanings = await translateBatchZhToVi(missing.map(p => p.hanzi));
     missing.forEach((item, i) => { item.meaningVi = meanings[i] || ''; });
     const lines = buildSubtitleLinesFromRaw(parsed);

@@ -1,0 +1,545 @@
+{
+  "code": "H11334",
+  "questions": [
+    {
+      "number": 1,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "1-0"
+    },
+    {
+      "number": 2,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "1-1"
+    },
+    {
+      "number": 3,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-2"
+    },
+    {
+      "number": 4,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-3"
+    },
+    {
+      "number": 5,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-4"
+    },
+    {
+      "number": 6,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "6-",
+      "offset": 0
+    },
+    {
+      "number": 7,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "6-",
+      "offset": 3
+    },
+    {
+      "number": 8,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "6-",
+      "offset": 6
+    },
+    {
+      "number": 9,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "9-",
+      "offset": 0
+    },
+    {
+      "number": 10,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "9-",
+      "offset": 3
+    },
+    {
+      "number": 11,
+      "kind": "pictures",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 12,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 13,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 14,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 15,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 16,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "不冷",
+        "很热",
+        "下雨了"
+      ]
+    },
+    {
+      "number": 17,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "她先生",
+        "她女儿",
+        "她的学生"
+      ]
+    },
+    {
+      "number": 18,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "朋友家",
+        "椅子下",
+        "桌子上"
+      ]
+    },
+    {
+      "number": 19,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "米饭",
+        "苹果",
+        "中国菜"
+      ]
+    },
+    {
+      "number": 20,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "上午",
+        "16：00",
+        "9分钟后"
+      ]
+    },
+    {
+      "number": 21,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "prompt": "说",
+      "image": "21-0"
+    },
+    {
+      "number": 22,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "prompt": "杯子",
+      "image": "21-1"
+    },
+    {
+      "number": 23,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "prompt": "大",
+      "image": "21-2"
+    },
+    {
+      "number": 24,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "prompt": "米饭",
+      "image": "21-3"
+    },
+    {
+      "number": 25,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "prompt": "热",
+      "image": "21-4"
+    },
+    {
+      "number": 26,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "prompt": "你听什么呢？这么高兴。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-"
+    },
+    {
+      "number": 27,
+      "kind": "pictures",
+      "answers": [
+        "D"
+      ],
+      "prompt": "这是我儿子，今年5岁。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-"
+    },
+    {
+      "number": 28,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "prompt": "你想吃哪块儿？",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-"
+    },
+    {
+      "number": 29,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "prompt": "不客气，李小姐，请坐。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-"
+    },
+    {
+      "number": 30,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "prompt": "我住在那个饭店的后面。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-"
+    },
+    {
+      "number": 31,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "你和谁打电话呢？",
+      "options": [
+        "书店。",
+        "很漂亮。",
+        "7月2号。",
+        "我同学。",
+        "没听见。",
+        "好的，谢谢！"
+      ]
+    },
+    {
+      "number": 32,
+      "kind": "match",
+      "answers": [
+        "E"
+      ],
+      "prompt": "老师叫我了吗？",
+      "options": [
+        "书店。",
+        "很漂亮。",
+        "7月2号。",
+        "我同学。",
+        "没听见。",
+        "好的，谢谢！"
+      ]
+    },
+    {
+      "number": 33,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "喂，你们哪天来北京？",
+      "options": [
+        "书店。",
+        "很漂亮。",
+        "7月2号。",
+        "我同学。",
+        "没听见。",
+        "好的，谢谢！"
+      ]
+    },
+    {
+      "number": 34,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "他写的字怎么样？",
+      "options": [
+        "书店。",
+        "很漂亮。",
+        "7月2号。",
+        "我同学。",
+        "没听见。",
+        "好的，谢谢！"
+      ]
+    },
+    {
+      "number": 35,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "你今天中午去哪儿了？",
+      "options": [
+        "书店。",
+        "很漂亮。",
+        "7月2号。",
+        "我同学。",
+        "没听见。",
+        "好的，谢谢！"
+      ]
+    },
+    {
+      "number": 36,
+      "kind": "fill",
+      "answers": [
+        "E"
+      ],
+      "prompt": "没关系，我在这儿（）看见。",
+      "options": [
+        "睡觉",
+        "多",
+        "都",
+        "名字",
+        "能",
+        "电影"
+      ]
+    },
+    {
+      "number": 37,
+      "kind": "fill",
+      "answers": [
+        "B"
+      ],
+      "prompt": "现在有很（）人来中国学汉语。",
+      "options": [
+        "睡觉",
+        "多",
+        "都",
+        "名字",
+        "能",
+        "电影"
+      ]
+    },
+    {
+      "number": 38,
+      "kind": "fill",
+      "answers": [
+        "F"
+      ],
+      "prompt": "星期六下午我们去看（）。",
+      "options": [
+        "睡觉",
+        "多",
+        "都",
+        "名字",
+        "能",
+        "电影"
+      ]
+    },
+    {
+      "number": 39,
+      "kind": "fill",
+      "answers": [
+        "C"
+      ],
+      "prompt": "女：你们家谁会开车？男：我爸爸妈妈（）会。",
+      "options": [
+        "睡觉",
+        "多",
+        "都",
+        "名字",
+        "能",
+        "电影"
+      ]
+    },
+    {
+      "number": 40,
+      "kind": "fill",
+      "answers": [
+        "A"
+      ],
+      "prompt": "男：喝茶吗？女：不了，我想去（）了。",
+      "options": [
+        "睡觉",
+        "多",
+        "都",
+        "名字",
+        "能",
+        "电影"
+      ]
+    }
+  ]
+}

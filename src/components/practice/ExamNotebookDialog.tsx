@@ -12,13 +12,13 @@ type Entry = {
   meanings: { meaningVi: string }[];
 };
 
-export default function ExamNotebookDialog({ word, session, onClose }: {
-  word: string; session?: string; onClose: () => void;
+export default function ExamNotebookDialog({ word, session, onClose, level = 5 }: {
+  word: string; session?: string; onClose: () => void; level?: number;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [decks, setDecks] = useState<Deck[]>();
   const [deckId, setDeckId] = useState('');
-  const [title, setTitle] = useState('Từ thi HSK 5');
+  const [title, setTitle] = useState(`Từ thi HSK ${level}`);
   const [wordId, setWordId] = useState<number>();
   const [reading, setReading] = useState('');
   const [meaning, setMeaning] = useState('');

@@ -73,7 +73,7 @@ export default function LoginPage() {
       <div className="auth-layout">
         <aside className="auth-story" aria-label="DoDo Chinese Learning">
           <div className="auth-story-brand">
-            <img src="/logo.png" alt="" width={48} height={48} />
+            <img src="/favicon-96x96.png" alt="" width={48} height={48} />
             <span>DoDo<span>.</span></span>
           </div>
           <div className="auth-story-copy">

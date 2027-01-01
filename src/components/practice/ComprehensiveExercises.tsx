@@ -2,6 +2,7 @@
 
 import { Fragment, type ReactNode } from 'react';
 import type { ComprehensiveLesson } from '../../data/comprehensiveTypes';
+import Hsk3ImageCrop from './Hsk3ImageCrop';
 import styles from './ComprehensiveExercises.module.css';
 
 type Attempt = { fields: Record<string, string>; checked: boolean };
@@ -17,16 +18,18 @@ function fillBlanks(text: string, control: (slot: number) => ReactNode) {
   ));
 }
 
-function BookPicture({ level, lesson, picture }: {
-  level: 2 | 3;
+function BookPicture({ lesson, picture }: {
   lesson: number;
   picture: ComprehensiveLesson['pictures'][number];
 }) {
+  if ('art' in picture) {
+    return <Hsk3ImageCrop crop={picture} className={styles.photo} />;
+  }
   const [page, x, y, width, height] = picture.crop;
   return (
     <div role="img" aria-label={picture.alt} className={styles.photo} style={{
       aspectRatio: `${width} / ${height}`,
-      backgroundImage: `url("/lessons/hsk${level}-lesson${lesson}/page-${pageLabel(page)}.jpg")`,
+      backgroundImage: `url("/lessons/hsk2-lesson${lesson}/page-${pageLabel(page)}.jpg")`,
       backgroundSize: `${124000 / width}% ${175200 / height}%`,
       backgroundPosition: `${100 * x / (1240 - width)}% ${100 * y / (1752 - height)}%`,
     }} />
@@ -77,7 +80,8 @@ export default function ComprehensiveExercises({
   showMeaning: boolean;
 }) {
   const { startPage, banks, pictures } = data;
-  const lastPage = pictures[pictures.length - 1].crop[0];
+  const last = pictures[pictures.length - 1];
+  const lastPage = 'page' in last ? last.page : last.crop[0];
   const pictureAttempt = attempts.pictures ?? empty;
   const updatePictures = (next: Attempt) => onChange({ ...attempts, pictures: next });
   const pictureResults = pictures.map(({ samples }, i) => {
@@ -146,7 +150,7 @@ export default function ComprehensiveExercises({
       <div className={level === 2 ? styles.grid : styles.stack}>
         {pictures.map((picture, i) => (
           <div key={i} className={styles.card} role="group" aria-label={`Tranh ${i + 1}`}>
-            <BookPicture picture={picture} level={level} lesson={lesson} />
+            <BookPicture picture={picture} lesson={lesson} />
             <div>
               <div lang="zh-CN" className={styles.prompt}>
                 {fillBlanks(picture.text, slot => {

@@ -1,0 +1,780 @@
+{
+  "code": "H21331",
+  "questions": [
+    {
+      "number": 1,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-0"
+    },
+    {
+      "number": 2,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-1"
+    },
+    {
+      "number": 3,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "1-2"
+    },
+    {
+      "number": 4,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "1-3"
+    },
+    {
+      "number": 5,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-4"
+    },
+    {
+      "number": 6,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "6-0"
+    },
+    {
+      "number": 7,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "6-1"
+    },
+    {
+      "number": 8,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "6-2"
+    },
+    {
+      "number": 9,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "6-3"
+    },
+    {
+      "number": 10,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "6-4"
+    },
+    {
+      "number": 11,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 12,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 13,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 14,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 15,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 16,
+      "kind": "pictures",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "16-"
+    },
+    {
+      "number": 17,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "16-"
+    },
+    {
+      "number": 18,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "16-"
+    },
+    {
+      "number": 19,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "16-"
+    },
+    {
+      "number": 20,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "16-"
+    },
+    {
+      "number": 21,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "5年前",
+        "去年",
+        "上个月"
+      ]
+    },
+    {
+      "number": 22,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "教室后面",
+        "学校里面",
+        "公司旁边"
+      ]
+    },
+    {
+      "number": 23,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "开车",
+        "坐飞机",
+        "坐出租车"
+      ]
+    },
+    {
+      "number": 24,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "没睡觉",
+        "没休息好",
+        "上班太累"
+      ]
+    },
+    {
+      "number": 25,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "看电视",
+        "吃米饭",
+        "喝牛奶"
+      ]
+    },
+    {
+      "number": 26,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "手机",
+        "电脑",
+        "手表"
+      ]
+    },
+    {
+      "number": 27,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "90个",
+        "100多",
+        "1000多"
+      ]
+    },
+    {
+      "number": 28,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "服务员",
+        "李老师",
+        "张医生"
+      ]
+    },
+    {
+      "number": 29,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "太小",
+        "太冷",
+        "很大"
+      ]
+    },
+    {
+      "number": 30,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "买票",
+        "喝茶",
+        "买咖啡"
+      ]
+    },
+    {
+      "number": 31,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "去学习",
+        "去看朋友",
+        "那儿很漂亮"
+      ]
+    },
+    {
+      "number": 32,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "中午",
+        "下班后",
+        "下个星期"
+      ]
+    },
+    {
+      "number": 33,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "晴天",
+        "阴天",
+        "下雨了"
+      ]
+    },
+    {
+      "number": 34,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "杯子",
+        "椅子",
+        "面条儿"
+      ]
+    },
+    {
+      "number": 35,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "饭店",
+        "机场",
+        "医院"
+      ]
+    },
+    {
+      "number": 36,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "prompt": "中午我和哥哥去商店买了很多菜。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "36-"
+    },
+    {
+      "number": 37,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "prompt": "你家的小猫真好玩儿，它叫什么名字？",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "36-"
+    },
+    {
+      "number": 38,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "prompt": "我们都爱吃西瓜。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "36-"
+    },
+    {
+      "number": 39,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "prompt": "这个题我不会，你帮我看看吧。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "36-"
+    },
+    {
+      "number": 40,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "prompt": "喂，我已经在车上了，一小时后到。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "36-"
+    },
+    {
+      "number": 41,
+      "kind": "fill",
+      "answers": [
+        "B"
+      ],
+      "prompt": "王先生住的宾馆离机场不（）。",
+      "options": [
+        "因为",
+        "远",
+        "事情",
+        "生病",
+        "贵",
+        "等"
+      ]
+    },
+    {
+      "number": 42,
+      "kind": "fill",
+      "answers": [
+        "C"
+      ],
+      "prompt": "这是什么时候的（）？我怎么不知道？",
+      "options": [
+        "因为",
+        "远",
+        "事情",
+        "生病",
+        "贵",
+        "等"
+      ]
+    },
+    {
+      "number": 43,
+      "kind": "fill",
+      "answers": [
+        "D"
+      ],
+      "prompt": "我丈夫（）了，我去给他买点儿药。",
+      "options": [
+        "因为",
+        "远",
+        "事情",
+        "生病",
+        "贵",
+        "等"
+      ]
+    },
+    {
+      "number": 44,
+      "kind": "fill",
+      "answers": [
+        "F"
+      ],
+      "prompt": "他现在很忙，您能（）一下吗？",
+      "options": [
+        "因为",
+        "远",
+        "事情",
+        "生病",
+        "贵",
+        "等"
+      ]
+    },
+    {
+      "number": 45,
+      "kind": "fill",
+      "answers": [
+        "A"
+      ],
+      "prompt": "女：儿子怎么不太高兴？男：可能是（）今天考试没考好。",
+      "options": [
+        "因为",
+        "远",
+        "事情",
+        "生病",
+        "贵",
+        "等"
+      ]
+    },
+    {
+      "number": 46,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "prompt": "小李，你有什么不懂的问题就问，我们都会帮你的，别客气。★小李帮助了他们。"
+    },
+    {
+      "number": 47,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "prompt": "弟弟比我小两岁，但他比我还高一点儿，所以有时候，不认识我们的人会觉得他比我大。★他弟弟比他高。"
+    },
+    {
+      "number": 48,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "prompt": "对不起，小姐，红色的都已经卖完了，您看这个黑色的可以吗？★黑色的很便宜。"
+    },
+    {
+      "number": 49,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "prompt": "我大学时很喜欢打篮球，但是工作后事情多，就很少玩儿了。★他现在很少打篮球。"
+    },
+    {
+      "number": 50,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "prompt": "小高，天这么热，还让你给我送东西，真是不好意思。快坐下喝点儿水吧。★他想让小高去买水。"
+    },
+    {
+      "number": 51,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "是你上次说的那个人吗？",
+      "options": [
+        "你妹妹还在读书吗？",
+        "你下午准备做什么？",
+        "在这儿坐408路公共汽车，20分钟就能到。",
+        "明天上午来我家吧，给你介绍个朋友。",
+        "他在哪儿呢？你看见他了吗？",
+        "家里没有鸡蛋了，不能做鸡蛋面了。"
+      ]
+    },
+    {
+      "number": 52,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "你好，请问火车站怎么走？",
+      "options": [
+        "你妹妹还在读书吗？",
+        "你下午准备做什么？",
+        "在这儿坐408路公共汽车，20分钟就能到。",
+        "明天上午来我家吧，给你介绍个朋友。",
+        "他在哪儿呢？你看见他了吗？",
+        "家里没有鸡蛋了，不能做鸡蛋面了。"
+      ]
+    },
+    {
+      "number": 53,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "我要去唱歌，你呢？",
+      "options": [
+        "你妹妹还在读书吗？",
+        "你下午准备做什么？",
+        "在这儿坐408路公共汽车，20分钟就能到。",
+        "明天上午来我家吧，给你介绍个朋友。",
+        "他在哪儿呢？你看见他了吗？",
+        "家里没有鸡蛋了，不能做鸡蛋面了。"
+      ]
+    },
+    {
+      "number": 54,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "不，她工作好几年了。",
+      "options": [
+        "你妹妹还在读书吗？",
+        "你下午准备做什么？",
+        "在这儿坐408路公共汽车，20分钟就能到。",
+        "明天上午来我家吧，给你介绍个朋友。",
+        "他在哪儿呢？你看见他了吗？",
+        "家里没有鸡蛋了，不能做鸡蛋面了。"
+      ]
+    },
+    {
+      "number": 55,
+      "kind": "match",
+      "answers": [
+        "F"
+      ],
+      "prompt": "没关系，我们吃点儿别的吧。",
+      "options": [
+        "你妹妹还在读书吗？",
+        "你下午准备做什么？",
+        "在这儿坐408路公共汽车，20分钟就能到。",
+        "明天上午来我家吧，给你介绍个朋友。",
+        "他在哪儿呢？你看见他了吗？",
+        "家里没有鸡蛋了，不能做鸡蛋面了。"
+      ]
+    },
+    {
+      "number": 56,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "听说这本书对学汉语很有帮助。",
+      "options": [
+        "可能在我桌子上，你去找找吧。",
+        "后面的同学能听见我说话吗？",
+        "不好意思，我可能打错电话了。",
+        "你看完了也给我看看吧。",
+        "那个饭店就在前面，很近。"
+      ]
+    },
+    {
+      "number": 57,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "今天是我第一次给大家上课。",
+      "options": [
+        "可能在我桌子上，你去找找吧。",
+        "后面的同学能听见我说话吗？",
+        "不好意思，我可能打错电话了。",
+        "你看完了也给我看看吧。",
+        "那个饭店就在前面，很近。"
+      ]
+    },
+    {
+      "number": 58,
+      "kind": "match",
+      "answers": [
+        "E"
+      ],
+      "prompt": "我们走着去，怎么样？",
+      "options": [
+        "可能在我桌子上，你去找找吧。",
+        "后面的同学能听见我说话吗？",
+        "不好意思，我可能打错电话了。",
+        "你看完了也给我看看吧。",
+        "那个饭店就在前面，很近。"
+      ]
+    },
+    {
+      "number": 59,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "姐，你看见我新买的铅笔了吗？",
+      "options": [
+        "可能在我桌子上，你去找找吧。",
+        "后面的同学能听见我说话吗？",
+        "不好意思，我可能打错电话了。",
+        "你看完了也给我看看吧。",
+        "那个饭店就在前面，很近。"
+      ]
+    },
+    {
+      "number": 60,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "我们这里没有叫王雪的。",
+      "options": [
+        "可能在我桌子上，你去找找吧。",
+        "后面的同学能听见我说话吗？",
+        "不好意思，我可能打错电话了。",
+        "你看完了也给我看看吧。",
+        "那个饭店就在前面，很近。"
+      ]
+    }
+  ]
+}

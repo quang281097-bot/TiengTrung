@@ -6,6 +6,7 @@ import { getPool } from '../../../../../lib/db';
 import { removeStoredReadingImage } from '../../../../../lib/readingImages';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 type RouteContext = { params: { id: string } };
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -27,6 +28,29 @@ async function getAdminPool() {
   const user = await getSessionUser();
   if (user?.role !== 'admin') return null;
   return getPool();
+}
+
+export async function GET(_request: Request, { params }: RouteContext) {
+  const id = parseId(params.id);
+  if (!id || id > 2147483647) return new Response(null, { status: 404 });
+  const pool = getPool();
+  if (!pool) return new Response(null, { status: 503 });
+  const user = await getSessionUser();
+  const { rows } = await pool.query<{ image_url: string | null }>(
+    `SELECT r.image_url FROM bai_doc r JOIN khoa_hoc c ON c.id = r.course_id
+     WHERE r.id = $1 AND ($2::boolean OR (r.is_published AND c.is_published))`,
+    [id, user?.role === 'admin'],
+  );
+  const source = rows[0]?.image_url;
+  const header = source?.match(/^data:(image\/(?:jpeg|png|webp));base64,/);
+  if (!source || !header) return new Response(null, { status: 404 });
+  const bytes = Buffer.from(source.slice(header[0].length), 'base64');
+  if (!hasValidSignature(bytes, header[1])) return new Response(null, { status: 404 });
+  return new Response(bytes, { headers: {
+    'Content-Type': header[1],
+    'Cache-Control': 'private, no-cache',
+    'X-Content-Type-Options': 'nosniff',
+  } });
 }
 
 export async function POST(request: Request, { params }: RouteContext) {

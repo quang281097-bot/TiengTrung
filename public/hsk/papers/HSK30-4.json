@@ -1,0 +1,969 @@
+{
+  "code": "HSK30-4",
+  "questions": [
+    {
+      "number": 1,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "地点",
+        "方式",
+        "时间",
+        "人员"
+      ]
+    },
+    {
+      "number": 2,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "做生意",
+        "弹钢琴",
+        "演话剧",
+        "写文章"
+      ]
+    },
+    {
+      "number": 3,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "推迟了",
+        "任务复杂",
+        "没订旅馆",
+        "由小周负责"
+      ]
+    },
+    {
+      "number": 4,
+      "kind": "choice",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "讲笑话",
+        "擦窗户",
+        "买白酒",
+        "选沙发"
+      ]
+    },
+    {
+      "number": 5,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "还没有想法",
+        "准备回老家",
+        "计划去北京",
+        "后悔留校了"
+      ]
+    },
+    {
+      "number": 6,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "放松一下",
+        "批评儿子",
+        "祝贺小方",
+        "转发消息"
+      ]
+    },
+    {
+      "number": 7,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "性格好",
+        "很细心",
+        "有点儿懒",
+        "非常骄傲"
+      ]
+    },
+    {
+      "number": 8,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "半小时内",
+        "大概一小时",
+        "两小时左右",
+        "至少三小时"
+      ]
+    },
+    {
+      "number": 9,
+      "kind": "choice",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "袜子破了",
+        "特别吃惊",
+        "误会女的了",
+        "忘带钥匙了"
+      ]
+    },
+    {
+      "number": 10,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "厕所对面",
+        "院子里面",
+        "大厅旁边",
+        "餐厅后面"
+      ]
+    },
+    {
+      "number": 11,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "学费",
+        "车牌号",
+        "门的密码",
+        "租车的价格"
+      ]
+    },
+    {
+      "number": 12,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "他的孙子",
+        "他的同事",
+        "他的兄弟",
+        "他的爱人"
+      ]
+    },
+    {
+      "number": 13,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "工厂",
+        "食堂",
+        "加油站",
+        "健身房"
+      ]
+    },
+    {
+      "number": 14,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "堵车了",
+        "雨太大了",
+        "错过了公交",
+        "身份证丢了"
+      ]
+    },
+    {
+      "number": 15,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "洗毛衣",
+        "点外卖",
+        "寄快递",
+        "买酸奶"
+      ]
+    },
+    {
+      "number": 16,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "休假一天",
+        "举办活动",
+        "安排参观",
+        "请客庆祝"
+      ]
+    },
+    {
+      "number": 17,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "十分精彩",
+        "绿队赢了",
+        "有球员受伤",
+        "是网球比赛"
+      ]
+    },
+    {
+      "number": 18,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "咳嗽",
+        "胳膊痛",
+        "流鼻血",
+        "体温过高"
+      ]
+    },
+    {
+      "number": 19,
+      "kind": "choice",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "打开手机",
+        "放好行李",
+        "收拾垃圾",
+        "不能用耳机"
+      ]
+    },
+    {
+      "number": 20,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "很感人",
+        "很流行",
+        "非常难听",
+        "缺点很多"
+      ]
+    },
+    {
+      "number": 21,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "赚钱不容易",
+        "家庭的重要",
+        "母亲很辛苦",
+        "怎样照顾儿童"
+      ]
+    },
+    {
+      "number": 22,
+      "kind": "choice",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "进水了",
+        "太旧了",
+        "不停地响",
+        "无法打印"
+      ]
+    },
+    {
+      "number": 23,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "李师傅",
+        "刘队长",
+        "王教授",
+        "赵教练"
+      ]
+    },
+    {
+      "number": 24,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "成都",
+        "长春",
+        "南京",
+        "上海"
+      ]
+    },
+    {
+      "number": 25,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "很香",
+        "特别咸",
+        "有些苦",
+        "一点儿也不辣"
+      ]
+    },
+    {
+      "number": 26,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "开演唱会",
+        "考上博士",
+        "成为律师",
+        "当一名警察"
+      ]
+    },
+    {
+      "number": 27,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "明年入学",
+        "硕士毕业",
+        "在广东打工",
+        "普通话标准"
+      ]
+    },
+    {
+      "number": 28,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "力气很大",
+        "喜欢热闹",
+        "听力极好",
+        "速度较慢"
+      ]
+    },
+    {
+      "number": 29,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "江边",
+        "森林里",
+        "中国南方",
+        "亚洲西部"
+      ]
+    },
+    {
+      "number": 30,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "留学",
+        "工作",
+        "经济困难",
+        "给孩子看病"
+      ]
+    },
+    {
+      "number": 31,
+      "kind": "choice",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "写信",
+        "发邮件",
+        "发短信",
+        "打电话"
+      ]
+    },
+    {
+      "number": 32,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "兴趣相同",
+        "感情很好",
+        "每天都散步",
+        "结婚十年了"
+      ]
+    },
+    {
+      "number": 33,
+      "kind": "fill",
+      "answers": [
+        "B"
+      ],
+      "prompt": "（）一下，同学，请不要在自习室里大声讨论。",
+      "options": [
+        "之间",
+        "打扰",
+        "免费",
+        "也许",
+        "实在",
+        "街道"
+      ],
+      "explanationVi": "打扰一下 là cách mở lời lịch sự trước khi nhắc bạn học giữ yên lặng trong phòng tự học."
+    },
+    {
+      "number": 34,
+      "kind": "fill",
+      "answers": [
+        "C"
+      ],
+      "prompt": "从1月1日起，我市60岁以上的老年人可以（）乘坐公共汽车。",
+      "options": [
+        "之间",
+        "打扰",
+        "免费",
+        "也许",
+        "实在",
+        "街道"
+      ],
+      "explanationVi": "免费 đứng trước 乘坐 để cho biết người từ 60 tuổi trở lên được đi xe buýt miễn phí."
+    },
+    {
+      "number": 35,
+      "kind": "fill",
+      "answers": [
+        "A"
+      ],
+      "prompt": "我父母都很幽默，爱开玩笑，他们（）的对话总是十分有趣。",
+      "options": [
+        "之间",
+        "打扰",
+        "免费",
+        "也许",
+        "实在",
+        "街道"
+      ],
+      "explanationVi": "他们之间的对话 là cuộc trò chuyện giữa hai người. 之间 xác định mối quan hệ đó."
+    },
+    {
+      "number": 36,
+      "kind": "fill",
+      "answers": [
+        "D"
+      ],
+      "prompt": "如果你当时没那么粗心，（）结果会完全不一样。",
+      "options": [
+        "之间",
+        "打扰",
+        "免费",
+        "也许",
+        "实在",
+        "街道"
+      ],
+      "explanationVi": "如果 mở ra giả định. 也许 diễn tả khả năng kết quả đã có thể khác đi."
+    },
+    {
+      "number": 37,
+      "kind": "fill",
+      "answers": [
+        "E"
+      ],
+      "prompt": "最近几周天天加班，（）辛苦，等到年底我给大家放几天假。",
+      "options": [
+        "之间",
+        "打扰",
+        "免费",
+        "也许",
+        "实在",
+        "街道"
+      ],
+      "explanationVi": "实在 nhấn mạnh mức độ vất vả sau nhiều tuần tăng ca liên tục."
+    },
+    {
+      "number": 38,
+      "kind": "fill",
+      "answers": [
+        "F"
+      ],
+      "prompt": "A：冰箱里还有我上午做的葡萄汁，给你（）一杯？B：不用了，我肚子有点儿难受，喝不了凉的。",
+      "options": [
+        "自信",
+        "心情",
+        "修理",
+        "到底",
+        "可惜",
+        "倒"
+      ],
+      "explanationVi": "倒一杯 là rót một cốc. Đồ uống được đề nghị ở đây là nước nho."
+    },
+    {
+      "number": 39,
+      "kind": "fill",
+      "answers": [
+        "D"
+      ],
+      "prompt": "A：我都睡一觉了，你怎么还在看小说？B：就剩几页了，我想知道最后（）怎么样了。",
+      "options": [
+        "自信",
+        "心情",
+        "修理",
+        "到底",
+        "可惜",
+        "倒"
+      ],
+      "explanationVi": "到底 trong 最后到底怎么样了 nhấn mạnh sự tò mò về kết cục của cuốn tiểu thuyết."
+    },
+    {
+      "number": 40,
+      "kind": "fill",
+      "answers": [
+        "A"
+      ],
+      "prompt": "A：明天就要面试了，我感觉自己还没准备好。B：别担心，表现得（）点儿，你肯定能行。",
+      "options": [
+        "自信",
+        "心情",
+        "修理",
+        "到底",
+        "可惜",
+        "倒"
+      ],
+      "explanationVi": "表现得自信点儿 nghĩa là hãy thể hiện tự tin hơn, phù hợp với lời động viên trước buổi phỏng vấn."
+    },
+    {
+      "number": 41,
+      "kind": "fill",
+      "answers": [
+        "E"
+      ],
+      "prompt": "A：昨晚的京剧演出邀请了许多有名的演员，特别好看。B：早知道我就和你一起去了，真是太（）了。",
+      "options": [
+        "自信",
+        "心情",
+        "修理",
+        "到底",
+        "可惜",
+        "倒"
+      ],
+      "explanationVi": "早知道…就… thể hiện sự tiếc nuối vì đã bỏ lỡ buổi diễn. 太可惜了 nghĩa là tiếc quá."
+    },
+    {
+      "number": 42,
+      "kind": "fill",
+      "answers": [
+        "B"
+      ],
+      "prompt": "A：你的小猫脾气真好，可以随便让人抱。B：可能是因为它刚吃饱，（）比较好，平时才不这样呢。",
+      "options": [
+        "自信",
+        "心情",
+        "修理",
+        "到底",
+        "可惜",
+        "倒"
+      ],
+      "explanationVi": "心情好 nghĩa là tâm trạng tốt. Chú mèo vừa ăn no nên chịu để người khác bế."
+    },
+    {
+      "number": 43,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "最近气温变得太快了！昨天最高温度才10℃，我穿着厚外套都觉得冷，今天最高温竟然达到了25℃，虽然我只穿了一件衬衫，但还是热得直出汗。★最近：",
+      "options": [
+        "多云",
+        "常常下雪",
+        "气温变化大",
+        "夜晚降温了"
+      ],
+      "explanationVi": "Nhiệt độ cao nhất tăng từ 10°C lên 25°C chỉ trong một ngày. Hai con số cho thấy mức thay đổi lớn."
+    },
+    {
+      "number": 44,
+      "kind": "choice",
+      "answers": [
+        "D"
+      ],
+      "prompt": "北京大兴国际机场的地铁站内，所有工作人员都有一部外语翻译机。这种翻译机支持34种语言翻译，方便与国际旅客交流，提供有效服务。★那种翻译机：",
+      "options": [
+        "翻译准确",
+        "每部300元",
+        "仅售票员有",
+        "支持多种语言"
+      ],
+      "explanationVi": "Máy dịch hỗ trợ 34 ngôn ngữ. 多种语言 diễn đạt ý có nhiều ngôn ngữ khác nhau."
+    },
+    {
+      "number": 45,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "老张，放弃很简单，难的是面对压力还能坚持到底。即使别人都怀疑你、反对你，你也要记住，我会永远在你身边陪着你、鼓励你。★他认为老张该怎样做？",
+      "options": [
+        "改变主意",
+        "接受道歉",
+        "坚持到底",
+        "要有目标"
+      ],
+      "explanationVi": "Người nói động viên ông Trương tiếp tục dù chịu áp lực. 坚持到底 nghĩa là kiên trì đến cùng."
+    },
+    {
+      "number": 46,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "记课堂笔记有很多好处，它不仅可以加强我们对知识内容的理解，还可以帮我们快速弄清学习的重点，便于期末复习。★记课堂笔记的好处是：",
+      "options": [
+        "练习汉字",
+        "加强理解",
+        "便于预习",
+        "能发现错误"
+      ],
+      "explanationVi": "加强理解 là hiểu sâu hơn. Đây là lợi ích đầu tiên tác giả nêu khi nói về ghi chép."
+    },
+    {
+      "number": 47,
+      "kind": "choice",
+      "answers": [
+        "D"
+      ],
+      "prompt": "同学们，明天秋游，大家最好带瓶矿泉水，可以顺便再拿些小零食，比如饼干、巧克力什么的。但是不用带太多东西，学校为每个人都准备了午餐。★同学们明天最好带上：",
+      "options": [
+        "零钱",
+        "早餐",
+        "毛巾",
+        "矿泉水"
+      ],
+      "explanationVi": "最好带瓶矿泉水 là lời khuyên mang nước khoáng. Đồ ăn vặt chỉ được gợi ý mang thêm."
+    },
+    {
+      "number": 48,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "我的家乡有一座山，小时候我经常和朋友们一起去山上，躺在草地上看风景，特别开心。长大后，尽管我去过很多地方，看了很多美景，但那座山的景色一直都是我心中最美好的回忆。★那座山：",
+      "options": [
+        "有很多树",
+        "路非常难走",
+        "带给他美好回忆",
+        "现在是著名景点"
+      ],
+      "explanationVi": "最美好的回忆 nói đến kỷ niệm đẹp nhất. Ngọn núi gắn với những ngày vui chơi cùng bạn bè."
+    },
+    {
+      "number": 49,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "遇见认识的人时，打个招呼很正常，但有些人对此却非常紧张。为了不打招呼，他们甚至在看见熟悉的人之后，故意低着头走。如果你遇到了这样的朋友，请不要感到不满，可能他只是比较容易害羞，不敢开口。★有的人会对什么感到紧张？",
+      "options": [
+        "聚会",
+        "考试",
+        "打招呼",
+        "拒绝别人"
+      ],
+      "explanationVi": "对此 chỉ hành động chào hỏi ở câu trước. Một số người cúi đầu né tránh vì ngại mở lời."
+    },
+    {
+      "number": 50,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "prompt": "根据调查，人们从关上灯到睡着一般需要10到20分钟。如果经常超过30分钟还没睡着，就是入睡困难了。但也有人一躺下就能睡着，能够“秒睡”，这是一件让很多人羡慕的事情。★根据这段话，什么让人羡慕？",
+      "options": [
+        "入睡快",
+        "收入高",
+        "没有烦恼",
+        "浪漫的爱情"
+      ],
+      "explanationVi": "秒睡 có nghĩa là ngủ gần như ngay lập tức. Đây là khả năng khiến nhiều người ngưỡng mộ."
+    },
+    {
+      "number": 51,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "prompt": "小谢，我了解了一下你目前的情况。考虑到你刚进我们公司，缺少这方面的经验，所以我打算让你去市场部，从基础学起，慢慢积累经验。明天上午，张经理会向你详细介绍市场部的工作内容，你有任何问题都可以问他。★小谢将去：",
+      "options": [
+        "市场部",
+        "管理部",
+        "信息部",
+        "广告部"
+      ],
+      "explanationVi": "Người nói dự định điều Tiểu Tạ đến 市场部, phòng tiếp thị. Quản lý Trương sẽ giới thiệu công việc."
+    },
+    {
+      "number": 52,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "小谢，我了解了一下你目前的情况。考虑到你刚进我们公司，缺少这方面的经验，所以我打算让你去市场部，从基础学起，慢慢积累经验。明天上午，张经理会向你详细介绍市场部的工作内容，你有任何问题都可以问他。★说话人让小谢去那个部门，是为了让他：",
+      "options": [
+        "整理文件",
+        "积累经验",
+        "招聘新人",
+        "证明自己"
+      ],
+      "explanationVi": "缺少经验 nêu khó khăn hiện tại. Mục đích của việc bắt đầu từ cơ bản là tích lũy kinh nghiệm."
+    },
+    {
+      "number": 53,
+      "kind": "choice",
+      "answers": [
+        "D"
+      ],
+      "prompt": "申请签证时，首先需要在线上填写申请表，接着通过签证申请服务网站选择线下办理时间，然后按时去使馆交护照、照片等材料，并支付费用。同时，在办理签证的过程中，可以通过网站查看办理的情况。申请通过后，使馆会通知申请人的。★申请签证的第一步是：",
+      "options": [
+        "体检",
+        "答题",
+        "交费",
+        "填写申请表"
+      ],
+      "explanationVi": "首先 đánh dấu bước đầu tiên là điền đơn trực tuyến. Đặt lịch và nộp hồ sơ là các bước sau."
+    },
+    {
+      "number": 54,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "申请签证时，首先需要在线上填写申请表，接着通过签证申请服务网站选择线下办理时间，然后按时去使馆交护照、照片等材料，并支付费用。同时，在办理签证的过程中，可以通过网站查看办理的情况。申请通过后，使馆会通知申请人的。★根据这段话，办理签证时，可以通过什么方式了解情况？",
+      "options": [
+        "读报纸",
+        "查看网站",
+        "联系使馆",
+        "查找资料"
+      ],
+      "explanationVi": "Trong quá trình xin thị thực, người nộp có thể xem tiến độ trên trang web, 通过网站查看."
+    },
+    {
+      "number": 55,
+      "kind": "choice",
+      "answers": [
+        "D"
+      ],
+      "prompt": "海菜花是一种中国才有的，在水中生活的植物。它喜欢阳光多又暖和的地方，并且对水的要求非常严格，稍微有一点儿污染都会受到影响。所以环保部门往往通过海菜花来判断水是否受到了污染，因此它也被叫作“环保菜”。在过去几十年里，受水、气候条件等影响，海菜花的数量一直在减少，不过近几年，由于云南大理加强环境保护，海菜花的数量不断增加。现在，每年5月到10月，洱海北部20公里全部开满了海菜花，十分美丽。★海菜花长在：",
+      "options": [
+        "树上",
+        "山脚下",
+        "深海区",
+        "暖和的水中"
+      ],
+      "explanationVi": "海菜花 sống dưới nước và ưa nơi ấm áp, có ánh sáng. 暖和的水中 kết hợp đúng hai đặc điểm."
+    },
+    {
+      "number": 56,
+      "kind": "choice",
+      "answers": [
+        "D"
+      ],
+      "prompt": "海菜花是一种中国才有的，在水中生活的植物。它喜欢阳光多又暖和的地方，并且对水的要求非常严格，稍微有一点儿污染都会受到影响。所以环保部门往往通过海菜花来判断水是否受到了污染，因此它也被叫作“环保菜”。在过去几十年里，受水、气候条件等影响，海菜花的数量一直在减少，不过近几年，由于云南大理加强环境保护，海菜花的数量不断增加。现在，每年5月到10月，洱海北部20公里全部开满了海菜花，十分美丽。★关于海菜花，可以知道：",
+      "options": [
+        "叶子很大",
+        "晚上开花",
+        "又叫“富菜”",
+        "对生活环境要求严格"
+      ],
+      "explanationVi": "Chỉ một chút ô nhiễm cũng ảnh hưởng đến cây. Điều đó cho thấy cây đòi hỏi môi trường sống rất nghiêm ngặt."
+    },
+    {
+      "number": 57,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "海菜花是一种中国才有的，在水中生活的植物。它喜欢阳光多又暖和的地方，并且对水的要求非常严格，稍微有一点儿污染都会受到影响。所以环保部门往往通过海菜花来判断水是否受到了污染，因此它也被叫作“环保菜”。在过去几十年里，受水、气候条件等影响，海菜花的数量一直在减少，不过近几年，由于云南大理加强环境保护，海菜花的数量不断增加。现在，每年5月到10月，洱海北部20公里全部开满了海菜花，十分美丽。★这段话最可能出现在下列哪本杂志中？",
+      "options": [
+        "《足球少年》",
+        "《植物研究》",
+        "《科技中国》",
+        "《艺术人生》"
+      ],
+      "explanationVi": "Đoạn văn trình bày nơi sống, đặc tính và số lượng của một loài cây nên phù hợp với tạp chí nghiên cứu thực vật."
+    },
+    {
+      "number": 58,
+      "kind": "cloze",
+      "answers": [
+        "C"
+      ],
+      "prompt": "一位作家花了四个月的时间，（），去了41个城市的56家动物园，然后根据这段经历，写了一本与动物园有关的书。有人问这位作家为什么专门去逛动物园，（59），一直想把全中国的动物园都逛一遍。他认为只有了解动物，（60），才能使我们成为更好的人。",
+      "options": [
+        "他说自己从小就很喜欢动物园",
+        "尊重生命",
+        "走遍了中国几乎所有的省"
+      ],
+      "explanationVi": "Cụm 走遍了中国几乎所有的省 nêu phạm vi chuyến đi. Vế sau cụ thể hóa bằng số thành phố và sở thú đã ghé thăm."
+    },
+    {
+      "number": 59,
+      "kind": "cloze",
+      "answers": [
+        "A"
+      ],
+      "prompt": "一位作家花了四个月的时间，（58），去了41个城市的56家动物园，然后根据这段经历，写了一本与动物园有关的书。有人问这位作家为什么专门去逛动物园，（），一直想把全中国的动物园都逛一遍。他认为只有了解动物，（60），才能使我们成为更好的人。",
+      "options": [
+        "他说自己从小就很喜欢动物园",
+        "尊重生命",
+        "走遍了中国几乎所有的省"
+      ],
+      "explanationVi": "Vế trước hỏi vì sao tác giả đi thăm sở thú. Niềm yêu thích từ nhỏ giải thích mong muốn đi khắp cả nước."
+    },
+    {
+      "number": 60,
+      "kind": "cloze",
+      "answers": [
+        "B"
+      ],
+      "prompt": "一位作家花了四个月的时间，（58），去了41个城市的56家动物园，然后根据这段经历，写了一本与动物园有关的书。有人问这位作家为什么专门去逛动物园，（59），一直想把全中国的动物园都逛一遍。他认为只有了解动物，（），才能使我们成为更好的人。",
+      "options": [
+        "他说自己从小就很喜欢动物园",
+        "尊重生命",
+        "走遍了中国几乎所有的省"
+      ],
+      "explanationVi": "尊重生命 đứng song song với 了解动物. Hai hành động này cùng làm điều kiện trong cấu trúc 只有…才…."
+    },
+    {
+      "number": 61,
+      "kind": "cloze",
+      "answers": [
+        "B"
+      ],
+      "prompt": "2023年7月，一些喜爱音乐的人在贵阳举行了一场路边音乐会。（），还有不少来自各个职业的普通人。这场音乐会无需门票，人人都能参加，（62），同时也引起了许多网友关注，很快就在互联网上火了起来，想要参加的人也越来越多，（63）。于是，这样的音乐会开始慢慢从路边走进了大学城、商场前、城市路口……到2025年5月，（64），参加的总人数超过300万。路边音乐会不但丰富了人们的夜生活，也为有音乐梦想的人提供了一定机会。",
+      "options": [
+        "因此吸引了不少热情的观众",
+        "演出的歌手除了专业人员外",
+        "贵阳市一共举行了400多场路边音乐会",
+        "一场音乐会远远不够"
+      ],
+      "explanationVi": "除了…外 kết hợp với 还有 để liệt kê hai nhóm biểu diễn, gồm ca sĩ chuyên nghiệp và người dân nhiều ngành nghề."
+    },
+    {
+      "number": 62,
+      "kind": "cloze",
+      "answers": [
+        "A"
+      ],
+      "prompt": "2023年7月，一些喜爱音乐的人在贵阳举行了一场路边音乐会。（61），还有不少来自各个职业的普通人。这场音乐会无需门票，人人都能参加，（），同时也引起了许多网友关注，很快就在互联网上火了起来，想要参加的人也越来越多，（63）。于是，这样的音乐会开始慢慢从路边走进了大学城、商场前、城市路口……到2025年5月，（64），参加的总人数超过300万。路边音乐会不但丰富了人们的夜生活，也为有音乐梦想的人提供了一定机会。",
+      "options": [
+        "因此吸引了不少热情的观众",
+        "演出的歌手除了专业人员外",
+        "贵阳市一共举行了400多场路边音乐会",
+        "一场音乐会远远不够"
+      ],
+      "explanationVi": "Buổi diễn miễn phí và mở cho mọi người nên thu hút đông khán giả. 因此 nối nguyên nhân với kết quả."
+    },
+    {
+      "number": 63,
+      "kind": "cloze",
+      "answers": [
+        "D"
+      ],
+      "prompt": "2023年7月，一些喜爱音乐的人在贵阳举行了一场路边音乐会。（61），还有不少来自各个职业的普通人。这场音乐会无需门票，人人都能参加，（62），同时也引起了许多网友关注，很快就在互联网上火了起来，想要参加的人也越来越多，（）。于是，这样的音乐会开始慢慢从路边走进了大学城、商场前、城市路口……到2025年5月，（64），参加的总人数超过300万。路边音乐会不但丰富了人们的夜生活，也为有音乐梦想的人提供了一定机会。",
+      "options": [
+        "因此吸引了不少热情的观众",
+        "演出的歌手除了专业人员外",
+        "贵阳市一共举行了400多场路边音乐会",
+        "一场音乐会远远不够"
+      ],
+      "explanationVi": "Số người muốn tham gia ngày càng đông nên một buổi hòa nhạc là chưa đủ. Điều này giải thích việc mở rộng địa điểm."
+    },
+    {
+      "number": 64,
+      "kind": "cloze",
+      "answers": [
+        "C"
+      ],
+      "prompt": "2023年7月，一些喜爱音乐的人在贵阳举行了一场路边音乐会。（61），还有不少来自各个职业的普通人。这场音乐会无需门票，人人都能参加，（62），同时也引起了许多网友关注，很快就在互联网上火了起来，想要参加的人也越来越多，（63）。于是，这样的音乐会开始慢慢从路边走进了大学城、商场前、城市路口……到2025年5月，（），参加的总人数超过300万。路边音乐会不但丰富了人们的夜生活，也为有音乐梦想的人提供了一定机会。",
+      "options": [
+        "因此吸引了不少热情的观众",
+        "演出的歌手除了专业人员外",
+        "贵阳市一共举行了400多场路边音乐会",
+        "一场音乐会远远不够"
+      ],
+      "explanationVi": "Mốc tháng 5 năm 2025 dẫn vào số liệu tổng kết. Hơn 400 buổi diễn đi cùng tổng số hơn ba triệu lượt tham gia."
+    },
+    {
+      "number": 65,
+      "kind": "sentence",
+      "answers": [
+        "您好，请问能用信用卡结账吗？"
+      ],
+      "prompt": "结账",
+      "image": "65-0"
+    },
+    {
+      "number": 66,
+      "kind": "sentence",
+      "answers": [
+        "他画了一幅美丽的风景画。"
+      ],
+      "prompt": "幅",
+      "image": "65-1"
+    },
+    {
+      "number": 67,
+      "kind": "sentence",
+      "answers": [
+        "小张，去把这些文件复印一下。"
+      ],
+      "prompt": "文件",
+      "image": "65-2"
+    },
+    {
+      "number": 68,
+      "kind": "sentence",
+      "answers": [
+        "我的妹妹是一个活泼可爱的小姑娘。"
+      ],
+      "prompt": "活泼",
+      "image": "65-3"
+    },
+    {
+      "number": 69,
+      "kind": "sentence",
+      "answers": [
+        "她今天要拍工作照，所以穿得很正式。"
+      ],
+      "prompt": "正式",
+      "image": "65-4"
+    },
+    {
+      "number": 70,
+      "kind": "essay",
+      "answers": [],
+      "prompt": "请写一篇不少于80字的短文，介绍一下你最难忘的一次旅行。"
+    }
+  ]
+}

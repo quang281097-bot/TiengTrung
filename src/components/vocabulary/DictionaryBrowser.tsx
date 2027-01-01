@@ -1,21 +1,33 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { DictionaryWord } from '../../lib/dictionary';
 import DictionaryDetails from './DictionaryDetails';
 
-export default function DictionaryBrowser() {
+export default function DictionaryBrowser({
+  initialQuery = '',
+  initialLevel = '',
+  initialWords = [],
+  initialTotal = 0,
+}: {
+  initialQuery?: string;
+  initialLevel?: string;
+  initialWords?: DictionaryWord[];
+  initialTotal?: number;
+} = {}) {
   const [query, setQuery] = useState(() => {
+    if (initialQuery) return initialQuery;
     if (typeof window === 'undefined') return '';
     return new URLSearchParams(window.location.search).get('q') ?? '';
   });
-  const [level, setLevel] = useState('');
-  const [words, setWords] = useState<DictionaryWord[]>([]);
-  const [total, setTotal] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const [level, setLevel] = useState(initialLevel);
+  const [words, setWords] = useState<DictionaryWord[]>(initialWords);
+  const [total, setTotal] = useState(initialTotal);
+  const [isLoading, setIsLoading] = useState(initialWords.length === 0);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [error, setError] = useState('');
+  const hadInitialWordsRef = useRef(initialWords.length > 0);
 
   const handleLoadMore = async () => {
     if (isLoadingMore || words.length >= total) return;
@@ -43,7 +55,11 @@ export default function DictionaryBrowser() {
   useEffect(() => {
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
-      setIsLoading(true);
+      if (hadInitialWordsRef.current) {
+        hadInitialWordsRef.current = false;
+      } else {
+        setIsLoading(true);
+      }
       setError('');
       const params = new URLSearchParams();
       if (query.trim()) params.set('q', query.trim());

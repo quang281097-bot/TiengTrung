@@ -1,0 +1,605 @@
+{
+  "code": "HSK30-1",
+  "questions": [
+    {
+      "number": 1,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "1-",
+      "offset": 0
+    },
+    {
+      "number": 2,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "1-",
+      "offset": 3
+    },
+    {
+      "number": 3,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "1-",
+      "offset": 6
+    },
+    {
+      "number": 4,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "4-",
+      "offset": 0
+    },
+    {
+      "number": 5,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "4-",
+      "offset": 3
+    },
+    {
+      "number": 6,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "星期四",
+        "三块钱",
+        "五口人"
+      ]
+    },
+    {
+      "number": 7,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "前边",
+        "做饭",
+        "不客气"
+      ]
+    },
+    {
+      "number": 8,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "不会",
+        "写字",
+        "昨天晚上"
+      ]
+    },
+    {
+      "number": 9,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "好玩儿",
+        "玩电脑",
+        "上大学了"
+      ]
+    },
+    {
+      "number": 10,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "汉语课",
+        "男学生",
+        "我也不认识"
+      ]
+    },
+    {
+      "number": 11,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 12,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 13,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 14,
+      "kind": "pictures",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 15,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 16,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "病了",
+        "没来上学",
+        "不想睡觉"
+      ]
+    },
+    {
+      "number": 17,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "卖车",
+        "打电话",
+        "找手机"
+      ]
+    },
+    {
+      "number": 18,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "很新",
+        "太贵了",
+        "不好看"
+      ]
+    },
+    {
+      "number": 19,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "学校里边",
+        "医院后边",
+        "超市后面"
+      ]
+    },
+    {
+      "number": 20,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "一个月",
+        "三个月",
+        "六个月"
+      ]
+    },
+    {
+      "number": 21,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "prompt": "王先生，再见。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "21-",
+      "explanationVi": "再见 là lời tạm biệt. Tìm người đang vẫy tay chào ông Vương."
+    },
+    {
+      "number": 22,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "prompt": "弟弟很爱唱歌。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "21-",
+      "explanationVi": "唱歌 nghĩa là hát. Chọn hình cậu em trai đang hát."
+    },
+    {
+      "number": 23,
+      "kind": "pictures",
+      "answers": [
+        "D"
+      ],
+      "prompt": "早饭吃鸡蛋和牛奶，怎么样？",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "21-",
+      "explanationVi": "鸡蛋 là trứng và 牛奶 là sữa. Bữa sáng phải có cả hai món."
+    },
+    {
+      "number": 24,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "prompt": "今天是妹妹上小学的第一天。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "21-",
+      "explanationVi": "第一天 chỉ ngày đầu tiên. 妹妹 là em gái và 上小学 là vào tiểu học."
+    },
+    {
+      "number": 25,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "prompt": "早上下雨了，有点儿冷。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "21-",
+      "explanationVi": "下雨了 cho biết trời đã đổ mưa. 有点儿冷 nghĩa là hơi lạnh."
+    },
+    {
+      "number": 26,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "她是谁？",
+      "options": [
+        "2500元。",
+        "坐出租车。",
+        "十岁了。",
+        "我女朋友。",
+        "没关系。",
+        "好的，谢谢！"
+      ],
+      "explanationVi": "谁 hỏi danh tính. 我女朋友 cho biết cô ấy là bạn gái của người trả lời."
+    },
+    {
+      "number": 27,
+      "kind": "match",
+      "answers": [
+        "E"
+      ],
+      "prompt": "对不起。",
+      "options": [
+        "2500元。",
+        "坐出租车。",
+        "十岁了。",
+        "我女朋友。",
+        "没关系。",
+        "好的，谢谢！"
+      ],
+      "explanationVi": "Đáp lại lời xin lỗi 对不起, người nghe dùng 没关系 để nói “Không sao”."
+    },
+    {
+      "number": 28,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "你女儿多大了？",
+      "options": [
+        "2500元。",
+        "坐出租车。",
+        "十岁了。",
+        "我女朋友。",
+        "没关系。",
+        "好的，谢谢！"
+      ],
+      "explanationVi": "多大 hỏi tuổi. 十岁了 nghĩa là đã mười tuổi."
+    },
+    {
+      "number": 29,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "你怎么回学校？",
+      "options": [
+        "2500元。",
+        "坐出租车。",
+        "十岁了。",
+        "我女朋友。",
+        "没关系。",
+        "好的，谢谢！"
+      ],
+      "explanationVi": "怎么 hỏi cách về trường. 坐出租车 là đi bằng taxi."
+    },
+    {
+      "number": 30,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "请问，这个电视多少钱？",
+      "options": [
+        "2500元。",
+        "坐出租车。",
+        "十岁了。",
+        "我女朋友。",
+        "没关系。",
+        "好的，谢谢！"
+      ],
+      "explanationVi": "多少钱 hỏi giá chiếc tivi. 元 là đơn vị tiền trong câu trả lời."
+    },
+    {
+      "number": 31,
+      "kind": "fill",
+      "answers": [
+        "F"
+      ],
+      "prompt": "今天书店里有（）多小朋友。",
+      "options": [
+        "上午",
+        "漂亮",
+        "休息",
+        "叫",
+        "事",
+        "很"
+      ],
+      "explanationVi": "很 đứng trước 多 tạo thành 很多, nghĩa là rất nhiều bạn nhỏ."
+    },
+    {
+      "number": 32,
+      "kind": "fill",
+      "answers": [
+        "A"
+      ],
+      "prompt": "他们（）学了中文。",
+      "options": [
+        "上午",
+        "漂亮",
+        "休息",
+        "叫",
+        "事",
+        "很"
+      ],
+      "explanationVi": "上午 chỉ buổi sáng. Từ chỉ thời gian đứng sau chủ ngữ 他们 và trước động từ 学."
+    },
+    {
+      "number": 33,
+      "kind": "fill",
+      "answers": [
+        "B"
+      ],
+      "prompt": "我觉得第二个杯子（），买那个吧。",
+      "options": [
+        "上午",
+        "漂亮",
+        "休息",
+        "叫",
+        "事",
+        "很"
+      ],
+      "explanationVi": "漂亮 mô tả chiếc cốc thứ hai trông đẹp, giải thích vì sao người nói muốn mua nó."
+    },
+    {
+      "number": 34,
+      "kind": "fill",
+      "answers": [
+        "C"
+      ],
+      "prompt": "下课，同学们（）一下。",
+      "options": [
+        "上午",
+        "漂亮",
+        "休息",
+        "叫",
+        "事",
+        "很"
+      ],
+      "explanationVi": "休息一下 là nghỉ một lát. Cụm này phù hợp với thời điểm vừa tan học."
+    },
+    {
+      "number": 35,
+      "kind": "fill",
+      "answers": [
+        "E"
+      ],
+      "prompt": "A：你说什么？我没听见。B：我说，我明天白天有（），不能来了。",
+      "options": [
+        "上午",
+        "漂亮",
+        "休息",
+        "叫",
+        "事",
+        "很"
+      ],
+      "explanationVi": "有事 nghĩa là có việc bận, giải thích vì sao ngày mai người nói không thể đến."
+    },
+    {
+      "number": 36,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "它叫多多，是我的好朋友，也是我的家人。★“多多”是：",
+      "options": [
+        "小学生",
+        "他的家人",
+        "他男朋友"
+      ],
+      "explanationVi": "也 là “cũng”. Người kể xem Đa Đa vừa là bạn thân vừa là người nhà."
+    },
+    {
+      "number": 37,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "我星期天不上班，要和孩子去看电影。★他星期天要：",
+      "options": [
+        "上班",
+        "看电影",
+        "见同学"
+      ],
+      "explanationVi": "星期天 là Chủ nhật. Người kể được nghỉ và dự định đưa con đi xem phim, 看电影."
+    },
+    {
+      "number": 38,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "妈妈中午做了面条儿，大家都觉得好吃。★大家觉得什么好吃？",
+      "options": [
+        "包子",
+        "面包",
+        "面条儿"
+      ],
+      "explanationVi": "面条儿 là mì. Đó là món mẹ nấu buổi trưa và mọi người đều khen ngon."
+    },
+    {
+      "number": 39,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "八点太早了，我们九点半见吧。★他想几点见？",
+      "options": [
+        "8:00",
+        "9:00",
+        "9:30"
+      ],
+      "explanationVi": "八点 bị cho là quá sớm. Giờ được đề nghị là 九点半, tức 9 giờ 30."
+    },
+    {
+      "number": 40,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "prompt": "我姐姐是医生，她工作很忙。★姐姐：",
+      "options": [
+        "工作忙",
+        "还在读书",
+        "到国外了"
+      ],
+      "explanationVi": "姐姐 là bác sĩ. Cụm 工作很忙 cho biết công việc của chị rất bận."
+    }
+  ]
+}

@@ -1,0 +1,960 @@
+{
+  "code": "HSK30-3",
+  "questions": [
+    {
+      "number": 1,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "1-"
+    },
+    {
+      "number": 2,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "1-"
+    },
+    {
+      "number": 3,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "1-"
+    },
+    {
+      "number": 4,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "1-"
+    },
+    {
+      "number": 5,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "1-"
+    },
+    {
+      "number": 6,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "6-"
+    },
+    {
+      "number": 7,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "6-"
+    },
+    {
+      "number": 8,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "6-"
+    },
+    {
+      "number": 9,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "6-"
+    },
+    {
+      "number": 10,
+      "kind": "pictures",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "6-"
+    },
+    {
+      "number": 11,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "跳舞",
+        "讲故事",
+        "唱中文歌"
+      ]
+    },
+    {
+      "number": 12,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "住院了",
+        "变胖了",
+        "太累了"
+      ]
+    },
+    {
+      "number": 13,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "9:05",
+        "10:15",
+        "10:30"
+      ]
+    },
+    {
+      "number": 14,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "手表坏了",
+        "书包丢了",
+        "电脑不能开机"
+      ]
+    },
+    {
+      "number": 15,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "宾馆",
+        "球场",
+        "卫生间"
+      ]
+    },
+    {
+      "number": 16,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "是电子书",
+        "和历史有关",
+        "有五千多页"
+      ]
+    },
+    {
+      "number": 17,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "今天",
+        "周六",
+        "星期天"
+      ]
+    },
+    {
+      "number": 18,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "太旧了",
+        "离药店远",
+        "附近环境好"
+      ]
+    },
+    {
+      "number": 19,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "在检票",
+        "担心儿子",
+        "要出国留学"
+      ]
+    },
+    {
+      "number": 20,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "三层的",
+        "红色的",
+        "水果的"
+      ]
+    },
+    {
+      "number": 21,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "不做难题",
+        "复习汉字",
+        "看清楚要求"
+      ]
+    },
+    {
+      "number": 22,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "河边",
+        "街上",
+        "草地上"
+      ]
+    },
+    {
+      "number": 23,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "习惯差",
+        "每晚扫地",
+        "正在洗碗"
+      ]
+    },
+    {
+      "number": 24,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "凉快",
+        "刮大风",
+        "晴天少"
+      ]
+    },
+    {
+      "number": 25,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "经常哭",
+        "总是吃糖",
+        "刷牙时间短"
+      ]
+    },
+    {
+      "number": 26,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "出院了",
+        "要来做客",
+        "已经搬家了"
+      ]
+    },
+    {
+      "number": 27,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "害怕水",
+        "没人教她",
+        "练习不认真"
+      ]
+    },
+    {
+      "number": 28,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "叔叔",
+        "名人",
+        "女朋友"
+      ]
+    },
+    {
+      "number": 29,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "北京市",
+        "中国东北",
+        "其他国家"
+      ]
+    },
+    {
+      "number": 30,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "假期长",
+        "想看世界",
+        "能学外语"
+      ]
+    },
+    {
+      "number": 31,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "这条裙子很漂亮，但是我有一条几乎一样的。",
+      "options": [
+        "那我们还是买别的衣服吧。",
+        "您刚才坐几号桌？我让服务员找一下。",
+        "我会在里面加菜和肉，其实挺健康的。",
+        "小矮马，它们个子比较小，可爱极了。",
+        "当然。我们先坐公交车，然后换地铁。",
+        "我水平不高，怕影响大家。"
+      ],
+      "explanationVi": "Người nghe đã có một chiếc váy gần giống nên đề nghị tìm mua quần áo khác, 别的衣服."
+    },
+    {
+      "number": 32,
+      "kind": "match",
+      "answers": [
+        "F"
+      ],
+      "prompt": "你为什么不参加后天的篮球比赛？",
+      "options": [
+        "那我们还是买别的衣服吧。",
+        "您刚才坐几号桌？我让服务员找一下。",
+        "我会在里面加菜和肉，其实挺健康的。",
+        "小矮马，它们个子比较小，可爱极了。",
+        "当然。我们先坐公交车，然后换地铁。",
+        "我水平不高，怕影响大家。"
+      ],
+      "explanationVi": "为什么 hỏi lý do. Người trả lời tự nhận trình độ thấp và sợ ảnh hưởng đến cả đội."
+    },
+    {
+      "number": 33,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "我把一个本子忘在这儿了，是黑色的，大概这么大。",
+      "options": [
+        "那我们还是买别的衣服吧。",
+        "您刚才坐几号桌？我让服务员找一下。",
+        "我会在里面加菜和肉，其实挺健康的。",
+        "小矮马，它们个子比较小，可爱极了。",
+        "当然。我们先坐公交车，然后换地铁。",
+        "我水平不高，怕影响大家。"
+      ],
+      "explanationVi": "Người khách để quên sổ. Hỏi số bàn giúp nhân viên biết cần tìm ở đâu."
+    },
+    {
+      "number": 34,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "你不能每天只吃方便面，会生病的。",
+      "options": [
+        "那我们还是买别的衣服吧。",
+        "您刚才坐几号桌？我让服务员找一下。",
+        "我会在里面加菜和肉，其实挺健康的。",
+        "小矮马，它们个子比较小，可爱极了。",
+        "当然。我们先坐公交车，然后换地铁。",
+        "我水平不高，怕影响大家。"
+      ],
+      "explanationVi": "Lời khuyên về mì ăn liền được đáp lại bằng việc cho thêm rau và thịt để món ăn đủ chất hơn."
+    },
+    {
+      "number": 35,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "你喜欢动物园里的哪种动物？",
+      "options": [
+        "那我们还是买别的衣服吧。",
+        "您刚才坐几号桌？我让服务员找一下。",
+        "我会在里面加菜和肉，其实挺健康的。",
+        "小矮马，它们个子比较小，可爱极了。",
+        "当然。我们先坐公交车，然后换地铁。",
+        "我水平不高，怕影响大家。"
+      ],
+      "explanationVi": "哪种动物 hỏi loài vật. 小矮马 là ngựa lùn, được mô tả là nhỏ và đáng yêu."
+    },
+    {
+      "number": 36,
+      "kind": "match",
+      "answers": [
+        "E"
+      ],
+      "prompt": "没问题，有不明白的问我就行。",
+      "options": [
+        "您好！我是李冰，是您妻子的同事。",
+        "八元五角。要不要来点儿？",
+        "经理怎么不在办公室？",
+        "你到哪儿了？表演快开始了。",
+        "我上节数学课没来，能看看你的笔记吗？明天还你。"
+      ],
+      "explanationVi": "没问题 thể hiện sự đồng ý cho mượn vở ghi. Người cho mượn còn sẵn sàng giải đáp thắc mắc."
+    },
+    {
+      "number": 37,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "这位是我爱人张南，他在图书馆上班。",
+      "options": [
+        "您好！我是李冰，是您妻子的同事。",
+        "八元五角。要不要来点儿？",
+        "经理怎么不在办公室？",
+        "你到哪儿了？表演快开始了。",
+        "我上节数学课没来，能看看你的笔记吗？明天还你。"
+      ],
+      "explanationVi": "Người vợ giới thiệu chồng là Trương Nam. Người đối diện chào anh và tự giới thiệu là đồng nghiệp của vợ anh."
+    },
+    {
+      "number": 38,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "他休假了，你有事可以给他发邮件。",
+      "options": [
+        "您好！我是李冰，是您妻子的同事。",
+        "八元五角。要不要来点儿？",
+        "经理怎么不在办公室？",
+        "你到哪儿了？表演快开始了。",
+        "我上节数学课没来，能看看你的笔记吗？明天还你。"
+      ],
+      "explanationVi": "休假 là nghỉ phép. Đây là lý do quản lý vắng mặt ở văn phòng."
+    },
+    {
+      "number": 39,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "别急，我已经上电梯了。",
+      "options": [
+        "您好！我是李冰，是您妻子的同事。",
+        "八元五角。要不要来点儿？",
+        "经理怎么不在办公室？",
+        "你到哪儿了？表演快开始了。",
+        "我上节数学课没来，能看看你的笔记吗？明天还你。"
+      ],
+      "explanationVi": "Người đang chờ hỏi bạn đến đâu vì buổi diễn sắp bắt đầu. Câu đáp cho biết bạn đã vào thang máy."
+    },
+    {
+      "number": 40,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "请问香蕉多少钱一公斤？",
+      "options": [
+        "您好！我是李冰，是您妻子的同事。",
+        "八元五角。要不要来点儿？",
+        "经理怎么不在办公室？",
+        "你到哪儿了？表演快开始了。",
+        "我上节数学课没来，能看看你的笔记吗？明天还你。"
+      ],
+      "explanationVi": "多少钱一公斤 hỏi giá một ký. 八元五角 tương đương 8,5 tệ."
+    },
+    {
+      "number": 41,
+      "kind": "fill",
+      "answers": [
+        "D"
+      ],
+      "prompt": "女儿下（）要上初中三年级了。",
+      "options": [
+        "地方",
+        "迟到",
+        "封",
+        "学期",
+        "鞋",
+        "终于"
+      ],
+      "explanationVi": "下学期 là học kỳ tới. Con gái sẽ lên lớp cuối cấp trung học cơ sở vào thời điểm đó."
+    },
+    {
+      "number": 42,
+      "kind": "fill",
+      "answers": [
+        "B"
+      ],
+      "prompt": "那个男孩儿这个月一共（）七回了。",
+      "options": [
+        "地方",
+        "迟到",
+        "封",
+        "学期",
+        "鞋",
+        "终于"
+      ],
+      "explanationVi": "七回 nghĩa là bảy lần. 迟到 là hành động đến muộn, có thể đếm số lần."
+    },
+    {
+      "number": 43,
+      "kind": "fill",
+      "answers": [
+        "C"
+      ],
+      "prompt": "这儿有一（）信，好像是给你的。",
+      "options": [
+        "地方",
+        "迟到",
+        "封",
+        "学期",
+        "鞋",
+        "终于"
+      ],
+      "explanationVi": "封 là lượng từ của thư. 一封信 nghĩa là một bức thư."
+    },
+    {
+      "number": 44,
+      "kind": "fill",
+      "answers": [
+        "A"
+      ],
+      "prompt": "洗手间（）小，放不下那么大的洗衣机。",
+      "options": [
+        "地方",
+        "迟到",
+        "封",
+        "学期",
+        "鞋",
+        "终于"
+      ],
+      "explanationVi": "地方小 nghĩa là ít chỗ. Phòng vệ sinh nhỏ nên không đặt vừa máy giặt lớn."
+    },
+    {
+      "number": 45,
+      "kind": "fill",
+      "answers": [
+        "F"
+      ],
+      "prompt": "在大人的帮助下，妹妹（）学会了用筷子吃饭。",
+      "options": [
+        "地方",
+        "迟到",
+        "封",
+        "学期",
+        "鞋",
+        "终于"
+      ],
+      "explanationVi": "终于 diễn tả kết quả sau một quá trình cố gắng. Em gái cuối cùng đã biết dùng đũa."
+    },
+    {
+      "number": 46,
+      "kind": "fill",
+      "answers": [
+        "F"
+      ],
+      "prompt": "A：你的声音怎么变成这样了？B：我昨天开了一晚上空调，早上起来就（）了。",
+      "options": [
+        "或者",
+        "一块儿",
+        "以上",
+        "护照",
+        "马路",
+        "感冒"
+      ],
+      "explanationVi": "Giọng nói thay đổi sau một đêm bật điều hòa. 感冒了 nghĩa là bị cảm."
+    },
+    {
+      "number": 47,
+      "kind": "fill",
+      "answers": [
+        "A"
+      ],
+      "prompt": "A：您口渴了吧？要不要喝杯茶（）咖啡？B：不用了，我喝矿泉水就行。",
+      "options": [
+        "或者",
+        "一块儿",
+        "以上",
+        "护照",
+        "马路",
+        "感冒"
+      ],
+      "explanationVi": "或者 nối hai đồ uống được đề nghị trong câu hỏi có 要不要. Người nghe có thể từ chối cả hai."
+    },
+    {
+      "number": 48,
+      "kind": "fill",
+      "answers": [
+        "E"
+      ],
+      "prompt": "A：别一边过（），一边玩手机，小心路上的车！B：对不起，我以后不这样了。",
+      "options": [
+        "或者",
+        "一块儿",
+        "以上",
+        "护照",
+        "马路",
+        "感冒"
+      ],
+      "explanationVi": "过马路 nghĩa là sang đường. Lời cảnh báo nhắc người nghe chú ý xe cộ."
+    },
+    {
+      "number": 49,
+      "kind": "fill",
+      "answers": [
+        "B"
+      ],
+      "prompt": "A：等我一下，我去洗个澡，然后跟你们（）聊天儿。B：好，快去吧。",
+      "options": [
+        "或者",
+        "一块儿",
+        "以上",
+        "护照",
+        "马路",
+        "感冒"
+      ],
+      "explanationVi": "跟你们一块儿 nghĩa là cùng các bạn. Người nói sẽ quay lại trò chuyện sau khi tắm."
+    },
+    {
+      "number": 50,
+      "kind": "fill",
+      "answers": [
+        "C"
+      ],
+      "prompt": "A：你网球为什么打得这么好？B：因为我去年一半（）的时间都在练习打球。",
+      "options": [
+        "或者",
+        "一块儿",
+        "以上",
+        "护照",
+        "马路",
+        "感冒"
+      ],
+      "explanationVi": "一半以上 là từ một nửa trở lên. Cụm này bổ nghĩa cho thời gian dành để tập quần vợt."
+    },
+    {
+      "number": 51,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "小海刚来中国生活，除了我以外，没什么认识的人。快要到春节了，我想请他来咱们家过节，一起包饺子、看电视。★小海：",
+      "options": [
+        "是游客",
+        "打算请客",
+        "来中国不久"
+      ],
+      "explanationVi": "刚来 nghĩa là mới đến. 来中国不久 diễn đạt lại việc Tiểu Hải sang Trung Quốc chưa lâu."
+    },
+    {
+      "number": 52,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "难过的时候，我会选择做一些运动，比如出去跑跑步、骑会儿车。每次不需要锻炼太久，只要让身体动起来，我心里就会觉得舒服很多。★他难过时会怎么做？",
+      "options": [
+        "笑一笑",
+        "锻炼身体",
+        "喝几瓶饮料"
+      ],
+      "explanationVi": "Chạy bộ và đạp xe đều là hoạt động 锻炼身体, tức tập thể dục để thấy dễ chịu hơn."
+    },
+    {
+      "number": 53,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "那个公园非常有名，它有个好听的名字，叫“城市花园”，因为里面到处都开着漂亮的花。★那个公园：",
+      "options": [
+        "在山上",
+        "花特别多",
+        "可以坐船"
+      ],
+      "explanationVi": "到处都开着漂亮的花 cho biết khắp nơi đều có hoa nở, phù hợp với tên gọi khu vườn thành phố."
+    },
+    {
+      "number": 54,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "爷爷在一个小学旁边开了家饭店，只卖面条儿、鸡腿和羊肉包子，孩子们放学后都会去那儿买吃的。★关于那家饭店，可以知道什么？",
+      "options": [
+        "没有菜单",
+        "在校园里",
+        "受小学生欢迎"
+      ],
+      "explanationVi": "孩子们放学后都会去 cho biết học sinh thường mua đồ ăn tại quán sau giờ học."
+    },
+    {
+      "number": 55,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "prompt": "我把名单发给大家了，请再检查一下自己的姓名、电话、邮箱，如果有问题，请在星期日中午前找我。★他让大家检查：",
+      "options": [
+        "电话号码",
+        "上衣大小",
+        "银行卡号"
+      ],
+      "explanationVi": "Danh sách cần kiểm tra có họ tên, điện thoại và email. 电话号码 là số điện thoại."
+    },
+    {
+      "number": 56,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "为了让班里的学生看得更清楚，我会用不同颜色的笔在黑板上写字：黄色的是常用的字词和句子，白色的是课文，蓝色的是作业。★他用什么颜色的笔写常用字词？",
+      "options": [
+        "绿色",
+        "蓝色",
+        "黄色"
+      ],
+      "explanationVi": "Bút vàng dùng cho từ và câu thường gặp. Màu trắng dành cho bài khóa, màu xanh dành cho bài tập."
+    },
+    {
+      "number": 57,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "prompt": "兴趣是最好的老师。如果对一件事情很感兴趣，人们一般会花更多时间学习，也更容易坚持。比如我对照相很感兴趣，为了提高自己的水平，我常常去外边拍照，还会在网上学习不同的拍照方法。★根据这段话，感兴趣的事情：",
+      "options": [
+        "不难坚持",
+        "可能变化",
+        "必须是有用的"
+      ],
+      "explanationVi": "更容易坚持 nghĩa là dễ duy trì hơn. 不难坚持 diễn đạt cùng ý bằng cách phủ định 难."
+    },
+    {
+      "number": 58,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "兴趣是最好的老师。如果对一件事情很感兴趣，人们一般会花更多时间学习，也更容易坚持。比如我对照相很感兴趣，为了提高自己的水平，我常常去外边拍照，还会在网上学习不同的拍照方法。★为了提高拍照水平，他：",
+      "options": [
+        "去大学上课",
+        "常出门拍照",
+        "买不同的相机"
+      ],
+      "explanationVi": "常常去外边拍照 cho biết người kể thường ra ngoài chụp ảnh để nâng cao kỹ năng."
+    },
+    {
+      "number": 59,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "我过去一直不快乐，因为我总是在努力让别人满意，以为这样才能得到大家的关注和喜爱。后来我慢慢懂得了：让自己满意才是最重要的。我开始学会对别人说“不”，开始认真地关心和照顾自己。这不但让我感到快乐，而且也让我和家人、朋友的关系越来越近了。★他过去：",
+      "options": [
+        "非常爱生气",
+        "希望别人满意",
+        "不相信身边的人"
+      ],
+      "explanationVi": "过去 hỏi về trước đây. Khi đó người kể luôn cố làm người khác hài lòng, 让别人满意."
+    },
+    {
+      "number": 60,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "prompt": "我过去一直不快乐，因为我总是在努力让别人满意，以为这样才能得到大家的关注和喜爱。后来我慢慢懂得了：让自己满意才是最重要的。我开始学会对别人说“不”，开始认真地关心和照顾自己。这不但让我感到快乐，而且也让我和家人、朋友的关系越来越近了。★他现在学会了：",
+      "options": [
+        "关心自己",
+        "照顾老人",
+        "怎样养小孩儿"
+      ],
+      "explanationVi": "后来 đánh dấu sự thay đổi. Người kể đã biết quan tâm và chăm sóc chính mình, 关心自己."
+    },
+    {
+      "number": 61,
+      "kind": "character",
+      "answers": [
+        "方"
+      ],
+      "prompt": "听说这些鸟是从北（fāng）飞过来的。"
+    },
+    {
+      "number": 62,
+      "kind": "character",
+      "answers": [
+        "该"
+      ],
+      "prompt": "没有经过我的同意，你不（gāi）动我的东西。"
+    },
+    {
+      "number": 63,
+      "kind": "character",
+      "answers": [
+        "毛"
+      ],
+      "prompt": "这里一个鸡蛋只要八（máo）钱。"
+    },
+    {
+      "number": 64,
+      "kind": "character",
+      "answers": [
+        "成"
+      ],
+      "prompt": "小东这次中文考试考了第一，（chéng）绩比上次高十分。"
+    },
+    {
+      "number": 65,
+      "kind": "character",
+      "answers": [
+        "法"
+      ],
+      "prompt": "牛先生认为这个办（fǎ）不能解决问题。"
+    },
+    {
+      "number": 66,
+      "kind": "sentence",
+      "answers": [
+        "姐姐羽毛球打得很好。"
+      ],
+      "prompt": "羽毛球",
+      "image": "66-0"
+    },
+    {
+      "number": 67,
+      "kind": "sentence",
+      "answers": [
+        "我已经饱了，不吃了。"
+      ],
+      "prompt": "饱",
+      "image": "66-1"
+    },
+    {
+      "number": 68,
+      "kind": "sentence",
+      "answers": [
+        "我周末常常去爬山。"
+      ],
+      "prompt": "爬",
+      "image": "66-2"
+    },
+    {
+      "number": 69,
+      "kind": "sentence",
+      "answers": [
+        "他们两个今天结婚了。"
+      ],
+      "prompt": "结婚",
+      "image": "66-3"
+    },
+    {
+      "number": 70,
+      "kind": "sentence",
+      "answers": [
+        "根据地图，我们应该向那边走。"
+      ],
+      "prompt": "地图",
+      "image": "66-4"
+    }
+  ]
+}

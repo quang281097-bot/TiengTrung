@@ -37,8 +37,16 @@ import { hsk3Warmups } from '../../../data/hsk3Warmups';
 import { activeCourseLevels, courseLevels } from '../../../data/homeData';
 import { hsk1Lesson } from '../../../data/practiceData';
 
-import { pageMetadata } from '../../../lib/seo';
+import {
+  breadcrumbJsonLd,
+  OG_IMAGES,
+  pageMetadata,
+  serializeJsonLd,
+  SITE_NAME,
+  SITE_URL,
+} from '../../../lib/seo';
 import { getCourseAccess } from '../../../lib/courseAccess';
+import '../../../styles/seo-hub.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,7 +84,7 @@ export async function generateMetadata({ searchParams }: LearnProps) {
     return { title: 'Học tiếng Trung theo giáo trình HSK', robots: { index: false } };
   }
   const access = await getCourseAccess();
-  if (access.status(`hsk-${level}`) !== 'open') {
+  if (access.status(`hsk-${level}`) === 'locked') {
     return { title: `Khóa học HSK ${level}`, robots: { index: false } };
   }
 
@@ -84,10 +92,21 @@ export async function generateMetadata({ searchParams }: LearnProps) {
     : level === 3 ? HSK3_CATALOG[number as SupportedHsk3LessonNumber]
     : level === 2 ? HSK2_CATALOG[number as SupportedHsk2LessonNumber]
     : HSK1_LESSONS_MAP[number as ReadyHsk1LessonNumber].meta;
+  const grammarNote = 'grammarSummaryVi' in meta && meta.grammarSummaryVi
+    ? ` Trọng tâm: ${meta.grammarSummaryVi}.`
+    : '';
+  const pinyinNote = meta.titlePinyin ? ` (${meta.titlePinyin})` : '';
   return pageMetadata(
     lesson.href,
-    `HSK ${level} bài ${number} – ${meta.titleVi}`,
-    `Học bài ${number} trong giáo trình HSK ${level} “${meta.titleZh}” (${meta.titleVi}). Ôn từ vựng, nghe bài khóa và luyện tập cùng DoDo Tiếng Trung.`,
+    `HSK ${level} Bài ${number}: ${meta.titleZh} – ${meta.titleVi}`,
+    `Học bài ${number} Giáo trình HSK ${level} chuẩn HSK 3.0: “${meta.titleZh}”${pinyinNote} — ${meta.titleVi}.${grammarNote} Có audio phòng thu, từ vựng và bài tập tương tác miễn phí.`,
+    [
+      `hsk ${level} bài ${number}`,
+      `giáo trình hsk ${level} bài ${number}`,
+      `từ vựng hsk ${level} bài ${number}`,
+      meta.titleZh,
+    ],
+    { image: OG_IMAGES.courses },
   );
 }
 
@@ -161,9 +180,63 @@ export default async function LearnPage({ searchParams }: LearnProps) {
   const access = await getCourseAccess();
   const slug = `hsk-${requestedLevel}`;
   const status = access.isAdmin ? 'open' : access.status(slug);
+  const lessonHref = `/learn?level=${requestedLevel}&lesson=${lessonNumber}`;
+  const hubPath = `/giao-trinh-hsk-${requestedLevel}`;
+  const isIndexedLevel = status === 'open' && requestedLevel >= 1 && requestedLevel <= 4;
+  const breadcrumbs = isIndexedLevel
+    ? breadcrumbJsonLd([
+        { name: SITE_NAME, path: '/' },
+        { name: `Giáo trình HSK ${requestedLevel}`, path: hubPath },
+        { name: `Bài ${lessonNumber}`, path: lessonHref },
+      ])
+    : null;
+  const lessonSchema = isIndexedLevel
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'LearningResource',
+        name: `Giáo trình HSK ${requestedLevel} · Bài ${lessonNumber}`,
+        url: new URL(lessonHref, SITE_URL).href,
+        inLanguage: ['vi', 'zh-CN'],
+        educationalLevel: `HSK ${requestedLevel}`,
+        isAccessibleForFree: true,
+        isPartOf: {
+          '@type': 'Course',
+          name: `Giáo trình HSK ${requestedLevel} (Chuẩn HSK 3.0)`,
+          url: `${SITE_URL}${hubPath}`,
+        },
+        provider: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+      }
+    : null;
+
   return (
     <CourseAccessGate slug={slug} label={`HSK ${requestedLevel}`} status={status} adminPreview={access.isAdmin}>
-      {status === 'open' && <LessonContent requestedLevel={requestedLevel} lessonNumber={lessonNumber} />}
+      {status === 'open' && (
+        <>
+          {breadcrumbs && (
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} />
+          )}
+          {lessonSchema && (
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(lessonSchema) }} />
+          )}
+          <LessonContent requestedLevel={requestedLevel} lessonNumber={lessonNumber} />
+          {requestedLevel >= 1 && requestedLevel <= 4 && (
+            <nav className="seo-link-pills" style={{ marginTop: 22 }} aria-label="Điều hướng bài học HSK">
+              <Link href={hubPath} className="seo-link-pill">Mục lục Giáo trình HSK {requestedLevel}</Link>
+              {lessonNumber > 1 && (
+                <Link href={`/learn?level=${requestedLevel}&lesson=${lessonNumber - 1}`} className="seo-link-pill" prefetch={false}>
+                  ← Bài {lessonNumber - 1}
+                </Link>
+              )}
+              {lessonNumber < maxLessonForLevel && (
+                <Link href={`/learn?level=${requestedLevel}&lesson=${lessonNumber + 1}`} className="seo-link-pill" prefetch={false}>
+                  Bài {lessonNumber + 1} →
+                </Link>
+              )}
+              <Link href={`/review?deck=hsk-${requestedLevel}`} className="seo-link-pill">Ôn Flashcard HSK {requestedLevel}</Link>
+            </nav>
+          )}
+        </>
+      )}
     </CourseAccessGate>
   );
 }

@@ -22,6 +22,7 @@ function NavItem({ item, pathname }: { item: NavLink; pathname: string }) {
   return (
     <Link
       href={item.href}
+      prefetch={false}
       className={`lx-nav-item${active ? ' is-active' : ''}${pending ? ' is-pending' : ''}`}
       aria-current={active ? 'page' : undefined}
       aria-busy={pending || undefined}
@@ -87,9 +88,9 @@ function SidebarInner() {
   return (
     <aside className={`lx-sidebar${isCollapsed ? ' is-collapsed' : ''}`} aria-label="Điều hướng chính">
       <div className="lx-sidebar-header">
-        <Link href="/" className="lx-brand">
+        <Link href="/" prefetch={false} className="lx-brand">
           <div className="lx-brand-logo-wrap">
-            <img src="/logo.png" alt="DoDo logo" className="lx-brand-logo" width={40} height={40} />
+            <img src="/favicon-96x96.png" alt="DoDo Tiếng Trung" className="lx-brand-logo" width={40} height={40} />
           </div>
           <div className="lx-brand-text">
             <span className="lx-brand-name">
@@ -231,6 +232,7 @@ function SidebarInner() {
         </div>
         <Link
           href="/support"
+          prefetch={false}
           className="lx-help-link"
           onClick={() => beginNavigation('/support')}
         >

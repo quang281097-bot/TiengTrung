@@ -1,4 +1,5 @@
 import { getPool } from './db';
+import { readingImageUrlSql } from './readingImages';
 import { readingVocabularyJsonSql } from './readingVocabularyDb';
 
 export type ReadingRecord = {
@@ -26,7 +27,7 @@ export async function getPublishedReadings(userId?: string): Promise<ReadingReco
       `SELECT r.id, c.hsk_level AS "hskLevel", r.slug, r.title_vi AS title,
               r.title_zh AS "titleZh", r.passage_zh AS "passageZh", r.pinyin,
               r.translation_vi AS "translationVi", ${readingVocabularyJsonSql} AS "importantVocabulary",
-              r.image_url AS "imageUrl", r.est_minutes AS "estMinutes", r.is_published AS "isPublished",
+              ${readingImageUrlSql} AS "imageUrl", r.est_minutes AS "estMinutes", r.is_published AS "isPublished",
               (p.completed_at IS NOT NULL) AS completed
        FROM bai_doc r
        JOIN khoa_hoc c ON c.id = r.course_id

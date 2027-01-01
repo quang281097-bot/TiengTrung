@@ -1,0 +1,880 @@
+{
+  "code": "HSK30-2",
+  "questions": [
+    {
+      "number": 1,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "1-",
+      "offset": 0
+    },
+    {
+      "number": 2,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "1-",
+      "offset": 3
+    },
+    {
+      "number": 3,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "1-",
+      "offset": 6
+    },
+    {
+      "number": 4,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "4-",
+      "offset": 0
+    },
+    {
+      "number": 5,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "4-",
+      "offset": 3
+    },
+    {
+      "number": 6,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "6-"
+    },
+    {
+      "number": 7,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "6-"
+    },
+    {
+      "number": 8,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "6-"
+    },
+    {
+      "number": 9,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "6-"
+    },
+    {
+      "number": 10,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "6-"
+    },
+    {
+      "number": 11,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 12,
+      "kind": "pictures",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 13,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 14,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 15,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 16,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "坐地铁",
+        "坐火车",
+        "坐公交车"
+      ]
+    },
+    {
+      "number": 17,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "医院旁边",
+        "酒店外面",
+        "商场里面"
+      ]
+    },
+    {
+      "number": 18,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "下雪了",
+        "下雨了",
+        "阴天了"
+      ]
+    },
+    {
+      "number": 19,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "裤子长",
+        "太贵了",
+        "不好听"
+      ]
+    },
+    {
+      "number": 20,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "2012年",
+        "2020年",
+        "2024年"
+      ]
+    },
+    {
+      "number": 21,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "开飞机",
+        "吃面包",
+        "买书包"
+      ]
+    },
+    {
+      "number": 22,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "妻子",
+        "同学",
+        "李女士"
+      ]
+    },
+    {
+      "number": 23,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "没吃早饭",
+        "不想学习",
+        "眼睛不舒服"
+      ]
+    },
+    {
+      "number": 24,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "喜欢的歌",
+        "超市在哪儿",
+        "最好的朋友"
+      ]
+    },
+    {
+      "number": 25,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "机场",
+        "车站",
+        "电影院"
+      ]
+    },
+    {
+      "number": 26,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "prompt": "喂，电脑出问题了，不能上网了。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-",
+      "explanationVi": "电脑 là máy tính. 不能上网 nghĩa là không truy cập mạng được."
+    },
+    {
+      "number": 27,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "prompt": "可以和我一起跳个舞吗？",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-",
+      "explanationVi": "跳个舞 là nhảy một điệu. 一起 cho biết người nói muốn có bạn nhảy cùng."
+    },
+    {
+      "number": 28,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "prompt": "这只小猫的眼睛是绿色的。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-",
+      "explanationVi": "小猫 là mèo con. Chi tiết cần tìm ở đôi mắt là 绿色, màu xanh lá."
+    },
+    {
+      "number": 29,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "prompt": "这个药一天吃三次。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-",
+      "explanationVi": "药 là thuốc, 一天三次 là ba lần mỗi ngày. Chọn hình liên quan đến việc uống thuốc."
+    },
+    {
+      "number": 30,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "prompt": "那里不能游泳，不要过去！",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-",
+      "explanationVi": "不能游泳 là cấm bơi. 不要过去 cũng là lời cảnh báo đừng đi tới đó."
+    },
+    {
+      "number": 31,
+      "kind": "fill",
+      "answers": [
+        "C"
+      ],
+      "prompt": "他（）就爱运动。",
+      "options": [
+        "跟",
+        "打车",
+        "从小",
+        "楼",
+        "多",
+        "远"
+      ],
+      "explanationVi": "从小 nghĩa là từ nhỏ. Cấu trúc 从小就爱运动 diễn tả sở thích đã có từ bé."
+    },
+    {
+      "number": 32,
+      "kind": "fill",
+      "answers": [
+        "A"
+      ],
+      "prompt": "中国怎么样？快（）我说说。",
+      "options": [
+        "跟",
+        "打车",
+        "从小",
+        "楼",
+        "多",
+        "远"
+      ],
+      "explanationVi": "跟我说说 nghĩa là kể cho tôi nghe. 跟 giới thiệu người đối thoại."
+    },
+    {
+      "number": 33,
+      "kind": "fill",
+      "answers": [
+        "D"
+      ],
+      "prompt": "你出来了吗？我到（）下了。",
+      "options": [
+        "跟",
+        "打车",
+        "从小",
+        "楼",
+        "多",
+        "远"
+      ],
+      "explanationVi": "楼下 là dưới nhà. Người nói đã đến nơi nên hỏi đối phương ra ngoài chưa."
+    },
+    {
+      "number": 34,
+      "kind": "fill",
+      "answers": [
+        "B"
+      ],
+      "prompt": "A：你一会儿怎么去商店？B：我（）去。",
+      "options": [
+        "跟",
+        "打车",
+        "从小",
+        "楼",
+        "多",
+        "远"
+      ],
+      "explanationVi": "怎么去 hỏi cách đi. 打车 là gọi taxi để đến cửa hàng."
+    },
+    {
+      "number": 35,
+      "kind": "fill",
+      "answers": [
+        "F"
+      ],
+      "prompt": "A：这个新开的电影院在哪儿？B：离你家不（），走路十几分钟。",
+      "options": [
+        "跟",
+        "打车",
+        "从小",
+        "楼",
+        "多",
+        "远"
+      ],
+      "explanationVi": "离你家不远 nghĩa là cách nhà bạn không xa. Đi bộ hơn mười phút là đến."
+    },
+    {
+      "number": 36,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "你慢一点儿，别跑了。",
+      "options": [
+        "谁在外面？怎么不进来？",
+        "我姓“高”，我叫“高汉文”。",
+        "所以现在还不能住。",
+        "时间还早呢，11点到就可以。",
+        "李老师在哪儿？你看见他了吗？",
+        "我最大的爱好是唱歌，你呢？"
+      ],
+      "explanationVi": "Lời nhắc đừng chạy phù hợp với 时间还早, nghĩa là vẫn còn sớm và chỉ cần đến lúc 11 giờ."
+    },
+    {
+      "number": 37,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "虽然我是外国人，但我有一个中文名字。",
+      "options": [
+        "谁在外面？怎么不进来？",
+        "我姓“高”，我叫“高汉文”。",
+        "所以现在还不能住。",
+        "时间还早呢，11点到就可以。",
+        "李老师在哪儿？你看见他了吗？",
+        "我最大的爱好是唱歌，你呢？"
+      ],
+      "explanationVi": "Người nói có tên tiếng Trung nên giới thiệu họ 高 và tên đầy đủ 高汉文."
+    },
+    {
+      "number": 38,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "是我，帮我开一下门。",
+      "options": [
+        "谁在外面？怎么不进来？",
+        "我姓“高”，我叫“高汉文”。",
+        "所以现在还不能住。",
+        "时间还早呢，11点到就可以。",
+        "李老师在哪儿？你看见他了吗？",
+        "我最大的爱好是唱歌，你呢？"
+      ],
+      "explanationVi": "是我 là lời đáp cho 谁在外面. Người ngoài cửa xin người bên trong mở cửa."
+    },
+    {
+      "number": 39,
+      "kind": "match",
+      "answers": [
+        "F"
+      ],
+      "prompt": "我喜欢读书，每天都要读半小时。",
+      "options": [
+        "谁在外面？怎么不进来？",
+        "我姓“高”，我叫“高汉文”。",
+        "所以现在还不能住。",
+        "时间还早呢，11点到就可以。",
+        "李老师在哪儿？你看见他了吗？",
+        "我最大的爱好是唱歌，你呢？"
+      ],
+      "explanationVi": "你呢 chuyển câu hỏi về sở thích sang người kia. Người ấy thích đọc sách mỗi ngày."
+    },
+    {
+      "number": 40,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "这个房间里有桌椅，但是没有床。",
+      "options": [
+        "谁在外面？怎么不进来？",
+        "我姓“高”，我叫“高汉文”。",
+        "所以现在还不能住。",
+        "时间还早呢，11点到就可以。",
+        "李老师在哪儿？你看见他了吗？",
+        "我最大的爱好是唱歌，你呢？"
+      ],
+      "explanationVi": "没有床 là thiếu giường nên hiện tại chưa thể ở, 还不能住."
+    },
+    {
+      "number": 41,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "你经常出国旅游吗？",
+      "options": [
+        "我记得是360元。",
+        "你的新工作怎么样？",
+        "一年两三次吧。",
+        "就是“很高兴”。",
+        "从手机上看，他已经到了，我打个电话问问。"
+      ],
+      "explanationVi": "经常 hỏi tần suất. 一年两三次 là mỗi năm hai hoặc ba lần."
+    },
+    {
+      "number": 42,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "你告诉老师，“快乐”是什么意思？",
+      "options": [
+        "我记得是360元。",
+        "你的新工作怎么样？",
+        "一年两三次吧。",
+        "就是“很高兴”。",
+        "从手机上看，他已经到了，我打个电话问问。"
+      ],
+      "explanationVi": "什么意思 hỏi nghĩa của từ. 快乐 và 很高兴 đều diễn tả sự vui vẻ."
+    },
+    {
+      "number": 43,
+      "kind": "match",
+      "answers": [
+        "E"
+      ],
+      "prompt": "你叫的出租车怎么还没来？",
+      "options": [
+        "我记得是360元。",
+        "你的新工作怎么样？",
+        "一年两三次吧。",
+        "就是“很高兴”。",
+        "从手机上看，他已经到了，我打个电话问问。"
+      ],
+      "explanationVi": "Người hỏi đang chờ taxi. Người trả lời nhìn điện thoại thấy tài xế đã đến và định gọi lại."
+    },
+    {
+      "number": 44,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "那个包多少钱？",
+      "options": [
+        "我记得是360元。",
+        "你的新工作怎么样？",
+        "一年两三次吧。",
+        "就是“很高兴”。",
+        "从手机上看，他已经到了，我打个电话问问。"
+      ],
+      "explanationVi": "多少钱 hỏi giá chiếc túi. Người trả lời nhớ giá là 360 tệ."
+    },
+    {
+      "number": 45,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "很累，每天从早忙到晚。",
+      "options": [
+        "我记得是360元。",
+        "你的新工作怎么样？",
+        "一年两三次吧。",
+        "就是“很高兴”。",
+        "从手机上看，他已经到了，我打个电话问问。"
+      ],
+      "explanationVi": "每天从早忙到晚 mô tả công việc bận từ sáng đến tối, trả lời câu hỏi về công việc mới."
+    },
+    {
+      "number": 46,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "这块手表是爸爸给我买的，虽然便宜，但是很好看。★那块手表：",
+      "options": [
+        "不便宜",
+        "不见了",
+        "是爸爸送的"
+      ],
+      "explanationVi": "爸爸给我买的 cho biết bố mua đồng hồ cho người kể. Đáp án diễn đạt lại việc bố tặng đồng hồ."
+    },
+    {
+      "number": 47,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "prompt": "哥哥考上大学了。家里人都很高兴，最高兴的就是爷爷。★家里人因为谁高兴？",
+      "options": [
+        "哥哥",
+        "爷爷",
+        "弟弟"
+      ],
+      "explanationVi": "Anh trai đỗ đại học nên cả nhà vui. Ông là người vui nhất, còn người khiến cả nhà vui là 哥哥."
+    },
+    {
+      "number": 48,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "这本书里写了，飞鱼是“鱼”，不是“鸟”，所以它不会飞。★他们在说飞鱼：",
+      "options": [
+        "头大不大",
+        "会不会飞",
+        "游得快不快"
+      ],
+      "explanationVi": "飞鱼 là cá chuồn. 会不会飞 hỏi loài cá này có bay được hay không."
+    },
+    {
+      "number": 49,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "prompt": "时间过得真快啊！过了今天，你就18岁了。在我眼里，你还是个小孩儿呢。★他们最可能在做什么？",
+      "options": [
+        "看病",
+        "过生日",
+        "吃水果"
+      ],
+      "explanationVi": "过了今天，你就18岁了 cho biết người ấy sắp tròn 18 tuổi. Tình huống phù hợp là mừng sinh nhật."
+    },
+    {
+      "number": 50,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "prompt": "姐姐，我学中文好长时间了，但汉字还是写得不太好，你可以教教我吗？★说话人让姐姐教他：",
+      "options": [
+        "踢球",
+        "做饭",
+        "写汉字"
+      ],
+      "explanationVi": "教 là dạy. Kỹ năng người nói nhờ chị hướng dẫn là 写汉字, viết chữ Hán."
+    },
+    {
+      "number": 51,
+      "kind": "component",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "寸",
+        "子",
+        "日",
+        "文",
+        "十",
+        "氵"
+      ],
+      "image": "51-0"
+    },
+    {
+      "number": 52,
+      "kind": "component",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "寸",
+        "子",
+        "日",
+        "文",
+        "十",
+        "氵"
+      ],
+      "image": "51-1"
+    },
+    {
+      "number": 53,
+      "kind": "component",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "寸",
+        "子",
+        "日",
+        "文",
+        "十",
+        "氵"
+      ],
+      "image": "51-2"
+    },
+    {
+      "number": 54,
+      "kind": "component",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "寸",
+        "子",
+        "日",
+        "文",
+        "十",
+        "氵"
+      ],
+      "image": "51-3"
+    },
+    {
+      "number": 55,
+      "kind": "component",
+      "answers": [
+        "F"
+      ],
+      "options": [
+        "寸",
+        "子",
+        "日",
+        "文",
+        "十",
+        "氵"
+      ],
+      "image": "51-4"
+    },
+    {
+      "number": 56,
+      "kind": "character",
+      "answers": [
+        "的"
+      ],
+      "prompt": "我还在路上，我（de）车坏了。"
+    },
+    {
+      "number": 57,
+      "kind": "character",
+      "answers": [
+        "可"
+      ],
+      "prompt": "你（kě）以在网上买机票。"
+    },
+    {
+      "number": 58,
+      "kind": "character",
+      "answers": [
+        "好"
+      ],
+      "prompt": "我不（hǎo）意思让朋友帮忙。"
+    },
+    {
+      "number": 59,
+      "kind": "character",
+      "answers": [
+        "学"
+      ],
+      "prompt": "开（xué）后的第一个星期就要考试。"
+    },
+    {
+      "number": 60,
+      "kind": "character",
+      "answers": [
+        "洗"
+      ],
+      "prompt": "儿子，（xǐ）完手再吃苹果吧。"
+    }
+  ]
+}

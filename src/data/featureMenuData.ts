@@ -48,17 +48,17 @@ export const lessonPageData: FeaturePageConfig = {
     {
       title: 'Bộ bài học nổi bật',
       cards: [
-        { id: 'lesson-1', title: 'Bài 01 · Chào hỏi', subtitle: '你好', meta: 'Nǐ hǎo · Xin chào', cta: 'Học ngay', href: '/learn', tone: 'primary' },
-        { id: 'lesson-2', title: 'Bài 02 · Gia đình', subtitle: '家人', meta: 'Jiārén · Gia đình', cta: 'Vào bài', href: '/learn', tone: 'neutral' },
-        { id: 'lesson-3', title: 'Bài 03 · Món ăn', subtitle: '食物', meta: 'Shíwù · Thực phẩm', cta: 'Ôn tập', href: '/review', tone: 'success' },
+        { id: 'lesson-1', title: 'Bài 01 · Chào hỏi', subtitle: '你好', meta: 'Nǐ hǎo · Xin chào', cta: 'Học ngay', href: '/learn?level=1&lesson=1', tone: 'primary' },
+        { id: 'lesson-2', title: 'Bài 02 · Giới thiệu tên', subtitle: '我叫李文', meta: 'Wǒ jiào Lǐ Wén', cta: 'Vào bài', href: '/learn?level=1&lesson=2', tone: 'neutral' },
+        { id: 'lesson-3', title: 'Bài 03 · Quốc tịch', subtitle: '我是中国人', meta: 'Wǒ shì Zhōngguó rén', cta: 'Học ngay', href: '/learn?level=1&lesson=3', tone: 'success' },
       ],
     },
     {
       title: 'Gợi ý tự học tại nhà',
       cards: [
         { id: 'schedule-1', title: 'Học tiếng Trung từ đầu', subtitle: 'Lộ trình 7 ngày', meta: '15 phút mỗi ngày', cta: 'Học thử', href: '/hoc-tieng-trung', tone: 'neutral' },
-        { id: 'schedule-2', title: 'Luyện nghe', subtitle: 'Video có phụ đề', meta: '10 phút nghe', cta: 'Luyện nghe', href: '/listening', tone: 'primary' },
-        { id: 'schedule-3', title: 'Luyện nói', subtitle: 'Thu âm và nghe lại', meta: '5 câu mẫu', cta: 'Luyện nói', href: '/speaking', tone: 'success' },
+        { id: 'schedule-2', title: 'Bảng Pinyin tiếng Trung', subtitle: '21 âm đầu · 36 vần', meta: 'Nghe trực tiếp từng âm', cta: 'Mở bảng Pinyin', href: '/bang-pinyin-tieng-trung', tone: 'primary' },
+        { id: 'schedule-3', title: 'Luyện nghe video', subtitle: 'Phụ đề song ngữ', meta: 'Luyện phản xạ mỗi ngày', cta: 'Luyện nghe', href: '/listening', tone: 'success' },
       ],
     },
   ],

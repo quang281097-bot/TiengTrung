@@ -12,6 +12,14 @@ Dán link ở `/listening`. Bản chỉnh sửa cá nhân được giữ trên t
 
 Khi cài mới dùng `database/schema.sql`. Với database cũ, chạy `node --env-file=.env.local scripts/listening-migrate.cjs` trên đúng môi trường. Chạy kiểm thử với `node --env-file=.env.local --test scripts/listening-library.test.cjs`. Hệ thống chỉ lưu nội dung, mốc thời gian, tiêu đề và mã video. Video vẫn phát trên YouTube.
 
+## Phụ đề lấy từ YouTube CC
+
+- Trang hiện chữ Hán và Pinyin trước, sau đó dịch dần từng lô 20 câu, bắt đầu từ câu đang nghe. Câu dịch lỗi có nút **Dịch câu còn thiếu**. Chỉ tự dịch lời thoại từ CC hoặc dịch vụ nhận diện, kể cả câu CC đã sửa mà để trống nghĩa. Tệp SRT/VTT riêng không được gửi đi.
+- Các mảnh của một câu chỉ được nối khi bản CC dùng dấu 。. Câu nối dài tối đa 7 giây và 40 ký tự, không nối qua khoảng lặng từ 0,6 giây.
+- API phân biệt `NO_CHINESE_CAPTIONS`, `CAPTION_EMPTY`, `YOUTUBE_UNAVAILABLE` và `RATE_LIMITED`. Trang tự thử lại một lần với hai lỗi tạm thời ở giữa. Chỉ `NO_CHINESE_CAPTIONS` mới chuyển sang nhận diện giọng nói.
+- Bảng `phu_de_youtube` lưu CC và nghĩa dịch máy trong 30 ngày, tách khỏi kho đã duyệt. Bản quá hạn vẫn được dùng khi YouTube lỗi. Nếu chưa chạy migration, máy chủ tự dùng bộ nhớ RAM. **Tải lại phụ đề** bỏ qua bản lưu.
+- Mỗi địa chỉ IP được tải CC mới 30 lần, dịch 120 lô và dán phụ đề cần dịch 20 lần mỗi phút. Số đếm nằm trong RAM của từng tiến trình, nên khi chạy nhiều máy chủ cần thêm giới hạn ở proxy.
+
 ## Mở phụ đề riêng
 
 Chọn **Mở SRT/VTT** ở cạnh ô liên kết. Không cần chờ tải CC. Tệp UTF-8 tối đa 300 KB, có tối đa 1.500 câu tiếng Trung, mỗi câu có mốc bắt đầu và kết thúc. Đặt nghĩa Việt ở dòng tiếp theo trong cùng mốc nếu có. Trình duyệt tạo Pinyin và lưu bài theo mã video và tài khoản, không tải tệp lên máy chủ. Khách dùng chung một hồ sơ trình duyệt sẽ dùng chung bộ nhớ dành cho khách.
@@ -55,7 +63,7 @@ Chạy một tiến trình Uvicorn cho mỗi hàng đợi trên máy có CPU, du
 ## Kiểm tra
 
 ```powershell
-node --test scripts/passage-quiz.test.cjs scripts/listening-passages.test.cjs
+node --test scripts/passage-quiz.test.cjs scripts/listening-passages.test.cjs scripts/listening-captions.test.cjs
 .\.venv-listening\Scripts\python.exe -m unittest discover -s workers/listening
 ```
 

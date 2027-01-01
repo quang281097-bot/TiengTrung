@@ -1,0 +1,780 @@
+{
+  "code": "H21329",
+  "questions": [
+    {
+      "number": 1,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "1-0"
+    },
+    {
+      "number": 2,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "1-1"
+    },
+    {
+      "number": 3,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-2"
+    },
+    {
+      "number": 4,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "1-3"
+    },
+    {
+      "number": 5,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-4"
+    },
+    {
+      "number": 6,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "6-0"
+    },
+    {
+      "number": 7,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "6-1"
+    },
+    {
+      "number": 8,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "6-2"
+    },
+    {
+      "number": 9,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "6-3"
+    },
+    {
+      "number": 10,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "6-4"
+    },
+    {
+      "number": 11,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 12,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 13,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 14,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 15,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-"
+    },
+    {
+      "number": 16,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "16-"
+    },
+    {
+      "number": 17,
+      "kind": "pictures",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "16-"
+    },
+    {
+      "number": 18,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "16-"
+    },
+    {
+      "number": 19,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "16-"
+    },
+    {
+      "number": 20,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "image": "16-"
+    },
+    {
+      "number": 21,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "很贵",
+        "太小了",
+        "不太好吃"
+      ]
+    },
+    {
+      "number": 22,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "走路",
+        "坐船",
+        "坐出租车"
+      ]
+    },
+    {
+      "number": 23,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "309",
+        "406",
+        "503"
+      ]
+    },
+    {
+      "number": 24,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "跳舞",
+        "学习汉语",
+        "买自行车"
+      ]
+    },
+    {
+      "number": 25,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "多运动",
+        "多休息",
+        "多喝水"
+      ]
+    },
+    {
+      "number": 26,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "教室",
+        "饭店",
+        "商店"
+      ]
+    },
+    {
+      "number": 27,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "别说话",
+        "想去旅游",
+        "工作不忙"
+      ]
+    },
+    {
+      "number": 28,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "她弟弟",
+        "她妹妹",
+        "她同学"
+      ]
+    },
+    {
+      "number": 29,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "公司",
+        "咖啡馆儿",
+        "电影院"
+      ]
+    },
+    {
+      "number": 30,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "没时间",
+        "生病了",
+        "去打球了"
+      ]
+    },
+    {
+      "number": 31,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "12：00",
+        "14：00",
+        "16：00"
+      ]
+    },
+    {
+      "number": 32,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "晴天",
+        "有雨",
+        "会下雪"
+      ]
+    },
+    {
+      "number": 33,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "医院后面",
+        "学校旁边",
+        "药店前面"
+      ]
+    },
+    {
+      "number": 34,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "女儿",
+        "妈妈",
+        "爸爸"
+      ]
+    },
+    {
+      "number": 35,
+      "kind": "choice",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "鱼",
+        "鸡蛋",
+        "米饭"
+      ]
+    },
+    {
+      "number": 36,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "prompt": "欢迎您，请这边走。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "36-"
+    },
+    {
+      "number": 37,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "prompt": "让我看看里面是什么东西。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "36-"
+    },
+    {
+      "number": 38,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "prompt": "这次考试她考得非常好。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "36-"
+    },
+    {
+      "number": 39,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "prompt": "我妻子给我打了4个电话，我一个都没听到。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "36-"
+    },
+    {
+      "number": 40,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "prompt": "我这就穿好了，你再等一下。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "36-"
+    },
+    {
+      "number": 41,
+      "kind": "fill",
+      "answers": [
+        "A"
+      ],
+      "prompt": "你来（）一下这个问题，好吗？",
+      "options": [
+        "回答",
+        "件",
+        "姓",
+        "离",
+        "贵",
+        "身体"
+      ]
+    },
+    {
+      "number": 42,
+      "kind": "fill",
+      "answers": [
+        "B"
+      ],
+      "prompt": "我觉得帮助人是一（）很快乐的事情。",
+      "options": [
+        "回答",
+        "件",
+        "姓",
+        "离",
+        "贵",
+        "身体"
+      ]
+    },
+    {
+      "number": 43,
+      "kind": "fill",
+      "answers": [
+        "F"
+      ],
+      "prompt": "多吃水果对（）好。",
+      "options": [
+        "回答",
+        "件",
+        "姓",
+        "离",
+        "贵",
+        "身体"
+      ]
+    },
+    {
+      "number": 44,
+      "kind": "fill",
+      "answers": [
+        "C"
+      ],
+      "prompt": "我（）王，叫王元元，大家可以叫我小王。",
+      "options": [
+        "回答",
+        "件",
+        "姓",
+        "离",
+        "贵",
+        "身体"
+      ]
+    },
+    {
+      "number": 45,
+      "kind": "fill",
+      "answers": [
+        "D"
+      ],
+      "prompt": "女：你家（）学校远吗？男：不远，坐公共汽车15分钟就到了。",
+      "options": [
+        "回答",
+        "件",
+        "姓",
+        "离",
+        "贵",
+        "身体"
+      ]
+    },
+    {
+      "number": 46,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "prompt": "天阴了，可能快下雨了，你还要出去跑步吗？★外面已经下雨了。"
+    },
+    {
+      "number": 47,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "prompt": "爸爸明天早上9点下飞机，我们7点从家去机场就可以。★他们明天早上要去机场。"
+    },
+    {
+      "number": 48,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "prompt": "这本书我读过，写得很有意思，我两天就看完了，有时间你也看看吧。★他觉得那本书不好看。"
+    },
+    {
+      "number": 49,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "prompt": "我是第一次来这儿，这儿太漂亮了，真希望我们能多住几天再走。★他很喜欢这里。"
+    },
+    {
+      "number": 50,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "prompt": "先生，这个电脑是我们店里卖得最好的，有好几个颜色。您看看，您喜欢什么颜色的？★买这个电脑的人很少。"
+    },
+    {
+      "number": 51,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "没有，我想下班后到火车站再看看。",
+      "options": [
+        "我有点儿累，想早点儿睡觉。",
+        "这个白色的手机不错，还很便宜，就几百块钱。",
+        "小狗是去年哥哥送我的。",
+        "回家的票你买好了吗？",
+        "他在哪儿呢？你看见他了吗？",
+        "这本汉语书是谁的？怎么在我的桌子上？"
+      ]
+    },
+    {
+      "number": 52,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "那时候它还不到一岁。",
+      "options": [
+        "我有点儿累，想早点儿睡觉。",
+        "这个白色的手机不错，还很便宜，就几百块钱。",
+        "小狗是去年哥哥送我的。",
+        "回家的票你买好了吗？",
+        "他在哪儿呢？你看见他了吗？",
+        "这本汉语书是谁的？怎么在我的桌子上？"
+      ]
+    },
+    {
+      "number": 53,
+      "kind": "match",
+      "answers": [
+        "F"
+      ],
+      "prompt": "上面有名字吗？",
+      "options": [
+        "我有点儿累，想早点儿睡觉。",
+        "这个白色的手机不错，还很便宜，就几百块钱。",
+        "小狗是去年哥哥送我的。",
+        "回家的票你买好了吗？",
+        "他在哪儿呢？你看见他了吗？",
+        "这本汉语书是谁的？怎么在我的桌子上？"
+      ]
+    },
+    {
+      "number": 54,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "晚上我们去唱歌怎么样？",
+      "options": [
+        "我有点儿累，想早点儿睡觉。",
+        "这个白色的手机不错，还很便宜，就几百块钱。",
+        "小狗是去年哥哥送我的。",
+        "回家的票你买好了吗？",
+        "他在哪儿呢？你看见他了吗？",
+        "这本汉语书是谁的？怎么在我的桌子上？"
+      ]
+    },
+    {
+      "number": 55,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "你少看了个零吧？那是6000多。",
+      "options": [
+        "我有点儿累，想早点儿睡觉。",
+        "这个白色的手机不错，还很便宜，就几百块钱。",
+        "小狗是去年哥哥送我的。",
+        "回家的票你买好了吗？",
+        "他在哪儿呢？你看见他了吗？",
+        "这本汉语书是谁的？怎么在我的桌子上？"
+      ]
+    },
+    {
+      "number": 56,
+      "kind": "match",
+      "answers": [
+        "E"
+      ],
+      "prompt": "这个字我会写了，谢谢老师。",
+      "options": [
+        "我是4月1日到北京的，快三个月了。",
+        "再给我来一杯牛奶吧。",
+        "我还没告诉她这件事。",
+        "他在那儿和孩子们踢足球呢。",
+        "不客气，还有不懂的吗？"
+      ]
+    },
+    {
+      "number": 57,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "你来中国多长时间了？",
+      "options": [
+        "我是4月1日到北京的，快三个月了。",
+        "再给我来一杯牛奶吧。",
+        "我还没告诉她这件事。",
+        "他在那儿和孩子们踢足球呢。",
+        "不客气，还有不懂的吗？"
+      ]
+    },
+    {
+      "number": 58,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "那个穿红衣服的就是我儿子。",
+      "options": [
+        "我是4月1日到北京的，快三个月了。",
+        "再给我来一杯牛奶吧。",
+        "我还没告诉她这件事。",
+        "他在那儿和孩子们踢足球呢。",
+        "不客气，还有不懂的吗？"
+      ]
+    },
+    {
+      "number": 59,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "因为我不知道怎么说。",
+      "options": [
+        "我是4月1日到北京的，快三个月了。",
+        "再给我来一杯牛奶吧。",
+        "我还没告诉她这件事。",
+        "他在那儿和孩子们踢足球呢。",
+        "不客气，还有不懂的吗？"
+      ]
+    },
+    {
+      "number": 60,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "好的，这个有点儿热，你慢点儿喝。",
+      "options": [
+        "我是4月1日到北京的，快三个月了。",
+        "再给我来一杯牛奶吧。",
+        "我还没告诉她这件事。",
+        "他在那儿和孩子们踢足球呢。",
+        "不客气，还有不懂的吗？"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 
 import { getSessionUser } from '../../../lib/auth';
 import { getPool } from '../../../lib/db';
+import { readingImageUrlSql } from '../../../lib/readingImages';
 import { parseImportantVocabulary } from '../../../lib/readingVocabulary';
 import { readingVocabularyJsonSql, syncReadingVocabulary } from '../../../lib/readingVocabularyDb';
 
@@ -63,7 +64,7 @@ export async function GET(request: Request) {
       `SELECT r.id, c.hsk_level AS "hskLevel", r.slug, r.title_vi AS title,
               r.title_zh AS "titleZh", r.passage_zh AS "passageZh", r.pinyin,
               r.translation_vi AS "translationVi", r.est_minutes AS "estMinutes",
-              ${readingVocabularyJsonSql} AS "importantVocabulary", r.image_url AS "imageUrl",
+              ${readingVocabularyJsonSql} AS "importantVocabulary", ${readingImageUrlSql} AS "imageUrl",
               r.is_published AS "isPublished"
        FROM bai_doc r
        JOIN khoa_hoc c ON c.id = r.course_id

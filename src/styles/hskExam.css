@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HSK 5 Exam Center & Interactive Test Room
+   HSK Exam Center & Interactive Test Room
    ========================================================================== */
 
 .hsk-wrap {
@@ -7,6 +7,8 @@
   flex-direction: column;
   gap: 20px;
 }
+
+.hsk-wrap + .seo-section { display: none; }
 
 /* ---------- Exam library ---------- */
 .hsk-library {
@@ -91,6 +93,62 @@
   grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
   align-items: start;
   gap: var(--hsk-pad);
+}
+
+.hsk-versions {
+  display: flex;
+  align-items: center;
+  margin: 0 0 16px;
+  gap: 22px;
+  border-bottom: 1px solid var(--hsk-line);
+}
+.hsk-library .hsk-versions button {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hsk-muted);
+  background: none;
+  border: none;
+  padding: 4px 6px 10px;
+  border-bottom: 3px solid transparent;
+}
+.hsk-library .hsk-versions [aria-pressed="true"] {
+  color: var(--lx-red);
+  border-color: currentColor;
+}
+.hsk-library .hsk-versions button, .hsk-library .hsk-levels button { cursor: pointer; }
+.hsk-version-note { padding: var(--hsk-pad); border-top: 1px dashed var(--hsk-line); }
+.hsk-version-note p { color: var(--hsk-muted); margin: 6px 0 16px; }
+.hsk-levels {
+  display: grid;
+  gap: clamp(4px, 1.2cqi, 12px);
+  margin-bottom: var(--hsk-pad);
+}
+
+.hsk-library .hsk-levels button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  padding: 11px 2px;
+  border: 1px solid var(--hsk-line);
+  background: var(--lx-surface);
+  color: var(--lx-ink);
+  font-size: clamp(12px, 2cqi, 16px);
+  font-weight: 750;
+  border-radius: 12px;
+}
+
+.hsk-levels small { font-size: .8em; font-weight: 500; }
+.hsk-library .hsk-levels button:hover { border-color: var(--hsk-pass); }
+.hsk-library .hsk-levels [aria-pressed="true"] {
+  background: var(--lx-forest, #1f4334);
+  border-color: transparent;
+  color: white;
+}
+
+@container hsk-library (max-width: 620px) {
+  .hsk-library .hsk-levels button { flex-direction: column; }
 }
 
 .hsk-panel {
@@ -1050,6 +1108,94 @@
 
 .hsk-q-card.is-focused {
   box-shadow: 0 0 0 3px rgba(31, 67, 52, 0.22);
+}
+
+/* HSK 1–4 picture, Pinyin and ordering tasks */
+.h14-room { max-width: 1160px; margin: 0 auto; width: 100%; }
+.h14-room .hsk-q-card { scroll-margin-top: 200px; overflow-wrap: anywhere; }
+.h14-room .hsk-topbar { top: 68px; }
+.h14-room .hsk-sidebar { top: 194px; max-height: calc(100dvh - 210px); }
+.h14-room .hsk-topbar audio { max-width: 100%; }
+.h14-room .hsk-section-banner input { accent-color: var(--lx-red); }
+.h14-room .hsk-topbar .hsk-timer-pill { white-space: nowrap; }
+.h14-story { width: 100%; max-width: 770px; height: auto; display: block; margin: auto; }
+.h14-room figure { min-width: 0; margin: 0; }
+.h14-room .hsk-option-btn { user-select: text; align-items: center; min-width: 0; }
+.h14-room .hsk-option-btn[aria-disabled="true"] { cursor: text; }
+.h14-room .hsk-text-input { width: 100%; min-width: 0; }
+.h14-room .hsk-score-box { text-align: left; cursor: pointer; }
+.h14-room .hsk-score-box[aria-pressed="true"] { border-color: #438667; background: #f2faf4; }
+.h14-room .hsk-transcript-box { font-size: 14px; line-height: 1.6; }
+.h14-room .hsk-transcript-head { font-size: 15px; }
+.h14-room .hsk-flag-btn { flex-shrink: 0; align-self: flex-start; }
+.h14-room .hsk-step-pill:disabled { opacity: 1; }
+.h14-task { font-size: 14px; }
+.h14-chinese { font-size: 18px; line-height: 1.8; }
+.h14-pinyin { display: block; color: #645949; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.h14-pinyin::before { content: attr(data-reading); }
+.h14-prompt { display: block; color: #245c44; margin-top: 10px; }
+.h14-room .h14-pictures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.h14-pictures .hsk-option-btn { flex-direction: column; gap: 3px; padding: 8px; }
+.h14-pictures .hsk-option-letter { align-self: flex-start; }
+.h14-pictures img, .h14-illustration {
+  display: block;
+  background: white;
+  object-fit: contain;
+  width: 100%;
+  height: clamp(110px, 14vw, 160px);
+  border-radius: 7px;
+}
+.h14-illustration { max-width: 295px; align-self: center; height: 180px; }
+.h14-word, .h14-audio { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.h14-audio { width: 100%; color: var(--lx-muted); }
+.h14-audio audio { min-width: 0; height: 38px; flex: 1; }
+.h14-sequence { display: grid; gap: 5px; }
+.h14-sequence button { text-align: left; }
+.h14-selection, .h14-confirm {
+  color: var(--lx-ink);
+  background: #fff;
+  border: 1px solid #e6dfd3;
+  box-shadow: 0 8px 40px rgb(30 41 59 / 18%);
+  border-radius: 18px;
+}
+.h14-selection {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  z-index: 65;
+  transform: translateX(-50%);
+  padding: 12px;
+  max-width: 95vw;
+  width: max-content;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.h14-confirm { margin: auto; padding: 24px; max-width: min(420px, 94vw); }
+.h14-confirm::backdrop { background: rgb(10 24 17 / 40%); }
+.h14-confirm h2 { font-size: 21px; }
+.h14-confirm p { margin: 12px 0 22px; line-height: 1.6; }
+.h14-confirm .hsk-topbar-right { justify-content: flex-end; }
+@media (max-width: 1100px) {
+  .h14-room .hsk-sidebar { max-height: none; }
+}
+@media (max-width: 680px) {
+  .lx-shell:has(.h14-room) .lx-dictionary-chat:not(:has(.is-open)) {
+    position: absolute;
+    inset: 80px 12px auto auto;
+    z-index: 5;
+  }
+  .lx-shell:has(.h14-room) .lx-dictionary-chat-launcher:not(.is-open) { --launcher-size: 36px; }
+  .h14-room .lx-greeting { padding-top: 54px; }
+  .h14-room .hsk-topbar { gap: 6px; }
+  .h14-room .hsk-topbar-left, .h14-room .hsk-topbar-right { width: 100%; justify-content: space-between; gap: 4px; }
+  .h14-room .hsk-step-pill { padding: 6px; font-size: 12px; }
+  .h14-room .hsk-q-card { padding: 12px; scroll-margin-top: 245px; }
+  .h14-room .h14-pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h14-room .hsk-flag-btn span, .h14-audio small { display: none; }
+  .h14-room .hsk-flag-btn { font-size: 16px; }
+  .h14-room .hsk-section-banner { padding: 12px; }
 }
 
 .hsk-q-head {

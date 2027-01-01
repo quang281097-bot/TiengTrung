@@ -1,6 +1,11 @@
 import { unlink } from 'node:fs/promises';
 import path from 'node:path';
 
+// Fetch only the current illustration, not every base64 image in the reading list.
+export const readingImageUrlSql = `CASE WHEN r.image_url LIKE 'data:image/%'
+  THEN '/api/readings/' || r.id || '/image?v=' || extract(epoch FROM r.updated_at)
+  ELSE r.image_url END`;
+
 export function getStoredReadingImagePath(imageUrl: string | null | undefined): string | null {
   if (!imageUrl?.startsWith('/uploads/readings/')) return null;
   const fileName = path.basename(imageUrl);

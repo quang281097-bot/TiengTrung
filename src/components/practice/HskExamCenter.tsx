@@ -1,5 +1,7 @@
 'use client';
 
+import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import {
   Fragment,
   useCallback,
@@ -25,41 +27,25 @@ import {
   type Hsk5GradeReport,
   type Hsk5SectionKey,
 } from '../../data/hsk5ExamsData';
+import {
+  ALL_PAPERS, HSK14_BY_LEVEL, HSK30_BY_LEVEL, sectionNames,
+  type ExamMode, type HighlightedWordItem, type SavedExamAttempt, type PaperSummary,
+} from '../../data/hsk14';
 import { openQuickDictionaryLookup } from '../../lib/quickLookup';
 import { useChineseSpeech } from '../../lib/useChineseSpeech';
 import { useSidebar } from '../dashboard/SidebarContext';
 import Icon from '../ui/Icon';
 import ExamNotebookDialog from './ExamNotebookDialog';
+import HskSpeakingPaper from './HskSpeakingPaper';
 import PracticeHeader from './PracticeHeader';
 
-type ExamMode = 'full' | Hsk5SectionKey;
+const Hsk14Room = dynamic(() => import('./Hsk14Room'), {
+  loading: () => <div className="hsk-loading-box" role="status">Đang mở phòng thi…</div>,
+});
+
 type ExamPhase = 'lobby' | 'taking' | 'review';
 type PaletteFilter = 'all' | 'unanswered' | 'answered' | 'flagged' | 'wrong';
 type ExamListFilter = 'all' | 'unattempted' | 'attempted' | 'passed' | 'transcript';
-
-type HighlightedWordItem = {
-  word: string;
-  questionNumber: number | null;
-  section: Hsk5SectionKey;
-  createdAt: number;
-};
-
-type SavedExamAttempt = {
-  id: string;
-  examId: string;
-  examCode: string;
-  examTitle?: string;
-  mode: ExamMode;
-  activeSections: Hsk5SectionKey[];
-  answers: Record<number, string>;
-  flagged: number[];
-  highlights: HighlightedWordItem[];
-  totalScore: number;
-  maxScore: number;
-  passed: boolean;
-  submittedAt: number;
-  elapsedSec: number;
-};
 
 type SelectionPopoverState = {
   word: string;
@@ -70,14 +56,21 @@ type SelectionPopoverState = {
 };
 
 const HISTORY_STORAGE_KEY = 'dodo:hsk5-exam-attempts-v1';
+const HISTORY_LIMIT = 150;
+
+function readHistory(key: string): SavedExamAttempt[] {
+  try {
+    const items = JSON.parse(localStorage.getItem(key) ?? '[]');
+    return Array.isArray(items) ? items.slice(0, HISTORY_LIMIT) : [];
+  } catch {
+    return [];
+  }
+}
 const CHOICE_LETTERS: ChoiceLetter[] = ['A', 'B', 'C', 'D'];
 const PLAYBACK_RATES = [0.85, 1, 1.15, 1.25];
-const EXAM_MODES: ExamMode[] = ['full', ...HSK5_SECTION_ORDER];
 const MODE_NAMES: Record<ExamMode, string> = {
   full: 'Thi đủ đề',
-  listening: 'Nghe',
-  reading: 'Đọc',
-  writing: 'Viết',
+  ...sectionNames,
 };
 const FULL_EXAM = {
   questionCount: HSK5_SECTION_ORDER.reduce((n, key) => n + HSK5_SECTION_META[key].questionCount, 0),
@@ -126,6 +119,8 @@ export default function HskExamCenter() {
 
   // Lobby setup state
   const [selectedExamId, setSelectedExamId] = useState<string>(HSK5_EXAM_SUMMARIES[0].id);
+  const [room, setRoom] = useState<{ summary: PaperSummary; saved?: SavedExamAttempt; wrongOnly?: boolean } | null>(null);
+  const [speaking, setSpeaking] = useState(false);
   const [selectedMode, setSelectedMode] = useState<ExamMode>('full');
   const [timerEnabled, setTimerEnabled] = useState<boolean>(true);
   const [examSearch, setExamSearch] = useState<string>('');
@@ -170,34 +165,38 @@ export default function HskExamCenter() {
 
   const paperRef = useRef<HTMLDivElement | null>(null);
 
-  const selectedSummary = useMemo(
-    () => getHsk5ExamSummaryById(selectedExamId),
-    [selectedExamId],
-  );
-  const listeningMinutes = selectedSummary.listeningMinutes ?? HSK5_SECTION_META.listening.defaultMinutes;
-  function modeMinutes(mode: ExamMode) {
-    if (mode === 'listening') return listeningMinutes;
-    if (mode === 'full') {
-      return listeningMinutes + HSK5_SECTION_META.reading.defaultMinutes + HSK5_SECTION_META.writing.defaultMinutes;
-    }
-    return HSK5_SECTION_META[mode].defaultMinutes;
+  const paper = ALL_PAPERS.find(item => item.id === selectedExamId);
+  const level = paper?.level ?? 5;
+  const modern = paper?.version === '3.0';
+  const levels = modern ? HSK30_BY_LEVEL : [...HSK14_BY_LEVEL, HSK5_EXAM_SUMMARIES];
+  const catalog = levels[level - 1];
+  function pickCatalog(id: string) {
+    setSelectedExamId(id);
+    setExamSearch('');
+    setExamListFilter('all');
+    setSelectedMode('full');
+    setTimerEnabled(true);
   }
+  const selectedSummary = paper ?? getHsk5ExamSummaryById(selectedExamId);
+  const listeningMinutes = selectedSummary.listeningMinutes ?? HSK5_SECTION_META.listening.defaultMinutes;
+  const sections = paper?.sections ?? HSK5_SECTION_ORDER.map(key => ({
+    key, count: HSK5_SECTION_META[key].questionCount,
+    minutes: key === 'listening' ? listeningMinutes : HSK5_SECTION_META[key].defaultMinutes,
+  }));
+  function modeMinutes(mode: ExamMode) {
+    return sections.reduce((n, s) => n + (mode === 'full' || mode === s.key ? s.minutes : 0), 0);
+  }
+
+  // Direct links select a paper without starting its timer.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('exam')?.toLowerCase();
+    if (id && [...ALL_PAPERS, ...HSK5_EXAM_SUMMARIES].some(item => item.id === id)) setSelectedExamId(id);
+  }, []);
 
   // Load saved history from localStorage + sync with PostgreSQL when logged in
   useEffect(() => {
-    let localAttempts: SavedExamAttempt[] = [];
-    try {
-      const raw = window.localStorage.getItem(HISTORY_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          localAttempts = parsed.slice(0, 50);
-          setAttemptHistory(localAttempts);
-        }
-      }
-    } catch {
-      // ignore storage errors
-    }
+    const localAttempts = readHistory(HISTORY_STORAGE_KEY);
+    setAttemptHistory(localAttempts);
 
     let cancelled = false;
     fetch('/api/hsk/attempts', { cache: 'no-store' })
@@ -217,7 +216,8 @@ export default function HskExamCenter() {
 
         // Merge server history with any legacy unscoped local attempts (one-time migration)
         const serverIds = new Set(serverAttempts.map((a) => a.id));
-        const unsyncedLocal = localAttempts.filter((a) => !serverIds.has(a.id));
+        const deviceAttempts = [...readHistory(userKey), ...readHistory(HISTORY_STORAGE_KEY)];
+        const unsyncedLocal = deviceAttempts.filter(a => !serverIds.has(a.id));
 
         const mergedMap = new Map<string, SavedExamAttempt>();
         for (const item of [...serverAttempts, ...unsyncedLocal]) {
@@ -225,12 +225,12 @@ export default function HskExamCenter() {
         }
         const merged = [...mergedMap.values()]
           .sort((a, b) => b.submittedAt - a.submittedAt)
-          .slice(0, 50);
+          .slice(0, HISTORY_LIMIT);
 
         setAttemptHistory(merged);
         try {
           window.localStorage.setItem(userKey, JSON.stringify(merged));
-          if (unsyncedLocal.length > 0) {
+          if (userKey !== HISTORY_STORAGE_KEY && localAttempts.length > 0) {
             window.localStorage.removeItem(HISTORY_STORAGE_KEY);
           }
         } catch {
@@ -238,11 +238,11 @@ export default function HskExamCenter() {
         }
 
         // Back-sync unsynced local attempts to PostgreSQL so they appear on other devices
-        if (unsyncedLocal.length > 0) {
+        for (let start = 0; start < unsyncedLocal.length; start += 30) {
           void fetch('/api/hsk/attempts', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ attempts: unsyncedLocal, isSyncBatch: true }),
+            body: JSON.stringify({ attempts: unsyncedLocal.slice(start, start + 30), isSyncBatch: true }),
           }).catch(() => {});
         }
       })
@@ -256,7 +256,7 @@ export default function HskExamCenter() {
   const persistAttempt = useCallback(
     (attempt: SavedExamAttempt) => {
       setAttemptHistory((prev) => {
-        const next = [attempt, ...prev.filter((item) => item.id !== attempt.id)].slice(0, 50);
+        const next = [attempt, ...prev.filter((item) => item.id !== attempt.id)].slice(0, HISTORY_LIMIT);
         try {
           const storageKey = syncedUserId ? `${HISTORY_STORAGE_KEY}:${syncedUserId}` : HISTORY_STORAGE_KEY;
           window.localStorage.setItem(storageKey, JSON.stringify(next));
@@ -314,7 +314,7 @@ export default function HskExamCenter() {
   const filteredSummaries = useMemo(() => {
     const q = examSearch.trim().toLowerCase();
     const byNumber = /^(?:(?:đề|de)\s*)?(\d{1,2})$/.exec(q);
-    return HSK5_EXAM_SUMMARIES.filter((item) => {
+    return catalog.filter((item) => {
       const stats = examStatsMap.get(item.id);
       if (examListFilter === 'unattempted' && stats) return false;
       if (examListFilter === 'attempted' && !stats) return false;
@@ -322,10 +322,10 @@ export default function HskExamCenter() {
       if (examListFilter === 'transcript' && !item.hasTranscript) return false;
       if (!q) return true;
       if (byNumber) return item.index === Number(byNumber[1]);
-      const hay = `${item.shortTitle} ${item.title} ${item.q99TopicHintVi}`.toLowerCase();
+      const hay = `${item.shortTitle} ${item.title} ${'q99TopicHintVi' in item ? item.q99TopicHintVi : ''}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [examListFilter, examSearch, examStatsMap]);
+  }, [catalog, examListFilter, examSearch, examStatsMap]);
 
   // Build answer map for quick correctness checking in review mode
   const objectiveCorrectMap = useMemo(() => {
@@ -521,6 +521,12 @@ export default function HskExamCenter() {
     stopSpeech();
     setSelectedExamId(targetExamId);
     setSelectedMode(targetMode);
+    const summary = ALL_PAPERS.find(item => item.id === targetExamId);
+    if (summary) {
+      setRoom({ summary });
+      window.scrollTo({ top: 0 });
+      return;
+    }
     setIsLoadingExam(true);
 
     try {
@@ -560,11 +566,17 @@ export default function HskExamCenter() {
   };
 
   // Reopen a saved past attempt in Review mode
-  const handleOpenSavedAttempt = async (attempt: SavedExamAttempt) => {
+  const handleOpenSavedAttempt = async (attempt: SavedExamAttempt, wrongOnly = false) => {
     pauseAudio();
     stopSpeech();
     setSelectedExamId(attempt.examId);
     setSelectedMode(attempt.mode);
+    const summary = ALL_PAPERS.find(item => item.id === attempt.examId);
+    if (summary) {
+      setRoom({ summary, saved: attempt, wrongOnly });
+      window.scrollTo({ top: 0 });
+      return;
+    }
     setIsLoadingExam(true);
 
     try {
@@ -911,9 +923,23 @@ export default function HskExamCenter() {
 
   // ========================================================================
   // Exam library
+  if (speaking && paper && modern && level >= 3) {
+    return <HskSpeakingPaper summary={paper} onExit={() => { setSpeaking(false); window.scrollTo({ top: 0 }); }} />;
+  }
+  if (room) {
+    return <Hsk14Room summary={room.summary} saved={room.saved} wrongOnly={room.wrongOnly} mode={selectedMode}
+      timed={selectedMode === 'full' || timerEnabled} onSubmit={persistAttempt}
+      onExit={() => { setRoom(null); window.scrollTo({ top: 0 }); }} />;
+  }
+
   if (phase === 'lobby') {
-    const total = HSK5_EXAM_SUMMARIES.length;
-    const attempted = HSK5_EXAM_SUMMARIES.filter((item) => examStatsMap.has(item.id));
+    const total = catalog.length;
+    const attempted = catalog.filter((item) => examStatsMap.has(item.id));
+    const recent = attemptHistory.filter(a => catalog.some(item => item.id === a.examId));
+    const mistakes = paper ? recent.filter(a => a.totalScore < a.maxScore &&
+      examStatsMap.get(a.examId)?.latest.id === a.id) : [];
+    const modes: ExamMode[] = ['full', ...sections.map(s => s.key)];
+    const count = paper?.count ?? FULL_EXAM.questionCount;
     const passed = attempted.filter((item) => examStatsMap.get(item.id)?.everPassed).length;
     const progress = Math.round((attempted.length / total) * 100);
     const selectedStats = examStatsMap.get(selectedSummary.id);
@@ -929,9 +955,9 @@ export default function HskExamCenter() {
       <div className="hsk-library">
         <header className="hsk-library-head">
           <div>
-            <p className="hsk-eyebrow">Phòng thi &nbsp;/&nbsp; HSK 5</p>
-            <h1>Kho đề thi HSK 5</h1>
-            <p>{total} đề có bài nghe gốc · {FULL_EXAM.questionCount} câu mỗi đề</p>
+            <p className="hsk-eyebrow">Phòng thi &nbsp;/&nbsp; HSK {modern ? '3.0' : '2.0'}</p>
+            <h1>Kho đề thi HSK {level}</h1>
+            <p>{total} đề có bài nghe gốc · {count} câu mỗi đề</p>
           </div>
           <div className="hsk-progress">
             <div>
@@ -942,6 +968,24 @@ export default function HskExamCenter() {
           </div>
         </header>
 
+        <div className="hsk-versions" role="group" aria-label="Phiên bản kỳ thi">
+          <button type="button" aria-pressed={!modern} disabled={isLoadingExam}
+            onClick={() => modern && pickCatalog(HSK14_BY_LEVEL[level - 1][0].id)}>HSK 2.0</button>
+          <button type="button" aria-pressed={modern} disabled={isLoadingExam}
+            onClick={() => !modern && pickCatalog(HSK30_BY_LEVEL[level === 5 ? 0 : level - 1][0].id)}>HSK 3.0</button>
+        </div>
+        <div className="hsk-levels" style={{ gridTemplateColumns: `repeat(${levels.length}, minmax(0, 1fr))` }}
+          role="group" aria-label="Chọn cấp độ HSK">
+          {levels.map((items, i) => (
+            <button type="button" key={i} aria-pressed={level === i + 1} disabled={isLoadingExam}
+              onClick={() => {
+                if (level === i + 1) return;
+                pickCatalog(items[0].id);
+              }}>
+              HSK {i + 1}<small>{items.length} đề</small>
+            </button>
+          ))}
+        </div>
         <div className="hsk-library-grid">
           <section ref={catalogRef} className="hsk-catalog hsk-panel" aria-labelledby="hsk-catalog-title">
             <div className="hsk-catalog-tools">
@@ -958,8 +1002,8 @@ export default function HskExamCenter() {
                   />
                 </label>
               </div>
-              <div className="hsk-filters" role="group" aria-label="Lọc đề thi">
-                {filters.map(([key, label]) => (
+                <div className="hsk-filters" role="group" aria-label="Lọc đề thi">
+                  {filters.filter(([key]) => !modern || key !== 'transcript').map(([key, label]) => (
                   <button
                     key={key}
                     type="button"
@@ -1037,6 +1081,14 @@ export default function HskExamCenter() {
                 })}
               </>
             )}
+            {modern && <div className="hsk-version-note">
+              <strong>HSK 3.0 · Cấp {level}</strong>
+              <p>{sections.map(s => sectionNames[s.key] + ' ' + s.count + ' câu').join(' · ')}</p>
+              {level >= 3 && <button type="button" className="hsk-btn hsk-btn-secondary" onClick={() => {
+                setSpeaking(true);
+                window.scrollTo({ top: 0 });
+              }}>Luyện thi Nói · {level === 3 ? 15 : 5} câu</button>}
+            </div>}
           </section>
 
           <div className="hsk-library-side">
@@ -1059,8 +1111,8 @@ export default function HskExamCenter() {
                   </button>
                 </div>
                 <div className="hsk-mode-options" role="group" aria-label="Chế độ làm bài">
-                  {EXAM_MODES.map((mode) => {
-                    const meta = mode === 'full' ? FULL_EXAM : HSK5_SECTION_META[mode];
+                  {modes.map((mode) => {
+                    const questionCount = mode === 'full' ? count : sections.find(s => s.key === mode)?.count;
                     return (
                       <button
                         key={mode}
@@ -1071,7 +1123,7 @@ export default function HskExamCenter() {
                       >
                         <span className="hsk-radio" aria-hidden="true" />
                         {MODE_NAMES[mode]}
-                        <small>{meta.questionCount} câu · {modeMinutes(mode)} phút</small>
+                        <small>{questionCount} câu · {modeMinutes(mode)} phút</small>
                       </button>
                     );
                   })}
@@ -1118,22 +1170,36 @@ export default function HskExamCenter() {
                 <summary>Chi tiết đề và quy chế <Icon name="chevron-down" size={17} /></summary>
                 <div className="hsk-rule-info">
                   <strong>{selectedSummary.title}</strong>
-                  <p lang="zh-CN">{selectedSummary.q99TopicHintVi}</p>
+                  {'q99TopicHintVi' in selectedSummary && <p lang="zh-CN">{selectedSummary.q99TopicHintVi}</p>}
                   <ul>
                     <li>Nhấn đúp vào một đề để bắt đầu ngay với chế độ đã chọn.</li>
-                    <li>Thi đủ đề gồm Nghe {listeningMinutes} phút, Đọc 45 phút và Viết 40 phút. Hết giờ, hệ thống tự chuyển phần hoặc nộp bài.</li>
+                    <li>Thi đủ đề gồm {sections.map(s => `${sectionNames[s.key]} ${s.minutes} phút`).join(', ')}. Hết giờ, hệ thống tự chuyển phần hoặc nộp bài.</li>
+                    {(level === 4 || (modern && level === 3)) && <li>Các bài viết mở đủ điều kiện được tự chấm sau khi nộp bài.</li>}
                     <li>Khi luyện từng phần, bạn có thể tắt đếm ngược để luyện tự do.</li>
                     <li>Đánh dấu câu cần xem lại hoặc bôi đen chữ Hán để lưu và tra sau khi nộp bài.</li>
                   </ul>
                 </div>
               </details>
-              {attemptHistory.length > 0 && (
+              {mistakes.length > 0 && (
+                <details className="hsk-panel">
+                  <summary>Sổ câu sai · {mistakes.length} đề <Icon name="chevron-down" size={17} /></summary>
+                  <p className="hsk-rule-info">Câu sai và câu bỏ trống ở lần làm gần nhất của mỗi đề.</p>
+                  {mistakes.map(item => (
+                    <div key={item.id} className="hsk-history-row">
+                      <strong>{item.examCode} · {MODE_NAMES[item.mode]}</strong>
+                      <button type="button" className="hsk-text-action" disabled={isLoadingExam}
+                        onClick={() => void handleOpenSavedAttempt(item, true)}>Ôn câu sai</button>
+                    </div>
+                  ))}
+                </details>
+              )}
+              {recent.length > 0 && (
                 <details className="hsk-panel">
                   <summary>Lịch sử gần đây <Icon name="chevron-down" size={17} /></summary>
-                  {attemptHistory.slice(0, 5).map((item) => (
+                  {recent.slice(0, 5).map((item) => (
                     <div key={item.id} className="hsk-history-row">
                       <div>
-                        <strong>{item.examCode} · {getModeLabel(item.mode)}</strong>
+                        <strong>{item.examCode} · {item.mode === 'full' ? `Thi đủ đề (${count} câu)` : MODE_NAMES[item.mode]}</strong>
                         <p>{item.totalScore}/{item.maxScore} · {item.passed ? 'Đạt' : 'Chưa đạt'}</p>
                         <p>{new Date(item.submittedAt).toLocaleDateString('vi-VN')} · {item.highlights.length} từ đã lưu</p>
                       </div>
@@ -2298,9 +2364,12 @@ export default function HskExamCenter() {
                     </p>
 
                     <div className="hsk-picture-frame">
-                      <img
+                      <Image
                         src={q100.imageUrl}
                         alt={q100.imageAlt}
+                        width={240}
+                        height={180}
+                        unoptimized
                         className="hsk-picture-img"
                       />
                       <div style={{ flex: 1, minWidth: 200, fontSize: 13.5, color: '#475569', lineHeight: 1.6 }}>

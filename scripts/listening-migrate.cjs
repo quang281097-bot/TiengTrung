@@ -10,6 +10,8 @@ async function main() {
     await db.query("SET LOCAL lock_timeout = '3s'");
     await db.query(fs.readFileSync('database/migrations/2026-12-24-listening-library.sql', 'utf8'));
     await db.query('SELECT video_id, draft, published, revision, updated_at, published_at FROM phu_de_luyen_nghe LIMIT 0');
+    await db.query(fs.readFileSync('database/migrations/2026-12-25-youtube-caption-cache.sql', 'utf8'));
+    await db.query('SELECT video_id, title, channel_title, duration_seconds, caption_language, cues, meanings, fetched_at FROM phu_de_youtube LIMIT 0');
     await db.query('COMMIT');
     console.log('Listening library schema ready.');
   } catch (err) {

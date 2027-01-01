@@ -1,0 +1,565 @@
+{
+  "code": "H10901",
+  "questions": [
+    {
+      "number": 1,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "1-0",
+      "transcript": "打电话"
+    },
+    {
+      "number": 2,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-1",
+      "transcript": "我和儿子"
+    },
+    {
+      "number": 3,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-2",
+      "transcript": "开车"
+    },
+    {
+      "number": 4,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "image": "1-3",
+      "transcript": "吃米饭"
+    },
+    {
+      "number": 5,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "image": "1-4",
+      "transcript": "下雨了"
+    },
+    {
+      "number": 6,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "6-",
+      "transcript": "今天天气很冷。",
+      "offset": 0
+    },
+    {
+      "number": 7,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "6-",
+      "transcript": "现在是十点十分。",
+      "offset": 3
+    },
+    {
+      "number": 8,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "6-",
+      "transcript": "她后面有几个人。",
+      "offset": 6
+    },
+    {
+      "number": 9,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "9-",
+      "transcript": "我今年12岁了。",
+      "offset": 0
+    },
+    {
+      "number": 10,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "image": "9-",
+      "transcript": "他下个月去中国。",
+      "offset": 3
+    },
+    {
+      "number": 11,
+      "kind": "pictures",
+      "answers": [
+        "D"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-",
+      "transcript": "男：你看见我的小猫了吗？女：在那儿，在椅子上。"
+    },
+    {
+      "number": 12,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-",
+      "transcript": "女：我们中午去买，好吗？男：你看，我没钱了。"
+    },
+    {
+      "number": 13,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-",
+      "transcript": "男：你住在哪儿？女：我和妈妈都住在一零二。"
+    },
+    {
+      "number": 14,
+      "kind": "pictures",
+      "answers": [
+        "E"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-",
+      "transcript": "女：这个汉字怎么读？男：对不起，我不会。"
+    },
+    {
+      "number": 15,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "11-",
+      "transcript": "男：谢谢你们！女：不客气。再见。"
+    },
+    {
+      "number": 16,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "他的",
+        "我的",
+        "同学的"
+      ],
+      "transcript": "我的电脑在他的桌子上。问：那是谁的电脑？"
+    },
+    {
+      "number": 17,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "星期三",
+        "星期五",
+        "星期六"
+      ],
+      "transcript": "今天星期四，我们明天去看电影。问：我们什么时候去看电影？"
+    },
+    {
+      "number": 18,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "5",
+        "15",
+        "50"
+      ],
+      "transcript": "他是老师，他有50个学生。问：他有多少个学生？"
+    },
+    {
+      "number": 19,
+      "kind": "choice",
+      "answers": [
+        "C"
+      ],
+      "options": [
+        "茶",
+        "苹果",
+        "杯子"
+      ],
+      "transcript": "小姐，你好，你这儿有杯子吗？问：他想买什么？"
+    },
+    {
+      "number": 20,
+      "kind": "choice",
+      "answers": [
+        "B"
+      ],
+      "options": [
+        "爱学习",
+        "很漂亮",
+        "想回家"
+      ],
+      "transcript": "这是你的朋友吗？很漂亮。问：朋友怎么样？"
+    },
+    {
+      "number": 21,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "prompt": "写",
+      "image": "21-0"
+    },
+    {
+      "number": 22,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "prompt": "听",
+      "image": "21-1"
+    },
+    {
+      "number": 23,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "prompt": "菜",
+      "image": "21-2"
+    },
+    {
+      "number": 24,
+      "kind": "judge",
+      "answers": [
+        "×"
+      ],
+      "prompt": "他",
+      "image": "21-3"
+    },
+    {
+      "number": 25,
+      "kind": "judge",
+      "answers": [
+        "√"
+      ],
+      "prompt": "狗",
+      "image": "21-4"
+    },
+    {
+      "number": 26,
+      "kind": "pictures",
+      "answers": [
+        "D"
+      ],
+      "prompt": "你好，我能吃一块儿吗？",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-"
+    },
+    {
+      "number": 27,
+      "kind": "pictures",
+      "answers": [
+        "F"
+      ],
+      "prompt": "她们在买衣服呢。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-"
+    },
+    {
+      "number": 28,
+      "kind": "pictures",
+      "answers": [
+        "C"
+      ],
+      "prompt": "天气太热了，多吃些水果。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-"
+    },
+    {
+      "number": 29,
+      "kind": "pictures",
+      "answers": [
+        "A"
+      ],
+      "prompt": "来，我们看看里面是什么东西。",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-"
+    },
+    {
+      "number": 30,
+      "kind": "pictures",
+      "answers": [
+        "B"
+      ],
+      "prompt": "喂，你睡觉了吗？",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "image": "26-"
+    },
+    {
+      "number": 31,
+      "kind": "match",
+      "answers": [
+        "C"
+      ],
+      "prompt": "那个人是谁？",
+      "options": [
+        "医院。",
+        "下雨了。",
+        "我不认识她。",
+        "7岁。",
+        "下个月。",
+        "好的，谢谢！"
+      ]
+    },
+    {
+      "number": 32,
+      "kind": "match",
+      "answers": [
+        "D"
+      ],
+      "prompt": "他女儿多大了？",
+      "options": [
+        "医院。",
+        "下雨了。",
+        "我不认识她。",
+        "7岁。",
+        "下个月。",
+        "好的，谢谢！"
+      ]
+    },
+    {
+      "number": 33,
+      "kind": "match",
+      "answers": [
+        "A"
+      ],
+      "prompt": "你的同学在哪儿工作？",
+      "options": [
+        "医院。",
+        "下雨了。",
+        "我不认识她。",
+        "7岁。",
+        "下个月。",
+        "好的，谢谢！"
+      ]
+    },
+    {
+      "number": 34,
+      "kind": "match",
+      "answers": [
+        "B"
+      ],
+      "prompt": "昨天上午天气怎么样？",
+      "options": [
+        "医院。",
+        "下雨了。",
+        "我不认识她。",
+        "7岁。",
+        "下个月。",
+        "好的，谢谢！"
+      ]
+    },
+    {
+      "number": 35,
+      "kind": "match",
+      "answers": [
+        "E"
+      ],
+      "prompt": "爸爸什么时候来北京呢？",
+      "options": [
+        "医院。",
+        "下雨了。",
+        "我不认识她。",
+        "7岁。",
+        "下个月。",
+        "好的，谢谢！"
+      ]
+    },
+    {
+      "number": 36,
+      "kind": "fill",
+      "answers": [
+        "F"
+      ],
+      "prompt": "昨天是8（）19日。",
+      "options": [
+        "坐",
+        "前面",
+        "没关系",
+        "名字",
+        "汉语",
+        "月"
+      ]
+    },
+    {
+      "number": 37,
+      "kind": "fill",
+      "answers": [
+        "B"
+      ],
+      "prompt": "那个饭馆儿在火车站（）。",
+      "options": [
+        "坐",
+        "前面",
+        "没关系",
+        "名字",
+        "汉语",
+        "月"
+      ]
+    },
+    {
+      "number": 38,
+      "kind": "fill",
+      "answers": [
+        "E"
+      ],
+      "prompt": "你会说（）吗？",
+      "options": [
+        "坐",
+        "前面",
+        "没关系",
+        "名字",
+        "汉语",
+        "月"
+      ]
+    },
+    {
+      "number": 39,
+      "kind": "fill",
+      "answers": [
+        "A"
+      ],
+      "prompt": "男：你好！王先生在吗？女：在，请（），我去叫他。",
+      "options": [
+        "坐",
+        "前面",
+        "没关系",
+        "名字",
+        "汉语",
+        "月"
+      ]
+    },
+    {
+      "number": 40,
+      "kind": "fill",
+      "answers": [
+        "C"
+      ],
+      "prompt": "女：对不起，我不会做饭。男：（），我会。",
+      "options": [
+        "坐",
+        "前面",
+        "没关系",
+        "名字",
+        "汉语",
+        "月"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Thành phố DoDo · 多多城
 
-**Tổng quan game ngày 29/12/2026** · Bản pixel 2D chơi đơn trên trình duyệt máy tính và điện thoại · `/game/thanh-pho-dodo`
+**Tổng quan game ngày 30/12/2026** · Bản pixel 2D chơi đơn trên trình duyệt máy tính và điện thoại · `/game/thanh-pho-dodo`
 
 Bạn vào vai **Tiểu Tuyết**, cùng mèo Mướp chuyển đến nhà số 18. Bà Lâm giúp bạn làm quen với khu phố. Từ bữa mì trứng đầu tiên đến bữa tiệc bên hồ, bạn dùng tiếng Trung để hỏi đường, mua đồ, làm việc và kết bạn với 43 cư dân ở Khu nhà, Phố Đông, Học khu và Phố cổ.
 
@@ -9,6 +9,7 @@ Bạn vào vai **Tiểu Tuyết**, cùng mèo Mướp chuyển đến nhà số 
 | Theo cốt truyện, chọn nghề | [Hành trình 50 cấp](#hanh-trinh) trong bảng Dodo | 5 nhiệm vụ mở đầu, 35 nhiệm vụ theo nghề, 10 nhiệm vụ kết thúc |
 | Chơi ngay từ ngày đầu | [Chơi tự do](#bon-mua) ở màn hình đầu hoặc `/game/thanh-pho-dodo#bon-mua` | Lịch 112 ngày lặp lại, có 16 ngày hội mỗi năm |
 | Tìm việc ngắn hoặc khám phá | [Bảng Hôm nay, điện thoại và bảng Dodo](#kham-pha) | Mỗi nhóm có điều kiện mở và cách nhận thưởng riêng |
+| Đọc thư và gặp lại cư dân | [Hôm nay → Hộp thư](#hop-thu) | Một việc mỗi ngày và 12 kỷ niệm theo lựa chọn trong Chuyện phố |
 | Ôn tiếng Trung | [Luyện tập và Sách đỏ](#tieng-trung) trong bảng Dodo | Theo dõi lỗi, ôn bài đến hạn và nhận dấu kỷ niệm |
 
 Các hoạt động dùng chung **ngày giờ, ví tiền (¥) và kinh nghiệm (XP)**. Bạn có thể tạm dừng cốt truyện để [chăm trại](#nong-trai) hoặc câu cá rồi quay lại. Số nhiệm vụ đã xong và cấp nhân vật là hai chỉ số riêng. Mỗi nhiệm vụ trong Hành trình cần một mức XP tối thiểu để mở. Nếu còn thiếu, làm thêm việc trong phố. XP dư không giúp bỏ qua nhiệm vụ.
@@ -24,7 +25,7 @@ Các hoạt động dùng chung **ngày giờ, ví tiền (¥) và kinh nghiệm
 
 ## Hành trình 50 cấp
 
-**01–05 · Đến nhà số 18.** Bấm **Chơi**, bà Lâm sẽ gọi bạn ngay ngoài phố. Đi theo đường vàng để chào bà, dọn và quét nhà, mua thực phẩm, nấu mì trứng rồi dạo phố làm quen. Sau nhiệm vụ 05, mở **Hành trình** để chọn nghề.
+**01–05 · Đến nhà số 18.** Bấm **Chơi**, bà Lâm sẽ gọi bạn ngay ngoài phố. Xem đường đi trên bản đồ nhỏ ở góc phải. Chấm đỏ là bạn, chấm vàng là điểm đến. Chạm bản đồ nhỏ hoặc nhấn **M** để xem toàn phố và bỏ ghim. Gặp bà, dọn và quét nhà, mua thực phẩm, nấu mì trứng rồi dạo phố làm quen. Sau nhiệm vụ 05, mở **Hành trình** để chọn nghề.
 
 **06–40 · Bốn hướng phát triển.** Mỗi nghề có 35 nhiệm vụ. Bạn có thể bắt đầu ngay với nghề mình thích.
 
@@ -63,6 +64,22 @@ Một năm gồm Xuân, Hạ, Thu, Đông, mỗi mùa 28 ngày. Các đơn ngắ
 | Hạ · Chợ cá mùa hè | Chọn 3 con cá sao cho tổng cân nặng khớp yêu cầu. |
 | Thu · Đêm đèn trăng | Ghép 4 mảnh thành câu tiếng Trung. |
 | Đông · Lửa ấm mùa đông | Thắp sáng cả 4 đèn. Mỗi lần chạm sẽ đảo trạng thái đèn được chọn và các đèn ngay cạnh. |
+
+<a id="hop-thu"></a>
+
+## Hộp thư và ký ức của cư dân
+
+Mở **Hôm nay (J) → Hộp thư**. Thẻ đầu là một việc chỉ có trong ngày. Có 8 tình huống, mỗi tình huống có 3 yêu cầu khác nhau. Mỗi nhóm 8 ngày đi qua đủ 8 tình huống. Đọc hoặc nghe lời nhắn, đi tới nơi hẹn rồi chọn câu trả lời. Làm đúng mất 15 phút trong game, được ¥15, 20 XP và 3 điểm thân thiết. Sai được nghe lại và sửa miễn phí.
+
+Sáu **Chuyện phố** trong bảng Hôm nay có hai lựa chọn kết thúc mỗi chuyện. Lần đầu chọn mỗi hướng, bạn sẽ nhận một thư riêng sau 1–3 ngày trong game. Chẳng hạn, khi trả ví, nếu nhận tiền cảm ơn thì Tiểu Mẫn nhờ bạn tìm vé xe ở quán cà phê. Nếu ở lại đưa bác lên xe, bạn sẽ nhận tin về bức ảnh bác gửi về và được hẹn ra công viên.
+
+Thư của bạn bè vẫn còn sau khi ngủ. Có thể mở thư qua bảng Hôm nay hoặc khi trò chuyện tự do với người gửi. Trả lời đúng tại điểm hẹn tốn 15 phút và nhận ¥30, 45 XP cùng 8 điểm thân thiết một lần. Mở **Hộp thư → Kỷ niệm cùng nhau** để xem lại. Muốn khám phá đủ 12 kỷ niệm, hãy chọn hướng khác khi gặp lại câu chuyện. Với bản lưu cũ, ngày mở bản nâng cấp là ngày bắt đầu chờ thư cho lựa chọn gần nhất của từng chuyện.
+
+## Quét mã và thử trang phục
+
+- **Siêu thị** · Chọn món, đọc trạng thái mã, đổi hàng nếu mã bị rách rồi quét từng món. Chạm dòng trên phiếu để bớt một món. Trong Hành trình, quầy còn tính tổng tiền hàng đang quét.
+- **Tiệm quần áo** · Chọn màu để xem trang phục trên ma-nơ-canh, chọn cỡ có sẵn rồi gói từng chiếc. Chạm món đã gói để bớt. Trong đơn ngắn của Bốn mùa, nghe yêu cầu đổi cỡ, chọn màu và cỡ rồi mời khách thử.
+- **Hỗ trợ đọc** · Mở **Menu → Cài đặt** (设置) để bật hoặc tắt riêng **Pinyin** và **Nghĩa tiếng Việt** cho toàn bộ DoDo. Trình duyệt ghi nhớ hai lựa chọn qua các câu hỏi, cuộc gọi, lần mở game và phiên thử nghiệm Admin.
 
 <a id="nong-trai"></a>
 
@@ -125,4 +142,6 @@ Chơi khách lưu tiến độ trong trình duyệt trên thiết bị hiện t�
 
 **Bản đồ thành phố** · Ảnh nền rộng 1512 × 1344. Nửa trái là khu phố cũ, vẫn sửa được trong trình sửa bản đồ. Nửa phải có 12 địa điểm với cửa riêng: trường học, thư viện, bảo tàng, phòng khám, ngân hàng, nhà trọ, bưu điện, rạp phim, nhà hát, đồ thể thao, tiệm kem và bánh bao. Trình sửa bản đồ chưa sửa được nửa phải.
 
-**Phạm vi bản tổng hợp** · Tài liệu mô tả mã nguồn trong thư mục làm việc ngày 29/12/2026. [Bản 2.5D](../src/app/game/dodo-25d/page.tsx) và [bản thử di chuyển](../src/app/game/dodo-25d/map/page.tsx) là hai trang thử nghiệm riêng. [Xưởng bản đồ](../src/app/game/map-editor/page.tsx) và [trình sửa bản đồ pixel dành cho quản trị viên](../src/app/game/map-editor/pixel/page.tsx) là công cụ biên tập.
+**Đồ họa** · Dùng Blender để thiết kế đồ họa mới. Hộp thư, máy quét và ma-nơ-canh có trong [tệp Blender](../art/dodo-counters.blend). [Mã dựng cảnh](../scripts/dodo-counter-art.py) tạo lại cả tệp nguồn và các ảnh PNG trong `public/game/seasons` bằng Blender 4.5. Lưu riêng các chỉnh sửa thủ công trước khi chạy lại.
+
+**Phạm vi bản tổng hợp** · Tài liệu mô tả mã nguồn trong thư mục làm việc ngày 30/12/2026. [Bản 2.5D](../src/app/game/dodo-25d/page.tsx) và [bản thử di chuyển](../src/app/game/dodo-25d/map/page.tsx) là hai trang thử nghiệm riêng. [Xưởng bản đồ](../src/app/game/map-editor/page.tsx) và [trình sửa bản đồ pixel dành cho quản trị viên](../src/app/game/map-editor/pixel/page.tsx) là công cụ biên tập.

@@ -8,11 +8,14 @@ Tiểu Tuyết vừa chuyển đến DoDo cùng mèo Mướp. Bà Lâm dẫn cô
 
 Bạn vào vai Tiểu Tuyết. Có hôm bạn phải nghe thật kỹ xem khách muốn ít đá hay không đá. Có hôm bạn vừa ngủ dậy đã thấy chuồng gà trống trơn, còn bên quầy giống là một hàng dấu giày dính bùn.
 
-> Bản đọc ngày 29/12/2026 dành cho người chơi. Các phần dưới đây giới thiệu cốt truyện và cách chơi của bản đang phát triển. Phụ lục có tên các nhiệm vụ cuối game nhưng không kèm đáp án.
+> **Cập nhật ngày 31/12/2026** · [Chơi trên trang chính](https://dodotiengtrung.com/game/thanh-pho-dodo) · [Vào thẳng Bốn mùa](https://dodotiengtrung.com/game/thanh-pho-dodo#bon-mua)
+>
+> Hướng dẫn này theo bản đang chạy trên trang chính. Nếu mới chơi, hãy mở **设置 · Cài đặt** ở màn hình đầu và bật **Nghĩa tiếng Việt** để dễ tìm các nút bên dưới. Phụ lục có tên nhiệm vụ cuối game nhưng không kèm đáp án.
 
 **Mục lục**
 
-- [Chơi tự do ngay ngày đầu](#bon-mua)
+[Chơi tự do ngay ngày đầu](#bon-mua) · [Hộp thư và lựa chọn](#hop-thu) · [Trò chuyện với cư dân](#hoi-thoai) · [Pinyin và nghĩa](#cai-dat) · [Chỉ đường](#chi-duong)
+
 1. [Hai ngày đầu ở DoDo](#bat-dau)
 2. [Một ngày của Tiểu Tuyết](#mot-ngay)
 3. [Chọn một trong bốn nghề](#nghe-nghiep) · [So sánh nhiệm vụ 06–40](#ba-nhanh)
@@ -26,28 +29,89 @@ Bạn vào vai Tiểu Tuyết. Có hôm bạn phải nghe thật kỹ xem khách
 
 ## Bốn mùa · Chơi tự do ngay ngày đầu
 
-Chọn **Chơi tự do** ở màn hình đầu để vào phố và mở bảng **Hôm nay**. Khách có thể chơi ngay từ ngày 1. Bảng gợi ý tối đa ba việc nên làm. Muốn xem đủ các nơi, mở **Tất cả việc trong phố** ở bên dưới.
+Chọn **自由探索 · Chơi tự do** ở màn hình đầu để vào phố và mở bảng **今天 · Hôm nay**. Bạn có thể chơi ngay từ ngày 1, kể cả khi chưa đăng nhập. Bảng gợi ý tối đa ba việc. Nếu trại có trộm, cây sắp héo hoặc vật nuôi sắp mất, việc ở trại được ưu tiên. Muốn tự chọn địa điểm, mở **查看全部活动 · Tất cả việc trong phố** bên dưới.
 
 Nếu bấm **Chơi** để theo cốt truyện, màn hình phố chỉ giữ việc đang làm, bản đồ, nút tiếng và menu cho tới hết nhiệm vụ 05. Sau đó, nút **Hôm nay** (phím **J**) xuất hiện cạnh **Hành trình**.
 
-Đường dẫn `/game/thanh-pho-dodo#bon-mua` cũng mở bảng này khi bạn đang rảnh. Nút chia sẻ gửi đường dẫn và số loài cá đã tìm thấy. Bạn bè sẽ chơi trên bản lưu của họ.
+[Đường dẫn Bốn mùa](https://dodotiengtrung.com/game/thanh-pho-dodo#bon-mua) mở bảng **Hôm nay** nếu bạn đang rảnh. Khi đang làm việc tại quầy, còn câu hỏi cần trả lời hoặc đang xem tổng kết ngày, hãy hoàn tất phần đó trước. Nút chia sẻ gửi đường dẫn và số loài cá đã tìm thấy. Bạn bè sẽ chơi trên bản lưu của họ.
 
-**Một buổi sáng gợi ý** — Trong **Tất cả việc trong phố**, chọn quán cà phê để ghim đường đi. Dùng cần điều khiển, WASD hoặc phím mũi tên để đến quán. Nghe khách gọi đồ, chọn nguyên liệu rồi mời khách uống. Xong đơn, ghé hồ câu cá và thử tìm người thích món quà vừa câu được. Muốn đổi nhịp, mở **Chuyện phố** để đọc lời nhắn sáng nay. Thời gian, tiền và XP dùng chung với Hành trình.
+**Gợi ý cho buổi sáng đầu tiên** — Mở **Hôm nay → Hộp thư** để xem ai đang cần giúp. Chọn **Tới…**, rồi đi theo [bản đồ nhỏ](#chi-duong). Xong việc, bạn có thể pha một ly cà phê, ghé hồ câu cá hoặc tìm người nhận quà. Thời gian, tiền và XP dùng chung với Hành trình.
 
 | Nơi ghé | Việc có thể làm |
 | --- | --- |
-| Quán cà phê | Chọn cà phê hoặc trà xanh, đong sữa và đá theo lời khách. |
-| Siêu thị | Soạn đúng số táo, bánh mì, trứng và cà rốt. Có thể bán cá ở đây. |
-| Tiệm quần áo | Giữ đúng màu áo, đổi lên hoặc xuống một cỡ. |
+| Quán cà phê | Chọn cà phê hoặc trà xanh rồi thêm sữa và đá. **少冰** là một phần đá, **正常冰** là hai phần. Chạm vào dòng nguyên liệu đã thêm để bớt một phần rồi chọn **Mời khách uống**. |
+| Siêu thị | Chọn táo, bánh mì, trứng hoặc cà rốt rồi quét từng món. Mã rách thì đổi món mới. Kiểm tra số lượng trước khi bấm **Giao giỏ hàng**. Bạn cũng có thể bán cá ở đây. |
+| Tiệm quần áo | Mở **Tiệm thời trang** để hỏi nhu cầu, phối đồ, thử cỡ và tính tiền. Có thể chuyển sang **Ca đổi cỡ nhanh** khi chưa có khách chờ đổi hàng. |
 | Nông trại | Trồng trọt, nuôi cá, chăm vật nuôi và lần dấu kẻ trộm khi có báo động. |
-| Công viên | Chọn **Thả câu** rồi **Kéo cần** khi vạch trắng vào vùng xanh. Có chế độ chậm. Mỗi ngày bắt được tối đa bốn con, mỗi con tốn 15 phút. |
-| Nhà số 18 | Bật gợi ý hoặc luyện nghe, mua và đặt đèn lồng, chậu hoa, ghế bành. Xe đạp giúp đi nhanh hơn 45%. |
+| Công viên | Chọn **Thả câu** rồi **Kéo cần** khi vạch trắng vào vùng xanh. Có [chế độ chậm và mức dễ](#cai-dat). Mỗi ngày bắt được tối đa bốn con, mỗi con tốn 15 phút. |
+| Nhà số 18 | Mở tủ đồ cá nhân, đổi độ khó câu cá, mua và đặt đèn lồng, chậu hoa, ghế bành hoặc nghỉ đến sáng mai. Xe đạp giúp đi nhanh hơn 45%. |
 
-Mỗi tiệm nhận tối đa ba đơn mỗi ngày. Một đơn đúng tốn 30 phút, được 35 XP và từ ¥28 đến ¥74 tùy bậc nghề và thứ tự đơn. Sai thì khách sẽ nhắc phần cần sửa. Bạn được làm lại miễn phí. Nông trại có lịch chăm sóc riêng.
+Ba nơi làm thêm trong **Bốn mùa** nhận tối đa ba đơn mỗi nơi mỗi ngày. Giao đúng một đơn mất 30 phút, được 35 XP và 2 điểm thân thiết. Các ca nhanh trả từ ¥28 đến ¥74 và lên một bậc sau mỗi ba đơn đúng, tối đa bốn bậc. Giao sai thì khách nhắc phần cần sửa và bạn được thử lại miễn phí. [Ca làm một giờ ở siêu thị và tiệm quần áo](#ca-ban-hang) được tính riêng.
 
-**Bạn bè và chuyện phố** — Khả Khả thích cá vàng, Tiểu Châu thích cá lam, dì Hứa thích cá đào và Tiểu Mẫn thích cá ngọc. Mỗi người nhận một món quà mỗi ngày, được 10 điểm thân thiết hoặc 30 điểm vào sinh nhật. Sáu chuyện phố luân phiên mỗi ngày. Theo hai manh mối tới điểm hẹn cuối, bạn có thể nhận ¥65 cùng 3 điểm thân thiết hoặc ở lại giúp để được 15 điểm thân thiết. Đi ngủ sẽ khép lại chuyện hôm đó.
+### Tiệm thời trang của Dì Hứa
 
-**Ngày hội** — Một năm có bốn mùa, mỗi mùa 28 ngày. Vào ngày 7, 14, 21 và 28 của mỗi mùa, hãy hoàn tất chuyện phố và câu ít nhất một con cá trong ngày. Mở thẻ ngày hội trong **Hôm nay** để đi tới quảng trường. Mỗi tuần trong mùa có một đề khác nhau.
+Chọn **Hôm nay → 服装店 (Tiệm thời trang)** rồi đi theo bản đồ nhỏ. Đến nơi, chạm vào quầy hoặc chọn sàn tiệm rồi dùng phím mũi tên và **E**. Đường dẫn kết thúc bằng `#tiem-quan-ao` mở ngay trong tiệm khi nhân vật đang rảnh.
+
+1. **Tư vấn**. Hỏi khách về kiểu đồ, cỡ thường mặc và ngân sách theo thứ tự tùy chọn. Chạm câu thoại để nghe lại. Pinyin và nghĩa tiếng Việt dùng chung cài đặt của game.
+2. **Thử đồ**. Chọn áo, quần hoặc váy, giày và phụ kiện. Xoay gương bằng hai nút cạnh người mẫu. Hỏi khách mặc có vừa không. Nếu cố giao đồ chật, tiệm mất 8 uy tín. Lượt đầu của ngày ghé tiếp theo dành cho khách đổi lên một cỡ, miễn phí và phục hồi 6 uy tín.
+3. **Thu ngân**. Kiểm tra ngân sách, mức giảm và tiền thừa. Ví dụ, Tiểu Lâm mua sơ mi trắng ¥65, quần tây đen ¥80 và giày da ¥45. Khách đưa ¥200 thì trả ¥10. Doanh thu của tiệm và tiền công của bạn được ghi riêng. Tư vấn, đổi hàng và ca đổi cỡ nhanh dùng chung ba lượt.
+
+| Khu vực | Cách chơi |
+| --- | --- |
+| Trong tiệm | Xử lý một tình huống mỗi ngày, như khách quên túi, váy rách, đơn đồng phục hoặc hai khách muốn mua chiếc áo cuối. |
+| Phối đồ | Lưu tối đa bốn mẫu. Mẫu vừa chọn sẽ được đưa lên bục trưng bày. |
+| Tủ đồ | Mua từng món bằng tiền có thể chi. Chọn **Mặc bộ này ra phố** để thay trang phục trên bản đồ. Về nhà, chạm **衣柜** trong phòng ngủ để đổi đồ hoặc đeo lại phụ kiện đã mua cho Mướp. |
+| Bàn may | Nghe hướng dẫn, chọn số mét vải thân áo, tay áo và số cúc. May đúng sẽ nhập một áo miễn phí vào kho mỗi ngày. |
+| Quản lý | Xem 12 lượt gần nhất, nhập áo và theo dõi uy tín. Hết áo sẽ phải giao gấp, trừ ¥18 tiền công. Từ 65 uy tín, mỗi đơn bán được thêm ¥5. |
+| Sàn diễn | Tập phối đồ trong tuần. Ngày thứ 6 và 7 mỗi tuần có một lượt thi chung. Áo 30 điểm, quần hoặc váy 20, giày theo thời tiết 15, phụ kiện 15, lời giới thiệu tiếng Trung 20. Đạt ít nhất 85 điểm để nhận áo hoa mai. |
+
+Tiệm có bảy bậc từ **Học việc → Bán hàng → Tư vấn phối đồ → Thợ may → Quản lý → Nhà thiết kế → Chủ thương hiệu**. Cứ ba lượt tư vấn hoặc đổi hàng tăng một bậc. Tiến độ nhiệm vụ nghề thời trang cũng mở bậc tương ứng từ nhiệm vụ 10 đến 35, mỗi năm nhiệm vụ một bậc. Quản lý có thể thuê trợ lý với ¥80 để nhận thêm ¥5 mỗi đơn bán. Nhà thiết kế mở quyền đổi tên tiệm. Chủ thương hiệu có thưởng nghề ¥10 mỗi đơn bán.
+
+### Bạn bè · Gặp đúng người, đúng giờ
+
+Mở **Hôm nay → Bạn bè** để xem món cá yêu thích và lịch di chuyển của từng người. Mỗi người nhận một món quà mỗi ngày. Tặng đúng món được 10 điểm thân thiết, hoặc 30 điểm vào sinh nhật.
+
+| Cư dân | Món quà | Sinh nhật | Trước 08:00 | 08:00–11:59 | 12:00–16:59 | Từ 17:00 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Khả Khả | Cá vàng | Xuân 04 | Tiệm bánh | Quán cà phê | Quán trà | Hiệu sách |
+| Tiểu Châu | Cá lam | Hạ 11 | Bến xe | Siêu thị | Tiệm bánh | Công viên |
+| Dì Hứa | Cá đào | Thu 08 | Quán trà | Tiệm quần áo | Tiệm hoa | Bến xe |
+| Tiểu Mẫn | Cá ngọc | Đông 10 | Công viên | Tiệm hoa | Hiệu sách | Quán trà |
+
+<a id="hop-thu"></a>
+
+### Hộp thư · Chuyện hôm nay có thể tiếp tục ngày mai
+
+Mở **Hôm nay → 信箱 · Hộp thư**. Dòng **Chỉ hôm nay** là việc trong ngày. Dòng **Chờ bạn trả lời** là thư từ một chuyện đã xảy ra trước đó.
+
+| Loại thư | Khi nào xuất hiện | Thưởng khi hoàn thành |
+| --- | --- | --- |
+| Việc trong ngày | Mỗi ngày có một việc trong tám tình huống. Việc chưa làm sẽ đổi khi sang ngày mới. | ¥15 · 20 XP · 3 điểm thân thiết |
+| Thư tiếp nối Chuyện phố | Đến sau 1–3 ngày trong game, tùy câu chuyện. Thư đã đến vẫn chờ nếu bạn chưa kịp trả lời. | ¥30 · 45 XP · 8 điểm thân thiết |
+
+**Cách trả lời thư** — Chọn thư, bấm loa để nghe rồi chọn **Tới…** nếu còn ở xa. Khi đến đúng nơi, bạn sẽ thấy ba lựa chọn. Chọn nhầm có thể nghe lại và thử miễn phí. Trả lời đúng mất 15 phút trong game. Thư tiếp nối đã hoàn thành được giữ trong **Kỷ niệm cùng nhau** để đọc lại.
+
+**Cách mở thư tiếp nối** — Vào **Hôm nay → Chuyện phố**, tìm hai manh mối rồi đến điểm hẹn cuối. Mỗi manh mối mất 10 phút và cho 10 XP. Quyết định cuối mất 15 phút, cho 50 XP và mở một trong hai hướng sau.
+
+- **Nhận tiền** được ¥65 và 3 điểm thân thiết.
+- **Ở lại giúp** được 15 điểm thân thiết.
+
+Ví dụ, trong **Ví tiền bên hồ**, nếu bạn cùng Tiểu Mẫn đưa bác lên xe hôm nay, ngày mai bạn sẽ nhận **Lá thư phương xa**. Nếu nhận tiền cảm ơn, bạn sẽ nhận **Vé xe thất lạc**. Khi câu chuyện xuất hiện lại, bạn có thể chọn hướng kia để mở thêm một kỷ niệm.
+
+| Chuyện phố | Nhận tiền | Ở lại giúp | Thư đến sau |
+| --- | --- | --- | --- |
+| Ví tiền bên hồ | Vé xe thất lạc | Lá thư phương xa | 1 ngày |
+| Bưu thiếp bị nhòe | Lá thư thứ hai | Hoa trong thư hồi âm | 2 ngày |
+| Chiếc khăn màu đỏ | Vị khách nhỏ ở tiệm bánh | Chủ mới của ổ mèo | 3 ngày |
+| Tiếng chuông lạc nhịp | Bí mật tiếng chuông | Tiệc trà dưới chuông gió | 1 ngày |
+| Chuyến hàng dưới mưa | Thiếu một thùng | Cầu vồng sau mưa | 2 ngày |
+| Bó hoa không tên | Đơn mới của tiệm hoa | Ảnh tiệc sinh nhật | 3 ngày |
+
+Sáu chuyện có tổng cộng **12 kỷ niệm**. Mỗi lá thư tiếp nối chỉ thưởng một lần. Đi ngủ sẽ khép lại chuyện đang làm trong ngày. Bạn vẫn giữ các thư đã mở khóa.
+
+### Ngày hội theo mùa
+
+Một năm có bốn mùa, mỗi mùa 28 ngày. Vào ngày 7, 14, 21 và 28 của mỗi mùa, hãy hoàn tất chuyện phố và câu ít nhất một con cá trong ngày. Mở thẻ ngày hội trong **Hôm nay** để đi tới quảng trường. Mỗi tuần trong mùa có một đề khác nhau.
 
 | Mùa | Thử thách tại quảng trường |
 | --- | --- |
@@ -64,11 +128,11 @@ Bạn có thể lùi một bước hoặc làm lại miễn phí. Hoàn thành t
 
 ### Ngày 1 · Căn nhà số 18
 
-Bấm **Chơi** ở màn hình đầu. Bà Lâm gọi bạn ngay khi bạn bước ra phố. Đi theo đường vàng tới chỗ bà, cuộc trò chuyện sẽ tự mở. Nghe câu tiếng Trung rồi chọn câu trả lời. Khi cần, bấm **Pinyin** hoặc **Nghĩa**. Nếu trả lời nhầm, lần đầu bạn được nghe lại, từ lần sau có gợi ý.
+Bấm **开始游戏 · Chơi**. Bà Lâm gọi bạn ngay khi bạn bước ra phố. Nhìn [bản đồ nhỏ](#chi-duong) ở góc dưới bên phải và đi tới chỗ bà để mở cuộc trò chuyện. Nghe câu tiếng Trung rồi chọn lời đáp. Nếu cần phiên âm hoặc bản dịch, hãy bật từ [Cài đặt](#cai-dat) ở màn hình đầu. Khi trả lời sai lần đầu, hãy nghe lại. Từ lần sai tiếp theo, nếu đã bật nghĩa tiếng Việt, bạn có thể đọc thêm gợi ý.
 
 Sau khi tìm được nhà, hãy đi qua các phòng. Một chiếc bát, một chiếc gối và một chiếc khăn đang nằm sai chỗ. Cất đồ xong, bạn còn phải quét sàn phòng khách.
 
-Bữa đầu tiên là **鸡蛋面 · jīdàn miàn · mì trứng**. Ở nhiệm vụ 03, mở tủ lạnh, lập danh sách mì trứng rồi bấm **Đi siêu thị**. Đi theo đường vàng tới Tiểu Châu để nói chuyện, rồi đến cửa siêu thị trả lời các câu hỏi. Vào siêu thị, chọn nguyên liệu và thanh toán. Game tự ghi nhận danh sách và hóa đơn.
+Bữa đầu tiên là **鸡蛋面 · jīdàn miàn · mì trứng**. Ở nhiệm vụ 03, mở tủ lạnh, lập danh sách mì trứng rồi bấm **Đi siêu thị**. Theo chỉ dẫn trên bản đồ nhỏ, đến gặp Tiểu Châu, rồi đến cửa siêu thị trả lời các câu hỏi. Vào siêu thị, chọn nguyên liệu và thanh toán. Game tự ghi nhận danh sách và hóa đơn.
 
 Về nhà, mở **Tủ lạnh → Cất tất cả vào tủ lạnh**. Ra trước cửa nhà để nhận thưởng và bắt đầu nhiệm vụ 04. Vào bếp nấu mì trứng rồi quay ra cửa mời bà Lâm ăn.
 
@@ -127,7 +191,13 @@ Bếp có **31 công thức**. Sáu món dưới đây dùng từ 5 đến 8 lo�
 
 ### Siêu thị · Từ quầy trái cây đến phiên chợ hồ
 
-Tiểu Châu đọc đơn đầu tiên. Trên kệ có sáu loại quả, khách chỉ cần một quả táo và hai quả lê. Bấm **+** hoặc **−** bên cạnh từng món rồi **Giao đơn**. Phiếu tiếp theo ghi số lượng và đơn giá. Đọc câu hỏi trước khi nhập số, vì có lúc khách hỏi bao nhiêu món, có lúc họ đang chờ tiền thừa.
+Tiểu Châu đọc đơn đầu tiên. Trên kệ có sáu loại quả, khách cần một quả táo và hai quả lê.
+
+1. Chọn táo. Nếu thấy **条码破损 · Mã bị rách**, bấm **换一件 · Đổi món mới** trước khi quét.
+2. Bấm **扫码 · Quét mã** một lần cho táo. Chọn lê rồi quét hai lần. Mỗi lần quét chỉ thêm một món.
+3. Kiểm tra phiếu. Nếu quét thừa, chạm vào dòng của món đó để bớt một. Khi đủ hàng, bấm **交货 · Giao đơn**.
+
+Phiếu tiếp theo ghi số lượng và đơn giá. Đọc câu hỏi trước khi nhập số, vì có lúc khách hỏi bao nhiêu món, có lúc họ đang chờ tiền thừa.
 
 Về sau, bạn nhận đơn đến năm loại hàng, so thực phẩm giao tới với phiếu nhập, trừ mã giảm giá, tính số món cho cả đoàn và giao hàng tận nơi. Nghe thấy **少了** thì hàng đang thiếu, còn **多了** nghĩa là có hàng thừa.
 
@@ -141,9 +211,13 @@ Khi đủ số lượng, ra phố và chọn việc đang làm ở góc màn hì
 
 ### Tiệm quần áo · Từ kệ áo thun đến sân khấu bên hồ
 
-Dì Hứa đưa sáu món có màu và cỡ dễ nhầm. Hai chiếc áo cùng màu có thể khác cỡ. Sau khi soạn đồ, bạn còn phải tìm món khác cho khách thử. Chẳng hạn, khách nói **这件太小了，能换大一号的吗？** thì hãy giữ kiểu và màu, đổi từ M lên L. Thứ tự cỡ là S → M → L → XL.
+Trong **试衣间 · Phòng thử đồ**, chọn màu để xem mẫu, chọn cỡ còn hàng rồi bấm **打包一件 · Gói một chiếc**. Đổi màu thì phải chọn lại cỡ. Nếu gói nhầm, chạm vào món trên phiếu để bớt một chiếc. Kiểm tra đủ số lượng trước khi bấm **Giao đơn**.
+
+Khi khách muốn đổi cỡ, hãy nghe xem chiếc đang mặc quá nhỏ hay quá lớn. Chẳng hạn, khách nói **这件太小了，能换大一号的吗？** thì hãy giữ kiểu và màu, đổi từ M lên L. Thứ tự cỡ là S → M → L → XL.
 
 Bạn sẽ học cách hỏi cỡ khách thường mặc, tư vấn phối màu, xử lý đổi hàng, kiểm kho theo mùa và soạn trang phục cho cả đội diễn.
+
+<a id="ca-ban-hang"></a>
 
 **Ca kiếm thêm ở siêu thị và tiệm quần áo** mở khi xong nhiệm vụ 08. Đến cửa nơi làm việc muộn nhất lúc 19:00, chọn **Nhận ca** rồi giao đúng đơn. Mỗi ngày có một ca kéo dài một giờ, kể cả cuối tuần. Lương khởi điểm ¥80 và 60 XP, tăng thêm ¥10 sau mỗi chặng nghề, tối đa ¥150. Ca này vẫn mở sau nhiệm vụ 50.
 
@@ -211,6 +285,22 @@ Hoàn thành hành trình để nhận danh hiệu **Người giữ lửa bên h
 
 ## 4. Những câu chuyện trong phố
 
+<a id="hoi-thoai"></a>
+
+### Trò chuyện với cư dân
+
+Đến gần một người rồi chạm **Trò chuyện** hoặc bấm **E** khi nút trò chuyện hiện ra. Nếu người đó đang giữ bước tiếp theo của một nhiệm vụ, game ưu tiên mở nhiệm vụ. Trong lúc trò chuyện tự do, chạm vào câu có biểu tượng loa để nghe lại.
+
+**43 cư dân có 86 nhánh trò chuyện tự do.** Mỗi người có hai lời đáp ban đầu để bạn thử. Sau khi chọn một câu, bạn sẽ nghe nhân vật phản hồi. Nếu họ còn nhớ chuyện trước đây hoặc có thư đang chờ, bạn có thể thấy thêm lời nhắn hoặc nút **Mở thư của bạn**.
+
+| Bạn đang thấy | Cách tiếp tục |
+| --- | --- |
+| **你怎么回答？ · Bạn đáp thế nào?** | Chọn một trong hai câu có dấu mũi tên. |
+| **换个回答 · Đáp cách khác** | Quay về hai lựa chọn ban đầu để thử nhánh còn lại. |
+| **再见 · Tạm biệt** | Kết thúc cuộc nói chuyện và trở về phố. |
+
+**Làm sao để tư vấn nhiều lượt?** Đoạn trò chuyện tự do với Dì Hứa có một lượt chọn. Vào **Hôm nay → Tiệm thời trang → Tư vấn** để hỏi khách ba câu, chọn cỡ áo và đi tiếp đến quầy thu ngân.
+
 ### Mở điện thoại khi muốn tìm một việc mới
 
 **Phố kể chuyện** có 155 nhiệm vụ chia thành năm nhóm. Một số việc xuất hiện theo ngày, thời tiết hoặc mức độ thân thiết với người giao việc.
@@ -249,7 +339,7 @@ Bạn cũng có thể đi tìm bộ 10 bưu thiếp. Mỗi ngày có một manh 
 
 ## 5. Nông trại ven hồ
 
-Đi xuống cầu thang giữa công viên và tiệm hoa ở cuối phố Tây. Tại biển **农场 · nóngchǎng · nông trại**, bấm **E** hoặc **Vào nông trại**. Bạn cũng có thể ghim đường đi bằng **Hôm nay → Tất cả việc trong phố → Nông trại → Dẫn đường đến nông trại**. Khi chọn **Ra phố**, bạn trở lại đúng chỗ vừa vào.
+Đi xuống cầu thang giữa công viên và tiệm hoa ở cuối phố Tây. Bạn có thể chọn **Hôm nay → Tất cả việc trong phố → Nông trại** để ghim đường tới đây. Tại biển **农场 · nóngchǎng · nông trại**, bấm **E** hoặc **Vào nông trại**. Khi chọn **Ra phố**, bạn trở lại đúng chỗ vừa vào.
 
 ### Cách mua đàn gà đầu tiên
 
@@ -362,19 +452,53 @@ Khi bắt được trộm, nông sản trở về kho, kể cả món bị hái 
 
 ## 7. Cách điều khiển và lưu tiến độ
 
+<a id="cai-dat"></a>
+
+### Cài đặt tiếng Trung
+
+Từ màn hình đầu, mở **设置 · Cài đặt** ở góc trên bên phải. Nếu đang ở phố, chọn **Về menu** trước. Hai công tắc dưới đây dùng chung cho toàn game. Bạn có thể bật riêng từng mục.
+
+| Cách luyện | Pinyin | Nghĩa tiếng Việt |
+| --- | --- | --- |
+| Đọc chữ Hán và nghe | Tắt | Tắt |
+| Tập phát âm, tự đoán nghĩa | Bật | Tắt |
+| Nhớ mặt chữ qua nghĩa | Tắt | Bật |
+| Xem cả phiên âm và bản dịch | Bật | Bật |
+
+Lần đầu chơi, cả hai mục đều tắt. Trình duyệt ghi nhớ lựa chọn khi tải lại trang và cập nhật các thẻ game đang mở trên cùng trang web. Khi chuyển sang thiết bị khác, hãy kiểm tra lại hai mục này. Một số nút ngắn chỉ hiện một ngôn ngữ để vừa màn hình.
+
+**Âm thanh** và **Nhạc nền** có công tắc riêng. Muốn câu cá dễ hơn, đến **Nhà số 18** trong Bốn mùa và chọn **Chuyển sang dễ** để mở rộng vùng xanh. Ở hồ, chọn **Tốc độ chậm** để vạch trắng chạy chậm hơn.
+
+<a id="chi-duong"></a>
+
+### Đi theo bản đồ nhỏ
+
+1. Chọn một điểm đến từ nhiệm vụ, từ biển hiệu ở xa hoặc mở **地图 · Bản đồ** bằng phím **M**, chọn địa điểm rồi bấm **标记路线 · Ghim đường đi**.
+2. Nhìn bản đồ nhỏ ở góc dưới bên phải. **Chấm đỏ** là Tiểu Tuyết, **chấm vàng** là đích. Đường vàng chỉ hiện trên bản đồ nhỏ và bản đồ mở rộng. Chạm bản đồ nhỏ để xem toàn phố.
+3. Dùng cần điều khiển, WASD hoặc các phím mũi tên để đi. Chạm nền đường không làm Tiểu Tuyết tự di chuyển. Khi đến gần, chạm nút tương tác hoặc bấm **E**.
+4. Muốn dừng chỉ đường, mở bản đồ và chọn **取消标记 · Bỏ ghim**. Trong nông trại, chạm điểm ở xa để đánh dấu và chọn **Bỏ đánh dấu** khi không cần nữa.
+
+### Phím tắt
+
 | Thao tác | Bàn phím |
 | --- | --- |
 | Di chuyển | WASD hoặc các phím mũi tên |
 | Tương tác khi đến gần | E |
 | Xem bản đồ hoặc sơ đồ trại | M |
 | Mở bảng Hôm nay khi đang ở ngoài phố | J |
+| Mở điện thoại khi tính năng này đã xuất hiện | P |
 | Nghe lại khi có nút phát lại câu hỏi | R |
-| Chọn đáp án theo thứ tự | 1–9, dùng 0 cho lựa chọn thứ 10 |
+| Chọn nhanh trong bài tập có hỗ trợ phím số | 1–9, dùng 0 cho lựa chọn thứ 10 |
+| Chuyển và chọn đáp án trong bài tập có hướng dẫn bàn phím | Phím mũi tên rồi Enter |
 | Đóng bảng đang xem | Esc |
 
-Chạm vào nền đường sẽ không làm Tiểu Tuyết di chuyển. Chọn một điểm đến trên phố để hiện đường vàng hoặc chạm vào vị trí ở xa trong trại để ghim. Dùng cần điều khiển hoặc bàn phím để đi đến gần rồi chạm vào nơi đó hoặc bấm E. Chọn **Bỏ ghim** khi không cần chỉ đường nữa. Các phím vẫn dùng được khi máy đang bật bộ gõ tiếng Việt. Nếu bộ gõ trên máy bạn giữ mất phím chữ, hãy dùng phím mũi tên.
+Nếu bộ gõ tiếng Việt giữ mất phím chữ, hãy dùng phím mũi tên để di chuyển.
+
+### Lưu tiến độ
 
 Nếu chơi khách, tiến độ nằm trong trình duyệt trên thiết bị đang dùng. Khi đăng nhập, bạn có thể đồng bộ để chơi tiếp trên thiết bị khác. Nếu được hỏi chọn giữa hai bản lưu, hãy so sánh ngày chơi, địa điểm và XP trước khi quyết định.
+
+**Dành cho quản trị viên** — Tài khoản có quyền quản trị có thể vào **Cài đặt → Admin · Hoàn thành mọi nhiệm vụ** hoặc mở **Bản đồ → Bật chế độ thử**. Đây là phiên riêng để thử các địa điểm đã mở khóa. Tiến độ thử không được lưu. Chọn **Tắt chế độ thử** trên bản đồ để trở về phiên chơi chính.
 
 <a id="hanh-trinh"></a>
 

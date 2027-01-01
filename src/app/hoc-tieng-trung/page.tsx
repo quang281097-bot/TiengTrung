@@ -4,28 +4,43 @@ import Icon from '../../components/ui/Icon';
 import { StandaloneWebSession } from '../../components/dashboard/useWebSession';
 import { HSK1_L1_TEXT_SLIDES } from '../../data/hsk1Lesson1Data';
 import { HSK1_OFFICIAL_AUDIO_TRACKS } from '../../data/hsk1OfficialAudio';
-import { publicMetadata, SITE_NAME, SITE_URL } from '../../lib/seo';
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  publicMetadata,
+  serializeJsonLd,
+  SITE_NAME,
+  SITE_URL,
+  type FaqItem,
+} from '../../lib/seo';
 import FirstConversation from './FirstConversation';
 import styles from './guide.module.css';
 
 const illustration = '/lessons/hsk1-lesson1/office-greeting.webp';
-const guide = publicMetadata('/hoc-tieng-trung');
-export const metadata = {
-  ...guide,
-  openGraph: {
-    ...guide.openGraph,
-    images: [{ url: illustration, width: 1536, height: 1024, alt: 'Cô Vương và Tiểu Ngữ chào nhau' }],
-  },
-};
+export const metadata = publicMetadata('/hoc-tieng-trung');
 
-const breadcrumbs = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
-    { '@type': 'ListItem', position: 2, name: 'Học tiếng Trung cho người mới bắt đầu', item: `${SITE_URL}/hoc-tieng-trung` },
-  ],
-};
+const breadcrumbs = breadcrumbJsonLd([
+  { name: SITE_NAME, path: '/' },
+  { name: 'Học tiếng Trung cho người mới bắt đầu', path: '/hoc-tieng-trung' },
+]);
+
+const GUIDE_FAQS: FaqItem[] = [
+  {
+    question: 'Tự học tiếng Trung tại nhà từ con số 0 có khó không?',
+    answer:
+      'Không khó nếu bạn đi đúng thứ tự: nắm 4 thanh điệu và bảng Pinyin trước, nghe lặp lại các đoạn hội thoại ngắn 2–4 câu, rồi mới tập viết từng chữ Hán cơ bản. Mỗi ngày chỉ cần đều đặn 15 phút là thấy rõ tiến bộ sau tuần đầu.',
+  },
+  {
+    question: 'Nên học Pinyin trước hay học chữ Hán trước?',
+    answer:
+      'Nên học Pinyin và 4 thanh điệu trước để đọc đúng và nghe phân biệt âm thanh, đồng thời làm quen dần các chữ Hán quen thuộc như 你, 好, 我, 是 ngay trong tuần đầu tiên.',
+  },
+  {
+    question: 'Sau 7 ngày nhập môn tôi nên học tiếp khóa nào trên DoDo?',
+    answer:
+      'Bạn hãy học trọn bộ 15 bài Giáo trình HSK 1 chuẩn HSK 3.0, kết hợp ôn flashcard từ vựng HSK 1 và trải nghiệm game nhập vai Thành phố DoDo để tăng phản xạ giao tiếp.',
+  },
+];
 
 const firstLesson = '/learn?level=1&lesson=1';
 const week = [
@@ -36,8 +51,8 @@ const week = [
   },
   {
     title: 'Đọc Pinyin và nhận biết thanh điệu',
-    task: <>Pinyin là cách ghi âm tiếng Trung bằng chữ cái Latinh. Đọc lần lượt <i className={styles.pinyin}>mā, má, mǎ, mà</i> theo bốn thanh ngang, lên, xuống rồi lên, xuống mạnh. Thu âm và so với giọng mẫu.</>,
-    href: firstLesson, action: 'Học phát âm',
+    task: <>Pinyin là cách ghi âm tiếng Trung bằng chữ cái Latinh. Đọc lần lượt <i className={styles.pinyin}>mā, má, mǎ, mà</i> theo bốn thanh ngang, lên, xuống rồi lên, xuống mạnh. Nghe từng âm trong bảng Pinyin rồi thu âm so sánh.</>,
+    href: '/bang-pinyin-tieng-trung', action: 'Mở bảng Pinyin',
   },
   {
     title: 'Chọn lời chào phù hợp',
@@ -51,7 +66,7 @@ const week = [
   },
   {
     title: 'Tập viết hai chữ đầu tiên',
-    task: <>Viết <span lang="zh">你</span> (bạn) và <span lang="zh">好</span> (tốt) theo thứ tự nét. Gấp mẫu lại, thử viết cả lời chào rồi so sánh từng chữ với mẫu.</>,
+    task: <>Viết <span lang="zh">你</span> (bạn) và <span lang="zh">好</span> (tốt) theo thứ tự nét. Thử tự viết lại lời chào mà không nhìn hướng dẫn rồi đối chiếu từng nét bút.</>,
     href: '/writing', action: 'Tập viết chữ Hán',
   },
   {
@@ -66,13 +81,29 @@ const week = [
   },
 ];
 
+const howToJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Lộ trình tự học tiếng Trung trong 7 ngày đầu cho người mới bắt đầu',
+  description: 'Mỗi ngày 15 phút làm quen Pinyin, 4 thanh điệu, chào hỏi, viết chữ Hán và hội thoại cơ bản theo chuẩn HSK 3.0.',
+  totalTime: 'P7D',
+  step: week.map((item, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: `Ngày ${idx + 1}: ${item.title}`,
+    url: `${SITE_URL}/hoc-tieng-trung#lo-trinh`,
+  })),
+};
+
+const faqSchema = faqJsonLd(GUIDE_FAQS);
+
 const features = [
   {
     icon: 'book' as const,
     title: 'Giáo trình HSK 3.0 (HSK 1–4)',
-    desc: 'Học HSK bài bản với 68 bài giảng tương tác theo giáo trình HSK 3.0 (HSK3.0), kèm audio phòng thu và sách bài tập.',
-    href: firstLesson,
-    action: 'Học giáo trình',
+    desc: 'Học HSK bài bản với 68 bài giảng tương tác theo giáo trình HSK 3.0, kèm audio phòng thu và sách bài tập.',
+    href: '/giao-trinh-hsk-1',
+    action: 'Xem giáo trình HSK 1',
   },
   {
     icon: 'headphones' as const,
@@ -84,16 +115,16 @@ const features = [
   {
     icon: 'read' as const,
     title: 'Luyện đọc tiếng Trung',
-    desc: 'Luyện đọc tiếng Trung theo từng cấp độ HSK với đoạn văn, hội thoại, phiên âm Pinyin và âm thanh đọc mẫu.',
+    desc: 'Luyện đọc tiếng Trung theo từng cấp độ HSK với đoạn văn, hội thoại, phiên âm Pinyin và âm thanh đọc rõ ràng.',
     href: '/practice',
     action: 'Luyện đọc ngay',
   },
   {
     icon: 'mic' as const,
-    title: 'Luyện nói & Chấm phát âm',
-    desc: 'Thu âm câu mẫu, phân tích độ chuẩn thanh điệu và nhận phản hồi trực tiếp trên trình duyệt.',
-    href: '/speaking',
-    action: 'Luyện nói ngay',
+    title: 'Bảng Pinyin & Luyện phát âm',
+    desc: 'Nghe trực tiếp 21 âm đầu, 36 vần, 4 thanh điệu rồi thu âm giọng đọc nhận phản hồi ngay trên trình duyệt.',
+    href: '/bang-pinyin-tieng-trung',
+    action: 'Mở bảng Pinyin',
   },
   {
     icon: 'pen' as const,
@@ -104,8 +135,8 @@ const features = [
   },
   {
     icon: 'exam' as const,
-    title: 'Luyện thi HSK Online',
-    desc: 'Luyện thi HSK và làm đề thi thử mô phỏng đầy đủ kỹ năng Nghe – Đọc – Viết có đồng hồ đếm ngược.',
+    title: '35 Đề thi thử HSK 5 Online',
+    desc: 'Luyện thi HSK với 35 đề thi thử mô phỏng đầy đủ kỹ năng Nghe – Đọc – Viết có đồng hồ đếm ngược.',
     href: '/hsk',
     action: 'Vào phòng thi',
   },
@@ -115,15 +146,18 @@ export default function BeginnerGuide() {
   const dialogue = HSK1_L1_TEXT_SLIDES[0];
   return (
     <div className={styles.guide}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(howToJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }} />
       <header className={styles.header}>
         <Link href="/" className={styles.brand}>
-          <Image priority src="/logo.png" width={38} height={40} alt="" />
+          <Image priority src="/favicon-96x96.png" width={38} height={38} alt="" />
           {SITE_NAME}
         </Link>
         <nav aria-label="Học tiếng Trung">
           <a href="#lo-trinh">Lộ trình 7 ngày</a>
-          <a href="#tinh-nang">Tính năng</a>
+          <Link href="/bang-pinyin-tieng-trung">Bảng Pinyin</Link>
+          <Link href="/giao-trinh-hsk-1">Giáo trình HSK 1</Link>
           <Link href="/game/thanh-pho-dodo">Game học tiếng Trung</Link>
           <Link href="/vocabulary">Từ điển</Link>
           <Link href="/" className={styles.homePill}><Icon name="home" size={15} /> Trang chủ</Link>
@@ -138,7 +172,7 @@ export default function BeginnerGuide() {
             <p className={styles.lead}>Bắt đầu bằng một lời chào. Nghe cô Vương và Tiểu Ngữ nói chuyện, đọc theo phiên âm rồi thử đáp lại bằng tiếng Trung.</p>
             <div className={styles.actions}>
               <a href="#hoi-thoai" className={styles.primary}><Icon name="headphones" size={20} /> Học thử ngay</a>
-              <Link href="/" className={styles.secondary}><Icon name="home" size={17} /> Vào Trang chủ</Link>
+              <Link href="/bang-pinyin-tieng-trung" className={styles.secondary}>Bảng Pinyin có âm thanh</Link>
               <a href="#lo-trinh" className={styles.link}>Lộ trình 7 ngày <Icon name="chevron-down" size={16} /></a>
             </div>
           </div>
@@ -209,14 +243,29 @@ export default function BeginnerGuide() {
           </div>
         </section>
 
+        <section id="cau-hoi" style={{ padding: '42px 0', borderTop: '1px solid var(--line)' }} aria-labelledby="guide-faq-title">
+          <h2 id="guide-faq-title" style={{ marginBottom: 18 }}>Câu hỏi thường gặp cho người mới tự học tiếng Trung</h2>
+          <div style={{ display: 'grid', gap: 12 }}>
+            {GUIDE_FAQS.map((faq) => (
+              <details key={faq.question} style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '14px 18px', background: 'var(--paper)' }}>
+                <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: 16 }}>{faq.question}</summary>
+                <p style={{ marginTop: 10 }}>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <footer className={styles.footer}>
           <div>
             <h2>Học gì sau tuần đầu tiên?</h2>
-            <p>Tiếp tục HSK 1 với chủ đề gia đình, giờ giấc và mua sắm. Hoặc về Trang chủ để xem toàn bộ khóa học và công cụ luyện tập.</p>
+            <p>Tiếp tục trọn bộ Giáo trình HSK 1 đến HSK 4 chuẩn HSK 3.0 hoặc về Trang chủ để khám phá toàn bộ công cụ luyện tập.</p>
           </div>
           <nav aria-label="Chọn cấp độ HSK">
             <Link href="/" className={styles.footerHome}><Icon name="home" size={15} /> Trang chủ</Link>
-            {[1, 2, 3, 4].map((level) => <Link key={level} href={`/learn?level=${level}&lesson=1`}>HSK {level}</Link>)}
+            <Link href="/giao-trinh-hsk-1">HSK 1</Link>
+            <Link href="/giao-trinh-hsk-2">HSK 2</Link>
+            <Link href="/giao-trinh-hsk-3">HSK 3</Link>
+            <Link href="/giao-trinh-hsk-4">HSK 4</Link>
           </nav>
         </footer>
       </main>

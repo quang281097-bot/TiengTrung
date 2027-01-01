@@ -19,6 +19,7 @@ export default function MobileBottomNav({ items }: { items: NavLink[] }) {
           <Link
             key={item.id}
             href={item.href}
+            prefetch={false}
             className={`${active ? 'is-active' : ''}${pendingHref === item.href ? ' is-pending' : ''}`}
             aria-current={active ? 'page' : undefined}
             aria-busy={pendingHref === item.href || undefined}

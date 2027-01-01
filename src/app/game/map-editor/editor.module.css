@@ -256,6 +256,8 @@
 .dialog h2 { font-size: 19px; letter-spacing: -.4px; }
 .dialog p { font-size: 13px; line-height: 1.65; margin: 12px 0; color: var(--dim); }
 .dialog b { color: var(--primary); }
+.tips { display: grid; gap: 12px; overflow-wrap: anywhere; }
+.tips p { margin: 0; }
 .pixelLink {
   display: flex;
   align-items: center;

@@ -89,8 +89,16 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
   const beginNavigation = useCallback((href: string) => {
     if (window.matchMedia('(max-width: 860px)').matches) setIsCollapsed(true);
     if (pendingTimer.current) clearTimeout(pendingTimer.current);
+    const target = new URL(href, window.location.href);
+    if (target.origin !== window.location.origin || target.href === window.location.href) {
+      setPendingHref(null);
+      return;
+    }
     setPendingHref(href);
-    pendingTimer.current = setTimeout(() => setPendingHref(null), 1800);
+    // Query-only changes (such as the next lesson) keep the same pathname.
+    if (target.pathname === window.location.pathname) {
+      pendingTimer.current = setTimeout(() => setPendingHref(null), 1800);
+    }
   }, []);
 
   const openSidebar = useCallback(() => {

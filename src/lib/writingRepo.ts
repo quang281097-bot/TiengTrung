@@ -316,10 +316,6 @@ export async function getWritingPageData(): Promise<WritingPagePayload> {
     };
   }
 
-  for (const level of Object.keys(wordsByLevel)) {
-    wordsByLevel[Number(level)] = [];
-  }
-
   try {
     const [charsRes, wordsRes] = await Promise.all([
       pool.query(
@@ -343,6 +339,10 @@ export async function getWritingPageData(): Promise<WritingPagePayload> {
         `,
       ),
     ]);
+
+    for (const level of Object.keys(wordsByLevel)) {
+      wordsByLevel[Number(level)] = [];
+    }
 
     for (const row of charsRes.rows) {
       if (row.hanzi && !charDictionary[row.hanzi]) {
@@ -377,8 +377,7 @@ export async function getWritingPageData(): Promise<WritingPagePayload> {
       }
     }
   } catch (error) {
-    console.error('[writingRepo] Không thể tải dữ liệu luyện viết từ PostgreSQL:', error);
-    throw error;
+    console.error('[writingRepo] Không thể tải dữ liệu luyện viết từ PostgreSQL, dùng dữ liệu tĩnh:', error);
   }
 
   return {

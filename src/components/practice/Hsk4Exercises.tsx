@@ -52,8 +52,8 @@ function Match({ exercise, title, paragraph, children }: {
 function Photo({ n, index, prompt }: { n: number; index: number; prompt?: string }) {
   const base = `/lessons/hsk4-practice/${n}`;
   if (prompt) {
-    return <Image unoptimized src={`${base}-sentence-${index + 1}.webp`}
-      width={280} height={190} alt={`Tranh đặt câu với ${prompt}`} />;
+    return <Image unoptimized src={`${base}-sentence-${index + 1}-v2.webp`}
+      className={styles.sentenceImage} width={350} height={350} alt={`Tranh đặt câu với ${prompt}`} />;
   }
   return <Image unoptimized src={`${base}-warm-${index + 1}.webp?v=cast-1`}
     className={styles.warmupImage} width={408} height={304} alt={`Hình khởi động ${index + 1}`} />;

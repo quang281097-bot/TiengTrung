@@ -22,6 +22,7 @@ type StoredHskAttempt = {
   answers: Record<number, string>;
   flagged: number[];
   highlights: unknown[];
+  selfMarked?: number[];
 };
 
 let ensureTablePromise: Promise<void> | null = null;
@@ -94,6 +95,9 @@ function sanitizeAttempt(raw: unknown): StoredHskAttempt | null {
       ? obj.flagged.map(Number).filter((n) => Number.isFinite(n))
       : [],
     highlights: Array.isArray(obj.highlights) ? obj.highlights.slice(0, 200) : [],
+    selfMarked: Array.isArray(obj.selfMarked)
+      ? [65, 66, 67, 68, 69, 70, 96, 97, 98, 99, 100].filter(n => (obj.selfMarked as unknown[]).includes(n))
+      : undefined,
   };
 }
 
@@ -115,7 +119,7 @@ export async function GET() {
        FROM lich_su_thi_hsk
        WHERE user_id = $1
        ORDER BY submitted_at DESC
-       LIMIT 50`,
+       LIMIT 150`,
       [user.id],
     );
     return NextResponse.json({
